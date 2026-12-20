@@ -1,0 +1,359 @@
+\documentclass[11pt]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,microtype}
+\usepackage[a4paper,margin=1.04in]{geometry}
+\usepackage[colorlinks=true,allcolors=blue]{hyperref}
+\newcommand{\E}{\mathbb E}
+\newcommand{\R}{\mathbb R}
+\newcommand{\PP}{\mathbb P}
+\newcommand{\tr}{\operatorname{tr}}
+\newcommand{\av}[1]{\langle #1\rangle}
+\newcommand{\dd}{\,\mathrm d}
+\newcommand{\pn}[1]{\|#1\|_{2,n}}
+\newcommand{\one}{\mathbf 1}
+\newcommand{\cP}{\mathcal P}
+\newcommand{\cL}{\mathcal L}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\numberwithin{equation}{section}
+\setlength{\emergencystretch}{1.5em}
+\title{The local overlap array at identical disorder\\
+\large A Gaussian pin and the full Ghirlanda--Guerra identities}
+\author{EA project research draft}
+\date{17 December 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+For Ising spin glasses on graphs of diverging degree in a Gaussian external field with variance strictly larger than the squared mean, we identify the distribution of the entire neighborhood overlap array with the SK Ruelle cascade. No auxiliary perturbation is added to the Hamiltonian. The main step uses an imposed field at one site. The first correction to a pinned spin, tested against an arbitrary Fourier mode of the physical field, yields all the Ghirlanda--Guerra identities for the overlap of the neighbors. The cavity calculation and a scalar variational inequality then identify the overlap distribution and imply spatial synchronization along a random edge.
+\end{abstract}
+
+\section{Statement}
+
+Let the symmetric entrywise nonnegative variance matrix $S=S_n$ have zero diagonal, $s_i=\sum_j S_{ij}\le1$, $\bar s=n^{-1}\sum_i s_i\to1$, and $\Delta=n^{-1}\tr S^2\to0$. The Gibbs exponent is
+\[
+ \beta\sum_{i<j}\sqrt{S_{ij}}J_{ij}\sigma_i\sigma_j+
+ \sum_i H_i\sigma_i,\qquad H_i=h+\sqrt v\,g_i,\qquad B=\beta^2,\quad\beta>0,\quad v>h^2,
+\]
+where all inputs $J_{ij},g_i$ are independent standard normals. At the same disorder take conditionally independent Gibbs replicas $\sigma^a$ and write
+\[
+ X_i^{ab}=\sigma_i^a\sigma_i^b,\qquad R_i^{ab}=(S X^{ab})_i,\qquad
+ U_i^a=\beta\sum_{j\ne i}\sqrt{S_{ij}}J_{ij}\sigma_j^a .
+\]
+Expectations include thermal samples unless displayed separately. Set $\pn z^2=n^{-1}\sum_i z_i^2$.
+
+Use the SK Parisi minimizer $\mu$ at $(B,h,v)$ and write $b=\int t\,\mu(\dd t)$, $b_2=\int t^2\,\mu(\dd t)$. For any probability $\nu$ on $[0,1]$ let $\alpha_\nu(t)=\nu([0,t])$ and
+\[
+ \partial_t\Phi_\nu=-\tfrac B2(\partial_{xx}\Phi_\nu+
+       \alpha_\nu(\partial_x\Phi_\nu)^2),\qquad
+ \Phi_\nu(1,x)=\log(2\cosh x).
+\]
+The pressure functional is $\cP(\nu)=\E\Phi_\nu(0,H)-\frac B2\int_0^1 t\alpha_\nu(t)\dd t$ for $H\sim N(h,v)$. Let $\mathcal R_\nu$ denote the Ruelle probability cascade overlap array with off-diagonal marginal $\nu$ and diagonal one, using weak limits for general $\nu$.
+
+\begin{theorem}\label{t:main}
+For the above sequence of graphs,
+\begin{align}
+ &\frac1n\sum_i\left|\E f(R_i)-\E f(\mathcal R_\mu)\right|\longrightarrow0,
+       \label{e:rpc}\\
+ &\frac1n\sum_{ij}S_{ij}\E(R_i^{12}-R_j^{12})^2\longrightarrow0
+       \label{e:sync}
+\end{align}
+for every continuous function $f$ of finitely many entries. In particular for each fixed integer $k\ge1$,
+\begin{equation}\label{e:walk}
+ \E\pn{S^kX^{12}-SX^{12}}^2\to0,\qquad
+ \frac1n\E (X^{12})^\top S^k X^{12}\to b_2 .
+\end{equation}
+\end{theorem}
+
+These conclusions apply to nearest-neighbor tori in diverging dimension and to free boxes whenever their average normalized degree tends to one. The result is local. The graph may even consist of independent components. In particular this does not identify the overlap of two spins sampled uniformly over the entire volume.
+
+We use three consequences of earlier project work. The pressure equality at these parameters follows from \cite[Theorem~1.1]{activation}. With that input the single-spin probe of \cite[Theorem~1.1]{probe} gives, for $M(x)=\partial_x\Phi_\mu(0,x)$,
+\begin{equation}\label{e:M}
+ \frac1n\sum_i\E|\E_J \av{\sigma_i}-M(H_i)|\to0,\qquad
+ \E\pn{S\big(((H-h)\sigma^1)/v\big)-(1-b)\one}^2\to0 .
+\end{equation}
+Here $\E_J$ integrates only the bonds. To see the second assertion truncate $H-h$ at a fixed height and use the probe with $S$ times the diagonal matrix of the truncated values, divided by that height. Use $\tr S^2=o(n)$ to average the independent field terms. Then remove the truncation using the norm bound on $S$. The identity $\E (H-h) M(H)/v=1-b$ follows by Gaussian integration by parts and the scalar support equation, as recalled in \cite[Section~1]{edge}. The edge and site moments of \cite[Theorem~1.1]{edge} give
+\begin{equation}\label{e:mom}
+ \frac1n\sum_i|\E X_i^{12}-b|\to0,\qquad
+ \frac1n\E\sum_i X_i^{12}R_i^{12}\to b_2 .
+\end{equation}
+Only these inputs about the physical spin glass and the usual scalar Parisi facts will be used.
+
+\section{Testing with the local array}
+
+Fix $l\ge1$. A test consists of deterministic functions $F_i=F_i(\sigma^1,\ldots,\sigma^l)$ with $|F_i|\le1$, subject to two conditions.
+\begin{enumerate}
+\item For each $\epsilon>0$ the set of vectors $F$ as the configurations vary has a net of radius $\epsilon$ in $\|\cdot\|_{2,n}$ with $\exp(o(n))$ elements.
+\item The average over $i$ of the maximum change of $F_i$ on modifying all $l$ spins at $i$ tends to zero.
+\end{enumerate}
+Replacing $F_i$ by its version with the spins at $i$ set to plus costs vanishing averaged error. We will use products with continuous functions of the entries $(R_i^{ab})_{a,b\le l}$. These are again tests after normalization. Indeed the image of the unit ball in normalized norm by $S$ has such nets by truncating singular values at $\epsilon/2$ and using the rank bound $4\tr S^2/\epsilon^2$. Products preserve this property by uniform continuity on the compact range, using internal nets. The diagonal of $S$ vanishes. Another allowed test for $l=2$ is
+\begin{equation}\label{e:extra}
+ F_i=\tfrac12\big(S^2(X^{12}-D)\big)_i,\qquad
+ D_i=d_i(R_i^{12})
+\end{equation}
+for deterministic $d_i$ bounded by one. For the second condition the change is bounded by $(S^2)_{ii}+(S^3)_{ii}$ if $d_i$ are 1-Lipschitz, or by the same bound with a fixed Lipschitz constant on the second term. Its average tends to zero. Uniform equicontinuity suffices by approximation.
+
+Write $\E_x^i$ for expectation with $H_i=x$ imposed, with all other fields as before. Write $\E_+^i$ for a spin fixed to $+1$ at $i$ in every replica, with the usual quenched distribution of disorder.
+
+\begin{lemma}\label{l:probe}
+For each test, fixed $x,w\in\R$ and $A_i=\one_{\{\sigma_i^1=+1\}}e^{\mathrm i w U_i^1}$, the following averaged errors vanish:
+\begin{align}
+ \frac1n\sum_i\left|\E_x^i F_i-\E_+^i F_i\right|+
+ \frac1n\sum_i\left|\E F_i-\E_+^i F_i\right| &\to0,\label{e:lawpin}\\
+ \frac1n\sum_i\left|\E_x^i F_i A_i-\E_+^i F_i\,\E_x^i A_i\right|&\to0 .\label{e:character}
+\end{align}
+\end{lemma}
+
+\begin{proof}
+For one sample gauge the fields by $\sigma_j^1$ and the bonds by $\sigma_j^1\sigma_k^1$. Write $u_j=H_j\sigma_j^1/\sqrt v$ and $z$ for the whole transformed vector, using these $u_j$ and standard bond coordinates. Its density is proportional to
+\[
+ \exp\{-\|z\|_2^2/2+\mathcal H_z(\one)-\log Z_z\}
+     \prod_j\cosh(h u_j/\sqrt v),
+\]
+where $\mathcal H_z$ uses the transformed fields $\sqrt v\,u_j$ and $Z_z$ is the partition function. Conditional on the transformed inputs, the sample signs are independent with means $\tanh(h u_j/\sqrt v)$. Indeed the original field densities contribute factors proportional to $\exp(h u_j\sigma_j^1/\sqrt v)$ before summing over the sample signs. The negative log density of the transformed inputs has Hessian at least $(1-h^2/v)I$ by convexity of the log sum and the second derivative bound on $\log\cosh$. For every fixed bounded Lipschitz $\psi$ and deterministic $|y_i|\le1$ the average
+\[
+ \frac1n\sum_i y_i\,\psi(H_i,U_i^1,\sigma_i^1)
+\]
+concentrates around its expectation with tails $C_\epsilon e^{-c_\epsilon n}$ at every fixed positive deviation. Indeed conditionally on the transformed disorder each independent sign enters one summand. After averaging over the signs, whose conditional probabilities are uniformly Lipschitz functions of their respective $u_j$, the map of the transformed variables is $C/\sqrt n$-Lipschitz, since the map from the bonds to the $n$ row sums has norm at most $\sqrt{2B}$ by Cauchy--Schwarz. Apply concentration for strongly log-concave measures as in \cite[Section~1]{law}. Testing the centered vector with a fixed net for $F$, and multiplying the net by arbitrary deterministic signs, proves
+\[
+ \frac1n\sum_i\left|\E F_i(\psi_i-\E\psi_i)\right|\to0 .
+\]
+The signs here are selected from the signs of the expectations before applying concentration. They do not enlarge the net. Real and imaginary parts can be treated separately.
+
+Use $\psi_i=\varphi(H_i)\sigma_i^a$ for each $a$, $\varphi(H_i)$, and $\varphi(H_i) A_i$ with bounded Lipschitz $\varphi$. Consequently, writing $p_i(x)=\E_x^i F_i$, $m_i(x)=\E_x^i\sigma_i^a$, one has
+\[
+ \frac1n\sum_i\left|\E_x^i(F_i \sigma_i^a)-(\E F_i)m_i(x)\right|\to0
+\]
+and the same conclusion replacing $\sigma_i^a$ by $1$ or $A_i$. In fact the centered quantities are uniformly Lipschitz in $x$ by the bounded derivative of a normalized Gibbs average. Test first against a nonnegative bump of integral one under $N(h,v)$ supported arbitrarily close to $x$. This gives all assertions of the lemma except for replacing $\E F_i$ by $\E_+^i F_i$.
+
+To justify that replacement put $Y_i=Z_i^-/Z_i^+$, with $Z_i^\pm$ the partition sums at fixed $\sigma_i=\pm1$ omitting $H_i$. Then $-\frac12\log Y_i$ is odd and $|\beta|$-Lipschitz in the independent incident standard normals, conditional on everything else, by differentiation of the log sums. In particular $\sup_i\E Y_i^a<\infty$ for each fixed real $a$. The probability under the field $x$ that any of the $l$ signs at $i$ differs from plus is at most $l e^{-2x}Y_i$. Taking $x\to+\infty$ after the graph limit proves the remaining replacement.
+\end{proof}
+
+\section{Gaussian marks at a pinned spin}
+
+\begin{lemma}\label{l:gauss}
+Under $\E_+^i$ one may replace $(U_i^a)_{a\le l}$ in the joint law with the spin array by a Gaussian vector of means $c=B(1-b)$ and conditional covariance $B(R_i^{ab})_{a,b\le l}$. The assertion holds with error tending to zero in averaged absolute expectation at the sites, for every fixed continuous test of the fields of at most exponential growth multiplied by any bounded spin test.
+\end{lemma}
+
+\begin{proof}
+With the pin imposed, absorb all incident couplings into the other fields, setting
+\[
+ H'_j=H_j+\beta\sqrt{S_{ij}}J_{ij},\qquad j\ne i.
+\]
+Conditional on the shifted fields, nonincident bonds and sampled spins, the original incident normals have their Gaussian posterior given just $H'$. Therefore the conditional means and covariances are
+\[
+ c_i^a=B\sum_{j\ne i}S_{ij}\frac{(H'_j-h)\sigma_j^a}{v+BS_{ij}},\qquad
+ C_i^{ab}=B\sum_{j\ne i} S_{ij}\frac{v\sigma_j^a\sigma_j^b}{v+BS_{ij}} .
+\]
+The covariance error is at most $(B^2/v)(S^2)_{ii}$. In the mean, replacing $(H'_j-h)/(v+BS_{ij})$ by $(H_j-h)/v$ costs at most $C\sum_j S_{ij}^{3/2}$ in expectation, vanishing on average by Cauchy--Schwarz. The resulting mean tends to $c$ in probability at a uniform site under the pinned experiment. Indeed \eqref{e:M} proves this without the pin. Conditioning the sample to be plus at $i$ at fixed disorder costs the likelihood ratio $\one_{\{\sigma_i^a=+1\}}(1+e^{-2H_i}Y_i)$, bounded in every fixed moment uniformly in $i$. The same argument works for any fixed number of replicas. Finally $|c_i^a|\le (B/v)\sum_j S_{ij}|H'_j-h|$ has uniform exponential moments of every fixed order by Jensen's inequality. Truncation and continuity of Gaussian integration in the parameters, including singular covariance matrices, prove the claim.
+\end{proof}
+
+\begin{theorem}\label{t:GG}
+For every test $F$ of $l$ replicas and every continuous $u$ on $[-1,1]$,
+\begin{equation}\label{e:GG}
+ \frac1n\sum_i\left|
+ \E F_i\left(lu(R_i^{1,l+1})-\sum_{a=2}^l u(R_i^{1a})\right)
+  -\E F_i\,\E u(R_i^{12})\right|\longrightarrow0 .
+\end{equation}
+The identity also holds throughout with $\E_+^i$ at site $i$.
+\end{theorem}
+
+\begin{proof}
+By the second test condition we can suppress the spins at $i$ from $F_i$ by setting them to plus in the observable. This modification is used inside the following calculations only. Set $y=e^{-2x}$. For each fixed disorder, the pinned spin law on the remaining sites is denoted by brackets with subscript $+$. Since $Y_i=\av{e^{-2U_i}}_+$, the joint expectation of $F_i A_i$ at $H_i=x$ is
+\begin{equation}\label{e:expand}
+ \E\frac{\av{F_i e^{\mathrm i w U_i^1}
+             \prod_{a=2}^l(1+y e^{-2U_i^a})}_+}
+             {(1+yY_i)^l}.
+\end{equation}
+The constant coefficient in $y$ is $\E_+^i F_i e^{\mathrm i w U_i^1}$ and the linear coefficient is
+\begin{equation}\label{e:first}
+ \E_+^i F_i e^{\mathrm i w U_i^1}
+       \left(\sum_{a=2}^l e^{-2U_i^a}-l e^{-2U_i^{l+1}}\right).
+\end{equation}
+The remainder is $O_l(y^2)$ uniformly for $0\le y\le1$. Indeed the numerator coefficients are bounded at fixed disorder by $\binom{l-1}{j}Y_i^j$ and $Y_i$ has uniform moments. The analogous expansion for $\E_x^i A_i$ takes $F_i=1,l=1$. By \eqref{e:character} the difference of the linear coefficients after multiplying the latter expansion by $\E_+^i F_i$ tends to zero in averaged absolute value. To see this first pass to the constant coefficients by the uniform error at zero, then subtract, divide by fixed $y>0$, take the upper limit and let $y\downarrow0$.
+
+By Lemma~\ref{l:gauss}, for $a\ne1$ the multiplier $e^{\mathrm i w U_i^1-2U_i^a}$ can be replaced in expectation by
+\[
+ \exp\big((\mathrm i w-2)c+B(4-w^2)/2\big)
+        \exp(-2\mathrm i w B R_i^{1a}).
+\]
+Here the diagonal $s_i$ has been replaced by one using $\bar s\to1$. The first factor is nonzero. This proves the pinned identity for the Fourier modes of every real frequency because $w$ is arbitrary. Uniform approximation gives every continuous $u$. Undoing the change to $F_i$ costs vanishing averaged error. The original unpinned identity follows from Lemma~\ref{l:probe}, since products with these functions of $R_i$ are tests.
+\end{proof}
+
+\section{Reinstating the spin}
+
+For $0\le t\le1$ define
+\[
+ d^\nu_t(x)=\E_x\big(\partial_x\Phi_\nu(t,Y_t)\big)^2,\qquad D^\nu(t)=\E_H d^\nu_t(H),
+\]
+where
+\[
+ \dd Y_t=B\alpha_\nu(t)\partial_x\Phi_\nu(t,Y_t)\dd t+\sqrt B\,\dd W_t,
+ \qquad Y_0=x .
+\]
+We will use continuity of these functions in the weak topology on $\nu$. Recall briefly the scalar facts. On step paths $|\Phi'_ \nu|\le1$, $0\le\Phi''_\nu\le1$ by Gaussian recursion. Indeed the new second derivative is the tilted mean of the previous second derivative plus the tilt parameter times the variance of the first derivative, preserving $0\le\Phi''\le1-(\Phi')^2$. The parabolic comparison bound for changes of $\Phi$ is $(B/2)\|\alpha_\nu-\alpha_{\nu'}\|_{L^1}$, by subtracting the equations and using the bounded drift form of the difference. The derivatives then converge uniformly by difference quotients. The scalar diffusions converge using the same Brownian path and Gronwall's inequality. Finally the martingale $\Phi'_\nu(t,Y_t)$ has quadratic variation rate $B\Phi''_\nu(t,Y_t)^2\le B$ for steps, so $d^\nu_t$ is nondecreasing and $B$-Lipschitz in $t$ for all measures by passage to the limit. In particular $D^\nu$ has the same properties. Primes in this section refer to space.
+
+\subsection{What the identities imply with an extra observation}
+
+For the moment pass to a sequence of deterministic sites $i=i_n$ at which $s_i\to1$, the analogues of \eqref{e:M} for the single-site spin mean and of the first statement in \eqref{e:mom} hold at the site (using the integrated error over $H_i$), and all averaged conclusions in Sections~2--3 needed below hold individually. We also require $\E R_i^{12}\to b$, which holds in averaged absolute error by \eqref{e:mom} and the column sums. We make the subsequence convention precise below.
+
+Work first under the pin. Take a convergent subsequence of the overlap array and denote the limit by $R$, with two-replica marginal $\nu$. We use \eqref{e:GG} with continuous functions of finitely many entries. The limit is weakly exchangeable, positive semidefinite with diagonal one and satisfies all Ghirlanda--Guerra identities. By the positivity principle and Panchenko's ultrametricity theorem \cite{ultra,multi}, it has nonnegative ultrametric overlaps. Its law is that of $\mathcal R_\nu$, by finite discretization and the Baffioni--Rosati characterization as explained in \cite[Section~2]{mixed}. The latter identification also follows by the conditional induction described next. In particular $\int t\,\nu(\dd t)=b$ by \eqref{e:lawpin}.
+
+Fix a real test $F_i$ of $l$ replicas and include it in this joint subsequential limit as a mark $F$. Use \eqref{e:GG} also with $F_i$ times any continuous function of the first $k$ replicas' array, $k\ge l$, singling out any of these $k$ replicas. Then
+\begin{equation}\label{e:mark}
+ \E[F\mid R]=\E[F\mid R^{[l]}],\qquad
+ R^{[l]}=(R^{ab})_{a,b\le l}.
+\end{equation}
+Indeed, replacing $F$ by $(1+F)/2$ permits changing measure by this bounded nonnegative weight, omitting a zero weight. Under the weighted law at each $k\ge l$ the conditional marginals of the new column given $R^{[k]}$ remain
+\[
+ \frac1k\left(\nu+\sum_{b\le k:\, b\ne a}\delta_{R^{ab}}\right)
+ \quad\text{at coordinate }a.
+\]
+This uses the original $\nu$ even under the weight. The joint conditional law is determined by these marginals. In an ultrametric array an intersection of conditions $R^{a,k+1}\ge t_a$ is either impossible or reduces to the condition of largest threshold. Indeed choose a largest threshold at $a_*$. It is necessary that $R^{a,a_*}\ge t_a$ for all other $a$, and under these inequalities the condition at $a_*$ suffices. Induction shows that weighting by the mark or by its conditional mean on the first $l$ array gives the same law on all larger arrays. This proves \eqref{e:mark}.
+
+Include also the variables $U_i^a$ under the pin. By Lemma~\ref{l:gauss}, conditional on the array their limit $U^a$ is Gaussian with mean $c=B(1-b)$ and covariance matrix $BR$, independent of the extra mark given the array. The statement applies to all finite lists and therefore to the infinite array, by testing with arbitrary finite additional overlap entries.
+
+\subsection{The tilted Gaussian calculation}
+
+For fixed $x$ put $w_x(u)=1+e^{-2(x+u)}$. In the limiting pinned array consider sampling the first $l$ replicas with density
+\begin{equation}\label{e:tilt}
+ \prod_{a=1}^l w_x(U^a)\Big/
+ \left(\lim_{N\to\infty}\frac1N\sum_{a=l+1}^{l+N} w_x(U^a)\right)^l ,
+\end{equation}
+then drawing independent signs given these fields, with means $\tanh(x+U^a)$. The empirical limit exists by exchangeability and integrability. The density has expectation one by conditional independent sampling of the fields given their directing measure. This gives exactly the limit of the unpinned root at field $x$ with all its signs. To see this directly at finite $n$, summing each root sign gives the numerator in \eqref{e:tilt} and the normalizing denominator is $\av{w_x(U_i)}_+^l$. Use $N$ further pinned replicas to estimate the normalizer before taking the $l$th power. The mean square error for the empirical average is at most $C_x/N$ by the uniform exponential moments in Lemma~\ref{l:gauss}. Since $w_x\ge1$, the error for bounded tests under this change of law is $O_{l,x}(N^{-1/2})$ by Cauchy--Schwarz and the derivative bound on $z^{-l}$ for $z\ge1$. These moment bounds also justify convergence at fixed $N$ and the final removal of the empirical approximation. For the mark, which need not be independent of the spins at the root, first replace these spins by plus in the observable as in Section~3.
+
+\begin{lemma}\label{l:rpc}
+Under the tilt \eqref{e:tilt}, the first $l$ overlaps still have law $\mathcal R_\nu$. The mean of a single new sign is $\Phi_\nu'(0,x)$, and the conditional mean of the product of signs $1,2$ given $R^{[l]}$ is $d^\nu_{R^{12}}(x)$, $l\ge2$. With the additional mark $F$, expectations of the product times $F$ are
+\begin{equation}\label{e:rootprod}
+ \E F\,d^\nu_{R^{12}}(x)
+\end{equation}
+where the right side uses the original pinned law.
+\end{lemma}
+
+\begin{proof}
+First take $\nu$ equally weighted on $q_0\le\cdots\le q_K$ with repetitions allowed. Start with the ordinary cascade, splits at parameters $m_j=(j+1)/(K+1)$ for $0\le j<K$. Put an independent Gaussian mark of variance $Bq_0$ at the root. Add independent Gaussian increments of variance $B(q_{j+1}-q_j)$ on the edges to depth $j+1$ and a final independent Gaussian of variance $B(1-q_K)$ for each sample at a leaf. Write $Z$ for the sum along a sampled path including this last variable.
+
+First weight the conditional sampling distribution by $e^Z$, normalizing for each realization of the tree. The joint overlaps of the new samples still have law $\mathcal R_\nu$. Conditional on their genealogy the increments have the same variances, with means shifted by $m_jB(q_{j+1}-q_j)$ at the splits, by $B(1-q_K)$ at the last independent Gaussian, and by zero at the common root. This is the marked Poisson cascade change of weights, as in \cite[Section~3]{activation}. Explicitly, multiplying a Poisson weight of intensity $m u^{-1-m}\dd u$ by a positive child factor $V$ multiplies its intensity by $\E V^m$ and independently tilts its mark by $V^m/\E V^m$. Starting at the leaves with the terminal factor averaged over the independent last variable, repeat this mapping upwards, normalizing by the appropriate moment at each vertex. The transformed weight processes have their original laws and the marks along distinct branches, given the common past, use the tilted transitions. The root is unchanged by conditional normalization. For the exponential tilt the transitions are the stated Gaussian shifts. The total shift is
+\[
+ B\left(1-q_K+\sum_{j<K}m_j(q_{j+1}-q_j)\right)
+ =B\left(1-\int t\,\nu(\dd t)\right).
+\]
+This realizes exactly the pinned marked array, with the corresponding mean for this $\nu$.
+
+The additional tilt \eqref{e:tilt} gives the combined weight
+$e^Z w_x(Z)=2e^{-x}\cosh(x+Z)$ relative to the original cascade. Apply the same Poisson mapping to this combined weight. The tilted Gaussian transitions are now the scalar Parisi transitions started at $x$, including the final independent interval of parameter one. In particular the conditional expectation of the final sign given a partial path up to time $t$ is $\Phi_\nu'(t,Y_t)$ by differentiating the scalar Gaussian recursions. Given the genealogy the continuations after the split of replicas $1,2$ are independent, with the same scalar transitions. This proves the product formula for $R^{12}=q_j$, including two samples on the same leaf. Zero-length intervals from repeated $q_j$ have no effect.
+
+Approximate a general $\nu$ by equally weighted quantiles. Their cascade arrays converge on all finite lists. For example quantize the values of $\mathcal R_\nu$ by monotone finite maps first, then approximate the resulting finite masses by rationals, using the conditional induction above or the finite cascade rules. The Gaussian marks therefore converge with them, with shifts given by the corresponding first moments. Use the empirical approximation to \eqref{e:tilt} with its uniform moment bounds. The claimed conditional formula follows on testing against all continuous functions of the first $l$ array, by continuity of $d^\nu_t(x)$. Finally \eqref{e:mark} permits replacement of the mark by its conditional expectation given $R^{[l]}$ in every tilted calculation since the Gaussian marks are conditionally independent of $F$. This gives \eqref{e:rootprod}.
+\end{proof}
+
+\section{Identification by the scalar pressure}
+
+For each site of the finite graph let $\nu_i$ denote the law of $(R_i^{12})_+$, the positive part, in the original model. This clipping only keeps the provisional laws on $[0,1]$. Write
+\[
+ r_i=(R_i^{12})_+,\qquad q_i=D^{\nu_i}(r_i).
+\]
+Both $\nu_i$ and the functions in the definition of $q_i$ are deterministic. For each of the tests above involving two or more replicas we claim
+\begin{align}
+ &\frac1n\sum_i\E|r_i-R_i^{12}|\to0,\qquad
+  \frac1n\sum_i|\cL(\nu_i)-\cL(\mu)|\to0,\label{e:scalars}\\
+ &\frac1n\sum_i\left|\E F_i(X_i^{12}-q_i)\right|\to0,
+ \label{e:q}\\[-2mm]
+ &\hspace{14mm}
+ \cL(\nu)=\frac{v+B}{2}-\E_H\Phi_\nu(0,H).
+ \nonumber
+\end{align}
+
+Here are the details of the subsequence argument establishing these claims. If an averaged assertion fails, then the bounded discrepancies stay bounded away from zero on a positive fraction of the sites on a subsequence. Select one such site per graph at which all the following countably many vanishing errors tend to zero by a diagonal choice. Use the individual errors of \eqref{e:M} for the single-site mean, of \eqref{e:mom} for the first moment, $|1-s_i|$ and $|\E R_i^{12}-b|$, and the second test condition. Use Lemma~\ref{l:probe} and Theorem~\ref{t:GG} for countable dense lists of continuous functions of the finite arrays and their products with the selected test, at rational arguments where needed, including all permutations and all additional replicas. For Lemma~\ref{l:gauss} it suffices to select vanishing mean errors for the posterior means for every finite list. All other errors there are controlled by $(S^2)_{ii}\to0$ and uniform moments. For finitely many of these requirements simultaneous selection follows from vanishing averaged errors. Increase the number of requirements sufficiently slowly. Pass to a further subsequence for joint weak convergence of the pinned arrays and the bounded mark. The Gaussian calculation identifies all joint limits with the fields, as above. The unpinned array has the same limit by \eqref{e:lawpin}. Thus negative overlaps disappear at the selected site and $\nu_i\Rightarrow\nu$.
+
+Lemma~\ref{l:rpc} gives $\Phi_\nu'(0,x)=\Phi_\mu'(0,x)$ for all real $x$: the left side is the limit of $\E_x^i\sigma_i^1$, and \eqref{e:M} identifies this limit first in the integrated sense and then everywhere by continuity. Their additive constants agree since
+\[
+ \lim_{x\to\infty}\big(\Phi_\nu(0,x)-x\big)
+    =\frac B2\int_0^1\alpha_\nu(t)\dd t
+    =\frac B2(1-b),
+\]
+and $\mu$ has the same mean. For the first equality one can replace the terminal function by the linear function $x$ and solve the equation directly. The difference tends to zero at positive infinity by the bounded drift comparison with terminal discrepancy $\log(1+e^{-2x})$. This proves the second assertion of \eqref{e:scalars} by continuity.
+
+For the third assertion \eqref{e:rootprod} gives at the chosen site
+\[
+ \lim \E_x^i F_i X_i^{12}=\E F d^\nu_{R^{12}}(x).
+\]
+Integrate over $x\sim N(h,v)$ by bounded convergence. The right side becomes $\E F D^\nu(R^{12})$, which is also the limit of $\E F_i q_i$ by \eqref{e:lawpin} on products of $F_i$ with continuous functions of the local array, and uniform convergence of $D^{\nu_i}$. This rules out each proposed failure and proves \eqref{e:scalars}--\eqref{e:q}.
+
+Take $F_i=R_i^{12}$ in \eqref{e:q}, then take the test \eqref{e:extra} with $D_i=q_i$. The latter is allowed by the uniform Lipschitz bound proved above. By symmetry of $S$ we obtain
+\begin{equation}\label{e:fp}
+ \frac1n\E\sum_i q_i r_i\longrightarrow b_2,\qquad
+ \E\pn{r-Sq}^2\longrightarrow0 .
+\end{equation}
+In fact the second test gives $\E\pn{S(X^{12}-q)}^2\to0$. Clipping $R^{12}$ costs a vanishing mean square by \eqref{e:scalars}. These equations apply to actual two-replica samples.
+
+\subsection{The variational inequality}
+
+We give the argument because the $r_i$ need not have a common distribution and no positive semidefiniteness of $S$ is available. For each $i$ let $\widetilde\nu_i$ be the law of
+\[
+ z_i=q_i^{2/3}r_i^{1/3} .
+\]
+The variables $q_i,r_i,z_i$ are nondecreasing functions of the same scalar. They may thus be coupled at a site by common quantiles. By convexity in square roots of the scalar Gaussian variances as used in \cite[Sections~2 and~7]{activation},
+\begin{equation}\label{e:support}
+ \cL(\widetilde\nu_i)\ge\cL(\nu_i)
+     +B\E\big[q_i\sqrt{r_i}(\sqrt{z_i}-\sqrt{r_i})\big].
+\end{equation}
+To recall the precise support inequality, on step quantiles $r$ the map $u\mapsto\cL(\operatorname{Law}(u^2))$ of ordered nonnegative step paths is convex. The scalar recursion has ordered variances $v+B u^2$, and its convex nondecreasing dependence on their square roots allows composition with $\sqrt{v+B u^2}$. Its derivative at $u=\sqrt r$ is $B\sqrt r\,D^\nu(r)$ in the integral pairing, by Gaussian differentiation. Step approximation and the continuity proved above give \eqref{e:support} for arbitrary common quantiles, including ties.
+
+Since $\cP(\nu)=B/4+v/2-\cL(\nu)+(B/4)\int t^2\nu(\dd t)$ and $q_i\sqrt{r_i z_i}=z_i^2$, it follows that
+\begin{equation}\label{e:comparison}
+ \frac B4+\frac v2-\cL(\nu_i)+\frac B4\E q_i r_i
+ \ \ge\ \cP(\widetilde\nu_i)+\frac{3B}4\E(z_i^2-q_i r_i).
+\end{equation}
+The average of the left side tends to $\cP(\mu)$ by \eqref{e:scalars}--\eqref{e:fp}. We show that the average of the last error term has nonnegative lower limit with a strictness property.
+
+Put $r'_i=(Sq)_i$, $z'_i=q_i^{2/3}(r'_i)^{1/3}$. Replacing $r,z$ by $r',z'$ in the last term costs vanishing averaged error by \eqref{e:fp} and uniform continuity. For each realization
+\begin{align}
+ \sum_i((z'_i)^2-q_i r'_i)
+ &=\sum_i q_i r'_i\left((q_i/r'_i)^{1/3}-1-\tfrac13\log(q_i/r'_i)\right)
+     +\tfrac13\sum_{ij}S_{ij}q_i q_j\log(q_j/r'_i) .\label{e:jensen}
+\end{align}
+Terms with zero weights are zero. Indeed a row with $r'_i=0$ has no positive-weight neighbor with $q_j>0$. The identity uses symmetry to interchange the two occurrences of $\log q$. The last sum is nonnegative by convexity of $x\log x$, completing each row with missing mass at zero. The first sum is nonnegative by the scalar exponential inequality. Moreover $D^\nu(t)\ge \E_H\Phi'_\nu(0,H)^2\ge\delta>0$ uniformly over probability measures $\nu$ and $t\in[0,1]$. The first inequality follows from the scalar martingale. The second uses continuity on the compact space of measures and strict positivity for each $\nu$, since $H$ has full support and $\Phi_\nu(0,\cdot)$ is nonconstant. Thus $q_i\ge\delta$, $r'_i\ge\delta s_i$, and only $o(n)$ rows have $s_i<1/2$. On the remaining rows the summand in the first sum controls $(q_i-r'_i)^2$ by a fixed positive multiple, by compactness and the positive quadratic coefficient at equality.
+
+Minimality of $\mu$, \eqref{e:comparison} and \eqref{e:jensen} now give
+\begin{equation}\label{e:equal}
+ \E\pn{q-r}^2\to0,\qquad
+ \frac1n\sum_i\big(\cP(\widetilde\nu_i)-\cP(\mu)\big)\to0 .
+\end{equation}
+By uniqueness of the Parisi minimizer (strict convexity at every fixed field in \cite{ac} also gives strict convexity after averaging) and continuity on the compact space of probability measures, $\widetilde\nu_i$ converges to $\mu$ in probability at a uniform site. Since $\E\pn{z-r}^2\to0$, the same holds for $\nu_i$. Repeating the subsequence argument for any bounded continuous test of a finite array now gives \eqref{e:rpc}.
+
+Finally $\E\pn{R^{12}-S R^{12}}^2\to0$ follows from \eqref{e:fp} and \eqref{e:equal}. Expanding the edge differences and using $s_i\le1$ proves \eqref{e:sync}. Iteration using $\|S\|_{\rm op}\le1$ proves \eqref{e:walk} by \eqref{e:mom}. This completes the proof of Theorem~\ref{t:main}.
+\section{Spatial averages}
+
+\begin{corollary}\label{c:proj}
+Let $P=P_n$ be deterministic, nonnegative, with row and column sums at most one and $\tr(P^\top P)=o(n)$. Then
+\begin{equation}\label{e:P}
+ \E\pn{P(X^{12}-R^{12})}^2\to0 .
+\end{equation}
+In particular the upper limit of the variance of the global site overlap is at most $\operatorname{Var}_{\mu}(t)$ on every graph sequence under the assumptions of Theorem~\ref{t:main}. For graphs with $S\one=\one$ and spectral gap bounded below, meaning the largest eigenvalue of $S$ on $\one^\perp$ stays below $1-\delta$ for some $\delta>0$, the global overlap array converges to $\mathcal R_\mu$, including on the complete graph.
+\end{corollary}
+\begin{proof}
+Use \eqref{e:q} with $F=P^\top P(X^{12}-q)/2$. This is a test by the same argument as for \eqref{e:extra}, now using $\tr(P^\top P S)\le\tr(P^\top P)$ and $\tr((P^\top P)^2)\le\tr(P^\top P)$. Thus $\E\pn{P(X^{12}-q)}^2\to0$. Apply \eqref{e:equal}, \eqref{e:scalars} and the contraction bound for $P$. For the variance take $P=\one\one^\top/n$ and use Jensen's inequality and \eqref{e:rpc}. Under the spectral gap hypothesis the left side of \eqref{e:sync} is at least $2\delta\,\E\pn{R^{12}-P R^{12}}^2$. Use this for each replica pair, then \eqref{e:P} and \eqref{e:rpc}.
+\end{proof}
+
+Suppose $S$ is the simple random walk on a nearest-neighbor torus $(\mathbb Z/L\mathbb Z)^d$, $d\to\infty$, $L\ge3$. Let
+\[
+ \eta_{d,L}=\E(R_0^{12}-R_{e_1}^{12})^2.
+\]
+By symmetry this is exactly the left side of \eqref{e:sync}. Let $A$ be any deterministic nonempty set, $a$ any base site, and $\ell$ the maximum graph distance from $a$ to $A$. Whenever $|A|\to\infty$ and $\ell^2\eta_{d,L}\to0$,
+\begin{equation}\label{e:block}
+ \E\left(\frac1{|A|}\sum_{i\in A}X_i^{12}-R_a^{12}\right)^2\longrightarrow0 .
+\end{equation}
+Indeed the translation averaging operator associated with $A-a$ satisfies the hypotheses of Corollary~\ref{c:proj} with normalized squared Hilbert--Schmidt norm $1/|A|$. Translate \eqref{e:P} to the given base point by symmetry. For the remaining term follow a shortest path from $a$ to each point and use the triangle inequality in $L^2$. This gives the asserted bound. In particular there are deterministic radii tending to infinity, uniform in $L$, within which every growing sample set has the full cascade overlap law. To see uniformity note that $\sup_{L\ge3}\eta_{d,L}\to0$ by Theorem~\ref{t:main} applied to arbitrary sequences. This includes balls of fixed positive radius as their size grows with the dimension. We obtain no explicit rate for the radius or a global overlap law on arbitrary tori.
+
+\begin{thebibliography}{99}
+\bibitem{activation} EA project. A cavity lower bound by random activation of sites. \texttt{EA\_activation\_v2.tex}.
+\bibitem{probe} EA project. Products of finitely many spin systems at correlated disorder and the law of the magnetization after bond noise. \texttt{EA\_conditional\_pair.tex}.
+\bibitem{edge} EA project. The susceptibility on an edge at identical disorder. \texttt{EA\_edge\_kernel.tex}.
+\bibitem{law} EA project. Local replica identities, thermal fields and cavity fields on graphs of high degree. \texttt{EA\_local\_law.tex}.
+\bibitem{ac} A. Auffinger and W.-K. Chen. The Parisi formula has a unique minimizer. \href{https://arxiv.org/abs/1402.5132}{arXiv:1402.5132}.
+\bibitem{ultra} D. Panchenko. The Parisi ultrametricity conjecture. \href{https://arxiv.org/abs/1112.1003}{arXiv:1112.1003}.
+\bibitem{multi} D. Panchenko. The free energy in a multi-species Sherrington--Kirkpatrick model. \href{https://arxiv.org/abs/1310.6679}{arXiv:1310.6679}.
+\bibitem{mixed} D. Panchenko. The Parisi formula for mixed $p$-spin models. \href{https://arxiv.org/abs/1112.4409}{arXiv:1112.4409}.
+\end{thebibliography}
+\end{document}

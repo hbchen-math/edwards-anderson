@@ -1,0 +1,204 @@
+\documentclass[11pt]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,microtype}
+\usepackage[a4paper,margin=1.02in]{geometry}
+\usepackage[colorlinks=true,allcolors=blue]{hyperref}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{proposition}[theorem]{Proposition}
+\numberwithin{equation}{section}
+\newcommand{\E}{\mathbb E}
+\newcommand{\PP}{\mathbb P}
+\newcommand{\R}{\mathbb R}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\one}{\mathbf 1}
+\newcommand{\eps}{\varepsilon}
+\setlength{\emergencystretch}{1.5em}
+\newcommand{\Var}{\operatorname{Var}}
+\title{What finitely many pinned spins can change on a prescribed network\\
+\large Sparse sector interfaces and small-gap critical classes}
+\author{EA project research note}
+\date{December 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+Prescribe a bounded number of sites in a free Gaussian square. On every deterministic connected set of $n$ edges the expected fraction of optimizing bond products which depend on the prescribed spins tends to zero. In particular the actual interface between the best words of two probe sectors occupies a vanishing fraction of every such prescribed route. The result is uniform over all sites of the pins and all route geometries, including the rim. We first extend noise stability to constrained optimizers. This gives a bound on the second moment of the sizes of tied critical classes in an arbitrarily small flexibility band. Applying a Gaussian divergence estimate from the project yields the interface assertion. We also obtain stability of signed sector gaps under diffuse perturbations of bounded total deficit.
+\end{abstract}
+
+\section{Pinned sectors}
+
+Let $J$ be independent standard Gaussian disorder on the bonds of a free nearest-neighbor square. For a deterministic set $P$ of at most $k$ sites and a word $\tau$ on $P$, maximize $\sum_{e=ij}J_e\sigma_i\sigma_j$ subject to $\sigma|_P=\tau$. Write $M_\tau$ for the maximum and $u^\tau$ for its unique optimizing bond word outside a null set. Opposite prescribed words give the same bond field. The case of no pins is allowed. Let $A$ be a deterministic connected set of $n$ edges. We take $n\to\infty$ with $k$ fixed.
+
+\begin{theorem}\label{t:main}
+Uniformly in the containing square, $A$ and the pin locations,
+\begin{equation}\label{e:interface}
+       \frac1n \E\#\{e\in A:\text{the values }u^\tau_e
+                    \text{ are not all equal over }\tau\}
+                 \longrightarrow0 .
+\end{equation}
+\end{theorem}
+
+Both the network and the locations of the pins are chosen before the couplings. The optimizing pin word may be selected after observing the disorder. The conclusion thus includes the difference of a constrained optimizer from the unrestricted one. For $P=\{x,y\}$ it applies to the actual interface of the two optimal probe sectors, for each choice of $x,y$.
+
+Call a bond variable if its sign is not forced by the pins. Fix a sector $\tau$. For each variable $e$, let $C^\tau_e$ be the cut where the two constrained optimizers with opposite signs at $e$ differ, and let $H^\tau_e$ be half their absolute score difference. Partition variable edges by equality of their full cuts $C^\tau_e$. Denote these classes by $B$ and write $H^\tau_B$ for their common half gap. Indeed the half gap is the cost of the cut in the optimizing gauge, with either sign fixed at the pins as prescribed.
+
+\begin{theorem}\label{t:classes}
+Uniformly as above and over $\tau$,
+\begin{equation}\label{e:classes}
+       \sup_{a>0}\frac1{n^2\min(a,1)}
+       \E\sum_B |B\cap A|^2\one_{\{H^\tau_B\le a\}}
+                         \longrightarrow0 .
+\end{equation}
+\end{theorem}
+
+\section{A local comparison in the presence of pins}
+
+Start from a parent Gaussian disorder $G$. Use any fixed number of copies formed by independent-coordinate Gaussian rotations with deterministic correlations $\rho_e\in[0,1]$ and bounded sums $\sum_e(1-\rho_e)$. The entire tuple of innovation arrays is independent of the parent. Each copy may have its own profile and its own deterministic pin constraints on at most $k$ sites.
+
+\begin{lemma}\label{l:area}
+At an independent uniform site of any growing square window the optimizing bond fields of all copies agree on every fixed neighborhood with probability tending to one.
+\end{lemma}
+\begin{proof}
+Compare one copy to the unrestricted parent. Its optimizer has bounded expected loss in the copy's own disorder since flipping at most $k$ prescribed spins realizes the constraints, at cost bounded by twice the sum of their incident magnitudes. Gaussian regression adds at most $\sqrt{2/\pi}\sum_e(1-\rho_e)$ to the expected loss evaluated in the parent. Local disorders agree in the limit by the bounded total expected squared discrepancy. The pins miss every fixed neighborhood of the independent root with probability tending to one.
+
+Use the proof of the local principle in \cite[Section 2]{remote}. We specify why its condition on the limiting state holds even though a constrained optimizer need not be an ordinary optimizer at the perturbed disorder. The joint rooted limit of the common disorder and the constrained field is stationary, by uniform rooting and vanishing relative boundary. It is a ground-state law since every fixed finite spin flip misses the pins eventually in a coupled subsequence, or equivalently violates the limiting inequality with probability zero. By \cite[Appendix A]{transfer}, its conditional law given the full disorder is the same finite kernel as for the unrestricted parent. In particular it is supported on the required atoms. This is the only use of the second field's origin in the proof of \cite[Lemma 2.1]{remote} beyond its tight nonnegative loss.
+
+For clarity, the finite shifts in that proof act solely on the unrestricted parent. If the two limiting fields differ, their discrepancy has positive density. For a sufficiently small fixed rational step the density of bonds where a shift of either sign changes the support of the finite uniform parent kernel is smaller than that discrepancy density, simultaneously after any finite rational shifts. At any other bond monotonicity and the equal weights preserve the whole parent optimizer in the coupled subsequence. Choosing successive fresh bonds in the discrepancy to weaken the parent makes the tight limiting loss negative, a contradiction as in \cite{remote}. The comparison competitor stays fixed throughout. This proves the assertion for each copy.
+\end{proof}
+
+\begin{lemma}\label{l:side}
+At a uniform anchor on any growing fitting interval of a side, all copies agree on every fixed collection of bond signs at bounded distances from the anchor, with probability tending to one.
+\end{lemma}
+\begin{proof}
+We adapt the tethered-wall argument of \cite{adns}. Take a local limit at the uniform anchor, say along the bottom side. The two copies being compared have common iid couplings in the half-plane, since the total expected squared perturbations are bounded. The limit is horizontally stationary and both fields satisfy the finite-flip ground-state inequalities of the free half-plane, since the pins escape. Use dual vertices for the plaquettes and a distinct leaf below each bond of the bottom row. A finite dual path between distinct leaves is a primal cut of a finite set. Indeed it meets each primal plaquette boundary evenly and its crossing signs integrate to a spin field constant outside a finite box.
+
+Let $D$ be the disagreement of the two copies. There is no path in $D$ between distinct leaves, since its two signed sums would be opposite and both strictly positive by genericity and the ground-state inequalities. There is also no finite cycle. Every component touching a leaf must therefore continue forever, by even degrees away from the leaves. For every height $H$, the number of leaves reached along a bottom interval of length $N$ is at most the number of disagreement edges leaving through the top of the corresponding height-$H$ rectangle, plus $O(H+1)$ for the vertical sides. These leaves belong to distinct components. Divide by $N$ and take expectations, then let $N$ tend to infinity. The mean probability of a top crossing, averaged over heights from $1$ to $H$, tends to zero as $H$ grows, by Lemma~\ref{l:area}. Specifically one can transfer the thickened interval to the finite sequence at fixed $H$, tile by side-$H$ windows and take a diagonal sequence as in \cite[Lemma 2.1]{support}. The same reasoning applies to height ranges from $H$ to $2H$ to avoid the bottom row. It follows that every leaf edge is an agreement edge almost surely.
+
+We give the propagation step because the copies can be coupled. Include in the local convergence the optimizers after every finitely supported rational shift of the rooted parent, together with all single-bond switching thresholds and their constrained winning fields. We can also include the thresholds of another fixed bond with one bond sign imposed. Any prescribed finite set of such variables is tight. In a fixed neighborhood away from pins, changing a bond sign costs at most a bounded sum of incident magnitudes, by flipping an endpoint. With a second bond sign fixed one can use the endpoint not incident to it. This uses simplicity of the lattice. The thresholds are independent of their own coupling within each copy, so rational shifts leave no ties at any of these switches almost surely. For the two-bond statement with $e$ fixed, the thresholds at $g\ne e$ under the two fixed signs of $e$ are independent of the coupling at $g$. These observations allow simultaneous almost sure convergence along a subsequence. The rotation multipliers of all the fixed local coordinates tend to one. Every deterministic finite rational parent shift has a uniformly square-integrable Gaussian density ratio, so the leaf agreement remains true after all these shifts.
+
+Fix a leaf edge $e$. Its limiting thresholds in the two copies must coincide, even after each prescribed shift, since otherwise a further rational change at $e$ separates their signs. For any other fixed bond $g$, vary its coupling by small rational amounts. In each copy the threshold at $e$ is locally affine in that change. Its slope is
+\[
+                       \tfrac12(u_g^{e,-}-u_g^{e,+}),
+\]
+where $u^{e,\pm}$ are the two optimizers in that copy with the indicated bond sign fixed, retaining its pins. Indeed the two switches at $g$ in those sectors have strictly positive limiting distances from the present value. The slope formula passes from finite volume, since the parent shift multiplier tends to one. Coincidence of the two threshold functions on rational changes forces equality of slopes. A nonzero common slope would force agreement at $g$, since the two words with prescribed $e$ signs then have common $g$ signs in the respective sectors, and the actual $e$ signs agree. Consequently the cut of the two optimizers constrained at $e$ in either copy cannot meet $D$. This holds simultaneously after every finite rational shift.
+
+Suppose $D$ is nonempty. Choose an incident dual vertex at the lowest height reached by $D$. Let $P_0$ be the vertical dual segment down from that vertex to the first plaquette row, and let $e$ be the edge to the leaf immediately below. There is an edge of $D$ leaving $P_0$ at the top vertex. There exists a fixed finite path between distinct leaves entering by $e$, following $P_0$, leaving by such an edge and returning to the bottom without meeting the segment again. One can turn to a neighboring column and return along it. Its edges leaving $P_0$ are only $e$ and the chosen disagreement edge.
+
+Strengthen all agreement edges leaving $P_0$ other than $e$ by a common large integer amount in their preferred directions. The two actual optimizers stay unchanged in the finite samples eventually, since those directions agree, and the prescribed pins are unchanged. The indicated finite path is a legal cut reversing $e$ in either copy, since the pins are outside its finite flipped set. Its half cost is bounded by the sum of its coupling magnitudes, unaffected by this strengthening. Take the integer larger than that bound plus one. No cheapest reversal of $e$ can then use a strengthened edge, since its half cost before strengthening was nonnegative and each strengthening adds the integer times a multiplier tending to one. By even parity on the vertices of $P_0$, the cheapest reversal must use a second edge leaving $P_0$, hence a disagreement edge. There are only finitely many choices there, contradicting the threshold-slope conclusion in the limit. The finite choices and shifts form a countable list, so they can be used on this event. This proves the lemma.
+\end{proof}
+
+\section{Stability inside one sector}
+
+\begin{proposition}\label{p:stable}
+Within any fixed sector with at most $k$ pins, perturb only $A$ at Gaussian correlation deficit $1/n$ independently on its coordinates. The expected fraction of changed signs on $A$ tends to zero.
+\end{proposition}
+\begin{proof}
+First take deep connected sets, at minimum distance tending to infinity from the rim. Use the bounded-step ordering in \cite[Section 3]{network}. For four copies, the conclusion of \cite[Lemma 2.1]{network} holds in the present setting. We verify the inputs.
+
+At a uniform root on a growing bounded-step list the pins escape each fixed neighborhood by bounded multiplicity. Hence all local ground-state inequalities pass to the limit. The single-bond flexibilities have the same positive lower-tail control locally, by conditioning off that bond, and tight upper tails by the endpoint flip. The area estimate for thickened sections of the list follows from Lemma~\ref{l:area}. The finite parent shifts in the single-wall proof \cite[Section 3]{support} act simultaneously on all copies, preserving the fixed prescriptions. The finite competitors reversed in that proof remain subject to the same pins as their own optimizer, so the flexibility comparisons still hold. The dual weights in \cite[Section 4]{support} are taken for the \emph{unrestricted} parent, with the expected loss of each pinned optimizer bounded as in Lemma~\ref{l:area}. Each pinned word still yields a valid unsatisfied-edge set for the ordinary dual parity problem. Thus the slack estimate, tree representation and deterministic witness count are unchanged. This gives the four-draw input on fixed neighborhoods of a uniform list root.
+
+The nested-interval proof of \cite{stable} now applies as in \cite{network}. For the Hermite sampler, the pinned score is convex with sign-valued gradient. A bond of forced sign has constant gradient component, so its own Hermite tail is zero. Other signs have the same one-coordinate threshold representation. The four-draw comparison when removing a child perturbation also holds for forced signs, since changing such a coupling has no effect on the optimizer. In the threshold estimate of \cite[Section 3]{stable}, a tested coordinate $e$ of forced sign simply has $b_e(z)=v_e=0$. For variable $e$ the two constrained optima, even with the pins, give exactly the same monotonicity and Lipschitz estimate. These are the only changes required for deep connected sets.
+
+We explain the extension to the rim using ordinary conditional variances. For bond products in the sector put
+\[
+        I_{ef}=\E\Var(u^\tau_e\mid J_{-f}).
+\]
+For a set $S$ let $d_S^\tau$ denote the response in the proposition with $S$ in place of $A$. The Hermite support count in \cite[Section 3]{critical} gives
+\begin{equation}\label{e:infl}
+     (1-e^{-1})\sum_{e,f\in S} I_{ef}
+                            \le 2 |S|^2 d_S^\tau .
+\end{equation}
+Indeed the multiplier $1-(1-1/|S|)^{D_S}$ dominates $1-e^{-1}$ times the occupied fraction of $S$ at each multi-index. If $f$ is variable, with threshold $T_f$,
+\begin{equation}\label{e:one}
+   I_{ef}=\E\big[4\Phi(T_f)(1-\Phi(T_f))\one_{\{e\in C^\tau_f\}}\big].
+\end{equation}
+For forced $f$ this influence is zero, and we may use $C^\tau_f=\varnothing$ for those indices in sums. Variable thresholds are uniformly tight by flipping an unpinned endpoint. Thus for deep connected $S$,
+\begin{equation}\label{e:deep}
+               \sum_{e,f\in S}\PP(e\in C^\tau_f)=o(|S|^2),
+\end{equation}
+by restricting to thresholds in a fixed compact interval and then enlarging that interval.
+
+For a general connected $A$ and fixed depth $d$, let $A_{\rm near}$ consist of the edges within distance $d$ of a side. Under the specified perturbation on all of $A$, Lemma~\ref{l:side} shows that the expected number changed on $A_{\rm near}$ is $o(n)$. Indeed there are finitely many rows, depths and orientations, with a fitting interval of length at most $n+2$ along each side, and bounded intervals cost $O(1)$ each. By the same Hermite argument as \eqref{e:infl}, summing only over output bonds in $A_{\rm near}$,
+\[
+              \sum_{e\in A_{\rm near},\, f\in A}\PP(e\in C^\tau_f)=o(n^2).
+\]
+The reverse sum has the same bound. To see this, for the normal density $\phi$ one has
+\[
+       \E[\phi(T_f)\one_{\{e\in C^\tau_f\}}]
+            =\E[\phi(T_e)\one_{\{f\in C^\tau_e\}}]
+\]
+on variable pairs. This is the two-coordinate calculation of \cite{critical} when all four joint signs are possible. Otherwise the attainable pairs of two variable signs have a fixed relative product, since they form a coset of a subgroup of $\{\pm1\}^2$. In this case both events are certain and the thresholds have the form $t\pm J_e$ and $\pm t\pm J_f$ up to signs, with $t$ independent of the pair, giving the same equality. A forced bond contributes zero in both directions. Use tightness once again.
+
+Let $d\to\infty$ sufficiently slowly so that both sums remain $o(n^2)$. The remaining deep edges lie in a deep connected set of at most $n$ edges obtained by clipping the original vertices to the inner square at depth $d+1$, as in \cite{network}. Apply \eqref{e:deep}, or the trivial estimate if that set is of negligible size. We have shown
+\begin{equation}\label{e:sum}
+                  \sum_{e,f\in A}\PP(e\in C^\tau_f)=o(n^2).
+\end{equation}
+To finish the proposition, rotate the coordinates of $A$ through angle $\arccos(1-1/n)$. For a variable output $f$, the threshold difference $J_f-T_f$ has squared gradient in these coordinates $|C^\tau_f\cap A|$. The crossing estimate of \cite[Section 2]{critical} bounds the probability of a change by $C n^{-1/2}\E\sqrt{|C^\tau_f\cap A|}$. Average, apply Cauchy--Schwarz and use \eqref{e:sum}. Forced outputs never change.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{t:classes}]
+For each variable $f$, $H^\tau_f=|J_f-T_f|$, with $T_f,C^\tau_f$ independent of $J_f$ jointly. Class equality for $e,f$ forces $e\in C^\tau_f$. Thus
+\[
+  \E\sum_B |B\cap A|^2\one_{\{H^\tau_B\le a\}}
+        \le C\min(a,1)\sum_{e,f\in A}\PP(e\in C^\tau_f).
+\]
+Use \eqref{e:sum} and note that the last bound after division by $\min(a,1)$ is independent of $a$.
+\end{proof}
+
+\section{The actual interfaces}
+
+\begin{proof}[Proof of Theorem~\ref{t:main}]
+Take two fixed words $\tau,\tau'$ on the pins. Put
+\[
+        D=\{e:u^\tau_e\ne u^{\tau'}_e\},\qquad
+        T=(M_{\tau'}-M_\tau)/2,\qquad G_*=|T| .
+\]
+The random variable $G_*$ is uniformly tight since one can switch the pin assignment at a cost bounded by twice the incident magnitudes. For any $a,g>0$, the sector divergence estimate \cite[Theorem 1.1]{fields} gives
+\begin{equation}\label{e:field}
+  \E[|D\cap A|\one_{\{G_*\le g\}}]
+       \le Cna+Cg\left(n+
+           \frac4{a^2}\E\sum_B |B\cap A|^2\one_{\{a/2<H^\tau_B<a\}}
+                 \right)^{1/2}.
+\end{equation}
+We recall its proof to cover arbitrary fixed words. Let $\psi$ be zero below $a/2$, linear up to one at $a$, and constant one thereafter. Write $H^\tau_e=\infty$ on forced bonds and put $V_e=\one_{\{e\in A\}}u^\tau_e\psi(H^\tau_e)$. This field is Lipschitz in finite volume by the signed threshold representation. For its Gaussian divergence $\delta V=J\cdot V-\operatorname{div}V$, integration by parts gives
+\[
+  \E(\delta V)^2=\E\|V\|^2+\E\operatorname{tr}((DV)^2)
+    \le n+\frac4{a^2}\E\sum_B |B\cap A|^2\one_{\{a/2<H^\tau_B<a\}} .
+\]
+Indeed on a variable row $e$ the derivative at $f$ is
+$\one_{\{e\in A\}}\psi'(H^\tau_e)u^\tau_eu^\tau_f\one_{\{f\in C^\tau_e\}}$.
+A contribution to the trace requires mutual inclusion, which forces equality of the two cuts. Each cut is available as a candidate for reversing any variable bond it contains, and the minimum is unique by continuity. Forced rows have zero derivative. The identity extends from smooth fields by convolution.
+
+Use the clipped function $h=-\max(-1,\min(1,T/g))$, of absolute value at most one. Its gradient at ordinary points is $g^{-1}\one_{\{|T|<g\}}u^\tau_e\one_{\{e\in D\}}$ in coordinate $e$. For inequivalent prescriptions the two finite lists of feasible bond words are disjoint, so ties or $|T|=g$ have probability zero. Equivalent prescriptions give an empty interface. The identity $\E h\delta V=\E V\cdot\nabla h$, Cauchy--Schwarz and $\PP(H^\tau_e<a)\le Ca$ prove \eqref{e:field}.
+
+For each fixed $a,g$, Theorem~\ref{t:classes} makes the square-root term $o(n)$. Divide by $n$ and let $a\downarrow0$, then use tightness to let $g\to\infty$. We obtain $\E|D\cap A|=o(n)$. The number of pairs of prescriptions is bounded in terms of $k$ alone, proving the theorem.
+\end{proof}
+
+\begin{corollary}\label{c:gap}
+If the original disorder is perturbed on $A$ at deficit $z/n$ with fixed $z>0$, then for the signed gap $T$ of any two prescriptions,
+\[
+                    \E|T(J)-T(J')|^2=o(1).
+\]
+\end{corollary}
+\begin{proof}
+By the Hermite multiplier inequality $1-(1-z/n)^d\le zd/n$ and Gaussian integration by parts, the left side is at most
+\[
+           \frac{2z}{n}\E\sum_{e\in A}|\partial_e T|^2
+                         = \frac{2z}{n}\E|D\cap A|\to0 .
+\]
+\end{proof}
+
+For a probe pair $x,y$, a change of relative spin is a change of sign of this gap. The last assertion alone gives no bound on sign changes when the typical gap may itself shrink. The result on interfaces concerns a prescribed connected network. The actual minimizing interface depends on the disorder and cannot be substituted for that network. These limitations leave the half-level problem for noise on all bonds unresolved.
+
+\begin{thebibliography}{9}\raggedright
+\bibitem{remote} EA project, \emph{Screening of prescribed remote bonds in free planar Gaussian squares}, \texttt{EA\_remote\_bonds.tex}.
+\bibitem{transfer} EA project, \emph{Transfer matrices with few admissible rows in the planar Gaussian spin glass}, \texttt{EA\_transfer\_entropy.tex}.
+\bibitem{support} EA project, \emph{At most three local states under bounded total Gaussian noise}, \texttt{EA\_line\_support.tex}.
+\bibitem{stable} EA project, \emph{Stability under bounded total Gaussian noise along a prescribed line}, \texttt{EA\_line\_stability.tex}.
+\bibitem{network} EA project, \emph{Noise stability on prescribed connected sets in the planar spin glass}, \texttt{EA\_network\_stability.tex}.
+\bibitem{critical} EA project, \emph{Critical cut classes and instability on an arbitrary set of bonds}, \texttt{EA\_critical\_classes.tex}.
+\bibitem{fields} EA project, \emph{A Gaussian vector field for constrained critical cuts}, \texttt{EA\_sector\_fields\_v1.tex}.
+\bibitem{adns} L.-P. Arguin, M. Damron, C. M. Newman and D. L. Stein, \emph{Uniqueness of ground states for short-range spin glasses in the half-plane}, \href{https://arxiv.org/abs/0911.4201}{arXiv:0911.4201}.
+\end{thebibliography}
+\end{document}

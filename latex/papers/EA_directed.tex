@@ -1,0 +1,187 @@
+\documentclass[11pt]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,booktabs,microtype}
+\usepackage[a4paper,margin=1.08in]{geometry}
+\usepackage[colorlinks=true,allcolors=blue]{hyperref}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{proposition}[theorem]{Proposition}
+\newcommand{\E}{\mathbb E}
+\newcommand{\PP}{\mathbb P}
+\newcommand{\R}{\mathbb R}
+\newcommand{\Var}{\operatorname{Var}}
+\newcommand{\tr}{\operatorname{tr}}
+\newcommand{\op}{\mathrm{op}}
+\newcommand{\HS}{\mathrm{HS}}
+\newcommand{\one}{\mathbf 1}
+\newcommand{\av}[1]{\langle #1\rangle}
+\newcommand{\dd}{\,\mathrm d}
+\numberwithin{equation}{section}
+\setlength{\emergencystretch}{1em}
+\newcommand{\Cov}{\operatorname{Cov}}
+\title{Moving ordinary disorder across a change of ground state\\
+\large A one-sided transport criterion for planar disorder chaos}
+\author{EA project research notes}
+\date{December 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+A change of the disorder need not have an inverse or preserve the Gaussian law to certify the half level. Start with the ordinary disorder, allow the move to fail, and charge a penalty only where the output density exceeds one. We prove a necessary and sufficient criterion in terms of the probability of failure and this one-sided penalty. We also identify the complete family of neighborhood inequalities underlying the criterion. In a graph of reflections the penalty can be minimized by successive choices at each input. The calculation distinguishes failure to reach the other sign from crowding at the outputs.
+\end{abstract}
+
+\section{Statement}
+
+Take a free square with independent standard Gaussian bonds $J$. Choose an ordered distinct pair $x,y$ uniformly in a side-$r$ square window, independently of $J$. The maximizing bond word $u(J)$ for $\sum_{ij}J_{ij}\sigma_i\sigma_j$ determines $f=\sigma_x\sigma_y$ outside a null set. With $Z$ an independent copy of $J$, define
+\begin{equation*}
+ C(p)=\E[f(J)f((1-p)J+\sqrt{2p-p^2}\,Z)],
+ \qquad p_q=\inf\{p:C(p)\le q\},\qquad 0<q<1 .
+\end{equation*}
+Both evaluations use the same probes.
+
+Let $\Omega$ consist of the probes and $X=u(J)J$, using coordinatewise multiplication and omitting ties. The law $\nu$ of these data is the product of the uniform probe law with the Gaussian law conditioned on the cone
+\begin{equation*}
+ \mathcal C^\circ=\left\{X:\sum_{e\in D}X_e>0\text{ for every nonempty cut }D\right\}.
+\end{equation*}
+Indeed the possible winning words act by sign changes taking their respective chambers onto this cone. For $a>0$ join $\omega=(X,x,y)$ to $\omega'=(Y,x,y)$ when
+\begin{equation}\label{e:join}
+ d_-(X,Y)=\min_{D\ {\rm separating}\ x,y}\|X-G_DY\|<a ,
+\end{equation}
+where $G_D$ negates the bonds in $D$. There are no edges between different probe pairs. The relation is symmetric and open in $\Omega\times\Omega$. In the original coordinates an edge means one can choose the two winning words so the pair products are opposite and the disorders are less than $a$ apart.
+
+A proposal is a measurable probability kernel from $\Omega$ to $\Omega\cup\{\dagger\}$. It either follows an edge or reports failure $\dagger$. It starts with law $\nu$. Write $\delta$ for the probability of failure and $v$ for the density of successful outputs relative to $\nu$, without renormalizing. We require absolute continuity on success, so $\E_\nu v=1-\delta$. Define
+\begin{equation}\label{e:cost}
+ \Psi(z)=\frac{(z-1)_+^2}{z+1},\qquad
+ \mathcal J=\delta+\E_\nu\Psi(v),\qquad
+ J_r(a)=\inf\mathcal J .
+\end{equation}
+In particular, high output densities cost only linearly. No pointwise cap, inverse map or second moment of $v$ is needed.
+
+\begin{theorem}\label{t:main}
+Along any sequence of windows with $r\to\infty$,
+\begin{equation*}
+ rp_q\to0
+ \quad\Longleftrightarrow\quad
+ \text{there are proposals of radii }a_r=o(r^{-1/2})
+ \text{ with }\limsup\mathcal J_r\le q.
+\end{equation*}
+The case $q=1/2$ has no strict slack requirement. For escape of the averaged Hermite degree from every linear cutoff one can equivalently require $\mathcal J_r\to0$.
+\end{theorem}
+
+For a Borel set $E\subset\Omega$ write $N_a(E)$ for all its neighbors, an open set. For $0<t<1$ put
+\begin{equation}\label{e:shortfall}
+ D_a(t)=\sup_E\left((1-t)\nu(E)-(1+t)\nu(N_a(E))\right).
+\end{equation}
+These are nonnegative since the empty set is allowed.
+
+\begin{theorem}\label{t:duality}
+At each fixed size and radius,
+\begin{align}
+ J_r(a)&=2\int_0^1 D_a(t)\,\dd t\label{e:hall}\\
+ &=\sup_g \E_\nu(2g-g^2),\label{e:dual}
+\end{align}
+where $g$ ranges over Borel functions with $|g|\le1$ and $g(\omega)+g(\omega')\le0$ on every edge. In \eqref{e:shortfall} one may restrict to sets containing no edge.
+\end{theorem}
+
+For example uniform outputs of total mass at most one, or any outputs with $v\le1$, cost just $\delta$. The dual formulation also allows tests of geometric expansion without an explicit proposal.
+
+\section{The finite problem}
+
+We prove the two inequalities valid on all spaces first. A proposal sends all successful mass from $E$ into $N_a(E)$, so
+\begin{equation*}
+ D_a(t)\le(1-t)\delta+\E_\nu\big((1-t)v-(1+t)\big)_+ .
+\end{equation*}
+Integrating twice the right side gives $\mathcal J$. On the other hand $\{g>t\}$ is independent and its neighbors belong to $\{g<-t\}$. The layer integral of $\E_\nu(2g-g^2)$ is
+\begin{equation*}
+ 2\int_0^1\left((1-t)\nu\{g>t\}-(1+t)\nu\{g<-t\}\right)\dd t .
+\end{equation*}
+Thus the supremum in \eqref{e:dual} is bounded by \eqref{e:hall}, which is bounded by \eqref{e:cost} after taking the infimum. For any $E$, replacing it by $E\setminus N_a(E)$ loses mass $\nu(E\cap N_a(E))$ and removes at least that much mass from its neighborhood, by symmetry. This proves the last assertion.
+
+Now let the vertices form a finite set with probabilities $p_i>0$, allowing loops. Maximize $\sum_i p_i(2g_i-g_i^2)$ under $g_i+g_j\le0$ on the edges, initially with no box constraint. The maximizer exists and is unique. Clipping to $[-1,1]$ preserves the constraints and improves the value whenever a coordinate lies outside the box. The normal condition for the active half-spaces gives a symmetric nonnegative matrix $b$ supported on edges, with
+\begin{equation}\label{e:kkt}
+ \sum_j b_{ij}=p_i(1-g_i),\qquad b_{ij}>0\ \Longrightarrow\ g_j=-g_i .
+\end{equation}
+Indeed the gradient is a nonnegative linear combination of the active normals $e_i+e_j$. Otherwise a separating direction would increase the objective while preserving feasibility for sufficiently short steps. Divide the coefficients by two for the symmetric off-diagonal entries and use the full coefficient on a loop.
+
+The vertices with $g_i=1$ are precisely the isolated vertices. To see this, a neighbor of such a vertex must have value $-1$, and a vertex of value $-1$ requires positive mass in \eqref{e:kkt} from a vertex of value one, which is impossible. Conversely an isolated vertex has value one by optimality. Fail there. From all other vertices send mass $b_{ij}/(1-g_i)$ along $ij$, so the outgoing mass is $p_i$. The density at a nonisolated destination is
+\begin{equation*}
+ v_j=\frac{1-g_j}{1+g_j}.
+\end{equation*}
+At each $t\in(0,1)$ use $E=\{g>t\}$. This set contains every failure. Every successful source in $E$ sends exclusively to $\{g<-t\}$, which in turn receives all its mass from $E$. The latter set of destinations is exactly $N_a(E)$ by \eqref{e:kkt} and feasibility. It also equals $\{(1-t)v>1+t\}$. The two integral bounds just proved are therefore equalities. This proves the finite result, with one proposal attaining the best bound simultaneously at every $t$.
+
+\section{Passing to the open edge relation}
+
+Express the open relation as the union of an increasing sequence of finite unions of open rectangles, each union symmetric. This follows by using a countable base of $\Omega$ and adjoining the transposes. For each finite union take the partition generated by its sides. On positive-mass cells the relation between two cells is either empty or complete. Solve the finite problem using their masses. A proposal lifts by sampling independently under the law conditioned on its destination cell. Thus $J_r(a)$ is at most the finite optimum. The optimal functions $g_j$ for these problems are bounded in $L^2(\nu)$, where null cells can be ignored.
+
+The finite optima decrease, since any step function obtained at a later stage can be averaged on each earlier cell. The constraints for the earlier stage are preserved under this averaging, and concavity increases the objective. Pass to a weakly convergent subsequence of $g_j$, with limit $g$ satisfying $|g|\le1$. On each basic rectangle already included, the functions $g_j(\omega)+g_j(\omega')$ are nonpositive almost everywhere for all large $j$. This constraint is weakly closed because the map from one variable to the two-variable sum is bounded linear on the probability spaces. Consequently the essential suprema of $g$ on the two sides of every such rectangle of positive masses add to at most zero. Remove from each side its null exceptional set where $g$ exceeds that supremum. The countable union of all exceptions is null. Setting $g=-1$ there gives pointwise feasibility, since each nonempty open side has positive measure. Choose a Borel representative in this argument. Weak upper semicontinuity of the objective completes the reverse bound in \eqref{e:dual}. This proves Theorem~\ref{t:duality}.
+
+\section{From the hard radius to Gaussian perturbations}
+
+For clarity we give the comparison with the weighted problem from \cite{cover}. Let $B_r(A)$ be the infimum of $\E u^2$ over costs $0\le u\le2$ on the same cone and probe space satisfying
+\begin{equation*}
+ u(X,x,y)+u(Y,x,y)\ge (2-A\sqrt r\,d_-(X,Y))_+
+\end{equation*}
+at equal probes. For every fixed $A>0$, Theorem~\ref{t:duality} with $u=1-g$ gives
+\begin{equation}\label{e:sandwich}
+ B_r(A)\le 1-J_r(2/(A\sqrt r)),\qquad
+ 1-J_r(a)\le B_r(A)+2A\sqrt r\,a
+ \quad (A\sqrt r\,a\le 2).
+\end{equation}
+For the first inequality the constant requirement $u+u'\ge2$ on the open relation covers the weighted requirement. For the second, increase a weighted cost by $A\sqrt r\,a/2$ and clip at two. This is feasible for the hard requirement, and the squared increase in the sense of new square minus old square is at most $2A\sqrt r\,a$.
+
+The criterion of \cite[Theorem 3.1]{cover} is $rp_q\to0$ if and only if $\liminf_r B_r(A)\ge1-q$ for each fixed $A>0$. It follows by identifying $B_r(A)$ with the best squared approximation error to $f$ by functions with Lipschitz constant $A\sqrt r$ for each pair, and comparing with Ornstein--Uhlenbeck smoothing. The strict gap in its converse uses the lower bound $|x-y|_1$ on each nonzero Hermite degree and the uniform probes. The first inequality of \eqref{e:sandwich} and a diagonal choice $A_r\to\infty$ give necessity in Theorem~\ref{t:main}, taking proposals within $1/r$ of the infimum. The second proves sufficiency at each fixed $A$. Applying the same argument at every level $q>0$ gives the final statement.
+
+\section{Computable bounds on a graph of reversing moves}
+
+Suppose that a finite family of involutions $T_i$ on measurable domains $U_i$ preserves $\nu$ on its respective domains, and all their edges satisfy \eqref{e:join}. Define
+\begin{equation*}
+ M(\omega)=\sum_i\one_{U_i}(\omega),\qquad
+ v(\omega)=\sum_{i:\omega\in U_i}\frac1{M(T_i\omega)} .
+\end{equation*}
+Choosing uniformly among the $M$ moves proves
+\begin{equation}\label{e:row}
+ J_r(a)\le \PP(M=0)+\E_\nu\Psi(v).
+\end{equation}
+Indeed invariance gives the displayed output density. This estimate can be checked from the degrees of a vertex and its immediate neighbors.
+
+A different bound uses symmetric weights
+\begin{equation*}
+ h_i(\omega)=\frac{2}{M(\omega)+M(T_i\omega)}
+ \quad\text{on }U_i,\qquad
+ h=\sum_i\one_{U_i}h_i,\qquad H=\E_\nu h .
+\end{equation*}
+We have
+\begin{equation}\label{e:harm}
+ 1-J_r(a)\ge\frac{H^2}{\E_\nu h^2}\ge H
+   =\PP(M>0)-\frac12\E_\nu\sum_{i:\omega\in U_i}
+        \frac{(M-M\circ T_i)^2}{M(M\circ T_i)(M+M\circ T_i)},
+\end{equation}
+with ratio zero when $H=0$. For every feasible $g$ the edge inequality gives $\E_\nu[(1-g)h]\ge H$ by invariance. Cauchy--Schwarz gives the first inequality. Another Cauchy--Schwarz gives $h^2\le M\sum_i\one_{U_i}h_i^2$. Averaging over the two ends of each edge replaces $M$ on the right by $(M+M\circ T_i)/2$, so $\E h^2\le H$. For the identity, integrate the edgewise difference between $(1/M+1/(M\circ T_i))/2$ and $h_i$.
+
+Thus it would suffice to prove, on a shrinking sequence of radii, that the sum of the isolation probability and the last nonnegative loss in \eqref{e:harm} has upper limit at most one half. The dependency on degree differences matters. A large second moment of $M$ is harmless if degrees agree across each edge.
+
+\section{Improving a directed proposal}
+
+We give a finite-depth procedure for a given finite family of involutions. Let $N$ be its cardinality. At each input use nonnegative weights $p_i$ supported on $U_i$ whose sum is $\one_{\{M>0\}}$. The density is $v=\sum_i p_i\circ T_i$, using zero outside $U_i$. Begin, for example, with uniform weights. At step $j=0,1,\ldots$ compute the current density $v_j$, then for each nonisolated input choose the move of least $\Psi'(v_j(T_i\omega))$, breaking ties by least index. Let $b^j$ be the corresponding deterministic weights and update by
+\begin{equation*}
+ p^{j+1}=(1-\lambda_j)p^j+\lambda_j b^j,
+ \qquad \lambda_j=2/(j+2).
+\end{equation*}
+Let $A_j=\E\Psi(v_j)$ and $A_*$ be the infimum over the allowed weights. Then
+\begin{equation}\label{e:fw}
+ A_j-A_*\le \frac{2N^2}{j+2}.
+\end{equation}
+In fact $\Psi$ has derivative zero up to one and $1-4/(v+1)^2$ above one, with Lipschitz constant one. For any candidate $p$, invariance gives
+\begin{equation*}
+ \int \Psi'(v_j) v(p)\,\dd\nu
+ =\int\sum_{i:\omega\in U_i}p_i(\omega)\Psi'(v_j(T_i\omega))\,\dd\nu .
+\end{equation*}
+Our choice minimizes this linear functional. By convexity its change from $p^j$ to $b^j$ is at most $A_*-A_j$. The quadratic remainder for the actual update is at most $\lambda_j^2 N^2/2$, using that every density lies in $[0,N]$. Induction proves \eqref{e:fw}, starting with $A_0\le1$ and assuming $N\ge1$. One can replace $N^2$ in the recurrence by $\E M^2$, since the pointwise upper bound on every density is $M$. The first step removes the initial error.
+
+One possible family is the set of normal reflections indexed by separating cuts in \cite[Section 3]{facet}. Tests of these moves are given separately. The unrestricted criterion of Theorem~\ref{t:main} does not require the existence of an adequate fixed family. None of the bounds above yet controls the limiting cost of a proposal on ordinary growing squares.
+
+\begin{thebibliography}{9}
+\bibitem{cover} EA project. A common set of disorder samples under persistence. \texttt{EA\_obstruction.tex}.
+\bibitem{facet} EA project. Coupling across facets of Gaussian ground states. \texttt{EA\_facet\_coupling\_v3.tex}.
+\end{thebibliography}
+\end{document}

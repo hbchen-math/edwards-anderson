@@ -1,0 +1,229 @@
+\documentclass[11pt]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,microtype}
+\usepackage[a4paper,margin=1.08in]{geometry}
+\usepackage[colorlinks=true,allcolors=blue]{hyperref}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newcommand{\E}{\mathbb E}
+\newcommand{\PP}{\mathbb P}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\dd}{\,\mathrm d}
+\numberwithin{equation}{section}
+\setlength{\emergencystretch}{1em}
+\title{From centered gradients to macroscopic overlap agreement\\
+\large Poisson jumps on rectangular tori}
+\author{EA project research notes}
+\date{19 December 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+We use a first moment bound for the Euclidean norm of centered differences to compare two prescribed translates of a bounded stationary field. Separate reflections reduce the displacement multiplier to the symbol of a product walk. Summation by parts for independent Poisson counts gives a dimension-free bound on the gradient of its semigroup. A second moment at half the step length removes the high frequencies at which the centered difference may vanish. With the centered gradient and rare profile estimates of the companion notes, the argument gives the complete-graph overlap law on rectangular tori of maximum side length at most $d^{3/2-\eps}$ for every fixed $\eps>0$ in the stated positive field variance regime. On equal-sided tori the estimate also allows Euclidean windows of diameter $d^{2-\eps}$. For diffuse weights a separate averaged condition dispenses with a fixed diameter bound.
+\end{abstract}
+
+\section{A displacement inequality}
+Write $V=\prod_{i=1}^d\mathbb Z/L_i\mathbb Z$ with $L_i\ge3$.
+For a subset $I$ of axes and positive integer steps $h_i$, put
+\[
+ D_{i,h_i} f(x)=f(x+h_i e_i)-f(x-h_i e_i),\qquad
+ |D_h f(x)|=\left(\sum_{i\in I}|D_{i,h_i} f(x)|^2\right)^{1/2}.
+\]
+Steps are reduced modulo the corresponding side lengths only when evaluating $f$.
+
+\begin{lemma}\label{l:disp}
+Suppose $f\colon V\to[-1,1]$ is a random field with law invariant under translations and under each coordinate reflection in $I$. Let $h_i$ be even and $n_i$ be integers. For $u=\sum_{i\in I} n_i h_i e_i$ one has, with a numerical constant,
+\begin{equation}\label{e:disp}
+ \E|f(x+u)-f(x)|^2\le
+ C\E|D_{h/2}f(x)|^2+
+ C\E\left(\sum_{i\in I} n_i^2 |D_{i,h_i}f(x)|^2\right)^{1/2}.
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+Discard indices with $n_i=0$. Take Fourier coefficients with normalized counting measure and let $w_\theta=\E|\widehat f(\theta)|^2$, for characters $e^{\mathrm i\theta\cdot x}$. For each frequency write
+\[
+ a_i=h_i\theta_i,\qquad
+ L=\sum_i n_i^2(1-\cos a_i),\qquad
+ J=\sum_i n_i^2\sin^2 a_i .
+\]
+Translation invariance, Parseval and averaging the displacement over independent changes of sign give
+\[
+ \E|f(x+u)-f(x)|^2
+   =2\sum_\theta w_\theta\left(1-\prod_i\cos(n_i a_i)\right).
+\]
+The parentheses are at most $\min(2,L)$, by telescoping the product and using $1-\cos(na)\le n^2(1-\cos a)$. If some $\cos a_i<0$, they are bounded by $2\sum_i(1-\cos a_i)$. Since
+\[
+ \E|D_{h/2}f(x)|^2=2\sum_\theta w_\theta\sum_i(1-\cos a_i),
+\]
+the first term of \eqref{e:disp} bounds the contribution of those frequencies. On the remaining ones $J\ge L$, so
+\[
+ \min(2,L)\le C(1-e^{-L})\le C\int_0^1 J e^{-tL}\dd t .
+\]
+The last integrand is nonnegative at every frequency. It suffices to sum it over the entire spectrum.
+
+Let $P_t$ have multiplier $e^{-tL}$. For $t>0$, take independent Poisson variables $N_i^\pm$ of means $tn_i^2/2$, put $Y_i=N_i^+-N_i^-$ and $Z=\sum_i h_i Y_i e_i$. Their characteristic functions show $P_t f(x)=\E_Y f(x+Z)$ for each realization of $f$. Shifting the summation index in each Poisson mass function gives
+\[
+ \E_Y[Y_i f(x+Z)]=\tfrac12 tn_i^2 D_{i,h_i}P_t f(x).
+\]
+The variables $Y_i/(|n_i|\sqrt t)$ are orthonormal. Bessel's inequality applied to $f(x+Z)$ gives
+\[
+ \sum_i n_i^2|D_{i,h_i}P_t f(x)|^2\le 4/t .
+\]
+Consequently, by Parseval and Cauchy--Schwarz,
+\begin{align*}
+ 4\sum_\theta w_\theta J e^{-tL}
+ &=\E\sum_i n_i^2 D_{i,h_i} f(x)\,D_{i,h_i}P_t f(x)\\
+ &\le 2t^{-1/2}\E\left(\sum_i n_i^2 |D_{i,h_i}f(x)|^2\right)^{1/2}.
+\end{align*}
+Integrating from zero to one proves the claim.
+\end{proof}
+
+In particular a common bound $|n_i|\le n$ costs a factor $n$ times the first moment of $|D_h f(x)|$. The half-step term is independent of $n$. The estimate requires neither independence between coordinates of the field nor any arithmetic restriction on the side lengths.
+
+\section{Application to the positive-variance model}
+On $V$ let the independent nearest-neighbor couplings have law $N(0,\beta^2/(2d))$ and the independent site fields law $N(h,v)$ in the Ising exponent. Take $\beta,v>0$ and $|h|\le4\sqrt v/3$, or any further mean covered by all the inputs below. Sample replicas independently from the Gibbs law in common disorder and average over disorder and replicas in $\E$. Use the notation
+\[
+ X_y^{ab}=\sigma_y^a\sigma_y^b,\qquad
+ R_x^{ab}=\frac1{2d}\sum_{y\sim x}X_y^{ab}.
+\]
+Write $\rho(x,z)$ for the maximum over coordinates of the circular distance. Let $\mu$ be the SK Parisi law for these parameters and $a_*=\min\operatorname{supp}\mu$.
+
+\begin{theorem}\label{t:main}
+Under the local, projected and centered gradient estimates of \cite{rect,poly,rare,grad}, for every fixed $\eps>0$,
+\begin{equation}\label{e:main}
+ \sup_{\rho(x,z)\le d^{3/2-\eps}}\E|R_x^{12}-R_z^{12}|^2=o(1)
+\end{equation}
+uniformly over rectangular tori. On deterministic windows of $\rho$-diameter at most $d^{3/2-\eps}$, for any deterministic probability weights $\pi$ supported there with $\sum_x\pi_x^2=o(1)$, the overlap array $(\sum_x\pi_x X_x^{ab})_{a,b}$ converges in finite-dimensional distribution to the SK cascade. This includes the volume overlap if all sides are $O(d^{3/2-\eps})$. The same comparison applies jointly with the replicated spins, site fields and incident interaction fields at any fixed number of distinct prescribed sites in the window, using the prescribed-site insertion result of \cite{rect}.
+\end{theorem}
+
+\begin{proof}
+It suffices to consider $0<\eps<1/2$.
+Partition the coordinates into two sets of sizes differing by at most one. Work first on displacements along just one such set, called active. Put $k=\lfloor d/\log^4 d\rfloor$ and $0<\delta<\eps/4$. Fix a smooth function $\psi$ as in \cite{rare}, bounded in absolute value by one, $1$-Lipschitz and nondecreasing, zero up to a fixed $e>a_*$ and strictly increasing from $e$ to $1$. If $a_*=1$, \eqref{e:main} already follows from boundedness and the one-point limit.
+
+Use the projected field $P$ of \cite{poly} with the parameters chosen as in \cite{grad}, and put $f(x)=\psi(P^{12}_x)$. We spell out the inputs.
+\begin{enumerate}
+\item Its law is stationary and separately reflection invariant on the active axes. Uniformly in $x$, $\E|P^{12}_x-R_x^{12}|^2=o(1)$.
+\item For active displacements of graph length at most $k$, the second norm of $f(x)-f(z)$ is $O(d^{-1/2+\delta})$, by the short comparison used in \cite[Section 3]{rare}. The exponent in that comparison can be taken smaller than $\delta$.
+\item There is a fixed integer $N\ge0$ such that, on any subset of active axes and for any $1\le h_i\le k/8$ divisible by $2^N$, the bounds of \cite{grad,rare} give
+\[
+ \E|D_h f(x)|\le d^{-1/2+\delta},\qquad
+ \E|D_h f(x)|^2\le d^{-1/2+\delta}.
+\]
+The second bound also follows from the first and the short comparison, by choosing both exponents smaller than $\delta/3$. Indeed $|D_h f(x)|\le d^{\delta/3}$ outside an event of arbitrarily small inverse polynomial probability by the pointwise short comparison and a union bound. Throughout, the same projected field works uniformly for all the step lists.
+\end{enumerate}
+The same argument works using the positive semidefinite approximation to $P$ in all three inputs.
+
+Take $b=2^{N+1}$ and $H=b\lfloor k/(8b)\rfloor$. Write $u_i$ for signed shortest representatives of the required displacement on the active axes and $U=\max_i|u_i|$. Set $n=\max(1,\lceil U/H\rceil)$. For each axis make the integer division
+\[
+ |u_i|=n h_i+b r_i+q_i,\qquad
+ h_i=b\lfloor |u_i|/(bn)\rfloor,\qquad 0\le r_i<n,\quad 0\le q_i<b .
+\]
+Thus $h_i\le H$. In translating first by the signed $n h_i$ simultaneously, omit zero steps and use Lemma~\ref{l:disp}. Both $h_i$ and $h_i/2$ are admissible in the third input. The same lemma applies to the next displacement, the signed $b r_i$, using step $b$ and signed multipliers of absolute value below $n$. Each squared increment therefore has expectation at most
+\[
+ C(1+n)d^{-1/2+\delta}
+ \le C_\delta(1+U/k)d^{-1/2+\delta}=o(1)
+\]
+uniformly for $U\le d^{3/2-\eps}$. Finally the signed $q_i$ have total graph length at most $bd$. Split this last displacement into at most $1+bd/k$ moves of length at most $k$. By the second input their combined cost in second norm is $O((1+bd/k)d^{-1/2+\delta})=o(1)$. The triangle inequality gives agreement for $f$.
+
+The first input transfers this conclusion to $\psi(R_x^{12})$. Choose admissible smooth functions converging uniformly on $[-1,1]$ to $(y-a_*)_+/3$, by sending $e\downarrow a_*$ and smoothing the turn of the derivative from zero to $1/3$ on a shrinking interval just above $e$. The ordinary local law used in \cite{rect} gives $\E(a_*-R_x^{12})_+^2=o(1)$ uniformly, since $\mu$ is supported on $[a_*,1]$. This removes the clipping, using the comparison at each fixed $\psi$ before sending the approximation error to zero. The two active groups now give \eqref{e:main} by the triangle inequality.
+
+For the weighted conclusion use the diffuse averaging estimate recalled in \cite{rect},
+\[
+ \E\left|\sum_y\pi_y(X_y^{12}-R_y^{12})\right|^2=o(1).
+\]
+Jensen's inequality and \eqref{e:main} then replace the weighted overlap by $R_x^{12}$ at any chosen root in the window in second norm. Apply the local array theorem to each fixed number of replicas. For the additional prescribed sites, the insertion proof in \cite[Section 4]{rect} needs agreement at these roots and their bounded displacements. This follows from \eqref{e:main} with $\eps$ replaced by $\eps/2$. The same reduction in the exponent absorbs any fixed constant in the volume assertion.
+\end{proof}
+
+\section{A larger Euclidean window for equal sides}
+Group together axes of the same side length, and denote the resulting classes by $\mathcal C$. For a signed shortest representative $u$ of $z-x$ define
+\[
+ \rho_2(x,z)=\max_{C\in\mathcal C}
+        \left(\frac1{|C|}\sum_{i\in C}u_i^2\right)^{1/2}.
+\]
+
+\begin{corollary}\label{c:rms}
+In Theorem~\ref{t:main} one can replace $\rho$ by $\rho_2$ throughout. In particular on an equal-sided torus one can take a deterministic window of Euclidean diameter at most $d^{2-\eps}$ in the circular coordinate distances, with no upper bound on the common side.
+\end{corollary}
+
+\begin{proof}
+Split each class $C$ as evenly as possible between two groups of axes, balancing odd leftovers so that the total sizes differ by at most one. In either active group, each nonempty portion $C'$ of a class has size at least $|C|/3$. Therefore its root mean square displacement is at most $\sqrt3\,\rho_2(x,z)$.
+
+We may suppose the clipped projected field $f$ in the proof of Theorem~\ref{t:main} has a law invariant under permutations within each $C'$. To see this without any restriction on the implementation of the local projection, take an independent uniform permutation $\pi$ within these classes and use $f(\pi x)$ in place of $f(x)$, with $R_{\pi x}^{12}$ in place of $R_x^{12}$. The estimates used there hold conditionally on every permutation by their uniformity over deterministic lists. Reflection and translation invariance persist, and the permuted $R$ has precisely its original joint law.
+
+For a common even step $H=b\lfloor k/(8b)\rfloor$ as in that proof, write $D_i=D_{i,H}f(x)$ on the entire active group. For any deterministic integers $n_i$, Jensen's inequality averaging over further permutations gives
+\begin{align*}
+ \E\left(\sum_i n_i^2 D_i^2\right)^{1/2}
+ &\le \E\left(\sum_{C'}
+        \frac{\sum_{j\in C'}n_j^2}{|C'|}\sum_{i\in C'}D_i^2
+          \right)^{1/2}\\
+ &\le \max_{C'}\left(\frac{\sum_{j\in C'}n_j^2}{|C'|}\right)^{1/2}
+       \E\left(\sum_iD_i^2\right)^{1/2}.
+\end{align*}
+The vector of differences has the required permutation symmetry about $x$ by stationarity.
+
+Take $n_i$ to be $u_i/H$ rounded toward zero. Lemma~\ref{l:disp} bounds the squared displacement cost for the simultaneous moves $n_iH$ by $C(1+\rho_2(x,z)/H)d^{-1/2+\delta}$. The residual displacements have maximum below $H$ on this group. The preceding proof already bounds their cost by $o(1)$, using one step divisible by $b$ and a bounded remainder on each axis. This proves the claim after combining groups and removing clipping as before.
+\end{proof}
+
+\section{Diffuse weights without a diameter bound}
+A class average can also be used for a pair of random sites, with a distribution independent of the spin system. Let $\lambda$ be a deterministic probability on $V^2$. For the class partition above put
+\[
+ M(\lambda)=
+ \sup_{\substack{p_C\ge0\\ \sum_C p_C=1}}
+    \E_{(x,z)\sim\lambda}
+       \left(\sum_{C\in\mathcal C}
+          \frac{p_C}{|C|}\sum_{i\in C}u_i(x,z)^2\right)^{1/2}.
+\]
+Here $u_i(x,z)$ is the circular distance on coordinate $i$. This is at most
+\[
+ \max_{C\in\mathcal C}
+ \left(\frac1{|C|}\sum_{i\in C}
+       \E_{(x,z)\sim\lambda} u_i(x,z)^2\right)^{1/2}
+\]
+by Jensen's inequality.
+
+\begin{corollary}\label{c:weighted}
+Under the assumptions of Theorem~\ref{t:main}, if $M(\lambda)\le d^{3/2-\eps}$ for a fixed $\eps>0$, then
+\[
+ \sum_{x,z}\lambda(x,z)\E |R_x^{12}-R_z^{12}|^2=o(1).
+\]
+In particular for deterministic probability weights $\pi$ with $\sum_x\pi_x^2=o(1)$, the same overlap array conclusion holds whenever $M(\pi\otimes\pi)\le d^{3/2-\eps}$.
+\end{corollary}
+
+\begin{proof}
+Use the proof of Corollary~\ref{c:rms} through the first Jensen inequality. For each fixed pair of sites we can evaluate $D_i$ at the origin by stationarity. Thus the vector of these differences may be taken independent of $(x,z)$ in the bound. Write $D=(\sum_i D_i^2)^{1/2}$. If $D>0$, take $p_C=\sum_{i\in C'}D_i^2/D^2$, using zero for classes absent from the active group. The first Jensen bound there, averaged in $\lambda$ and using $|C'|\ge |C|/3$ and $|n_i|\le u_i(x,z)/H$, is bounded by
+\[
+ \frac{\sqrt3}{H}M(\lambda)\E D .
+\]
+The integrand at $D=0$ is zero. This gives $o(1)$ as before. The remaining displacements and all projection errors are controlled uniformly. For the overlap assertion, choose an independent root of law $\pi$. Jensen's inequality and the first assertion with $\lambda=\pi\otimes\pi$ replace the weighted neighborhood overlap by that at this root in second norm. The local law at the independent root is the ordinary one by translation invariance, and the diffuse averaging estimate applies as before.
+\end{proof}
+
+For example, suppose all side lengths exceed $3d^{2-\eps}$, possibly all distinct, with $0<\eps<1/2$. Give weight $1/d$ to each point $\lfloor d^{2-\eps}\rfloor e_i$. The mean squared displacement in each coordinate for two independent draws is at most $2d^{3-2\eps}$. Thus the weighted overlap has the complete-graph limit by Corollary~\ref{c:weighted}, using $\eps/2$ there. When the sides are all distinct the support need not lie in any of the windows of Corollary~\ref{c:rms}.
+
+\section{What the gradient bounds alone permit}
+
+The two power scales above are sharp for the scalar estimates used in the displacement argument. This observation concerns the abstract stationary field problem only. It makes no prediction of a phase boundary in the spin system.
+
+Let $s_d$ be either $1$ or $d$, and give all axes the same even length
+\[
+ L=2\left\lceil d^{3/2}\sqrt{s_d}/2\right\rceil .
+\]
+Take a uniformly random set $J$ of $s_d$ axes, independent fair signs $\epsilon_j$ and an independent phase $\Phi$ uniform on $[0,2\pi]$. Set
+\[
+ f(x)=\tfrac12+\tfrac12\cos\left(\Phi+
+       \frac{2\pi}{L}\sum_{j\in J}\epsilon_j x_j\right).
+\]
+This field is stationary and invariant under coordinate permutations and separate reflections. Every displacement of graph length at most $k$ changes it by at most $\pi k/L$. For every list of lengths up to $k/8$, deterministically,
+\[
+ |D_h f(x)|\le 2\pi\sqrt{s_d}\, k/L\le 2\pi d^{-1/2}/\log^4 d .
+\]
+Thus it satisfies the short and gradient bounds used above. For $s_d=1$ translate by $L/2$ in every coordinate. For $s_d=d$ translate by $L/2$ along one fixed coordinate. In either case the phase changes by $\pi$ modulo $2\pi$ and the mean squared difference is $1/2$. The first displacement occurs on a torus of side asymptotic to $d^{3/2}$, and the second has Euclidean length asymptotic to $d^2/2$. Any further increase in the powers for the overlap problem must exploit additional information about that field.
+
+\begin{thebibliography}{9}
+\raggedright
+\bibitem{grad} EA project. \texttt{EA\_centered\_gradient.tex}.
+\bibitem{rare} EA project. \texttt{EA\_rare\_tag\_count.tex}.
+\bibitem{poly} EA project. \texttt{EA\_polynomial\_marks.tex}.
+\bibitem{rect} EA project. \texttt{EA\_rectangular\_tori.tex}.
+\end{thebibliography}
+\end{document}

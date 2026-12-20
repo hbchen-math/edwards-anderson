@@ -1,0 +1,374 @@
+\documentclass[11pt]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,booktabs,microtype}
+\usepackage[a4paper,margin=1.08in]{geometry}
+\usepackage[colorlinks=true,allcolors=blue]{hyperref}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{proposition}[theorem]{Proposition}
+\newcommand{\E}{\mathbb E}
+\newcommand{\PP}{\mathbb P}
+\newcommand{\R}{\mathbb R}
+\newcommand{\Var}{\operatorname{Var}}
+\newcommand{\tr}{\operatorname{tr}}
+\newcommand{\op}{\mathrm{op}}
+\newcommand{\HS}{\mathrm{HS}}
+\newcommand{\one}{\mathbf 1}
+\newcommand{\av}[1]{\langle #1\rangle}
+\newcommand{\dd}{\,\mathrm d}
+\numberwithin{equation}{section}
+\setlength{\emergencystretch}{1em}
+\newcommand{\Del}{\mathcal D}
+\newcommand{\spn}{\sigma^{1}\sigma^{2}}
+
+\newcommand{\sech}{\operatorname{sech}}
+\newcommand{\Cov}{\operatorname{Cov}}
+\newcommand{\al}{\mathcal A}
+\newcommand{\norm}[1]{\|#1\|_{2,n}}
+\newcommand{\pr}{\mathsf p}
+\title{Magnetization, disorder noise and neighborhood overlaps\\ at the de Almeida--Thouless line}
+\date{17 December 2026}
+\author{Research draft}
+\begin{document}
+\maketitle
+\begin{abstract}
+A Gibbs spin can be removed from a magnetization test by changing signs in the disorder. The transformed law is strongly log-concave. This gives exponential concentration for fixed-depth message passing tests even on graphs whose random operator norms diverge. We combine this observation with the companion pressure construction and an integration by parts argument. Subject to the pressure inputs detailed below, a centered Gaussian field gives the same boundary for three properties in high degree. They are neighborhood overlap concentration, stable estimation of the magnetization, and continuity under arbitrarily weak field noise. At equality the limiting noise response has a square-root singularity. We study the spectral mass escaping to infinite degree also in the broken phase.
+\end{abstract}
+
+\section{A transfer principle for Gibbs tests}
+Let $S$ be symmetric, nonnegative with zero diagonal, with row sums at most one. Set $W_{ij}=\sqrt{S_{ij}}J_{ij}$ for $i<j$ with $W$ symmetric, $H_i=\sqrt v g_i$, where the inputs $J,g$ are independent standard Gaussian variables. Let $U$ consist of any further independent standard Gaussian seeds, with a fixed choice of coordinate sign changes under the vertex sign group. Use
+\[
+ L(\sigma)=\beta\sigma^\top W\sigma/2+H\cdot\sigma,\quad
+ Z=\sum_{\sigma\in\{\pm1\}^n} e^{L(\sigma)},\quad
+ m_i=\av{\sigma_i},\quad C_{ij}=\av{\sigma_i\sigma_j}-m_i m_j .
+\]
+Angle brackets denote the Gibbs average. Use normalized norms $\|x\|_{p,n}=(n^{-1}\sum_i |x_i|^p)^{1/p}$. For a bounded test vector $y=y(J,g,U)$, set
+\[
+ \pr_y(\lambda)=n^{-1}\E\log\sum_{\sigma}e^{L(\sigma)+\lambda y\cdot\sigma}.
+\]
+A test is equivariant if $y(J^s,g^s,U^s)=s\odot y(J,g,U)$, where $s\in\{\pm1\}^n$, $J_{ij}^s=s_is_jJ_{ij}$ and $g_i^s=s_i g_i$. The seeds may also be unchanged.
+
+\begin{theorem}\label{t:transfer}
+Assume $\|y\|_\infty\le M$, equivariance, and a uniform modulus of continuity on
+\[
+ \mathcal B=\left\{\sup_{\|x\|_\infty\le1}\norm{Wx}\le K\right\}
+\]
+for a sufficiently large fixed $K$. Explicitly, for $a=(J,g,U)$ and $a'\in\mathcal B$ with $a\in\mathcal B$ assume $\norm{y(a)-y(a')}\le\omega(|a-a'|/\sqrt n)$, where $|\cdot|$ is Euclidean and $\omega(t)\to0$ as $t\downarrow0$ uniformly in $n$. Then for each $\epsilon>0$,
+\begin{equation}\label{e:tail}
+ \E\av{\one_{\{|n^{-1}y\cdot\sigma-b_n|>\epsilon\}}}
+ \le 2 e^{-c_\epsilon n}\quad\text{for large } n,\qquad b_n=n^{-1}\E y\cdot m.
+\end{equation}
+Consequently, if $a_n$ are bounded numbers and for each fixed sufficiently small $\lambda$ of either sign
+\begin{equation}\label{e:touch}
+ \liminf_n\big\{\pr_y(\lambda)-\pr_y(0)-\lambda a_n\big\}\ge0,
+\end{equation}
+then $b_n-a_n\to0$. This last implication requires only boundedness and \eqref{e:tail}.
+\end{theorem}
+
+\begin{proof}
+In the joint law of disorder, seeds and one Gibbs sample $\sigma$, change variables to $a^\sigma$. Its law relative to standard Gaussian measure is
+\[
+ 2^n e^{L(\one)}/Z .
+\]
+This follows by summing the $2^n$ identical contributions after the change of variables. Its negative log density relative to Lebesgue measure has Hessian at least the identity, since $\log Z$ is a log sum of exponentials of linear functions. Under this law the statistic of interest becomes $F(a)=n^{-1}\sum_i y_i(a)$.
+
+The event $\mathcal B$ is sign invariant, so its probability is unchanged. For each fixed sign vector $x$, $|Wx|$ has mean at most $\sqrt n$ and Gaussian Lipschitz constant at most $\sqrt2$, by the row sum bound and Cauchy--Schwarz. A union bound over the $2^n$ signs, whose convex hull is the cube, proves that the exceptional probability is at most $e^{-cn}$ for large fixed $K$.
+
+A one-Lipschitz real function of the changed inputs has sub-Gaussian tails of variance proxy one by the Bakry--\'Emery criterion and the Herbst argument. In particular the distance to a set of probability at least $1/3$ has mean at most $\sqrt{2\log 3}$, by its lower tail at zero. Intersect either closed half of a median split of $F$ with $\mathcal B$. Each intersection has probability at least $1/3$ for large $n$. Points in $\mathcal B$ lying beyond the median by $\epsilon/2$ are at distance at least $c(\epsilon)\sqrt n$ from the opposite intersection by the modulus. Applying the upper distance tail gives exponential concentration at the median. Boundedness moves the center to the expectation, proving \eqref{e:tail}.
+
+Finally Jensen gives
+\[
+ \pr_y(\lambda)-\pr_y(0)-\lambda b_n
+ \le n^{-1}\log\E\av{e^{\lambda(y\cdot\sigma-n b_n)}}
+ \le n^{-1}\log\left(e^{n|\lambda|\epsilon}+2e^{n(2M|\lambda|-c_\epsilon)}\right).
+\]
+Use $0<2M|\lambda|<c_\epsilon$ and \eqref{e:touch} for the two signs, then let $\epsilon$ decrease to zero.
+\end{proof}
+
+\begin{lemma}\label{l:amp}
+The modulus hypothesis holds for a fixed number of iterations with uniformly bounded Lipschitz coordinate updates, taking inputs from $g$, initial site Gaussian seeds, earlier bounded vectors and matrix products $Wx$ with earlier bounded vectors. It also holds if finitely many independent copies of $W$ are used and the good set is intersected over those copies. The constants may depend on depth.
+\end{lemma}
+\begin{proof}
+By symmetry and duality on $\mathcal B$, $\|Wz\|_{1,n}\le K\norm z$. Also
+\[
+ \norm{(W-W')x}\le \sqrt{2/n}\,|J-J'|\|x\|_\infty .
+\]
+Thus each product propagates continuity in empirical $L^2$ to continuity in empirical $L^1$. Coordinate updates preserve the latter continuity, and $\norm{u-u'}^2\le2M\|u-u'\|_{1,n}$ for outputs bounded by $M$. This proves the claim by induction. The exceptional probabilities still have exponential bounds for a fixed number of matrices.
+\end{proof}
+
+
+\section{An elementary estimate from field smoothing}
+This part uses no pressure or message passing result. Keep $v>0$. For a matrix $B$ with nonnegative entries, both row and column sums bounded by one, put
+\[
+ \mathcal V_B=\frac1n\sum_{ij} B_{ij}\E C_{ij}^2,\qquad
+ \alpha_B=\max_{ij} B_{ij}.
+\]
+Let $T_s$ denote Ornstein--Uhlenbeck averaging with correlation $s$ in the field variables alone, or simultaneously in the fields and bonds. In either case, define
+\[
+ R_n(s)=n^{-1}\E m\cdot T_s m,\qquad
+ d_n(s)=R_n(1)-R_n(s).
+\]
+
+\begin{proposition}\label{p:ibp}
+For every $0<s<1$,
+\begin{equation}\label{e:bound}
+ \sqrt v\,\mathcal V_B\le
+ (1+2\sqrt v)\sqrt{d_n(s)}+
+ \sqrt{\alpha_B/(1-s^2)} .
+\end{equation}
+In particular a positive lower limit of $\mathcal V_B$ and $\alpha_B\to0$ imply a strictly positive disorder response, uniformly as $s$ increases to one after the size limit.
+\end{proposition}
+
+\begin{proof}
+Let $y=T_s m$. Then
+$\partial_{g_j}m_i=\sqrt v C_{ij}$ and
+$\partial_{g_j}C_{ij}=-2\sqrt v\,m_j C_{ij}$, by direct differentiation for Ising spins. Integrating the derivative of $(m_i-y_i)C_{ij}$ gives
+\[
+ \sqrt v\,\E C_{ij}^2=
+ \E (m_i-y_i)(g_j+2\sqrt v\,m_j)C_{ij}
+ +\E C_{ij}\partial_{g_j}y_i .
+\]
+The first term after weighted summation is bounded by $(1+2\sqrt v)(\E\norm{m-y}^2)^{1/2}$ by Cauchy--Schwarz and $|C_{ij}|\le1$. The second is bounded by $(\alpha_B n^{-1}\sum_{ij}\E|\partial_{g_j}y_i|^2)^{1/2}$. The Gaussian orthogonal expansion bounds the squared error by $d_n(s)$ since $(1-s^k)^2\le1-s^k$, and the averaged gradient square by $1/(1-s^2)$ since $ks^{2k}\le(1-s^2)^{-1}$. In the field-only case condition on all the bonds.
+\end{proof}
+
+
+\subsection{Bond noise alone}
+Suppose now $S\one=\one$, $\beta>0$. Let $T_s^{\rm b}$ act only on $J$ and write $d_n^{\rm b}$ for the corresponding loss. Set
+\[
+ D_{i;jk}=\Cov_{\rm Gibbs}(\sigma_i,\sigma_j\sigma_k),\qquad
+ L_B=\frac1n\sum_{ij} B_{ij}\sum_{k\ne j} S_{jk}\E D_{i;jk}^2 .
+\]
+
+\begin{lemma}\label{l:bond}
+For fixed $\beta,v>0$, $\liminf\mathcal V_B>0$ implies $\liminf L_B>0$. Moreover,
+\begin{equation}\label{e:bond}
+ \beta^2 L_B\le 2\alpha_B k+\sqrt{\frac{(36\beta^4+2\beta^2\alpha_B)d_n^{\rm b}(s)}{1-s^{k+1}}}
+                  \qquad(k\in\mathbb N_0,\ 0<s<1).
+\end{equation}
+\end{lemma}
+\begin{proof}
+For $j\ne k$ condition on all inputs except $g_j,g_k$. Let $p_{ab}$ be the marginal probabilities of $(\sigma_j,\sigma_k)=(a,b)$ with these fields set to zero, and $r_{ab}$ the conditional mean of $\sigma_i$. On turning on the fields the probabilities are proportional to $p_{ab}\exp\{\sqrt v(ag_j+bg_k)\}$ and $r$ is unchanged. The two conditional averages over the fields of $C_{ij}^2,D_{i;jk}^2$ are continuous functions of $(p,r)$ on every compact set $\min p_{ab}\ge\delta>0$, $|r_{ab}|\le1$. If the latter average vanishes, the covariance of $r_{ab}$ with $ab$ vanishes for every pair of fields. Sending the first field to either infinity makes $a$ fixed, so $r_{a,+}=r_{a,-}$ for both $a$. Sending the other field to either infinity gives constancy in the remaining coordinate. Thus $r$ is constant and the former average vanishes.
+
+To use compactness uniformly, remove both vertices and write the four unnormalized weights relative to the remaining partition function as
+\[
+ U_{ab}=\exp(\beta W_{jk}ab)
+ \left\langle\exp\left\{\beta\sum_{\ell\ne j,k}(aW_{j\ell}+bW_{k\ell})\sigma_\ell\right\}\right\rangle_{-j,-k}.
+\]
+Averaging the incident bonds gives $\E U_{ab}\le e^{\beta^2}$, and $\E U_{ab}^{-1}\le e^{\beta^2}$ by Jensen. The probability that some $p_{ab}<\delta$ thus vanishes uniformly as $\delta\downarrow0$. On the compact set, a first average at least $\epsilon$ forces the second to exceed a constant depending only on $\epsilon,\delta,v$. Since the weights $n^{-1}B_{ij}S_{jk}$ sum to at most one and $\sum_k S_{jk}=1$, this proves the first assertion by splitting off the bad set.
+
+
+For a fixed output site $i$, expand $m_i$ in orthonormal Hermite polynomials of the bonds, and let $w_{i,\nu}$ be the squared coefficient at multi-index $\nu$, averaged over fields. Assign the bond $e=jk$ weight $\ell_{ie}=B_{ij}+B_{ik}$ and define $N_i(\nu)=\sum_e\ell_{ie}\nu_e$. The weighted first moment satisfies
+\[
+ \frac1n\sum_{i,\nu}w_{i,\nu}N_i(\nu)
+ =\frac1n\sum_{i,e}\ell_{ie}\E|\partial_{J_e}m_i|^2=\beta^2 L_B.
+\]
+For each $i$, $\sum_e\ell_{ie}S_e\le1$ and $\ell_{ie}\le2\alpha_B$. Furthermore
+$|\partial_{J_e}\partial_{J_f}m_i|\le 6\beta^2\sqrt{S_e S_f}$ by the third cumulant formula. Consequently
+\begin{equation}\label{e:second}
+ \sum_{\nu}w_{i,\nu} N_i(\nu)^2
+ =\sum_{e,f}\ell_{ie}\ell_{if}\E|\partial_{J_e}\partial_{J_f}m_i|^2
+ +\sum_e\ell_{ie}^2\E|\partial_{J_e}m_i|^2
+ \le 36\beta^4+2\beta^2\alpha_B .
+\end{equation}
+Here the diagonal second derivative counts $\nu_e(\nu_e-1)$.
+By Cauchy--Schwarz the first moment on degrees above $k$ is bounded by
+$\sqrt{(36\beta^4+2\beta^2\alpha_B)d_n^{\rm b}(s)/(1-s^{k+1})}$. Degrees at most $k$ contribute at most $2\alpha_B k$.
+\end{proof}
+
+
+\subsection{An exponentially smaller perturbation on product graphs}
+
+The estimate using $\alpha_B$ leaves substantial information unused on product graphs. The following argument counts large eigenvalues. For $B=S^2$ put
+\[
+ r_S(\delta)=n^{-1}\#\{j:|\lambda_j(S)|>\delta\}.
+\]
+Choose either field noise, with $a=\sqrt v$, $M_B=\mathcal V_B$, or bond noise, with $a=\beta$, $M_B=L_B$. Write $d(s)$ for the corresponding loss. Here $S$ is symmetric and stochastic with zero diagonal.
+
+\begin{theorem}\label{t:spectral}
+For $0<s<1$ and $0<\delta<1$,
+\begin{equation}\label{e:spec}
+ M_{S^2}\le
+ \delta^2+\frac{\sqrt{2r_S(\delta)}}{a\sqrt{1-s^2}}
+ +\frac{\sqrt{72a^4+4a^2}}{a^2}\sqrt{d(s)} .
+\end{equation}
+If $\liminf\mathcal V_{S^2}>0$, there exist $\delta,c,C>0$ independent of $n$ such that in either experiment, for all sufficiently large $n$,
+\[
+ d(1-p)\ge c\min\{1,p/(C r_S(\delta))\}\quad(0\le p\le1)
+\]
+provided $r_S(\delta)\to0$ for every fixed $\delta>0$.
+\end{theorem}
+\begin{proof}
+Use input indices $e=j$ for a field and $e=\{j,k\}$ for a bond. Write $t_e=1$ or $S_{jk}$, and let $X_e$ be the spin or spin product. Write $G_{ie}=\Cov_{\rm Gibbs}(\sigma_i,X_e)$, with $\partial_e m_i=a\sqrt{t_e}G_{ie}$ for the standard Gaussian input. Denote by $G^s=T_sG$ noise smoothing in this experiment. Use $\ell_{ie}=B_{ij}$ or $B_{ij}+B_{ik}$ respectively. Then $M_B=n^{-1}\sum_{i,e}\ell_{ie}t_e\E G_{ie}^2$. Denote the same expression with $G^s$ by $M_B^s$.
+
+
+Using the Hermite weights of the selected inputs and the same $N_i$ as in \eqref{e:second}, differentiation lowers the degree by one, so
+\[
+ a^2(M_B-M_B^s)
+ =\frac1n\sum_{i,\nu:\,|\nu|\ge1} w_{i,\nu} N_i(\nu)
+       (1-s^{2(|\nu|-1)})
+ \le \sqrt{72a^4+4a^2}\sqrt{d(s)} .
+\]
+Indeed \eqref{e:second} holds in both experiments with $\beta$ replaced by $a$, since the observables $X_e$ are bounded by one, $\sum_e\ell_{ie}t_e\le1$ and $\ell_{ie}\le2$. Apply Cauchy--Schwarz using $(1-s^{2(k-1)})^2\le 1-s^{2k}\le 2(1-s^k)$.
+
+For the fields define $A_{ij}=\E(G^s_{ij})^2$ and for bonds define $A_{ij}=\sum_k S_{jk}\E(G^s_{i;jk})^2$, omitting the diagonal $k=j$. Thus $M_{S^2}^s=n^{-1}\tr(S^2 A)$. The key estimates for this possibly nonsymmetric matrix are
+\[
+ \|A\|_{\rm nuclear}\le n,\qquad
+ \|A\|_{\rm HS}^2\le \frac{2n}{a^2(1-s^2)}.
+\]
+Indeed $G^s$ is a rectangular block of a positive semidefinite covariance matrix averaged over the noise, with diagonal at most one. Hence its entries are inner products of vectors $u_i,v_e$ of norm at most one. Squaring takes tensor squares of these vectors. For bonds the column vector for $j$ becomes $\sum_k S_{jk}v_{jk}^{\otimes2}$, still of norm at most one. The nuclear norm is at most the product of the two Hilbert--Schmidt norms of these factors, and averaging preserves the bound by convexity. For the second estimate use $0\le A_{ij}\le1$ and
+\[
+ \sum_{ij} A_{ij}\le 2\sum_{i,e}t_e\E(G^s_{ie})^2
+ =2a^{-2}\sum_{i,\nu:\,|\nu|\ge1}|\nu|s^{2(|\nu|-1)} w_{i,\nu}
+ \le 2n/(a^2(1-s^2)).
+\]
+Split $S^2$ into the part with operator norm at most $\delta^2$ and the remaining part of Hilbert--Schmidt norm at most $\sqrt{nr_S(\delta)}$. Trace duality proves \eqref{e:spec}.
+
+For the last assertion use Lemma~\ref{l:bond} and choose $\delta$ small enough, then $C$ large enough, that the first two terms are less than half a common lower bound for $M_{S^2}$ at $p=C r_S(\delta)$. The loss is increasing and concave in $p$ by its Hermite expansion. This gives the assertion at all $p$.
+\end{proof}
+
+
+\begin{corollary}\label{c:products}
+On hypercubes and nearest-neighbor tori with dimension $d\to\infty$ and arbitrary side lengths at least three, assume $\liminf\mathcal V_{S^2}>0$. There are constants $c,\kappa>0$ such that either field noise alone or bond noise alone satisfies, for all large $d$,
+\begin{equation}\label{e:chaos}
+ \frac1n\E\left|m-m^{(p)}\right|^2=2d_n(1-p)\ge c\min\{1,pe^{\kappa d}\},
+\end{equation}
+where $m^{(p)}$ denotes the magnetization at correlation $1-p$ and $d_n$ uses the selected noise experiment. The same holds on free boxes with side lengths tending to infinity, using variance $1/(2d)$ per edge.
+\end{corollary}
+\begin{proof}
+Under uniform counting of eigenvalues, the normalized adjacency eigenvalue is an average of $d$ independent centered variables in $[-1,1]$. These are signs on the cube, $\cos(2\pi k/L)$ on a cycle with uniform $0\le k<L$, and $\cos(\pi k/(L+1))$ on a path with uniform $1\le k\le L$. Tensor products of the one-dimensional eigenvectors diagonalize the sum. Thus $r_S(\delta)\le2\exp(-d\delta^2/2)$.
+
+In the free case the row sums are at most one with average deficit tending to zero. Lemma~\ref{l:bond} and Theorem~\ref{t:spectral} still apply under precisely these relaxed conditions. In the compactness step of Lemma~\ref{l:bond} the sum over $k$ loses at most $n^{-1}\sum_j(1-\sum_k S_{jk})$ by column sums of $B$. All other uses of row sums are upper bounds. Now apply Theorem~\ref{t:spectral} and the coupling identity for $d_n$.
+\end{proof}
+
+The loss concerns the vector of Gibbs means. It neither states that the noisy inner product vanishes nor identifies the smallest possible noise scale. Conversely the first Hermite moment gives $d_n(1-p)\le a^2np$ by the bounded first derivatives in the selected coordinates. On the hypercube this brackets the first fixed small loss between two exponential scales. In particular, any fixed fraction of the lower bound in \eqref{e:chaos} at $p=1$ defines a threshold with negative logarithm of order $d$ on that graph.
+
+
+\section{The local transition and its proof dependencies}
+
+Throughout the rest of the note $\beta,v>0$, the field is centered Gaussian and the profiles satisfy
+\begin{equation}\label{e:diffuse}
+ S\one\le\one,\quad n^{-1}\one^\top S\one\to1,\qquad n^{-1}\tr S^2\to0 .
+\end{equation}
+Write $X_i=\sigma_i^1\sigma_i^2$ for two replicas independent given the disorder. Define
+\[
+ q=\E\tanh^2 Y,\qquad Y=\sqrt{v+\beta^2q}\,Z_0,\quad Z_0\sim N(0,1),
+ \qquad \al=\beta^2\E\sech^4 Y .
+\]
+The fixed point is unique by strict concavity of $\tanh^2\sqrt{x}$ for $x>0$ and positivity at input variance $v$. Use
+\begin{align*}
+ x^0_i&=\sqrt q\,\tanh(g_i)/(\E\tanh^2 Z_0)^{1/2},\qquad u^1=Wx^0,\\
+ x^k_i&=\tanh(H_i+\beta u^k_i),\qquad
+ u^{k+1}=Wx^k-\beta(1-q)x^{k-1},\quad k\ge1.
+\end{align*}
+
+\begin{theorem}\label{t:at}
+Subject to the pressure estimates specified below, the following conditions are equivalent under \eqref{e:diffuse}.
+\begin{enumerate}
+\item $\al\le1$.
+\item $\lim_{k\to\infty}\limsup_n \E\norm{x^k-m}^2=0$.
+\item $\lim_{s\uparrow1}\limsup_n d_n(s)=0$ in any one of the three experiments of fields, bonds, or both. Equivalently, this holds in all three.
+\item $\mathcal V_{S^2}\to0$.
+\item $\E\av{\norm{SX-q\one}^2}\to0$.
+\end{enumerate}
+When $\al>1$ one has $\liminf\mathcal V_{S^2}>0$ and the lower bounds of Theorem~\ref{t:spectral} and Corollary~\ref{c:products} apply.
+\end{theorem}
+
+\paragraph{Which inputs are needed?}
+For necessity one needs only the upper bound at the replica symmetric trial $q$ of \cite{upper}, proved there by a direct Gaussian comparison. For sufficiency we use exactly the singleton construction of \cite[Sections 4--9]{press} with that same upper bound. In that case the required planted entropy bound has a separate proof in \cite{post}, and the scalar stability calculation appears in \cite{entropy,Chen}. No theorem about connectedness of the support of a nonsingleton Parisi measure is needed. These are research drafts. The proof in this regime uses ideas from \cite{AL}, without taking its comparison or lower bound as a theorem. The estimates in Sections 1--2 here are independent of all of these papers.
+
+
+\begin{proof}
+Assume (1). The singleton construction in \cite{press} supplies trial centers $z$ with pressure lower bound tending to the replica symmetric value and $\E\norm{z-x^k}^2$ vanishing in the iterated approximation and large-depth limits. For any fixed $s$, append the history computing $y=x^s$. The posterior bound of \cite{post} with potential $(H+\lambda y)\cdot\sigma$ adds exactly $\lambda\E y\cdot z/n$ to the trial value with vanishing extra error. The upper bound at zero tilt therefore gives \eqref{e:touch} with
+\[
+ a_n=c_s=\lim_{k\to\infty}\lim_n n^{-1}\E x^s\cdot x^k.
+\]
+The state evolution in \cite{press} gives $c_s\uparrow q$ and $\lim_n\E\norm{x^s}^2=q$. Theorem~\ref{t:transfer} applies by oddness and Lemma~\ref{l:amp}. Finally $\E\norm{m}^2\to q$ by differentiating in $\sqrt v$. The finite pressure is convex in that variable with derivative $\sqrt v(1-\E\norm{m}^2)$, and the upper bound at this same trial $q$ touches at the given point and is differentiable there. The left and right secants squeeze the derivative. Thus $\lim_n\E\norm{x^s-m}^2=2(q-c_s)$, proving (2).
+
+For (2) implies (3), the fixed iterates are uniformly stable under small Gaussian noise. Use the polynomial approximations in \cite[Section 8]{press}. For each fixed $k$ and tolerance a polynomial vector of degree bounded independently of $n$ approximates $x^k$ to that tolerance in limiting mean square. Its loss is at most its mean square times $1-s^K$ for degree $K$. Approximate the two copies in $L^2$ and let the tolerance decrease.
+
+Under \eqref{e:diffuse}, $r_S(\delta)\le n^{-1}\tr S^2/\delta^2\to0$. Theorem~\ref{t:spectral} and Lemma~\ref{l:bond} apply along every subsequence. Joint noise dominates either component loss since the joint Hermite degree is the sum of the separate degrees. This gives (3) implies (4).
+
+
+By the conditional variance formula
+\[
+ \Var_{\rm Gibbs}((SX)_i)=
+ \sum_{jk}S_{ij}S_{ik}C_{jk}^2+
+ 2\sum_{jk}S_{ij}S_{ik}m_jm_k C_{jk}
+\]
+and positive semidefiniteness of $C$, (5) implies (4). Conversely, under (4) apply the entropy identity of \cite[Theorem 1.1 and its profile extension]{entropy}. Its normalization by the row sums differs by $o(1)$ in these bounded tests, since the mean absolute row deficit vanishes. This gives (5) and the pressure limit $p_{\rm RS}+\Delta$. Here $\Delta$ is strictly positive for $\al>1$, which contradicts the upper bound at $q$. Hence (4) implies (1). The same argument along every subsequence proves strict separation in the unstable region.
+\end{proof}
+
+\section{The limiting noise curve and the critical exponent}
+
+Keep \eqref{e:diffuse} and assume $\al\le1$. Write $t=v+\beta^2 q$. Define
+\[
+ F(c)=\E\tanh(Y_1)\tanh(Y_2)
+\]
+for centered normal variables of variances $t$ and covariance $c$, $0\le c\le t$. For two copies of the inputs let matching bonds have correlation $\rho$ and matching site fields correlation $\eta$, with other pairs independent. Use primes for the second system.
+
+\begin{theorem}\label{t:curve}
+For $0\le \rho,\eta\le1$ there is a unique solution in $[0,q]$ of
+\begin{equation}\label{e:fixed}
+ R=F(\eta v+\rho\beta^2 R).
+\end{equation}
+Then $n^{-1}m\cdot m'\to R$ in $L^1$. The same holds in $L^2$ for the overlap of independent Gibbs samples from the two systems, and for their overlap averaged over a neighborhood of a uniform vertex.
+\end{theorem}
+
+
+\begin{proof}
+The two-copy form of the polynomial state evolution used in \cite[Section 4]{press} follows by the following changes. Use i.i.d.\ pairs of site labels. Mark an edge occurrence by its copy. Wick contractions between unlike copies contribute a factor $\rho$ bounded by one. The same doubled trees survive, with this additional factor on each pair with unequal marks. In the comparison on the regular tree the branch sums are jointly Gaussian in the limit, with marginal variances given by the single-copy recursion and cross covariance $\rho$ times the expectation of the product of the branch updates. The correction for an immediate return along the parent edge is within each copy, so the two marginal Onsager corrections are unchanged. The two separate approximation errors from the polynomial schemes converge to zero in mean square by their marginal laws. This proves, for the product $b_i^k=x_i^k(x_i^k)'$, the site expectation recursion in empirical $L^1$,
+\[
+ \E b_i^k\longrightarrow R_k,\qquad
+ R_{k+1}=F(\eta v+\rho\beta^2 R_k),\qquad
+ R_0=\E x_i^0(x_i^0)' .
+\]
+All $R_k$ lie in $[0,q]$ by Cauchy--Schwarz and positive correlation. Gaussian differentiation gives $F'(c)=\E\sech^2(Y_1)\sech^2(Y_2)\le F'(t)$ with strict inequality for $0\le c<t$. Thus the update is increasing, fixes at most one point, and maps the closed interval into itself. Iteration converges to its unique fixed point, including when the derivative at the right endpoint is one.
+
+
+We detail the spatial averaging step. For any fixed $k$, $b^k$ has bounded entries and the uniform modulus of Lemma~\ref{l:amp} with two matrices realized from independent Gaussian inputs. Thus for any deterministic $z\in[-1,1]^n$, the random variable $n^{-1}z\cdot(b^k-\E b^k)$ has exponential tails at every fixed tolerance by the distance argument of Theorem~\ref{t:transfer} under ordinary Gaussian measure, uniformly in $z$. The set $S[-1,1]^n$ admits a net in $\norm{\cdot}$ at every fixed tolerance $\delta$ of size $\exp(o(n))$. Indeed drop eigenvalues below $\delta/4$ in absolute value and cover the projected unit ball in dimension $o(n)$, choosing representatives in the set. Taking a union bound and then sending $\delta$ to zero yields
+\[
+ \E\|S(b^k-\E b^k)\|_{1,n}
+ =\E\sup_{z\in S[-1,1]^n}n^{-1}z\cdot(b^k-\E b^k)\longrightarrow0 .
+\]
+Boundedness upgrades to mean square. Using \eqref{e:diffuse}, then the approximation in Theorem~\ref{t:at}, gives $\E\norm{S(m\odot m')-R\one}^2\to0$.
+
+For the independent thermal spins the covariance between the two site products at $i,j$ equals $C_{ij} C'_{ij}+m_i m_j C'_{ij}+m'_i m'_j C_{ij}$. The mean conditional variance of neighborhood averages is therefore bounded by $\mathcal V_{S^2}+2\sqrt{\mathcal V_{S^2}}$. This vanishes. Taking the spatial average and using the vanishing mean row deficit gives the two global assertions.
+\end{proof}
+
+
+\begin{corollary}\label{c:power}
+Let $\rho=1-bp$, $\eta=1-fp$ for fixed $b,f\ge0$, $b+f>0$, and $p\downarrow0$ after taking the graph limit. Put $K=fv+b\beta^2q$, $D_1=\E\sech^4 Y$ and $D_2=\E[(\tanh''Y)^2]>0$. Then
+\[
+ q-R\sim
+ \begin{cases}
+ D_1 K p/(1-\al),&\al<1,\\
+ \sqrt{2D_1K/(\beta^4 D_2)}\,\sqrt p,&\al=1 .
+ \end{cases}
+\]
+For each of the three choices $(b,f)=(1,0),(0,1),(1,1)$, the averaged squared Hermite coefficients of $m$ in the perturbed inputs, grouped by degree, converge as finite measures on $\mathbb N_0$. At criticality their limiting tail above $k$ is asymptotic to
+\[
+ \sqrt{2D_1K/(\pi\beta^4D_2)}\, k^{-1/2}.
+\]
+In the strict region the limiting measure has finite first moment $D_1K/(1-\al)$.
+\end{corollary}
+\begin{proof}
+Write $x=q-R$. Uniqueness and compactness give $x\to0$. The argument of $F$ in \eqref{e:fixed} is $t-u$ with $u=Kp+\rho\beta^2 x$. The Gaussian covariance derivative formula twice, extended to the endpoint by dominated convergence, gives
+$x=D_1u-D_2u^2/2+o(u^2)$. Equivalently
+\[
+ (1-\rho\al)u+\tfrac12\rho\beta^2 D_2 u^2+o(u^2)=Kp .
+\]
+This proves both equivalents. For the indicated discrete choices the loss is the mass minus the generating function at $s=1-p$. The limiting mass is $q$ and continuity at one gives tightness, since degrees above $k$ contribute at least $1-s^{k+1}$ times their mass to the loss. The limit is unique by the power series. Dividing its loss by $1-s$ gives the generating function of the tails. At criticality apply the Hardy--Littlewood--Karamata theorem and the monotone density theorem to these decreasing tails, using $\Gamma(1/2)=\sqrt\pi$. Below criticality use monotone convergence.
+\end{proof}
+
+The order of limits here is essential. Neither convergence of the finite-system first moments nor a uniform critical estimate at shrinking noise follows from this argument.
+
+\begin{thebibliography}{9}
+\bibitem{press} EA project, \emph{A criterion for the Sherrington--Kirkpatrick pressure and a bound for estimating the magnetization}.
+\bibitem{entropy} EA project, \emph{Gaussian observations, entropy and the necessity of the de Almeida--Thouless condition}.
+\bibitem{upper} EA project, \emph{A direct replica symmetric upper bound for diffuse Gaussian spin glasses}.
+\bibitem{post} EA project, \emph{A posterior variational proof of the Onsager lower bound for adaptive Gaussian queries}.
+\bibitem{Chen} W.-K. Chen, \emph{On the Almeida--Thouless transition line in the Sherrington--Kirkpatrick model with centered Gaussian external field}, \href{https://arxiv.org/abs/2103.04802}{arXiv:2103.04802}.
+\bibitem{AL} P. M. Aronow and P. Lopatto, \emph{The Parisi Formula for the Edwards--Anderson Model in the High-Dimensional Limit}, \href{https://hexagonmath.org/pdf/2610.00155v1}{Hexagon 2610.00155v1}.
+\end{thebibliography}
+\end{document}

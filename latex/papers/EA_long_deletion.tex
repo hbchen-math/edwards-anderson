@@ -1,0 +1,207 @@
+\documentclass[11pt]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,booktabs,microtype}
+\usepackage[a4paper,margin=1.08in]{geometry}
+\usepackage[colorlinks=true,allcolors=blue]{hyperref}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{proposition}[theorem]{Proposition}
+\newcommand{\E}{\mathbb E}
+\newcommand{\PP}{\mathbb P}
+\newcommand{\R}{\mathbb R}
+\newcommand{\Var}{\operatorname{Var}}
+\newcommand{\tr}{\operatorname{tr}}
+\newcommand{\op}{\mathrm{op}}
+\newcommand{\HS}{\mathrm{HS}}
+\newcommand{\one}{\mathbf 1}
+\newcommand{\av}[1]{\langle #1\rangle}
+\newcommand{\dd}{\,\mathrm d}
+\numberwithin{equation}{section}
+\setlength{\emergencystretch}{1em}
+\newcommand{\Cov}{\operatorname{Cov}}
+
+\newcommand{\T}{\mathsf T}
+\newcommand{\Lo}{\mathsf L}
+\newcommand{\Hi}{\mathsf H}
+\newcommand{\Df}{\mathsf D}
+\newcommand{\Er}{\mathsf E}
+\newcommand{\EE}{\mathcal E}
+\title{Restoring a long deleted path in the ordinary Gaussian model\\
+\large Random lifts, ordered insertion and two accuracies of extrapolation}
+\author{EA project research draft}
+\date{December 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+A connected set reaching two marked points can be deleted at small cost in the joint law of a polylogarithmic number of replicas, after averaging over the set. The distance between the points may grow almost linearly in the dimension. We use an ordered compensation of the site fields. A low degree interpolation has small cost in a second moment argument but insufficient accuracy for summation over the path. The difference with a more accurate interpolation has integral zero. We retain sparse sets of such differences and bound clusters by a mixed cancellation estimate. This comparison applies to the unchanged torus with fixed strictly positive Gaussian field variance.
+\end{abstract}
+
+\section{Statement}
+
+Let $V=(\mathbb Z/L\mathbb Z)^d$, $L\ge3$. Use the nearest-neighbor Ising exponent
+\[
+ \sum_{ij}w_{ij}\sigma_i\sigma_j+\sum_i H_i\sigma_i,\qquad
+ w_{ij}\sim N(0,\beta^2/(2d)),\qquad H_i\sim N(0,v)
+\]
+with all inputs independent, $v,\beta>0$ fixed and each edge counted once. Write $\E_B$ for expectation over the ordinary disorder and independent thermal replicas on $V\setminus B$ with induced edges and no change of normalization. Extend each sample by plus on $B$. Use $\E_\varnothing$ on the full torus.
+
+\begin{theorem}\label{t:long}
+For some fixed even $W$ and $c>0$ the following holds. Given a geodesic of length $4W\le k\le d/\log^4 d$, take the random connected set $B$ below. For every fixed $M>0$, all sufficiently large $d$, every $r\le(\log d)^M$ and every $|G|\le1$ on $r$ full spin configurations,
+\begin{equation}\label{e:long}
+ \left|\E_{\rm path}\E_B G-\E_\varnothing G\right|\le d^{-c}.
+\end{equation}
+The test is fixed before the random path is drawn. The bound is uniform in the side length, geodesic and test.
+\end{theorem}
+
+
+Write the geodesic as $v_0,\ldots,v_k$ and translate $v_0$ to the origin. Choose $k+W$ distinct unused coordinate directions $\alpha_1,\ldots,\alpha_{k+W}$ uniformly in order. Use the notation $[a,b]$ for the displacement $\sum_{u=a}^b e_{\alpha_u}$ in the following construction only. Take the following ordered vertices.
+\begin{enumerate}
+ \item At $v_0$ add $[1,h]$ for $1\le h\le W$, in increasing order.
+ \item At each $v_j$, $1\le j\le k$, use $[j,j+W-1]$, $[j,j+W]$, $[j+1,j+W]$ in order.
+ \item At $v_k$ continue with $[h,k+W]$ for $h=k+2,\ldots,k+W$ in increasing order.
+\end{enumerate}
+Let $B$ consist of this ordered list of $b=3k+2W-1$ sites. Its two ends are adjacent to $v_0$ and $v_k$. It misses the geodesic. We refer to the sites above a given $v_j$ as a layer.
+
+\section{Inserting sites in order}
+
+Start with the ordinary disorder off $B$ and insert sites in list order. A letter $\T$ leaves the site absent, with spin plus by convention. A finite signed field measure $q$ inserts a site $u$ by the following operations.
+\begin{enumerate}
+ \item Draw independent ordinary bonds from $u$ to all present neighbors $i$. Replace $H_i$ by $H_i-w_{iu}$ at each such neighbor.
+ \item Give $u$ field $h$ with measure $q(\dd h)$. Keep all other inputs unchanged.
+\end{enumerate}
+A word acts multilinearly by integration. At the end evaluate the ordinary normalized Gibbs expectation of $G$. The all-$\T$ word gives $\E_B G$.
+
+For one insertion put $x=e^{-2h}$. After division by a common constant the multiplier for spin plus is one, and that for minus is
+\[
+ x\exp\left(-2\sum_{i\sim u,\ i\ {\rm present}} w_{iu}\sigma_i\right).
+\]
+Thus at the \emph{last} insertion $\T$ is evaluation at $x=0$. We only use this equivalence when all later sites are absent. Earlier pinned sites would otherwise interact with later insertions.
+
+
+For $m\ge1$ let $q_m$ be an interpolation measure on $h$, of mass one, integrating $x^j$ to zero for $1\le j\le m$. Use the nodes
+\[
+ x_i=e^{-C_*m}(1+i/m)u,\qquad 0\le i\le m,
+\]
+with the Lagrange weights for evaluation at zero and average $u$ against a smooth probability density supported inside $(1,2)$. Here $C_*$ is sufficiently large depending only on $\beta$. The weights have absolute sum at most $e^{C m}$ by the denominator $i!(m-i)!m^{-m}$ on the unscaled grid. Hence $q_m$ has a density of supremum and $L^1$ norm at most $e^{C m}$, supported on $|h-C_*m/2|\le1$. Write
+\[
+ m_-=\lfloor a\sqrt{\log d}\rfloor,\quad m_+=\lfloor A\sqrt{\log d}\rfloor,\qquad
+ \Lo=q_{m_-},\quad \Hi=q_{m_+},\quad \Df=\Hi-\Lo,\quad \Er=\T-\Hi
+\]
+for constants $0<a<A$. The identities used at a new site are $\T=\Lo+\Df+\Er$ and $\T=\Lo+(\T-\Lo)$.
+
+\begin{lemma}[Fixed number of final insertions]\label{l:cancel}
+Consider a bounded number of final insertions, with all subsequent sites absent, following any fixed previous graph and disorder. Integrate over their new bonds and their letters. The absolute result has the following bounds, with $c_1>0$ depending only on $\beta$ and with $d$ sufficiently large depending on all fixed constants.
+\begin{enumerate}
+ \item For $\Lo,\Df$ letters with at least $p\ge1$ occurrences of $\Df$, the bound is $d^{-c_1 a^2 p}$.
+ \item With last letter $\Er$ or $\T-\Lo$, preceded by $\Lo,\Df$ letters, the bounds are $d^{-c_1 A^2}$ and $d^{-c_1 a^2}$ respectively.
+\end{enumerate}
+The estimates are uniform in the previous disorder and in the test under Theorem~\ref{t:long}.
+\end{lemma}
+
+
+\begin{proof}
+In the first case select $p$ difference letters and put $m=m_-$. In the second case select just the last letter, with $m$ its respective order. All selected measures in $x$ have zero moments from zero through $m$, supports in $[0,4e^{-C_*m}]$, and total variation $e^{O(\sqrt{\log d})}$. This includes the point mass at zero for the absent last site. Integrate the remaining letters in absolute variation, at total cost $d^{o(1)}$, and fix their values.
+
+Each bond belongs to the row of its later endpoint. Condition on the unselected rows. For any subset $I$ of the selected positions still to be treated, with all other rows and positive arguments fixed, the single-sample relative partition sum has form
+\[
+ D=1+\sum_{\varnothing\ne S\subseteq I} r_S\prod_{i\in S}x_i .
+\]
+Divide by the term with all spins on $I$ positive. Conditional on a choice of spins on $I$, a row in $I$ contributes only when its spin is negative. In the ratio for $S$, average over the other spins using the reference law with $I$ positive. The already exposed rows can depend on the fixed spins on $I$. To account for this dependence, first condition on the event that the sum of absolute \emph{internal} bonds among the bounded number of final insertions is at most one. Equivalently fix those internal bonds separately and discard its complement at cost $d^{o(1)}O(e^{-c' d})$, as the real normalized test is bounded. Changing fixed spins on $I$ costs at most $e^8$ in these internal factors. All remaining random row terms in $r_S$ are the exponentials of minus twice the row sums against the previous spins for $i\in S$. The reference law is independent of those rows. By Jensen and the Gaussian moments,
+\[
+ \E_{\rm rows} r_S^u\le e^{C_\beta u^2 |S|},\quad u\ge1,\qquad
+ \PP(r_S>e^{C_1m|S|})\le e^{-c_\beta m^2|S|}.
+\]
+The latter uses a sufficiently large fixed $C_1$. Each test involves only the rows in $S$ among the unexposed rows.
+
+
+If all these tests are good, the normalized thermal average is holomorphic and bounded by ten on the polydisc of radii $e^{-(C_1+2)m}$. Indeed $\log r=o(m)$, so $|D-1|\le (1+e^{-2m})^{|I|}-1\le1/(4r)$ eventually, and the absolute numerator is bounded by $(1+1/(4r))^r$. For $C_*>2(C_1+3)$, the Cauchy bounds and a geometric sum give $d^{o(1)}e^{-c m^2 |I|}$ after integrating the selected letters on $I$. Each surviving monomial has degree greater than $m$ in each variable.
+
+Otherwise choose the first bad $S$ in a fixed order, integrate its arguments in absolute variation and continue on $I\setminus S$. No test for the selection uses a still variable argument. After taking the absolute value of the integral on $I\setminus S$, drop the priority conditions, retaining only the bad event on $S$. Its probability gives the displayed exponential saving on $S$ and the unexposed rows remain independent for the next bound. There are only a bounded number of lists of such sets. This proves both estimates by decreasing $c_1$. This argument uses the same row conditioning as the sparse grid estimate in \cite{bridge}, here only in fixed size.
+\end{proof}
+
+\section{The cost of an averaged prefix}
+
+Cut after a complete layer, or take the whole path. Denote the prefix by $U$. Reveal the axes in the suffix, so its vertices are fixed. Make the additional revelation of all axes for the short prefixes specified in \cite{window}. We work on the graph with the suffix absent. A prefix word consists of $\Lo$ and $\Df$ only. A word is allowed if differences occur only outside the first and last $20W$ layers of this prefix, and at most $R$ differences occur in any $W$ consecutive layers. Constants $R,W$ are fixed as specified below.
+
+
+\begin{lemma}\label{l:cost}
+One can choose $a>0$ sufficiently small depending on $v,\beta$, then for any fixed $A>a$ and $R\ge1$ choose $W$ sufficiently large. For \emph{any} subfamily of allowed words sum their signed disorder measures after prefix insertion and average over the unrevealed axes. The resulting measure has total variation norm at most $d^{o(1)}$ uniformly in the cut and conditioning.
+
+For a full path with no conditioning, if the subfamily contains the word of all $\Lo$ letters, the averaged measure differs from the original disorder law in total variation norm by $O(d^{-1/4})$.
+\end{lemma}
+
+\begin{proof}
+Let $J$ denote the set of prefix vertices fixed by the revelation, those whose displacement coordinates have all been revealed. The geometry of \cite{window} gives $|J|=O_W(1)$. Use a reference disorder with the usual bonds, and independent fields with densities $p_i=\phi_{\log d}$ on $J$ and $p_i=\phi_v$ elsewhere, where $\phi_s$ denotes the centered normal density of variance $s$. The broader density will absorb the cost at fixed sites.
+
+Conditional on the bonds, the signed likelihood of one word is
+\[
+ L_U=\prod_i\frac{f_i(H_i+\xi_i)}{p_i(H_i)},\qquad
+ \xi_i=\sum_{\substack{u\in U,\ u\sim i\\ u\ {\rm inserted\ after}\ i}}w_{iu}.
+\]
+Sites off $U$ count as present before any insertion, and there $f_i=\phi_v$. On $U$, $f_i$ is the density of the letter at $i$. Every edge in a shift is used in just one row for this word. Every site has at most $C_W$ neighbors on $U$ by projection onto the geodesic, so all shift variances are at most $C_{\beta,W}/d$.
+
+Take an independent conditional copy $U'$ with shifts $\xi'_i$ and a second word. For this pair write $C$ for the number of contact vertices on the two lists combined, counting vertices within distance one of the other list. Let $E$ be the number of shared vertices outside $J$, counted once, and $D,D'$ the sets of difference letters. We claim that the integral of $L_U L_{U'}$ vanishes unless all differences are contacts. When they are, its absolute value is at most
+\begin{equation}\label{e:pair}
+ d^{o(1)\one_{\{J\ne\varnothing\}}}
+ \exp(C_W' C+C_W' k/d^2)
+ d^{\eta E+B_0(|D|+|D'|)},\qquad \eta=1/1000,
+\end{equation}
+where $B_0$ depends only on $A,v,\beta$ and $C_W'$ may depend on all fixed constants. We detail the estimate.
+
+
+Integrate the fields first. At a site on just the first prefix the factor is
+\[
+ \int f_i(h)\exp\!\left(-\frac{2(h-\xi_i)\xi'_i+(\xi'_i)^2}{2v}\right)\dd h .
+\]
+In the absence of a neighbor in the second prefix this is the mass of the letter, proving the asserted cancellation. Otherwise the absolute value is at most
+\[
+ \exp\{d^{o(1)}(|\xi'_i|+\xi_i^2+(\xi'_i)^2)\}.
+\]
+Indeed subtract the mass, use $|e^t-1|\le |t|e^{|t|}$, the support bound $O(\sqrt{\log d})$ and variation $d^{o(1)}$, then $1+x e^y\le e^{x+y}$ for $x,y\ge0$. The roles interchange on the other list.
+
+At a common vertex integrate the two translated signed densities against $1/p_i$. Their supremum and variation bounds cost $d^{o(1)}$. On $J$ this gives a factor at most $d^{o(1)}\exp(C_v\xi_i^2)$ by the broad reference. Outside $J$, if both letters are low, the bound is
+\[
+ d^{C_v C_*^2 a^2+o(1)}\exp(C_v\xi_i^2).
+\]
+Choose $a$ so that its power is below $\eta$. In the remaining cases replace $a$ by $A$ and bound the power by a fixed $B_0$. All random exponential factors from contact vertices so far have combined second norm at most $\exp(C_W' C)$, using Cauchy--Schwarz between the two paths and independence of shifts within each path, with variances $O_W(1/d)$.
+
+
+At sites off both lists the factor is $\exp(\xi_i\xi'_i/v)$. These pairs of shifts are independent across such sites, since an edge entering them must have its other end on a list. For their product, the log second norm is bounded by
+\[
+ C_v\sum_i|\Cov(\xi_i,\xi'_i)|+
+ C_v\sum_i\Var(\xi_i)\Var(\xi'_i),
+\]
+over the exterior sites. Indeed the moment of $e^{tXY}$ for a centered Gaussian pair is
+$((1-t\Cov(X,Y))^2-t^2\Var(X)\Var(Y))^{-1/2}$ for $t$ in the interval of finiteness about zero, which contains $2/v$ for these small variances. The covariance sum is at most $\beta^2 |U\cap U'|$ by counting common incoming edges. The variance product sum is bounded by $C_{\beta,W}(|U\cap U'|/d+k/d^2)$. Each common vertex has at most $2d$ neighbors, and two distinct vertices have at most two common neighbors. Only pairs at distance at most two can contribute, of which there are $O_W(k)$ by projection onto the geodesic. Cauchy--Schwarz now gives \eqref{e:pair}.
+
+Choose even $W\ge1000(1+B_0R)$. By Theorem~1.1 of \cite{window}, summing the bound over pairs of allowed contact sets $D,D'$ and averaging over the two prefixes costs at most $d^{o(1)}$ in total. The average bounds the second moment of the sum of the signed likelihoods after path averaging. This proves the first assertion by Cauchy--Schwarz.
+
+For the full path, $J$ is empty. The same weighted bound restricted to $C>0$ is $O(d^{-1/2})$ by \cite{window}. On $C=0$ only the pair of all-low words can contribute, giving at most $\exp(C_W' k/d^2)$. The averaged sum of likelihoods has integral one since any difference letter has mass zero. Subtracting one from the second moment and taking the square root proves the second assertion.
+\end{proof}
+
+
+\section{Stopping the expansion}
+
+\begin{proof}[Proof of Theorem~\ref{t:long}]
+Choose $a$ as in Lemma~\ref{l:cost}, then $A>a$ and integer $R$ so that $c_1 A^2>4$ and $c_1 a^2 R>4$. Fix $W$ from Lemma~\ref{l:cost}. Keep these numbers fixed as $d$ tends to infinity.
+
+Put $N=40W(R+1)$. Expand the all-absent word from the beginning. In the first and last $20W$ layers use $\T=\Lo+(\T-\Lo)$ and stop a term whenever its second summand is used. In all other layers use $\T=\Lo+\Df+\Er$. Stop at $\Er$, or when a $\Df$ first brings the number of differences in the current and preceding $N-1$ layers to $R$. For stopped terms leave all later sites absent. This is an exact linear expansion. The words reaching the end without a stop form an allowed subfamily and include the all-low word. Their averaged contribution differs from $\E_\varnothing G$ by $O(d^{-1/4})$ by Lemma~\ref{l:cost}.
+
+
+We justify summing the stopped terms without paying for all choices of their early letters. Suppose the stop occurs in layer $j$. Keep the last $N$ layers ending at $j$ in a final segment. In the $N$ layers immediately preceding this segment there are fewer than $R$ differences, since the word had not stopped then. Thus one of $R$ disjoint blocks of $20W$ layers there has no difference. Take the first such block in reverse order and cut just after that block. If there are fewer than $2N$ layers through $j$, take the early prefix empty instead. The early prefix is allowed for its own length. The final segment up to the stop has bounded length and in the case of a cluster stop contains at least $R$ differences.
+
+Group terms by stop position, cut and letters between the cut and the stop, inclusive of the stop. For each position there are only a bounded number of groups. The compatible early words form some subfamily of allowed words, determined by list positions. Reveal the axes after the cut as in Lemma~\ref{l:cost}. The graph just before the final insertions is now fixed, namely the graph with the whole suffix after the cut absent. The earlier prefix vertices are present on it. Crucially, the operation of inserting the final segment and testing $G$ is a single function of this graph's disorder, independent of the early path choices. Indeed each new row treats all present neighbors by the same rule. Thus we can first sum and average the early signed measures using Lemma~\ref{l:cost}. The resulting norm is $d^{o(1)}$.
+
+
+Lemma~\ref{l:cancel} bounds the supremum norm of the final operation by $d^{-4}$ for all cluster and $\Er$ stops. The number of their possible positions is $O_W(d)$. For the remaining stops the bound is $d^{-c_1 a^2}$, but there are only $O_W(1)$ positions at the two ends. This proves \eqref{e:long} by taking $0<c<\min(1/4,c_1a^2)$.
+\end{proof}
+
+\paragraph{Ranges.}
+The same proof works for $1\le k<4W$ with the very same construction and the contact estimate of \cite{window}. All positions then use the boundary rule. The bounds also hold along any sequences with $\log(r+1)=o(\sqrt{\log d})$, since this suffices for both holomorphic estimates in Lemma~\ref{l:cancel}. In particular, the proof does not need a convergence rate for any overlap observable in the model.
+
+\begin{thebibliography}{9}
+\bibitem{bridge} EA project. \emph{Long paths as probes of joint overlaps}. \texttt{EA\_bridge.tex}.
+\bibitem{window} EA project. \emph{Intersections of paths lifted in fresh coordinates}. \texttt{EA\_window\_paths.tex}.
+\end{thebibliography}
+\end{document}

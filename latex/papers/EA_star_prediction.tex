@@ -1,0 +1,119 @@
+\documentclass[11pt]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,booktabs,microtype}
+\usepackage[a4paper,margin=1.08in]{geometry}
+\usepackage[colorlinks=true,allcolors=blue]{hyperref}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{proposition}[theorem]{Proposition}
+\newcommand{\E}{\mathbb E}
+\newcommand{\PP}{\mathbb P}
+\newcommand{\R}{\mathbb R}
+\newcommand{\Var}{\operatorname{Var}}
+\newcommand{\tr}{\operatorname{tr}}
+\newcommand{\op}{\mathrm{op}}
+\newcommand{\HS}{\mathrm{HS}}
+\newcommand{\one}{\mathbf 1}
+\newcommand{\av}[1]{\langle #1\rangle}
+\newcommand{\dd}{\,\mathrm d}
+\numberwithin{equation}{section}
+\setlength{\emergencystretch}{1em}
+\newcommand{\Cov}{\operatorname{Cov}}
+\newcommand{\pn}[1]{\|#1\|_{2,n}}
+\newcommand{\cO}{\mathcal O}
+\newcommand{\cR}{\mathcal R}
+\newcommand{\He}{\operatorname{He}}
+\title{Predicting a spin from one row of bonds and the site fields}
+\author{EA project research draft}
+\date{17 December 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+We project the tree expansion of the magnetization onto the incident bonds of a single site. Only stars survive, and an incident gradient bound controls all higher Hermite degrees. Their sum gives the optimal prediction of a spin from the entire row and the external fields. Independent observation channels on these inputs replace the weights by their posterior means.
+\end{abstract}
+
+\section{Result}
+Take the model of \cite[Theorem 1.1]{trees}. The graph matrix $S=S_n$ is symmetric, nonnegative, with zero diagonal, row sums $s_i\le1$, $n^{-1}\sum_i s_i\to1$ and $\Delta=n^{-1}\tr S^2\to0$. The exponent is
+\[
+ \beta\sum_{i<j}\sqrt{S_{ij}}J_{ij}\sigma_i\sigma_j+\sum_i H_i\sigma_i,
+ \qquad H_i\sim N(h,v),\quad J_{ij}\sim N(0,1).
+\]
+The inputs are independent over sites and unordered pairs. Use $B=\beta^2>0$, $\beta>0$, $v\ge0$, $h^2+v>0$, and let $m_i=\av{\sigma_i}$ be the Gibbs means. With the SK minimizing measure $\mu$ and the Parisi solution $\Phi$ of \cite{trees}, put
+\[
+ a=\min\operatorname{supp}\mu>0,\quad F(x)=\Phi_x(a,x),\quad
+ L(x)=\E_N F(x+\sqrt{Ba}\,N),\quad b=\E L(H)^2\le a.
+\]
+Here and below $N$ is a fresh standard normal, $H\sim N(h,v)$, and the bound on $b$ uses the first variation $\E F(H+\sqrt{Ba}\,N)^2=a$. The functions $F,L$ are bounded by one and $1$-Lipschitz by the scalar recursion.
+
+Draw observations $Y_i$ of $H_i$ and $O_{ij}$ of $J_{ij}$ using any fixed site and bond channels, conditionally independent across inputs and independent of the thermal sample given the disorder. Write
+\[
+ M_j=\E[L(H_j)\mid Y_j],\qquad D_{ij}=\E[J_{ij}\mid O_{ij}],\qquad
+ c=\E M_j^2\,\E D_{ij}^2\le b.
+\]
+At vertex $i$ reveal its own external field exactly, together with all site observations and the observations of incident bonds. Let $\cO_i$ denote these data and put
+\[
+ T_i=\beta\sum_{j\ne i}\sqrt{S_{ij}}D_{ij}M_j,\qquad
+ K_c(x,t)=\E_N F(x+t+\sqrt{B(a-c)}\,N).
+\]
+
+\begin{theorem}\label{th:main}
+For every such pair of observation channels,
+\begin{equation}\label{eq:claim}
+ n^{-1}\sum_i\E\big|\E[\sigma_i\mid\cO_i]-K_c(H_i,T_i)\big|^2\longrightarrow0 .
+\end{equation}
+The limiting average minimum squared prediction error is
+$1-\E K_c(H,\sqrt{Bc}\,N)^2$.
+\end{theorem}
+For full observations, $c=b$ and the optimal prediction uses just $H_i$ and $\beta\sum_j\sqrt{S_{ij}}J_{ij}L(H_j)$. For no observations of other fields and perfect bond data, $c=(\E L(H))^2$, recovering the spin formula of \cite[Theorem 1.1]{joint}.
+
+\section{Summing the stars}
+First observe all fields and all incident bonds, denoting this information by $\cR_i$. Let $P_i=\E[m_i\mid\cR_i]$, and let $\Pi_k$ project onto Hermite degree $k$ in the bonds, retaining arbitrary dependence on the fields. This projection commutes with conditioning on $\cR_i$, since the conditioning simply deletes products using a nonconstant Hermite factor outside the row. In the injective tree expansion of \cite[Theorem 1.1]{trees}, all edges of a surviving tree must touch the root. The rooted star of degree $k$ has $k!$ automorphisms. Thus, in averaged squared norm, $\Pi_kP_i$ differs by $o(1)$ for each fixed $k$ from
+\begin{equation}\label{eq:star}
+ \frac{L^{(k)}(H_i)}{k!}
+ \sum_{j_1,\ldots,j_k\ \mathrm{distinct},\ j_r\ne i}
+ \prod_{r=1}^k t_{ij_r}J_{ij_r},\qquad
+ t_{ij}=\beta\sqrt{S_{ij}}L(H_j).
+\end{equation}
+For $k=0$ use the empty product. For the tail, condition on the fields. The variance identity for Hermite derivatives and Jensen's inequality give
+\[
+ \sum_{k\ge1} k\,\E_J |\Pi_k P_i|^2
+ =\sum_{j\ne i}\E_J |\partial_{J_{ij}}P_i|^2
+ \le\sum_{j\ne i}\E_J |\partial_{J_{ij}}m_i|^2\le B.
+\]
+The derivative of $m_i$ is $\beta\sqrt{S_{ij}}\Cov_{\rm Gibbs}(\sigma_i,\sigma_i\sigma_j)$, so the last bound is uniform. This yields a squared tail at most $B/(K+1)$ beyond degree $K$.
+
+Set $V_i=\sum_{j\ne i} t_{ij}^2$, $R_i=\sum_{j\ne i} t_{ij}J_{ij}$, and $Z_i=R_i/\sqrt{V_i}$, taking a fresh standard normal when $V_i=0$. Individually $Z_i$ is standard Gaussian independent of the fields. Replace the ordered sum in \eqref{eq:star} by $V_i^{k/2}\He_k(Z_i)$, using probabilists' Hermite polynomials. Indeed the latter is the $k$th derivative at zero of
+\[
+ e^{zR_i-z^2V_i/2}=\prod_{j\ne i} e^{zt_{ij}J_{ij}-z^2t_{ij}^2/2}.
+\]
+The terms with distinct indices agree. By orthogonality the squared error given the fields is $k!$ times the sum of $\prod_r t_{ij_r}^2$ over ordered tuples with a repeated index, at most $C_{k,B}\sum_j S_{ij}^2$ for $k\ge2$, and zero otherwise. Also
+\[
+ n^{-1}\sum_i\E|V_i-Bb|^2\le C_B\left(\Delta+n^{-1}\sum_i(1-s_i)^2\right)\to0
+\]
+by independence. The derivatives of $L$ are bounded at each fixed order by Gaussian smoothing. We may therefore replace $V_i$ by $Bb$ in the prefactor of each fixed Hermite polynomial, in averaged mean square.
+
+The Hermite series of $K_b(x,\sqrt{Bb}\,Z)$ has coefficients
+$(Bb)^{k/2} L^{(k)}(x)/k!$. Indeed its inner product with $e^{z Z-z^2/2}$ is $L(x+\sqrt{Bb}\,z)$ by Gaussian translation. Its mean squared tail averaged over $x=H$ vanishes by completeness, uniformly for the identical marginal laws of $(H_i,Z_i)$. Finally replacing $\sqrt{Bb}\,Z_i$ by $R_i$ costs $o(1)$ in averaged mean square by the Lipschitz bound. Taking $n\to\infty$ and then $K\to\infty$ proves \eqref{eq:claim} for full observations.
+
+\section{Observation channels}
+By conditional independence and Jensen's inequality it suffices to average $K_b(H_i,R_i)$ given $\cO_i$. The summands of $R_i$ are conditionally independent with conditional means summing to $T_i$. Their total conditional variance is
+\[
+ A_i=B\sum_{j\ne i} S_{ij}\left(\E[J_{ij}^2\mid O_{ij}]\E[L(H_j)^2\mid Y_j]
+ -D_{ij}^2 M_j^2\right).
+\]
+For fixed $i$ the bracketed variables are independent over $j\ne i$, with mean $b-c$ and bounded second moment by Jensen. As for $V_i$,
+$n^{-1}\sum_i\E|A_i-B(b-c)|^2\to0$.
+
+Replace the centered summands conditionally by independent Gaussians of matching variances. For a smooth bounded test with bounded third derivative, Taylor expansion through order two gives a total error bounded by a constant times the sum of the conditional absolute third moments of the original centered summands and their replacements. Its expectation averaged over sites is at most
+\[
+ C n^{-1}\sum_{i,j} S_{ij}^{3/2}\le C\sqrt\Delta .
+\]
+This follows from Gaussian input moments, boundedness of $L$, and conditional Jensen. For $K_b(H_i,\cdot)$ first mollify in the second coordinate, with uniform approximation error by the Lipschitz bound. Take $n\to\infty$ before removing the mollification. Boundedness upgrades the mean absolute error to mean square. Replacing $A_i$ by $B(b-c)$ costs $o(1)$ by the same Lipschitz bound. Convolution with this last Gaussian changes $K_b$ into $K_c$, proving \eqref{eq:claim}.
+
+Finally $T_i$ is independent of $H_i$, and its independent centered summands have total variance $Bc s_i$ and the same averaged third-moment bound. The preceding replacement for the bounded Lipschitz test $K_c(H_i,\cdot)^2$ gives the claimed minimum squared error by orthogonality of conditional expectation.
+\begin{thebibliography}{9}
+\bibitem{trees} EA project. \texttt{EA\_tree\_coefficients.tex}.
+\bibitem{joint} EA project. \texttt{EA\_joint\_field.tex}.
+\end{thebibliography}
+\end{document}

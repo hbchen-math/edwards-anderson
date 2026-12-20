@@ -1,0 +1,133 @@
+\documentclass[11pt]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,microtype}
+\usepackage[a4paper,margin=1.05in]{geometry}
+\usepackage[colorlinks=true,allcolors=blue]{hyperref}
+\newcommand{\E}{\mathbb E}
+\newcommand{\PP}{\mathbb P}
+\newcommand{\dd}{\,\mathrm d}
+\newcommand{\Lo}{\mathsf L}
+\newcommand{\Hi}{\mathsf H}
+\newcommand{\Df}{\mathsf D}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\numberwithin{equation}{section}
+\setlength{\emergencystretch}{1.5em}
+\title{Identifying the local correction on a lifted path\\
+\large A mean square comparison at a recorded spin}
+\author{EA project research draft}
+\date{19 December 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+The terminal of a random lift reveals all but one coordinate of a neighboring row. This remaining choice suffices to average the low interpolation rule conditionally on the terminal. For the higher interpolation rules we use a different cancellation, integrating two signed insertions under the full thermal law. Together the estimates identify the local correction in the marked path comparison with a diffuse average of the ordinary spin products.
+\end{abstract}
+
+\section{Local rows}
+
+Use the Gaussian Edwards--Anderson model and lifted path of \cite{buffer}. The graph is a product of $d$ cycles of lengths at least three. The independent bonds have variance $\beta^2/(2d)$ and mean zero. The site field is a sum of independent $H_i^0\sim N(h,v/2)$ and $H_i^a\sim N(0,v_1)$, $1\le a\le q$, with $v_1=v/(2q)$. These disorder variables enter the Gibbs exponent with a plus sign. Here $v,\beta>0$ and $h$ are fixed. Write $\E_0$ for the full disorder and two independent thermal replicas, $X_i=\sigma_i^1\sigma_i^2$, and $\E_{\rm dis}$ for ordinary disorder alone.
+
+At a marked layer $j$ of a base path $(v_i)$ the recorded site is
+\[
+ t=v_j+[j+1,j+W-1],\qquad [a,b]=\sum_{r=a}^b e_{\alpha_r}.
+\]
+The $\alpha_r$ are independent uniform draws from disjoint pools assigned periodically with period $2W$, each of size at least $c_Wd^\tau$, where $0<\tau\le1$. The base path uses no pool axes. Signs may be fixed per pool axis. The three rows of layer $i$ have centers
+\[
+ v_i+[i,i+W-1],\qquad v_i+[i,i+W],\qquad v_i+[i+1,i+W].
+\]
+Thus no possible row center is a possible recorded site, even for two different choices of offsets. All row centers in a list are distinct and those with the same color have mutual distance greater than two. We only use a fixed interval about $j$. Constants may depend on all fixed parameters, including $W$.
+
+For a row $u$ of color $a$ write $E_u$ for the neighbors counted as earlier in the list, including every neighbor outside the list. The row factor with field density $f$ is
+\begin{equation}\label{e:row}
+ L_u(f)=\frac{f(H_u^0)}{\phi_{v/2}(H_u^0-h)}
+   \prod_{i\in E_u}
+   \exp\left(-\frac{2 H_i^a w_{ui}+w_{ui}^2}{2v_1}\right),
+\end{equation}
+where $\phi_s$ is the centered Gaussian density of variance $s$. The two signed densities $\Lo,\Hi$ in \cite{buffer} have mass one, variation $d^{o(1)}$, and are supported in $|H^0|\le C_*m/2+1$ with $m=\lfloor a_0\sqrt{\log d}\rfloor,\lfloor A_0\sqrt{\log d}\rfloor$, respectively. Their supremum norms are $d^{o(1)}$. These assumptions include geometric interpolation nodes $e^{-C_*m}2^i u$, $0\le i\le m$, with $1<u<2$. We write $\Df=\Hi-\Lo$. Take $a_0$ sufficiently small that
+\begin{equation}\label{e:base}
+ \int \frac{\Lo(x)^2}{\phi_{v/2}(x-h)}\dd x\le d^\epsilon,
+ \qquad
+ \int \frac{|f(x)f'(x)|}{\phi_{v/2}(x-h)}\dd x\le d^{B_0},
+ \quad f,f'\in\{\Lo,\Df\},
+\end{equation}
+for some $\epsilon<\tau/1000$ and fixed $B_0$ independent of $W$. These bounds follow from the support and supremum estimates by direct substitution. The choice of $a_0$ precedes that of $A_0$ and $W$.
+
+\begin{lemma}\label{l:pair}
+Consider two row products $P,P'$ with letters $\Lo,\Df$, each formed from an arbitrary subset of the row positions in a fixed interval of one lift. Use two lists with any fixed offsets, on the same disorder. Let $M$ count common centers once, and $p$ the number of difference letters in the two products together. Then
+\[
+ \E_{\rm dis}|PP'|\le d^{\epsilon M+B_0p+o(1)} e^{C M}.
+\]
+If both products have only low letters and $M=0$, then
+\[
+ \E_{\rm dis}PP'=1+O_W(d^{-2}).
+\]
+\end{lemma}
+
+\begin{proof}
+The base field factors are independent of all shifts. At common centers use \eqref{e:base}, and elsewhere use total variation, or exact mass one for the signed low integral. Within one list a bond is used at most once, and a component $H_i^a$ used for compensation is also used at most once. After Gaussian integration of these components, the shift product becomes
+\[
+ \exp\left(\frac1{v_1}\sum_{(i,a)}w_{iu(i,a)}w_{iu'(i,a)}\right),
+\]
+where the sum is over components used by both lists. For each such component, $u,u'$ are the corresponding centers. The number of diagonal terms is at most $2dM$. There are $O_W(1)$ other terms, since distinct centers have at most two common neighbors. Each bond occurs at most twice, once per list.
+
+For clarity write the exponent as $g^\top K g$ in independent standard normal bonds. The symmetric matrix $K$ has maximum absolute row sum $O(1/d)$, trace $O(M)$ and squared Hilbert--Schmidt norm $O(M/d)+O_W(d^{-2})$. The Gaussian integral equals $\det(I-2K)^{-1/2}$ and its logarithm is $\operatorname{tr}K+O(\|K\|_{\rm HS}^2)$, by expanding each eigenvalue. If $M=0$ the trace vanishes. These computations give both claims, allowing the same unoriented bond to occur in opposite directions in different lists.
+\end{proof}
+
+\section{Identification}
+
+Let $J_j$ be the $3(6W+1)$ row positions from layer $j-3W$ through layer $j+3W$. From now on, form \eqref{e:row} by inserting just these positions in the full graph with all exterior sites present. For a word $w$ of $\Lo,\Df$ on those positions set $P_w(\alpha)=\prod_{u\in J_j}L_u(w_u)$ at offsets $\alpha$. Use the local rule of \cite[Section 3]{buffer},
+\begin{equation}\label{e:def}
+ Z_j^\circ=\sum_{w:\,\#\Df<R}\E_\alpha P_w(\alpha) X_t,
+ \qquad
+ \left(\E_{\rm dis}\sup_\sigma|Z_j-Z_j^\circ|^2\right)^{1/2}\le d^{-40}.
+\end{equation}
+The supremum is over both spin configurations. The second estimate comes from the deterministic truncation in that construction. The width $W$ can be any sufficiently large fixed integer after the other parameters are fixed, in particular with $\tau W>10^6(B_0R+100)$ and the geometric requirements of \cite{buffer}.
+
+\begin{theorem}\label{t:main}
+Uniformly over the permitted base paths, pools and marked positions,
+\begin{equation}\label{e:target}
+ \E_0\left|Z_j-\E_\alpha X_t\right|^2
+ \le C_W\big(d^{-\tau/2}+d^{-2ba_0^2}\big)=o(1),
+\end{equation}
+where $b>0$ is the bounded-segment constant in \cite[Lemma 2.1]{buffer}. Both offset averages in \eqref{e:def} and \eqref{e:target} are taken at fixed full spins and disorder.
+\end{theorem}
+
+\begin{proof}
+First consider the word of low letters only, writing $P=P_{\Lo\cdots\Lo}$. Condition on the draws $T=(\alpha_{j+1},\ldots,\alpha_{j+W-1})$ for the recorded site. Since $t$ is determined by $T$ and $|X_t|=1$,
+\begin{equation}\label{e:condition}
+ \E_0\left|\E_\alpha(P-1)X_t\right|^2
+ \le \E_T\E_{\rm dis}\left|\E_{\alpha\mid T} P-1\right|^2.
+\end{equation}
+The conditional average has disorder mean one. For its second moment take two offset lists conditionally independent given $T$, then fix the second list.
+
+Each first-list row is supported on an interval $[l,r]$ of at least $W$ indices, so its two endpoints cannot both belong to the $W-1$ consecutive indices in $T$. Assign $l$ to the row if free, otherwise $r$. An index is assigned at most six times, since it occurs as a left endpoint at most three times and as a right endpoint at most three times. Call an assigned index a hit if its axis occurs anywhere in the fixed second local list. The probability of a hit is at most $C_Wd^{-\tau}$, independently for distinct free indices. At any shared center, the assigned axis must be a hit, by projection onto the pool coordinates. Thus $M\le6S$, where $S$ is the number of distinct hits.
+
+For $M=0$ the signed second moment integrand, after disorder expectation, differs from one by $O_W(d^{-2})$ by Lemma~\ref{l:pair}. On $M>0$ that lemma bounds the absolute difference by $1+e^{CM}d^{\epsilon M+o(1)}$. Summing over the bounded number of possible sets of hits, their total contribution is at most
+\[
+ C_W d^{o(1)}
+ \sum_{s=1}^{C_W}\big(C_Wd^{-\tau+6\epsilon}\big)^s
+ \le C_Wd^{-\tau/2}.
+\]
+This proves the low-word estimate in \eqref{e:condition}.
+
+Next fix a word $w$ with $1\le \#\Df<R$. Its squared contribution in the joint disorder and thermal norm is
+\begin{equation}\label{e:high}
+ \E_{\alpha,\alpha'}\E_0 P_w(\alpha)P_w(\alpha') X_t X_{t'},
+\end{equation}
+where the two lists are now independent without conditioning. If some row center in the first list lies within distance two of a row center of the second, at least $W-2$ distinct axis draws of that first row must occur among the second row's axes. Indeed each missing coordinate contributes one to the distance in the pool projection. Conditional on the second list, independence and a union bound give probability at most $C_Wd^{-\tau(W-2)}$. Lemma~\ref{l:pair}, with $M\le 22W$ and $p\le 2R$, bounds the absolute contribution from these choices of offsets by
+\[
+ C_W d^{-\tau(W-2)+22W\epsilon+2B_0R+o(1)}
+ \le d^{-50}.
+\]
+
+For all other choices the two row sets are disjoint and have no edges between them. Starting from the graph with both sets absent, insert the first set in its order and then the second in its order. The product of the two likelihoods in \eqref{e:high} is exactly the density of these insertions relative to the ordinary full disorder. Indeed neither list has a neighbor in the other, so its earlier neighbors coincide with those used in its local definition. Each compensation shifts its own component, and no base component is shifted. The spin test $X_tX_{t'}$ is bounded by one and ignores all inserted spins and all disorder variables. It may use an exterior spin whose field was shifted, which is permitted for the bounded-segment estimate. Apply \cite[Lemma 2.1]{buffer} to the concatenated order, a fixed number of positions with at least two differences. That estimate uses only the ordered insertion with fresh independent rows, and requires no edges between successive positions. The absolute value of the inner signed expectation in \eqref{e:high} is at most $d^{-2ba_0^2}$. This step uses the thermal expectation before taking absolute values.
+
+There are boundedly many words, since $R,W$ are fixed. The squared norm of their sum is at most their number times the sum of their squared norms. Including the truncation error from \eqref{e:def} proves \eqref{e:target}.
+\end{proof}
+
+\begin{thebibliography}{9}
+\raggedright
+\bibitem{buffer} EA project. Reading terminal spins from a random lifted deletion. \texttt{EA\_buffered\_lift.tex}.
+\end{thebibliography}
+\end{document}

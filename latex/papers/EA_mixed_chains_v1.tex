@@ -1,0 +1,144 @@
+\documentclass[11pt]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,microtype}
+\usepackage[a4paper,margin=1.04in]{geometry}
+\usepackage[colorlinks=true,allcolors=blue]{hyperref}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\numberwithin{equation}{section}
+\newcommand{\E}{\mathbb E}
+\newcommand{\PP}{\mathbb P}
+\newcommand{\R}{\mathbb R}
+\newcommand{\one}{\mathbf 1}
+\newcommand{\dd}{\,\mathrm d}
+\newcommand{\sgn}{\operatorname{sgn}}
+\newcommand{\osc}{\operatorname{osc}}
+\newcommand{\cH}{\mathcal H}
+\setlength{\emergencystretch}{1em}
+\newcommand{\Var}{\operatorname{Var}}
+\newcommand{\Tr}{\operatorname{tr}}
+\newcommand{\divg}{\operatorname{div}}
+\newcommand{\calP}{\mathcal P}
+\title{Nonidentical blocks in series\\
+\large A uniform operator estimate from the two minimum indices}
+\author{EA project research note}
+\date{19 December 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+The minimum-index proof for identical two-terminal blocks extends to arbitrary sequences of independent blocks. We control a bivariate measure by grouping it according to the change in cumulative hazard outside one of the two minimizing indices. The two marginal estimates are asymmetric and their geometric mean is summable. This also gives a weighted path test on base graphs with nonconstant subdivision lengths.
+\end{abstract}
+
+\section{A series estimate}
+
+Let $U_i$, $1\le i\le n$, be functions of disjoint standard Gaussian vectors. Each input has an orthogonal involution reversing the sign of its $U_i$. Assume that $X_i=|U_i|$ has a continuous distribution with positive survival at every finite value. Write $\varepsilon_i=\sgn U_i$. Primes denote copies with Gaussian input correlation $1-p$, where $0\le p\le1$. For a variable $V$ with the same reversal property define
+\begin{equation*}
+ \theta_V(p)=\sup_g\E[g(V)g(V')],\qquad
+ g\text{ odd},\quad \E g(V)^2=1.
+\end{equation*}
+The Gaussian noise operator is positive semidefinite by Hermite expansion, so this is the operator norm of the corresponding bilinear form on odd functions of $V$.
+
+\begin{theorem}\label{thm:series}
+For $Y=(\prod_i\varepsilon_i)\min_i X_i$ one has
+\begin{equation}\label{eq:main}
+ \theta_Y(p)\le \exp\{-c\min(n^2p,n\sqrt p)\}
+\end{equation}
+with an absolute constant. A more general estimate uses numbers $\lambda_i\ge0$ such that for every $a,b\ge0$,
+\begin{equation}\label{eq:input}
+ \left|\E[\varepsilon_i\varepsilon_i'\one_{\{X_i>a,X_i'>b\}}]\right|
+ \le e^{-\lambda_i}\sqrt{\PP(X_i>a)\PP(X_i>b)}.
+\end{equation}
+For $n\ge3$ one has
+\begin{equation}\label{eq:profile}
+ \theta_Y(p)\le C\exp\left(-\tfrac12\min_{i\ne j}\sum_{l\ne i,j}\lambda_l\right).
+\end{equation}
+\end{theorem}
+
+One can take $\lambda_i=c_0\sqrt p$ by the Gaussian rotation argument in \cite[Lemma 1.2]{operator}, which requires only an involution and symmetric signs. To recall the argument, use the event $A=\{U_i>a\}$ of probability $u\le1/2$. The probability of starting in $A$ and ending outside it in a quarter rotation is $u(1-u)$. Split the rotation into $\lceil\pi/(2\arccos(1-p))\rceil$ equal steps when $p>0$. Stationarity, the union bound and monotonicity of the exit probability in angle by Hermite expansion give an exit probability of at least $c_0 u\sqrt p$ at the requested angle. Discarding opposite-sign terms bounds the diagonal in \eqref{eq:input}, and positivity gives the general case by Cauchy--Schwarz. Another admissible choice is $\lambda_i=-\log\theta_{U_i}(p)$ if the norm is positive. For varying blocks \eqref{eq:profile} can retain stronger upper-level estimates than the universal rotation estimate.
+
+\section{Two marginal bounds}
+
+\begin{proof}[Proof of Theorem~\ref{thm:series}]
+Write $w_i(a)=-\log\PP(X_i>a)$, $W=\sum_iw_i$ and $\nu_i$ for the joint law of $(X_i,X_i')$. The minimum has law
+\begin{equation*}
+ \mu(\dd a)=e^{-W(a)}\dd W(a).
+\end{equation*}
+Here and below differentials of continuous nondecreasing functions denote Lebesgue--Stieltjes measures. For a normalized odd $g$ write $h$ for its restriction to the positive half-line. Then $\int h^2\dd\mu=1$. Let $\kappa_i(a,b)$ be the signed expectation on the left of \eqref{eq:input}. In addition to that estimate we use
+\begin{equation*}
+ |\kappa_i(a,b)|\le e^{-\max(w_i(a),w_i(b))}.
+\end{equation*}
+
+Suppose $n\ge3$. For equal minimizing indices $i$ in the two copies use \eqref{eq:input} on all remaining blocks. Cauchy--Schwarz in $\nu_i(\dd a,\dd b)$ bounds the absolute contribution by
+\begin{equation*}
+ \exp\left(-\sum_{l\ne i}\lambda_l\right)
+ \int h(a)^2 e^{-W(a)}\dd w_i(a).
+\end{equation*}
+The integrals sum to one.
+
+For distinct minimizing indices $i,j$ first treat $a=X_i\ge b=X_j'$. Put $\alpha_l=w_l(a)-w_l(b)$ and $D_j=\sum_{l\ne j}\alpha_l$. The geometric mean of the two bounds on the unmarked indices gives
+\begin{equation*}
+ \prod_{l\ne i,j}|\kappa_l(a,b)|
+ \le \exp\left(-\tfrac12\sum_{l\ne i,j}\lambda_l\right)
+ \exp\left(-\sum_{l\ne i,j}w_l(a)+D_j/4\right).
+\end{equation*}
+After extracting the first factor and bounding the signs on the two marked indices by one, it suffices to integrate $|h(a)h(b)|$ against the sum over $i\ne j$ of the measures
+\begin{equation}\label{eq:measure}
+ \nu_i(\dd a,(b,\infty))\,\nu_j((a,\infty),\dd b)
+ \exp\left(-\sum_{l\ne i,j}w_l(a)+D_j/4\right)
+ \one_{\{a\ge b\}} .
+\end{equation}
+The expression denotes the product measure on the two independent marked pairs with the indicated cross restrictions, projected to $a,b$ and multiplied by the exponential weight. Split it according to $m\le D_j<m+1$, $m=0,1,\ldots$. Call the sum in each range $K_m$.
+
+First drop both marked restrictions in \eqref{eq:measure}. With $b$ fixed the resulting integrand relative to $e^{-W(b)}\dd w_j(b)$ equals
+\begin{equation*}
+ e^{-3D_j/4}\dd w_i(a)
+\end{equation*}
+within the given range. Summing over $i\ne j$ gives $e^{-3D_j/4}\dd_aD_j$. Integrating in that range and summing over $j$ bounds the $b$ marginal by $e^{-3m/4}\mu(\dd b)$.
+
+For the $a$ marginal drop only the first marked restriction. Relative to $e^{-W(a)}\dd w_i(a)$ the remaining integral is bounded by $e^{(m+1)/4}$ times
+\begin{equation}\label{eq:sum}
+ \sum_j\int_{0\le b\le a,\ D_j<m+1} e^{w_j(a)}\nu_j((a,\infty),\dd b).
+\end{equation}
+For each $j$ the unrestricted integral over $b\ge0$ is one. For the parts with $\alpha_j\le1$ the measure in \eqref{eq:sum} is bounded by $e\dd w_j(b)$ and $W(a)-W(b)<m+2$. Their total is thus at most $e(m+2)$. There are at most $m+2$ indices admitting a $b$ with $\alpha_j>1$ and $D_j<m+1$. Indeed choose one witness $b_j$ for every such index and take the smallest witness. At this value of $b$, every other witnessed index contributes more than one to the sum excluding the chosen index. This proves the count. After summing over $i$, the $a$ marginal is at most $C(m+2)e^{m/4}\mu(\dd a)$.
+
+By Cauchy--Schwarz,
+\begin{equation*}
+ \int |h(a)h(b)|\,K_m(\dd a,\dd b)\le C\sqrt{m+2}\,e^{-m/4}.
+\end{equation*}
+Summing and using the same argument with the copies interchanged proves \eqref{eq:profile}. The estimates hold first for bounded functions and then by $L^2$ approximation.
+
+For \eqref{eq:main} take $\lambda_i=c_0\sqrt p$. This gives $\theta_Y(p)\le C_1e^{-c_1 n\sqrt p}$, enlarging $C_1$ to cover $n=1,2$. When $n\sqrt p\ge K$ for a sufficiently large absolute $K$, the prefactor is absorbed by halving $c_1$. For $n\ge2K$ interpolate the log-convex Hermite Laplace transform of each normalized odd $g(Y)$ from time zero to time $-\log(1-K^2/n^2)\le 2K^2/n^2$, where time is $-\log(1-p)$. This gives the stated $n^2p$ exponent at smaller $p$. For $n<2K$ use $\theta_Y(p)\le1-p$ and decrease the absolute constant.
+\end{proof}
+
+\section{Networks with varying lengths}
+
+Let $H$ be a finite connected loopless multigraph with distinct probes $x,y$. Replace every edge $e$ by a chain of $n_e\ge1$ finite connected two-terminal graphs, which can all differ, with fresh interior vertices and independent standard Gaussian bonds. For the maximizing spin product $f=\sigma_x\sigma_y$ define $C(p)=\E[f(J)f(J')]$ as above.
+
+\begin{corollary}\label{cor:network}
+One has
+\begin{equation}\label{eq:path}
+ C(p)\le\exp\left\{-c\min_{\pi:x\to y}\sum_{e\in\pi}\min(n_e^2p,n_e\sqrt p)\right\}.
+\end{equation}
+If $N$ is the degree under the squared orthonormal Hermite coefficients of $f$ and $L=\min_{\pi:x\to y}\sum_{e\in\pi}n_e^2$, then
+\begin{equation}\label{eq:reciprocal}
+ \E(1/N)\le C_2/L.
+\end{equation}
+\end{corollary}
+
+\begin{proof}
+The block variable $U_i$ is half the difference of optimal scores at the two terminal products. It is continuous piecewise linear with nonzero gradients almost everywhere and changes sign under a terminal gauge. Its absolute value has positive survival at every finite argument by positive homogeneity. The chain coupling is exactly $Y$ in Theorem~\ref{thm:series}, since an incompatible sign forces at least one violated block and a weakest block suffices. The network reduces to the base graph with independent couplings $Y_e$.
+
+The joint noise operators on these variables are independent and preserve the even and odd subspaces by simultaneous sign symmetry. In the orthogonal decomposition by parity in each coupling, every nonzero component of the spin product is odd in a set of edges containing a probe path. Otherwise reversing all edges on the boundary of the component of $x$ in that set would preserve this parity component despite reversing the spin product. Multiplication of the odd operator norms from \eqref{eq:main}, followed by summation over the squared norms of the parity components, gives \eqref{eq:path}.
+
+The function $v\mapsto\min(v,\sqrt v)$ is nondecreasing, concave and vanishes at zero, hence is subadditive. Thus the sum in \eqref{eq:path} is at least $\min(pL,\sqrt{pL})$. Integrate over $p\in[0,1]$ and use $\E(1/N)\le2\E[1/(1+N)]=2\int_0^1 C(p)\dd p$.
+\end{proof}
+
+This gives a gain over the reciprocal base distance whenever every path has large squared subdivision cost relative to that distance. With all $n_e=1$ there is no such gain, including in the ordinary square.
+
+\begin{thebibliography}{9}
+\raggedright
+\bibitem{operator} EA project. \emph{An operator bound for series reduction in Gaussian spin glasses}, \texttt{EA\_minimum\_operator\_v1.tex}, December 2026.
+\end{thebibliography}
+\end{document}

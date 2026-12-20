@@ -1,0 +1,163 @@
+\documentclass[11pt]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,booktabs,microtype}
+\usepackage[a4paper,margin=1.08in]{geometry}
+\usepackage[colorlinks=true,allcolors=blue]{hyperref}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{proposition}[theorem]{Proposition}
+\newcommand{\E}{\mathbb E}
+\newcommand{\PP}{\mathbb P}
+\newcommand{\R}{\mathbb R}
+\newcommand{\Var}{\operatorname{Var}}
+\newcommand{\tr}{\operatorname{tr}}
+\newcommand{\op}{\mathrm{op}}
+\newcommand{\HS}{\mathrm{HS}}
+\newcommand{\one}{\mathbf 1}
+\newcommand{\av}[1]{\langle #1\rangle}
+\newcommand{\dd}{\,\mathrm d}
+\numberwithin{equation}{section}
+\setlength{\emergencystretch}{1em}
+\newcommand{\Cov}{\operatorname{Cov}}
+
+\newcommand{\T}{\mathsf T}
+\newcommand{\Lo}{\mathsf L}
+\newcommand{\Hi}{\mathsf H}
+\newcommand{\Df}{\mathsf D}
+\newcommand{\Er}{\mathsf E}
+\title{The volume overlap on long tori in a Gaussian field\\
+\large Transfer in two replicas at the same disorder}
+\author{EA project research notes}
+\date{December 2026}
+\begin{document}
+\maketitle
+
+\begin{abstract}
+In positive field variance, the marked overlap prediction expresses the variance of the volume overlap in terms of its thermal variance. To control the latter it suffices to exchange two independent samples from the same system. The variance of the one-dimensional interaction for this exchange depends on the disagreements across the interface. Using the local spin law, we bound the typical interaction variance by the interface variance times the squared distance from the bottom overlap to one. This improves the asymptotic sufficient length for concentration in the long direction.
+\end{abstract}
+
+\section{Statement}
+
+Consider a product of $d$ cycles of lengths at least three, with independent Gaussian bonds of variance $\beta^2/(2d)$ and mean zero, and independent Gaussian site fields of law $N(h,v)$, all in the Ising exponent. Take $\beta,v>0$ and $|h|\le 4\sqrt v/3$, or another mean covered by the local input and short-distance results specified below. Write $L$ for the length of one side and $m$ for the size of its cross section. Put
+\[
+ S=\frac{\beta^2m}{2d},\qquad
+ X_x^{ab}=\sigma_x^a\sigma_x^b,\quad
+ D^{ab}=\frac1{mL}\sum_x X_x^{ab},\quad
+ R_x^{ab}=\frac1{2d}\sum_{y\sim x}X_y^{ab}.
+\]
+The replicas are independent Gibbs samples at common disorder. Use $\av{\cdot}$ for the Gibbs average and $\E$ for expectation including the disorder and all samples. Let $\mu$ be the corresponding SK Parisi measure and $a_*=\min\operatorname{supp}\mu$.
+\begin{theorem}\label{t:main}
+Under the marked local law of \cite{local,order} and the prescribed-site result at bounded distances of \cite{rect}, if
+\begin{equation}\label{e:cond}
+ \liminf_{d\to\infty}\frac{\log L}{S}>2(1-a_*)^2 ,
+\end{equation}
+then
+\[
+ D^{12}\longrightarrow \int t\,\mu(\dd t)
+ \quad\text{in mean square}.
+\]
+The same holds jointly on any fixed finite number of off-diagonal entries.
+\end{theorem}
+
+Here $S\to\infty$ since $m\ge3^{d-1}$. We use the transfer method of \cite{long}. Its finite-volume bound in a general field uses exponent $8S$ and also controls the independence of window observations. Theorem~\ref{t:main} concerns only the asymptotic volume overlap, permitting a reduction to two samples from a single system.
+
+\section{A reduction to thermal variance}
+
+Write $b_d=\E D^{12}$. We use the two identities
+\begin{align}
+ 2\E D^{12}D^{13}&=\E(D^{12})^2+b_d^2+o(1),\label{e:two}\\
+ 3\E D^{12}D^{34}&=2\E D^{12}D^{13}+b_d^2+o(1).\label{e:three}
+\end{align}
+Indeed $D^{ab}$ is the uniform average of $R_x^{ab}$. Apply the marked local prediction at a uniform root with an additional uniform independent position for the old observation, as in \cite[Section 1]{order}. For \eqref{e:two} use anchor one with two old labels, and for \eqref{e:three} use anchor three with three old labels, both times using the old pair $12$ at the additional position. Translation invariance gives the same expectation $b_d$ at every root. Equivalently one may apply the exact limiting prediction to every subsequential joint limit at the two random roots. These uses do not require a bound on the side lengths.
+Since $\E D^{12}D^{34}=\E\av{D^{12}}^2$, subtraction gives
+\begin{equation}\label{e:thermal}
+ \E\left[\av{(D^{12})^2}-\av{D^{12}}^2\right]
+ =\tfrac23\Var(D^{12})+o(1).
+\end{equation}
+For sites $x,y$ the thermal covariance of $X_x^{12},X_y^{12}$ equals
+\[
+ \av{\sigma_x\sigma_y}^2-\av{\sigma_x}^2\av{\sigma_y}^2,
+\]
+whose absolute value is at most twice the absolute thermal covariance of the single spins. We next bound the latter.
+
+\section{Transfer on the cycle}
+
+Write $\sigma,\tau$ for two independent samples at common disorder and $X_u=\sigma_u\tau_u$. For the interface $j$ between layers $j$ and $j+1$, let
+\begin{equation}\label{e:B}
+ B_j=\sum_{uv\text{ across }j}c_{uv}J_{uv},\qquad
+ c_{uv}=\tfrac12(\sigma_u-\tau_u)(\sigma_v-\tau_v),
+\end{equation}
+where $J_{uv}$ is the bond in the exponent. Its variance under the original Gaussian law at these fixed words is
+\begin{equation}\label{e:s}
+ s_j=\frac{\beta^2}{2d}\sum_{uv\text{ across }j}c_{uv}^2
+    =\frac S m\sum_{uv\text{ across }j}(1-X_u)(1-X_v).
+\end{equation}
+For $x,y$ on different layers write $I,I'$ for the two arcs of interfaces between them and $A(I)=\prod_{j\in I}|\tanh B_j|$.
+\begin{lemma}\label{l:transfer}
+One has
+\begin{align}
+ \E\left|\av{\sigma_x\sigma_y}
+              -\av{\sigma_x}\av{\sigma_y}\right|
+ &\le 2\E[A(I)+A(I')],\label{e:cov}\\
+ \E\prod_{j\in I}\frac{|\tanh B_j|}{1-\frac12 e^{-2s_j}}
+ &\le1.\label{e:normalized}
+\end{align}
+\end{lemma}
+\begin{proof}
+The thermal covariance is $\frac12\av{(\sigma_x-\tau_x)(\sigma_y-\tau_y)}$. At fixed disorder condition on the unordered pair of words in each layer, giving identical words an auxiliary fair orientation. The orientation signs form a zero-field Ising chain on the cycle, since both samples have the same single-layer weights. The absolute values of its interactions are $|B_j|$ by \cite[Section 2]{long}. The absolute correlation between the two signs is at most $A(I)+A(I')$ by summing the two arms, or by the ratio formula in \cite{long}. The absolute prefactor for the spin differences is at most two, proving \eqref{e:cov}.
+
+For \eqref{e:normalized}, condition on the two ordered spin samples and all remaining disorder other than the Gaussian coordinate of the linear form $B_j$ at one interface. If $s_j=0$ the numerator vanishes. Otherwise the conditional density in that coordinate is proportional to
+\[
+ e^{-b^2/(2s_j)+b} Z(b)^{-2},
+\]
+where $Z$ is the single-sample partition function. Indeed the likelihood comes from the two Gibbs samples and their two bond products sum to $c_{uv}$ on every edge with nonzero coefficient. The sum of absolute speeds of the bonds in this coordinate is $1/2$, since each nonzero coefficient has magnitude two. Hence $|(\log Z^{-2})'|\le1$. The one-dimensional estimate of \cite[Section 2]{long} gives conditional mean at most one for this normalized factor. The denominators depend only on the sampled words and every other factor is fixed in this conditioning. Remove one factor at a time by conditional expectation.
+\end{proof}
+\section{Typical disagreement across a section}
+
+\begin{lemma}\label{l:typical}
+For each $\eta>0$ one has
+\begin{equation}\label{e:typical}
+ p_d:=\PP\{s_j>S((1-a_*)^2+\eta)\}\longrightarrow0
+\end{equation}
+uniformly in $j$.
+\end{lemma}
+\begin{proof}
+Fix a longitudinal unit vector $e$ and let $\mathcal A$ consist of the $2(d-1)$ signed transverse unit vectors. For $u$ on layer $j$ put
+\[
+ Y_u=\frac1{|\mathcal A|}\sum_{a\in\mathcal A}
+             (1-X_{u+a})(1-X_{u+e+a}).
+\]
+We claim that $\E|Y_u-(1-R_u^{12})^2|^2\to0$. For any $1\le b\le4$, at distinct sites $z_1,\ldots,z_b$ in a bounded ball around $u$ one has
+\[
+ \E\prod_{a=1}^b (1-X_{z_a})\longrightarrow \int(1-t)^b\,\mu(\dd t)
+\]
+uniformly. In fact the prescribed-site assertion of \cite[Theorem 1.1]{rect} identifies the limit with the one on the complete graph. On that graph the formula follows by site permutation symmetry, sampling $b$ indices without replacement instead of with replacement at cost $O_b(1/n)$, and the complete-graph overlap law. Uniformity follows by considering arbitrary sequences of the distinct sites.
+
+Now expand the two squares and mixed product in $\E|Y_u-(1-R_u^{12})^2|^2$. In each of the three averages the fraction of four-tuples with a repeated site is $O(1/d)$. For $Y_u^2$ two distinct transverse shifts give four distinct sites. In the other two terms each independently chosen neighbor has mass $1/(2d)$ per possible site. All three limits are therefore $\int(1-t)^4\,\mu(\dd t)$, proving the claim.
+The section average of $Y_u$ is exactly $s_j/S$ by transverse translation. The ordinary local law gives
+\[
+ \E\big[((1-R_u^{12})^2-(1-a_*)^2)_+\big]\longrightarrow0
+\]
+because $\mu$ is supported on $[a_*,1]$. The mean square estimate and averaging give the same assertion for $s_j/S$. This proves \eqref{e:typical}.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{t:main}]
+Choose $\eta>0$ so small that the strict inequality in \eqref{e:cond} persists with $2((1-a_*)^2+\eta)$ on the right. Write
+\[
+ \lambda_d=\tfrac12\exp\{-2S((1-a_*)^2+\eta)\}.
+\]
+On each deterministic arc of length $b$, the probability of having more than half the interfaces exceptional in \eqref{e:typical} is at most $2p_d$ by Markov's inequality. Otherwise the product of the denominators in \eqref{e:normalized} is at most $e^{-\lambda_db/2}$. As $A(I)\le1$, this gives
+\[
+ \E A(I)\le 2p_d+e^{-\lambda_db/2}
+\]
+without an independence assumption on the exceptional interfaces. Average \eqref{e:cov} over all site pairs, treating the equal layers by the trivial bound. By summing the geometric series for both arcs, the left side of \eqref{e:thermal} is at most $C(p_d+1/(\lambda_d L))$. This vanishes by \eqref{e:cond} and Lemma~\ref{l:typical}, so the volume variance vanishes as well. Its mean converges to $\int t\,\mu(\dd t)$ by the local law and translation invariance. The joint assertion follows from replica symmetry.
+\end{proof}
+\begin{thebibliography}{9}
+\raggedright
+\bibitem{long} EA project. \texttt{EA\_long\_tori.tex}.
+\bibitem{local} EA project. \texttt{EA\_local\_RPC.tex}.
+\bibitem{order} EA project. \texttt{EA\_all\_fields\_order.tex}.
+\bibitem{rect} EA project. \texttt{EA\_rectangular\_tori.tex}.
+\end{thebibliography}
+\end{document}

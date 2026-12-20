@@ -1,0 +1,226 @@
+\documentclass[11pt]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,microtype}
+\usepackage[a4paper,margin=1.04in]{geometry}
+\usepackage[colorlinks=true,allcolors=blue]{hyperref}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\numberwithin{equation}{section}
+\newcommand{\E}{\mathbb E}
+\newcommand{\PP}{\mathbb P}
+\newcommand{\R}{\mathbb R}
+\newcommand{\one}{\mathbf 1}
+\newcommand{\dd}{\,\mathrm d}
+\newcommand{\sgn}{\operatorname{sgn}}
+\newcommand{\osc}{\operatorname{osc}}
+\newcommand{\cH}{\mathcal H}
+\setlength{\emergencystretch}{1em}
+\newcommand{\Var}{\operatorname{Var}}
+\newcommand{\Tr}{\operatorname{tr}}
+\newcommand{\divg}{\operatorname{div}}
+\newcommand{\calP}{\mathcal P}
+\title{The limiting noise curve on ordinary Gaussian strips\\
+\large A stable law for the Hermite degree at growing widths}
+\author{EA project research note}
+\date{19 December 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+For a ground-state spin product on a free Gaussian strip, the limiting noise curve at rotation angle $t/(\lambda_w d)$ is $e^{-t}$, where $w$ is the width and $d$ the horizontal distance. The constant $\lambda_w$ is the limiting right angular derivative of the correlation deficit per column and satisfies $e^{-Cw}\le\lambda_w\le C\sqrt w$. The convergence is uniform when $w\log(w+1)$ is at most a sufficiently small constant times $\log d$. The Hermite degree divided by $\lambda_w^2d^2$ converges to the positive stable law with Laplace transform $e^{-\sqrt{2s}}$. Under the same scaling the times and horizontal positions of changes form a Poisson process in the limit. The proof localizes changes of the optimizing word using rigid columns and estimates multiple crossings by a second switching threshold.
+\end{abstract}
+
+\section{Statement}
+
+On the ordinary free nearest-neighbor rectangle $\{1,\ldots,N\}\times\{1,\ldots,w\}$ take independent standard Gaussian bonds $J$. Let $f=\sigma_x\sigma_y$ for spins maximizing the score $\sum_{e=ij}J_e\sigma_i\sigma_j$, with distinct probes at horizontal separation $d=|x_1-y_1|$. Let $Z$ be an independent copy of $J$. Write
+\begin{equation*}
+ R_{xy}(\theta)=\E[f(J)f(J\cos\theta+Z\sin\theta)],
+ \qquad C_{xy}(p)=R_{xy}(\arccos(1-p)).
+\end{equation*}
+We consider $0\le\theta\le\pi/2$. Let $D$ denote the total degree sampled by the squared coefficients of $f$ in normalized product Hermites. Then $R_{xy}(\theta)=\E(\cos\theta)^D$. For $0<q<1$ define $p_q$ by $C_{xy}(p_q)=q$.
+
+\begin{theorem}\label{thm:main}
+There are numerical constants $c,C>0$ and positive constants $\lambda_w$ depending only on $w$ with
+\begin{equation}\label{eq:lambda}
+            e^{-Cw}\le\lambda_w\le C\sqrt w
+\end{equation}
+such that the following holds uniformly as $d\to\infty$ whenever
+\begin{equation}\label{eq:regime}
+                w\log(w+1)\le c\log d .
+\end{equation}
+For each finite $T$,
+\begin{equation}\label{eq:curve}
+ \sup_{0\le t\le T}
+   \left| R_{xy}\left(\frac{t}{\lambda_w d}\right)-e^{-t}\right|
+       \longrightarrow0 .
+\end{equation}
+Consequently for fixed $q\in(0,1)$ and $s\ge0$,
+\begin{equation}\label{eq:stable}
+ \lambda_w^2d^2 p_q\longrightarrow\tfrac12\log^2(1/q),
+ \qquad
+ \E\exp\left(-\frac{sD}{\lambda_w^2d^2}\right)
+       \longrightarrow e^{-\sqrt{2s}} .
+\end{equation}
+There is no restriction on the containing length $N\ge d+1$ or on the probe rows.
+\end{theorem}
+
+The second limit in \eqref{eq:stable} gives weak convergence to the distribution with density $e^{-1/(2x)}/\sqrt{2\pi x^3}$ on $x>0$, by its Laplace transform. For width one the exact correlation is $(1-2\theta/\pi)^d$, so $\lambda_1=2/\pi$.
+
+\begin{corollary}\label{cor:average}
+For uniform ordered distinct probes let $\overline R(\theta)$ be the averaged correlation. Under $w\log(w+1)\le(c/2)\log N$ and $N\to\infty$,
+\begin{equation*}
+ \overline R\left(\frac{t}{\lambda_w N}\right)
+ \longrightarrow 2\int_0^1(1-u)e^{-tu}\dd u
+\end{equation*}
+uniformly on bounded intervals of $t\ge0$. In particular $\lambda_w^2 N^2 p_q$ for the averaged threshold tends to $t_q^2/2$, where the integral with its factor two equals $q$ at $t=t_q$.
+\end{corollary}
+
+\section{A finite-graph expansion}
+
+First let the graph be any connected finite simple graph with $M\ge1$ independent Gaussian bonds. For each edge $e$ let $T_e$ be the switching threshold in its own coupling. Denote by $C_e$ the cut on which the two constrained optimizing bond words for the signs of $e$ differ. Both variables are determined by the other bonds. The winning sign at $e$ is $\sgn(J_e-T_e)$. Write $\phi$ for the standard normal density.
+
+\begin{lemma}\label{lem:finite}
+Let
+\begin{equation}\label{eq:rate}
+ A_{xy}=2\sqrt{2/\pi}\sum_e \E\left[
+   \frac{\phi(T_e)\one_{\{C_e\text{ separates }x,y\}}}{\sqrt{|C_e|}}
+ \right].
+\end{equation}
+For numerical constants $C_1,\theta_0>0$ and $0<\theta\le\theta_0$,
+\begin{equation}\label{eq:expand}
+ 0\le A_{xy}\theta-(1-R_{xy}(\theta))
+               \le C_1 M^4\theta^{3/2}.
+\end{equation}
+\end{lemma}
+\begin{proof}
+Consider $J(u)=J\cos u+Z\sin u$ over $[0,\theta]$. As in the rotation proof of \cite{strip}, all word switches are almost surely transverse ties of two maximizing words. Three distinct sign vectors are affinely independent, so a triple equality at any angle has probability zero. Write $K$ for the number of word switches and $K_f$ for those that change $f$.
+
+The expected number $\E K_f$ equals $A_{xy}\theta/2$. To verify the equality, use $Y_e(u)=J_e(u)-T_e(J(u))$ and integrate
+\begin{equation}\label{eq:cross}
+ \frac{\one_{\{|Y_e(u)|<h\}}}{2h}|Y'_e(u)|
+ \frac{\one_{\{C_e\text{ separates }x,y\}}}{|C_e|}
+\end{equation}
+in $u$, summing over $e$. The cut is evaluated at time $u$. At a zero of $Y_e$ the two constrained optimizers are strict in their sectors and hence locally fixed. Every change of $f$ is counted once in the limit $h\downarrow0$. At fixed graph size the integrals are uniformly bounded by a deterministic constant because each $Y_e$ is piecewise sinusoidal with a bounded number of monotone pieces. Indeed each pair of candidate scores can cross at most once on this interval almost surely. At a fixed time the velocity is independent standard Gaussian given $J(u)$, and the derivative is its inner product with a signed vector on $C_e$. Integrating out the velocity and then the current coordinate at $e$ gives the equality, by bounded convergence.
+
+Since $1-R_{xy}=2\PP(K_f\text{ odd})$, the error in \eqref{eq:expand} is nonnegative and bounded by $2\E[K\one_{\{K\ge2\}}]$. Outside
+\begin{equation*}
+                 \|J\|+\|Z\|>\sqrt{M/\theta}
+\end{equation*}
+each score difference varies by at most $2M\sqrt\theta$ throughout the rotation. The exceptional event contributes at most $C_2\theta^{3/2}$ to the last expectation. In detail, $K\le4^M$ by counting pairs of words, while the exceptional probability is at most $2^M\exp(-M/(8\theta))$ by the Gaussian squared-norm exponential moment for $(J,Z)$. Choose $\theta_0$ sufficiently small.
+
+If $K\ge2$, at each switch a third word became optimal at some other switch. This follows because two fixed distinct word scores cannot cross twice. At the present switch that third word is within $2M\sqrt\theta$ of the best score outside the exceptional event. For any switching edge $e$ the third word belongs to one of its two constrained sectors and is distinct from its maximizer. Some other bond $b\ne e$ thus has half-loss at most $M\sqrt\theta$ for reversing its product in that sector. Denote by $E_e$ the event that such a half-loss at some $b$ in either $e$ sector is less than $2M\sqrt\theta$.
+
+The event $E_e$ uses only the bonds off $e$. Its probability at a fixed time is at most $C_3 M^2\sqrt\theta$, since the half-loss for a variable product $b$ is the absolute distance of $J_b$ from a scalar threshold determined off $b$, even in the pinned sector. A fixed product cannot contribute. The strict slack in the definition of $E_e$ ensures that the event holds in a neighborhood of each relevant switch. Multiply the first two factors in \eqref{eq:cross} by $\one_{E_e}$ and count all switches, dropping the fractional weight. Applying Fatou, integrating the velocity, then conditioning off $e$ and using $|C_e|\le M$ bounds the expected count on the nonexceptional event with $K\ge2$ by
+\begin{equation*}
+ C_4\theta\sqrt M\sum_e\PP(E_e)\le C_5 M^{7/2}\theta^{3/2}.
+\end{equation*}
+This proves the lemma.
+\end{proof}
+
+\section{Comparing actual changes in a block and in the full strip}
+
+Write $B_w=\exp(C_6w\log(w+1))$, where the numerical $C_6$ can be increased finitely many times. A block is the free subrectangle on a consecutive interval of columns and all $w$ rows. Use the same Gaussian pairs inside the block for both optimization problems. Let $I_e$ be the indicator that the maximizing product at $e$ changes between the endpoints of the rotation, and let $I_e^B$ denote its block version.
+
+\begin{lemma}\label{lem:local}
+For a block bond $e$ let $r$ be the minimum horizontal distance from its endpoints to the two end columns of the block. For $0\le\theta\le\theta_0$,
+\begin{equation}\label{eq:local}
+ \PP(I_e\ne I_e^B)\le B_w\theta\exp(-r/B_w),
+ \qquad \PP(I_e=1)\le B_w\theta .
+\end{equation}
+\end{lemma}
+\begin{proof}
+A column is rigid for a single input if all vertical magnitudes there exceed four and all incident horizontal magnitudes are below $1/(2w)$. In the ground state all these vertical bonds must be satisfied. Otherwise changing the column alone gains at least eight from vertical bonds and loses at most two elsewhere. The same conclusion holds in either sector of a prescribed product at an edge not touching this column. Thus the column spin profile is fixed up to reversal, and fixing its orientation separates the optimization on the two sides.
+
+For the two endpoints of the rotation use common rigid columns on which the vertical signs also agree between samples. The probability at any column is at least $B_w^{-1}$ after increasing $C_6$. Indeed require each vertical $J$ in $[6,7]$ and its innovation in $[-1,1]$, reducing $\theta_0$ if necessary. Require both $J$ and the innovation on each incident horizontal bond to be in $[-1/(8w),1/(8w)]$. Events in columns of a fixed parity are independent. Two common rigid columns, one strictly on each side of $e$ inside the block and away from the ends, force identical block and full products at $e$ at both times. The region between them is optimized with the same two prescribed column profiles up to independent reversals. The optimal relative orientation is determined by the interior, since reversing the entire part beyond one rigid column preserves its score there. Uniqueness holds for all fixed profiles simultaneously off a null set.
+
+Let $E$ be failure to find such columns, using just the sufficient input tests given above and searching at fixed parity. It depends only on the original Gaussian pairs off $e$, and
+\begin{equation*}
+               \PP(E)\le C_7\exp(-r/B_w).
+\end{equation*}
+At each fixed time $u$, $\E |C_e(J(u))|\le B_w$ in either graph. In fact the nearest single-input rigid columns strictly on the two sides of $e$, stopped at the ends, confine the cut between the two constrained optimizers. The expected distances have geometric bounds by the same parity sampling. The number of bonds is at most a numerical constant times the intervening length times $w$.
+
+To retain a factor of $\theta$ on failure, apply the crossing integral for the sign at $e$ with the additional indicator $\one_E$. Given $J_{-e}(u)$ and all the corresponding velocities off $e$, the current Gaussian coordinate $J_e(u)$ is still independent of $E$, the threshold and $Y'_e(u)$. The latter derivative uses the independent velocity at $e$ and the current constrained optimizers off $e$. Integrating out $J_e(u)$ in the crossing integral therefore gives
+\begin{equation*}
+ \PP(I_e=1,E)\le C_8\int_0^\theta
+       \E[\one_E|Y'_e(u)|]\dd u
+ \le C_8\theta\sqrt{\PP(E) B_w},
+\end{equation*}
+since $\E|Y'_e(u)|^2=\E|C_e(J(u))|$. The same estimate holds in the block. Sum the bounds and enlarge $C_6$ to get the first inequality of \eqref{eq:local}. Dropping the indicator gives the second one.
+\end{proof}
+
+For $L\ge2$, let $R_{L,w}$ denote the correlation between the first and last columns of a free length-$L$ strip, using the first row at both ends. Let $A_{L,w}=-R_{L,w}^{\prime}(0+)$ be its rate from \eqref{eq:rate}. Partition the $d+1$ columns between the probes, endpoints included, into $k=\lfloor(d+1)/L\rfloor$ complete length-$L$ blocks and a remainder. Use the first row between the two probe columns, connecting the actual probes by vertical paths. The product of the change signs $(-1)^{I_e}$ along this path is the relative-spin change sign. Replace the internal horizontal bonds in every complete block by their block versions and drop the other bonds. The complete blocks are independent. Summing \eqref{eq:local} across a block costs at most $C_9 B_w^2\theta$, since there are at most two edges at each distance. The dropped bonds number at most $k+L+2w$. Thus after increasing $C_6$,
+\begin{equation}\label{eq:product}
+       |R_{xy}(\theta)-R_{L,w}(\theta)^k|
+                 \le B_w\theta (k+L+1).
+\end{equation}
+
+\section{The rate and the scaling limit}
+
+\begin{proof}[Proof of Theorem~\ref{thm:main}]
+First keep $w,L$ fixed. Differentiate \eqref{eq:product} at $\theta=0$ from the right, using Lemma~\ref{lem:finite} on each finite graph. Applied to a rectangle of length $N=d+1$ with both probes in row one at opposite ends this gives
+\begin{equation*}
+ |A_{N,w}-\lfloor N/L\rfloor A_{L,w}|
+       \le B_w(\lfloor N/L\rfloor+L+1).
+\end{equation*}
+By the proof of the rotation lower bound in \cite{strip}, $0\le A_{N,w}\le C_{10}N\sqrt w$ for $N\ge w$. Dividing by $N$ and sending $N\to\infty$ bounds the difference of the upper and lower limits by $2B_w/L$. Thus
+\begin{equation}\label{eq:limit}
+ \lambda_w=\lim_{N\to\infty}\frac{A_{N,w}}N,
+ \qquad |\lambda_w-A_{L,w}/L|\le B_w/L .
+\end{equation}
+The upper bound in \eqref{eq:lambda} follows. For the lower bound use \cite[Theorem 1.1]{strip} at level $1/2$, which gives $p_{1/2}\le C_{11}e^{C_{12}w}/(N-1)^2$ on these same rectangles. The rotation estimate $1-R_{N,w}(\theta)\le A_{N,w}\theta$ and $\arccos(1-p)\le C_{13}\sqrt p$ imply $A_{N,w}\ge c_{14}e^{-C_{15}w}(N-1)$. This proves \eqref{eq:lambda}.
+
+Now take $L=\lfloor d^{1/10}\rfloor$. Choose $c$ in \eqref{eq:regime} so small that for large $d$,
+\begin{equation*}
+        B_w\le d^{1/100},\qquad w\le d^{1/100},
+        \qquad \lambda_w^{-1}\le d^{1/100}.
+\end{equation*}
+At $\theta=t/(\lambda_w d)$ with bounded $t$, the error in \eqref{eq:product} tends uniformly to zero. By \eqref{eq:expand}, with $M\le 2Lw$,
+\begin{equation*}
+ k\left|1-R_{L,w}(\theta)-A_{L,w}\theta\right|
+       \le C_1 k(2Lw)^4\theta^{3/2}=o(1).
+\end{equation*}
+Equation~\eqref{eq:limit} gives $k A_{L,w}\theta=t+o(1)$, since $kL/d\to1$ and $kB_w\theta\to0$. Consequently $R_{L,w}(\theta)^k=e^{-t}+o(1)$ uniformly, proving \eqref{eq:curve}. Monotonicity and $1-\cos u\sim u^2/2$ give the threshold limit. Taking $\theta=\arccos(\exp(-s/(\lambda_w d)^2))$ proves the second limit in \eqref{eq:stable}.
+\end{proof}
+
+\begin{proof}[Proof of Corollary~\ref{cor:average}]
+For any fixed $\epsilon>0$, all pairs with $d\ge\epsilon N$ meet \eqref{eq:regime} for large $N$. Apply \eqref{eq:curve} uniformly with argument $td/N$. The discarded fraction is $O(\epsilon+1/N)$. The law of $d/N$ converges to the distance of two independent uniform points on $[0,1]$, of density $2(1-u)$. Uniformity follows by boundedness and equicontinuity of $e^{-tu}$ for $0\le u\le1$ and bounded $t$. Let $\epsilon\downarrow0$ and use monotonicity for the threshold.
+\end{proof}
+
+\section{A Poisson limit for the positions and times of changes}
+
+Use the same Gaussian pair $(J,Z)$ throughout the rotation. Take $x$ to the left of $y$ and use the first-row path with vertical connectors as before. At an angle $u$ where $f$ changes, record the leftmost horizontal edge on this path whose maximizing product changes. For an edge starting in column $i$ the mark is $(i-x_1)/d$. Use mark zero if no such edge exists. Denote this mark by $z_u$. Ties at a switch are interpreted using the two one-sided limits.
+
+\begin{theorem}
+In the regime of Theorem~\ref{thm:main}, for every fixed $T>0$ the random point measure
+\begin{equation*}
+ \sum_{0<u\le T/(\lambda_wd)\, :\, f\text{ changes at }u}
+                   \delta_{(z_u,\lambda_w d u)}
+\end{equation*}
+converges in distribution on $[0,1]\times[0,T]$ to a Poisson point process with intensity $\dd z\,\dd t/2$.
+\end{theorem}
+\begin{proof}
+Set $\theta=T/(\lambda_w d)$ and use the same blocks as in the scaling proof. The localization comparison holds simultaneously for the complete histories of changes, with the same error bound after increasing constants. Indeed the sufficient Gaussian input tests for common rigid columns in Lemma~\ref{lem:local} hold throughout $[0,\theta]$. On success the full and block products agree at all rational angles simultaneously, hence have identical switches by piecewise constancy. On failure the crossing integral with $\one_E$ bounds the probability of even one switch in either history. It also bounds the probability of any change on a dropped bond when the failure indicator is omitted. Thus with probability $1-O(B_w\theta(k+L+1))=1-o(1)$, all retained horizontal bonds have their block histories of changes and no dropped path bond changes.
+
+Different blocks almost surely have disjoint switch times, by independence and absence of ties at fixed times. On the preceding event each change of $f$ corresponds to exactly one change of the relative product of a complete block, and conversely. Its mark differs from $z_j=(j-1)L/d$ in block $j$ by at most $L/d$. The expected total number of block relative-product changes is $kA_{L,w}\theta/2=O(1)$. Hence replacing the marks by $z_j$ and using the independent block histories changes the expected Laplace functional of every continuous $g\ge0$ by $o(1)$, by uniform continuity on the compact rectangle.
+
+For block $j$, the expected counting measure of relative-product switches in the scaled time variable is $A_{L,w}\dd t/(2\lambda_w d)$ by the crossing computation and rotation invariance. Write $F_j$ for its expected Laplace functional using $g(z_j,\cdot)$. The proof of Lemma~\ref{lem:finite} bounds the expected number of switches on the event of two or more word switches. Since the single-switch expansion is exact for zero or one switch, we have
+\begin{equation*}
+ 1-F_j=\frac{A_{L,w}}{2\lambda_w d}
+              \int_0^T (1-e^{-g(z_j,t)})\dd t
+              + O((2Lw)^4\theta^{3/2}).
+\end{equation*}
+The errors sum to $o(1)$ and $kA_{L,w}/(\lambda_w d)\to1$. Taking the product over the blocks and using the Riemann sum now gives the limit
+\begin{equation*}
+ \exp\left(-\frac12\int_0^1\int_0^T(1-e^{-g(z,t)})\dd t\dd z\right).
+\end{equation*}
+This characterizes the stated convergence. Indeed bounded expected total mass gives tightness for the block measures on this compact space, and the joint Laplace transforms of integrals of nonnegative continuous functions determine their law.
+\end{proof}
+
+The argument applies to free strips of ordinary Gaussian bonds. The localization estimate depends on the probability of rigid columns. It cannot supply the same limit at comparable side lengths.
+
+\begin{thebibliography}{9}
+\raggedright
+\bibitem{strip} EA project. \emph{A quadratic noise scale on ordinary Gaussian Ising strips}, \texttt{EA\_gaussian\_strips\_v1.tex}, December 2026.
+\end{thebibliography}
+\end{document}

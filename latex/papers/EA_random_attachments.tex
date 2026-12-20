@@ -1,0 +1,229 @@
+\documentclass[11pt]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,booktabs,microtype}
+\usepackage[a4paper,margin=1.08in]{geometry}
+\usepackage[colorlinks=true,allcolors=blue]{hyperref}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{proposition}[theorem]{Proposition}
+\newcommand{\E}{\mathbb E}
+\newcommand{\PP}{\mathbb P}
+\newcommand{\R}{\mathbb R}
+\newcommand{\Var}{\operatorname{Var}}
+\newcommand{\tr}{\operatorname{tr}}
+\newcommand{\op}{\mathrm{op}}
+\newcommand{\HS}{\mathrm{HS}}
+\newcommand{\one}{\mathbf 1}
+\newcommand{\av}[1]{\langle #1\rangle}
+\newcommand{\dd}{\,\mathrm d}
+\numberwithin{equation}{section}
+\setlength{\emergencystretch}{1em}
+\newcommand{\Cov}{\operatorname{Cov}}
+\title{Averaging the two ends of a deleted path\\
+\large Random attachments in the Gaussian torus overlap proof}
+\author{EA project research notes}
+\date{December 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+An arm joining a prescribed region to a sampled terminal has two short attachments. We randomize the starting point by choosing a spare leaf of a tree. A local envelope bounds the absolute error from each attachment. To average these envelopes under a common law, we restore bounded end segments by a fixed-hole comparison and use a high-moment estimate for the remaining path. The resulting conditional estimate is sufficient for the capped exponential test.
+\end{abstract}
+
+\section{Range and inputs}
+
+Use independent $N(0,\beta^2/(2d))$ edge couplings and independent $N(h,v)$ fields on a product of cycles of lengths $L_i\ge3$, with the field range and project inputs of \cite{cap}. In particular $\beta,v>0$ are fixed, and the range includes $|h|\le4\sqrt v/3$. Let $r=\beta^2/v$.
+\begin{theorem}\label{thm:main}
+Subject to the comparison and local inputs in \cite{cap}, the SK cascade conclusion for the global site overlap array and the joint complete-graph limit at prescribed sites hold on equal sides $L=O(d^\kappa)$ whenever
+\begin{equation}\label{eq:range}
+ 0\le\kappa<\min\left\{\frac14,\frac1{2+r},\frac{2+r}{6+6r}\right\}.
+\end{equation}
+The same improvement applies to the anisotropic and window conclusions of \cite[Theorem 1.1]{rect}, with $\xi$ below the bound in \eqref{eq:range} and $\zeta>0$ sufficiently small.
+\end{theorem}
+
+Choose $\xi>\kappa$ strictly below the right side of \eqref{eq:range}. We use the two different interpolation parameters of \cite[Section 2]{cap}. This time the first parameters satisfy
+\begin{equation}\label{eq:first}
+ \xi<b<\frac{a^2}{2r}\quad\text{and}\quad a^2/2+2b<1 .
+\end{equation}
+They exist since $(2+r)\xi<1$. For the simultaneous comparison choose
+\begin{equation}\label{eq:second}
+ \xi<\alpha<1-3\xi,\qquad b'<(a')^2/(2r)
+ \quad\text{and}\quad 3\xi-\alpha<\min(b',1-(a')^2/2).
+\end{equation}
+Indeed one can take $(a')^2/2=r/(1+r)$ since $6\xi<1+1/(1+r)$. Choose also $\xi<\gamma<\theta<1-3\xi$ with $\theta>\alpha$. Take $\zeta>0$ so small that
+\begin{equation}\label{eq:slack}
+ \begin{aligned}
+ &\xi+10\zeta<\min(b,\gamma,\alpha),\qquad 3\xi+30\zeta+\theta<1,\\
+ &3\xi+30\zeta-\alpha<\min(b',1-(a')^2/2)
+ \qquad\text{and}\qquad 4\xi+40\zeta<1 .
+ \end{aligned}
+\end{equation}
+As in \cite[Section 3]{cap}, use a real scale $D_0\to\infty$, $D_0\le d$, with
+\begin{equation*}
+ s=D_0^{-\zeta},\quad H=D_0^\xi,\quad B_i=Hs^{-i},\quad
+ m=\lceil H^3s^{-29}\rceil,\quad t=H^{-1}s^{10}
+ \quad\text{and}\quad D_0^\alpha/2\le j\le D_0^\alpha .
+\end{equation*}
+The notation $\E_D$ includes ordinary disorder off the deleted set $D$ and two thermal samples in common disorder with plus extension. Denote full expectation by $\E_0$.
+
+\section{A bound on the averaged likelihood}\label{sec:envelope}
+
+Consider a fixed induced graph with $N=d^{1-o(1)}$ disjoint nonadjacent candidate blocks $U_i$ of size one to four. For every test $0\le G\le1$ ignoring their sites, the proof of \cite[Lemma 2.1, the sparse grid and truncation steps]{explicit} gives a disorder variable $\bar L$ such that
+\begin{equation}\label{eq:transfer}
+ \left|\frac1N\sum_i\E_{U_i}G-\E_0[\bar L G]\right|
+ \le d^{-b}\frac1N\sum_i\E_{U_i}G+e^{-cd}.
+\end{equation}
+Here $\bar L$ is the average of the truncated likelihoods $L_i$ of that proof with parameter $a$ of \eqref{eq:first}. Each uses only fields on $U_i$ and its neighbors and bonds incident to $U_i$. In particular these are fixed functions of the local ordinary disorder on the specified graph. The proof before the final use of Bernstein gives \eqref{eq:transfer} for \eqref{eq:first}, since the only additional restriction there was on the final exceptional probability.
+
+\begin{lemma}\label{lem:mgf}
+Uniformly over all such families with $N\ge c_0d/\log^2d$ and $N\le d$,
+\begin{equation}\label{eq:mgf}
+ \E\exp\left(d^b|\bar L-1|\right)\le 2
+\end{equation}
+for all sufficiently large $d$. This remains true with $|\bar L-1|$ replaced by the maximum of at most $d^{C_0}$ such errors, for each fixed $C_0$. The graphs for these errors may be induced subgraphs of one fixed graph, with inputs restricted from its ordinary disorder.
+\end{lemma}
+\begin{proof}
+Take small $\eta>0$ and $\tilde b>b$ with $a^2/2+2\eta+2\tilde b<1$. The truncation at $d^\eta$ in \cite{explicit} gives $|L_i|\le d^{a^2/2+\eta+o(1)}$. Given exterior fields off the whole family the likelihoods are independent and their conditional second moments are at most $d^{a^2/2+2\eta+o(1)}$. By conditional Bernstein and integration of its tail, for large $d$ and $x\ge d^{-\tilde b}$ the deviation of the average from its conditional mean exceeds $x$ with probability at most
+\begin{equation*}
+ 2\exp\left(-d^{1-a^2/2-2\eta-o(1)}\min(x^2,x)\right).
+\end{equation*}
+
+We detail the conditional means since here the entire exponential moment is needed. For a block let $\xi_j$ be the exterior field shift and $r_j=\Var\xi_j\le C/d$, with $\sum_jr_j\le4\beta^2$. The untruncated conditional mean of its likelihood is
+\begin{equation*}
+ M=\prod_j\frac{\phi_{v+r_j}(H_j-h)}{\phi_v(H_j-h)} ,
+\end{equation*}
+where $\phi_v$ is the centered Gaussian density with variance $v$. Its logarithm has expectation of size $O(1/d)$ in absolute value, and the centered logarithm has moment generating function at most $\exp(Cu^2/d)$ for $|u|\le cd$ by Gaussian integration. On $\sum_jr_j(H_j-h)^2\le C_1$ the conditional mean changes by at most $O(e^{-c_\eta\log^2d})$ on truncation, by the Gaussian tail bound of \cite[Section 2]{cap}. This event fails with probability at most $e^{-cd}$ for $C_1$ large. Moreover $M$ itself is bounded above by $e^{C_2}$ there, directly from the displayed product. Thus, up to a fixed large constant in $x$, the probability of a discrepancy larger than $x$ of the conditional mean from one is at most $C e^{-c d\min(x^2,1)}$ for $x\ge d^{-\tilde b}$. For $x$ above that constant the probability is at most $C e^{-cd}$. The same bounds hold for the average with a factor $N$ by a union bound.
+
+Combine the two deviation estimates, allowing a union over polynomially many choices. Let $V$ denote the maximum in the assertion. On $V\le 2d^{-\tilde b}$ its exponential in \eqref{eq:mgf} is $1+o(1)$. On $[2d^{-\tilde b},1]$, the quadratic exponents dominate $d^b x$ uniformly by the strict slack. At $x\ge1$ the linear Bernstein exponent still dominates $d^b x$, and the exceptional $e^{-cd}$ term is integrable against this weight up to the deterministic maximum $1+d^{a^2/2+\eta+o(1)}$ by \eqref{eq:first}. Integrating the bounds using
+$\E e^{d^b V}=1+\int_0^\infty d^b e^{d^b x}\PP(V>x)\dd x$
+proves the result.
+\end{proof}
+
+\begin{lemma}\label{lem:average}
+Let $V_y$ be nonnegative variables each using only ordinary independent inputs in a graph ball of fixed radius $R_0$ about $y$, with $\E e^{d^bV_y}\le2$. For probability weights $\pi_y$ write
+\begin{equation*}
+ q=\sup_x\sum_{y:\operatorname{dist}(x,y)\le 2R_0+2}\pi_y .
+\end{equation*}
+Then
+\begin{equation}\label{eq:average}
+ \E\left(\sum_y\pi_y V_y-2d^{-b}\right)_+\le d^{-b} e^{-1/q}.
+\end{equation}
+\end{lemma}
+\begin{proof}
+Assign each $y$ a finite union $I_y$ of subintervals of $[0,q]$ of total length $\pi_y$, disjoint for pairs at distance at most $2R_0+2$. This can be done greedily, since the preceding incompatible sets use length at most $q-\pi_y$. For each $u\in[0,q]$ the variables with $u\in I_y$ are independent. Partition the interval at all endpoints. H\"older's inequality with weights equal to the lengths of the pieces divided by $q$ gives
+\begin{equation*}
+ \log\E\exp\left(\frac{d^b}{q}\sum_y\pi_yV_y\right)
+ \le \frac1q\int_0^q \log\E\exp\left(d^b\sum_{y:u\in I_y}V_y\right)\dd u
+ \le \frac{\log 2}{q}.
+\end{equation*}
+Exponential Markov and integration of the upper tail give \eqref{eq:average}.
+\end{proof}
+
+\section{The random starting point}\label{sec:geometry}
+
+Take distinct poles $x,z$ within distance $k=\lfloor d/\log^4d\rfloor$. As in \cite[Section 3]{cap}, reserve $\lfloor d/\log^2d\rfloor$ axes and use $T_*=(I+S_*)/2$ for sampling, where $S_*$ uses only the remaining axes. Exclude from all auxiliary pools the axes of a main geodesic between the poles. Draw $m$ independent endpoints of $T_*^j$ at each pole and condition on distances at least ten between terminals and from either pole. As in \cite[Section 3]{cap}, the probability for one endpoint to lie in any ball of a fixed radius is bounded by $Ce^{-cj}$, uniformly in its center. Indeed the proof there counts fresh axes and works for any fixed radius. The conditional marginal of an active terminal given the others differs from its unconditioned law by at most $C m e^{-cj}$ in total variation.
+
+Fix a sufficiently large constant $W$ as in the lifted path estimates of \cite[Section 3]{cap}. At each pole take a deterministic tree embedded in new reserved axes by adding a distinct unit vector on every edge. Use a full binary tree of height $\lceil\log_2(2m)\rceil$, designating $2m$ leaves and extending each by a chain of $200W$ additional edges on separate new axes. Call these final leaves the available starting points. The two trees use disjoint axes. Independently at each pole assign the $m$ terminal indices to distinct available starting points by a uniform injection. These assignments are independent of the endpoints. In particular, after fixing the other assignments, one index has a uniform choice among $m+1$ leaves.
+
+Use a geodesic from the assigned leaf $y$ to its terminal $u$, first erasing the tree coordinates, then using a shortest path from its pole to $u$. This is a geodesic since the coordinate sets are disjoint. Choose the lift of each such geodesic and the main geodesic by the private pools of \cite[Section 3]{cap}, each of size $\lceil C d^\theta\rceil$. For each terminal arm, the free axes of its geodesic and private pool number at most $C'd^\theta$ by $\alpha<\theta$. The total number of base and lift axes used is at most $k+O_W(m\log(2m)+mj+md^\theta)=o(d)$. The private pools and the $O_W(m)$ tree axes together take $o(d/\log^2d)$ reserved axes by \eqref{eq:slack}.
+
+Use the same junctions and four-site edge connectors as in \cite[Section 3]{cap} on the two trees and on the descents from lifted ends to their respective base points. Thus each preliminary vertex $v$ gets a junction at $v+e_{\alpha_v}$. For edge $vv'$ the block using axis $\delta$ consists of
+\begin{equation*}
+ v+e_{\alpha_v}+e_\delta,\qquad v+e_\delta,\qquad
+ v'+e_\delta,\qquad v'+e_{\alpha_{v'}}+e_\delta .
+\end{equation*}
+Use the existing tree junction on reaching a leaf or pole. Every descent has length $W$. Color the trees as in \cite{sep}. For the active arm descents, use separate colors for the two ends, one per position for vertices and one per position for edges, distinct from the tree colors. Use separate colors on both ends of the main path. The edge or vertex supports in a color are at distance at least three by projection onto the tree or terminal coordinates, since the leaves are well separated and the terminals have the stated conditioning. Thus only boundedly many colors are used and their assignment to the positions of each arm is independent of the choice of its leaf and terminal. In each color use independent draws from its own fresh pool of size $d^{1-o(1)}$ and at least $c_W d/\log^2d$.
+
+Write $D$ for the connected deletion consisting of the lifts and all the junctions and edge blocks. Every terminal is exterior and adjacent and $|D|=O(k)$. As in \cite{cap}, every possible site of any sampling walk is untouched, since all deleted sites have at least one offset on a fresh reserved axis outside the main geodesic. Fix an arm and let $D_-$ be the deletion retaining all other paths and attachments and the full trees with their junctions and connectors. Only the active lift and its boundedly many attachment objects are omitted, with the junction at its assigned leaf retained. Condition on the random data of all other arms and on all tree and main-path randomness. The base graph off $D_-$ is fixed under this conditioning. Write $\mathcal E$ for the remaining average over the active leaf and terminal and the active lift and attachments.
+
+\section{Restoring one arm}\label{sec:restore}
+
+The one-index inequality needed in the exponential increment estimate allows the test to depend on the active terminal. We state it using the conditional notation of Section~\ref{sec:geometry}.
+
+\begin{proposition}\label{prop:one}
+Let $0\le F\le1$ be a function of the two samples on possible walk sites independent of all active choices. For each terminal $u$ take a signed function $G_u$ of these same spins with $|G_u|\le F$. Then
+\begin{equation}\label{eq:one}
+ \left|\mathcal E\E_D G_u-\mathcal E\E_{D_-}G_u\right|
+ \le C_W d^{-b}\E_{D_-}F+C_W\left(e^{-c d^\gamma}+e^{-cm}\right).
+\end{equation}
+\end{proposition}
+
+\begin{proof}
+Fix a leaf $y$ and terminal $u$. Use the two bounded descents, restoring edge objects first and then junctions. At a single step fix the remaining choices. Write $D'$ for the holes after this restoration, so the lift and the other still absent objects remain deleted. Apply \eqref{eq:transfer} to the positive and negative parts of $G_u$. For the given object let $E$ stand for its chosen candidate. We get
+\begin{equation}\label{eq:step}
+ \left|\E_{\rm choice}\E_{D'\cup E}G_u-\E_{D'}G_u\right|
+ \le d^{-b}\E_{\rm choice}\E_{D'\cup E}F
+       +\E_{D'}[|\bar L-1|F]+2e^{-cd}.
+\end{equation}
+The families satisfy the required disjointness and nonadjacency for the same reason as in \cite[Section 3]{cap}. The first error, averaged over the active choices, is at most $C_Wd^{-b}\E_{D_-}F+O_W(e^{-c d^\gamma})$. Indeed fill every remaining attachment by the fixed-hole estimate of \cite[Section 4]{slice}, at cost $e^{O_W(1)}$, then use \cite[Theorem 1.1]{slice} on the entire lift. The possible active lift sites are present in the base graph because all other lifts and connectors use other auxiliary axes.
+
+We now treat the second error in \eqref{eq:step}. Put $R_0=2W+10$. If the object is at the terminal end set $v=u$, and at the other end set $v=y$. Its likelihood involves only disorder within distance $R_0$ of $v$. Conditional on the base graph, form a random variable $V_v$ by taking the maximum of $|\bar L-1|$ over all possible local choices at that end in \eqref{eq:step}. Compute each likelihood in the corresponding graph restricted from the base graph, omitting any inputs absent for that choice. This random variable uses only ordinary disorder in the ball, independent of which active geometry is then used. There are polynomially many choices. To see this, the supports and the known junction axes for a block use a bounded number of positions within the ball, and the color pool is fixed. Only $O_W(1)$ additional sites of the active lift or its attachments can be absent there. In fact a lifted site within distance $R_0$ projects to a base geodesic point within that distance from the end, and each layer has at most three sites. These positions can be listed in a ball with $d^{O_W(1)}$ vertices. Other holes have already been fixed. Thus Lemma~\ref{lem:mgf} gives
+\begin{equation}\label{eq:local}
+ \E\exp(d^b V_v)\le2,\qquad 0\le V_v\le d^{C_W}.
+\end{equation}
+
+One must average this bound in a common spin law. To obtain it, set $l=10W+30$ and write $n$ for the length of the active base geodesic. We have $n\ge200W$ by the added tree chain. Remove from the list of holes all remaining active attachment sites and the two end portions of the active lift, retaining precisely the third vertex of layer $l$ and every vertex of layers $l+1,\ldots,n-l$. Call this middle list $B^\circ$. The number of filled sites is bounded by a constant depending only on $W$. The fixed-hole estimate applies to the nonnegative factor $|\bar L-1|$ since it uses only inputs off the holes before filling. After filling, its value with those inputs still omitted is bounded by $V_v$. We conclude
+\begin{equation*}
+ \E_{D'}[|\bar L-1|F]\le C_W\E_{D_-\cup B^\circ}[V_v F] .
+\end{equation*}
+All possible middle list vertices are at distance at least $l$ from both endpoints by projection. In particular every input used by $V_v$ is present and none of those inputs touches a possible middle insertion or its neighbors.
+
+The middle list has the unconditioned lift law of the shorter geodesic starting at layer $l$ and ending at layer $n-l$, with the residue classes cyclically shifted. The first retained displacement is $[l+1,l+W]$. Even though the omitted end portions share axes with this list, we have already upper bounded their entire contribution uniformly, so no conditioning on those axes remains. We may use \cite[Theorem 1.1]{slice} conditionally on the inputs in $V_v$. Indeed all conditional row calculations there allow arbitrary preceding disorder and the input sets used for the prefix moments are disjoint from the fixed inputs. The final fixed-hole comparison also leaves them unchanged. Equivalently the theorem on the graph off $D_-$ still holds with these far-away ordinary inputs fixed. Using \eqref{eq:local}, the average of the last display in the active lift and connectors is at most
+\begin{equation*}
+ C_W\E_{D_-}[V_v F]+O_W(e^{-c d^\gamma}) .
+\end{equation*}
+
+For an attachment at the starting point the weights of $v$ are uniform on the $m+1$ available leaves. For the terminal attachment these weights are the conditional terminal probabilities. In the first case the $q$ of Lemma~\ref{lem:average} is at most $1/(m+1)$ by leaf separation. In the second case $q\le C e^{-cj}$ by the fresh-axis estimate, which holds for every fixed radius, and conditioning costs a factor at most two. Either way, since $F$ is independent of the active choices and $F\le1$, Lemma~\ref{lem:average} bounds the further average by
+\begin{equation*}
+ C_W d^{-b}\E_{D_-}F+O_W(e^{-cm}+e^{-c d^\gamma}) .
+\end{equation*}
+Here $e^{cj}$ exceeds $m$ for large $D_0$. This finishes the estimate of \eqref{eq:step}. Summing over the bounded number of objects and finally applying \cite[Theorem 1.1]{slice} with $\lambda=2$ to the lift at each fixed pair of endpoints proves \eqref{eq:one}. The last application uses the positive and negative parts separately and $\mathcal E\E_{D_-}|G_u|\le \E_{D_-}F$.
+\end{proof}
+
+\section{Finishing the comparison}
+
+\begin{proof}[Proof of Theorem~\ref{thm:main}]
+Let $X_v=\sigma_v^1\sigma_v^2$. At one pole $x$ put $A_x=(T_*^j X)_x$, write $U_i$ for the terminal of index $i$ at this pole, and set $W_x=m^{-1}\sum_i X_{U_i}$. For a sign $\epsilon$ equal to $1$ or $-1$ take
+\begin{equation*}
+ S_l=\epsilon\sum_{i\le l}(X_{U_i}-A_x),\qquad
+ V_l=\min(e^{\omega S_l},e^M),\qquad
+ \omega=t/1000\quad\text{and}\quad M=\omega m t/4 .
+\end{equation*}
+We verify that the averaged estimate \eqref{eq:one} suffices for the argument of \cite[Section 4]{cap}. At step $l$ let $F_*=V_{l-1}\one_{\{V_{l-1}<e^M\}}$ and $Z_u=\epsilon(X_u-A_x)$. Then $V_l-V_{l-1}\le F_*(e^{\omega Z_{U_l}}-1)$. Conditional on all other choices use \eqref{eq:one} with $F=F_*/e^M$ and $G_u=F(e^{\omega Z_u}-1)/(4\omega)$. These depend only on spins at possible walk sites. Write $\delta=C_W(e^{-c d^\gamma}+e^{-cm})$. The conditional expected increment is bounded by
+\begin{equation*}
+ \mathcal E\E_{D_-}[F_*(e^{\omega Z_u}-1)]
+ +C_W\omega d^{-b}\E_{D_-}F_*+4\omega e^M\delta .
+\end{equation*}
+At fixed spins $\mathcal E Z_u=O(m e^{-cj})$ by the terminal sampling rule. Thus the first expectation is bounded by $(4\omega^2+C\omega m e^{-cj})\E_{D_-}F_*$. Apply the reverse inequality in \eqref{eq:one} to $F=G_u=V_{l-1}/e^M$. Since $d^{-b}=o(\omega)$, the full means $v_l$ of $V_l$ in the deleted system, including geometry, satisfy
+\begin{equation*}
+ v_l\le(1+10\omega^2)v_{l-1}+C e^M\delta .
+\end{equation*}
+We have $v_0=1$, $M=O(B_9)=o(\min(d^\gamma,m))$ and $\log m=o(\min(d^\gamma,m))$. Hence $v_m\le2e^{10m\omega^2}$. On $S_m>mt/4$ the test takes its capped value. Both signs together give
+\begin{equation}\label{eq:terminal}
+ \E_{\rm geom}\PP_D(|W_x-A_x|>t/4)\le C e^{-c m t^2}.
+\end{equation}
+The same bound holds at $z$.
+
+For the spectral truncation put $P=\one_{[3/4,1]}(T_*)$ and $Y_x=[(PT_*^j X)_x]_{[-1,1]}$. The simultaneous comparison in \cite[Section 5]{cap} uses the separated colors, the path count and the axis budgets, all verified in Section~\ref{sec:geometry}. We detail the estimates to make clear why random starting points cause no additional loss. At fixed starting points and terminals all geodesics lie in the subgroup of the tree and walk axes and the axes of the main geodesic, up to the same translation. There are $2m+1$ geodesics of lengths at most $d$, using altogether $o(d)$ axes. Their private pools have the specified size. Conditional on the lifts the additional sites use only the fresh color axes and fixed preliminary positions. Thus their possible union has size at most $C_W m d^2$. Replacing their spins by plus affects $Y_x$ by $o(t)$ uniformly by the row norm of $PT_*^j$ and leaves $A_x$ unchanged. With $B$ the union of the lifts, the comparison of \cite[Corollary 3.2]{sep} with $a',b'$ gives
+\begin{equation*}
+ \E_{\rm connectors}\PP_D(|A_x-Y_x|>t/2)
+ \le \exp\left(C_Wm\big(d^{-b'}+d^{-1+(a')^2/2+o(1)}\big)\right)
+         \PP_B(|A_x-Y_x|>t/4)^{c_W}.
+\end{equation*}
+Indeed the number of objects is $O_W(m)$ and the color pools of size $d^{1-o(1)}$ change only the $o(1)$ term of the second moment bound. The log cost is $o(j)$ by \eqref{eq:slack}. The event on the right is a fixed function of full spins before the lifts. Jensen's inequality over the lifts and \cite[Lemma 3.1]{explicit} bound the averaged last factor by a constant times a fixed positive power of $\PP_0(|A_x-Y_x|>t/4)$. Since $\E_0|A_x-Y_x|^2\le(3/4)^{2j}$, this gives
+\begin{equation*}
+ \E_{\rm geom}\PP_D(|A_x-Y_x|>t/2)\le e^{-c'_W j} .
+\end{equation*}
+
+The last display and \eqref{eq:terminal} at the two poles give deterministic lists and a connected deletion of size $O(k)$ meeting the two-sample estimate with tolerance $t$ and failure probability $e^{-B_8}$, since $mt^2\ge B_9$ and $j\gg B_9$. This holds uniformly in $D_0\to\infty$. The repeated-test bridge and duplication argument of \cite[Section 3]{rect} and the reserved-axis smoothing argument of \cite[Section 5]{cap} now apply. They use $4\xi+40\zeta<1$ and the given depths $j$ with no further restriction on $b$. The conclusions follow from \cite[Theorem 1.1]{rect} since $\kappa<\xi<1/4$.
+\end{proof}
+
+\begin{thebibliography}{9}
+\raggedright
+\bibitem{cap} EA project. Conditioning on one terminal at a time. \texttt{EA\_capped\_terminal.tex}.
+\bibitem{rect} EA project. Anisotropic windows and prescribed spins on high-dimensional tori. \texttt{EA\_rectangular\_tori.tex}.
+\bibitem{explicit} EA project. An explicit range of growing tori for the nearest-neighbor overlap law. \texttt{EA\_explicit\_power.tex}.
+\bibitem{sep} EA project. A second moment estimate for separated connectors. \texttt{EA\_separated\_connectors.tex}.
+\bibitem{slice} EA project. Relative comparison for a lifted path in a coordinate slice. \texttt{EA\_conditional\_lift.tex}.
+\end{thebibliography}
+\end{document}

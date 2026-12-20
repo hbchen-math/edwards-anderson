@@ -1,0 +1,267 @@
+\documentclass[11pt]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,microtype}
+\usepackage[a4paper,margin=1.08in]{geometry}
+\usepackage[colorlinks=true,allcolors=blue]{hyperref}
+\newcommand{\E}{\mathbb E}
+\newcommand{\KL}{\operatorname{KL}}
+\newcommand{\Cov}{\operatorname{Cov}}
+\newcommand{\Ent}{\operatorname{Ent}}
+\newcommand{\tr}{\operatorname{tr}}
+\newcommand{\HH}{\mathcal H}
+\newcommand{\R}{\mathbb R}
+\newcommand{\N}{\mathcal N}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\setlength{\emergencystretch}{1em}
+\title{A posterior variational proof of the Onsager lower bound\\for adaptive Gaussian queries}
+\author{EA project research note}
+\date{17 December 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+The posterior of a planted sample is a trial measure in the Gibbs variational principle. Conditional on adaptive queries, the interaction gain is twice the Gaussian energy cost of planting. This gives a short finite-volume variant of the pressure lower bound of Aronow and Lopatto, allowing arbitrary bond variances, observed spin potentials, centers on the boundary of the cube and a growing number of observations. A separate quantitative comparison bounds the planted entropy by a scalar criterion and a test of the empirical magnetizations.
+\end{abstract}
+
+\section{An adaptive lower bound}
+Let $E$ be the edges of a simple graph on $n$ sites with variances $s_e>0$. Set
+\[
+ a(x)_{ij}=\sqrt{s_{ij}}x_i x_j\quad(ij\in E),\qquad
+ L^2=\sum_{e\in E}s_e,\qquad H_g(x)=g\cdot a(x).
+\]
+Let $g$ be standard Gaussian on $\R^E$. A history $\HH$ starts with auxiliary data independent of $g$. It records successive vectors $A_jg$, with $A_j$ measurable with respect to the preceding history. Write $\Pi$ for the orthogonal projection onto the intersection of the kernels of the $A_j$, $P=I-\Pi$, and $\bar g=Pg$. The number and dimensions of the queries can depend on the graph. If $W_{ij}=\sqrt{s_{ij}}g_{ij}$ on edges and zero elsewhere, $T$ adaptive queries $Wx_j$ have $\tr P\le nT$.
+
+Choose $m\in[-1,1]^n$ and a potential $V$ on the spin cube, both measurable from the history. Assume $\E\max_\sigma|V(\sigma)|<\infty$. In particular $V$ can include independent Gaussian fields sampled at initialization. No query of $Wm$ is needed. Write $\pi_m$ for the product law of spins with means $m_i$, $\kappa_i=1-m_i^2$ and $\Ent(\pi_m)$ for its entropy in nats. For $\beta\ge0$ define
+\begin{align*}
+ Z_g&=\sum_\sigma e^{\beta H_g(\sigma)+V(\sigma)},\\
+ \Theta_g(m)&=\beta H_g(m)+\E_{\pi_m}V(\sigma)+\Ent(\pi_m)
+          +\frac{\beta^2}{2}\sum_{ij\in E}s_{ij}\kappa_i\kappa_j .
+\end{align*}
+With $m$ fixed let
+\[
+ \mathcal D(m)=\KL\big(\mathcal L(\beta a(\sigma-m)+N)\,\|\,\gamma\big),
+ \qquad \sigma\sim\pi_m,\quad N\sim\gamma=\N(0,I_E)
+\]
+with independent draws. This is the planted entropy of \cite[Definition 6.1]{AL}.
+
+\begin{theorem}
+Condition on the history and write $Q=\mathcal L(\beta\Pi a(\sigma-m)+N)$ for the projected experiment, $d=\KL(Q\|\gamma)$. Then $0\le d\le\mathcal D(m)$ and almost surely
+\begin{equation}\label{cond}
+ \E[\log Z_g\mid\HH]\ \ge\
+ \Theta_{\bar g}(m)-\frac{\beta^2}2\sum_{e=ij}s_e\kappa_i\kappa_j P_{ee}
+                    +d-\beta L\sqrt{2d}.
+\end{equation}
+If $\tr P\le r$ and $\Lambda_r$ is the sum of the largest $\min(r,|E|)$ variances, then
+\begin{equation}\label{main}
+ \frac1n\E\log Z_g\ \ge\
+ \frac1n\E\Theta_g(m)-\frac{\beta^2\Lambda_r}{2n}
+ -\beta\sqrt{\frac{2L^2}{n}\,\frac{\E\mathcal D(m)}{n}} .
+\end{equation}
+\end{theorem}
+
+For a $D$-regular graph with $s_e=1/D$ and $T$ matrix queries the costs in \eqref{main} are at most $\beta^2T/(2D)+\beta\sqrt{\E\mathcal D(m)/n}$. For general profiles with $a_2=(2/n)\sum_e s_e^2$, Cauchy--Schwarz gives $\Lambda_{nT}/n\le\sqrt{Ta_2/2}$. Alternatively $\Lambda_{nT}/n\le T\delta+n^{-1}\sum_{s_e>\delta}s_e$ for each $\delta>0$.
+
+\begin{proof}
+First $P,\bar g$ are history-measurable and conditionally $g$ has the law of $\bar g+\Pi z$ with fresh $z\sim\gamma$. This holds initially with $P=0$. Given that it holds before query $Ag$, the new information is $Bz$ with $B=A\Pi$. It is equivalent to $Rz$ where $R=B^+B$ projects onto the row space of $B$. The Moore--Penrose inverse is Borel by the limit of $(B^\top B+\delta I)^{-1}B^\top$ as $\delta\downarrow0$. Conditionally on the previous history, $Rz$ and $(\Pi-R)z$ are independent Gaussians. The new residual projection is $\Pi-R$, with range $\operatorname{range}(\Pi)\cap\ker A$, and the new mean is $\bar g+Rz=(P+R)g$ in this representation. This proves the assertion by induction.
+
+Fix the history and let
+\[
+ f(z)=\log\sum_\sigma
+ \exp\{\beta H_{\bar g}(\sigma)+\beta z\cdot\Pi a(\sigma)+V(\sigma)\}.
+\]
+Introduce a separate joint experiment
+\[
+ \sigma\sim\pi_m,\qquad v=\sigma-m,\qquad
+ u=\beta\Pi a(v),\qquad z=u+N
+\]
+with independent noise. Its $z$-marginal $Q$ is obtained from the unprojected planted observation $y$ via $y\mapsto\Pi y+P N'$ with independent standard Gaussian $N'$. This preserves $\gamma$, hence $d\le\mathcal D(m)$ by data processing.
+
+Use the posterior of $\sigma$ given $z$ as trial measure for $f(z)$ and average in this joint experiment. The Gibbs variational inequality follows by nonnegativity of the relative entropy of this trial measure with respect to the Gibbs law. The terms from $\bar g$ and $V$ give $\beta H_{\bar g}(m)+\E_{\pi_m}V$ by product independence. The interaction gain is
+\[
+ \beta\E[z\cdot\Pi a(\sigma)]
+ =\beta^2\E[\Pi a(v)\cdot\Pi a(\sigma)]
+ =\beta^2\E\|\Pi a(v)\|^2 .
+\]
+Indeed $a(\sigma)-a(v)$ is affine in $v$, and $v_i v_j$ for $i\ne j$ is orthogonal to constants and each $v_k$. The expected posterior entropy is $\Ent(\pi_m)-I(\sigma;z)$, where the chain rule yields
+\[
+ I(\sigma;z)+d
+ =\E_{\pi_m}\KL(\N(u,I_E)\|\gamma)
+ =\tfrac12\beta^2\E\|\Pi a(v)\|^2.
+\]
+Thus $\E_Q f\ge\beta H_{\bar g}(m)+\E_{\pi_m}V+\Ent(\pi_m)+\tfrac12\beta^2\E\|\Pi a(v)\|^2+d$. Distinct edge products $v_i v_j$ are orthogonal, even on adjacent edges. Hence $\E\|\Pi a(v)\|^2=\sum_{e=ij}s_e\kappa_i\kappa_j(1-P_{ee})$.
+
+For completeness, $f$ has gradient norm at most $b=\beta L$ by convex combination of slopes. For independent standard Gaussians $X,Y$ let $X_s=sX+\sqrt{1-s^2}\,Y$. Gaussian integration by parts gives, for $t>0$ and $0<s<1$,
+\[
+ \frac{d}{ds}\E[f(X)e^{t f(X_s)}]
+ =t\,\E[e^{t f(X_s)}\nabla f(X)\cdot\nabla f(X_s)]
+ \le tb^2\,\E e^{t f(X)} .
+\]
+The derivatives acting twice on the exponential cancel between the terms from $X$ and $Y$. Integration in $s$ gives $\Cov_\gamma(f,e^{tf})\le tb^2\E_\gamma e^{tf}$. Integrating the resulting bound on the derivative of the centered log moment generating function in $t$ gives $\log\E_\gamma e^{t(f-\E_\gamma f)}\le t^2 b^2/2$. Comparison to this exponential tilt by nonnegative relative entropy yields $t(\E_Q f-\E_\gamma f)\le d+t^2b^2/2$. Optimizing in $t$ proves \eqref{cond}, including zero cases by limits.
+
+Finally $\E H_{\bar g}(m)=\E H_g(m)$ by conditioning. The diagonal of $P$ lies in $[0,1]$ and sums to at most $r$, so the projection cost is bounded by $\beta^2\Lambda_r/2$. Dropping $d\ge0$ and applying Jensen to $\sqrt d$ proves \eqref{main}.
+\end{proof}
+
+
+\section{A quantitative bound on the planted entropy}
+
+Write $S$ for the symmetric matrix of variances with zero diagonal. In this section suppose $S\mathbf1\le\mathbf1$ and set $A=n^{-1}\tr S^2$. The argument below follows the Hamilton--Jacobi comparison of \cite[Section 7]{AL}. The changes are a scalar quadratic comparison, a direct identity for an integrated derivative of the random pressure, and a covering estimate for the image of a cube.
+
+For $x\in[-1,1]$ let $\sigma_x$ be a spin of mean $x$, and define the one-coordinate relative entropy
+\[
+ \psi_x(r)=\KL\big(\mathcal L(\sqrt r(\sigma_x-x)+N_0)\,\|\,\N(0,1)\big)
+\]
+with $N_0$ an independent standard Gaussian. For a probability measure $\mu$ on $[-1,1]$ put $\psi_\mu=\int\psi_x\,d\mu(x)$, distinguishing subscripts that denote laws from those that denote real numbers. Define
+\begin{align*}
+ G_\mu &=\sup_{0\le s\le1}\{\psi_\mu(\beta^2 s)-\beta^2 s^2/4\},\\
+ \Delta_S(m;\mu)&=\sup_{y\in[0,1]^n}\frac1n\sum_i
+ \big\{\psi_{m_i}(2\beta^2(Sy)_i)-\psi_\mu(2\beta^2(Sy)_i)\big\}.
+\end{align*}
+
+\begin{theorem}\label{entropy}
+For every $m\in[-1,1]^n$ and every $\mu$,
+\[
+ \mathcal D(m)/n\le G_\mu+\Delta_S(m;\mu)+C_\beta A^{1/10}.
+\]
+The constant is independent of $n,S,m,\mu$. In particular the estimate applies pointwise to random centers, with no independence requirement.
+\end{theorem}
+
+\subsection{Channel derivatives}
+
+We give the relevant finite-dimensional identities. For any bounded finite-support vector $X^*$ and independent standard Gaussian $Z$, observe $Y_j=\sqrt{\lambda_j}X_j^*+Z_j$. Let $\langle\cdot\rangle$ be the posterior on a copy $X$, and put $b_j=\langle X_j\rangle$, $\Sigma_{ij}=\langle X_i X_j\rangle-b_i b_j$. Its normalizing log likelihood relative to the standard Gaussian law is
+\[
+ \widehat I(\lambda)=\log\int
+ \exp\sum_j\{\sqrt{\lambda_j} Z_j X_j+\lambda_j X_j^* X_j-\lambda_j X_j^2/2\}
+ \,d\mathcal L(X^*)(X).
+\]
+Thus $I=\E\widehat I$ is the observation's relative entropy against Gaussian noise. At positive strengths,
+\begin{equation}\label{channel}
+ 2\partial_i I=\E b_i^2,\qquad 2\partial_i\partial_j I=\E\Sigma_{ij}^2 .
+\end{equation}
+Indeed the first derivative follows by integration by parts in $Z_i$, using $\partial_{Z_j}b_i=\sqrt{\lambda_j}\Sigma_{ij}$ and $\E[X_i^* b_i]=\E b_i^2$. For the second, differentiate $\E[X_i^* b_i]$ in $\lambda_j$. Differentiating $b_i$ gives
+\[
+ (Z_j/(2\sqrt{\lambda_j})+X_j^*)\Sigma_{ij}
+ -\tfrac12\Cov(X_i,X_j^2\mid Y).
+\]
+Use $\partial_{Z_j}\Sigma_{ij}=\sqrt{\lambda_j}\{\Cov(X_i,X_j^2\mid Y)-2 b_j\Sigma_{ij}\}$. Integrating by parts leaves $\E[X_i^*(X_j^*-b_j)\Sigma_{ij}]=\E\Sigma_{ij}^2$. All exchanges hold by bounded supports and Gaussian moments on compact subsets of positive strengths. Continuity at zero follows by dominated convergence, and the formulas extend by one-sided limits. In particular $0\le2\psi_x'(r)\le1-x^2$.
+
+Now take $v^*=\sigma^*-m$ under $\pi_m$, and use as input the vector of its coordinates $v_i^*$ and pair products $v_i^*v_j^*$ on edges. Use site strengths $q_i\ge0$ with noises $\zeta_i$ and edge strengths $\beta^2 t s_{ij}$ with independent noises, $0\le t\le1$. Write $\widehat F(t,q)=\widehat I/n$, $F=\E\widehat F$, and reserve $b,\Sigma$ for the posterior site means and covariances of $v$. With $p_i=\E b_i^2$,
+\begin{align}
+ F(1,0)&=\mathcal D(m)/n,\qquad F(0,q)=n^{-1}\sum_i\psi_{m_i}(q_i),\nonumber\\
+ 2n\nabla_q F&=p\in[0,1]^n,\qquad
+ 2n\,\partial_{q_iq_j} F=\E\Sigma_{ij}^2,\nonumber\\
+ \partial_t F&=\frac{\beta^2}{4n}\sum_{i,j}S_{ij}\E(\Sigma_{ij}+b_i b_j)^2 .
+ \label{deriv}
+\end{align}
+Here $\E b_i^2\le\E (v_i^*)^2=1-m_i^2$.
+
+\subsection{A derivative identity and a contact estimate}
+
+Suppose $\beta>0$, $0<a\le1$, $t>0$, and $q\in[a/2,2+2\beta^2]^n$. A contact estimate below will be used where
+\begin{equation}\label{touch}
+ F(t,q+h)-F(t,q)
+ \le\frac{p\cdot h}{2n}+\frac{K_\beta}{2a}\|h\|_n^2
+ \quad\text{for }\|h\|_\infty\le a/4,
+ \qquad\|h\|_n=|h|/\sqrt n.
+\end{equation}
+Here $K_\beta=1+1/(2\beta^2)$. Write $\chi=2n\nabla_q\widehat F$ and $w_i=b_i^2-p_i$. Then
+\begin{equation}\label{identity}
+ \frac{4n}{\beta^2}\partial_t F-p^\top S p
+ =\sum_{i,j}S_{ij}\E\Sigma_{ij}^2+\E(\chi-p)^\top S w .
+\end{equation}
+To prove it, observe that
+\[
+ \chi_i-b_i^2=2 b_i(v_i^*-b_i)+\zeta_i b_i/\sqrt{q_i}-\Sigma_{ii}.
+\]
+The first term has conditional mean zero given the observations. Multiplication by the observation-measurable $w_j$ and integration by parts in $\zeta_i$ give
+\[
+ \E[(\chi_i-b_i^2)w_j]
+ =\E[b_i\,\partial_{\zeta_i}w_j/\sqrt{q_i}]
+ =2\E[b_i b_j\Sigma_{ij}].
+\]
+Expanding \eqref{deriv} now proves \eqref{identity}. Testing the Hessian in \eqref{touch} against $\mathbf1$ yields $\sum_{i,j}\E\Sigma_{ij}^2\le2nK_\beta/a$. Since $|\Sigma_{ij}|\le1$, the first term on the right in \eqref{identity} is at most $n\sqrt{2K_\beta A/a}$ by Cauchy--Schwarz.
+
+We estimate the other term by choosing $h=\eta S w$, with $0<\eta\le a/16$. This satisfies the required bound since $|w_i|\le4$ and $S\mathbf1\le\mathbf1$. Along the segment from $q$ to $q+h$, the Hessian of $\widehat F$ equals a positive semidefinite posterior covariance matrix divided by $n$, plus a diagonal correction $-\zeta_i b_i/(4n q_i^{3/2})$ evaluated along the segment. This follows by differentiating the logarithm of the finite integral twice. The Taylor lower bound for $\widehat F$ therefore costs at most $C\eta^2 a^{-3/2}n^{-1}\sum_i|\zeta_i|$ in the remainder. Subtracting \eqref{touch}, taking expectations, and using $\E(\widehat F-F)(t,q)=0$ gives
+\begin{equation}\label{random}
+ \frac1n\E(\chi-p)^\top S w
+ \le\frac2\eta\,\E\sup_{r\in q+\eta S[-4,4]^n}(\widehat F-F)(t,r)
+       + C_\beta\eta a^{-3/2}.
+\end{equation}
+The use of a deterministic family of perturbations in the supremum accommodates the dependence of $h$ on the observations.
+
+For $0<k\le1$, the image $S[-4,4]^n$ has an internal $12k$-net in $\|\cdot\|_n$ of cardinality $N$ with $\log N\le C nA/k^2$. To see this, take a maximal $12k$-separated subset, then project onto the eigenspaces with $|\lambda_i(S)|>k$. Each discarded part has norm at most $4k$, so the projections are separated by at least $4k$. They lie in an ellipsoid with semiaxes $4|\lambda_i(S)|$ in normalized Euclidean coordinates. Balls of radius $2k$ around them have disjoint interiors and are contained in twice that ellipsoid. The volume ratio gives $\log N\le\sum_{|\lambda_i|>k}\log(4|\lambda_i|/k)\le C nA/k^2$. In dimension zero the net has one point.
+
+At each fixed $r$ in this family the centered $\widehat F-F$ has log moment generating function bounded by $C_\beta u^2/n$ at argument $u$. Conditional on $v^*$, this follows from the Gaussian bound proved above, since the squared slope norm is at most
+\[
+ n^{-2}\big(16\beta^2\sum_e s_e +4\sum_i r_i\big)\le C_\beta/n .
+\]
+Changing one planted spin in $\widehat F$ costs at most $C_\beta/n$, since the change enters only its linear site term and the incident edges, of total weight at most one. Hence the same exponential bound holds for the conditional mean by exposing the independent spins in sequence. Each martingale increment has conditional range of length $C_\beta/n$ and therefore conditional log moment generating function at most $C_\beta u^2/n^2$ by integrating the bounded tilted variance twice. Combining the two estimates proves the assertion. At net points the expected maximum of $\widehat F-F$ is thus at most $C_\beta\sqrt{\log N/n}$ by the exponential bound and optimization. This also holds when $N=1$.
+
+On the full coordinate box containing the family and bounded below by $a/4$, differentiation gives $|\chi_i|\le C(1+|\zeta_i|/\sqrt a)$. Hence the Lipschitz constant of $\widehat F-F$ in $\|\cdot\|_n$ is at most $C a^{-1/2}(1+\|\zeta\|_n)$. The transformed net has mesh $12\eta k$. We conclude
+\[
+ \E\sup_{r\in q+\eta S[-4,4]^n}(\widehat F-F)(t,r)
+ \le C_\beta\big(\sqrt A/k+\eta k/\sqrt a\big).
+\]
+Combine with \eqref{identity} and \eqref{random}, using $\eta=a^{5/2}/16$, $k=a^{3/2}$. At every point satisfying \eqref{touch} this proves
+\begin{equation}\label{speed}
+ \partial_t F\le\frac{\beta^2}{4n}p^\top S p+
+ C_\beta\big(a+\sqrt A/a^4\big).
+\end{equation}
+
+\subsection{Comparison with a scalar quadratic function}
+\begin{proof}[Proof of Theorem~\ref{entropy}]
+The cases $\beta=0$ or $A=0$ are immediate. Otherwise $0<A\le1$. Put $a=A^{1/10}$, so the error in \eqref{speed} is at most $C_\beta a$. Define, for $0\le t\le1$ and $r\ge0$,
+\[
+ U(t,r)=\max_{0\le x\le1}
+   \left\{\frac{rx}{2}-\frac{\beta^2}{4}(1+a-t)x^2\right\}.
+\]
+The maximizer is $\min\{1,r/[\beta^2(1+a-t)]\}$. Thus $2U_r$ equals this maximizer, $U_t=\beta^2 U_r^2$, and $U_r$ has Lipschitz constant at most $1/(2\beta^2 a)$ in $r$. Also
+\begin{equation}\label{initial}
+ \psi_\mu(r)\le G_\mu+U(0,r)+\beta^2 a/4,\qquad
+ U(1,a)\le a/2 .
+\end{equation}
+For $r\le\beta^2$ use $s=r/\beta^2$ in $G_\mu$ and $x=s$ in $U(0,r)$. For $r\ge\beta^2$ use $s=x=1$ and $\psi_\mu'\le1/2$.
+
+Take $\rho>C_\beta a$ with the constant in the speed estimate. Maximize over $0\le t\le1$, $q\in[0,\infty)^n$, $y\in[0,1]^n$ the function
+\[
+ F(t,q)-\Omega(t,q)-B(t,q,y)-\rho t,\qquad
+ \Omega=\frac1n\sum_i U(t,q_i),\qquad
+ B=\frac{|q-a\mathbf1-(2-t)\beta^2 S y|^2}{2na}.
+\]
+A maximum exists since $F$ grows at most linearly in $\|q\|_n$, $\Omega\ge0$, and $B$ is coercive uniformly over $(t,y)$. At a maximum each $q_i$ is positive. Otherwise an increase along that coordinate decreases $B$ at rate at least $1/n$, increases $\Omega$ at rate at most $1/(2n)$, and does not decrease $F$. Therefore
+\[
+ p-p'=2n\nabla_q B=\frac2a\big(q-a\mathbf1-(2-t)\beta^2 S y\big),
+ \qquad p'_i=2 U_r(t,q_i).
+\]
+Both vectors $p,p'$ lie in $[0,1]^n$, so $q_i\in[a/2,3a/2+2\beta^2]$. Maximality in $q$ and the Lipschitz estimate on $U_r$ give \eqref{touch} at fixed $(t,y)$.
+
+Suppose $t>0$. Since the chosen $y$ minimizes $B$, its directional derivative toward $(p+p')/2$ is nonnegative. Consequently
+\[
+ \partial_t B=\beta^2(S y)\cdot\nabla_q B
+ \ \ge\ \beta^2 S\big((p+p')/2\big)\cdot\nabla_q B
+ =\frac{\beta^2}{4n}(p^\top S p-(p')^\top S p').
+\]
+Since $S\preceq I$ by symmetry and its row bound, $\partial_t\Omega=\beta^2|p'|^2/(4n)\ge\beta^2(p')^\top S p'/(4n)$. Thus \eqref{speed} gives a strictly negative time derivative of the objective, contradicting maximality also at $t=1$ using the left derivative. The maximum occurs at $t=0$.
+
+There $q$ differs coordinatewise from $2\beta^2 Sy$ by at most $3a/2$. Using $B\ge0$, \eqref{initial} and the $1/2$-Lipschitz bounds for the scalar entropies, the maximum is at most
+$G_\mu+\Delta_S(m;\mu)+(3/2+\beta^2/4)a$.
+At $(t,q,y)=(1,a\mathbf1,0)$ the penalty $B$ vanishes and the objective is at least $F(1,0)-a/2-\rho$ by monotonicity. Choosing $\rho=(C_\beta+1)a$ proves the theorem.
+\end{proof}
+
+\section{The scalar condition at a Parisi center}
+
+The following formulation isolates the only top-of-support property needed to conclude $G_\mu=0$. It allows a random initial field. Let $X$ be a real random variable, $m=\tanh X$, $\mu=\mathcal L(m)$ and $q=\E m^2$. Draw $\sigma$ of conditional mean $m$ given $X$, and set $X_s=X+\beta\sqrt s\,N_0+\beta^2 s\,\sigma$ with independent standard Gaussian $N_0$. Suppose
+\begin{equation}\label{variation}
+ \int_0^u\{\E\tanh^2 X_s-q-s\}\,ds\le0,\qquad 0\le u\le1-q .
+\end{equation}
+Then $G_\mu=0$. In fact, in the scalar channel $Y=\sqrt r(\sigma-m)+N_0$ the posterior mean of $\sigma$ given $(X,Y)$ is $\tanh(X+\sqrt r\,Y+rm)$ by its likelihood ratio. By \eqref{channel}, $2\psi_\mu'(\beta^2 s)=\E\tanh^2 X_s-q$. Hence \eqref{variation} bounds $\psi_\mu(\beta^2u)-\beta^2u^2/4$ by zero. For $u\ge1-q$ its derivative is nonpositive because $2\psi_\mu'\le1-q$. Equality holds at $u=0$.
+
+For the usual Parisi process the input \eqref{variation} is its first-variation inequality to the right of the maximal support point $q$, with the equality $q=\E\tanh^2 X$ there. To see why the displayed $X_s$ has the relevant one-time law, on that final segment the Parisi drift equals $\beta^2\tanh x$ and the diffusion coefficient equals $\beta$. The transition density starting at $X$ is the Gaussian density of variance $\beta^2s$ centered at $X$ multiplied by
+$e^{-\beta^2s/2}\cosh(x)/\cosh(X)$.
+Indeed this is the Gaussian semigroup transformed by the positive eigenfunction $\cosh$, with generator $\beta^2\partial_{xx}/2+\beta^2\tanh(x)\partial_x$. Expanding $\cosh(x)$ gives exactly the two Gaussian components in the definition of $X_s$. The conclusion holds conditionally at each starting value and therefore for a random start. The Parisi first variation itself is an input here, as in \cite[Proposition 7.4]{AL}.
+
+\paragraph{Scope.}
+To close a pressure argument one still needs centers with large $\E\Theta_g(m)/n$ and small $\E\Delta_S(m;\mu)$, and the appropriate scalar law. Neither theorem assumes a regular or transitive graph. Neither alone constructs such centers.
+\begin{thebibliography}{9}
+\bibitem{AL} P.\ M.\ Aronow and P.\ Lopatto, \emph{The Parisi Formula for the Edwards--Anderson Model in the High-Dimensional Limit}, \href{https://hexagonmath.org/pdf/2610.00155v1}{Hexagon 2610.00155v1}, Sections 6 and 7.
+\end{thebibliography}
+\end{document}

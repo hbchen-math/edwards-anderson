@@ -1,0 +1,239 @@
+\documentclass[11pt]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,microtype}
+\usepackage[a4paper,margin=1.05in]{geometry}
+\usepackage[colorlinks=true,allcolors=blue]{hyperref}
+\newcommand{\E}{\mathbb E}
+\newcommand{\PP}{\mathbb P}
+\newcommand{\R}{\mathbb R}
+\newcommand{\dd}{\,\mathrm d}
+\newcommand{\Var}{\operatorname{Var}}
+\newcommand{\one}{\mathbf 1}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{proposition}[theorem]{Proposition}
+\numberwithin{equation}{section}
+\setlength{\emergencystretch}{1.5em}
+\title{Monotone overlap predictions at arbitrary distances\\
+\large A quantitative comparison for projected fields on Gaussian tori}
+\author{EA project research draft}
+\date{19 December 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+For the projected overlaps of the marked path construction we compare the laws at two sites without any restriction on their separation. After clipping above a fixed lower quantile, the two-site law is within an inverse power of the dimension in Wasserstein distance of a coupling with the same marginals and a stochastically increasing transition kernel. The comparison uses a single connected deletion near the conditioning site. An old-label test can involve many distant sites. We use events with two groups of labels whose conditional probabilities can be estimated multiplicatively even when their joint event is very rare. We also give a consequence for the ordinary neighborhood overlaps in the limit.
+\end{abstract}
+
+\section{Setting and conclusion}
+
+Use the positive-variance Gaussian Edwards--Anderson model on a product of $d$ cycles of lengths at least three, with the assumptions and input estimates of \cite{beyond}. In particular the bonds and fields in the Ising exponent are independent with laws $N(0,\beta^2/(2d))$ and $N(h,v)$, respectively. Take $\beta,v>0$ and $|h|\le4\sqrt v/3$, or the additional means admissible there. Write $R^{ab}_x$ for the nearest-neighbor average of the spin products of replicas $a,b$ about $x$, and use superscript $12$ by default. Let $\mu$ be the SK Parisi law at the same parameters and $a_*=\min\operatorname{supp}\mu$.
+
+Fix $0<\varepsilon<1$. Take the conditioned walk template $U$ of \cite{linear} as in \cite[Section 1]{beyond}. For its projected overlap $P^{ab}_x$ write
+\[
+ F^{ab}_x=\psi(P^{ab}_x),\qquad
+ \psi(v)=\tfrac12(v-a_*-\varepsilon)_+ .
+\]
+The same template is used at every root. We work first at any of the fixed good templates of \cite[Section 2]{beyond}, excluding a set of template probability at most $e^{-d^{1/4}}$. At a fixed template $\PP_0$ includes ordinary disorder and thermal replicas. In particular the law $\nu$ of $F^{12}_x$ is independent of $x$, though it may depend on the template. Put
+\begin{equation}\label{e:parameters}
+ s=d^{-1/100000},\qquad r=d^{-1/1000}=s^{100},\qquad N=\lceil1/s\rceil .
+\end{equation}
+For probabilities on $[0,1]^2$ use Wasserstein distance $W_1$ with the sum of the two coordinate distances. A coupling is called increasing in its first argument if its conditional second-coordinate law is stochastically nondecreasing as a function of the first coordinate, for a choice of versions.
+
+\begin{theorem}\label{t:main}
+For any two sites $x,y$, uniformly in their separation, at each good template there exists a coupling $\rho$ of $\nu$ with itself, increasing in its first argument, such that
+\[
+ W_1\big(\mathcal L_0(F_x,F_y),\rho\big)\le Cs .
+\]
+For ordinary neighborhood overlaps, every subsequential limit of $(R_x,R_y)$ is a coupling of $\mu$ with itself increasing in its first argument and also in the reverse direction. No rate of convergence to $\mu$ is used.
+\end{theorem}
+
+The two directions in the limit hold for the same limit law. At finite dimension the comparison coupling is chosen for one direction at a time. The conclusions constrain possible joint laws and do not imply equality of the two coordinates. A product law, for instance, has constant conditional kernels. The exact argument for limiting marked arrays in \cite{history} motivates the finite comparison below.
+
+\section{An inequality for thresholds}
+
+Set $V_{ab}=F_x^{ab}$ at a fixed root, and $\epsilon_d=e^{-d^{1/200}}$. We use the following consequences of \cite[Sections 1--2]{beyond} for this template.
+\begin{enumerate}
+\item At any prescribed site and any fixed triple of labels the second smallest of the three entries of $F$ differs from the smallest by at most $r$ except with probability at most $e^{-d^{1/100}}$.
+\item At $x$ there is a deletion $D$ admitting a terminal array $W$ with
+\[
+ \PP_D(|V_{12}-\psi(W^{12})|>d^{-1/4})\le e^{-d^{1/4}}.
+\]
+Projected marks are preserved between $\PP_0$ and $\PP_D$ at error $e^{-cd}$, and the marked prediction with the new test evaluated on $W$ holds in $\PP_D$ with the same accuracy. We will only need polynomially many old labels, polynomial Lipschitz constants, and at most $2N+2$ sites per pair. All marks below meet the budget of \cite{bridge}.
+\end{enumerate}
+
+For $2\le n\le 2N$ let $G$ be any such old mark with values in $[0,1]$ and $a\le n$ an anchor. Put
+\[
+ B_G(z)=\frac1n\left(\nu((z,\infty))\E_0G+
+             \sum_{b\le n,\ b\ne a}\E_0 G\one_{\{V_{ab}>z\}}\right).
+\]
+The threshold form of the prediction is
+\begin{equation}\label{e:bracket}
+ B_G(z+r)-\epsilon_d
+ \ \le\ \E_0G\one_{\{V_{a,n+1}>z\}}\
+ \le\ B_G(z-r)+\epsilon_d .
+\end{equation}
+Indeed for the upper bound dominate the new indicator by a linear ramp from zero at $z-r/8$ to one at $z$. Transfer this projected product with $n+1$ labels to $\PP_D$. There it is bounded by the terminal indicator $\one_{\{\psi(W^{a,n+1})>z-r/4\}}$ times $G$, up to the displayed exceptional probability in item 2. Apply the terminal prediction with that indicator. In every term replace the indicator on the terminal pair by a dominating ramp on the corresponding projected pair from zero at $z-r$ to one at $z-r/2$, with the same exceptional cost. Restore the projected products and individual means, and bound the ramps by the indicators at $z-r$. The lower bound uses minorants with the shifts reversed. All errors are absorbed by $\epsilon_d$. The proof uses $d^{-1/4}=o(r)$.
+
+\section{Conditioning on two groups of labels}
+
+Consider open intervals $I=(a,b)$ and $J=(c,e)$, where endpoints outside $[0,1]$ are allowed. Assume
+\begin{equation}\label{e:interval}
+ c-b>10^3 N r,\qquad \nu(I),\nu(J)\ge s^2,\qquad
+ \nu([x'-10^3Nr,x'+10^3Nr])\le s^8\quad (x'=a,b,c,e).
+\end{equation}
+Let $H_{ij}$ be a pair mark in $[0,1]$ given by the same polynomially Lipschitz function of the projected entries on at most $N$ sites, for every pair of labels. Write
+\[
+ h_I=\E_0[H_{12}\mid V_{12}\in I],\qquad
+ h_J=\E_0[H_{12}\mid V_{12}\in J].
+\]
+On two specified groups of $N$ labels each let $E$ be the event that all cross entries of $V$ lie in $I$ and all off-diagonal entries within either group lie in $J$.
+
+\begin{lemma}\label{l:group}
+For all large $d$, $\PP_0(E)\ge e^{-d^{1/1000}}$. For specified distinct labels $i,j$ in different groups or in the same group, respectively,
+\[
+ \big|\E_0[H_{ij}\mid E]-h_I\big|\le Cs^4,\qquad
+ \big|\E_0[H_{ij}\mid E]-h_J\big|\le Cs^4.
+\]
+\end{lemma}
+
+\begin{proof}
+Order the labels starting with the tested pair, which we may call $1,2$. When this pair is in the same group take label $3$ in the opposite group. When it is a cross pair, take label $3$ in the first group. All subsequent labels may follow either order respecting the group sizes. For $n$ old labels use $E_n(t)$ for their constraints with $I(t)=(a-t,b+t)$ and $J(t)=(c-t,e+t)$ in place of the two intervals. A negative $t$ shrinks both intervals.
+
+If label $n+1$ is joining a group with $k\ge1$ representatives already present, put
+\[
+ p_n=\frac{k\nu((-\infty,e])-\nu((-\infty,c])}{n}.
+\]
+In the special third-label step with no old representative in its group put $p_2=\nu(I)/2$. All $p_n$ are at most one and at least $s^2/n$. For $H=H_{12}$ or $H=1$, write $L_n(t)=\E_0 H\one_{E_n(t)}$. We claim that for $|t|\le 20Nr$,
+\begin{align}
+ L_{n+1}(t)&\le(p_n+4s^8)L_n(t+10r)+10N\epsilon_d,\label{e:up}\\
+ L_{n+1}(t)&\ge(p_n-4s^8)L_n(t-10r)-10N\epsilon_d.\label{e:low}
+\end{align}
+The shifts will be used at most $2N-2$ times.
+
+First take $k\ge1$ and let $A$ be the old members of the group being joined, with representative $a_0\in A$. Abbreviate $V_{i,n+1}$ to $V_i'$. For the upper bound let $\chi$ be an old cutoff equal to one on $E_n(t)$, supported inside $E_n(t+r)$ wherever positive. Take for instance the minimum of linear ramps on the old interval constraints. On the event of all triple inequalities up to $r$ in item 1 above,
+\begin{equation}\label{e:uppercompare}
+ \one_{E_{n+1}(t)}\le
+ \chi\left(\one_{\{V_{a_0}'>c-t-3r\}}-
+       \sum_{i\in A}\one_{\{V_i'>e+t+4r\}}\right).
+\end{equation}
+Indeed the subtracted events are disjoint on $\{\chi>0\}$ since a pair of such entries would put the old entry above $e+t+r$. Each subtracted event implies the first event by the old lower bound on the group and the triple inequalities. Thus the right side is nonnegative, and it is one on the event on the left.
+
+Apply \eqref{e:bracket} to $G=H\chi$, taking the upper estimate for the first term and the lower estimate for each subtracted term. Among the old labels other than $a_0$, exactly $k-1$ entries from $a_0$ exceed $c-t-4r$ on this support. There are no old entries from a member of $A$ exceeding $e+t+5r$. The resulting coefficient multiplying $\E_0G$ is
+\[
+ \frac{k-1+\nu((c-t-4r,\infty))-k\nu((e+t+5r,\infty))}{n},
+\]
+within $4s^8$ of $p_n$ by \eqref{e:interval}. The triple failures cost at most $O(N^4)e^{-d^{1/100}}$ in expectation, since at most $(2N)^3$ triples occur and the integrand has size $O(N)$. This and the errors of \eqref{e:bracket} give \eqref{e:up}.
+
+For the reverse estimate take $\chi$ equal to one on $E_n(t-10r)$ and positive only inside $E_n(t-9r)$. Use the pointwise lower bound on the good triples,
+\[
+ \one_{E_{n+1}(t)}\ge
+ \chi\left(\one_{\{V_{a_0}'>c-t+4r\}}-
+       \sum_{i\in A}\one_{\{V_i'>e+t-4r\}}\right).
+\]
+When the right side is positive, every $V_i'$ in the group lies in $J(t)$ by comparison with $a_0$ and the old constraints. Every $V_i'$ in the other group is within $r$ of the old cross entry to $a_0$, since the large entry to $a_0$ is separated by more than $r$ from this old cross entry. Thus all such entries lie in $I(t)$. The brackets in \eqref{e:bracket} again count $k-1$ and zero old terms respectively, by the $9r$ margin. They give \eqref{e:low}.
+
+In the special third-label step the old pair is in $J(t)$. Use the same cutoffs as above. For the upper comparison use the difference of indicators
+\[
+ \one_{\{V_1'>a-t-3r\}}-\one_{\{V_1'>b+t+4r\}} .
+\]
+For the lower comparison use the thresholds $a-t+4r,b+t-4r$. In the latter case the positive difference forces the new entry to the second old label within $r$ of that to the first, by the separation from $J(t-9r)$. The old pair exceeds both thresholds in each bracket, including the shifts in \eqref{e:bracket}, so its contributions cancel. This proves the two recursions with $p_2=\nu(I)/2$.
+
+Starting at $L_{2N}(0)$ and iterating backwards, we obtain
+\begin{equation}\label{e:product}
+ \left|\frac{L_{2N}(0)}{\prod_{n=2}^{2N-1}p_n}
+              -\E_0 H\one_{\{V_{12}\in K\}}\right|
+ \le Cs^4\nu(K),
+\end{equation}
+where $K=I$ for a cross pair and $K=J$ for a pair in one group. Indeed the total relative error from the factors is
+\[
+ O\left(s^8\sum_{n=2}^{2N-1} n/s^2\right)=O(s^4).
+\]
+The initial two-label interval changes mass by at most $2s^8$ and $H\le1$. The product is bounded below by $(s^2/(2N))^{2N}$, so even a bound of $2^{2N} (2N)^2 10\epsilon_d$ on accumulated additive errors is negligible compared with $s^4\nu(K)\prod p_n$. Taking $H=1$ gives the stated probability lower bound. Divide the two estimates in \eqref{e:product} from the same ordering to prove the conditional estimates.
+\end{proof}
+
+\section{Monotone regression and the comparison coupling}
+
+Take any list $y_1,\ldots,y_m$ with $m\le N$ and nondecreasing functions $g_j:[0,1]\to[0,1]$ with Lipschitz constants at most $1/s$. Use
+\begin{equation}\label{e:H}
+ H_{ab}=\prod_{j=1}^m g_j(F_{y_j}^{ab})
+\end{equation}
+on off-diagonal entries.
+
+\begin{lemma}\label{l:regress}
+Under \eqref{e:interval} these marks satisfy $h_I\le h_J+Cs$. The constant is independent of the positions and of the functions within the stated bounds.
+\end{lemma}
+\begin{proof}
+On the $2N$ labels from Lemma~\ref{l:group}, require the triple inequalities up to $r$ at all $y_j$. Conditional on $E$, the probability of failure is $o(s)$ by the first input and the lower bound on $\PP_0(E)$. At a site satisfying these inequalities replace each off-diagonal entry by the maximum, over simple paths between its labels, of the minimum of the entries along the path. This gives an ultrametric array with entries in $[0,1]$ on setting the diagonal to one. Indeed concatenation and loop removal preserve a lower bound on the edge values. A path with $k$ edges improves an entry by at most $(k-1)r$ by induction on $k$ using the triple inequalities. Thus all off-diagonal entries have changed by at most $2Nr$.
+
+The product matrix from these modified arrays is positive semidefinite by thresholding and taking tensor products, as in \cite{history}. Its diagonal is bounded by one, and each off-diagonal entry differs from \eqref{e:H} by at most $2mNr/s=o(s)$. Test this matrix on the contrast vector with $1/N$ on the first group and $-1/N$ on the second. The cross average of $H$ is at most the average of the two within-group off-diagonal averages plus $1/N+o(s)$. Take the expectation conditional on $E$, use boundedness on the exceptional event, and apply Lemma~\ref{l:group} to each pair. This gives the claim.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{t:main}, finite comparison]
+Choose a grid with $O(1/s)$ ordered open intervals covering $[0,1]$ except for a set of $\nu$-mass $O(s^7)$, so that each interval has diameter $O(s)$, every two consecutive intervals have gap greater than $10^3Nr$, and every endpoint has mass at most $s^8$ within $10^3Nr$. To construct it start with equally spaced interior cuts of mesh $1/N$ and move each independently within its middle third neighborhood. The expected mass within $10^4Nr$ of a particular cut is at most $C N^2 r=o(s^8)$ by averaging. Choose each cut with mass at most $s^8$ there, and remove a closed interval of radius $2\cdot10^3Nr$ about it. Use exterior endpoints $-s$ and $1+s$. Finally discard any interval of mass below $s^2$, losing at most $O(s)$ in total. The remaining intervals $I_1,\ldots,I_l$ have positive mass and satisfy \eqref{e:interval} for every ordered pair.
+
+Write $K_i$ for the conditional law of $F_y$ given $F_x\in I_i$. Use Lemma~\ref{l:regress} with a single ramp from zero at $q$ to one at $q+s$. For $0\le q\le1$ and $i<j$ it gives
+\[
+ K_i((q+s,1])\le K_j((q,1])+Cs.
+\]
+Define a new probability $K_j'$ on $[0,1]$ by the tail
+\[
+ K_j'((q,1])=\max_{i\le j}K_i((q+s,1]),\qquad 0\le q\le1.
+\]
+This is a nonincreasing right-continuous tail vanishing at one, with any missing mass placed at zero. It is nondecreasing in $j$. For each $j$ its excess over the old tail is at most $Cs$, and its deficit at most $K_j((q,q+s])$. Integrating in $q$ gives $W_1(K_j,K_j')\le Cs$ by the one-dimensional quantile coupling formula.
+
+Take first coordinate of law $\nu$, and use $K_j'$ on the $j$th retained interval, extending the conditional laws monotonically over the gaps. The resulting joint law is within $Cs$ of the original law. Indeed, on the retained intervals one may first resample the first coordinate independently inside the same interval at cost $O(s)$, making the old second-coordinate law exactly $K_j$ there. Then couple it to $K_j'$. The omitted part costs at most its mass. In particular the new second marginal $\nu'$ satisfies $W_1(\nu',\nu)\le Cs$.
+
+To restore that marginal, couple $\nu'$ to $\nu$ by increasing quantiles. More explicitly, for value $v$ in the second coordinate use a uniform quantile on the interval from $\nu'([0,v))$ to $\nu'([0,v])$, and apply the quantile function of $\nu$. This transition is stochastically increasing and costs $W_1(\nu',\nu)$ on average. The resulting coupling has the desired marginals and preserves the required order.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{t:main}, limiting assertion]
+Let $\mu_\varepsilon=\psi_\#\mu$ be the law obtained by applying $\psi$ to a variable of law $\mu$. We have
+\[
+ \E_* W_1(\nu,\mu_\varepsilon)\to0.
+\]
+Indeed the projected approximation in \cite{linear} gives $\E_*\E_0|P_x-R_x|^2=o(1)$, and the law of $R_x$ tends weakly to $\mu$ on a compact interval. Here $\E_*$ averages the walk. Bad templates have vanishing probability.
+
+For each good template apply increasing quantile couplings separately to the two coordinates of the comparison law, changing $\nu$ to $\mu_\varepsilon$ at total expected cost $2W_1(\nu,\mu_\varepsilon)$. The new law is still increasing in its first argument. The conditional law of the original first coordinate given its replacement is the reverse quantile kernel, which is also increasing. Compose this kernel with the comparison kernel and the forward second-coordinate kernel. For bad templates use the independent coupling of $\mu_\varepsilon$. There are finitely many templates in each dimension, so no measurable selection issue arises. Average the resulting laws. With the same first marginal, a mixture of increasing kernels is increasing. We have proved that the law of $(\psi(R_x),\psi(R_y))$ is within $o(1)$ in $W_1$ of such a coupling of $\mu_\varepsilon$ with itself.
+
+For clarity, increasing conditional laws on a compact interval are closed under weak convergence of joint laws, also when the marginals vary. For any bounded continuous nondecreasing $g$ on the second coordinate and nonnegative continuous $f_1,f_2$ on the first, with the support of $f_1$ strictly below that of $f_2$, the condition implies
+\begin{equation}\label{e:closed}
+ \E f_1(X)g(Y)\,\E f_2(X)\le
+ \E f_2(X)g(Y)\,\E f_1(X).
+\end{equation}
+This passes to weak limits. It implies the increasing property in the limit by approximating indicators of separated Borel sets in the first marginal, using continuous functions with separated supports. As in the ordered-support argument of \cite{history}, any inversion of the conditional means on two such sets would violate the inequality. Taking upper-interval indicators with rational endpoints by monotone approximation and then selecting versions on a common full-measure set gives the stochastic order. Extend the distribution functions over remaining arguments by monotone limits.
+
+Take a subsequential limit $(X,Y)$ of the ordinary pair. For each $\varepsilon$ the projected comparison just proved and closedness give an increasing conditional law for $(\psi(X),\psi(Y))$. The same holds after multiplying both coordinates by two and adding $a_*+\varepsilon$, giving the pair $(\max(X,a_*+\varepsilon),\max(Y,a_*+\varepsilon))$. Both coordinates are supported above or at $a_*$ by the local law. Send $\varepsilon$ to zero and use closedness once more. Exchange the two roots to obtain the other direction.
+\end{proof}
+
+\begin{corollary}\label{c:orthant}
+For every good template, all lists $y_1,\ldots,y_m$ with $m\le N$ and all functions as in \eqref{e:H},
+\[
+ \E_0\prod_{j=1}^m g_j(F_{y_j})\ge
+ \prod_{j=1}^m\int g_j\dd\nu-Cms.
+\]
+Consequently at every fixed number of arbitrary sites, each joint limit of the ordinary neighborhood overlaps has joint upper-orthant probabilities at least the products of its marginal upper-tail probabilities.
+\end{corollary}
+\begin{proof}
+Use the grid in the proof of Theorem~\ref{t:main} at $x=y_m$ with $H$ the product of the first $m-1$ factors. On the retained intervals the conditional means of $H$ differ by at most $Cs$ from a nondecreasing sequence by Lemma~\ref{l:regress}, taking the running maximum. The conditional means of $g_m(F_x)$ on the same intervals are nondecreasing. To replace $g_m(F_x)$ by its mean within each interval, the total error is bounded by
+\[
+ \sum_i \nu(I_i)\operatorname{osc}_{I_i}(g_m).
+\]
+This estimate alone would be inadequate for a large atom in a transition interval of $g_m$. We instead refine the grid by using mesh of order $s^2$, with the same boundary bands, retaining intervals of mass at least $s^3$. This loses at most $O(s)$ mass. In Lemma~\ref{l:group} the bound $p_n\ge s^3/n$ now gives relative errors $O(N^2s^8/s^3)=O(s^3)$ and initial relative error $O(s^5)$. All other estimates are unchanged, so the $Cs$ conclusion of Lemma~\ref{l:regress} still holds. Each oscillation is now at most $Cs$ by the Lipschitz bound. Nonnegative covariance for two nondecreasing functions of the ordered interval index, and the cost $O(s)$ of the omitted mass, yield
+\[
+ \E_0 H g_m(F_x)\ge \E_0 H\int g_m\dd\nu-Cs.
+\]
+Iterate. For a fixed number of sites and fixed Lipschitz functions pass to the ordinary limit using the projected approximation and the common limiting marginal as above. Let $\varepsilon$ decrease to zero, composing tests with the affine change in that proof. Approximate upper-interval indicators in the limiting law by bounded monotone ramps. This last approximation takes place after taking the limit, so atoms are allowed.
+\end{proof}
+
+\paragraph{Scope.}
+The power in the finite comparison is only for the projected, clipped field. No polynomial approximation error for the ordinary neighborhood overlaps has been assumed. The proof requires a single prediction root at a time, however far away the sites in its old mark are.
+
+\begin{thebibliography}{9}
+\raggedright
+\bibitem{beyond} EA project. \texttt{EA\_beyond\_linear.tex}.
+\bibitem{linear} EA project. \texttt{EA\_linear\_range.tex}.
+\bibitem{bridge} EA project. \texttt{EA\_local\_disorder\_bridge.tex}.
+\bibitem{history} EA project. \texttt{EA\_history\_order.tex}.
+\end{thebibliography}
+\end{document}

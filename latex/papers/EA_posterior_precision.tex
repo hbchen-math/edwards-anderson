@@ -1,0 +1,274 @@
+\documentclass[11pt]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,microtype}
+\usepackage[margin=1in]{geometry}
+\usepackage[colorlinks=true,allcolors=blue]{hyperref}
+\newcommand{\E}{\mathbb E}
+\newcommand{\tr}{\operatorname{tr}}
+\newcommand{\diag}{\operatorname{diag}}
+\newcommand{\Cov}{\operatorname{Cov}}
+\newcommand{\Var}{\operatorname{Var}}
+\newcommand{\av}[1]{\langle #1\rangle}
+\newcommand{\ind}[1]{\mathbf 1_{\{#1\}}}
+\newcommand{\N}[1]{\left\Vert #1\right\Vert}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\op}{\mathrm{op}}
+\newcommand{\HS}{\mathrm{HS}}
+\newcommand{\dd}{\,\mathrm d}
+\newcommand{\rr}{\mathcal R}
+\newcommand{\MT}{\mathcal T}
+\newcommand{\M}{\mathcal M}
+\newcommand{\sinhh}{\operatorname{sech}}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\title{Posterior inverse susceptibility and a Plefka inequality\\at every fixed temperature}
+\author{Research draft}
+\date{}
+\begin{document}
+\maketitle
+\begin{abstract}
+Observe a Gibbs sample through independent Gaussian channels of common strength. For each fixed finite temperature parameter on graphs of growing degree, we obtain an averaged TAP formula for the inverse posterior covariance and a stability inequality tested simultaneously in all bounded directions. The estimates hold on averaging the strength over a bounded interval, and at positive continuity points of a limiting prediction curve. The proof differentiates the posterior means along the continuous observation process. A convex truncation permits identification of the martingale coefficient of the TAP error without an a priori bound on the largest susceptibility. At zero field and inverse temperature above one, the stability inequality gives a positive lower bound on the mean squared posterior prediction in the iterated limit.
+\end{abstract}
+
+\section{Statement}
+On a finite simple graph of maximum degree at most $D$, write $P_{ij}=\ind{ij\in E}/D$, $s_{ij}=\beta^2 P_{ij}$, and $S=(s_{ij})$. Take $W_{ij}=\sqrt{s_{ij}}J_{ij}$ symmetric with independent standard Gaussians on distinct edges. Fix $0\le\beta<\infty$ and $v\ge0$. The prior spin law has exponent
+\[
+ \sum_{i<j} W_{ij}\sigma_i\sigma_j+\sum_i h_i\sigma_i,\qquad
+ h_i=\sqrt v\,g_i,
+\]
+where the $g_i$ are independent standard Gaussians independent of the bonds. Draw a sample $\sigma^*$ from this law. Observe
+\[
+ Y_i(t)=t\sigma_i^*+B_i(t)
+\]
+for independent standard Brownian motions independent of all prior variables. At time $t$, conditional on $W,h$ and the observations up to $t$, the posterior spin law is the original one with field $h+Y(t)$. Denote the mean vector by $b$, the covariance by $C$, and put
+\[
+ q_i=1-b_i^2=C_{ii},\qquad Q=\diag(q_i),\qquad V=S q,\qquad
+ T=Q^{-1}+\diag(V)-W .
+\]
+Thus $q_i$ is the posterior variance at a site. In this note $[\,\cdot\,]$ averages over all randomness including an independent time uniform on $[0,t_0]$ with fixed $0<t_0<\infty$, and a uniform root $i$ for site-indexed expressions. The number of vertices is $n$. All limits are as $D\to\infty$.
+
+\begin{theorem}\label{main}
+Without any lower bound on degrees, for each fixed $1\le p<\infty$,
+\begin{align}
+ \left[n^{-1}\tr|C^{-1}-T|^p\right]&\to0,\label{precision}\\
+ \left[\sup_{\|f\|_\infty\le1}
+ n^{-1} f^\top(Q S Q-I)f\right]&\to0.\label{plefka}
+\end{align}
+For graphs with $n^{-1}\sum_i\deg(i)/D\to1$ and $\beta>1$, this gives
+\begin{equation}\label{order}
+ \liminf_{D\to\infty}[b_i^2]\ge\frac{1-\beta^{-2}}2 .
+\end{equation}
+In particular the bound holds for every fixed $t_0>0$ and in the subsequent limit $t_0\downarrow0$.
+\end{theorem}
+
+For the complete graph with $D=n-1$, \eqref{plefka} with $f_i=q_i$ implies the usual scalar condition $\beta^2 n^{-1}\sum_i q_i^2\le1+o(1)$ in probability. The supremum is inside the expectation, allowing sample-dependent directions. The statement concerns posterior covariances and an averaged observation strength. It does not imply \eqref{precision} at $t=0$, nor an operator norm bound on small exceptional subgraphs. The posterior TAP equation in the companion draft \cite{tilt} uses binary observations. We give the needed Gaussian version here. We also use elementary matrix estimates from \cite{prec,field}, recalling their proofs where the hypotheses differ.
+
+\section{Posterior process and the scalar TAP equation}
+Bayes' formula conditional on a given spin configuration multiplies its weight by $\exp(Y(t)^\top\sigma-nt/2)$. In the observation filtration including $W,h$, the innovations
+\[
+ \dd M=\dd Y-b\,\dd t
+\]
+form a standard Brownian motion. Indeed the process is a continuous martingale by conditional expectation and has quadratic variation matrix $tI$. The conditional means are bounded martingales, with coefficient matrix $C$ since differentiation in the field gives the covariance. Thus
+\begin{equation}\label{process}
+ \dd b=C\,\dd M,\qquad
+ \E\int_0^{t_0} C^2\,\dd t\preceq \E C(0).
+\end{equation}
+The inequality holds also conditional on the original disorder, by the total variance identity. In particular each diagonal entry of the integrated expectation is at most one. These facts apply unchanged to any graph with one star deleted.
+
+\begin{lemma}\label{tap}
+With pointwise products,
+\[
+ r=h+Y+W b-V b,\qquad F=b-\tanh r,\qquad [|F_i|]=o(1).
+\]
+\end{lemma}
+\begin{proof}
+Fix a root $i$, remove its incident couplings and generate a fresh observation experiment in the deleted prior. Keep all site fields. Use primes on deleted posterior quantities, and $\av{\cdot}'$ for its spin law. The star Gaussians are independent of the deleted data. Write
+\[
+ H=\sum_j W_{ij}(\sigma_j-b'_j),\quad Z=\sum_j W_{ij}b'_j,\quad
+ U=h_i+Y_i+Z,\quad A=\sum_j s_{ij}(1-(b'_j)^2).
+\]
+The likelihood of the observations in the full law relative to deletion for fixed disorder is $L_t/L_0$ with
+\[
+ L_t=\frac{\av{\cosh(U+H)}'}{\cosh(h_i+Y_i)} .
+\]
+Here $L_0$ uses the analogous prior and $Y(0)=0$. This is immediate by taking the ratio of the two Gaussian observation densities, each expressed as a ratio of partition functions. Both factors and their reciprocals have bounded fixed star moments uniformly in the deleted data. Indeed the ratio $\cosh(x+y)/\cosh x$ is between $e^{-|y|}$ and $e^{|y|}$, and Jensen and Gaussian integration apply to $y=\sum_j W_{ij}\sigma_j$. This permits transfer of convergence in probability from the deleted experiment.
+
+Put $A_\sigma=\sum_j s_{ij}(\sigma_j-b'_j)^2$ and
+$c_{\sigma\tau}=\sum_j s_{ij}(\sigma_j-b'_j)(\tau_j-b'_j)$ for independent deleted posterior samples. The matrix
+$K_i=\diag(\sqrt{s_{ij}})_j C'\diag(\sqrt{s_{ij}})_j$
+satisfies
+\[
+ \E\int_0^{t_0}\tr K_i^2\,\dd t
+ \le \frac{\beta^2}{D}\sum_j s_{ij}\E\int_0^{t_0}((C')^2)_{jj}\,\dd t
+ \le\frac{\beta^4}D .
+\]
+Thus $\av{c_{\sigma\tau}^2}'=\tr K_i^2$ and
+$\av{(A_\sigma-A)^2}'\le4\beta^2\|K_i\|_{\op}$
+vanish in averaged expectation. The latter inequality follows by expanding the centered square of each sign.
+
+Under the deleted experiment the following posterior averages tend to zero in probability,
+\[
+ \av{\sinh H}',\qquad
+ \av{H\cosh H-A\sinh H}',\qquad
+ \av{H\sinh H-A\cosh H}' .
+\]
+To see this, square each average using two posterior replicas and integrate the Gaussian star first. The result at fixed signs is a continuous function of $A_\sigma,A_\tau,c_{\sigma\tau},A$ on their compact range. It vanishes at $(A,A,0,A)$ since the two Gaussians are then independent and each displayed integrand has zero Gaussian mean. Uniform integrability follows from the bounded variances. Now the full posterior at these data satisfies
+\[
+ b_i-\tanh U=\frac{\av{\sinh H}'}{\cosh U\,\av{\cosh(U+H)}'},\qquad
+ (Wb)_i-Z-A b_i
+ =\frac{\av{H\cosh(U+H)-A\sinh(U+H)}'}{\av{\cosh(U+H)}'}.
+\]
+Expand the latter numerator in $\sinh U,\cosh U$, which are tight since $U$ has uniformly bounded second moment at each averaged time. The denominators are at least one.
+
+Finally $b_j-b'_j$ for $j\ne i$ is the deleted posterior covariance of $\sigma_j$ with the likelihood factor
+$X=\cosh(U+H)/\cosh(h_i+Y_i)$, divided by $L_t$. Testing the covariance vector against unit vectors gives
+\[
+ \sum_j s_{ij}(b_j-b'_j)^2\le
+ \|K_i\|_{\op}\Var_{\av{\cdot}'}(X)/L_t^2 .
+\]
+The right side tends to zero in probability by the preceding bounds and the star moments. Thus $A-V_i\to0$. Transfer to the full law and use boundedness of the hyperbolic tangent and of the means to conclude.
+\end{proof}
+
+\section{Differentiation along the observation process}
+The key point is to control the martingale part of an error from convergence of its values, even when susceptibility can be large near zero observation strength. Write $B=\diag(b_i)$, $D_V=\diag(V_i)$, $K=\diag(1-\tanh^2 r_i)$. It\^o's formula gives
+\begin{align*}
+ \dd r &= L\,\dd M + a\,\dd t,\qquad
+ L=I+WC-D_V C+2B S B C ,\\
+ a_i&=b_i+b_i\sum_j s_{ij}(C^2)_{jj}
+            +2\sum_j s_{ij}b_j(C^2)_{ij},\\
+ \dd F &= N\,\dd M+e\,\dd t,\qquad N=C-K L,\qquad
+ |e_i|\le |a_i|+\sum_j L_{ij}^2.
+\end{align*}
+We have $[|a_i|]+[|e_i|]\le C_{\beta,v,t_0}$. Indeed use \eqref{process} and
+$2|(C^2)_{ij}|\le(C^2)_{ii}+(C^2)_{jj}$
+for the drift of $r$. For $L$ the only term requiring care is $WC$. By conditional \eqref{process},
+\[
+ \E\int_0^{t_0}\|WC\|_{\HS}^2\,\dd t
+ \le\E\tr(W C(0) W)\le \E\av{\|W\sigma\|^2}_{t=0}\le C_\beta n.
+\]
+For the last step delete each star as in Lemma~\ref{tap}. The second moment of its linear form under the prior is bounded by Gaussian moments using the likelihood factor $X/L_0$ at time zero.
+
+\begin{lemma}\label{grad}
+At a uniform site and time, $\sum_j N_{ij}^2\to0$ in probability.
+\end{lemma}
+\begin{proof}
+Take $\psi_\delta(x)=(\delta^2+x^2)^{1/2}\delta$ for $0<\delta<1$. Its derivative is bounded by $\delta$ and its second derivative is at least $2^{-3/2}$ on $|x|\le\delta$. It\^o's formula up to $t_0$ gives
+\[
+ \left[\ind{|F_i|\le\delta}\sum_j N_{ij}^2\right]\le C_{\beta,v,t_0}\delta
+\]
+because $|F_i|\le2$ and the drift has bounded integrated first moment. At each fixed graph all stochastic integrals here have finite second moments. For any fixed $\delta$ the probability of the omitted event tends to zero by Lemma~\ref{tap}. Apply Markov's inequality and let $\delta$ decrease.
+\end{proof}
+
+\begin{proof}[Proof of \eqref{precision}]
+For every finite $k\ge1$,
+\begin{equation}\label{unif}
+ \left[n^{-1}\tr C^{-k}\right]+[q_i^{-k}]
+ +\left[n^{-1}\tr |W|^k\right]\le C_{k,\beta,v,t_0}.
+\end{equation}
+This is the inverse moment argument of \cite[Section 4]{prec} with the random posterior field. To justify the change, let $d_i=\sinhh^2(h_i+Y_i+(W\sigma)_i)$, $a_i'=\av{d_i}_t$ and $\zeta_i$ be the sign minus its mean conditional on all the others under the posterior. Then $q_i\ge a_i'$ and
+\[
+ C^{-1}\preceq \diag(1/a_i')\av{\zeta\zeta^\top}_t\diag(1/a_i'),
+\]
+\[
+ \av{\zeta\zeta^\top}_t=\diag(a_i')-\av{\diag(d_i)W\diag(d_i)}_t+E,
+ \quad |E_{ij}|\le C_* W_{ij}^2.
+\]
+The covariance bound follows by taking the residual after regression of $\zeta$ on $\sigma-b$, and the off-diagonal formula follows by Taylor expansion of the conditional tangent as one sign flips. Inverse moments of $a_i'$ are bounded by Jensen and the star comparison of Lemma~\ref{tap}, since $h_i+Y_i$ has bounded exponential moments of every fixed order and the deleted star forms have bounded Gaussian variances. The Schatten moment bounds for $W,E$ then follow by the closed-walk counts in \cite[Section 4]{prec}. Use H\"older for the diagonal factors to get \eqref{unif}.
+
+Putting $A=N C^{-1}$ gives
+\[
+ A=I-K(C^{-1}+W-D_V+2B S B).
+\]
+All its fixed normalized Schatten moments are bounded by \eqref{unif}. For $R>0$ let $J_R=\ind{C^{-1}\le R}$. The squared Euclidean norm of row $i$ of $A J_R$ is at most $R^2\sum_j N_{ij}^2$, which tends to zero in probability for fixed $R$. These squared row norms are uniformly integrable by the fourth Schatten bound for $A$, since the sum of squared diagonal entries of $AA^\top$ is at most $\tr(AA^\top)^2$. The expected normalized squared Hilbert--Schmidt norm of $A(I-J_R)$ is at most $C/R$ by Cauchy--Schwarz and the second moment of $C^{-1}$. Thus $[n^{-1}\tr |A|^2]\to0$. Interpolation gives every fixed power.
+
+Replacing $K$ by $Q$ costs a vanishing amount in these norms by Lemma~\ref{tap}, boundedness of their entries and H\"older. Also $\|S\|_{\op}\le\beta^2$ and $\tr S^2/n\le\beta^4/D$, so the $2BSB$ term vanishes in every such norm. After multiplication on the left by $Q^{-1}$ using \eqref{unif}, this is \eqref{precision}.
+\end{proof}
+
+\section{Stability in bounded directions}
+We use a comparison valid even for a diagonal depending on the bonds. For $0<\kappa<1$ let $u_i=\max(q_i,\kappa)$ and put
+\[
+ T_u=\diag(1/u_i+(Su)_i)-W.
+\]
+On the tree of all paths starting at $i$, with immediate returns permitted, give each edge from a word ending at $j$ to its child ending at $k$ weight $-\sqrt{s_{jk}}$. Give each word ending at $j$ diagonal $1/u_j+(Su)_j$. The resulting bounded operator $\MT_i$ is positive semidefinite. Indeed, if $U$ denotes the diagonal of the lifted $u$ on the tree and $L$ is the forward shift with weights $\sqrt{s_{jk}u_j u_k}$, then
+\[
+ \MT_i=U^{-1/2}(I-L)^*(I-L)U^{-1/2}
+\]
+since different words have disjoint child sets. Write $g_i(z)$ for the root entry of $(\MT_i+zI)^{-1}$, $z>0$. By Schur complementation,
+\begin{equation}\label{tree}
+ 0<g_i(z)\le u_i,\qquad
+ g_i(z)=\left(1/u_i+z+\sum_j s_{ij}(u_j-g_j(z))\right)^{-1}.
+\end{equation}
+The bound follows by truncating at finite depth with the original diagonal and inducting up from the leaves. Root moments converge under truncation and all operators for fixed $\kappa$ have a common norm bound.
+
+\begin{lemma}\label{match}
+For $f_z(x)=1/(z+\max(x,0))$ and each fixed $z,\kappa>0$ as above,
+\[
+ \big[\,|(f_z(T_u))_{ii}-g_i(z)|\,\big]\longrightarrow0 .
+\]
+\end{lemma}
+\begin{proof}
+This is the bounded Lipschitz version of the adaptive diagonal comparison in \cite[Section 5]{field}. Here are details for $f_z$. For deterministic $u$, the mean squared difference between any fixed diagonal moment of $T_u$ and the corresponding tree moment is $O_{\beta,\kappa,k}(D^{-1})$ uniformly at every root, by the walk count of \cite[Section 5]{prec}. Every term with an extra cycle or a fourth use of an edge gains a factor $D^{-1}$. In a variance expansion the two walks must share a random edge. Their union has a cycle or the shared edge occurs at least four times. In the tree expansion every repeated vertex label on a step away from the root costs $O_k(D^{-1})$ since only finitely many labels have been used. The bounded diagonal only changes constants. The deterministic tree measures all have support in a common compact set. Hence the expected absolute difference for $f_z$ tends to zero uniformly over deterministic $u$ and roots by the moment method. Otherwise take a subsequence with convergent tree measures and use convergence in probability of all moment differences.
+
+As a function of the independent standard Gaussian bonds, the average over roots of these absolute differences for fixed $u$ is Lipschitz with constant at most $\sqrt2\beta/(z^2\sqrt{nD})$. This follows from the Hilbert--Schmidt Lipschitz inequality for scalar Lipschitz functions of symmetric matrices, by using the two eigenbases for rows and columns. In the sup norm of $u$ it is Lipschitz with constant at most $2z^{-2}(\kappa^{-2}+\beta^2)$ by the same inequality and the resolvent identity on the trees. A fixed mesh net of the cube $[\kappa,1]^n$ has size at most $C^n$. For any fixed tolerance Gaussian concentration at each net point costs at most $2e^{-c nD}$ for sufficiently large $D$ if $\beta>0$. Choose the mesh small enough for the tolerance and apply a union bound. Boundedness upgrades the result to first mean, proving the lemma for random $u$. At $\beta=0$ the comparison is exact.
+\end{proof}
+
+\begin{proof}[Proof of \eqref{plefka} and \eqref{order}]
+By \eqref{unif}, replacing $q$ by $u$ in the definition of $T$ costs $o_\kappa(1)$ in expected normalized squared Hilbert--Schmidt norm, uniformly in $D$. For fixed $z$ this also bounds the change in $f_z$ up to a fixed factor. Equations \eqref{precision} and \eqref{process} together with Lemma~\ref{match} give
+\begin{equation}\label{gap}
+ \limsup_{\kappa\downarrow0}\limsup_{D\to\infty}[u_i-g_i(z)]
+ \le z/t_0 .
+\end{equation}
+Indeed $0\preceq C-f_z(C^{-1})\preceq z C^2$, whose expected normalized trace is at most $z/t_0$, and $C_{ii}=q_i$.
+
+For brevity let $e_i=1-g_i(z)/u_i$ and $B=\diag(u)S\diag(u)$. Then $0<e_i<1$ and \eqref{tree} gives
+\[
+ \frac{e_i}{1-e_i}=zu_i+(Be)_i.
+\]
+The nonnegative symmetric matrix $H=\diag(\sqrt{1-e}) B\diag(\sqrt{1-e})$ maps the strictly positive vector with entries $e_i/\sqrt{1-e_i}$ to a vector bounded above by itself. Conjugation by the diagonal of that vector bounds its spectral radius by one, so $H\preceq I$. For any $\|f\|_\infty\le1$,
+\[
+ f^\top(Q S Q-I)f
+ \le\sum_{i,j}|(Q S Q-H)_{ij}|
+ \le 2\beta^2\sum_i\{\kappa+u_i-g_i(z)\}.
+\]
+Here $u_i(1-\sqrt{1-e_i})\le u_i e_i$. Use \eqref{gap}, first taking $D\to\infty$, then $\kappa\downarrow0$, and finally $z\downarrow0$. This proves \eqref{plefka}. The constant test yields
+$\beta^2[q_i(Pq)_i]\le1+o(1)$.
+Since $q_i q_j\ge1-b_i^2-b_j^2$, the degree hypothesis and substochasticity give \eqref{order}.
+\end{proof}
+
+\paragraph{Order of limits.}
+At fixed disorder each expected squared posterior mean increases with time by \eqref{process}. Thus \eqref{order} also holds at the deterministic upper endpoint $t_0$ for every fixed $t_0>0$. Theorem~\ref{main} uses time averaging for precision and stability. The proof does not provide a uniform rate in $t_0$.
+
+\begin{corollary}[A fixed positive observation strength]\label{fixed}
+Put $m_D(t)=n^{-1}\E\|b(t)\|^2$ along the given sequence. At any fixed $t>0$ for which
+\[
+ \lim_{\delta\downarrow0}\limsup_{D\to\infty}
+       \{m_D(t+\delta)-m_D(t-\delta)\}=0,
+\]
+both \eqref{precision} and \eqref{plefka} hold in expectation at time $t$. In particular, along a subsequence where the increasing functions $m_D$ converge at the continuity points of a limiting monotone function, this holds at every such positive continuity point.
+\end{corollary}
+\begin{proof}
+The bounds \eqref{unif} hold at each fixed time, uniformly on compact time intervals, by their proof. For $r\le s$, martingale orthogonality gives
+$n^{-1}\E\|b(s)-b(r)\|^2=m_D(s)-m_D(r)$.
+Consequently for $r,s\in[t-\delta,t+\delta]$ the expected normalized trace norm of $T_s-T_r$ tends to zero uniformly in the stated order of limits. Indeed $q$ changes by at most twice the absolute mean change, $S$ has bounded row and column sums, and for reciprocal variances use Cauchy--Schwarz with the inverse fourth moments. The expected suprema in \eqref{plefka} differ by at most $2\beta^2 n^{-1}\sum_i\E|q_i(s)-q_i(r)|$ by the same row and column bound. Averaging on a fixed short interval and then shrinking it proves \eqref{plefka} at time $t$.
+
+By total covariance and convexity of matrix inversion, if $s>t$ then
+\[
+ C_t^{-1}\preceq(\E[C_s\mid\mathcal F_t])^{-1}
+             \preceq \E[C_s^{-1}\mid\mathcal F_t]
+\]
+for the observation filtration. Thus with $A_t=C_t^{-1}-T_t$,
+\[
+ \E\tr(A_t)_+\le\E\tr|A_s|+\E\tr|T_s-T_t|.
+\]
+To see this, test against the positive spectral projection of $A_t$. For $r<t$ the same submartingale inequality gives
+$\E\tr A_t\ge-\E\tr|A_r|-\E\tr|T_r-T_t|$.
+Average the first inequality over $s\in[t,t+\delta]$ and the second over $r\in[t-\delta,t]$. The time-averaged theorem handles both intervals by nonnegativity of the trace norms. Use $\tr|A_t|=2\tr(A_t)_+-\tr A_t$ and then shrink $\delta$. Interpolation proves the other powers.
+\end{proof}
+
+\begin{thebibliography}{9}
+\bibitem{tilt} Companion project draft. A tilted Gaussian cavity law and mean-field response on graphs of large degree. \texttt{EA\_tilted\_cavity.tex}.
+\bibitem{prec} Companion project draft. The precision matrix of a Gaussian Ising spin glass through the mean-field critical point. \texttt{EA\_spin\_precision.tex}.
+\bibitem{field} Companion project draft. Inverse susceptibility and its spectrum in a Gaussian field on graphs of increasing degree. \texttt{EA\_field\_precision.tex}.
+\end{thebibliography}
+\end{document}

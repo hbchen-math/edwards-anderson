@@ -1,0 +1,365 @@
+\documentclass[11pt]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,booktabs,microtype}
+\usepackage[a4paper,margin=1.08in]{geometry}
+\usepackage[colorlinks=true,allcolors=blue]{hyperref}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{proposition}[theorem]{Proposition}
+\newcommand{\E}{\mathbb E}
+\newcommand{\PP}{\mathbb P}
+\newcommand{\R}{\mathbb R}
+\newcommand{\Var}{\operatorname{Var}}
+\newcommand{\tr}{\operatorname{tr}}
+\newcommand{\op}{\mathrm{op}}
+\newcommand{\HS}{\mathrm{HS}}
+\newcommand{\one}{\mathbf 1}
+\newcommand{\av}[1]{\langle #1\rangle}
+\newcommand{\dd}{\,\mathrm d}
+\numberwithin{equation}{section}
+\setlength{\emergencystretch}{1em}
+\newcommand{\Cov}{\operatorname{Cov}}
+\newcommand{\EE}{\mathcal E}
+\newcommand{\pn}[1]{\|#1\|_{2,n}}
+\newcommand{\cU}{\mathcal U}
+\title{A log-free pressure estimate on diffuse graphs\\
+\large Averaging the Gaussian scores over nearby levels}
+\author{EA project research draft}
+\date{17 December 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+We remove the logarithms from both pressure errors in \cite{rates}. A joint estimate for scores across all future levels allows averaging them over an interval. The nonnegativity of predictable quadratic variation bounds the one-sided error of an average or an extrapolation. Choosing the length by deterministic expected increments gives a bound uniform over the levels. In the lower bound we vary the scale of the auxiliary fields with the activation probability and compensate the leading change of the penalty.
+\end{abstract}
+
+\section{Result}
+
+Use a symmetric nonnegative matrix $S$ with zero diagonal and row sums $s_i\le1$. Set $a=n^{-1}\tr S^2$, $B=\beta^2$, $\bar s=n^{-1}\sum_i s_i$. Use independent standard Gaussian bonds and site variables, $v_i\ge0$ and $B+|h_i|+v_i\le M_0$. Write
+\[
+ p_S=\frac1n\E\log\sum_\sigma
+ \exp\left(\beta\sum_{i<l}\sqrt{S_{il}}J_{il}\sigma_i\sigma_l+
+         \sum_i(h_i+\sqrt{v_i}g_i)\sigma_i\right).
+\]
+Let $P(S)$ be the limiting pressure under uniform replication of each vertex as in \cite[Theorem 1.1]{activation}. For common field parameters $P_*$ denotes the scalar SK Parisi value.
+\begin{theorem}\label{t:rates}
+With a constant depending only on $M_0$,
+\[
+ |p_S-P(S)|\le C a^{1/5}.
+\]
+For common field parameters,
+\[
+ P_*-\tfrac B4(1-\bar s)-Ca^{1/5}\le p_S\le P_*+Ca^{1/5}.
+\]
+In particular the absolute error for a simple regular graph of degree $D$ and variances $1/D$ on the edges is at most $C D^{-1/5}$.
+\end{theorem}
+
+We give the changes to the proofs of \cite{upper,hetero,second,rates}. We use $w=1/(K+1)$, $\nu_j=jw$ for $1\le j\le K$, $\pn u=|u|/\sqrt n$, and the scales
+\begin{equation}\label{eq:ell}
+ \ell_j=\frac{\lambda w^2}{\sqrt{\nu_j}},\qquad \lambda\ge1 .
+\end{equation}
+The upper bound uses $\lambda=1$. For the lower bound $\lambda$ will vary with the fraction of active sites.
+
+\section{Joint score estimates}
+
+Take the recursion of \cite[Section 1]{row} with amplitudes $s_{ij}=\sqrt{d_{ij}}$ and increments $d_{ij}$, so
+\[
+ X_K=\log\sum_\sigma\exp\Big(H(\sigma)+\sum_{i,j}s_{ij}g_{ij}\sigma_i\Big),
+ \qquad X_{j-1}=\nu_j^{-1}\log\E_j e^{\nu_j X_j}.
+\]
+Here the $g_{ij}$ are independent standard normals independent of $H$, which belongs to level one. Use the tilted path law, with expectation $\EE$, and let $\EE_j$ condition on the first $j$ levels. Put $\Delta_j=\EE_j-\EE_{j-1}$, $m_i^j=\EE_j\sigma_i$, and
+\[
+ x_i^j=(m_i^j)^2-\EE(m_i^j)^2,\qquad
+ v_i^j=\EE_{j-1}(m_i^j-m_i^{j-1})^2,\qquad
+ \delta x^j=x^j-x^{j-1},\quad x^0=0 .
+\]
+In particular $\EE_{j-1}\delta x^j=v^j-\EE v^j$.
+For $r\le K$ let $Z^r$ denote the centered score with entries
+\[
+ Z_i^r=\frac{g_{ir}m_i^r}{s_{ir}}-\EE\frac{g_{ir}m_i^r}{s_{ir}},\qquad
+ Z^{K+1}=0 .
+\]
+At the comparison point minimize globally in the amplitudes
+\begin{equation}\label{eq:obj}
+ \sum_{ij}\big((1/2+c)d_{ij}+\ell_j e^{-d_{ij}/\ell_j}\big)-X_0-nV,
+\end{equation}
+where $c=w$ or $1/4$, and $V$ is convex in the signed amplitudes, unchanged by changing their signs, nondecreasing in the increments and differentiable at positive increments. The lower comparison uses $V=0$. By the stationarity argument of \cite[Section 3]{upper}, $d_{ij}\ge\ell_j\log(4/3)$, since the derivative of the penalty gives the same stationarity equation as there with the exponent denominator replaced by $\ell_j$ and the linear coefficient by $c$.
+
+Two estimates at \eqref{eq:obj} will be needed:
+\begin{align}
+ \sum_{l\le r}\nu_l\EE\pn{S\Delta_l Z^r}^2&\le C a/\ell_r,\label{eq:hess}\\
+ \EE\exp\Big(\sum_{r>l} b^r\cdot\EE_l Z^r\Big)
+ &\le\exp\Big(C\sum_{r>l}|b^r|^2/(w\ell_r)\Big)
+ \quad(0\le l<K).\label{eq:joint}
+\end{align}
+In the second inequality the vectors $b^r$ are deterministic and the sum stops at $K$. For \eqref{eq:hess} vary level $r$ along $s_{ir}+\theta b_i/(2s_{ir})$. Keeping all martingale terms in the Hessian computation of \cite[Lemma 3.1]{upper} gives
+\[
+ \tfrac14\sum_{l\le r}\nu_l\EE(b\cdot\Delta_l Z^r)^2
+ \le\ddot X_0\le C|b|^2/\ell_r .
+\]
+Use each row of $S$ and average. For \eqref{eq:joint} vary all levels at once along $s_{ir}+\theta b_i^r/(2s_{ir})$, setting $b^r=0$ for $r\le l$. The terminal derivative is
+\[
+ D=\tfrac12\sum_{i,r} b_i^r g_{ir}m_i^K/s_{ir},\qquad \dot X_0=\EE D .
+\]
+The terminal log sum is convex on this line. Successive conditional Jensen inequalities at parameters $\nu_j\ge w$ thus give
+\[
+ \EE e^{w\theta D}\le e^{w(X_0(\theta)-X_0(0))}.
+\]
+Indeed for the log-sum differences $D_j=X_j(\theta)-X_j(0)$,
+$\EE_{j-1}e^{w D_j}\le(\EE_{j-1}e^{\nu_j D_j})^{w/\nu_j}=e^{w D_{j-1}}$.
+Global minimality, the supporting plane of $V$ and the uniformly bounded second derivative of $(1/2+c)s^2+\ell e^{-s^2/\ell}$ give
+\[
+ X_0(\theta)-X_0(0)\le\theta\EE D+C\theta^2\sum_r|b^r|^2/\ell_r .
+\]
+The comparison holds for all signs of the amplitudes because the integrated log recursion is sign-invariant. Take $\theta=2/w$ and apply conditional Jensen given level $l$. For $r>l$ the tower identity replaces $g_{ir}m_i^K$ by $g_{ir}m_i^r$ in this conditional expectation. This proves \eqref{eq:joint}.
+
+The conditional integration by parts of \cite[Section 2]{row} gives
+\begin{equation}\label{eq:cond}
+ \EE_l Z^r=-w\sum_{k=r}^K\EE_l x^k\qquad(r>l),
+\end{equation}
+including $r=K+1$. For $r=l+1$ this follows from the score formula conditional on the previous level. Earlier conditioning then gives the general statement.
+
+\section{Averaging and extrapolation}
+
+Let $D$ denote either $I$ or $S$, and use the symmetric bilinear form
+\[
+ (u,b)_D=n^{-1}\EE (Su)\cdot(Db).
+\]
+Thus $D=I$ uses a single copy of $S$, and $D=S$ gives the square of the spatial averaging operator. Suppose, for some $A>0$, that
+\begin{align}
+ |(x^K,x^K)_D|+\sum_j|(\delta x^j,\delta x^j)_D|
+ +\sum_j\EE\pn{D\delta x^j}^2 &\le C A^2,\label{eq:hyp1}\\
+ n^{-1}\sum_i\EE\Big(\sum_j (D v^j)_i\Big)^2&\le C A^2,\qquad
+ \max_i\sum_j\EE v_i^j\le C A.\label{eq:hyp2}
+\end{align}
+Constants below may depend on those in these assumptions. In the upper bound $A=1$, $D=I$ and these hold without any sparsity assumption, by martingale orthogonality and $|m_i^j|\le1$. In detail $\sum_j\EE|\delta x_i^j|^2\le4$, and $\EE_{j-1}\sum_{k\ge j}v_i^k\le1$ gives $\EE(\sum_j v_i^j)^2\le2$ by expanding the square and conditioning the later terms. For the activation bound $A=t$, $D=S$.
+
+\begin{lemma}\label{l:main}
+At a global minimum as in Section 2, under \eqref{eq:hyp1}--\eqref{eq:hyp2},
+\[
+ \left|\sum_{j=1}^K w(x^j,x^j)_D\right|
+ \le C\left(wA^2+A\sqrt{a/(\lambda w^3)}\right).
+\]
+\end{lemma}
+\begin{proof}
+Subtracting consecutive instances of \eqref{eq:cond} at $l=j-1$, and summing by parts as in \cite[Section 2]{row}, gives
+\begin{equation}\label{eq:parts}
+ \sum_jw(x^j,x^j)_D
+ =\frac w2\left((x^K,x^K)_D+\sum_j(\delta x^j,\delta x^j)_D\right)
+   -\sum_{j<K}(Z^{j+1},\delta x^j)_D .
+\end{equation}
+If $K=1$, this already suffices. For $j<K$ put $l_j=\lfloor j/2\rfloor$. Replacing $Z^{j+1}$ in the last sum by $\EE_{l_j}Z^{j+1}$ costs at most $CA\sqrt{a/(\lambda w^3)}$. Indeed $\delta x^j$ is measurable by level $j$ and
+\begin{align*}
+ \sum_{j<K}\EE\pn{S(\EE_j-\EE_{l_j}) Z^{j+1}}^2
+ &\le C\sum_{j<K} a/(\nu_j\ell_{j+1})\le C a/(\lambda w^3).
+\end{align*}
+For the first bound use martingale orthogonality, $\nu_l\ge\nu_j/2$ when $l_j<l\le j$, and the full sum in \eqref{eq:hess}. For the second use $\nu_{j+1}\le2\nu_j$ and $\sum_j\nu_j^{-1/2}\le 2/w$. Apply Cauchy--Schwarz with \eqref{eq:hyp1}.
+
+For this earlier conditioning, we may replace $D\delta x^j$ by $V^j=Dv^j$ in the pairing, by conditioning on level $j-1$ and using the zero mean of the scores. Every $V_i^j$ is nonnegative. Define deterministic numbers
+\[
+ \omega_{ij}=\EE V_i^j,\qquad d'_{ir}=\EE (Sv^r)_i.
+\]
+Both row sums are at most $C_0 A$ by \eqref{eq:hyp2} and the row bounds on $D,S$. Fix $i,j$, set $l=l_j$, $s=j+1$, and write $y_r=(S\EE_l Z^r)_i$ for $l<r\le K+1$. By \eqref{eq:cond},
+\[
+ y_{r+1}-y_r=w(S\EE_l x^r)_i,\qquad
+ y_{r+1}-2y_r+y_{r-1}
+   =w\left((S\EE_l v^r)_i-d'_{ir}\right)\ge-wd'_{ir}
+ \quad(l+2\le r\le K).
+\]
+Choose the deterministic integer
+\begin{equation}\label{eq:width}
+ m=m_{ij}=\min\left(\left\lfloor(C_0 A/\omega_{ij})^{1/3}\right\rfloor,
+                  \lfloor j/2\rfloor,\lfloor(K-j)/2\rfloor\right),
+\end{equation}
+omitting the first restriction when $\omega_{ij}=0$. For $m\ge1$ set
+\[
+ Y^+_{ij}=\frac1{2m}\sum_{u=1}^m(y_{s-u}+y_{s+u}),\qquad
+ Y^-_{ij}=\frac1m\sum_{u=1}^m(2y_{s+u}-y_{s+2u}).
+\]
+For $m=0$ take both equal to $y_s$. The restrictions ensure $s-m>l$ and $s+2m\le K+1$. Summing second differences with triangular weights gives
+\begin{equation}\label{eq:trap}
+ Y^-_{ij}-e_{ij}\le y_s\le Y^+_{ij}+e_{ij},\qquad
+ e_{ij}=Cwm\sum_{|r-j|\le2m+1}d'_{ir}.
+\end{equation}
+Indeed $y_{s-u}-2y_s+y_{s+u}$ and $y_s-2y_{s+u}+y_{s+2u}$ are sums of unit second differences with nonnegative coefficients at most $u$. This is where positivity of the predictable variation is used.
+
+The deterministic errors obey
+\begin{equation}\label{eq:cost}
+ \sum_{j<K}\omega_{ij} e_{ij}\le CwA^2 .
+\end{equation}
+For $m\ge1$, the choice of width gives $m \omega_{ij}\le C_0 A/m^2$. For any fixed $r$ in the displayed window this is at most $C A/(1+|r-j|)^2$. Interchange the sums and use $\sum_r d'_{ir}\le C_0 A$.
+
+For the two random averages we have
+\begin{equation}\label{eq:max}
+ \EE\max_{j<K}|Y^{\pm}_{ij}|^2\le C a_i/(\lambda w^3),
+ \qquad a_i=\sum_l S_{il}^2 .
+\end{equation}
+Each average is a deterministic linear combination of the $y_r$ with squared coefficient sum at most $C/(1+m)$, including any coincident indices in $Y^-$. Use \eqref{eq:joint} with multiples of row $i$ of $S$, discarding the zero score at $K+1$. For $a_i>0$ this gives
+\[
+ \PP\left\{|Y^{\pm}_{ij}|>u\sqrt{a_i/(\lambda w^3)}\right\}
+ \le 2e^{-c(1+m_{ij})u^2}
+\]
+under the tilted law. The number of $j$ at a given width $m$ is at most $C(1+m)^3$. Indeed there are at most four indices for which an endpoint restriction equals $m$, and the other indices have $\omega_{ij}>C_0 A/(m+1)^3$. Sum the tails for $u\ge1$ and integrate to obtain \eqref{eq:max}. For a zero row the result is immediate.
+
+Finally multiply \eqref{eq:trap} by $V_i^j\ge0$ and sum. The errors use \eqref{eq:cost}. Each remaining random term, after expectation and spatial averaging, is bounded in absolute value by
+\[
+ \left(\frac1n\sum_i\EE\max_{j<K}|Y^{\pm}_{ij}|^2\right)^{1/2}
+ \left(\frac1n\sum_i\EE\Big(\sum_j V_i^j\Big)^2\right)^{1/2}
+ \le C A\sqrt{a/(\lambda w^3)} .
+\]
+Together with \eqref{eq:parts} and \eqref{eq:hyp1} this proves the estimate.
+\end{proof}
+
+\section{The upper pressure bound}
+
+Use the global minima of \cite[Section 8]{upper} and \cite[Section 4]{hetero}, changing each $w^2e^{-d_{ij}/w^2}$ in their penalties to $\ell_j e^{-d_{ij}/\ell_j}$ with $\lambda=1$. Their comparison functions are convex in the signed amplitudes by the norm construction and the perspective construction, respectively. The minimum remains coercive. The same first-order inequalities follow from nonnegativity of the exponential terms after differentiation. The total endpoint cost of these exponential penalties per site is at most $\sum_j\ell_j\le 2w$. We give a direct check of the link estimate by the split Gaussian increment from \cite[Section 3]{row}. This also provides an alternative to the Fisher information calculation of \cite{upper}. For $P_{il}^j=\EE_j\sigma_i\sigma_l$, write $C^j=P^j-m^j(m^j)^\top$. During level $j$ reveal the Gaussian increment continuously in time $s\in[0,1]$ and, at level one, reveal $H$ before beginning the Gaussian part. Use $m(s),P(s),C(s)$ for the intermediate conditional values. If $A(s)$ is the Hessian of the remaining log recursion in the accumulated fields, then $A(s)\succeq\nu_j C(s)\succeq0$ by the covariance formula in \cite[Section 3]{row}. The quadratic variation of $m_i(s)$ has density $\sum_l d_{lj} A_{il}(s)^2$. Consequently
+\[
+ \int_0^1 n^{-1}\EE\|C(s)\|_{\HS}^2\dd s
+ \le C D_j/(w^2\nu_j^2),\qquad
+ D_j=\EE\pn{m^j-m^{j-1}}^2,\qquad \sum_j D_j\le1,
+\]
+using $d_{lj}\ge c_0w^2$. By martingale orthogonality $\EE(P_{il}^j)^2\ge\EE P_{il}(s)^2$. Also
+\[
+ P_{il}(s)^2\ge (m_i(s)m_l(s))^2-2|C_{il}(s)|.
+\]
+In changing the expected squared product to its value at the end of the level, Taylor expansion of $(x,y)\mapsto x^2 y^2$ has zero conditional linear term. Its error is bounded by a constant times the expected squared increments of both means. Averaging with $S_{il}/n$ costs $C D_j$. Integrating in $s$ and applying Cauchy--Schwarz with $n^{-1}\tr S^2=a$ proves
+\[
+ \frac1n\sum_{i,l} S_{il}\EE(P_{il}^j)^2
+ \ge \frac1n\sum_{i,l} S_{il}\EE(m_i^j m_l^j)^2
+       -C D_j-C\sqrt{aD_j}/(w\nu_j).
+\]
+The sum with weights $w$ of these errors is at most $C(w+\sqrt a/w)$ by $\sum_j\nu_j^{-2}\le 2/w^2$. Replacing the expected products of squared means by the product of their expectations costs at most $C(w+\sqrt{a/w^3})$ by Lemma~\ref{l:main} with $D=I,A=1$.
+Thus in the two upper comparisons the total link error may be taken as
+\[
+ C\big(w+\sqrt{a/w^3}\big).
+\]
+The endpoint and mesh errors remain $O_{M_0}(w)$. Use the same stochastic completion for the homogeneous upper bound and the same optimization over paths with defects for the heterogeneous bound as in \cite{upper,activation}. Choosing $w$ comparable to $a^{1/5}$ gives the two asserted upper bounds, with the zero case by sending $w$ to zero.
+
+\section{The lower bound with a variable field scale}
+
+We follow \cite[Sections 2--6]{second}. The extra factor $1/t$ in the integrated score error requires a scale depending on $t$. Suppose $a\le w^5$ and take
+\begin{equation}\label{eq:scale}
+ \lambda(t)=\min(t^{-1/2},t/w),\qquad b(t)=w\lambda(t),
+ \qquad w\le t\le1 .
+\end{equation}
+Use \eqref{eq:ell} at this value of $\lambda$. In particular
+\[
+ w\le b(t)\le t,\qquad b(t)^2\le w,\qquad
+ \sum_j\ell_j\le 2b(t),\qquad
+ \sum_j|\ell_j'|\le 2 b(t)/t
+\]
+where the last bound holds almost everywhere. The bound on $b^2$ follows from $b\le\min(t,w/\sqrt t)$. Both endpoint scales have $b=w$.
+
+The first mark contains independent Bernoulli indicators $\epsilon_i$ of mean $t$, as well as the Gaussian site and bond inputs. In Section 2 take the first-level Hamiltonian
+\[
+ H(\sigma)=\frac\beta{\sqrt t}\sum_{i<l}\sqrt{S_{il}}J_{il}
+       \epsilon_i\epsilon_l\sigma_i\sigma_l+
+       \sum_i\left(\epsilon_i(h_i+\sqrt{v_i}g_i)\sigma_i-(1-\epsilon_i)\log 2\right).
+\]
+Use the remaining Gaussian increments as there. Define the corrected envelope
+\begin{equation}\label{eq:envelope}
+ F(t)=\max_{d\ge0}\left\{\frac{X_0(t,d)}n-\frac1n\sum_{ij}
+       \left(\tfrac34 d_{ij}+\ell_j e^{-d_{ij}/\ell_j}\right)\right\}
+       +\frac{1+\log4}4\sum_j\ell_j .
+\end{equation}
+At each $t$ the optimizer minimizes \eqref{eq:obj} with $V=0,c=1/4$. Its stationarity identity gives
+\begin{equation}\label{eq:stat}
+ e^{-d_{ij}/\ell_j}=\tfrac14+\tfrac12\sum_{r\ge j}w\EE(m_i^r)^2,\qquad
+ \ell_j\log(4/3)\le d_{ij}\le\ell_j\log4 .
+\end{equation}
+Fix such increments at each comparison. At fixed $n,K$ the optimizers lie in a common compact set on $[w,1]$. The endpoint estimates remain $F(w)\ge-Cw$, $F(1)\le p_S+Cw$ by \cite[Section 6]{activation}.
+
+\subsection{Activation and the overlap error}
+Use the marked sampling of \cite[Section 3]{activation}. For two samples whose common depth is $k$, write
+\[
+ U_i=\one_{k\ge1}\sigma_i^1\sigma_i^2,\quad
+ V_i=\epsilon_i^1 U_i,\quad q_i(j)=\EE^{i,1}[U_i\mid k=j],
+ \quad r_i=(Sq)_i,\quad G_i=(SV)_i-t r_i(k).
+\]
+Here $\EE^{i,1}$ forces the indicator at site $i$ to be active. The depth is uniform on $\{0,\ldots,K\}$. The conditional law at positive depth coincides with two independent continuations of a single tilted path. Set
+\begin{align}
+ M(t)&=wt^2+t\sqrt{a/(\lambda(t) w^3)}+\sqrt{at}/w+w^2,\label{eq:M}\\
+ \eta(t)&=b(t)+M(t)/t^2 .\label{eq:eta}
+\end{align}
+We claim
+\begin{equation}\label{eq:row}
+ n^{-1}\sum_i\EE G_i^2\le C M(t).
+\end{equation}
+
+The indicator estimates in \cite[Section 3]{second} hold as written. Their proofs condition on the indicators and compare a single flip by the deterministic change and the incident variances. The auxiliary increments are held fixed. In particular $\pi_i=\EE\epsilon_i^1\le Ct$, $|\pi_i-t|\le Cwt$ and $L_i=\sum_l S_{il}\epsilon_l^1$ satisfies
+\[
+ \EE L_i^2\le C(t^2+ta_i),\quad
+ \EE|L_i-ts_i|\le C(\sqrt{t a_i}+wt+wa_i),\quad
+ \EE (L_i-C_1t)_+\le C a_i
+\]
+with the same load estimates under the two forced models and interpolations there. We used $w\le t$.
+
+An inactive site has only the auxiliary Gaussian field, with total variance at most $Cb(t)$. Its conditional fourth moment $\EE[(m_i^K)^4\mid (\epsilon_l)_l]$ is at most $Cb(t)^2$ when $\epsilon_i=0$, by the scalar tilted-density bound in \cite[Section 4]{second}. Indeed the Gaussian eighth moment is $O(b(t)^4)$ and the product of the scalar tilt densities has bounded second moment by $\sum_j d_{ij}\le C b(t)$. The inactive process separates from the other sites given the indicators. Thus $\EE(m_i^K)^2\le C(t+b(t))\le Ct$.
+
+Here are details verifying \eqref{eq:hyp1}--\eqref{eq:hyp2} for $D=S$, $A=t$. The centered terminal squares and the first increment after applying $S$ have averaged second moment bounded by $C(t^2+ta+b(t)^2)$ by the load and inactive fourth-moment bounds. For $j\ge2$ center after estimating the uncentered differences $f_l^j=(m_l^j)^2-(m_l^{j-1})^2$. Given level one, $\EE_1\sum_{j\ge2}|f_l^j|^2\le4$ by martingale variation. For inactive sites use the sharper bound $\EE_1(m_l^K)^4$, since
+\[
+ \EE_{j-1}\big[(m_l^j)^4-(m_l^{j-1})^4-|f_l^j|^2\big]
+ =2(m_l^{j-1})^2 v_l^j\ge0 .
+\]
+Weighted Cauchy--Schwarz on the active part of the row gives $4\EE L_i^2$ for the sum of squared differences, and Jensen on the inactive part gives $C b(t)^2$. Here $v_l^j$ is the predictable variance from Section 2, distinct from the deterministic site variance $v_l$. The same estimates apply to $\EE(\sum_{j\ge2}(Sv^j)_i)^2$ using
+\[
+ \EE_1\left(\sum_{j\ge2}v_l^j\right)^2\le 4\EE_1(m_l^K)^4 .
+\]
+This follows by expanding the square, using $\EE_{j-1}\sum_{k\ge j}v_l^k\le\EE_{j-1}(m_l^K)^2$ and applying Cauchy--Schwarz. The term $v_l^1$ is deterministic and at most $Ct$. Averaging in $i$, using $a\le w^5\le t$ and $b(t)\le t$, proves both hypotheses. Lemma~\ref{l:main} now gives
+\[
+ \sum_j w\EE\pn{Sx^j}^2\le C\left(wt^2+t\sqrt{a/(\lambda(t) w^3)}\right).
+\]
+
+For the conditional covariance part of the local overlap variance, the bound from \cite[Section 4]{second} is unchanged:
+\[
+ C\big(a+wt^2+\sqrt{at}/w\big).
+\]
+Indeed the needed lower bound on every variance increment is $c_0w^2$ by \eqref{eq:stat}. The sum of the mean spin martingale variations is at most $Ct$ per site. At distinct sites the terminal conditional pair moment has second moment at most $C(t^2+t b(t)+b(t)^2)\le Ct^2$ by the same conditional factorization. The Taylor estimate for the product of squared means on a split level costs only the variation on two active sites, whose joint probability is at most $Ct^2$. For an inactive site its conditional independence makes this term nonpositive as in that proof. These are all the inputs for the bound.
+
+Finally, at any positive depth the inactive coordinates of $U-V$ are conditionally independent given the indicators, with means bounded by $C b(t)$. Their conditional row variance costs $a_i$. The fluctuation of their conditional row mean has variance at most $C b(t)^2(t a_i+w^2)$ by the same sequential decomposition as in \cite[Section 3]{second}, with weights bounded by $C b(t) S_{il}$. The conditional mean of $V_l$ at depth $k$ differs from $t q_l(k)$ by at most $Cwt$. Thus removal of inactive spins costs $C(a+b(t)^2(ta+w^2)+w^2t^2)\le C M(t)$. This proves \eqref{eq:row}.
+
+\subsection{Transport and the correction to the envelope}
+The two transport estimates in \cite[Section 5]{second} now apply with \eqref{eq:M}. We check the dependence on the changed scale. The comparison of the forced laws and interpolation to the independent site field uses the load excess bound with the condition $a/t\le C M(t)$. The signed estimate then uses $ta+w^2\le C M(t)$ for the load variance and $wt^2\le M(t)$ in the conditional mixture. All three follow from $a\le w^5$ and $w\le t$. The consequence for any fixed number of replicas, distinct labels $u,l$ and bounded tests $f_i$ of the local signs and the common depths is
+\[
+ n^{-1}\sum_i\sup_x|\EE_{i,x} f_i G_i^{ul}|\le C M(t)/t .
+\]
+Here $x$ runs from the independent replacement field to the active system, and $G_i^{ul}$ uses replicas $u,l$. The comparison is at fixed $t$ and fixed increments. Deleting the site's auxiliary fields in the replacement and inactive models costs $Cb(t)$ instead of $Cw$, by their total variance. The diagonal derivative error of the comparison costs $C(\sqrt{a/t}+w+wa/t)\le Cw$. Therefore the proof of \cite[Section 6]{second} gives both the scalar fixed-point discrepancy and the error in the pressure derivative at fixed penalties bounded by $C\eta(t)$.
+
+Explicitly, with $\Psi_i$ the scalar recursion in \cite[Section 2]{activation}, the trial value is
+\[
+ \cU(q)=B\bar s/4+\bar v/2-n^{-1}\sum_i\Psi_i(v_i+B r_i)
+    +\frac B{4n}\sum_i\int_0^1 q_i r_i .
+\]
+The derivative from the change in indicator probabilities and the scaling of the active bonds equals $\cU(q)+O(\eta(t))$. For the actual derivative of \eqref{eq:envelope}, at differentiability points add
+\begin{equation}\label{eq:correction}
+ \sum_j\ell'_j\left(\frac{1+\log4}4-
+  n^{-1}\sum_i e^{-d_{ij}/\ell_j}(1+d_{ij}/\ell_j)\right).
+\end{equation}
+Indeed the objective is piecewise continuously differentiable in $t$ on the common compact box at fixed $n,K$, and the usual two-sided test with a maximizing array gives this derivative almost everywhere. By \eqref{eq:stat} and $\EE(m_i^K)^2\le Ct$,
+$e^{-d_{ij}/\ell_j}=1/4+O(t)$. Since $z(1-\log z)$ is Lipschitz on $[1/4,3/4]$, the parentheses are $O(t)$ uniformly. Hence \eqref{eq:correction} is $O(b(t))$. The scalar selection and defect bounds in \cite[Sections 7--8]{activation} use just the fixed-point discrepancy and $\eta(t)\ge w$. They give
+\[
+ F'(t)\ge P(S)-C\eta(t),\qquad
+ F'(t)\ge P_*-\tfrac B4(1-\bar s)-C\eta(t)
+\]
+with the second inequality for common fields.
+
+Finally $\int_w^1 b(t)\dd t\le 2w$ and
+\[
+ \int_w^1\frac{\dd t}{t\sqrt{\lambda(t)}}
+ \le\int_w^1(t^{-3/4}+\sqrt w\,t^{-3/2})\dd t\le 6 .
+\]
+By \eqref{eq:M}--\eqref{eq:eta},
+\[
+ \int_w^1\eta(t)\dd t\le C\left(w+\sqrt{a/w^3}\right)\le Cw.
+\]
+Integration with the endpoint bounds proves the two lower estimates. For small $a>0$ choose $K+1=\lfloor a^{-1/5}\rfloor$ so that $a\le w^5$ and $w\le2a^{1/5}$. For $a$ bounded below use elementary uniform pressure bounds, and for $a=0$ let $w$ decrease to zero. This completes Theorem~\ref{t:rates}.
+
+\begin{thebibliography}{9}
+\bibitem{upper} EA project. \texttt{EA\_finite\_Parisi\_upper.tex}.
+\bibitem{hetero} EA project. \texttt{EA\_heterogeneous\_upper.tex}.
+\bibitem{activation} EA project. \texttt{EA\_activation\_v2.tex}.
+\bibitem{row} EA project. \texttt{EA\_row\_concentration.tex}.
+\bibitem{second} EA project. \texttt{EA\_second\_order\_activation.tex}.
+\bibitem{rates} EA project. \texttt{EA\_pressure\_error\_rates.tex}.
+\end{thebibliography}
+\end{document}

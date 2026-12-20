@@ -1,0 +1,308 @@
+\documentclass[11pt]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,microtype}
+\usepackage[a4paper,margin=1.05in]{geometry}
+\usepackage[colorlinks=true,allcolors=blue]{hyperref}
+\newcommand{\E}{\mathbb E}
+\newcommand{\PP}{\mathbb P}
+\newcommand{\R}{\mathbb R}
+\newcommand{\dd}{\,\mathrm d}
+\newcommand{\one}{\mathbf 1}
+\newcommand{\eps}{\varepsilon}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{proposition}[theorem]{Proposition}
+\numberwithin{equation}{section}
+\setlength{\emergencystretch}{1.5em}
+\title{Ordering two distinguishable overlap profiles\\
+\large Exact repetitions, multipartite graphs and a Gram argument}
+\author{EA project research draft}
+\date{19 December 2026}
+\begin{document}
+\maketitle
+
+\begin{abstract}
+A sufficiently large vector of local differences allows one to recognize the repetitions of a given pair profile in the prediction of a fresh overlap. We show that the edges repeating such a profile form a complete multipartite graph on their participating labels, up to arbitrarily small polynomial errors. Two profiles sharing a replica and distinguishable in this way cannot cross at any prescribed inverse power of the dimension. The test for the fresh label uses only smooth scores on fixed scales and the polynomial repetition scores. No assertion about a fresh threshold at the scale of the crossing is used. The conclusion restricts the joint histories of two incident edges. It leaves open how frequently a single moving profile must encounter a crossing.
+\end{abstract}
+
+\section{Statement and setup}
+
+Use the positive-variance Gaussian torus model and the field $Q$ of \cite[Theorems 1.1 and 4.1]{poly}, in the range of means there, with the extensions of \cite{constraint,copy}. In particular the bonds in the Ising exponent are independent $N(0,\beta^2/(2d))$, the site fields are independent $N(h,v)$, and $\beta,v>0$. Labels refer to independent Gibbs samples given the disorder. Probabilities and expectations include both. The projected comparison allows $|h|\le4\sqrt v/3$, among other means. Side lengths are at least three. The field $Q$ is positive semidefinite on replica labels at each position, with diagonal one, and takes values in $[-1,1]$. Its ordinary mean square distance from the nearest-neighbor overlap tends to zero. Let $a_*$ be the bottom of the support of the limiting one-pair law $\mu$.
+
+Fix between $d/3$ and $2d/3$ active axes and let $k=\lfloor d/\log^4d\rfloor$. Use a polynomial list $\mathcal S$ of sites with pairwise displacements along active axes of graph length at most $k$. For each edge $e$ on distinct replica labels write $Q_e=(Q_e(z):z\in\mathcal S)$. At a center $x$ choose a set of active axes and lengths $1\le h_i\le k/8$, using only sites in the list. With $\psi$ as in \cite[Section 3]{copy}, smooth, bounded by one, of Lipschitz constant one, zero through a fixed level strictly above $a_*$ and strictly increasing thereafter, put
+\begin{equation}\label{e:energy}
+ D_i(e)=\psi(Q_e(x+h_i e_i))-\psi(Q_e(x-h_i e_i)),\qquad
+ E(e)=\sum_i D_i(e)^2 .
+\end{equation}
+Here $e_i$ is the $i$th coordinate direction. Allow two choices of this construction, including different centers, with energies $E_1,E_2$. All their sites are included in $\mathcal S$. Fix $0<\gamma<1$ and $r=d^{-\gamma}$.
+
+\begin{theorem}\label{t:main}
+Fix $B,b>0$ and $0<\eps<1$. Set $s=d^{-b}$. For sufficiently high fixed precision parameters in the field construction, with probability at least $1-d^{-B}$ the following cannot occur at two sites $z_1,z_2$ in $\mathcal S$:
+\begin{align*}
+ &E_1(12)\ge r,\quad E_2(13)\ge r,\\
+ &Q_{12}(z_1)\ge a_*+\eps,\qquad Q_{13}(z_2)\ge a_*+\eps,\\
+ &Q_{12}(z_1)-Q_{13}(z_1)\ge s,\qquad Q_{13}(z_2)-Q_{12}(z_2)\ge s .
+\end{align*}
+The result holds simultaneously on any prescribed polynomial number of such tests and replica labels, by increasing the initial precision.
+\end{theorem}
+
+The two energies may be the same construction. The theorem is most useful at scales $s$ much smaller than $d^{-1/2}$. The scale of the terminal sampling error does not enter the Gram comparisons below. All sites in $\mathcal S$ are deterministic. The choices of precision parameters may depend on the desired exponents, on the model and on the list size bound.
+
+\section{Detecting a profile}
+
+Throughout all list lengths are bounded by fixed powers of $d$. An error denoted by $\mathcal E$ can be made smaller in absolute value than any preassigned inverse power, by fixing the needed precision in advance. Different occurrences may have different values. Only polynomial sums, polynomial factors and fixed powers are used, with parameters chosen in the order specified at the end.
+
+A mark on the old labels will always be a product of a polynomial number of factors in $[0,1]$ with polynomial Lipschitz bounds, each using a fixed bounded number of labels. We also use sums of polynomially many such products with polynomially bounded coefficients. The fresh score may be a product of a fixed number of smooth functions of a fixed number of fresh pair coordinates, with derivatives of each fixed order bounded by constants. For these tests and every polynomial label count $l$, we use
+\begin{equation}\label{e:pred}
+ l\E F f(Q_{a,l+1})=\sum_{i\le l,\ i\ne a}\E F f(Q_{ai})
+               +\E F\,\E f(Q_{12})+\mathcal E .
+\end{equation}
+This combines the Bernstein correction of \cite[Theorem 1.1]{copy} with the moment estimate for intersecting old restrictions in \cite[Section 4]{constraint}. In detail the Taylor coefficients in that proof are old factors on the tested pair. Multiplication by one more such factor preserves the hypotheses on the old product, using an extra label if needed in the moment comparison. Thus the centered moments through any fixed order needed in the correction admit the same arbitrary polynomial accuracy. The terminal comparison allows the polynomial list of old labels, and transfer between $P$ and $Q$ has arbitrary polynomial accuracy. This proves \eqref{e:pred} with these marks. The argument allows multiplication of a score by a polynomially bounded Lipschitz coefficient on a fixed number of old labels, carried in $F$. One may sum polynomially many such equations.
+
+Fix a choice of energy \eqref{e:energy}. For an old edge $e$ and any other edge $f$, put
+\[
+ L_e(f)=\frac{\sum_i D_i(e)D_i(f)}{\max(E(e),r/100)}.
+\]
+Use $C_e(f)$ equal to zero for $L_e(f)\le1/3$, one for $L_e(f)\ge2/3$, and linear in between. We call $e$ a reference edge and its observed profile a tag. Repetition of its tag will be indicated by $C_e(f)=1$.
+
+\begin{lemma}\label{l:tag}
+For any polynomial list of sampled labels, outside probability $\mathcal E$, simultaneously for all reference edges with $E(e)\ge r/8$ and all tested edges $f$,
+\begin{enumerate}
+\item $C_e(f)$ is zero or one. If it is one, $\|Q_e-Q_f\|_\infty$ is smaller than any prescribed inverse power, at the chosen precision.
+\item For all sufficiently close profiles, including those within twice that prescribed tolerance if chosen sufficiently small, $C_e(f)=1$.
+\end{enumerate}
+If an allowed old mark $F$ vanishes unless $E(e)\ge r/8$, then for any old anchor $a$,
+\begin{equation}\label{e:tagGG}
+ l\E F C_e(a,l+1)=\sum_{i\le l,\ i\ne a}\E F C_e(ai)+\mathcal E .
+\end{equation}
+In particular there is no marginal term in this equation. The reference edge need not contain $a$.
+\end{lemma}
+
+\begin{proof}
+Take $0<\xi<\min(1/4,(1-\gamma)/2)$. The short comparison in \cite[Section 2]{copy} makes $\max_i|D_i(f)|\le d^{-1/2+\xi}$ except with arbitrarily small polynomial probability. The sites in each difference are separated by at most $k/4$. In a fresh independent copy $f'$ of the one-pair profile the signs of the $D_i(f')$ can be randomized independently by reflection of the active axes about $x$. A sign moment expansion therefore gives, uniformly on $E(e)\ge r/16$,
+\[
+ \E_{f'} |L_e(f')|^{2p}\le C_p (16d^{-1+2\xi}/r)^p+\mathcal E .
+\]
+The exceptional set can be paid for since $|L_e(f')|\le C\sqrt{d/r}$. Take the fixed $p$ sufficiently large for the required error. Use the same argument at $2p+2$ and $4p$.
+
+For $e=12,f=13$, the two-label prediction for any of the scores
+\[
+ L_e(f)^{2p},\quad L_e(f)^{4p},\quad
+ L_e(f)^{2p}\big((1-L_e(f))^2+(Q_e(z)-Q_f(z))^2\big)
+\]
+is the half mixture of the independent test and the test on $f=e$, in expectation against any Lipschitz old cutoff supported on $E(e)\ge r/16$. This follows by expanding the fixed powers and using \eqref{e:pred}. For disjoint $e=12,f=34$ use first $l=3$ with anchor $3$. Both old terms are covered by the two-label calculation, giving the mixture with weights $2/3$ independent and $1/3$ repeated. In both cases the final nonnegative score thus has arbitrarily small expectation after such a cutoff, taken one on $E(e)\ge r/8$. Use Markov's inequality for the transition strip and for large profile differences where $L_e(f)>1/3$. A union bound proves the first conclusion. The second follows from
+\[
+ |L_e(f)-1|\le 2\sqrt{8d/r}\,\|Q_e-Q_f\|_\infty
+\]
+on the indicated range of the reference energy.
+
+For \eqref{e:tagGG} expand $L_e(f)^{2p}$ in \eqref{e:pred}, now retaining the full old product and any old anchor. Its independent contribution has the required bound. On the old and fresh entries one can replace $L_e(f)^{2p}$ by $C_e(f)$ to the required accuracy. Indeed for $L_e(f)\le1/2$ use $L_e(f)^{2p}\le4 L_e(f)^{2p}(1-L_e(f))^2$ and discard the transition strip at negligible cost. On $L_e(f)>1/2$ use $|1-L^{2p}|\le C_p |1-L|(1+L^{2p})$ and apply Cauchy--Schwarz with the bounded cutoff moment of $L^{4p}$ and the last nonnegative score. This proves the replacement with the stated error convention.
+\end{proof}
+
+Use a tolerance $\zeta$ in Lemma~\ref{l:tag} smaller than all contact and crossing tolerances by a sufficiently large fixed power. On its good event, for any reference edge of energy at least $r/2$, all copies have energy at least $r/3$. Comparing full profiles shows that any copy can replace the reference in tests for this same energy. Indeed two entries both copied from the reference are within $2\zeta$ of one another, and the same argument works in reverse when one is copied from a copy. We may thus treat high-energy tags as equivalence classes of edges when all the references used have energy at least $r/2$. References down to $r/4$ can also be used by the same margins.
+
+\begin{lemma}\label{l:parts}
+Except with probability $\mathcal E$, every tag represented by an edge of energy at least $r/2$ in the polynomial list has the following property. Join two labels if their edge repeats this tag. On the vertices incident to at least one such edge, the resulting graph is complete multipartite.
+\end{lemma}
+\begin{proof}
+For four distinct labels $1,2,3,4$, take reference $e=12$. At label count three predict the indicator $C_e(34)$ with anchor $3$, using a cutoff on $E(e)$ equal to one from $r/4$ on, zero through $r/8$, and the factors $(1-C_e(13))(1-C_e(23))$. Every old contribution vanishes on the good event in Lemma~\ref{l:tag}. It follows that the probability of the tag on $12,34$ but neither $13$ nor $23$ is negligible for such a reference. Union over all label choices. Hence a participating vertex distinct from the endpoints of any edge cannot be nonadjacent to both. Otherwise its incident edge would give the forbidden four-label pattern. Together with equality, nonadjacency is thus an equivalence relation on the participating vertices. This proves the lemma, also for the original tag represented by another reference as just explained.
+\end{proof}
+
+\begin{lemma}\label{l:count}
+For one fixed label and $m$ others let $T$ count the distinct tags on the $m$ incident edges represented by an edge of energy at least $r/2$. Put $T=0$ on the exceptional event above. Then
+\[
+ \E T^2\le C(1+\log m)^2 .
+\]
+\end{lemma}
+\begin{proof}
+First count singleton tags on any fixed sublist of size $j$, using as representatives edges of energy at least $r/3$. For one specified representative, its tag must be avoided by the other $j-1$ labels. Take a cutoff on its energy one above $r/3$ and zero through $r/4$. Apply \eqref{e:tagGG} successively with the distinguished label as anchor and the previous avoidance factors in the mark. On the good event there is one old match at each step. Thus the chance of the singleton is bounded by
+\[
+ \prod_{l=2}^j(1-1/l)+\mathcal E=1/j+\mathcal E .
+\]
+For two specified distinct singleton tags require also their mutual mismatch, using the factor $1-C_e(f)$. The reference energies have the same cutoffs. At each step two old matches in total are counted. The two tags are disjoint on the good event, so using the product of the two avoidance factors gives the bound $\prod_{l=3}^j(1-2/l)+\mathcal E=2/(j(j-1))+\mathcal E$. The recursions use only bounded factors involving at most a fixed number of labels each. These estimates bound the second moment of the singleton count by a constant, also on any independent random sublist.
+
+Group the original tags by multiplicities in $[2^i,2^{i+1})$. For each $i$ retain each of the $m$ labels independently with probability $2^{-i-1}$. A tag of that group has probability bounded below by a numerical constant to occur exactly once on the retained list. Every member has energy at least $r/3$ on the original good event. Conditional Jensen's inequality therefore bounds the second moment of the number of tags in this multiplicity range by a constant. Sum in the second norm over the ranges.
+\end{proof}
+
+\section{Avoiding a high overlap other than a specified tag}
+
+We give the counting details since a coarse scalar cutoff alone would not resolve the tiny crossing. Write $q_{ij}=(Q_{ij}(z_1),Q_{ij}(z_2))$. Suppose the event in Theorem~\ref{t:main} at fixed $z_1,z_2$ has probability at least a fixed inverse power along a sequence. Use a grid of mesh $\tau=d^{-b-2}$ on each coordinate. There exist targets
+\[
+ u=(u_1,u_2),\quad v=(v_1,v_2),\quad
+ u_1-v_1\ge s/2,\quad v_2-u_2\ge s/2,\quad
+ \min(u_1,v_2)\ge a_*+9\eps/10
+\]
+such that the event restricted to $\tau$-boxes about the targets on edges $12,13$ still has probability at least a fixed inverse power. Call the two leaves $a,b'$ in place of $2,3$ and the common label a candidate.
+
+Put $t_i=a_*+i\eps/20$ for $1\le i\le 10$. Let $g_i$ be a smooth function of the two coordinates, in $[0,1]$, zero when both are at most $t_i$, one when either is at least $t_{i+1}$. For example use one minus the product of two decreasing cutoffs. We shall also use the corresponding one-coordinate cutoffs $g_i^c$ on coordinate $c=1,2$. For all these scores the independent mean is at most $1-\alpha$ for a fixed $0<\alpha<1/2$. Indeed the short comparison of \cite[Section 2]{copy} at a clipping level strictly between $a_*$ and $t_1$ implies the two entries agree after that clipping up to a vanishing error in probability. The one-site limit puts positive mass strictly below $t_1$. The claimed common bound follows.
+
+Let $U,V$ be the two reference edges to the leaves, with their respective energies. On our positive old marks these energies will be at least $r/2$ and their observed pairs within $6\tau$ of $u,v$, respectively. Write
+\[
+ f_i(e)=g_i(q_e)(1-C_U(e))(1-C_V(e)),\qquad
+ h_i(e)=g_{i+1}(q_e)(1-C_U(e))(1-C_V(e)).
+\]
+On the good event $h_i f_i=h_i$, and the predictor for $f_i$ at any anchor has the form
+\begin{equation}\label{e:avoid}
+ l\E F f_i(a',l+1)
+ =\sum_{j\le l,\ j\ne a'}\E F f_i(a'j)+t\,\E F+\mathcal E,\qquad
+ t=\E g_i(q_{12})\le1-\alpha .
+\end{equation}
+In fact the two tags are disjoint by their separated targets and the profile test. Both imply $g_i=1$. Thus subtract \eqref{e:tagGG} for each from \eqref{e:pred}. Every repeated factor involving these tags uses at most six labels. The same conclusion holds with one tag $U$ only and $g_i^1$ if the first target coordinate is high, or $V$ only and $g_i^2$ in the opposite case.
+
+Here is the precise use of the geometric averaging in \cite{anchor,nb}. For a nonnegative old mark $G$ on $l_0$ labels including a candidate $w$, use $j$ additional factors $1-h_i(w,j')$ on separate labels $j'$. All initial old terms $f_i(w,j')$ are assumed zero on $G>0$ up to negligible errors. Write $G_j$ for the resulting product with $G$, and $q,p,p_{hf}$ for the conditional expectation of $h_i,f_i,h_i f_i$ respectively on the edge from $w$ to a fresh label, given the environment and the initial labels. Take an independent geometric $J$ on nonnegative integers with mean $T$, a positive fixed power of $d$. Then
+\begin{equation}\label{e:geom}
+ \E[(J+1)G_J]\ge c_\alpha T^\alpha \E G-\mathcal E .
+\end{equation}
+For completeness average \eqref{e:avoid} at means $1\le t'\le T$, put $R=(1+t'q)^{-1}$ and $\phi(t')=\E G R$. Conditional summation of the new terms minus the repeated old ones gives, after factoring out $G$,
+\[
+ (l_0-1+R)R p+t' R^2 p_{hf}.
+\]
+One may truncate at $L=\lceil T^2\rceil$ with error $\mathcal E$, since the zeroth and first tail moments times any fixed polynomial vanish faster than every inverse power. Replacing $p_{hf}$ by $q$ costs only $\mathcal E$ in expectation. Hence $-t'\phi'(t')\le(1-\alpha)\phi(t')+\mathcal E$. Integrating, with $\phi(1)\ge\E G/2$, yields $\phi(T)\ge T^{-1+\alpha}\E G/2-\mathcal E$. Finally
+\[
+ \E[(J+1)G_J]=(1+T)(\phi(T)+T\phi'(T)),
+\]
+which proves \eqref{e:geom}. The argument permits polynomially bounded marks of the indicated sum-of-products form.
+
+\paragraph{Preparing a fixed number of common contacts.}
+Set $p_0=100$ and $n=\lceil 100(p_0+1)/\alpha\rceil$. We claim that for $n$ specified candidates and the two leaves, with probability at least a fixed inverse power, the following hold:
+\begin{enumerate}
+\item All edges to $a$ repeat a single tag $U$ of energy $E_1$ at least $3r/4$ and target within $2\tau$ of $u$. All edges to $b'$ repeat another such tag $V$ for $E_2,v$.
+\item Every mutual edge of the $n$ candidates repeats one of these two tags or has both coordinates at most $t_3$.
+\end{enumerate}
+Apply \eqref{e:geom} first to the common label of the original triple as $w$, using $i=1$ and its own two edges to the leaves as the reference edges. For $G$ take box cutoffs one up to $\tau$ and zero from $2\tau$, and energy cutoffs one from $r$ and zero through $3r/4$. Its expectation is at least a fixed inverse power. Choose $T$ a sufficiently large fixed power so the right side of \eqref{e:geom} exceeds $d$.
+
+For fixed $j\le L$ among $j+1$ candidates call a label successful if its own initial mark is positive and $h_1<1$ to every other candidate, computed using its own two edges as references. By exchangeability the expected count is at least $(j+1)\E G_j$. By the geometric average some $j$ has expected count at least $d/2$. The number of distinct ordered tag pairs at the two leaves among the successes has expectation at most $C(1+\log L)^2$ on the good event, by Lemma~\ref{l:count} and Cauchy--Schwarz. Unless some tag pair occurs $n$ times, the count is bounded by $n$ times this number. Since the total count is polynomially bounded, the required repetitions occur with at least inverse polynomial probability. On these repetitions $h_1<1$ gives the second condition. A union bound over subsets and exchangeability allow specification of the $n$ labels at polynomial cost since $n$ is fixed.
+
+Use the first candidate's edges as the references $U,V$ from here on. Take a mark $F$ equal to one on the preceding event, using energy cutoffs at the reference edges vanishing through $2r/3$, target cutoffs vanishing from $3\tau$, and the exact copy factors for the other $n-1$ edges at each leaf. For each candidate pair $e$ include the factor $1-f_3(e)$. Thus $\E F$ is bounded below by a fixed inverse power. On $F>0$ each old mutual edge either repeats one of the two tags or has both coordinates below $t_4$, on the good event. All these factors have bounded label arity, meaning the number of labels used by each is bounded independently of $d$.
+
+\section{A list all of whose members copy the two tags}
+
+We adapt the negative binomial argument of \cite{nb}. For a fresh candidate $i$ set
+\[
+ A_i=C_U(ai)C_V(b'i),\qquad
+ g=\E[A_i\mid\text{environment and initial labels}].
+\]
+Starting from $F$ and $m$ additional factors $A_i$, \eqref{e:tagGG} at $a$ and $b'$ gives
+\begin{equation}\label{e:growth}
+ \E Fg^{m+1}\ge \left(1-\frac4{n+2+m}\right)\E Fg^m-\mathcal E .
+\end{equation}
+Indeed each leaf sees at least $n+m$ old matches on the good event on the support of the product. At most two units per prediction are missing. Recall that, for any fixed polynomial bound on $m$, a union over the lists is allowed. Thus for polynomial $D$,
+\[
+ \E Fg^D\ge c D^{-8}\E F
+\]
+for large $d$, by iterating \eqref{e:growth}, using $\log(1-x)\ge-2x$ for $0\le x\le1/2$, and absorbing the total additive error.
+
+Choose
+\[
+ N=\lceil100/s\rceil,\qquad N_0=\lceil dN\rceil,\quad
+ T=N_0^{10/\alpha},\qquad L=\lceil T^2\rceil,\qquad
+ D=\lceil T^{20}\rceil .
+\]
+For $\rho=1-1/D$, use
+\[
+ b_m=\binom{m+p_0-1}{p_0-1}(1-\rho)^{p_0}\rho^m,\qquad
+ A(g)=\sum_{m=0}^{D^2} b_m g^m,\qquad I=\E F A(g).
+\]
+The three needed estimates are
+\begin{equation}\label{e:nb}
+ I\ge c D^{-8}\E F,\qquad
+ \E F A(g)(1-g)\le C D^{-1/2} I,\qquad (1-g)A'(g)\le p_0 A(g).
+\end{equation}
+For the first sum the terms $D/2\le m\le D$, whose weights have a total bounded below, using \eqref{e:growth}. For the second, on $1-g>D^{-1/2}$ the untruncated sum is at most $C D^{-p_0/2}$. The third follows coefficient by coefficient from $(m+1)b_{m+1}-mb_m\le p_0 b_m$.
+
+In a prediction weighted by $A(g)$ there are $m$ auxiliary old labels with factors $A_i$ before summation. For any indicated fresh score $f\in[0,1]$ anchored at an initial label, let $p_f,p_{Af}$ be the conditional fresh expectations of $f,A_i f$ on that label. This notation allows the same label $i$ in both quantities. If the references for the score use no auxiliary labels, the contribution to the new term minus the old terms from the extra labels is
+\begin{equation}\label{e:cost}
+ A'(g)(g p_f-p_{Af})\ge -p_0 A(g)p_f,
+\end{equation}
+by $p_{Af}\le p_f$ and \eqref{e:nb}. We use this with the two fixed tags.
+
+Add one new candidate $w$ and take
+\[
+ G=F A_w\prod_{i=1}^{n}(1-h_4(iw)).
+\]
+We have $\E G A(g)\ge\alpha I/2$ for all large $d$. Indeed failure of the $A_w$ factor costs at most $CD^{-1/2} I$ by \eqref{e:nb}. For each $i\le n$ predict $f_4(iw)$ before introducing the other factors for $w$. All initial old terms vanish up to negligible errors since $F>0$ enforces the cap at $t_4$ or membership in a tag. By \eqref{e:cost},
+\[
+ \E F A(g) h_4(iw)\le \E F A(g) f_4(iw)
+ \le \frac{1-\alpha}{n+2-p_0}\,I+\mathcal E .
+\]
+The sum over $i$ is at most $(1-3\alpha/4)I+\mathcal E$ by the choice of $n$. This proves the claim.
+
+Apply \eqref{e:geom} with anchor $w$, old mark $G$ and score $f_6$, keeping the additional weight $A(g)$. On the support of $G$ the fresh-score values against initial witnesses vanish up to negligible errors. Indeed $w$ repeats the tags at the leaves and $h_4(iw)<1$ requires each edge to a fixed candidate to be tagged or have coordinates below $t_6$. Summing over the negative binomial weights costs at most $p_0$ copies of the new term by \eqref{e:cost}. In the geometric summation this is at most $p_0 R p$ in the notation of Section~3, after taking out $G A(g)$. It is absorbed by $(n+2+R)R p$. Hence
+\[
+ \E[(J+1)G_J A(g)]\ge c_\alpha T^\alpha I-\mathcal E
+\]
+for $J$ of geometric mean $T$. Its tail beyond $L$ costs $\mathcal E$.
+
+For some deterministic $\ell\le L+1$ there are consequently $\ell$ candidates, with expected number of successes under weight $F A(g)$ at least $4N_0 I$. Here success means the factors for $w$ in $G$ are positive and $h_6<1$ to all other candidates. This again follows by exchangeability. If any of the $\ell$ candidates has $A_i=0$, the loss in this expectation is at most
+\[
+ \ell^2\E F A(g)(1-g)=o(I)
+\]
+by \eqref{e:nb}. Outside negligible events each $A_i$ is zero or one. Since the count is bounded by $\ell$ and $F A(g)\le1$, with unweighted probability at least $I/\ell$ we obtain the following list:
+\begin{enumerate}
+\item All $\ell$ specified labels copy $U$ against $a$ and $V$ against $b'$.
+\item At least $N_0$ of them have every edge to the rest of this list either tagged $U$ or $V$, or with both coordinates below $t_8$.
+\end{enumerate}
+The earlier fixed candidates and auxiliary labels can be discarded. The common tags may now be represented by the first of these $\ell$ labels against the respective leaves. The target errors remain below $4\tau$, and the two reference energies are at least $3r/5$ on the good event.
+
+\section{Duplicating a leaf}
+
+On this entire list all labels participate in both tag graphs by their contacts to the leaves. The two graphs cannot share an edge. It follows from Lemma~\ref{l:parts} that at least one of them has no edge within the list. Indeed, if the $U$ graph has at least two nonempty parts on the list, every two labels in different parts must be in the same $V$ part. This forces all labels into a single $V$ part.
+
+Take a choice holding with at least half the preceding probability. For definiteness suppose there are no $U$ edges, the other case following by swapping the leaves and coordinates. Write $x=u_1$. All $\ell$ labels lie in a single $U$ part. Every $U$ neighbor of any one of them is a $U$ neighbor of all. On the subset of $N_0$ successes in Section~4 every first-coordinate entry against the rest of the list is at most $x-s/3$, since $v_1\le x-s/2$ and $t_8<x-s/3$ for large $d$.
+
+Retain the leaf $a$, discarding $b'$. Let label $1$ denote the first member of the list and reset $U=a1$. Use a mark $F_*$ on $a$ and the list requiring:
+\begin{itemize}
+\item The energy of $U$ is at least $r/2$ and its first coordinate is within $5\tau$ of $x$, with cutoffs equal to one from $3r/5$ and within $4\tau$, respectively.
+\item All list labels match $U$ against $a$, and there is no edge $U$ among them. Use the product of the corresponding $C_U$ or $1-C_U$ factors.
+\end{itemize}
+For a scalar $z$ let $\chi(z)$ be one on $z\le x-s/3$, zero on $z\ge x-s/4$, linear between, and put
+\begin{equation}\label{e:K}
+ K=\sum_{i=1}^{\ell}\prod_{j\le\ell,\ j\ne i}\chi(Q_{ij}(z_1)).
+\end{equation}
+In particular $K$ depends only on the list. For some fixed $C_1>0$ independent of the moment order $p$ below,
+\begin{equation}\label{e:Istar}
+ I_p=\E F_* K^p\ge d^{-C_1} N_0^p .
+\end{equation}
+This follows from the preceding event. For any positive integer $p$ fixed before setting the field precisions, $K^p$ is a sum of at most $\ell^p$ products of bounded-arity factors. This avoids using the maximum over subsets of the list as an old mark.
+
+Take one new label $w$. In this section write $\tilde f_i=g_i^1(1-C_U)$ and $\tilde h_i=g_{i+1}^1(1-C_U)$ on the tested edge. Define
+\[
+ G_*=F_* K^p C_U(1w)(1-\tilde h_1(aw)).
+\]
+By \eqref{e:tagGG} at anchor $1$, the expectation with just the first three factors is at least $I_p/(\ell+1)-\mathcal E$, since $1a$ is a tagged edge. By \eqref{e:avoid} at anchor $a$ the loss from the last factor is at most $(1-\alpha)I_p/(\ell+1)+\mathcal E$, because all old edges to $a$ repeat $U$. Thus $\E G_*\ge\alpha I_p/(\ell+1)-\mathcal E$.
+
+On $G_*>0$, except for the negligible events, $w$ matches $U$ against the whole list by the complete multipartite property. Moreover $aw$ either matches $U$ or has first coordinate below $t_3$. We can now apply \eqref{e:geom} with anchor $w$, mark $G_*$ and score $\tilde f_3$, for a new polynomial mean $T_*$. It gives
+\begin{equation}\label{e:final}
+ \E[(J_*+1)(G_*)_{J_*}]
+ \ge c_\alpha T_*^\alpha I_p/(\ell+1)-\mathcal E .
+\end{equation}
+All original list labels and the original leaf $a$ remain in the mark. For fixed $J_*=j$, every successful label among the $j+1$ candidates for $w$ copies $U$ to all list members. Its first-coordinate entries against every other candidate either copy $U$ or fall below $t_5$. In particular any two successes have first-coordinate entry at most $x+6\tau$.
+
+If $K\ge N$, there are $N$ list labels with positive terms in \eqref{e:K}. They have mutual first-coordinate entries at most $x-s/4$. If there were also $N$ successes, take the means $v,w'$ of the two corresponding sets of unit Gram vectors at $z_1$. Their entries to one another are at least $x-6\tau$, hence
+\[
+ \|v-w'\|^2\le (x-s/4+2/N)+(x+6\tau+2/N)-2(x-6\tau)<0 .
+\]
+Thus at most $N$ successes are possible. When $K<N$, simply use $K^p\le N^p$. Exchangeability, and the fact that $F_*K^p$ is common to all candidates, give an upper bound in \eqref{e:final} of
+\begin{equation}\label{e:upper}
+ N I_p+(1+T_*)N^p+\mathcal E .
+\end{equation}
+As before one may truncate $J_*$ at the square of its mean, permitting the polynomial union bounds and absorbing the tail.
+
+Choose a fixed power $T_*$ so large that $c_\alpha T_*^\alpha/(\ell+1)>4N$. Then choose a fixed integer $p$ so large that $(1+T_*)d^{C_1-p}=o(1)$. By \eqref{e:Istar} the second term of \eqref{e:upper} is $o(I_p)$. This contradicts \eqref{e:final}.
+
+\paragraph{Choice of precision.}
+The initial grid and putative failure probability fix inverse-power lower bounds on the initial contact. These fix the first geometric mean and the cost of specifying $n$ labels, hence the lower bound on $\E F$. The exponents bounding $T,L,D$ and $\ell$ in Section~4 depend just on $\alpha,b$. Thus $C_1,T_*,p$ can all be bounded in advance. One may take any upper bound on $\ell$ from Section~4 in these choices. Now choose the errors in the tag lemma and the precision in \eqref{e:pred} to dominate all polynomial factors in the proof. Where a prediction is expanded into powers of $L_e$, first choose the power for its independent contribution and then the accuracy for \eqref{e:pred}. Exceptional probabilities are taken sufficiently small also after the factor $\ell^p$. The constants in the field construction are chosen for these finite requirements. This proves Theorem~\ref{t:main}.
+
+\paragraph{Limitation.}
+The conclusion concerns two profiles on edges incident to a common label. It does not supply the probability that a fresh profile crosses a given one. In particular it does not give a general prediction for a narrow interval or prove agreement of a single pair of profiles at a finer scale than the terminal estimate.
+
+\begin{thebibliography}{9}
+\raggedright
+\bibitem{poly} EA project. \texttt{EA\_polynomial\_marks.tex}.
+\bibitem{constraint} EA project. \texttt{EA\_constraint\_marks.tex}.
+\bibitem{copy} EA project. \texttt{EA\_copy.tex}.
+\bibitem{anchor} EA project. \texttt{EA\_anchor\_gram.tex}.
+\bibitem{nb} EA project. \texttt{EA\_negative\_binomial.tex}.
+\end{thebibliography}
+\end{document}

@@ -1,0 +1,174 @@
+\documentclass[11pt]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,booktabs,microtype}
+\usepackage[a4paper,margin=1.08in]{geometry}
+\usepackage[colorlinks=true,allcolors=blue]{hyperref}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{proposition}[theorem]{Proposition}
+\newcommand{\E}{\mathbb E}
+\newcommand{\PP}{\mathbb P}
+\newcommand{\R}{\mathbb R}
+\newcommand{\Var}{\operatorname{Var}}
+\newcommand{\tr}{\operatorname{tr}}
+\newcommand{\op}{\mathrm{op}}
+\newcommand{\HS}{\mathrm{HS}}
+\newcommand{\one}{\mathbf 1}
+\newcommand{\av}[1]{\langle #1\rangle}
+\newcommand{\dd}{\,\mathrm d}
+\numberwithin{equation}{section}
+\setlength{\emergencystretch}{1em}
+\newcommand{\Cov}{\operatorname{Cov}}
+\title{Local mean-field behavior without a global cascade\\
+\large Gaussian transfer bounds on elongated tori}
+\author{EA project research notes}
+\date{December 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+We give a complementary range to the mean-field theorem on growing tori. If one side is sufficiently long compared with the total coupling variance through a section, disjoint distant windows decouple under the joint law of disorder and spins. The full-volume overlap concentrates at the mean of its local law. At zero field an independent argument for the spin signs improves the exponent in the sufficient length substantially. The estimates also yield explicit convolutions of independent cascade laws on unions of well-separated windows. They do not determine the transition length for the nearest-neighbor model.
+\end{abstract}
+
+\section{An opposite range}
+Consider a nearest-neighbor Gaussian Ising spin glass on a product of $d$ cycles, all of length at least three. Denote one side by $L$ and the number of sites of its cross section by $m$. The bonds in the exponent are independent centered normals of variance $\beta^2/(2d)$ with fixed $\beta>0$. The site fields are independent $N(h,v)$, independent of the bonds, where $v\ge0$ includes deterministic fields. Write
+\[
+ S=\frac{\beta^2 m}{2d},\qquad
+ D^{ab}=\frac1{mL}\sum_x \sigma_x^a\sigma_x^b,\qquad
+ R_x^{ab}=\frac1{2d}\sum_{y\sim x}\sigma_y^a\sigma_y^b .
+\]
+Here $S$ is the total variance on the edges between two successive sections. Thermal replicas are independent given the disorder. All unqualified expectations include the disorder.
+
+\begin{theorem}\label{t:long}
+There is a numerical $C$ such that
+\begin{equation}\label{e:volume}
+ \Var(D^{12})\le C e^{8S}/L.
+\end{equation}
+At $h=v=0$ there is the stronger estimate
+\begin{equation}\label{e:zero}
+ \E(D^{12})^2\le \frac{C(1+S)^{1/2}e^{S/2}}{L}.
+\end{equation}
+Both bounds hold in finite volume.
+\end{theorem}
+
+In particular, for $\liminf(\log L)/S>8$ the off-diagonal entries of the array $D$ concentrate at a deterministic value as $d\to\infty$. Under the local law this is the first moment of the one-pair SK law, since $\E D^{12}=\E R_x^{12}$ by translation invariance. At zero field, $\liminf(\log L)/S>1/2$ suffices, with limiting value zero. Thus in the case of a nonconstant local law, the same law cannot describe the volume overlap on all rectangular tori. For instance one may take the other sides all equal to three and $L=\lceil\exp(9S)\rceil$. For zero field one may already take $L=\lceil\exp(S)\rceil$.
+
+The concentration conclusion alone does not use any previous EA results. To identify the local law in positive variance we use the prior local array theorem \cite{local}. In zero field we use the signed local theorem of the project \cite{zero}. The comparison here concerns anisotropic products. It gives no contrary conclusion for equal sides.
+
+\section{Reversing the order of two samples}
+We first record an elementary one-dimensional bound. Let $B$ have density proportional to $\exp(-b^2/(2s)+b)w(b)$, where $s>0$ and $|(\log w)'|\le1$. Then
+\begin{equation}\label{e:weak}
+ \E|\tanh B|\le1-\tfrac12e^{-2s}.
+\end{equation}
+In fact the density of $|B|$ relative to the law proportional on the positive half-line to $e^{2b}\exp(-b^2/(2s))$ is decreasing, since both $e^{-b}w(b)$ and $e^{-3b}w(-b)$ are decreasing. Thus the latter law stochastically dominates $|B|$, by the single crossing of the densities. Using $1-\tanh b\ge e^{-2b}$ for $b\ge0$ gives \eqref{e:weak} by integrating the two Gaussian densities.
+
+Consider a consecutive interval of layers of a finite strip, and two Gibbs laws with identical interior weights and possibly different positive endpoint weights. Each endpoint weight may be a joint function of the two outermost layers. It must be independent of the Gaussian bonds across the interior interfaces. The within-layer and other fixed weights can be arbitrary positive functions within their respective layers. The interface couplings are independent centered Gaussians on edges joining the adjacent layers. Assume the sum of their variances at each interface is at most $S$.
+
+\begin{lemma}\label{l:strip}
+Let the whole observed block of layers have $k_-$ and $k_+$ interfaces to its left and right inside this strip. For the marginal laws $\pi_1,\pi_2$ of the observed spins,
+\[
+ \E_{\rm dis}\|\pi_1-\pi_2\|_{\rm TV}
+ \le (1-\lambda)^{k_-}+(1-\lambda)^{k_+},
+ \qquad \lambda=\tfrac12 e^{-8S}.
+\]
+The expectation can condition on all inputs other than the strip interfaces as long as the independence just stated holds.
+\end{lemma}
+\begin{proof}
+Take one sample $\sigma$ from the first law and one $\tau$ from the second, conditionally independently. Fix the disorder and condition on the unordered pair of spin words at each layer. At a layer with identical words use a redundant fair orientation. A sign at each layer specifies the ordering of its two words. The conditional law of the signs is a one-dimensional Ising chain with no interior fields, some joint endpoint weight and edge interactions of absolute values
+\[
+ |B_j|=\left|\frac12\sum_{uv\text{ across }j}
+     J_{uv}(\sigma_u-\tau_u)(\sigma_v-\tau_v)\right|.
+\]
+Indeed each interaction sum on the two samples has a constant part and the displayed signed coefficient times the product of the two orientation signs, with the sign of the coefficient fixed by the reference ordering. Its absolute value is independent of that ordering.
+
+For a fixed ordering of the block, summing out each arm conditioned on the two outer signs gives two factors of the form $1+a s_{\rm left}$ and $1+b s_{\rm right}$, with $|a|,|b|$ the products of $|\tanh B_j|$ along the respective arms. This follows from multiplication of the two-state transition matrices. Reversing the block changes the signs of both linear terms and preserves its internal weight. The absolute difference divided by the sum of the two weights is bounded by $|a|+|b|$. Indeed it equals $|u+v|/(1+uv)$ with $u=a s_{\rm left}$ and $v=b s_{\rm right}$. For opposite signs it is bounded by the larger absolute value. Zero arms can be treated by the trivial bound one.
+
+The two observed words are exchanged by reversing the block. By taking total variation and then averaging, the required bound is at most the expectation of the two arm products. It remains to average over disorder without treating the chosen spin words as independent of the couplings.
+
+Condition on the two ordered samples, all other couplings and the Gaussian residual after regressing the couplings of interface $j$ on the linear form $B_j$ with these words held fixed. Under the original Gaussian law its variance is
+\[
+ s=\sum_{uv\text{ across }j}c_{uv}^2\Var J_{uv}\le4S,
+ \qquad c_{uv}=(\sigma_u-\tau_u)(\sigma_v-\tau_v)/2 .
+\]
+If $s=0$ its factor is zero. Otherwise changes in $B_j$ shift each bond at speed $c_{uv}\Var J_{uv}/s$. As $c_{uv}=0,\pm2$, the sum of the absolute speeds is $1/2$. Thus the logarithmic derivative of each of the two partition functions has modulus at most $1/2$. In the numerator, on edges with nonzero $c_{uv}$ the sum of the two sampled bond products is exactly $c_{uv}$. The conditional density of $B_j$ has precisely the form in \eqref{e:weak}, with $w$ the reciprocal product of the two partition functions. Every other arm factor is fixed under this conditioning. Applying \eqref{e:weak} to one factor at a time gives the assertion by induction.
+\end{proof}
+
+\subsection{Independent windows}
+For a torus interval $I$ keep $k$ additional layers on either side and remove the two exterior connections of this enlarged interval, assuming it fits without wrapping onto itself. The exterior in the full system sums to a joint endpoint weight independent of the internal interface disorder. Apply Lemma~\ref{l:strip} to the full system and the cut system. This gives an error at most $2e^{-\lambda k}$ in expected total variation on $I$. The same argument applies when some exterior connections have already been removed.
+
+For a joint observation of $I$ and spins outside the enlarged interval, a stronger formulation is needed. At fixed disorder compare
+\[
+ (\sigma_I,\sigma_{\rm out}),\qquad
+ (\tau_I,\sigma_{\rm out}),
+\]
+where $\sigma$ is the full sample and $\tau$ an independent sample from the cut strip. The second observation is a product at fixed disorder. The same total variation bound holds. Indeed condition also on the first exterior sample before the orientation calculation. Its effect is confined to the endpoints. Reversing the block exchanges the two observations, and averaging the products uses the original joint density of the two samples. In particular the conditional disorder calculation uses the full partition function for $\sigma$. No disorder estimate uniform over adaptive boundary conditions is being asserted.
+
+For $r$ independent thermal samples the conditional error is multiplied by at most $r$, and one can include arbitrary disorder observations. Applying this comparison successively to disjoint enlarged intervals $I_1^+,\ldots,I_j^+$ and averaging gives an error at most $2jr e^{-\lambda k}$ in replacing the spin observations by independent cut samples on these intervals. The product comparison after one step still has the full marginal on the remaining observations. Finally include only the respective internal disorders and integrate them independently. Replacing each cut marginal by its original marginal costs another $2jr e^{-\lambda k}$. Consequently the joint spin and internal disorder law on the $j$ blocks is within
+\begin{equation}\label{e:tv}
+ 4jr e^{-\lambda k}
+\end{equation}
+in total variation of the product of its annealed marginals. For incident interactions or nearest-neighbor products include an extra layer in each observed block before adding the buffers.
+
+\begin{proof}[Proof of \eqref{e:volume}]
+For two sites whose layer distance is $b\ge3$, apply \eqref{e:tv} with $r=j=2$ and $k=\lfloor(b-1)/2\rfloor$. The covariance of their two-replica spin products has modulus at most $C e^{-\lambda b/3}$, after adjusting the numerical constant also for smaller $b$. Average over sites and sum the resulting geometric series over distances. This gives $C/(\lambda L)$, as claimed.
+\end{proof}
+
+\section{The sign of a whole layer at zero field}
+Suppose that all fields vanish. Given one spin word, retain its configuration in every layer up to a common sign. Use representatives $\tau$ with the first spin in each layer positive, and put $b_j(\tau)=\sum_{uv\text{ across }j}J_{uv}\tau_u\tau_v$. The remaining signs form a zero-field Ising chain on the cycle. For a path $P$ of interfaces put
+\[
+ t_P(\tau)=\prod_{j\in P}\tanh b_j(\tau),\qquad
+ t_{\rm all}(\tau)=\prod_{j=1}^L\tanh b_j(\tau).
+\]
+At fixed disorder let $\pi$ be the law on representatives proportional to the within-layer Boltzmann weight times $\prod_j \cosh b_j(\tau)$. Summing over the layer signs gives the full partition function
+\[
+ Z(J)=\overline Z(J)\big(1+\pi(t_{\rm all})\big),
+\]
+where $\overline Z$ is $2^L$ times the normalizer of $\pi$. This follows on writing each interface weight as a hyperbolic cosine times one plus the sign product times a hyperbolic tangent. Only the empty and full cycles survive. For sites $x,y$ in distinct layers, the same sum with the spin product inserted gives, for the two complementary paths $P,P'$,
+\[
+ \langle\sigma_x\sigma_y\rangle
+ \big(1+\pi(t_{\rm all})\big)=
+ \pi\big(\tau_x\tau_y(t_P+t_{P'})\big).
+\]
+Since the spin correlation has modulus at most one, this implies
+\begin{equation}\label{e:twist}
+ |\langle\sigma_x\sigma_y\rangle|
+ \le\pi(|t_P|+|t_{P'}|+|t_{\rm all}|).
+\end{equation}
+This avoids dividing by a potentially small winding-sector weight.
+
+In the experiment of first drawing the disorder, then drawing $\tau$ from $\pi$, condition on $\tau$ and the within-layer bonds. Integrate out the orthogonal Gaussian residuals of the interface couplings after regression on $b_j=b_j(\tau)$. The joint density of the $b_j$ is proportional to
+\begin{equation}\label{e:lik}
+ g(b)\prod_j \cosh b_j\,\phi_S(b_j),\qquad
+ g(b)=\E_{\rm res}[\overline Z(b,\mathrm{res})^{-1}],
+\end{equation}
+where $\phi_S$ is the centered normal density with variance $S$. Here $\overline Z$ is log-convex because it is a positive sum of products of hyperbolic cosines of linear forms, equivalently a positive sum of exponentials of linear forms. Hence $g$ is log-concave by the Pr\'ekopa marginal theorem \cite{pr}. The normalizer $\overline Z$ is unchanged under negation of the bonds at any single interface. By negating also the residuals on that interface one sees that $g$ is even in each coordinate separately. Thus it is nonincreasing in each absolute coordinate.
+
+Conditioning on all other coordinates and using this monotonicity,
+\[
+ \E (1-|\tanh b_j|\mid b_i,\ i\ne j)
+ \ \ge\ \frac{\int_0^\infty e^{-u}\phi_S(u)\dd u}
+               {\int_0^\infty \cosh u\,\phi_S(u)\dd u}
+ =2\Phi(-\sqrt S)=:\lambda_0 ,
+\]
+where $\Phi$ denotes the standard normal distribution function. Iterate to get $\E_{\rm dis}\pi(|t_P|)\le(1-\lambda_0)^{|P|}$ for each path and also for the full cycle.
+
+\begin{proof}[Proof of \eqref{e:zero}]
+The expectation of two spin products in distinct replicas at sites $x,y$ is $\E_{\rm dis}\langle\sigma_x\sigma_y\rangle^2$, bounded by the average absolute spin correlation. At layer distance $b$ the latter is at most $3(1-\lambda_0)^b$ by \eqref{e:twist}, also valid at $b=0$. Sum the geometric series and divide by $L$. Finally $\lambda_0\ge c(1+S)^{-1/2}e^{-S/2}$ by integrating the Gaussian density from $\sqrt S$ to $\sqrt S+1/(1+\sqrt S)$.
+\end{proof}
+
+\section{Spatial averages on separated windows}
+Let $W_1,\ldots,W_j$ be a fixed number of deterministic windows whose layer intervals have disjoint buffers of $k$ layers on each side, with $k e^{-8S}\to\infty$. Suppose for each window one has convergence of the overlap array $D_i$ formed using any specified deterministic weights within it, to a common cascade law $\mathcal R$. Then for fixed $a_i\ge0$ with $\sum_i a_i=1$,
+\[
+ \sum_{i=1}^j a_i D_i\ \Longrightarrow\ \sum_{i=1}^j a_i\mathcal R_i,
+\]
+where $\mathcal R_i$ are independent copies. Indeed apply \eqref{e:tv} to each fixed number of replicas and pass to the product limit. In particular the limiting one-pair variance is $\sum_i a_i^2$ times the local variance.
+
+For example take the windows to be the neighborhoods of $j$ fixed centers with the layer separation above, and average uniformly over each neighborhood. The project local law applies directly. In the positive-field range of \cite{high} one may instead take any deterministic diffuse weights on windows satisfying that paper's diameter bound. The distances between the centers may be much larger. This gives explicit nontrivial intermediate laws even though each individual window has its mean-field limit.
+
+\begin{thebibliography}{9}\raggedright
+\bibitem{local} EA project. \texttt{EA\_local\_RPC.tex}.
+\bibitem{zero} EA project. \texttt{EA\_zero\_RPC.tex}.
+\bibitem{high} EA project. \texttt{EA\_beyond\_linear.tex}.
+\bibitem{pr} A. Saumard and J. A. Wellner. \emph{Log-concavity and strong log-concavity: a review}. Statistics Surveys 8 (2014), Section 3. \url{https://pmc.ncbi.nlm.nih.gov/articles/PMC4847755/}.
+\end{thebibliography}
+\end{document}

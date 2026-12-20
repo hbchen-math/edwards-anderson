@@ -1,0 +1,135 @@
+\documentclass[11pt]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,microtype}
+\usepackage[a4paper,margin=1.04in]{geometry}
+\usepackage[colorlinks=true,allcolors=blue]{hyperref}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\numberwithin{equation}{section}
+\newcommand{\E}{\mathbb E}
+\newcommand{\PP}{\mathbb P}
+\newcommand{\R}{\mathbb R}
+\newcommand{\one}{\mathbf 1}
+\newcommand{\dd}{\,\mathrm d}
+\newcommand{\sgn}{\operatorname{sgn}}
+\newcommand{\osc}{\operatorname{osc}}
+\newcommand{\cH}{\mathcal H}
+\setlength{\emergencystretch}{1em}
+\newcommand{\II}{\mathcal I}
+\title{Redistributing mass on opposite facet rays\\
+\large A three-quarters test for the planar half level}
+\author{EA project research note}
+\date{19 December 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+Project the disorder onto the winning cone of its best opposite-pair word. If the projection reaches a single facet at distance $o(r^{-1/2})$ with limiting probability at least three quarters, the planar half level is $o(1/r)$. We obtain this criterion by sending a whole incoming normal segment to the admissible part of its opposite segment. The two capacities are concave functions on the facet interchanged by a gauge. Joint log-concavity bounds the mass lost to unequal capacities. The frequency of these short single-facet projections is open.
+\end{abstract}
+
+\section{A joint tail inequality}
+
+\begin{lemma}\label{lem:tail}
+Let $U,V$ be nonnegative finite concave functions on a convex set equipped with a log-concave probability law. Suppose $(U,V)$ is exchangeable and $\E U<\infty$. Then, taking the fraction to be zero at the origin,
+\begin{equation}\label{eq:ratio}
+ \E\frac{UV}{U+V}\ge\frac13\E U,\qquad
+ \E\min(U,V)\ge\frac12\E U .
+\end{equation}
+\end{lemma}
+\begin{proof}
+The joint survival probability $S(x,y)=\PP(U\ge x,V\ge y)$ is log-concave by Pr\'ekopa's theorem, using the two convex hypographs. Its values at $(x+y,0)$ and $(0,x+y)$ agree, so
+\begin{equation}\label{eq:tail}
+ S(x,y)\ge\PP(U\ge x+y)\qquad(x,y\ge0).
+\end{equation}
+For $u,v\ge0$ one has
+\begin{equation*}
+ \frac{uv}{u+v}=\int_0^u\int_0^v\frac{2xy}{(x+y)^3}\dd y\dd x .
+\end{equation*}
+Indeed the integrand is the mixed derivative and the function vanishes on the axes. Integrate \eqref{eq:tail} against this nonnegative kernel and use $x=st$, $y=s(1-t)$. The resulting lower bound equals $\E U\int_0^1 2t(1-t)\dd t=\E U/3$. Integrating \eqref{eq:tail} along the diagonal gives the second inequality. Independent exponential coordinates on the nonnegative quadrant attain both bounds.
+\end{proof}
+
+\section{Normal segments on the ground-state chamber}
+
+Fix two probes $x,y$ of a connected finite graph with independent standard Gaussian couplings $J$. A bond word is $(\sigma_i\sigma_j)_{ij\in E}$ for a spin configuration, its score is its scalar product with the disorder, and its sign is the product of the two probe spins. The winning word $w$ and the best opposite-sign word $z$ are unique almost surely. Write $G$ for half the deficit of $z$ and $D_*$ for the set of bonds where these two words differ. This is an inclusion-minimal nonempty cut separating the probes. Indeed, after gauging $w$ to all plus, $D_*$ is the cheapest separating cut, and every nonempty cut has strictly positive sum and decomposes into disjoint minimal cuts.
+
+Let $K$ denote the all-plus cone of nonnegative cut sums and $K_0$ the cone requiring nonnegative sums only on cuts not separating the probes. Write $X=zJ$ for the gauge of the opposite winner, using coordinatewise multiplication. Then $X$ has Gaussian law conditioned on $K_0\setminus K$, while $wJ$ has Gaussian law $\nu$ conditioned on $K$. Both sets have the same Gaussian mass, by partitioning according to $z$ or $w$ and applying the respective sign changes. We use $P_K$ for Euclidean projection. For $h>0$ let
+\begin{equation}\label{eq:mass}
+ m(h)=\PP\big(P_K X\text{ lies in the relative interior of a facet of }K,
+                      \ \|X-P_K X\|<h\big).
+\end{equation}
+
+\begin{theorem}\label{thm:main}
+There is a directed opposite-sign proposal of radius $2h$ with ordinary input, failure probability $1-m(h)$ and cost at most
+\begin{equation}\label{eq:cost}
+ 1-\tfrac23 m(h)
+\end{equation}
+in the sense of \cite{directed}. There is also a reversible partial matching of input mass at least $m(h)/2$ at the same radius.
+
+For a uniform distinct pair in a side-$r$ square window, if $h=h_r=o(r^{-1/2})$ and $\liminf m(h_r)\ge3/4$, then $r p_{1/2}\to0$.
+\end{theorem}
+
+For a separating minimal cut $D$ write $d=|D|$, $n=\one_D/\sqrt d$, $F_D=K\cap n^\perp$, and $S_D$ for negating the coordinates of $D$. This is a facet of $K$, since the vector zero on $D$ and one elsewhere has only this minimal cut active. The sign change $S_D$ acts isometrically on $F_D$ because it exchanges two optimal words. For $P$ in its relative interior set
+\begin{equation}\label{eq:length}
+ T(P)=\min\left(h,\ \min_{\substack{A\text{ nonseparating cut}\\|A\cap D|>0}}
+                \frac{\sqrt d\,P(A)}{|A\cap D|}\right),
+ \qquad P(A)=\sum_{e\in A}P_e .
+\end{equation}
+An empty inner minimum is $+\infty$. The function $T$ extends to a nonnegative concave function on $F_D$ and is positive on its relative interior. In fact no other nonempty cut can have zero sum there, by decomposing it into minimal cuts.
+
+\begin{lemma}\label{lem:ray}
+Up to null sets the inputs counted in \eqref{eq:mass} are precisely the disjoint union over separating facets of
+\begin{equation}\label{eq:ray}
+ X=P-t n,\qquad P\in\operatorname{relint}F_D,\quad 0<t<T(P).
+\end{equation}
+Their ordinary winning gauges are $wJ=S_D P+t n$, with $D_*=D$ and $G=t\sqrt d$. The output points
+\begin{equation}\label{eq:target}
+ Y=P+u n,\qquad 0<u<T(S_D P)
+\end{equation}
+belong to $K$ and the target segments for different facets are disjoint up to null sets.
+\end{lemma}
+\begin{proof}
+Projection to the relative interior of a facet requires a displacement in its normal direction. Its cut must separate the probes since projection onto $K$ increases each coordinate, by the normal cone condition, and all nonempty nonseparating cuts in $X$ have strictly positive sums. On the normal ray, membership of $P-t n$ in $K_0$ together with the distance cutoff is exactly the stated interval, up to endpoints. Negating the cut gives $S_D P+t n$ in $K$, since $S_D P\in F_D$ and $n$ is nonnegative. This must be the gauge of the ordinary winner, giving the assertions about $D_*$ and $G$.
+
+Apply the preceding statement to $S_D P-u n$ in place of $X$. Its ordinary gauge is $Y$ of \eqref{eq:target}, and the best opposite word in this gauge differs precisely on $D$. Distinct facets therefore give disjoint target regions outside ties. Within a fixed facet the base point is recovered by orthogonal projection to $n^\perp$.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:main}]
+Use the Gaussian integral $I(b)=\int_0^b e^{-t^2/2}\dd t$. On each facet put
+\begin{equation*}
+ U(P)=I(T(P)),\qquad V(P)=I(T(S_D P)).
+\end{equation*}
+Conditional on the facet with its normalized Gaussian surface law, these variables meet the hypotheses of Lemma~\ref{lem:tail}. Indeed $I$ is increasing and concave on the nonnegative half-line, and $S_D$ is a measure-preserving involution there. In the next integrals use on $F_D$ the measure
+\begin{equation*}
+ \dd\omega_D(P)=\frac{(2\pi)^{-|E|/2}}{\gamma(K)}
+ e^{-\|P\|^2/2}\dd\mathcal H^{|E|-1}(P)
+\end{equation*}
+with $\gamma$ standard Gaussian and $\mathcal H$ Hausdorff measure. By orthogonal coordinates, $m(h)=\sum_D\int U\dd\omega_D=\sum_D\int V\dd\omega_D$.
+
+For every incoming point of \eqref{eq:ray}, draw $u$ in \eqref{eq:target} with density $e^{-u^2/2}/V(P)$. Use $zY$ as the new disorder. It reverses the sign and moves by $t+u<2h$. This procedure is a rule on ordinary winning gauges as required in \cite{directed}, since the best opposite word in the ordinary gauge recovers $X$ without using the absolute spin signs. By disjointness of the target regions and the orthogonal coordinates the successful output density relative to $\nu$ on \eqref{eq:target} is $U(P)/V(P)$. The charge from this facet is therefore
+\begin{align*}
+ \int V\frac{(U/V-1)_+^2}{U/V+1}\dd\omega_D
+ &=\int\frac{(U-V)_+^2}{U+V}\dd\omega_D
+ =\tfrac12\int\frac{(U-V)^2}{U+V}\dd\omega_D\\
+ &=\int\left(U-2\frac{UV}{U+V}\right)\dd\omega_D
+ \le\tfrac13\int U\dd\omega_D .
+\end{align*}
+We used symmetry and \eqref{eq:ratio}. Summing and adding the failure probability proves \eqref{eq:cost}.
+
+For the reversible alternative keep $t<\min(T(P),T(S_D P))$ and take $u=t$. The map of ordinary winning gauges is $S_D P+t n\mapsto P+t n$, an involution preserving the restricted Gaussian law. Its accepted mass is $\sum_D\int\min(U,V)\dd\omega_D$, at least $m(h)/2$. All claims average over independent probes. The half-level assertion now follows from \cite[Theorem 1.1]{directed}, since the limit superior of the directed cost is at most $1/2$.
+\end{proof}
+
+\section{An input test using only two optimizers}
+
+In the gauge $W=wJ$ put $D=D_*$ and $d=|D|$. Then
+\begin{equation}\label{eq:input}
+ m(h)=\PP\left(\frac G{\sqrt d}<h,\quad
+ W(A)>\frac Gd |A\cap D|\ \text{for every nonempty nonseparating cut }A\right).
+\end{equation}
+Indeed the proposed point on the hyperplane in the ordinary gauge is $Q=W-(G/d)\one_D$. For separating cuts $B\ne D$, $W(B)>G$ by uniqueness of the opposite word, so $Q(B)>0$. The remaining cut inequalities for the relative interior are exactly those in \eqref{eq:input}. When they hold, $S_D Q$ is the relative interior projection of $X$ in \eqref{eq:ray}. Conversely such a projection gives $Q$ in the relative interior by Lemma~\ref{lem:ray}. Thus \eqref{eq:input} tests all potential obstructions to the unweighted normal segment. We do not control the probability of these obstructions in the square.
+
+\begin{thebibliography}{9}
+\raggedright
+\bibitem{directed} EA project. \emph{Moving ordinary disorder across a change of ground state}, \texttt{EA\_directed.tex}, December 2026.
+\end{thebibliography}
+\end{document}

@@ -1,0 +1,123 @@
+\documentclass[11pt]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,microtype}
+\usepackage[a4paper,margin=1.04in]{geometry}
+\usepackage[colorlinks=true,allcolors=blue]{hyperref}
+\newcommand{\E}{\mathbb E}
+\newcommand{\R}{\mathbb R}
+\newcommand{\PP}{\mathbb P}
+\newcommand{\tr}{\operatorname{tr}}
+\newcommand{\av}[1]{\langle #1\rangle}
+\newcommand{\dd}{\,\mathrm d}
+\newcommand{\pn}[1]{\|#1\|_{2,n}}
+\newcommand{\one}{\mathbf 1}
+\newcommand{\cP}{\mathcal P}
+\newcommand{\cL}{\mathcal L}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\numberwithin{equation}{section}
+\setlength{\emergencystretch}{1.5em}
+\newcommand{\sgn}{\operatorname{sgn}}
+\newcommand{\op}{\mathrm{op}}
+\newcommand{\GG}{\mathsf{GG}}
+\newcommand{\dist}{\operatorname{dist}}
+\newcommand{\Lip}{\operatorname{Lip}}
+\newcommand{\cD}{\mathcal D}
+\newcommand{\cG}{\mathcal G}
+\newcommand{\Var}{\operatorname{Var}}
+\newcommand{\Cov}{\operatorname{Cov}}
+\newcommand{\cW}{\mathcal W}
+\newcommand{\cR}{\mathcal R}
+\newcommand{\cE}{\mathcal E}
+\title{Global saturation by changing only $O(n/d)$ sites\\
+\large A sharper construction on bounded-side tori}
+\author{EA project research draft}
+\date{December 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+We strengthen the construction of \cite{sparse}. On a bounded-side product torus with $n=L^d$ sites, weakening bonds incident to $O(n/d)$ sites suffices to produce deterministic variance profiles with the global SK cascade limit for every positive inverse temperature and centered Gaussian field of positive variance. Every nearest-neighbor variance can remain positive. This size has the same order as the smallest possible vertex set whose closed one-step neighborhood covers the torus. We do not assert a lower bound on the number of changes needed for global saturation.
+\end{abstract}
+
+\section{A smaller exceptional set}
+
+Use the setting of \cite[Section~1]{sparse}. Thus $3\le L\le L_0$, $V=(\mathbb Z/L\mathbb Z)^d$ and the independent Gaussian bonds before the inverse-temperature factor have variances $a_i^2a_j^2/(2d)$ on nearest-neighbor edges. Write $S$ for the usual nearest-neighbor walk, $X_i^{12}=\sigma_i^1\sigma_i^2$ for two samples at the same disorder and $Q_{12}$ for the spatial mean. The independent site fields have common distribution $N(0,v)$.
+
+\begin{theorem}
+There are deterministic sets $\cD$ of size $O(n/d)$ and deterministic strengths $a_i\in(0,1]$ equal to one outside $\cD$ such that, simultaneously for every fixed $\beta,v>0$,
+\[
+ \E_a\pn{S X^{12}-Q_{12}\one}^2\longrightarrow0 .
+\]
+With the local-array input of \cite{sparse}, the full global overlap array converges to the SK Ruelle cascade. Thus all except $O(n)$ of the $nd$ bond variances have the usual value $1/(2d)$.
+\end{theorem}
+
+The issue is that a set this small need not give each ordinary site many different entry points. We use one entry point for each terminal. Those entry points are made vacant with very high probability, and only a bounded number per terminal are used in any probe. Beyond that step many disjoint choices of paths are available at the usual vacancy probability.
+
+Take a prime $p$ dividing $L$, and put
+\[
+ r=\lfloor\log_p(d/8)\rfloor,\qquad
+ r'=\lfloor(\log_p d)/4\rfloor,\qquad D=\lfloor d^{1/4}\rfloor .
+\]
+In two disjoint blocks use each nonzero vector of $\mathbb F_p^r$ as the coefficient of one coordinate, once per block. In a third disjoint block use each nonzero vector of $\mathbb F_p^{r'}$ on $D$ coordinates. Write $u,v_0,w$ for the three linear combinations after reducing coordinates modulo $p$. At least $d/2$ unassigned coordinates remain for large $d$. Put
+\begin{align*}
+ \cD&=\{u=0\}\cup\{v_0=0\},\\
+ \cE&=\cD\cup\{w=0\},\\
+ \cR&=\{x\in\cD:w(x)\ne0,\ \text{exactly one of }u(x),v_0(x)\text{ is zero}\}.
+\end{align*}
+Then $|\cD|/n\le2p^{-r}=O(1/d)$ and $|\cE|/n=O(d^{-1/4})$. Only the sites in $\cD$ have weakened bonds. The larger set $\cE$ is used to define the marks in the proof. As before the common kernel translations and the invertible linear maps on the coefficient lists, implemented by coordinate permutations, preserve all these sets and act transitively on $V\setminus\cE$.
+
+On $\cD$ use independent strengths with distributions
+\[
+ (1-\rho_i)\delta_0+\tfrac{\rho_i}2\delta_\Delta+
+       \tfrac{\rho_i}2\operatorname{Unif}[0,\Delta],
+ \qquad \Delta=d^{-2},\quad
+ \rho_i=\begin{cases}
+  e^{-d^{1/8}},&i\in\cR,\\
+  d^{-3},&i\in\cD\setminus\cR .
+ \end{cases}
+\]
+Elsewhere $a_i=1$. The one-dimensional Poincar\'e bound of \cite[Section~3]{sparse} is $2\Delta^2$ independently of $\rho_i$. The same proof therefore gives the strength sensitivity and conditional one-pair law estimates, now for ordinary roots outside $\cE$.
+
+\section{The paths and the cost of their use}
+
+\begin{lemma}
+Take $m\ge1$ distinct terminals off $\cE$ within $j$ steps of one of two roots at distance $s$. Suppose $m,j=d^{o(1)}$ and $s=o(d)$. There is a set $B_*\subset\cR$ of size at most $m$, and $\lfloor d^{1/8}\rfloor$ pairwise disjoint sets $B_h\subset\cD\setminus\cR$, such that every $B_*\cup B_h$ is connected, touches all the terminals and has size at most $s+C m(j+1)$.
+\end{lemma}
+
+\begin{proof}
+For a terminal $x$, take a step in the first block using coefficient $-u(x)$, arriving at $y(x)$ with $u=0$. The set of all such $y(x)$ is $B_*$. Its elements need not be distinct across terminals. Since $v_0,w$ were nonzero at every terminal they remain so at these entry points.
+
+For each copy $h$ and terminal $x$ take a step from $y(x)$ in the third block using coefficient $-w(x)$, then one in the second block using coefficient $-v_0(x)$. This gives two successive vertices with $(u,w)=(0,0)$ and finally $(u,v_0,w)=(0,0,0)$. Choose the third-block coordinate so that both vertices are distinct from all previously used vertices at these two stages. This can be done greedily because for each terminal the $D$ choices give $D$ distinct vertices at each stage, the stages differ in the vanishing of $v_0$, and $2m\lfloor d^{1/8}\rfloor<D$ for large $d$.
+
+Take a tree on the terminals of total distance at most $s+2j+2mj$ using one representative near each occupied root. Choose an unused free coordinate for each copy, avoiding the coordinates changed on shortest paths for this tree. The terminals have common values in these chosen coordinates. For each copy take a step in its own free coordinate from every triple-zero vertex just constructed. Connect these shifted vertices within their shifted layer following the tree on the terminals. A shortest path between two such shifted points in $\cD\setminus\cR$ is available by changing the three coordinate blocks one after another. At least two of the three sums remain zero at every step. The unassigned coordinates can be changed without affecting any sum. All chosen free coordinates stay fixed in the layer. These paths have total length at most $s+O(m(j+1))$ by the triangle inequality. The layers are disjoint, the two preceding stages are disjoint across copies, and the only shared vertices are allowed in $B_*$. This proves the lemma.
+\end{proof}
+
+\begin{proof}[Proof of the theorem]
+In the marks of \cite[Sections~4--6]{sparse} use $\widetilde X^{ab}=1$ on $\cE$ and the ordinary spin product outside $\cE$. This modification still gives Gram arrays with diagonal one. It affects only $O(nd^{-1/4})$ coordinates and is independent of strengths and disorder at fixed spins. Use the same parameters $J,K,k$ there. After canceling repetitions, all relevant raw monomials concern terminal sets outside $\cE$. We verify the estimate of \cite[Lemma~4.1]{sparse} with these marks.
+
+First, each connected set used above lies in $\cD$, and every terminal has strength one. On the active event each vertex of the set has strength $\Delta$, just as in the original construction. All fixed-strength estimates in that lemma therefore apply, with the additional deterministic changes of the marks on $\cE\setminus\cD$ leaving the projected covering estimate unchanged. For the change from the active event to the vacant event the ratio of probabilities is bounded by
+\[
+ \prod_{i\in B_*\cup B_h}\frac{2(1-\rho_i)}{\rho_i}
+ \le \exp\!\big(C |B_h|\log d+C m d^{1/8}\big)
+ =\exp(o(d/\log d)).
+\]
+Here $m=d^{o(1)}$ and $|B_h|\le k+d^{o(1)}$ with $k=\lfloor d/\log^6 d\rfloor$. The bound holds for each translation of a template obeying the two membership restrictions. As in \cite{sparse}, these restrictions can be applied by zeroing the tests at excluded roots. The count of templates remains within $\exp(o(d/\log d))$.
+
+Second, the probability that none of the sets is entirely vacant is at most
+\[
+ m e^{-d^{1/8}}+
+ \big(d^{-3}(k+d^{o(1)})\big)^{\lfloor d^{1/8}\rfloor}.
+\]
+Indeed one first requires every entry vertex to be vacant. The remaining sets are disjoint and use the second vacancy probability. At fixed roots the terminal choices and label counts cost $\exp(d^{o(1)})$, so this still gives the error $e^{-d^{1/10}}$ in the cited lemma.
+
+All subsequent estimates of \cite[Sections~5--6]{sparse} now hold with $\cE$ as the set excluded from the ordinary root comparisons. In detail, the conditional law estimate uses transitivity off $\cE$ and the same Poincar\'e constant. The error probability for a pair of excluded roots is bounded using $2|\cE|/n=O(d^{-1/4})$. The normalized matrix mass changed from $S$ is at most $2|\cD|/n$, and the normalized squared norm of the change of overlap inputs is at most $4|\cE|/n$. Thus the dyadic spectral estimates, the final truncated comparison and the local edge estimate imply the claimed saturation in mean over the strengths. The concentration and parameter-net selection argument of \cite[Section~6]{sparse} uses only the uniform Poincar\'e bound, so it supplies deterministic strengths working simultaneously at all fixed positive parameters. As there, replace zeros by $n^{-2}$, which changes the Gibbs laws of fixed finite replica lists by $o(1)$ in expected total variation. This proves the assertion, including the convergence of arrays by the local theorem.
+\end{proof}
+
+A set whose closed one-step neighborhood covers $V$ must have at least $n/(2d+1)$ vertices. The set $\cD$ here has that covering property because one first-block coordinate change suffices to reach it. This observation concerns the geometry of this construction only. Saturation for the uniform torus remains a separate question.
+
+\begin{thebibliography}{9}\raggedright
+\bibitem{sparse} EA project. Global overlap saturation on a sparsely modified product torus. \texttt{EA\_sparse\_torus.tex}.
+\end{thebibliography}
+\end{document}

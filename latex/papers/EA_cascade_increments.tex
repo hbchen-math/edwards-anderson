@@ -1,0 +1,221 @@
+\documentclass[11pt]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,booktabs,microtype}
+\usepackage[a4paper,margin=1.08in]{geometry}
+\usepackage[colorlinks=true,allcolors=blue]{hyperref}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{proposition}[theorem]{Proposition}
+\newcommand{\E}{\mathbb E}
+\newcommand{\PP}{\mathbb P}
+\newcommand{\R}{\mathbb R}
+\newcommand{\Var}{\operatorname{Var}}
+\newcommand{\tr}{\operatorname{tr}}
+\newcommand{\op}{\mathrm{op}}
+\newcommand{\HS}{\mathrm{HS}}
+\newcommand{\one}{\mathbf 1}
+\newcommand{\av}[1]{\langle #1\rangle}
+\newcommand{\dd}{\,\mathrm d}
+\numberwithin{equation}{section}
+\setlength{\emergencystretch}{1em}
+\newcommand{\Cov}{\operatorname{Cov}}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\cL}{\mathcal L}
+\newcommand{\cG}{\mathcal G}
+\newcommand{\onep}{\mathbf1}
+\title{A non-Gaussian limit for increments of the log partition sum\\
+\large Gaussian displacements of a cascade and the $4/3$ tail exponent}
+\author{EA project research draft}
+\date{December 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+At zero field below the SK critical temperature, the increment in the log partition sum at bond correlation $1-t/(\beta^2 n)$ has a non-Gaussian limit on dividing by $t^{1/4}$ and taking $n\to\infty$ before $t\to\infty$. We prove this conditional on the ordinary squared array limit and the scalar endpoint regularity. The limiting distribution is symmetric and its upper tail lies between $\exp(-C x^{4/3})$ and $\exp(-c x^{4/3})$ for large $x$. The proof projects the log total of a Poisson cascade onto its first levels. We also identify the limiting residual when the lowest overlap carries an atom. The result concerns increments in a double limit and does not determine fluctuations of a single log partition sum.
+\end{abstract}
+
+\section{An intrinsic increment of a Ruelle array}
+
+Let $A$ have the Ruelle cascade law with diagonal one and off-diagonal distribution $\theta$ on $[0,1]$. Set $d=\min\operatorname{supp}\theta$, $m(r)=\theta([0,r])$, $b=m(d)$ and $\bar q=\int x\,\theta(\dd x)$. Define at $t>0$
+\begin{equation}\label{e:def}
+ L_\theta(t)=\lim_{M\to\infty}\log\left(\frac1M\sum_{j=1}^M
+      \exp(\sqrt t\,Z_j)\right)-\frac t2(1-\bar q),
+ \qquad Z\mid A\sim N(0,A).
+\end{equation}
+The limit exists almost surely and in every finite $L^p$ by exchangeability and Jensen bounds on all positive and negative moments of the empirical average. It is continuous in law and in moments under weak convergence of $\theta$ and convergence of $t$ in bounded sets. Indeed finite cascade arrays converge by the threshold prediction rule at continuity thresholds. For the empirical approximation, the mean square error before taking the logarithm is $O_t(1/M)$ by the directing-measure representation. The inverse moments then control the error of the logarithm by $|\log u-\log v|\le |u-v|(u^{-1}+v^{-1})$. Uniform moments at every order allow passage to all finite moments. The same argument applies to $t=0$.
+
+We separate the common Gaussian part by writing
+\[
+ L_\theta(t)\ \stackrel{\cL}=\ \sqrt{td}\,N+Y_\theta(t)
+\]
+with $N$ standard normal independent of the second term. In \eqref{e:def} use for $Y_\theta(t)$ the conditional covariance $A-d\one\one^\top$ with unchanged centering. Positivity follows from the tree representation, then approximation. The common Gaussian is intrinsic to the law in \eqref{e:def}, and this decomposition need not specify two separately observable quantities in a spin system.
+
+\begin{theorem}\label{t:zero}
+Suppose $m(d+x)\sim a x^\gamma$ as $x\downarrow0$ with $a,\gamma>0$, so $b=0$. Set $h_t=(a^2 t)^{-1/(1+2\gamma)}$, $s_t=\sqrt{th_t}$. There exists a symmetric, non-Gaussian random variable $\Lambda_\gamma$ depending only on $\gamma$ such that
+\[
+ Y_\theta(t)/s_t\ \Longrightarrow\ \Lambda_\gamma
+\]
+with convergence of every positive absolute moment. Its one-sided tails satisfy, for all sufficiently large $x$ and positive constants depending on $\gamma$,
+\begin{equation}\label{e:tails}
+ e^{-C x^{(1+2\gamma)/(1+\gamma)}}\le\PP(\Lambda_\gamma>x)
+ \le e^{-c x^{(1+2\gamma)/(1+\gamma)}}.
+\end{equation}
+If $\theta_\gamma([0,x])=x^\gamma$ on $[0,1]$, its law is the limit as $R\to\infty$ of $R^{-\gamma}L_{\theta_\gamma}(R^{1+2\gamma})$, with error $O_\gamma(R^{-\gamma})$ in quadratic Wasserstein distance.
+\end{theorem}
+
+\begin{theorem}\label{t:atom}
+If $b>0$, then $Y_\theta(t)$ converges in law and in all moments as $t\to\infty$ to
+$\log T_b'-\log T_b$, where $T_b,T_b'$ are independent with Laplace transform $\exp(-z^b)$. In particular the limiting residual variance is $\pi^2(b^{-2}-1)/3$.
+\end{theorem}
+
+\section{Projection of the log total}
+
+For $r>d$ put $m=m(r)$ and let $\theta_r$ be the conditional law of $(x-d)/(r-d)$ given $x\le r$ under $\theta$. For finite cascades we use the Poisson construction of \cite[Sections~2--4]{cascade}. The levels are $q_0=d<q_1<\cdots<q_k$ with positive masses, and $m_j=m(q_{j-1})$ for $1\le j\le k$. Every parent at depth $j-1$ has independent child weights on $(0,\infty)$ of Poisson intensity $m_j x^{-1-m_j}\dd x$. Leaf masses are the products of the weights along the paths. With $\Delta_j=q_j-q_{j-1}$ displace each log weight independently by
+\[
+ N(-tm_j\Delta_j/2,t\Delta_j).
+\]
+The whole tree of unnormalized weights is stationary and reversible by symmetry of the paired Poisson intensity in the initial and final log coordinates. Let $Z_0,Z_t$ be the two total masses. We have
+\begin{equation}\label{e:raw}
+ Y_\theta(t)\ \stackrel{\cL}=\ \log Z_t-\log Z_0 .
+\end{equation}
+Indeed the diagonal correction $1-q_k$ in the covariance contributes $t(1-q_k)/2$ to the log empirical limit, by independent sampling noise on the individual labels. The remaining centering after this correction is exactly the sum of the compensating drifts, since $\sum_jm_j\Delta_j=q_k-\bar q$. Formula \eqref{e:raw} proves symmetry. For a point mass $\theta$ use zero for $Y_\theta$.
+
+\begin{lemma}\label{l:projection}
+There is a coupling of $Y=Y_\theta(t)$ and
+\[
+ P\ \stackrel{\cL}=\ \frac1m L_{\theta_r}\!\left(t m^2(r-d)\right)
+\]
+such that $\E[Y\mid P]=P$ and
+\begin{equation}\label{e:resid}
+ \E\exp\big(m|Y-P|/4\big)\le C
+\end{equation}
+with a universal $C$.
+\end{lemma}
+\begin{proof}
+In a finite tree retain levels up to the last $q_j\le r$, together with their displacements. For $i=0,t$ write $u_{\alpha,i}$ for the retained products along the paths to these vertices. Conditionally on both retained trees, at each endpoint the omitted subtree sums are independent over the vertices and have a common positive stable law of index $m$. The statement follows from multiplying the Poisson points by the successive independent subtree sums, using finiteness of each needed lower moment since the Poisson indices increase. The endpoint sums for a matched vertex need not be independent of one another. With $m=1$ use constant omitted masses. Consequently
+\begin{equation}\label{e:stable}
+ \log Z_i=\frac1m\log\sum_\alpha u_{\alpha,i}^{m}
+               +c_m+\log T_{m,i},
+ \qquad i=0,t ,
+\end{equation}
+where $c_m$ is a deterministic constant, the same at both endpoints, and each conditional $T_{m,i}$ has Laplace transform $e^{-z^m}$.
+
+Taking the difference, the first terms give the conditional expectation $P$. Raising the retained Poisson points to power $m$ divides the indices $m_l$ by $m$, giving those of the conditional cascade, and multiplies the displacement variances by $m^2$. The compensating drifts change by the same rule with the new indices. Rescaling the overlaps gives the stated time $tm^2(r-d)$. The conditional law includes the bottom point $d$, so $\theta_r$ starts at zero. The same formula works if only the root is retained, in which case $P=0$.
+
+By the stable moment formula
+\[
+ \E T_m^z=\frac{\Gamma(1-z/m)}{\Gamma(1-z)},\qquad z<m,
+\]
+the moments at $z=\pm m/2$ are bounded uniformly in $0<m\le1$. Cauchy--Schwarz applied to the two log-stable terms in \eqref{e:stable} gives \eqref{e:resid}. This also proves the conditional mean assertion.
+
+For general $\theta$ approximate by finite nondecreasing quantizations keeping $d$ as the first support point and preserving the event $x\le r$. One may force the first support point by mapping a shrinking interval at the bottom to $d$. The marginal laws of $Y,P$ converge by \eqref{e:def}, and in the case of $Y$ by keeping the subtracted common covariance fixed. Extract a joint weak limit. Uniform integrability passes the conditional mean relation tested against bounded continuous functions of $P$, and lower semicontinuity gives \eqref{e:resid}. Symmetry of $Y$ passes through the same approximation.
+\end{proof}
+
+\section{The universal limit and its tails}
+
+\begin{proof}[Proof of Theorem~\ref{t:zero}]
+Fix $R>0$ and apply Lemma~\ref{l:projection} at $r=d+Rh_t$ for large $t$. Then
+\[
+ m s_t\to R^\gamma,\qquad
+ \theta_r\Rightarrow\theta_\gamma,\qquad
+ tm^2(r-d)\to R^{1+2\gamma}.
+\]
+Thus $P/s_t$ converges in quadratic Wasserstein distance to
+\[
+ B_R=R^{-\gamma}L_{\theta_\gamma}(R^{1+2\gamma})
+\]
+by the continuity and moment bounds for \eqref{e:def}. The second moment error from \eqref{e:resid} gives
+\[
+ \limsup_{t\to\infty}
+ W_2\big(\cL(Y_\theta(t)/s_t),\cL(B_R)\big)\le C R^{-\gamma}.
+\]
+The triangle inequality and completeness now give convergence to a universal law, with the claimed approximation. At fixed $R=1$ the same bounds give uniform moments of all orders for large $t$, hence convergence of all positive absolute moments. Symmetry holds by \eqref{e:raw} and approximation.
+
+For each fixed $R>0$ take a subsequential limit in the joint coupling from Lemma~\ref{l:projection}. The resulting coupling has
+\begin{equation}\label{e:limit}
+ \E[\Lambda_\gamma\mid B_R]=B_R,\qquad
+ \E e^{R^\gamma|\Lambda_\gamma-B_R|/4}\le C .
+\end{equation}
+The coupling may depend on $R$. Put $\tau=R^{1+2\gamma}$ and $\bar q_\gamma=\gamma/(1+\gamma)$. By taking first moments of the empirical weights in \eqref{e:def} we have
+\[
+ \E\exp(R^\gamma B_R)=\exp(\tau\bar q_\gamma/2).
+\]
+Choose $R=\kappa x^{1/(1+\gamma)}$ with fixed $\kappa>0$ small enough that $\tau\le x R^\gamma/2$. The two probabilities
+$\PP(B_R>x/2)$ and $\PP(|\Lambda_\gamma-B_R|>x/2)$ are then bounded by constant multiples of $\exp(-c xR^\gamma)$, proving the upper tail in \eqref{e:tails}.
+
+For a lower bound apply Jensen inside the logarithm of the empirical average for $R^\gamma B_R$. For any $M$ the resulting lower bound is
+\[
+ \sqrt\tau\,\frac1M\sum_{j=1}^M Z_j-\frac\tau2(1-\bar q_\gamma).
+\]
+The empirical Gaussian mean has conditional variance between zero and one, with unconditional mean of that variance at least $\bar q_\gamma$. Thus the variance is at least $\bar q_\gamma/2$ on a set of probability bounded below uniformly in $M$. Since $xR^\gamma=\kappa^{-1-\gamma}\tau$, the ordinary Gaussian tail bound gives
+\[
+ \PP(B_R\ge 2x)\ge c_1\exp(-C_1\tau)
+\]
+for large $x$, by passing to the limit on the closed upper interval. Conditional Jensen in \eqref{e:limit} yields
+\[
+ \E (\Lambda_\gamma-x)_+\ge\E(B_R-x)_+
+ \ge c_1 x e^{-C_1\tau}.
+\]
+The left side is at most $(\E \Lambda_\gamma^2)^{1/2}\PP(\Lambda_\gamma>x)^{1/2}$ by Cauchy--Schwarz. This proves the matching exponent. It is strictly below two, excluding every Gaussian law.
+\end{proof}
+
+\section{A lower atom}
+
+\begin{proof}[Proof of Theorem~\ref{t:atom}]
+The case $b=1$ is immediate. Take first a finite tree with $b>0$, choosing a deterministic scale so the marginal $\log Z_i$ has the law of $\log T_b$. Let $f$ be a bounded Lipschitz function of $\log Z_i$ at a single endpoint. At levels up to $r>d$ the projection $\Pi f$ is a Lipschitz function of the first term in \eqref{e:stable} with the same Lipschitz bound. By variance decomposition in that equation, the variance of the first term is
+\[
+ \Var(\log T_b)-\Var(\log T_m)
+ =\frac{\pi^2}6(b^{-2}-m^{-2}),\qquad m=m(r),
+\]
+using the second derivative of the log stable moment formula. The same variance bound times the squared Lipschitz constant thus holds for $\Pi f$.
+
+The displacement semigroup preserves the subspaces of the orthogonal depth projections. On components above $r$ its operator norm is at most $\exp(-tb^2(r-d)/8)$ by \cite[Lemma~3.1]{cascade}. Thus for $f(z)=e^{iuz}$,
+\[
+ \left|
+ \E e^{iuY_\theta(t)}-|\E e^{iu\log T_b}|^2
+ \right|
+ \le u^2\frac{\pi^2}6(b^{-2}-m^{-2})+e^{-tb^2(r-d)/8}.
+\]
+Indeed the left side is the absolute covariance pairing for the two endpoint functions, using complex conjugation on the first. The projected part is bounded by its variance, and the other part by the operator norm.
+
+Approximate $\theta$ preserving its lower atom and the event $x\le r$. The bound passes by continuity at fixed $t$, and all moments are uniformly bounded in time by the two marginal log-stable moments in \eqref{e:raw}. First take $t\to\infty$, then $r\downarrow d$, so $m\to b$. The characteristic function identifies the stated limit and uniform integrability gives convergence of moments.
+\end{proof}
+
+\section{The finite spin systems}
+
+Consider the independent-bond Ising models in \cite{critical}, with centered bonds of variances $C_{ij}$, symmetric zero-diagonal variance profile, vanishing averaged row-sum error and averaged Lindeberg condition. Use exponent $\beta\sum_{i<j}W_{ij}\sigma_i\sigma_j+\sum H_i\sigma_i$ with independent $N(h,v)$ site fields held fixed between the two systems. Let $S_{ij}=C_{ij}/\max(1,\sum_k C_{ik},\sum_k C_{jk})$. Suppose the ordinary link array
+\[
+ D_{jk}=\frac1n(X^{jk})^\top S X^{jk},\qquad
+ X_i^{jk}=\sigma_i^j\sigma_i^k ,
+\]
+converges in distribution to the squared SK cascade $A$. This is the case on complete graphs of equal variance $1/(n-1)$ by the local array inputs to \cite{critical}. Take $W'$ from $W$ by independent refresh at rate $t/(\beta^2 n)$, or by Gaussian rotation of correlation $1-t/(\beta^2 n)$ for Gaussian bonds.
+
+\begin{corollary}\label{c:spin}
+Under the inputs of \cite{critical}, at fixed $t$ the difference of log partition sums
+$\log Z(W')-\log Z(W)$ converges in distribution to $L_\theta(t)$, with the sign convention in \eqref{e:def}. In particular at zero field and $\beta>1$, using \cite[Theorem~B.1]{lop},
+\[
+ \lim_{t\to\infty}\lim_{n\to\infty}
+ \cL\!\left(\frac{\log Z(W')-\log Z(W)}{t^{1/4}}\right)
+ =\cL\!\left(\frac{\Lambda_{1/2}}{\sqrt{f_\beta(0)}}\right),
+\]
+where $f_\beta(0)>0$ is the density at zero of the unsigned SK Parisi law before squaring. The limiting variable has tail exponent $4/3$ in the sense of \eqref{e:tails}.
+\end{corollary}
+\begin{proof}
+Use the finite-replica exponent convergence and uniform integrability in \cite[Section~3]{critical}. For $M$ ordinary samples let $T_j$ denote their changes of exponent under replacement. At fixed $M$ they converge to $\sqrt t\,Z_j-t(1-\bar q)/2$ with the Gaussian covariance in \eqref{e:def}. The density ratios $D'_j=\cG'(\sigma^j)/\cG(\sigma^j)$ have conditional mean one and their conditional empirical mean converges to one in unconditional $L^1$ uniformly in $n$ by the entropy and truncation bound there. Since
+\[
+ \log\Big(\frac1M\sum_{j=1}^M e^{T_j}\Big)=
+ \log Z(W')-\log Z(W)+\log\Big(\frac1M\sum_{j=1}^M D'_j\Big),
+\]
+the last term tends to zero in probability uniformly in $n$ as $M\to\infty$. This proves the fixed-time claim by the finite-sample approximation. The zero-field regularity gives $m(x)\sim f_\beta(0)\sqrt x$, so Theorem~\ref{t:zero} gives the displayed double limit.
+\end{proof}
+
+The variable $\Lambda_\gamma$ here concerns a centered log partition increment. It is distinct from the positive overlap scaling variable of \cite{scale}. Neither limit permits taking $t$ as an arbitrary diverging sequence depending on $n$.
+
+\begin{thebibliography}{9}
+\raggedright
+\bibitem{cascade} EA project. Gaussian perturbations of Ruelle cascades. \texttt{EA\_cascade\_profiles.tex}.
+\bibitem{scale} EA project. The boundary scaling law for a tilted Ruelle cascade. \texttt{EA\_cascade\_scaling.tex}.
+\bibitem{critical} EA project. The noise profile at inverse volume. \texttt{EA\_critical\_profile.tex}.
+\bibitem{lop} P.~Lopatto. Parisi measure of the Sherrington--Kirkpatrick model with external field. \href{https://arxiv.org/abs/2610.00127}{arXiv:2610.00127}, 2026.
+\end{thebibliography}
+\end{document}

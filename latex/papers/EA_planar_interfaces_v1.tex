@@ -1,0 +1,201 @@
+\documentclass[11pt]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,microtype}
+\usepackage[a4paper,margin=1.04in]{geometry}
+\usepackage[colorlinks=true,allcolors=blue]{hyperref}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\numberwithin{equation}{section}
+\newcommand{\E}{\mathbb E}
+\newcommand{\PP}{\mathbb P}
+\newcommand{\R}{\mathbb R}
+\newcommand{\one}{\mathbf 1}
+\newcommand{\dd}{\,\mathrm d}
+\newcommand{\sgn}{\operatorname{sgn}}
+\newcommand{\osc}{\operatorname{osc}}
+\newcommand{\cH}{\mathcal H}
+\setlength{\emergencystretch}{1em}
+\newcommand{\loss}{\mathcal L}
+\newcommand{\calA}{\mathcal A}
+\newcommand{\calB}{\mathcal B}
+\title{Boundary spin spans and a sharp interface inequality\\
+\large Two-configuration switching in planar Ising ground states}
+\author{EA project research note}
+\date{19 December 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+We prove two deterministic statements for signed planar Ising systems without a magnetic field. At every energy threshold the linear span of the spin words on a common face is determined exactly by the terminal pairs whose relative signs cannot change below that threshold. This gives the low-temperature exponents of all eigenvalues of their spin correlation matrix. For two arbitrary probes, remove a minimum separating cut in the gauge of an optimizer. If its cost is $G$ and it contains $d$ edges, on at least one of the two remaining graphs some cut endpoint has relative spin gap at least $G/d$ to the probe on that side. The constant is sharp. The proofs switch parts of two configurations using planarity. Neither assertion by itself estimates how frequently a long interface occurs in the Gaussian square.
+\end{abstract}
+
+\section{Notation and statements}
+
+On a finite connected plane graph with arbitrary real couplings $J_e$ write
+\begin{equation*}
+ H(\sigma)=\sum_{e=uv} J_e\sigma_u\sigma_v,\qquad
+ \loss(\sigma)=\tfrac12\big(\max_\tau H(\tau)-H(\sigma)\big).
+\end{equation*}
+Fix one maximizing word. Gauge it to all plus, multiplying every coupling by the corresponding bond product of this word. We use the same notation after this change. Every cut now has nonnegative signed cost, and $\loss(\sigma)$ equals the sum of the couplings on the cut between its two spin classes. For vertices $u,v$ put
+\begin{equation*}
+ g(u,v)=\min\{\loss(\sigma):\sigma_u\ne\sigma_v\},
+ \qquad g(u,u)=+\infty .
+\end{equation*}
+All losses and gaps below use this factor of one half.
+
+\begin{theorem}[Boundary spin spans]\label{thm:span}
+Let $t_1,\ldots,t_m$ be distinct terminals in cyclic order on a common face. For every $a\ge0$,
+\begin{equation}\label{eq:span}
+ \operatorname{span}_{\R}
+ \{(\sigma_{t_i})_{i=1}^m:\loss(\sigma)\le a\}
+ =
+ \{z\in\R^m:z_i=z_j\text{ whenever }g(t_i,t_j)>a\}.
+\end{equation}
+The classes defined by $g(t_i,t_j)>a$ form a noncrossing partition in the given order. All assertions hold simultaneously for all $a$.
+\end{theorem}
+
+The relation on the right is an equivalence relation simply because the indicated two signs agree in every permitted word. Without gauging, the equalities have the fixed relative signs of the chosen optimizer.
+
+For distinct probes $x,y$, take an inclusion-minimal nonempty edge cut $D$ separating them with
+\begin{equation*}
+ G:=g(x,y)=\sum_{e\in D}J_e,\qquad d:=|D|.
+\end{equation*}
+Such a choice always exists. Any nonempty cut is a disjoint union of inclusion-minimal cuts, by subtracting a minimal cut and observing that the symmetric difference of cuts is a cut. The costs are nonnegative, and at least one member of a decomposition of a separating cut separates the two probes. The graph after deleting $D$ consists of two connected sides $L,R$ containing $x,y$, respectively. For $e\in D$ write $u_e,v_e$ for its endpoints in $L,R$.
+
+\begin{theorem}[Gap after removing the interface]\label{thm:gap}
+All plus is a maximizing word on each isolated side. Write $g_L,g_R$ for the relative spin gaps using only couplings in those sides. Then
+\begin{equation}\label{eq:gap}
+ G\ \le\ d\max\left\{\max_{e\in D}g_L(x,u_e),                         \max_{e\in D}g_R(y,v_e)\right\}.
+\end{equation}
+The factor $d$ is optimal among planar graphs. The probes need not belong to a common face.
+\end{theorem}
+
+The proofs are independent apart from two elementary facts about planar spin words. Both use the order of the edges of a minimal cut. One can draw a simple closed curve crossing the edges of a minimal cut once each and otherwise disjoint from the graph. Indeed the dual edges of a cut form an even subgraph, and a simple dual cycle in it is itself a cut in the primal graph by separation on the sphere. Minimality gives one such cycle, allowing a dual loop or a pair of parallel edges. Thus the two sides are in disks with the same cyclic order of cut incidences up to reversal. When several incidences belong to the same vertex, mark their positions separately on the circle by extending the corresponding half-edges and giving their ends the vertex spin.
+
+\section{Two elementary facts}
+
+We use the following observations for a planar system in a disk. Boundary marks read the spins on terminals in cyclic order. Repeated marks connected to the same terminal by disjoint stubs are allowed in these observations. A common face can be treated this way by placing a circle in it and extending disjoint stubs to the circle in face order. A circular interval means a consecutive set of marks in this order.
+
+\begin{lemma}\label{lem:interval}
+Either side of an inclusion-minimal cut has boundary marks forming a circular interval, possibly empty or the whole circle. If a pair of boundary marks can be separated at loss at most $a$, there is such a cut of cost at most $a$ separating them. The same conclusion holds for a probe in the disk and one boundary mark.
+\end{lemma}
+\begin{proof}
+The two sides of a minimal cut are connected. Alternating marks on opposite sides would give disjoint paths connecting two alternating pairs on the boundary of a disk, which is impossible. The cost assertion follows by decomposing a cut of loss at most $a$ as above.
+\end{proof}
+
+\begin{lemma}[Switching]\label{lem:switch}
+For two spin words $s,t$, call the vertices where $s_v t_v=1$ the agreement set and the others the disagreement set. Simultaneously reverse both words on any union of connected components of either set. The sum of their losses is unchanged. If the boundary marks consist cyclically of four nonempty arcs of alternating agreement and disagreement, at least one of the two sets has no path within it connecting its two marked arcs.
+\end{lemma}
+\begin{proof}
+Across an edge of the changed cut the two original bond products are opposite, so jointly negating them leaves their sum unchanged. All other products stay fixed. The path assertion follows from planar separation of alternating pairs.
+\end{proof}
+
+\section{The boundary span}
+
+\begin{proof}[Proof of Theorem~\ref{thm:span}]
+The case $m=1$ is immediate. Put a vertex in each of the $m$ gaps between consecutive marks. Join two gaps by a chord if a word of loss at most $a$ has boundary signs changing precisely at those two gaps. Draw the chords in a disk with the marks on its boundary between the gaps.
+
+If two chords cross, take their two witnessing words. Around the boundary the signs of their product alternate on four nonempty arcs. By Lemma~\ref{lem:switch} one can reverse both words on components meeting exactly one of these arcs and none of the other three. This toggles the two sign changes at the ends of that arc in both words. One toggled gap belongs to each old chord. Each resulting word therefore has exactly two changes, one gap from each old chord. At least one new word has loss at most $a$, since the sum is at most $2a$. Its chord joins the old chords. It follows that chords in distinct components cannot cross. In particular the components give a noncrossing partition of the gap vertices, since paths in distinct components cannot connect alternating endpoints.
+
+Inside each gap component draw a noncrossing tree on its vertices, for example by connecting them successively in circular order and omitting the closing edge. These auxiliary chords need not have been in the old graph. Trees from different components do not cross. If there are $c$ components, the resulting forest has $m-c$ edges and cuts the disk into $m-c+1$ regions. Each region contains a boundary arc between successive gap vertices, since the forest has no cycle. One may equally work with straight chords and the boundary arcs of a circle, including for neighboring gap vertices.
+
+Two marks are separated by an original chord if and only if they are separated by some edge of the new forest. Indeed for either graph separation occurs exactly when some component has gap vertices on both circular arcs between those marks. By Lemma~\ref{lem:interval} this is equivalent to the pair being separable at loss at most $a$. The regions of the forest therefore give exactly the claimed classes. They are noncrossing and there are $m-c+1$ of them.
+
+Finally the linear map $z\mapsto(z_{i+1}-z_i)_{i=1}^m$ with cyclic indices sends the witnessing word of each original chord to twice an oriented incidence vector of that chord. These span a space of dimension $m-c$, as is seen by retaining a spanning tree of each component of the original graph. The all-plus word contributes the one-dimensional kernel. Thus the dimension on the left of \eqref{eq:span} is at least $m-c+1$. Inclusion in the right side is immediate, and that side has precisely this dimension.
+\end{proof}
+
+\begin{corollary}[Eigenvalue exponents]\label{cor:eigen}
+In the Gibbs measure proportional to $\exp(\beta H)$ let $C_\beta$ be the matrix with entries $\langle\sigma_{t_i}\sigma_{t_j}\rangle_\beta$, and let $\lambda_j(\beta)$ be its $j$-th largest eigenvalue. Let $a_j$ be the smallest nonnegative threshold where the number of classes in Theorem~\ref{thm:span} is at least $j$. For the fixed finite system,
+\begin{equation*}
+ \lim_{\beta\to\infty}-\frac{1}{2\beta}\log\lambda_j(\beta)=a_j .
+\end{equation*}
+\end{corollary}
+\begin{proof}
+Write $C_\beta$ as the normalized sum of outer products of boundary spin words with weights $e^{-2\beta\loss(\sigma)}$. The normalizer lies between one and the number of spin words. The boundary words with $\loss\le a_j$ span dimension at least $j$, so their unweighted outer products have strictly positive $j$-th eigenvalue in the sum. This gives the lower bound by a fixed positive multiple of $e^{-2\beta a_j}$. Those of loss strictly below $a_j$ span dimension less than $j$, by finiteness and Theorem~\ref{thm:span}. On the orthogonal complement the quadratic form is bounded by a fixed multiple of $e^{-2\beta a_j}$ on unit vectors, giving the other bound by the variational principle.
+\end{proof}
+
+\section{The two sides of a minimum cut}
+
+For $T\subset D$ write $\mu(T)=\sum_{e\in T}J_e$, a signed measure with $\mu(D)=G$. In the isolated graph $L$, normalize each spin word to have $s_x=+1$ and write $F=\{e:s_{u_e}=-1\}$. Similarly use $t_y=+1$ and $H=\{e:t_{v_e}=-1\}$ in $R$. Denote by $c_L(s)$ and $c_R(t)$ half the score decrease from all plus on the internal edges on the two sides.
+
+\begin{lemma}\label{lem:sum}
+For any two such normalized words,
+\begin{equation}\label{eq:sum}
+ |\mu(F\mathbin{\triangle}H)|\le c_L(s)+c_R(t).
+\end{equation}
+In particular $c_L,c_R$ are nonnegative, all plus is optimal on both isolated graphs, and $|\mu(F)|\le c_L(s)$ and $|\mu(H)|\le c_R(t)$.
+\end{lemma}
+\begin{proof}
+Joining the two words gives full loss $c_L(s)+c_R(t)+\mu(F\mathbin{\triangle}H)$, which is nonnegative. Reversing the whole right word before joining gives loss $c_L(s)+c_R(t)+G-\mu(F\mathbin{\triangle}H)$, which is at least $G$ since the probes are then opposite. This proves \eqref{eq:sum}. Use the all-plus word on one side at a time to conclude.
+\end{proof}
+
+We next prove a consequence on a single side, using $L$ for definiteness. Call a circular interval $F\subset D$ attainable at cost $b$ if a word normalized at $x$ has this set of negative marks and $c_L(s)\le b$.
+
+\begin{lemma}[A cover on one side]\label{lem:cover}
+Suppose $g_L(x,u_e)\le a$ for every $e\in D$. Then either $G\le da$, or there are two proper attainable arcs covering $D$ with witnessing costs having sum at most $2a$. If $d\le3$ and the second alternative is needed, both arcs can be taken with individual costs at most $a$.
+\end{lemma}
+
+\begin{proof}
+By Lemma~\ref{lem:interval} in the isolated graph, the arcs attainable at cost $a$ cover $D$. Choose an inclusion-minimal subcover $F_1,\ldots,F_k$ and fixed witnesses. Each arc has a private mark, so $k\le d$. For $k=1$ use Lemma~\ref{lem:sum}. For $k=2$ we already have the second conclusion. Suppose $k\ge3$. No two arcs cover the circle and none contains another.
+
+No mark is in three arcs. Indeed lift three arcs sharing a mark to intervals on a line containing a common lift of the mark. The intervals with the furthest left and right ends already cover the third, contradicting minimality. Each arc meets at most two others since every overlap contains an end of each of the two arcs, and the two ends cannot each be used more than once. In particular if $d\le3$ and $k\ge3$ the arcs are disjoint, because the private marks exhaust the circle.
+
+Consider two intersecting arcs $F,F'$ with their witnessing words. Their four regions
+\begin{equation*}
+ U=F\setminus F',\qquad O=F\cap F',\qquad U'=F'\setminus F,
+ \qquad B=D\setminus(F\cup F')
+\end{equation*}
+are nonempty consecutive arcs in cyclic order up to reversal. The agreement arcs are $O,B$ and the disagreement arcs are $U,U'$. We claim that either the second conclusion of the lemma holds or
+\begin{equation}\label{eq:overlap}
+ |\mu(F\mathbin{\triangle}F')|\le 2a .
+\end{equation}
+
+If no disagreement component meets both $U$ and $U'$, reverse the two words on all disagreement components meeting $U$. The new negative sets are $O$ and $F\cup F'$. Both words are still positive at $x$, an agreement vertex. Their costs sum to at most $2a$ by Lemma~\ref{lem:switch}. Since $\mu(F\mathbin{\triangle}F')=\mu(F\cup F')-\mu(O)$, Lemma~\ref{lem:sum} proves \eqref{eq:overlap}.
+
+Otherwise no agreement component meets both $O$ and $B$ by planarity. If none of the agreement components meeting $O$ contains $x$, reverse both words on all those components. The new negative sets are $U,U'$, of total cost at most $2a$. This proves \eqref{eq:overlap} by addition. In the remaining case the agreement components meeting $B$ all avoid $x$. Reverse there. The new negative sets $F\cup B$ and $F'\cup B$ are proper arcs covering $D$, with costs of sum at most $2a$, as required.
+
+Finally suppose \eqref{eq:overlap} holds for every intersecting pair. Let $b_i$ count the other arcs meeting $F_i$ and let $\mathcal P$ be the family of intersecting unordered pairs of indices. Since there is no triple coverage,
+\begin{equation*}
+ G=\sum_{i=1}^k(1-b_i/2)\mu(F_i)
+   +\tfrac12\sum_{\{i,j\}\in\mathcal P}
+                 \mu(F_i\mathbin{\triangle}F_j).
+\end{equation*}
+This follows by writing the measure of each overlap as half the sum of the two arc measures minus half the measure of their symmetric difference. Each $1-b_i/2$ is nonnegative. Using \eqref{eq:overlap}, Lemma~\ref{lem:sum} and $\sum b_i=2|\mathcal P|$ gives $G\le ka\le da$.
+\end{proof}
+
+The only remaining possibility is that both sides have a cover by two arcs. Here it is essential to use a common cyclic order.
+
+\begin{lemma}[Two covers]\label{lem:cross}
+Suppose proper arcs $F_1,F_2$ cover $D$ on the left, and proper arcs $H_1,H_2$ cover it on the right. Let the respective witnessing costs be $c_1,c_2$ and $b_1,b_2$. Then
+\begin{equation}\label{eq:cross}
+ G\le c_1+c_2+b_1+b_2 .
+\end{equation}
+If $d\le3$, then $G\le c_i+b_j$ for some $i,j\in\{1,2\}$.
+\end{lemma}
+
+\begin{proof}
+Put $A_i=D\setminus F_i$, $B_j=D\setminus H_j$ for $i,j\le2$. On each side these are two disjoint nonempty arcs. Complete each side to a partition by adding $A_3=D\setminus(A_1\cup A_2)$ and $B_3=D\setminus(B_1\cup B_2)$, allowing empty parts. Write
+\begin{equation*}
+ p_i=\mu(F_i),\qquad q_j=\mu(H_j),\qquad
+ r_{ij}=\mu(F_i\mathbin{\triangle}H_j) \quad(i,j\le2).
+\end{equation*}
+By Lemma~\ref{lem:sum}, their absolute values are bounded respectively by $c_i,b_j,c_i+b_j$. Put $M_{ij}=\mu(A_i\cap B_j)$. For $i,j\le2$ direct counting and the row and column sums give
+\begin{align*}
+ M_{ij}&=G-\tfrac12(p_i+q_j+r_{ij}),\\
+ M_{i3}&=-G+\tfrac12\sum_{j'=1}^2(q_{j'}+r_{ij'}),\\
+ M_{3j}&=-G+\tfrac12\sum_{i'=1}^2(p_{i'}+r_{i'j}),\\
+ M_{33}&=G-\tfrac12\sum_{i',j'=1}^2r_{i'j'}.
+\end{align*}
+Thus each entry is within $c_1+c_2+b_1+b_2$ of either $G$ or $-G$. At least one of the nine cells must be empty. Indeed along the circle the four arcs $A_1,A_2,B_1,B_2$ have in total at most eight changes of membership, so at most eight different labels $(i,j)$ occur. This proves \eqref{eq:cross}. When $d\le3$ already one of the four cells with $i,j\le2$ is empty and the first formula gives the sharper assertion.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:gap}]
+The optimality statement was proved in Lemma~\ref{lem:sum}. Let $a$ be the maximum on the right of \eqref{eq:gap} before multiplication by $d$. We may take $a<\infty$. If $G>da$, Lemma~\ref{lem:cover} gives a two-arc cover on each side. Then $d\ge2$ and Lemma~\ref{lem:cross} gives $G\le4a$ for $d\ge4$ and $G\le2a$ for $2\le d\le3$, a contradiction.
+
+For sharpness take $d$ internally disjoint paths $x,u_e,v_e,y$ of length three, embedded in parallel in the plane. Give all end edges weight one and all middle edges weight $1-\epsilon$ for $0<\epsilon<1$. The minimum separating cut is the set of middle edges with $G=d(1-\epsilon)$. Both isolated sides are stars with all the tested gaps equal to one. Let $\epsilon$ decrease to zero.
+\end{proof}
+
+\paragraph{Scope.}
+On the free Gaussian square the conclusions apply sample by sample, including to constrained optima on either side of an interface. The sides obtained by deleting the optimizing cut have a disorder-dependent geometry and law. The estimates give neither a probability bound for the size of this cut nor an independence statement about its sides. The planar chaos scale remains open.
+\end{document}

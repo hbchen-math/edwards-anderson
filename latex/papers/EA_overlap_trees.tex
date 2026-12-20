@@ -1,0 +1,220 @@
+\documentclass[11pt]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,booktabs,microtype}
+\usepackage[a4paper,margin=1.08in]{geometry}
+\usepackage[colorlinks=true,allcolors=blue]{hyperref}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{proposition}[theorem]{Proposition}
+\newcommand{\E}{\mathbb E}
+\newcommand{\PP}{\mathbb P}
+\newcommand{\R}{\mathbb R}
+\newcommand{\Var}{\operatorname{Var}}
+\newcommand{\tr}{\operatorname{tr}}
+\newcommand{\op}{\mathrm{op}}
+\newcommand{\HS}{\mathrm{HS}}
+\newcommand{\one}{\mathbf 1}
+\newcommand{\av}[1]{\langle #1\rangle}
+\newcommand{\dd}{\,\mathrm d}
+\numberwithin{equation}{section}
+\setlength{\emergencystretch}{1em}
+\newcommand{\Cov}{\operatorname{Cov}}
+
+\newcommand{\pn}[1]{\|#1\|_{2,n}}
+\newcommand{\cG}{\mathcal G}
+\newcommand{\KL}{\operatorname{KL}}
+\newcommand{\cP}{\mathcal P}
+\newcommand{\cU}{\mathcal U}
+\newcommand{\cA}{\mathcal A}
+\newcommand{\sstar}{P_*}
+\title{Realizing overlap trees throughout a diffuse spin glass\\
+\large Zero pressure cost for prescribed spatially constant overlaps}
+\author{EA project research draft}
+\date{December 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+We use the near-equality case of the random activation lower bound to construct several replicas with the same prescribed ultrametric overlaps around almost every site. The cost in expected negative log probability is sublinear in the volume. No spatial mixing or decomposition into large independent regions is needed. Combining this with two endpoint bounds gives the entire zero-cost interval for a pair on every diffuse graph. We also construct Gibbs reweightings with sublinear relative entropy which realize prescribed overlap arrays in distribution. The construction does not determine the typical global overlap at zero reweighting.
+\end{abstract}
+
+\section{Statements}
+
+Let $W_{ij}$, $i<j$, be independent centered bonds of variances $C_{ij}$, extended by symmetry and zero diagonal. Assume
+\[
+ d_i=\sum_j C_{ij},\qquad \frac1n\sum_i|d_i-1|\to0,\qquad
+ \frac1n\sum_{i<j}\E W_{ij}^2\one_{\{|W_{ij}|>\delta\}}\to0
+ \quad(\delta>0).
+\]
+Use the Ising Gibbs measure $\cG$ with exponent $\beta\sum_{i<j}W_{ij}\sigma_i\sigma_j+\sum_i H_i\sigma_i$, for fixed $\beta>0$, $H_i$ independent $N(h,v)$ independent of the bonds, $v\ge0$. Define
+\begin{gather*}
+ S_{ij}=\frac{C_{ij}}{\max(1,d_i,d_j)},\quad
+ X_i^{ab}=\sigma_i^a\sigma_i^b,\quad R^{ab}=S X^{ab},\\
+ Q_{ab}=n^{-1}\sum_i X_i^{ab},\qquad \pn z^2=n^{-1}|z|^2.
+\end{gather*}
+Write $\mu$ for the SK Parisi law with covariance $Bq^2/2$, where $B=\beta^2$. Write $a=\min\operatorname{supp}\mu$ and $u=\max\operatorname{supp}\mu$. Our notation for replica indices will distinguish them from the scalar endpoint $a$ by context.
+
+
+\begin{theorem}\label{t:realize}
+Fix $k\ge2$ and symmetric numbers $r_{ij}\in[a,u]$, $1\le i<j\le k$, satisfying $r_{ij}\ge\min(r_{il},r_{jl})$ for all distinct indices. At zero field one may also multiply these numbers by $e_ie_j$ for arbitrary fixed signs. For any fixed finite list of deterministic symmetric nonnegative matrices $P$ with $P\one\le\one$ and $\tr P^2=o(n)$, the following event $\cA_\epsilon$ has zero limiting cost per site, for every $\epsilon>0$.
+\begin{align}
+ &\max_{i<j}\max_P\pn{P(X^{ij}-r_{ij}\one)}<\epsilon ,
+ \label{e:event}\\
+ &-\frac1n\E\log\cG^{\otimes k}(\cA_\epsilon)\longrightarrow0 .
+ \label{e:cost}
+\end{align}
+The list may include both $S$ and $\one\one^\top/n$, so \eqref{e:event} can enforce the same value near almost every site and globally.
+\end{theorem}
+
+\begin{corollary}\label{c:interval}
+For a pair, the set of $r$ for which every fixed neighborhood of $r$ has zero limiting cost per site for $Q_{12}$ is
+\[
+ [a,u]\quad(h^2+v>0),\qquad [-u,u]\quad(h=v=0).
+\]
+The set is identical if one requires $\pn{R^{12}-r\one}<\epsilon$ as well. Outside the interval there is a neighborhood with strictly positive lower limiting cost per site. Every locally uniform subsequential limit of $p_n(\lambda)=n^{-1}\E\log\av{e^{n\lambda Q_{12}}}$ has this interval as its subdifferential at zero.
+\end{corollary}
+
+For exclusion at the right endpoint we use the positive coupling bound \cite{upper,weights}. At the left endpoint in nonzero field we use the separate lower-tail argument \cite{lower}. At zero field use reversal symmetry. These exclusion inputs are unnecessary for the construction. The support filling in the construction uses the scalar result \cite{lopatto}. Without a connected-support result the same proof works for entries in the support of $\mu$.
+
+
+\section{Selection at an activation density tending to one}
+
+We first work with independent Gaussian bonds of variances $S_{ij}$. Write $\bar s=n^{-1}\one^\top S\one$. We have $S\one\le\one$, $\bar s\to1$ and $\tr S^2=o(n)$ by the variance hypothesis. Let $w=1/(K+1)\to0$ sufficiently slowly that $\tr S^2/n\le w^6$ and likewise for every matrix in the finite list. We specify the inputs from \cite[Sections 4--7]{act} and \cite[Theorem 1.1]{row} to fix the measure under which each assertion holds.
+
+For $w\le t\le1$ take independent Bernoulli indicators $\varepsilon_i$ of mean $t$. With $J_{ij}$ standard normal, introduce
+\[
+ H_t(\sigma)=\frac{\beta}{\sqrt t}\sum_{i<j}\sqrt{S_{ij}}J_{ij}\varepsilon_i\varepsilon_j\sigma_i\sigma_j
+     +\sum_i(\varepsilon_i H_i\sigma_i-(1-\varepsilon_i)\log2).
+\]
+All these variables are first-level marks. At levels $j=1,\ldots,K$ add independent standard Gaussian vectors $g_j$. For nonnegative increments $b_{ij}$, take the terminal log sum with exponent
+$H_t(\sigma)+\sum_{ij}\sqrt{b_{ij}}g_{ij}\sigma_i$,
+and recursively integrate marks at level $j$ by
+$X_{j-1}=(jw)^{-1}\log\E_j e^{jw X_j}$.
+The symbols $X_j$ here are log sums, distinct from spin products with two superscripts. Write $\mathbb Q$ for the path law with transition densities
+$\exp(jw(X_j-X_{j-1}))$
+relative to the original transitions, followed by a thermal sample at the terminal marks. Two paths splitting at $j$ share all marks through level $j$ and continue independently. For $j\ge1$ write $p_i(j)=(\E_{\mathbb Q}(\E_{\mathbb Q}[\sigma_i\mid\mathcal F_j])^2)$ for the resulting mean spin product, where $\mathcal F_j$ records the first $j$ levels.
+
+
+At each $t$ maximize
+\[
+ F(t)=\max_b\left\{\frac{X_0}n-\frac1n\sum_{ij}
+       (3b_{ij}/4+w^2 e^{-b_{ij}/w^2})\right\}.
+\]
+At any maximum $0\le b_{ij}\le w^2\log4$. For $j\ge1$ write $q_i(j)$ for the corresponding spin product mean with $\varepsilon_i$ forced to one in the first transition. Put $p_i(0)=q_i(0)=0$. Regard vectors as paths constant on $[jw,(j+1)w)$. Let $r=S q$, $z_i=q_i^{2/3}r_i^{1/3}$ pointwise and $[x,y]=n^{-1}\sum_i\int_0^1 x_i(s)y_i(s)\dd s$. All the paths are nondecreasing into $[0,1]$. Let $\cP$ be the scalar SK functional on quantile paths, $\sstar$ its minimum, and $q_*$ the minimizing quantile.
+
+At differentiability points of the absolutely continuous $F$, the earlier activation estimates give
+\begin{align}
+ F'(t)&\ge \frac1n\sum_i\cP(z_i)
+ +\frac{3B}4\big([z,z]-[q,Sq]\big)
+ -C(1-\bar s+\sqrt w/t),\label{e:gain}\\
+ F(w)&\ge-w,\qquad F(1)\le\sstar+o(1).\label{e:end}
+\end{align}
+In \eqref{e:gain} we retained the individual scalar values in the proof of \cite[Section 7]{act} just before replacing them by the minimum. Indeed the supporting inequality there bounds the single-site difference using $q_i\sqrt{r_i z_i}=z_i^2$. The coefficient left after subtracting $B[z,z]/4$ is $3B/4$. The endpoint uses the scalar pressure limit \cite{act,direct}. Also $|p_i(j)-q_i(j)|\le 1-t+Cw$ by the bound on the tilted probability of an inactive site \cite[Section 4]{act}.
+
+
+\begin{lemma}\label{l:select}
+There are differentiability points $t_n\to1$ and maximizing increments such that
+$\int_0^1\pn{p(s)-q_*(s)\one}^2\dd s\to0$.
+\end{lemma}
+\begin{proof}
+Write $g(x,y)=x^{4/3}y^{2/3}-xy-(xy/3)\log(x/y)$ with the continuous extension on the axes. This function is nonnegative, strictly positive when $x,y>0$ and $x\ne y$. By symmetry and Jensen for $x\log x$ (complete each row with a zero input),
+\[
+ \sum_i q_i r_i\log(q_i/r_i)
+ =\sum_i q_i\left(\sum_j S_{ij}q_j\log q_j-r_i\log r_i\right)\ge0 .
+\]
+Consequently $[z,z]-[q,Sq]\ge n^{-1}\sum_i\int g(q_i,r_i)\ge0$. By \eqref{e:gain}--\eqref{e:end} the integral of
+$F'(t)-\sstar+C(1-\bar s+\sqrt w/t)$ over $[w,1]$ tends to zero, with nonnegative integrand. Choose differentiability points tending to one where the integrand tends to zero, for instance by averaging on a final interval of length tending to zero more slowly than that integral. At these points both the average scalar excess and the last integral of $g$ tend to zero. Compactness of monotone paths in $L^1$, continuity of $\cP$ and uniqueness of the SK minimizer \cite{ac} imply $\int\pn{z-q_*\one}^2\to0$.
+
+
+If $q_*(s)>0$ almost everywhere, this forces $\int\pn{q-q_*\one}^2\to0$ as well. Indeed take any distributional limit of $(q_i,r_i,q_*)$ at a uniform site and depth. The first two coordinates have positive weighted geometric mean equal to the third and give zero in $g$, hence are equal. This covers every positive second moment field by the first-support property, and the nontrivial zero-field case by \cite[Theorem B.1]{lopatto}.
+
+For zero field and $\mu=\delta_0$, $[q,Sq]\to0$ since $[z,z]\to0$. By the one-site estimate \cite[Section 5]{act}, the average integrated absolute error between $q_i$ and the scalar response $\widehat q_i$ for variance path $B r_i$ tends to zero. At every depth $\widehat q_i\le B r_i$. Indeed the scalar magnetization is a martingale starting at zero with spatial derivative at most one, so its second moment is bounded by elapsed variance by It\^o isometry. This applies on mesh intervals by the heat representation of the finite recursion. Hence $[q,q]\le B[q,Sq]+o(1)$. In all cases the bound on $p_i-q_i$ now proves the lemma.
+\end{proof}
+
+\section{A finite tree and its entropy}
+
+Suppose first that all prescribed numbers lie in the support of $\mu$, before optional replica sign changes. For each distinct target $\rho$ choose a set of mesh levels $j\ge1$ where $q_*(s)$ is close to $\rho$ and where
+\[
+ \pn{p(j)-\rho\one}^2+
+ \sum_{P} \E_{\mathbb Q,j}\pn{P(X^{12}-p(j))}^2
+\]
+is small. Here the subscript $j$ means that the histories split after level $j$. More precisely, at any fixed tolerance the set of $s$ with $|q_*(s)-\rho|$ below that tolerance has positive length. Lemma~\ref{l:select} controls the first term there. The second has mesh average $O(w)$ by \cite[Theorem 1.1]{row} applied to each $P$ at the same maximum, since $\tr P^2/n\le w^6$. Choose disjoint ordered intervals of values about the finitely many targets, then let their radii decrease sufficiently slowly. This gives one level for each target with the displayed sum tending to zero, in the required order.
+
+
+At depth $j$ identify two labels if their prescribed split level is at least $j$, identifying every label with itself. Ultrametricity makes these nested equivalence relations. Use one common first mark. At each subsequent level generate independent tilted transitions for the distinct classes given the histories so far, and finally independent terminal spins for all labels. Each pair has exactly the split law used above. Call this experiment $\mathbb Q_*$, and if needed reverse the specified terminal samples after generation. By the norm bound on $P$, Markov's inequality and the finite union bound, $\mathbb Q_*(\cA_\epsilon)\to1$.
+
+Use as reference $\mathbb P_*$ the same tree with untilted marks and independent samples from the original Gibbs law at its common first disorder, with all sites active and no auxiliary fields. We show
+\begin{equation}\label{e:entropy}
+ \KL(\mathbb Q_*\Vert\mathbb P_*)=o(n).
+\end{equation}
+For the mark part use the chain rule. At every level there are at most $k$ transitions and each has the conditional entropy of the corresponding one-path transition in expectation. For $j\ge2$, $X_j$ is Lipschitz in $g_j$ with squared constant at most $\sum_i b_{ij}$, by the bound one on spin means propagated through the recursion. Its tilt at $jw$ has conditional entropy at most $(jw)^2\sum_i b_{ij}/2$ by the Gaussian log Sobolev inequality. The sum is $O(nw)$. At level one condition first on the indicators. The squared Lipschitz constant in the Gaussian inputs is $O(n)$, since $t_n\ge1/2$ eventually, so the conditional entropy is $O(nw^2)$. For the indicators themselves the logarithm of their marginal density is bounded above by $Cnw$. Indeed $X_1$ has conditional mean bounded in absolute value by $Cn$ uniformly in the indicators, by bounding the expected maximum over signs of the Gaussian Hamiltonian and integrating the remaining field increments at total cost $O(nw)$. Conditional Gaussian concentration thus bounds the logarithm of the integral of $e^{wX_1}$ between $-Cnw$ and $Cnw$ for every indicator vector. This proves the claim about the marks.
+
+
+For each terminal label, subtract the original exponent from its tilted exponent and discard spin-independent constants. Denote the supremum absolute difference by $D_n$. Its expectation under the mark law is $o(n)$. To see this, put $\delta_n=1-t_n$. The expected fraction of inactive sites is at most $\delta_n+Cw$ by the tilted indicator bound. On at most $\eta n$ inactive sites, the maximum of the Gaussian difference over all possible such subsets and signs has untilted logarithmic moment bound
+\[
+ \log\E_{\mathbb P_*}e^{s D_n^{(\eta)}}\le C n+C s^2 n(\eta+\delta_n^2+w),\qquad s>0 .
+\]
+Here $D_n^{(\eta)}$ takes the maximum over the indicator choices as well as spins. For the deterministic field add $s|h|\eta n$ to the bound. This follows by a union bound over at most $4^n$ choices, since removed bonds have total variance at most $\eta n$ by row sums, rescaling changes retained coefficients by $O(\delta_n)$, and the auxiliary variance sum is $O(nw)$. Entropy comparison using the mark bound gives a limiting upper bound $C\sqrt\eta+|h|\eta$ after division by $n$ and optimization in $s$. Without a size restriction the same maximum divided by $n$ has bounded second moment under the tilted law. Indeed its square divided by $n$ has log moment $O(n)$ at a sufficiently small fixed positive parameter under the reference by the same Gaussian union bound. Apply the entropy inequality again. Thus the exceptional set of more than $\eta n$ inactive sites contributes $o(n)$ by Cauchy--Schwarz at fixed $\eta$. Send $\eta$ to zero. The relative entropy of each terminal draw given the marks is at most $2D_n$. This completes \eqref{e:entropy}.
+
+Binary entropy implies $\mathbb P_*(\cA_\epsilon)\ge e^{-o(n)}$. The logarithm of the original conditional Gibbs probability is a difference of two log sums, with squared Lipschitz constant $O_k(n)$ in the Gaussian disorder. The event is nonempty eventually by the annealed bound. A negative expectation of order $n$ along a subsequence would force exponentially small annealed probability by Gaussian concentration. This proves \eqref{e:cost} for the reference Gaussian system.
+
+
+\section{Filling the support and changing the bonds}
+
+For completeness we explain why the constant-field scalar support argument in \cite{lopatto} also gives the needed conclusion in a shifted Gaussian field. When $h\ne0$ take $h>0$ by reflection. Work in variance time with terminal time $v+B$, coefficient zero on $[0,v)$ and $\alpha((t-v)/B)$ thereafter, where $\alpha$ is the distribution function of $\mu$. The first interval produces the required random initial field. Write $Q(t)$ for the expected squared magnetization of this scalar diffusion, as in \cite[Section 2]{lopatto}. Suppose there is a gap between two support points. In variance time the endpoints $t_-<t_+$ are strictly above $v$ by positivity of the first support point, and strictly below the terminal time. The scalar first variation gives
+\[
+ Q(t_\pm)=(t_\pm-v)/B,\qquad Q'(t_\pm)\le1/B.
+\]
+Thus $N_v(t)=Q(t)-(t-v)Q'(t)$ is nonnegative at the endpoints, and its integral with weight $(t-v)^{-2}$ over the gap is zero by differentiating $Q(t)/(t-v)$. At a nonpositive interior minimum (including the identically zero case) one has $Q''=0$, $Q'''\le0$ since the coefficient is constant on the gap. But $Q-tQ'\le N_v\le0$, so \cite[Theorem 2.3]{lopatto} gives $Q'''>0$. This contradiction proves connectedness. This use of the scalar theorem allows arbitrary nondecreasing coefficients before and after the tested time.
+
+
+When $h=0,v>0$ one may simply apply the result at small constant mean $h'>0$. The scalar minimizers converge weakly by uniqueness and compactness, since the functional changes uniformly by at most $h'$. Their support intervals therefore approach every point of $[a,u]$ in distance. Project all targets onto the new interval by the same monotone clipping map, preserving ultrametricity. For a fixed event tolerance, once the errors are smaller than half that tolerance, the tighter constructed event implies the desired one. Changing the mean back costs at most $2knh'$ in negative log probability. Send $h'$ to zero. At $h=v=0$ the support assertion follows from \cite[Theorem B.1]{lopatto}, and one can flip the signs of any replicas.
+
+Finally, for the arrays of bonds in the statement,
+$\sum(C_{ij}-S_{ij})\le2\sum_i(d_i-1)_+=o(n)$. The derivatives through order three of the log sums, restricted or unrestricted, in a single bond are bounded by constants depending only on $k,\beta$. Taylor replacement of the bonds, using a remainder bounded by $C_{k,\beta}x^2\min(1,|x|)$ in each coordinate, costs $o(n)$ by Lindeberg, its Gaussian analogue and the variance mismatch. The Gaussian analogue follows from the vanishing normalized trace of $S^2$, which follows in turn by splitting at $C_{ij}=2\delta^2$ and using the original Lindeberg bound above the split. This proves Theorem~\ref{t:realize}.
+
+
+\begin{proof}[Proof of Corollary~\ref{c:interval}]
+The construction supplies the entire indicated interval. Write $l=a$ for a field of positive second moment and $l=-u$ in zero field. For positive couplings decreasing to zero the derivative has upper limit at most $u$ by \cite{upper,weights}. For negative ones its lower limit is at least $l$ by \cite{lower} or symmetry. This gives the outer inclusion of the subdifferential, and the lower bound from each fixed overlap window gives the reverse inclusion. For $r>u$ choose $\epsilon>0$ with $r-\epsilon>u$. At some sufficiently small fixed $\lambda>0$,
+$\limsup p_n(\lambda)/\lambda<r-\epsilon$ by convexity and the derivative bound. Exponential Markov at fixed disorder, taking expected logarithms, gives strictly positive limiting lower cost. Use the other sign for $r<l$.
+\end{proof}
+
+\section{Consequences for more than two replicas}
+
+\begin{corollary}\label{c:reweight}
+Let $\mathcal L$ be any exchangeable law of infinite arrays of the type allowed in Theorem~\ref{t:realize}, with diagonal one. There exists a random probability $\widehat{\cG}$ on the same spin space, allowed independent auxiliary randomness, with $\E\KL(\widehat{\cG}\Vert\cG)=o(n)$, under which independent replicas have global array converging to $\mathcal L$. The array law includes the randomness used in choosing $\widehat{\cG}$ as well as the original disorder and samples. For each fixed pair, $R^{ij}-Q_{ij}\one$ tends to zero in expected normalized mean square. In particular the choice of the SK cascade is possible on every graph in the theorem.
+\end{corollary}
+
+
+\begin{proof}
+Fix a number $k$ of labels, prescribe their targets by sampling from $\mathcal L$, and condition the $k$-fold product on \eqref{e:event} for $P=S$ and $\one\one^\top/n$ at tolerance tending slowly to zero. A finite net of feasible targets for each fixed accuracy gives uniformity over choices by halving the tolerance. Thus the expected relative entropy $D_n$ of the joint law $\pi$ from the product is $o(n)$, including the disorder and target average.
+
+We explain why the conditioning can be made into a change of the single Gibbs measure. Let $Z_i$ be the entire $k$-vector of labels' spins at site $i$. Draw independent uniform site indices with replacement and successively reveal the vectors at those sites in a draw from $\pi$. Choose a stopping index uniformly in $\{0,\ldots,m-1\}$ independently, where $m=o(n)$ is chosen with $D_n+n\Delta+1=o(m)$ and $\Delta=\tr S^2/n$. Let $\mathcal F$ include the disorder, targets, stopping index and indices and values revealed up to that time. Write $m_i^a=\E[\sigma_i^a\mid\mathcal F]$ and $C_{ij}^{ab}=\Cov(\sigma_i^a,\sigma_j^b\mid\mathcal F)$. We claim
+\[
+ \frac1n\sum_i\E|C_{ii}^{ab}|=o(1)\quad(a\ne b),\qquad
+ \frac1{n^2}\sum_{ij}\E|C_{ij}^{ab}|^2\le C_k/m.
+\]
+For the first inequality, the relative entropy between $\pi$ and the product of its label marginals is bounded in expectation by $D_n$. For any fixed list of $m$ indices use data processing to pass to their spin vectors and apply the entropy chain rule over successive reveals. At each step the reference conditional law factors over the labels. Thus the sum of expected within-vector relative entropies from the products of the current conditional marginals is at most $D_n$. Pinsker and averaging over the stopping time give the assertion.
+
+
+For the second inequality track the average over $i$ of the conditional entropy of $Z_i$. It starts below $k\log 2$ and at each reveal its expected drop is the average conditional mutual information between $Z_i$ and $Z_j$ at two independent uniform indices. Telescope and use Pinsker once more.
+
+Now take independent draws from any two distinct label marginals conditional on $\mathcal F$. Their mean product vector is $m^a m^b$, which differs in expected normalized $L^1$ from the original conditional product vector by $o(1)$. Hence the means meet the targets after applying $P$ by Jensen, the first estimate and boundedness. For the independent draws the product covariance between sites $i,j$ is bounded by $2(|C_{ij}^{aa}|+|C_{ij}^{bb}|)$. After applying $P$ its normalized trace is at most $C_k\sqrt{(\tr P^2)/m}$ in expectation, by Cauchy--Schwarz and $\tr P^4\le\tr P^2$. Thus the independent draws meet the same targets with vanishing normalized mean square error.
+
+Use as $\widehat{\cG}$ the uniform mixture of the $k$ conditional label marginals. Its expected relative entropy is at most $(D_n+km\log2)/k$ by the chain rule, subadditivity of entropy and convexity. Indeed revealing the vectors adds at most their entropy to the expected divergence. For any fixed number $l$ of independent draws from this mixture the probability of a repeated label is at most $\binom l2/k$. On distinct labels the sampled target subarray has the desired law by exchangeability. Let $k$ grow sufficiently slowly by diagonal selection. This proves both conclusions.
+\end{proof}
+
+This last assertion is an existence statement for a random change of the Gibbs probabilities. Even when it changes the pressure by a negligible amount, it can change global overlaps by order one. It supplies no typicality statement for the unconditioned global array.
+
+
+\begin{thebibliography}{9}
+\bibitem{act} EA project. \texttt{EA\_activation\_v2.tex}. Random activation lower bound.
+\bibitem{row} EA project. \texttt{EA\_row\_concentration.tex}. Conditional overlap concentration.
+\bibitem{direct} EA project. \texttt{EA\_direct\_Parisi\_upper.tex}. Gaussian upper comparison.
+\bibitem{lower} EA project. \texttt{EA\_lower\_endpoint.tex}. Negative coupling and spatial lower tails.
+\bibitem{upper} EA project. \texttt{EA\_upper\_endpoint.tex}. Selection by positive coupling.
+\bibitem{weights} EA project. \texttt{EA\_weighted\_endpoint.tex}. Weighted selection.
+\bibitem{ac} A.~Auffinger and W.-K.~Chen. \emph{The Parisi formula has a unique minimizer}. \href{https://arxiv.org/abs/1402.5132}{arXiv:1402.5132}.
+\bibitem{lopatto} P.~Lopatto. \emph{Parisi measure of the Sherrington--Kirkpatrick model with external field}. \href{https://arxiv.org/abs/2610.00127}{arXiv:2610.00127}, 2026.
+\end{thebibliography}
+\end{document}

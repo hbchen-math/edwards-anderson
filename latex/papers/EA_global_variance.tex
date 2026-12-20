@@ -1,0 +1,148 @@
+\documentclass[11pt]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,booktabs,microtype}
+\usepackage[a4paper,margin=1.08in]{geometry}
+\usepackage[colorlinks=true,allcolors=blue]{hyperref}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{proposition}[theorem]{Proposition}
+\newcommand{\E}{\mathbb E}
+\newcommand{\PP}{\mathbb P}
+\newcommand{\R}{\mathbb R}
+\newcommand{\Var}{\operatorname{Var}}
+\newcommand{\tr}{\operatorname{tr}}
+\newcommand{\op}{\mathrm{op}}
+\newcommand{\HS}{\mathrm{HS}}
+\newcommand{\one}{\mathbf 1}
+\newcommand{\av}[1]{\langle #1\rangle}
+\newcommand{\dd}{\,\mathrm d}
+\numberwithin{equation}{section}
+\setlength{\emergencystretch}{1em}
+
+\title{How much can the global overlap vary\\at fixed degree and SK pressure?}
+\author{EA project research draft}
+\date{17 December 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+We determine the range of possible limiting variances of the site overlap for regular graphs of diverging degree whose normalized adjacency matrices have smallest eigenvalue at least $-o(1)$. In a nonzero field the range runs from zero to the variance of the SK Parisi measure. All values are realized by simple graphs with the same size and degree sequences, even with vertex connectivity tending to infinity. At every point in this interval the same fraction $1/3$ of the variance is due to the sample-dependent mean. The limit of the susceptibility averaged on edges is constant across the examples.
+\end{abstract}
+
+\section{The range}
+
+On a simple $D$-regular graph of $n$ vertices put $S=A/D$ for adjacency matrix $A$. Use the exponent
+\[
+ H(\sigma)=\beta\sum_{i<j}\sqrt{S_{ij}}J_{ij}\sigma_i\sigma_j+
+ \sum_i(h+\sqrt v\,g_i)\sigma_i
+\]
+with all inputs independent standard Gaussian, $\beta>0$, $v\ge0$, $h^2+v>0$. Write $\av{\cdot}$ for Gibbs expectation including conditionally independent replicas and $\E$ for disorder expectation. Let $\mu$ be the scalar SK Parisi minimizer, $b=\int q\,\mu(\dd q)$ and $V=\int(q-b)^2\,\mu(\dd q)$. Set
+\[
+ X_i=\sigma_i^1\sigma_i^2,\quad R=\frac1n\sum_i X_i,\quad
+ m_i=\av{\sigma_i},\quad C_{ij}=\av{\sigma_i\sigma_j}-m_i m_j .
+\]
+Then $\av R=n^{-1}\sum_i m_i^2$. Denote by $W_n$ the variance of $R$ over both spins and disorder and by $U_n$ the variance of $\av R$ over disorder.
+
+\begin{theorem}\label{t:range}
+Along every graph sequence with $D\to\infty$ one has
+\begin{align}
+ \E\av R&\longrightarrow b,\qquad
+ \frac1n\sum_{i,j}S_{ij}\E C_{ij}^2\longrightarrow V/3,\label{e:fixed}\\
+ U_n&=W_n/3+o(1),\qquad
+ \frac1{n^2}\sum_{i,j}\E C_{ij}^2=W_n/3+o(1).\label{e:frac}
+\end{align}
+If $\lambda_{\min}(S)\ge-o(1)$, then $\limsup W_n\le V$. Every value in $[0,V]$ occurs as a limit subject to this condition. More precisely, for each $\theta\in[0,1]$ there exist simple graphs, one for each sufficiently large $n$, with
+\[
+ D=2\lfloor\sqrt n/2\rfloor,\quad
+ \lambda_{\min}(S)\ge-o(1),\quad
+ \text{vertex connectivity at least }\lfloor n^{1/8}\rfloor,\quad
+ W_n\longrightarrow\theta V.
+\]
+The same construction works for every fixed choice of the parameters.
+\end{theorem}
+
+All these graphs have the limiting SK pressure by \cite{act}. The relation between the two variances in \eqref{e:frac} is the second-moment consequence of the conditional replica identities in \cite{edge}. In particular the variance arising from thermal sampling is $2W_n/3+o(1)$. The result concerns the variance at identical disorder and identical parameters. It leaves the distribution on a single connected homogeneous lattice undetermined.
+
+
+\section{A global identity and spectral bounds}
+
+Since $\tr(S^2)/n=1/D$, the assumptions of both theorems of \cite{edge} hold by the activation pressure bound \cite{act}. The site and edge identities give \eqref{e:fixed}. Write $R_{ab}$ for the site overlap of replicas $a,b$. In the conditional replica identity take the matrix $\Pi=\one\one^\top/n$, which is admissible since $\tr(\Pi^\top\Pi)/n=1/n$. Its action on the vector of site means there converges in mean square to the constant $b$, by independence of the fields and the support identity. More explicitly these means are $b(H_i)$ in the notation of \cite{edge}, with expectation $\int\E d_q(H_i)\,\mu(\dd q)=b$.
+
+Use two replicas, test the conditional identity with $R_{12}$ and take expectation. Then use three replicas with distinguished replica $3$ and the same test. Relabeling replicas yields
+\begin{align*}
+ \E\av{R_{12}R_{13}}&=\tfrac12(b^2+\E\av{R_{12}^2})+o(1),\\
+ \E\av{R_{12}R_{34}}&=\tfrac13(b^2+2\E\av{R_{12}R_{13}})+o(1).
+\end{align*}
+The last left side is $\E\av R^2$, the disorder expectation of the square of the thermal mean. Subtracting $b^2$ proves the first part of \eqref{e:frac}. The second follows by taking the first square moment minus twice the shared-replica product moment plus the disjoint-replica product moment, which expands exactly to the average of $\E C_{ij}^2$ over all ordered pairs.
+
+For $Y=X-b\one$, the edge formula for $\E\av{\sigma_i\sigma_j}^2$ of \cite{edge} gives
+\[
+ \frac1n\E\av{Y^\top S Y}\to V,\qquad
+ \frac1n\E\av{Y^\top\Pi Y}=W_n+o(1),\qquad
+ \frac1n\E\av{Y^\top Y}\to 1-b^2 .
+\]
+Indeed at distinct endpoints $i,j$ the fields are independent, so the predicted edge second moment after integration is $\int q^2\,\mu(\dd q)$. The linear terms use regularity. If $\lambda_-$ and $\lambda_+$ are the smallest and largest eigenvalues on $\one^\perp$, decomposing $Y$ gives
+\[
+ \lambda_-(1-b^2-W_n)-o(1)\le V-W_n
+ \le\lambda_+(1-b^2-W_n)+o(1).
+\]
+This proves the upper bound under the stated eigenvalue assumption. It also shows $W_n\to V$ whenever $\|S-\Pi\|_{\op}\to0$.
+
+\section{Building the examples}
+
+Choose block sizes $m_1,\dots,m_k$ summing to $n$ with
+\[
+ \sum_j(m_j/n)^2\to\theta,\qquad k\le 2n^{1/8},\qquad
+ \min_j m_j\ge n^{3/4}
+\]
+for all sufficiently large $n$. For $\theta=0$ use $\lfloor n^{1/8}\rfloor$ nearly equal blocks. For $\theta=1$ use one block. Otherwise take $k=\lceil1/\theta\rceil$ and interpolate the vector of proportions continuously from the uniform vector to the first basis vector. At the first point with squared norm $\theta$ all entries are positive. Round to integers preserving the sum.
+
+\paragraph{Regular graphs inside the blocks.}
+On a block of size $m$ take the cyclic group of order $m$ and choose $D/2$ different generators uniformly without replacement from $\{1,\ldots,\lfloor(m-1)/2\rfloor\}$. Use both signs of each generator. This gives a simple regular graph of degree $D$. There is a choice with
+\[
+ \|A_m/D-\Pi_m\|_{\op}\le C\sqrt{\log n/D}+C/m ,
+ \qquad \Pi_m=\one_m\one_m^\top/m .
+\]
+In fact each nonconstant Fourier eigenvalue is the sample mean of $\cos(2\pi \ell j/m)$ over the chosen $j$ for some $1\le\ell<m$. Its population mean is $O(1/m)$ by summing the geometric series and omitting zero and the possible half turn. On exposing successive choices the Doob martingale for the sample sum has increments of magnitude at most two. To see this, subtract the previous mean from the new value and multiply by the fraction of the remaining population that will be omitted. The exponential martingale bound thus gives probability at most $2\exp(-cDt^2)$ of an error larger than $t$ in the sample mean. A union bound over the frequencies proves existence. Choose such a deterministic graph separately on every block.
+
+
+For the disjoint union, $W_n=\sum_j(m_j/n)^2 W^{(j)}$ by independence, with $W^{(j)}$ the corresponding variance in the $j$th block. The spectral bound just proved shows $\max_j|W^{(j)}-V|\to0$. Otherwise a sequence of violating blocks would itself satisfy the hypotheses with $\|A_m/D-\Pi_m\|_{\op}\to0$. Hence the desired limit holds on the union.
+
+\paragraph{Joining the blocks.}
+Write $l=\lfloor n^{1/8}\rfloor$. Arrange the blocks along a path. For each consecutive pair choose $l$ edges in each of the two blocks, using disjoint endpoints for all choices at any one block. Greedy selection is possible since a matching of size $s$ touches at most $2sD$ edges out of $mD/2$. Pair the chosen edges across the two blocks. Replace each pair $ab,cd$ with $ac,bd$, where $a,b$ belong to one block and $c,d$ to the other. The graph remains simple and regular. The maximum absolute row sum of the change of normalized adjacency is at most $2/D$, so the eigenvalue condition persists.
+
+Within a block every set of size $s\le m/2$ originally has at least $Ds/3$ outgoing edges for large $n$, by applying the spectral estimate to its indicator function. Removing the matching costs at most $s$ of these edges, and removing fewer than $l$ vertices outside the set costs at most $ls$. Thus the remaining vertices inside the block stay connected after any such deletion, by considering a smallest component if there were two or more. Between each pair of consecutive blocks at least one of the $2l$ disjoint new edges survives. This proves the vertex connectivity claim.
+
+\paragraph{Why the overlap law is preserved by the switches.}
+Use the same Gaussian variables on common edges and the same fields, with fresh independent variables on all differing edges. For exponents $H_0$ before and $H_1$ after, and Gibbs laws $G_0,G_1$, one has
+\[
+ \E\,\mathrm{KL}(G_0\mid G_1)
+ =\E\av{H_0-H_1}_0+\E\log Z_1-\E\log Z_0
+ \le C\beta^2 kl/D=o(1).
+\]
+Indeed, new edges give zero in the first expectation and each deleted edge contributes at most $\beta^2/D$ by integration by parts. Each edge addition or deletion changes the expected log partition sum by at most $\beta^2/(2D)$ by the Gaussian variance derivative. The number of differing edges is $4l(k-1)$. Relative entropy for any fixed number of replicas is multiplied by that number. Pinsker's inequality and Jensen's inequality give convergence to zero of the expected total variation distance, so both moments of $R$ have the same limits as on the disjoint union. This proves Theorem~\ref{t:range}.
+
+\paragraph{Two refinements.}
+One may prescribe any positive integer lower bound $l=l_n=o(D)$ on vertex connectivity. For $\theta>0$ keep $k$ fixed as above. For $\theta=0$ use
+$k=\lfloor\min(n^{1/8},\sqrt{D/l})\rfloor$ nearly equal blocks. Then $k\to\infty$, $kl/D\to0$ and the same matching and deletion arguments apply.
+
+For these particular examples the pressure input can also be checked directly. On each block interpolate the Gaussian covariance between $A_m/D$ and $\Pi_m$. The diagonal in the latter convention can be included using a spin-independent centered Gaussian. For every replica product vector $X$ the covariance difference divided by the number of spins has magnitude at most $\beta^2\|A_m/D-\Pi_m\|_{\op}/2$, since $\|X\|^2=m$. Gaussian differentiation thus bounds the pressure difference by the same order. The SK pressure limit applies uniformly as the minimum block size tends to infinity, and the switches have vanishing pressure cost.
+
+\section{Exactly zero field}
+\begin{corollary}
+Let $h=v=0$ and $\beta>0$ and set $V_0=\int q^2\,\mu(\dd q)$ for the zero-field SK minimizer. On the same class of regular graphs with $D\to\infty$ and $\lambda_{\min}(S)\ge-o(1)$, the possible limits of $W_n$ are exactly $[0,V_0]$. The same graphs as in Theorem~\ref{t:range} realize $\theta V_0$. Here $U_n=0$ identically.
+\end{corollary}
+\begin{proof}
+Spin-flip symmetry gives $m_i=0$, so $\av R=0$. The link identity in \cite[Section 5]{paths}, using the pressure theorem \cite{act}, gives
+\[
+ \frac1n\E\av{X^\top S X}=\frac1n\sum_{i,j}S_{ij}\E\av{\sigma_i\sigma_j}^2\to V_0.
+\]
+With $Y=X$, the spectral argument applies with zero centering and second moment $V_0$ in place of $V$. The block and relative entropy proofs did not use any assumption on the field. This proves the range. In particular the upper endpoint is the second moment of the Parisi measure, since the signed overlap has mean zero.
+\end{proof}
+
+\begin{thebibliography}{9}
+\bibitem{act} EA project. \emph{A cavity lower bound by random activation of sites}. \texttt{EA\_activation\_v2.tex}.
+\bibitem{edge} EA project. \emph{The susceptibility on an edge at identical disorder. A field-dependent kernel and local replica identities}. \texttt{EA\_edge\_kernel.tex}, Theorems 1.1 and 1.2.
+\bibitem{paths} EA project. \emph{Universal overlap tails and a functional central limit theorem for spin glasses with finite-variance bonds}. \texttt{EA\_bond\_paths\_v3.tex}.
+\end{thebibliography}
+\end{document}

@@ -1,0 +1,211 @@
+\documentclass[11pt]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,booktabs,microtype}
+\usepackage[a4paper,margin=1.08in]{geometry}
+\usepackage[colorlinks=true,allcolors=blue]{hyperref}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{proposition}[theorem]{Proposition}
+\newcommand{\E}{\mathbb E}
+\newcommand{\PP}{\mathbb P}
+\newcommand{\R}{\mathbb R}
+\newcommand{\Var}{\operatorname{Var}}
+\newcommand{\tr}{\operatorname{tr}}
+\newcommand{\op}{\mathrm{op}}
+\newcommand{\HS}{\mathrm{HS}}
+\newcommand{\one}{\mathbf 1}
+\newcommand{\av}[1]{\langle #1\rangle}
+\newcommand{\dd}{\,\mathrm d}
+\numberwithin{equation}{section}
+\setlength{\emergencystretch}{1em}
+\newcommand{\Cov}{\operatorname{Cov}}
+
+\newcommand{\T}{\mathsf T}
+\newcommand{\Lo}{\mathsf L}
+\newcommand{\Hi}{\mathsf H}
+\newcommand{\Df}{\mathsf D}
+\newcommand{\Er}{\mathsf E}
+\title{Predictions with all pair restrictions on a polynomial list\\
+\large Derivatives of products, decision trees and a thinning argument}
+\author{EA project research notes}
+\date{December 2026}
+\begin{document}
+\maketitle
+
+\begin{abstract}
+Consider a product of restrictions on old replicas, each involving a bounded number of labels. All pairs of a polynomial list may be tested simultaneously. We extend the high precision polynomial Ghirlanda--Guerra predictions to these products. The key estimate bounds mixed derivatives in the insertion fugacities uniformly over the overlap pattern of the restrictions. A decision tree reduces weighted derivatives of high order to tests on boundedly many influential labels. Independent thinning then transfers the selected labels to the unperturbed Gibbs law. This keeps the leading Gaussian cost proportional to the sum of squared derivative orders, with a coefficient independent of the number of unresolved rows.
+\end{abstract}
+
+\section{Statement}
+
+Use the model, active set and geometry of \cite[Theorems 1.1 and 4.1]{poly}. In particular $Q$ denotes the positive semidefinite pair field, $P$ the projected field, and a vector $Q^{ab}$ consists of observations at $q$ prescribed sites with pairwise active displacements of graph length at most $\lfloor d/\log^4d\rfloor$. The sites used for old marks can be arbitrary.
+
+\begin{theorem}\label{t:main}
+Fix $B,C>0$ and integers $r,q\ge1$. For $2\le l\le d^C$ old labels use
+\begin{equation}\label{e:mark}
+ F=\prod_{a=1}^{L} G_a,\qquad 0\le G_a\le1,\qquad L\le d^C ,
+\end{equation}
+where each $G_a$ uses at most $r$ labels, any such labels being allowed.
+The factors are Lipschitz functions with constant at most $d^C$ in at most $d^C$ coordinates per pair, taken from $Q$ or other projected observations as in \cite{poly}. Then for the choice of parameters in that construction with sufficiently high fixed precisions, and every polynomial $f$ of degree at most $q$ and absolute coefficient sum at most $d^C$,
+\begin{equation}\label{e:gg}
+ \left|l\E_0 F f(Q^{1,l+1})-\sum_{i=2}^l\E_0 F f(Q^{1i})
+                 -\E_0 F\,\E_0 f(Q^{12})\right|\le d^{-B}.
+\end{equation}
+The same holds for $P$. A polynomially bounded linear combination with polynomially bounded absolute coefficient sum is allowed by increasing the initial accuracy. The other conclusions of \cite[Theorems 1.1 and 4.1]{poly} are retained.
+\end{theorem}
+
+In particular one may enforce a separate restriction on every pair. The result of \cite{star} treats the case of disjoint extra blocks sharing fixed anchors by a shorter argument. Here the influences of intersecting restrictions have to be controlled together.
+
+\section{An encoding of relevant labels}
+
+Let $a_i,b_i$ be two values of variable $i$, $1\le i\le l$, and let $f$ be a Boolean function of the choices of $a_i$ or $b_i$ in each coordinate. Suppose $f$ is the product of any ordered list of Boolean constraints, each depending on at most $r$ coordinates. For signs $\varepsilon\in\{-1,1\}^l$ write $\Delta_J f$ for the unnormalized alternating sum over the choices in $J$, with the other coordinates fixed by $\varepsilon$. Write $\widehat f(T)$ for the Walsh coefficients with uniform signs. All constants in this section can depend on $r$.
+\begin{lemma}\label{l:code}
+For an integer $j\ge1$,
+\begin{equation}\label{e:count}
+ \sum_{|J|=j}\PP_\varepsilon\{\Delta_J f\ne0\}\le C_r^j .
+\end{equation}
+Moreover the count admits an encoding by an assignment of all signs and auxiliary data of cardinality at most $C_r^j$. For each encoded assignment and data the set $J$ is recovered by reading the first violated constraint successively. The same recovery works if one first removes any set of coordinates outside the union of the read constraints and all constraints using a removed coordinate.
+\end{lemma}
+
+\begin{proof}
+Fix $J$ with a setting outside $J$ giving nonzero alternating sum. Pick the first constraint which can be violated by some choice on the still free coordinates. Such a constraint exists, since otherwise the restricted function is constant. Its intersection $D$ with the free variables is nonempty, since a fixed violation would again give a constant. Record the positions in the constraint of $D$. Choose a setting of $D$ for which the alternating sum over the remaining variables is nonzero, which is possible by summing first over them. Record this setting and proceed with it fixed. Continue until all $j$ variables are fixed. At most $j$ constraints were selected and all recorded information costs at most $C_r^j$ choices, including the length of the list.
+
+Encode the initial assignment by keeping the signs outside $J$ and using, on each successive $D$, a choice violating the selected constraint given the preceding fixed values. In the resulting assignment the first selected constraint is the first violated one. Decode $D$ by its positions and replace the signs on $D$ by the recorded setting. Now the next selected constraint is the first violation, because all earlier constraints were satisfied for every extension at this stage. This reconstructs $J$ and the starting assignment outside $J$, also with the advertised removal property. Counting all encoded strings and allowing the $2^j$ original signs inside $J$ proves \eqref{e:count}.
+\end{proof}
+By Walsh orthogonality,
+\begin{equation}\label{e:walsh}
+ \E_\varepsilon(\Delta_J f)^2 =4^{|J|}\sum_{T\supseteq J}\widehat f(T)^2.
+\end{equation}
+In particular, using $|\Delta_J f|\le 2^j$ and \eqref{e:count}, we get for a fixed $c_r>0$
+\begin{equation}\label{e:tail}
+ \sum_T e^{c_r |T|}\widehat f(T)^2\le 2.
+\end{equation}
+Indeed the sum against $\binom{|T|}j$ is at most $C_r^j$, so one may expand $(1+1/(2C_r))^{|T|}$.
+
+We use a weighted consequence. Suppose $b\le j$, and let $w(D)\ge0$ be any weights on sets of size $b$, independent of the signs. Then
+\begin{align}
+ &\sum_{|J|=j}\E_\varepsilon|\Delta_J f|
+                    \sum_{\substack{D\subseteq J\\ |D|=b}}w(D)
+ \notag\\
+ &\quad \le e^{C_r j\log(j+1)}
+ \left(\sum_{|D|=b}w(D)^2\PP_\varepsilon\{\Delta_D f\ne0\}\right)^{1/2}.
+ \label{e:weighted}
+\end{align}
+Here $\Delta_\emptyset f=f$. Since $f$ is Boolean the absolute alternating sum is bounded by its square. Use \eqref{e:walsh}, and put $n=|T|$. Each $D\subseteq T$ enters at most $\binom n j$ times. Cauchy--Schwarz over $(T,D)$ bounds the left side by
+\[
+ 4^j\left(\sum_T\widehat f(T)^2\binom n j^2\binom n b\right)^{1/2}
+ \left(\sum_D w(D)^2\sum_{T\supseteq D}\widehat f(T)^2\right)^{1/2}.
+\]
+The first factor in parentheses is bounded by \eqref{e:tail} and the maximum of $(1+n)^{3j}e^{-c_r n}$. For the second, use \eqref{e:walsh} and $|\Delta_D f|^2\le4^{b}\one_{\{\Delta_D f\ne0\}}$. This proves \eqref{e:weighted}.
+
+\section{A bounded insertion}
+
+We use the ordered compensated insertion of \cite[Section 2]{buf}. A fixed number $m$ of rows have fugacities $x_i\in[0,1]$, $1\le i\le m$. All other insertions in the bounded segment, if present, have fixed real fugacities in the same range. Condition on the internal bonds, restricting their total absolute sum to at most one, and on the randomness outside the $m$ crossing rows and their auxiliary fields. The old measure $\nu$ on the remaining spin variables is that with these $m$ spins positive after compensation. It is independent of the remaining new Gaussian variables, denoted by $g$. Summing over the $m$ inserted spins gives an exterior law
+\begin{equation}\label{e:law}
+ \nu_x=\frac{U_x}{Z_x}\nu,\qquad
+ U_x(\sigma)=\sum_{S\subseteq[m]}c_S(\sigma)\prod_{i\in S}x_i L_i(\sigma),
+ \qquad Z_x=\nu(U_x),
+\end{equation}
+where $c_\emptyset=1$, $e^{-C}\le c_S(\sigma)\le e^C$ from the internal bonds, and
+\[
+ L_i(\sigma)=\exp\langle g_i,v_i(\sigma)\rangle,\qquad
+ \|v_i(\sigma)\|_2\le C_0 .
+\]
+The $g_i$ are independent standard Gaussian vectors. The constants $C,C_0$ here are independent of $m$ by the internal restriction and the bounded sum of Gaussian variances in each row. One may include in $\sigma$ the signs of any other rows with fixed fugacities. We will apply the bound to functions ignoring every inserted spin and changed disorder input of the segment.
+For a multi-index $\alpha\in\mathbb N_0^m$ set $N=|\alpha|=\sum_i\alpha_i$.
+
+\begin{lemma}\label{l:derivative}
+Suppose $F$ is a product of $[0,1]$-valued functions of the exterior labels, each using at most $r$ labels, independent of $g$. Uniformly in $x\in[0,1]^m$ and in the number of labels and constraints, for $N\ge1$ one has
+\begin{equation}\label{e:deriv}
+ \E_g\left|\partial^\alpha_x \nu_x^{\otimes l}(F)\right|
+ \le \exp\left(C_* \sum_{i=1}^m\alpha_i^2+
+                  C_{m,r}(1+N\log(N+1))\right).
+\end{equation}
+Here $C_*$ depends on the model but is independent of $m,r$.
+\end{lemma}
+
+\begin{proof}
+Represent each factor of $F$ by a Boolean test against a fresh uniform random variable and integrate these variables at the end. Thus we may use Boolean $F$. Set
+\[
+ B_i(\sigma)=1+L_i(\sigma),\qquad
+ M_i=\big(\nu_x B_i^m\big)^{1/m}.
+\]
+For any nonzero $\beta\le\alpha$ the normalized derivative of the single-sample mass has mean zero under $\nu_x$ and satisfies
+\begin{equation}\label{e:single}
+ \left|\frac{\partial^\beta\nu_x(\sigma)}{\nu_x(\sigma)}\right|
+ \le e^{C_m|\beta|\log(|\beta|+1)}
+       \prod_i (B_i(\sigma)+M_i)^{\beta_i}.
+\end{equation}
+Indeed a derivative on distinct indices $S$ of $U_x$, divided by $U_x$, is bounded by $e^{2C}\prod_{i\in S}B_i$ by matching each term to the one with $S$ removed. Derivatives with repeated indices vanish.
+The corresponding normalized derivatives of $Z_x$ are bounded by $e^{2C}\prod_{i\in S}M_i$ by H\"older. Apply the product rule to $U_x/Z_x$ or expand the reciprocal as a formal series at $x$. There are at most $\exp(C_m|\beta|\log(|\beta|+1))$ terms counting integer coefficients, since each differentiation either differentiates an existing factor or adds one differentiated denominator and increases the denominator power by one. This proves \eqref{e:single}.
+
+\paragraph{Reduction to a bounded number of labels.}
+Distribute the $N$ derivatives among the $l$ labels, and let $J$ be those differentiated, $|J|=j\le N$. For each $J$ there are at most $j^N$ assignments of the ordered derivatives. Independently draw a pair of values $(a_i,b_i)$ from $\nu_x$ at every label, and choose the first or second value by a uniform sign. Use the resulting values for the expectation and denote the Boolean function of the signs by $f$. In the integral containing the normalized derivatives at the chosen values on $J$, one can replace $f$ by its alternating difference over $J$ with the chosen signs as initial assignment. In fact every other term omits at least one of the chosen values, whose derivative factor has mean zero by independence.
+
+After taking absolute values the weights in \eqref{e:single} may use the larger $B_i$ on each of the two available values, so that the bounds are independent of the signs. For each row $i$ put all its $\alpha_i$ powers on a label in $J$ maximizing $B_i$, or on $M_i$, paying at most $2^N$ overall. Hence the derivative sum at a given $j$ is bounded, up to $\exp(C_m N\log(N+1))$, by sums of the left side of \eqref{e:weighted} averaged over the pairs. The weights are of the form
+\begin{equation}\label{e:weight}
+ w(D)=\prod_{i:\,b(i)=0} M_i^{\alpha_i}
+       \prod_{i:\,b(i)>0} B_i(\sigma_{b(i)})^{\alpha_i},
+\end{equation}
+where the nonzero $b(i)$ specify one of the two values on one of the labels of $D$, indexed by their order inside $D$. Here $|D|\le m$, since at most one label was chosen per row. We sum over sizes and maps, at most a constant depending on $m$ apart from the sum over $D$ already present in \eqref{e:weighted}. Thus by \eqref{e:weighted} and Cauchy--Schwarz it remains to bound
+\begin{equation}\label{e:weightedmean}
+ \E_g\sum_{|D|=b}
+   \E_{\nu_x} \left[w(D)^2\PP_\varepsilon\{\Delta_D f\ne0\}\right],
+ \qquad b\le m.
+\end{equation}
+The inner expectation is over the independent pairs. The case $b=0$ can use the bound one for the probability. For all $i$ for which $M_i$ is used, we bound
+\[
+ M_i^{2\alpha_i}\le \nu_x(B_i^{2\alpha_i+m})
+\]
+by Jensen if $2\alpha_i\ge m$, and by $B_i\ge1$ otherwise. Use one additional independent sample for each such $i$.
+
+\paragraph{Thinning.}
+We explain why the Gaussian dependence of the law on unselected labels does not cost a power depending on $l$. For a specified $D$ and fixed unordered choices of the two available values on its labels, the event in \eqref{e:weightedmean} depends on the signs outside $D$ only. Integrate the unused alternative outside $D$. Thus at each outside label we sample just one value, and at each label of $D$ we sample both. For a nonzero difference, encode these data as in Lemma~\ref{l:code} for the free set $D$. Use the setting violating the selected constraint as the first value on each newly read label and put its other value second. Include in the code which original choices were exchanged. This costs at most another $2^b$ in the number of codes. All these exchanges preserve the product sampling measure.
+Fix a code. Split the sum according to the actual ordered sequence of constraints read in the decoding. Let $U$ be their union of labels, so $D\subseteq U$ and $|U|\le rb$. There is no summation cost from the number of possible sequences, as follows.
+
+Since $U_x\ge1$, split according to $2^s\le Z_x<2^{s+1}$ for $s\ge0$. Put $\delta_s=2^{-s-1}$. Then $\nu_x\ge\delta_s\nu$. For labels outside $U$, generate the single value from $\nu$ with probability $\delta_s$, independently, and otherwise from the residual probability. Retain just the values generated from $\nu$ and discard every constraint using an unretained label. The encoded assignment remains decodable with exactly the same sequence by Lemma~\ref{l:code}. Consequently we obtain an upper bound by requiring successful decoding on the retained data alone.
+
+For the labels in $U$ now change each first value to the reference measure using its density $U_x/Z_x$, and require that these labels too be retained under independent thinning with probability $\delta_s$. This costs the reciprocal probability $\delta_s^{-|U|}$, so each such density costs at most $2U_x$. Change the second values on $D$ and all additional independent samples to the reference measure at cost at most $U_x$ each. Thus for a given $s$ we may use one common experiment of independent reference pairs at all labels, independent reference extra samples and independent retention indicators on all labels. For each sequence the retained assignment must decode to that sequence with our fixed code. Decoding uses only the retained data, taking the first values initially and the prescribed replacements on the labels read. In particular these events are disjoint over the sequences and $D$ since the code determines $D$ once the sequence is known. Unused second values have been integrated at cost one. The case $b=0$ simply uses the change of measure on any extra samples.
+\paragraph{Gaussian bound.}
+At fixed $s$, the common reference experiment is independent of $g$. Condition on all its outcomes. The preceding decoding has selected at most $rb+b+m$ sample values with nontrivial densities, independently of $g$. Apart from a factor depending on $m,r$, the remaining integrand is bounded by $\one_{\{Z_x\ge 2^s\}}$ times a product of $B_i$ evaluated at fixed spin arguments, since
+\[
+ U_x(\sigma)\le e^C\prod_{i=1}^m B_i(\sigma).
+\]
+The sum of exponents in row $i$ is at most $2\alpha_i+C_{m,r}$, by \eqref{e:weight} and our representation of $M_i^{2\alpha_i}$. Different rows are independent, and for a row of total exponent $p\ge1$ the expected product is at most $\exp(C' p^2)$ by H\"older and the Gaussian formula for $B_i$, with $C'$ depending only on $C_0$. By Cauchy--Schwarz against the indicator, this gives a bound
+\[
+ \PP_g(Z_x\ge2^s)^{1/2}
+ \exp\left(C''\sum_i\alpha_i^2+C_{m,r}\right)
+\]
+with $C''$ independent of $m,r$. Summing in $s$ costs only a constant depending on $m$, since $\E_g Z_x\le C_m$. The number of codes depends only on $m,r$. This estimates \eqref{e:weightedmean}. Summation over $1\le j\le N$ with the previous combinatorial factors proves \eqref{e:deriv}.
+\end{proof}
+\section{Interpolation and the polynomial identity}
+
+\begin{proof}[Proof of Theorem~\ref{t:main}]
+We use Lemma~\ref{l:derivative} on the stopped segments of \cite[Lemma 2.1]{poly}. First take all marks on the projected fields. We may split a signed bounded function of a fixed number of labels into the difference of two nonnegative factors, with a fixed adjustment to $r$ and the supremum bound. This applies, in particular, to a product of the at most $q$ terminal spins of a specified pair.
+
+Here are details of the interpolation gain. As in \cite{buf}, the low and high field rules reproduce evaluation at zero in each fugacity up to orders $\lfloor a\sqrt{\log d}\rfloor$ and $\lfloor A\sqrt{\log d}\rfloor$, with $0<a<A$ fixed. The rules have bounded variation, with fugacities at most $e^{-c m_0}$ for their respective orders $m_0$ and a fixed $c>0$. A difference of high and low rules annihilates powers through the low order. An error, the difference of absence and the high rule, annihilates them through the high order. Consider first $m$ difference letters in the segment, taking all other letters at positive real arguments in absolute variation. Use the low order for $m_0$. In the case of a final error use just this one letter, $m=1$, with the high order for $m_0$.
+
+With the other arguments held fixed, apply Taylor's formula with integral remainder to each of the $m$ variables at zero through order $h-1$, with $h=\lfloor c_1 m_0\rfloor$ and $c_1>0$ small. All terms except the mixed integral remainder vanish under the tensor of the selected letters. Each variable supplies a factor bounded by $e^{-c m_0 h}/h!$. The remaining derivative is evaluated at nonnegative arguments in the original interval. Taking the Gaussian expectation of its absolute value is allowed before integrating the remainders and absolute variations.
+By \eqref{e:deriv} with all $\alpha_i=h$ the cost, including the Taylor factors, is bounded by
+\[
+ \exp\big(-c m m_0 h+C_*m h^2
+                +O_{m,r}(1+h\log(h+1))\big).
+\]
+Taking $c_1<\min(1,c/(2C_*))$ gives $\exp(-b m m_0^2)$ for large $d$ with $b>0$ independent of $m$. Constants from other letters are fixed since the segment length is bounded. The internal bond exception has probability exponentially small in $d$ for each fixed segment size and on real arguments the integrand is bounded. Thus the arbitrary polynomial savings of the stopped-segment estimate hold as before. The count $m$ here can be the stopping parameter, however large and fixed. Independence of $C_*$ from the length is what permits that choice.
+
+For precision we explain the interaction with the prefix. Sum the prefix first exactly as in the proof of \cite[Lemma 2.1]{poly}. Its dependence on spins comes only from the fixed terminal pair. Its disorder dependence uses no input of the stopped segment. Divide the resulting function by its spin supremum when nonzero and treat it as one bounded signed factor of two labels. Freeze the projected marks on every inserted spin and modified disorder variable of this segment. Their uniform error is exponentially small times a polynomial since the number of labels, factors and Lipschitz constants are polynomial. Absolute integration on this segment alone costs a fixed constant times the prefix envelope for that error. Condition on the preceding disorder and apply the estimate just proved to the frozen product, keeping the prefix envelope outside. This gives the same error after summing the first stops, by the prefix norm estimate of \cite{buf}. The no-stop term already uses an ordinary second norm of a spin supremum with the old mark bounded by one, so needs no modification.
+We conclude as in \cite[Section 3]{star}. Apply the projected comparison of \cite{proj} with all $l$ labels distinguished, use distinct terminals in each monomial, average over geometry and use the moment estimate at the desired accuracy. As in that comparison, any fixed polynomial number of coordinates is allowed by enlarging the polynomial in the net bound. The cost of the deletion is still $O(k\log^2(dl))=o(d)$, and only a polynomial number of terms are combined. This proves \eqref{e:gg} for projected marks. Finally use the ordinary mean square approximation of $Q$ by $P$ of \cite[Section 4]{poly}, with the precision increased to pay for the polynomial factors. This proves the theorem.
+\end{proof}
+
+\paragraph{Scope.}
+A general function of all old pairs need not be a polynomially bounded sum of the products allowed in \eqref{e:mark}. The proof uses the bounded size of the sets of labels appearing in individual constraints. Within this restriction both the intersections of these sets and the number of occurrences of a single label are arbitrary.
+
+\begin{thebibliography}{9}
+\raggedright
+\bibitem{buf} EA project. \texttt{EA\_buffered\_lift.tex}.
+\bibitem{poly} EA project. \texttt{EA\_polynomial\_marks.tex}.
+\bibitem{star} EA project. \texttt{EA\_many\_old\_labels.tex}.
+\bibitem{proj} EA project. \texttt{EA\_local\_disorder\_bridge.tex}.
+\end{thebibliography}
+\end{document}

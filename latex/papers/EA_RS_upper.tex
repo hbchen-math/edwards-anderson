@@ -1,0 +1,217 @@
+\documentclass[11pt]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,microtype}
+\usepackage[margin=1in]{geometry}
+\usepackage[colorlinks=true,allcolors=blue]{hyperref}
+\newcommand{\E}{\mathbb E}
+\newcommand{\R}{\mathbb R}
+\newcommand{\PP}{\mathbb P}
+\newcommand{\tr}{\operatorname{tr}}
+\newcommand{\av}[1]{\langle #1\rangle}
+\newcommand{\dd}{\,\mathrm d}
+\newcommand{\pn}[1]{\|#1\|_{2,n}}
+\newcommand{\one}{\mathbf 1}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\title{A direct replica symmetric upper bound\\for diffuse Gaussian spin glasses}
+\author{EA project research note}
+\date{}
+\begin{document}
+\maketitle
+
+\begin{abstract}
+We prove the replica symmetric pressure upper bound on every diffuse symmetric substochastic variance matrix in a shifted Gaussian field. We vary all field variances and use concentration at a maximum of the difference from a scalar comparison. At this maximum the link overlap dominates a product of mean site overlaps plus three times the mean squared connected correlation on the edges, up to a vanishing error. The estimate accommodates negative eigenvalues of the variance matrix.
+\end{abstract}
+
+\section{Statement}
+Let $S=(s_{ij})_{1\le i,j\le n}$ be symmetric, entrywise nonnegative, with zero diagonal and $S\one\le\one$. Use independent standard Gaussians $(J_{ij})_{i<j},(g_i)_i$. For bond strength $t\ge0$, $h\in\R$ and field variances $w\in[0,\infty)^n$ let
+\begin{equation*}
+ \widehat p(t,w)=\frac1n\log\sum_{\sigma\in\{-1,1\}^n}
+ \exp\left(\sum_{i<j}\sqrt{t s_{ij}}J_{ij}\sigma_i\sigma_j+\sum_i(h+\sqrt{w_i}g_i)\sigma_i\right),
+ \qquad p=\E\widehat p .
+\end{equation*}
+Write $\ell_h(u)=\E\log(2\cosh(h+\sqrt u G))$ for standard Gaussian $G$ and $\phi_h(u)=u/2-\ell_h(u)$.
+\begin{theorem}\label{thm:upper}
+If $n^{-1}\tr S^2\to0$ then for every $T,v\ge0$, $h\in\R$ and $r\in[0,1]$,
+\begin{equation*}
+ \limsup_{n\to\infty}p(T,v\one)\le\ell_h(v+Tr)+\frac T4(1-r)^2 .
+\end{equation*}
+\end{theorem}
+
+The application to a $D$-regular graph takes $s_{ij}=1/D$ on edges and $T=\beta^2$. No lower bound on the row sums is needed. The comparison below is motivated by the use of enriched Gaussian fields and square-root convexity in \cite[Sections~3, 4 and 7]{AL}. It uses no results from that preprint.
+
+
+\section{The link overlap}
+For $w_i>0$ use Gibbs averages for the given disorder and write
+\begin{align*}
+ m_i&=\av{\sigma_i},\quad C_{ij}=\av{\sigma_i\sigma_j}-m_i m_j,\quad
+ p_i=\E m_i^2,\quad x_i=m_i^2-p_i,\\
+ \chi_i&=g_i m_i/\sqrt{w_i},\qquad z_i=\chi_i-(1-p_i),\qquad
+ L=\frac1n\sum_{i,j}s_{ij}\E\av{\sigma_i\sigma_j}^2 .
+\end{align*}
+Suppose for now that $S\one=\one$. Gaussian differentiation gives
+\begin{equation}\label{eq:der}
+ \partial_t p=\frac14(1-L)
+ \quad\text{and}\quad
+ 2n\partial_{w_i}p=\E\chi_i=1-p_i .
+\end{equation}
+The derivative at $t=0$ is one-sided.
+
+\begin{lemma}\label{lem:link}
+At every positive field variance vector,
+\begin{equation}\label{eq:link}
+ L=\frac1n\sum_{i,j}s_{ij}\left(p_i p_j+3\E C_{ij}^2\right)
+ -\frac2n\E z^\top S z-\frac3n\E z^\top S x .
+\end{equation}
+\end{lemma}
+\begin{proof}
+Write $\partial_i=\partial/\partial g_i$. Since $\partial_i m_j=\sqrt{w_i} C_{ij}$, the Gaussian divergence in coordinate $i$ gives
+\begin{equation*}
+ z_i+x_i=\frac{g_i m_i-\partial_i m_i}{\sqrt{w_i}}.
+\end{equation*}
+Pair with $x_j$ and integrate by parts to get $\E(z_i+x_i)x_j=2\E m_i m_j C_{ij}$. For $i\ne j$, integration by parts twice gives
+\begin{equation*}
+ \E(z_i+x_i)(z_j+x_j)=
+ \frac{\E (\partial_j m_i)(\partial_i m_j)}{\sqrt{w_iw_j}}=\E C_{ij}^2 .
+\end{equation*}
+Indeed $\partial_i$ commutes with $g_j-\partial_j$ for $i\ne j$. Expand $\E(m_im_j+C_{ij})^2-p_i p_j=\E x_i x_j+2\E m_i m_j C_{ij}+\E C_{ij}^2$ and substitute both identities. The matrix is symmetric with zero diagonal, which proves \eqref{eq:link}.
+\end{proof}
+
+\section{Comparison in inhomogeneous fields}
+For a vector $w>0$ write $\bar w=n^{-1}\sum_i w_i$ and $s=n^{-1}\sum_i\sqrt{w_i}$. Fix $T,r,h$ and consider
+\begin{equation*}
+ U(t,w)=\frac{\bar w}2+\frac t4(1+r^2)-\phi_h(s^2+tr).
+\end{equation*}
+The map $s\mapsto\phi_h(s^2)$ is nondecreasing and convex on the positive half-line since $\phi'_h(u)=\frac12\E\tanh^2(h+\sqrt uG)$ and
+\begin{equation*}
+ \frac{\mathrm d^2}{\mathrm ds^2}\phi_h(s^2)=1-\E G^2\operatorname{sech}^2(h+sG)
+ =\E G^2\tanh^2(h+sG)\ge0 .
+\end{equation*}
+In particular Jensen's inequality gives $p(0,w)\le U(0,w)$.
+
+
+Fix $0<\epsilon<1/2$. Choose a deterministic maximizer of
+\begin{equation}\label{eq:max}
+ p(t,w)-B(t,w),\qquad
+ B(t,w)=U(t,w)+\epsilon n^{-1}\sum_i(w_i-\log w_i)+2\epsilon t
+\end{equation}
+over $0\le t\le T$, $w_i>0$. It exists and at this maximizer $\bar w\le C_\epsilon$ uniformly in $n$. Indeed $p(t,w)\le\log2+|h|+T/4+\sqrt{\bar w}$ by Jensen over the bonds, whereas $U=(\bar w-s^2)/2+t(1-r)^2/4+\ell_h(s^2+tr)\ge0$. The penalty is at least $\epsilon(\bar w-\log\bar w)$. Compare with the value at $t=0,w=\one$ and use the divergence of the penalty as a coordinate tends to zero for fixed $n$. Constants below may depend on $h,r,T$.
+
+Write $R=2\phi'_h(s^2+tr)\in[0,1]$, with $s,t,w$ evaluated at this maximizer. By \eqref{eq:der} and the spatial first order conditions,
+\begin{equation}\label{eq:contact}
+ p_i=R\frac{s}{\sqrt{w_i}}+2\epsilon(1/w_i-1) .
+\end{equation}
+Thus $\min_i w_i\ge 2\epsilon/(1+2\epsilon)$ since $p_i\le1$. By Jensen applied under the probability weights $s_{ij}/n$, whose two marginals are uniform,
+\begin{equation*}
+ \frac1n\sum_{i,j}s_{ij}(p_i+2\epsilon)(p_j+2\epsilon)
+ \ge\frac{R^2 s^2}{n}\sum_{i,j}\frac{s_{ij}}{\sqrt{w_iw_j}}\ge R^2 .
+\end{equation*}
+The last inequality uses convexity of $(a,b)\mapsto 1/(ab)$ for $a,b>0$ at $a=\sqrt{w_i}, b=\sqrt{w_j}$. It follows that $n^{-1}\sum_{i,j}s_{ij}p_i p_j\ge R^2-4\epsilon-4\epsilon^2$.
+
+\begin{lemma}\label{lem:concen}
+At these deterministic maximizers, for each fixed $\epsilon>0$,
+\begin{equation}\label{eq:smoothed}
+ \E\sup_{y\in[-1,1]^n}\frac1n|z^\top S y|\longrightarrow0
+ \quad\text{and}\quad
+ \frac1n\E|z^\top S z|\longrightarrow0.
+\end{equation}
+\end{lemma}
+\begin{proof}
+Take fixed $0<\delta<\epsilon/4$. For $d=Sy$ with $\|y\|_\infty\le1$, $w'=w+\delta d$ has coordinates at least $\epsilon/2$. The maximum property, Taylor's theorem and \eqref{eq:der} give
+\begin{equation}\label{eq:det}
+ p(t,w')-p(t,w)\le B(t,w')-B(t,w)
+ \le \frac{\delta}{2n}\sum_i(1-p_i)d_i+C_\epsilon\delta^2 .
+\end{equation}
+Indeed along this line $\|d\|_\infty\le1$, the first two derivatives of $s$ are bounded by constants depending only on $\epsilon$, and $s^2\le C_\epsilon+1$. The heat equation bounds the first two derivatives of $\phi_h$, since the relevant derivatives of $\log(2\cosh)$ are bounded.
+
+
+By convexity of the sample log partition function in the field amplitudes, or Jensen using its original Gibbs measure,
+\begin{equation}\label{eq:ran}
+ \widehat p(t,w')-\widehat p(t,w)\ge
+ \frac\delta{2n}\sum_i\chi_i d_i-C_\epsilon\delta^2\frac1n\sum_i |g_i| .
+\end{equation}
+This uses only the scalar second derivative bound for the square root. To compare \eqref{eq:det} and \eqref{eq:ran} uniformly, observe that
+\begin{equation}\label{eq:uniform}
+ \E\sup_{d\in S[-1,1]^n}
+ |\widehat p(t,w+\delta d)-p(t,w+\delta d)|\longrightarrow0 .
+\end{equation}
+For every fixed $\gamma>0$, $S[-1,1]^n$ admits a $\gamma$-net in normalized Euclidean norm of cardinality $\exp(o(n))$. Retain the singular values of $S$ exceeding $\gamma/4$. There are at most $16\tr S^2/\gamma^2=o(n)$ of them. Their image lies in the unit ball for the normalized norm, since $\|S\|_{2\to2}\le1$. A volumetric net of radius $\gamma/4$ in this subspace suffices after accounting for the discarded directions and moving the centers into the set. At each fixed net point the sample pressure is Gaussian Lipschitz with squared constant at most $(T/2+C_\epsilon+1)/n$, by the gradient of the exponent divided by $n$. Gaussian concentration implies convergence to zero of the expected maximum of the absolute fluctuations over the net. For any two directions $d,d'$ the sample pressure difference is at most $C_\epsilon\delta\pn{g}\pn{d-d'}$ by Cauchy--Schwarz. This also controls the means after expectation. Letting $\gamma\downarrow0$ proves \eqref{eq:uniform}.
+
+Combining \eqref{eq:det}--\eqref{eq:uniform} and using symmetry of the direction set bounds the upper limit of the first quantity in \eqref{eq:smoothed} by $C_\epsilon\delta$. Let $\delta\downarrow0$. For the second quantity truncate $z$ in the right factor to $[-M,M]$, for fixed $M$. The retained term tends to zero by the first assertion. The discarded term is bounded by
+\begin{equation*}
+ (\E\pn{z}^2)^{1/2} \left(\frac1n\sum_i\E z_i^2\one_{\{|z_i|>M\}}\right)^{1/2},
+\end{equation*}
+by the operator norm bound. This vanishes uniformly as $M\to\infty$, since $|z_i|\le 1+C_\epsilon |g_i|$.
+\end{proof}
+
+
+\begin{proof}[Proof of Theorem~\ref{thm:upper}]
+Since $|x_i|\le1$, Lemmas~\ref{lem:link} and \ref{lem:concen} yield at the maximizers
+\begin{equation*}
+ L\ge R^2-4\epsilon-4\epsilon^2+\frac3n\sum_{i,j}s_{ij}\E C_{ij}^2-o(1).
+\end{equation*}
+If $t>0$, the left time derivative of $p-B$ at the maximizer must be nonnegative. However \eqref{eq:der} gives
+\begin{equation*}
+ \partial_t p\le\frac{1-R^2}4+\epsilon+\epsilon^2+o(1),
+ \qquad
+ \partial_t B=\frac{1-R^2+(r-R)^2}4+2\epsilon.
+\end{equation*}
+This is impossible for all sufficiently large $n$ at fixed $\epsilon$. The maximum therefore occurs at $t=0$ and is nonpositive by the initial comparison. At $t=T$, $w=v\one$ with $v>0$ this gives
+\begin{equation*}
+ p(T,v\one)\le \ell_h(v+Tr)+T(1-r)^2/4+\epsilon(v-\log v+2T).
+\end{equation*}
+Take the upper limit in $n$, then $\epsilon\downarrow0$. Letting $v\downarrow0$ proves the result also at $v=0$ by \eqref{eq:der}.
+
+Finally if $S\one\le\one$, form $M$ disjoint copies, and for each $i$ join all distinct copies of $i$ with variance $(1-\sum_j s_{ij})/(M-1)$. The enlarged matrix is stochastic with normalized trace of the square at most $n^{-1}\tr S^2+1/(M-1)$. The expected pressure of the disjoint copies equals the original pressure, and adding independent Gaussian bonds can only increase it by convexity. Taking $M\to\infty$ along the sequence proves the result.
+\end{proof}
+
+\section{Equality and connected correlations}\label{sec:equality}
+
+\begin{theorem}\label{thm:equality}
+Assume $n^{-1}\tr S^2\to0$, $\eta=n^{-1}\sum_i(1-\sum_j s_{ij})\to0$ and $T,v>0$. If equality in Theorem~\ref{thm:upper} holds as a limit for a fixed $h$ and trial $r$, then
+\begin{equation*}
+ r=\E\tanh^2(h+\sqrt{v+Tr}\,G),\qquad
+ \frac1n\sum_i|p_i-r|\longrightarrow0
+ \quad\text{and}\quad
+ \frac1n\E\sum_i|(Sz)_i|\longrightarrow0.
+\end{equation*}
+Moreover at $t=T,w=v\one$,
+\begin{equation*}
+ L\longrightarrow r^2
+ \quad\text{and}\quad
+ V_S=\frac1n\sum_{i,j}s_{ij}\E C_{ij}^2\longrightarrow0 .
+\end{equation*}
+\end{theorem}
+\begin{proof}
+The bound for every other trial forces $r$ to minimize the scalar upper bound. Its derivative is $T(r-\E\tanh^2(h+\sqrt{v+Tr}\,G))/2$, negative at zero and positive at one. This proves the fixed point identity. The pressure is convex in $\sqrt t$, as the exponent is affine in this parameter. At $T$ the limit agrees with the smooth trial bound, which also bounds the upper limits at neighboring strengths. Squeezing the derivative between secant slopes in $\sqrt t$ shows
+\begin{equation*}
+ \frac{1-\eta-L}4=\partial_t p(T,v\one)\longrightarrow
+ r\ell'_h(v+Tr)+\frac{(1-r)^2}4=\frac{1-r^2}4 .
+\end{equation*}
+
+The preceding comparison in fact gives $p(T,w')\le U(T,w')+o(1)$ uniformly for $w'\in[v/2,3v/2]^n$. Indeed before taking $\epsilon\downarrow0$ the upper error is bounded by $C_{v,T}\epsilon$ on the entire cube. The same statement for substochastic matrices follows by repeating these field vectors in the completion argument, which preserves both $\bar w'$ and the average square root. For $0<\delta<v/2$, $\|d\|_\infty\le1$, we obtain
+\begin{equation*}
+ p(T,v\one+\delta d)-p(T,v\one)
+ \le\frac{\delta}{2n}\sum_i(1-r)d_i+C_{T,v}\delta^2+o(1)
+\end{equation*}
+uniformly in $d$, by Taylor expansion at the homogeneous vector. For deterministic $d$ take the expectation in \eqref{eq:ran} and compare with this bound. Choosing $d_i$ to be the sign of $r-p_i$ yields $n^{-1}\sum_i|p_i-r|\to0$ upon sending first $n\to\infty$ and then $\delta\downarrow0$.
+
+For $d=Sy$ use \eqref{eq:uniform}, whose proof needs only the trace condition, substochasticity and the lower and upper bounds on the variances. Comparing the last deterministic bound with \eqref{eq:ran} now gives
+\begin{equation*}
+ \E\sup_{y\in[-1,1]^n}n^{-1}|(\chi-(1-r)\one)^\top Sy|\longrightarrow0 .
+\end{equation*}
+The first limit in \eqref{eq:smoothed} follows by the convergence of $p_i$ just proved, and the second by the same truncation. The first supremum there is precisely $n^{-1}\sum_i|(Sz)_i|$. Identity~\eqref{eq:link} uses only symmetry and zero diagonal. Since $n^{-1}\sum_{i,j}s_{ij}p_i p_j\to r^2$ by the row sum bound and $\eta\to0$, it gives $3V_S=L-r^2+o(1)\to0$.
+\end{proof}
+
+\paragraph{Scope.}
+The theorem supplies the upper bound at every temperature. Its equality with the limiting pressure requires a separate lower bound. In particular, for $h=0$, $v>0$, near-unit mean row sum and the replica symmetric region including equality on the de Almeida--Thouless line, it can replace the preprint upper bound in \cite[Corollary~9.2]{pressure}. For a nontrivial Parisi measure this single-parameter comparison does not give the full Parisi upper bound.
+
+\begin{thebibliography}{9}
+\bibitem{AL}
+P.~M.~Aronow and P.~Lopatto,
+\emph{The Parisi Formula for the Edwards--Anderson Model in the High-Dimensional Limit},
+\href{https://hexagonmath.org/pdf/2610.00155v1}{Hexagon 2610.00155v1} (2026).
+\bibitem{pressure} EA project, \emph{A criterion for the Sherrington--Kirkpatrick pressure and a bound for estimating the magnetization}, companion note.
+\end{thebibliography}
+\end{document}

@@ -1,0 +1,309 @@
+\documentclass[11pt]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,microtype}
+\usepackage[margin=1.03in]{geometry}
+\usepackage[colorlinks=true,allcolors=blue]{hyperref}
+\newcommand{\E}{\mathbb E}
+\newcommand{\PP}{\mathbb P}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\R}{\mathbb R}
+\newcommand{\dd}{\,\mathrm d}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{proposition}[theorem]{Proposition}
+\numberwithin{equation}{section}
+\setlength{\emergencystretch}{1em}
+\title{Transfer matrices with few admissible rows\\in the planar Gaussian spin glass}
+\author{}
+\date{}
+\begin{document}
+\maketitle
+\vspace{-2em}
+\begin{abstract}
+We relate the number of possible rows in a zero-temperature transfer matrix to the conditional entropy of stationary ground states along a line. Zero entropy per site is equivalent to sublinear expected logarithms of the row counts, even for locally approximate ground states. We use this to compress the row lists for two copies coupled by a weak overlap field. A separate consequence is an exponential bound for the probability that \emph{some} pair of boundary conditions gives a macroscopic site overlap when the correlation deficit is at least a fixed positive multiple of the inverse square root of the side. We verify the entropy hypothesis by reconstructing the finite-support argument in the project records. A finite criterion for the overlap bound is independent of the stationary assertion. In the possible three-state case we derive a hierarchy of exact star--triangle reductions for the discrepancy graph.
+\end{abstract}
+
+\section{Two different questions about a square}
+Write $[r]=\{1,\ldots,r\}$ and let $D$ be a nearest-neighbor rectangle in $\Z^2$. Maximize the score
+\[
+ F_J(\sigma)=\sum_{e=xy\in E(D)}J_e\sigma_e,\qquad
+ \sigma_e=\sigma_x\sigma_y,\quad \sigma_x\in\{-1,1\},
+\]
+where the $J_e$ are independent standard normals. We use natural logarithms. For two copies let $K=(1-p)J+\sqrt{2p-p^2}Z$, where $0\le p\le1$ and $Z$ is an independent copy of $J$. In a square $W=[r]^2$ put $Q=r^{-2}\sum_{x\in W}\sigma_x\tau_x$. With free boundary conditions, $W$ can be part or all of a larger free square. The normalized response is $(\E Q^2-r^{-2})/(1-r^{-2})$. Its half-level deficit is denoted by $p_{1/2}$.
+
+One can ask instead for the maximum $|Q|$ over all pairs of ground states in $W$ with \emph{arbitrary} spins pinned on the inner vertex boundary of $W$. Denote this variable by $Q_{\max}$. This includes restrictions of all ambient ground states, since one can pin their boundary values. Even the two pinning choices may depend on both entire disorders. The ordinary bound from gauge parity for the free model has scale $1/r$ \cite{chat,record}. It does not control this maximum. We obtain
+\[
+ \PP\{Q_{\max}\ge a\}\le C_{a,\lambda}e^{-c_{a,\lambda}r},
+ \qquad p\sqrt r\ge\lambda>0,\quad 0<a<1,
+ \tag{1.1}\label{eq:intro}
+\]
+under the entropy hypothesis below. This removes the divergence requirement in the all-trace statement J23 of \cite{record}, without assuming that two states in the same disorder have vanishing bond discrepancy. It gives no sharper bound on the ordinary half-level. The transfer result below applies to the ordinary half-level itself.
+
+Pfaffian elimination and recursive separators have long been used to compute two-dimensional one-copy Ising observables \cite{thomas,tm}. Here the object of study is the set of \emph{possible winning labels} on a separator. The second copy and an overlap field can be included without any planar solvability of the resulting interaction graph.
+
+\section{An equivalence for separator counts}
+A stationary ground-state law is a translation-invariant joint law of iid Gaussian bonds on $\Z^2$ and spins satisfying
+\[
+ \sum_{e\in\partial A}J_e\sigma_e\ge0
+\]
+for every finite set of sites $A$, with $\partial A$ its edge boundary. Let $H$ denote Shannon entropy. The stationary hypothesis is
+\begin{equation}\label{eq:S}
+ \lim_{k\to\infty}\frac1k H(\sigma_{[k]\times\{0\}}\mid J)=0
+ \quad\text{under every stationary ground-state law.}
+ \tag{S}
+\end{equation}
+The conditioning uses the entire disorder. The same assertion in the other direction follows by rotation. Replacing spins by consecutive bond products changes the entropy by at most $\log 2$. The planar note \cite{record}, entries J27 and J33--J34, describes a common conditional law on at most three bond configurations for every such stationary law. This gives the stronger bound $\log 6$ for each $k$. Appendix~\ref{app:stationary} supplies a proof using the classical single-wall theorem for periodic metastates. No single-state claim is needed.
+
+For $m\ge2$ use $D=[m]\times[-u,v]$ with integer $0\le u,v\le m$ and $\max(u,v)=m$. Pin both vertical sides. Pin a horizontal side if its distance from row zero is $m$, leaving any closer horizontal side free. Pins will be allowed to take all assignments. For $s\ge0$ let $\mathcal T_{m,u,v}(J,s)$ consist of the row-zero words extendible to a spin configuration on $D$ such that
+\begin{equation}\label{eq:soft}
+ \sum_{e\in\partial_D A}J_e\sigma_e
+       \ge -s(1+|A|+|\partial_D A|)
+ \quad\text{for every $A$ avoiding the pins.}
+\end{equation}
+Here $\partial_D A$ uses only bonds of $D$. Put
+\[
+ b_m(s)=m^{-1}\max_{u,v}\E\log |\mathcal T_{m,u,v}(J,s)|.
+\]
+These are finite-dimensional quantities. At $s=0$ each word comes from a maximizer for some pinned boundary. At $s>0$ we deliberately allow extra words.
+
+\begin{theorem}\label{th:equiv}
+Condition \eqref{eq:S} is equivalent to
+\[
+ b_m(s)\longrightarrow0\quad (m\to\infty,\ s\to0).
+\]
+In fact it suffices to know this convergence at $s=0$ with $u=v=m$.
+\end{theorem}
+\begin{proof}
+For the easy direction restrict an infinite ground state to the rectangle with all sides pinned to its actual values. Given the whole disorder its row entropy is bounded by the expected logarithm of the corresponding list size.
+
+Conversely, suppose the convergence fails along some sequence. Conditional on $J$, sample a row uniformly from the list and choose an extension satisfying \eqref{eq:soft} by a deterministic tie rule. Write $H_i$ for the entropy of row $i$ given $J$. Thus $H_0\ge\eps m$ along the sequence for some $\eps>0$. We first establish how this entropy passes to nearby rows.
+
+Fix $M$. On a side with distance from row zero at least $M$, select any bracketing row at distance $1,\ldots,M$. If a side is closer than $M$, keep the entire part of the rectangle up to that free side, without selecting a bracketing row there. Write $I$ for the one or two selected row indices. We claim that
+\begin{equation}\label{eq:bracket}
+ H_0\le \sum_{i\in I}H_i+o(m)
+\end{equation}
+for each fixed $M$, uniformly in the choices.
+
+Reveal the selected rows. In the resulting band reveal also columns $1,m$ and intervening columns with spacing $n$ (the last spacing may be smaller). This costs at most $(2M+1)(m/n+2)\log 2$ additional entropy. With all these values fixed the remaining rectangles are separate optimization problems. At fixed $M,n$, for every possible assignment of revealed spins, each problem with its induced pins has almost surely a unique maximizer. Indeed any two distinct assignments give a nonzero Gaussian score difference, since each block is connected and has a pinned column. A nonmaximizing assignment satisfying \eqref{eq:soft} differs in score from a maximizer by at most $C_{M,n}s$, by flipping their difference set. For a given block the probability of any such small score difference, over all possible pin assignments and all distinct competing assignments, is at most $C'_{M,n}s$ by the Gaussian density bound and a finite union. The event is a function of the original disorder alone. Hence no conditioning on the adaptively revealed spins is required. The expected entropy needed for the remaining row-zero sites is at most $C'_{M,n}s\,m\log 2$, by revealing those in the exceptional blocks in full. First let $m\to\infty$ and $s\to0$, then $n\to\infty$. This proves \eqref{eq:bracket}.
+
+By a diagonal choice take $M\to\infty$ slowly with $M=o(m)$ and the error in \eqref{eq:bracket} at most $\eps m/3$. Averaging over bracketing choices, on at least one side the $M$ successive rows have mean entropy at least $\eps m/3$. Root uniformly in the corresponding $m$ by $M$ slab and extract a weak local limit. One may extend outside $D$ with fresh disorder and arbitrary spins. The slab is a F{\o}lner sequence. Its limit is stationary with iid disorder, and the fraction of roots within fixed distance of the pins or the outer boundary vanishes. The closed inequalities \eqref{eq:soft} for every fixed finite flip give a ground-state law.
+
+To see that this limit violates \eqref{eq:S}, fix $k$. The sum over all length-$k$ subwords of a row of their entropies given $J$ is at least $kH_i-2k^2\log 2$. This follows by tiling in each of $k$ offsets and charging incomplete ends in full. At the uniform root, condition only on a finite quantization of the couplings in a fixed neighborhood. Forgetting the root location and the other couplings can only increase the conditional entropy. The limiting entropy of the length-$k$ word under this finite conditioning is at least $k\eps/3$, since bin boundaries have Gaussian probability zero. Take an increasing sequence of finite partitions and neighborhoods generating the full disorder. Conditional probability martingale convergence gives the same lower bound given all couplings, a contradiction.
+\end{proof}
+
+\section{Two copies and a weak overlap field}
+On a free square of side $r$ consider the joint score
+\begin{equation}\label{eq:pair}
+ F_J(\sigma)+F_K(\tau)+\sum_{x\in W}h_x\sigma_x\tau_x ,
+\end{equation}
+where the fields may be chosen after seeing both disorders. We may replace either bond array by an arbitrary array within distance $s$ in maximum norm and allow a total deficit at most $s$ from the optimal score. For $|h_x|\le s$ a flip in one replica shows that each row segment in an admissible rectangle obeys \eqref{eq:soft} at its original disorder. In applying this observation, any unpinned side must be a genuine free edge.
+
+\begin{theorem}\label{th:transfer}
+Assume \eqref{eq:S}. Given $\eta>0$ there exist fixed $m,s>0$ such that except with probability $C_\eta e^{-c_\eta r}$ all rows simultaneously have lists of at most $\exp(\eta r)$ spin words per copy containing the rows of every such near-maximizer of \eqref{eq:pair}. Each list uses only its own unperturbed array within $m$ rows. The bound is uniform in $p$. Furthermore, one can use lists based solely on $J$ for \emph{both} copies, simultaneously for $0\le p\le p_\eta$ on a common Gaussian interpolation, for some $p_\eta>0$.
+\end{theorem}
+\begin{proof}
+Partition a row into disjoint length-$m$ segments and a remainder of length less than $m$. On each segment use the local list with height truncated only at a physical free side, taking $r>2m$. Allow all remainder words. The logarithms of the list sizes on the full segments are independent, between zero and $m\log 2$ and of means at most $m b_m(s)$. Choose $m$ large and $s$ small so $b_m(2s)<\eta/8$. Hoeffding's inequality and a union bound over the $r$ rows and two copies prove the first assertion, with room to spare.
+
+For the common lists use tolerance $2s$. On up to a fraction $\alpha$ of full segments allow every word, taking the union over all choices of these segments. For $\alpha<1/2$ this costs at most $\alpha r\log 2+(r/m)H_2(\alpha)$ in added log size, where $H_2$ is binary entropy. Choose $\alpha$ small. A block requires this allowance only if some internal bond has $p_\eta |J_e|+\sqrt{2p_\eta}|Z_e|>s$. At fixed $m,s$ the probability of this event can be made less than $\alpha/2$. Again use independence along a row and Hoeffding's inequality. Even with the extra perturbation of $K$, all remaining blocks satisfy \eqref{eq:soft} relative to $J$ at tolerance $2s$.
+\end{proof}
+
+For row words $a,b$ in the two lists let $U_i(a,b)$ be the sum of horizontal and field scores on row $i$ and $V_i(c,d;a,b)$ the vertical score from the preceding row. The exact maximum is obtained on the stated event from
+\[
+ D_i(a,b)=U_i(a,b)+\max_{c,d}\{D_{i-1}(c,d)+V_i(c,d;a,b)\},\qquad
+ D_1=U_1,
+\]
+with the maximum restricted to the previous lists. Concatenation can admit extra paths, all of which are actual spin pairs, and keeps every optimizer. With fixed $m$ the preliminary enumeration costs $O_m(r^2)$ operations. The row updates cost at most $O(r^2 e^{4\eta r})$ operations on the event. This is an arbitrarily small exponential rate as the permitted field tends to zero. Constants can be large. A general polynomial one-copy planar algorithm already exists, so the coupled statement is the relevant application.
+
+For $h_x=h$, the right derivative of the maximum at $h=0$ is $r^2|Q|$ by almost sure uniqueness modulo signs at any fixed $p$. One can compute this with lexicographic score and slope updates. For a central window in a much larger box the same construction on individual row segments or an inset perimeter remains valid using pinned artificial sides. It retains all ambient winners. Their exterior score function still has to be supplied. In particular the $J$-only list captures daughter rows at the actual free-square half-level, since $p_{1/2}=O(1/r)$, but it does not specify the probabilities of the surviving labels.
+
+\begin{corollary}\label{cor:communication}
+Let $W$ be any side-$r$ window in a larger free box and $W'$ its concentric square of side $\lfloor r/2\rfloor$, rounded in either direction if necessary for placement. Denote by $J_W,K_W$ the internal bond arrays of $W$ and by $\tau$ the ambient optimizer at $K$. Along every sequence $p\to0$, there are deterministic rims $S_r$ in $W$, enclosing $W'$, for which
+\[
+ H(\tau_{S_r}\mid J_W)=o(r),\qquad
+ H(\tau_{W'}\mid J_W,K_W)=o(r).
+\]
+This includes $p=p_{1/2}(W)$. The second bound alone holds for every $p$, even conditioning only on $K_W$.
+\end{corollary}
+\begin{proof}
+For fixed $\eta$ take an inner rim of $W$ at distance $2m$ from its boundary. Apply the common-list proof to each side using local rectangles with all sides pinned. The four lists are computable from $J_W$. Their concatenation has log size at most $4\eta r$ except on an exponentially unlikely event, and it contains the actual trace except on another such event. Always truncate a list violating the size bound. Communicate a failure flag and then either the index in the list or the whole rim word on failure. The entropy cost in nats is at most $\log 2+4\eta r+O_\eta(r e^{-c_\eta r})$. Let $\eta$ decrease slowly. Given the rim word and $K_W$, the interior optimizer is unique almost surely. The second assertion follows by conditioning, or directly by using the one-copy lists based on $K_W$. The argument allows any choice of the global sign.
+\end{proof}
+
+\section{A finite bound for adaptive boundary conditions}
+We give the two estimates separately. In particular, a bound on $b_m(0)$ at even one scale can be inserted without assuming \eqref{eq:S}.
+
+\begin{lemma}\label{lem:moment}
+Fix $0<a<1$. In the square $W$ reveal both arrays on edges in a deterministic outer band of thickness at most $a r/100$ (including edges incident to that band). In the remaining core the bond pairs are still independent across edges and have correlation $1-p$. In each copy prescribe, using only the revealed data, a fixed spin trace on a square rim in the band. Maximize inside that rim with the prescribed spins. Let $B$ be the concentric square obtained from $W$ by trimming $\lfloor ar/16\rfloor$ layers. For all sufficiently large $r$, almost surely over the revealed data,
+\begin{equation}\label{eq:moment}
+ \PP\left(\left. \left||B|^{-1}\sum_{x\in B}\sigma_x\tau_x\right|
+                   \ge a/2 \ \right|\ \text{revealed data}\right)
+       \le C_a e^{-c_a(pr)^2}.
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+For a fixed even sample $x_1,\ldots,x_{2k}$ from $B$, expand each product of sampled spins in the normalized Hermite basis on the unrevealed bonds. For every vertex with all incident edges unrevealed in both optimization domains, flipping the signs of those edges flips the corresponding optimizing spin and preserves the others. Almost sure uniqueness holds simultaneously for all given traces, by the finite Gaussian comparison before conditioning. Thus in every nonzero Hermite coefficient the edges of odd multiplicity have odd boundary at exactly the odd sampled vertices among these interior vertices. Boundary parity elsewhere is unrestricted. Every contributing degree is at least the minimum number $D$ of edges realizing this parity constraint, even allowing paths to stop on the first unconstrained vertex. The two functions may be different. The bivariate Gaussian Hermite identity and Cauchy--Schwarz bound the absolute conditional expectation of their product by $(1-p)^D\le e^{-pD}$.
+
+Now sample the $2k$ vertices independently and uniformly in $B$. Set $R=b r/\sqrt{k}$ with $b>0$ small depending on $a$, and take $1\le k\le b^2r^2$ so $R\ge1$. A draw within distance $R$ of any earlier draw has conditional probability at most $C b^2$. Hence the chance of at least $k/2$ such draws is bounded by $2^{2k}(Cb^2)^{k/2}$. Otherwise any family of disjoint pairs of sample indices at distance less than $R$ has fewer than $k/2$ pairs. Indeed the later index of each pair counts as such a draw. In any parity realization decompose the edges into paths pairing the odd vertices or taking them to unconstrained vertices, and discard cycles and paths between unconstrained vertices. Match repeated samples at the same point first by zero-length paths. Thus at least $k$ sample endpoints are carried by paths of length at least $R$, since the unconstrained vertices are farther than $R$ when $b$ is sufficiently small. Each path has at most two sample endpoints, giving $D\ge kR/2$.
+
+Consequently the conditional $2k$-th moment of the normalized sum in \eqref{eq:moment} is bounded by
+\[
+ (4\sqrt{C}b)^k+\exp(-bpr\sqrt k/2).
+\]
+Choose $b$ so that the base of the first term is below $(a/2)^2 e^{-2}$ and then take $k=\lfloor c(pr)^2\rfloor$ with $c>0$ sufficiently small. The second term is at most $((a/2)^2e^{-2})^k$ as well. Markov's inequality proves the claim, increasing $C_a$ for bounded $pr$.
+\end{proof}
+
+\begin{theorem}\label{th:finite}
+There are absolute constants $c,C>0$ and constants $c_a,C_a>0$ such that for $2\le m\le ar/500$ and $\gamma>0$,
+\begin{equation}\label{eq:finite}
+ \PP\{Q_{\max}\ge a\}
+ \le 8e^{-c\gamma^2 r/m}
+   + C_a\exp\left(8r(b_m(0)+\gamma)+Cm-c_a (pr)^2\right).
+\end{equation}
+\end{theorem}
+
+\begin{proof}
+Take the rim obtained by trimming $2m$ layers from $W$. Reveal the outermost $3m+1$ layers and their incident edges. Along each of the four sides of the rim partition into disjoint length-$m$ pieces and a remainder. In each copy the actual words must belong to the corresponding lists with $u=v=m$ at $s=0$, since any strictly interior improving flip in a local rectangle improves the global score with its original boundary pinned. Thus every list is determined by the revealed data. For each side its log size is bounded by a sum of independent variables in $[0,m\log 2]$ with means at most $m b_m(0)$, plus $m\log 2$ for the remainder. By rotation the same estimate holds for vertical sides. Except on an event of probability $8e^{-c\gamma^2r/m}$ there are at most $\exp(8r(b_m(0)+\gamma)+8m\log 2)$ pairs of candidate rim assignments. No independence across sides or between copies is required.
+
+For a fixed pair of assignments, almost surely the interior is determined by the conditional maximization. All pairs under consideration use the same revealed band. Since $|W\setminus B|\le ar^2/4$, an original absolute overlap of at least $a$ implies the event in Lemma~\ref{lem:moment} on $B$. Apply that lemma conditionally and sum over candidate pairs.
+\end{proof}
+
+\begin{corollary}
+Under \eqref{eq:S}, \eqref{eq:intro} holds. There is also a deterministic sequence $\lambda_r\downarrow0$ such that $\sup_{p\ge\lambda_r/\sqrt r}\E Q_{\max}\to0$.
+\end{corollary}
+\begin{proof}
+For fixed $a,\lambda>0$ choose $\gamma$ small and $m$ large but fixed until $8(b_m(0)+\gamma)<c_a\lambda^2/2$. The first assertion follows from \eqref{eq:finite}. Diagonalize over $a=\lambda=1/j$, $j\ge2$, using $0\le Q_{\max}\le1$.
+\end{proof}
+
+The point of the inset rim is that no list was selected with the aid of the random core. A union bound over short lists computed from the full core would have no such justification. The finite estimate also shows its limitation. At $p$ of order $1/r$ the favorable term in the exponent is bounded. Sublinear trace entropy alone cannot make this union bound useful there.
+
+\appendix
+\section{Verification of the stationary input}\label{app:stationary}
+For completeness we give our reconstruction of the argument behind entries J27 and J33--J34 of \cite{record}. We use two classical inputs, the Edmonds--Johnson description of the $T$-join dominant \cite{ej} and the Newman--Stein single-wall theorem \cite[Theorem 1]{ns}. The latter concerns two independent samples conditional on disorder from periodic metastates. We first check this hypothesis. The more recent claim about uniqueness of a ground-state pair is unnecessary.
+
+\begin{theorem}\label{th:support}
+Every stationary joint law of iid standard normal couplings and a ground-state bond field has the same conditional kernel given the disorder. This kernel is almost surely supported on at most three bond configurations. In particular \eqref{eq:S} holds.
+\end{theorem}
+
+\subsection{The common kernel}
+Lift bond configurations to spins by a fair global sign, preserving stationarity. In $D=[l]^2$ write $X_e=J_e\sigma_e$ and let $C$ be the cone where all sums over cuts of sets avoiding the boundary are nonnegative. For iid Gaussian edge weights the probability of $C$ is $2^{-(l-2)^2}$. Indeed the optimizer with plus boundary is unique and uniform on interior words by the gauge action. Use as reference law the product of a standard Gaussian conditioned on $C$ and independent uniform spins on $D$. The density of $(X,\sigma)$ relative to this law is at most $2^{l^2-(l-2)^2}$. For each specified spin word, undoing its gauge gives a measure bounded by standard Gaussian measure, supported on $C$.
+
+Let $f$ be a bounded cylinder test of $(X,\sigma)$, Lipschitz in its real arguments uniformly in the spins. Average its translates over all placements in $D$. Under the reference law, conditional on $X$, this average has deviations of fixed size with probability at most $C_f e^{-c_f l^2}$ by bounded differences. Here constants also depend on the chosen deviation. Its spin average is $O_f(1/l)$-Lipschitz in $X$ by bounded overlap. A standard Gaussian restricted to a convex set has the same order of concentration. Indeed for an $L$-Lipschitz $g$, apply Pr\'ekopa--Leindler at the midpoint to the restricted density multiplied by $e^{tg}$ and $e^{-tg}$. The midpoint gain $|x-y|^2/8$ in the exponent of the Gaussian absorbs $|t|L|x-y|/2$ at cost $t^2L^2/2$. Consequently $\E e^{t(g-\E g)}\le e^{t^2L^2}$ by Jensen. The density comparison therefore gives concentration at the same reference mean under every stationary ground-state law. Stationarity identifies the expectation of the average with the single-test expectation, so these laws coincide on $(X,\sigma)$ and hence on $(J,\sigma)$. Choose a deterministic sequence admitting a periodic empirical metastate as in \cite[Section 2.1, equation (2)]{ns}. Integrating its cylinder probabilities against bounded local functions of the disorder gives the Ces\`aro joint limit by bounded convergence. The joint law is stationary by torus translation invariance and is a ground-state law by passage of every finite-flip inequality. Its conditional kernel is therefore the common kernel above. Use this same periodic metastate for both independent draws in the single-wall theorem.
+
+Take four conditionally independent samples from this kernel. By \cite[Theorem 1]{ns}, almost surely each pairwise discrepancy on the dual lattice is empty or connected, in fact a single doubly infinite wall. This is the only wall property used below.
+
+\subsection{A stationary family of finite odd sets}
+On the dual lattice a vertex is in $T$ when its plaquette has negative sign product. A bond is unsatisfied if $J_e\sigma_e<0$. Identify it with its dual edge and put $w_e=|J_e|$. For each sample the set $U$ of unsatisfied edges has odd degree precisely on $T$. In a finite free square, add the exterior face as a dual vertex and include it in $T$ if required by parity. The possible unsatisfied sets are exactly the $T$-joins, because plaquette parity suffices to integrate bond signs to spins. Thus minimizing unsatisfied weight is the minimum weight $T$-join problem.
+
+By \cite{ej} and linear programming duality its value equals
+\[
+ \max\left\{\sum_A y_A:\quad y_A\ge0,\quad
+ \sum_{A:e\in\partial A}y_A\le w_e\right\}.
+\]
+The index sets $A$ contain an odd number of vertices of $T$ and exclude the exterior vertex. One can choose a measurable optimizer with positive sets connected and laminar, meaning nested or disjoint. Among optimizers minimize $\sum |A| y_A$ and then maximize $\sum |A|^2 y_A$, resolving remaining ties lexicographically. A disconnected set could be replaced by an odd component. For two crossing sets with odd intersection, shift their smaller weight from both to the intersection and union. The edge loads cannot increase and the secondary objective improves. For even intersection use the two set differences, decreasing the first objective.
+
+Root uniformly at an internal plaquette and take a joint subsequential local limit of the disorder and the weights on all finite dual sets, padding absent coordinates by zero and adding fresh couplings outside. This is stationary. Each fixed coordinate is bounded by an incident cut capacity and has uniformly bounded second moment. Laminarity, connectedness and parity pass to the limit, as do the load constraints by finite truncation. Write $\mathcal A$ for the family of positive sets. Its mean weight per vertex equals the limiting minimum unsatisfied weight per plaquette along the subsequence. To check this, allocate each $y_A$ uniformly among the vertices of $A$. The expected contribution of sets of diameter at least $M$ is $O(1/M)$, since each uses at least $cM$ boundary edges, counting exterior edges with multiplicity in the finite box. This follows by projection of a connected set on the coordinate axes. Total weighted cut length is bounded by total capacity. For smaller sets convergence follows from fixed-coordinate convergence and uniform integrability.
+
+Join these weights to the four states independently given the disorder. A stationary ground state's unsatisfied weight per vertex has the same mean as the limiting optimum. On any free square its excess over the optimum is bounded by the sum of the weights leaving the square, by replacing its interior spins up to and including the rim by a free optimizer. This costs $O(l)$ in expectation. On the other hand each odd set must have at least one unsatisfied edge leaving it. By stationarity one can allocate the weight $y_A$ once per unsatisfied crossing to those edges rather than to the vertices of $A$. Thus
+\[
+ \E\sum_{A\ni 0}\frac{y_A}{|A|}
+ \ \le\ \E\sum_{A\ni 0}\frac{y_A}{|A|}\,|U\cap\partial A|
+ \ \le\ \E\sum_{e\text{ out of }0}^{+} w_e\mathbf 1_{\{e\in U\}},
+\]
+where the right sum uses the two positive coordinate directions. The change of allocation is the mass-transport identity, obtained by summing translation invariance over the displacement for nonnegative transfers. Equality of the endpoints gives, simultaneously for the four states,
+\begin{equation}\label{eq:tight}
+ |U\cap\partial A|=1\quad(A\in\mathcal A),\qquad
+ w_e=\sum_{A:e\in\partial A}y_A\quad(e\in U).
+\end{equation}
+
+\subsection{A count after contraction}
+For $B\in\mathcal A$ call its single crossing edge in a sample its exit. The configuration inside $B$ is fixed by that exit. In fact two samples with the same exit have an internal difference with even degrees. A finite even dual edge set is a finite primal cut, so switching this difference is allowed in both ground states. It would have to cost zero, impossible for any nonempty such difference by genericity of the continuous weights.
+
+Inside a positive set $A$ contract each maximal proper positive subset $B$ to one vertex, retaining uncovered vertices as singletons. One can also do this at the top level using all maximal finite positive sets, omitting vertices lying in infinite increasing chains of positive sets. Consider intervertex edges used by at least one sample. Every finite subgraph of these edges has at most as many edges as vertices.
+
+Here are details that account for nesting. For a contracted $B$ let $h_B=\sum_{C\in\mathcal A:C\subseteq B}y_C$. If $e=xy$ between two contracted vertices $B,D$ is used by a sample with $x\in B$ and $y\in D$, write $g_B(x)$ for that sample's total unsatisfied weight strictly inside $B$. Then
+\[
+ g_B(x)=h_B-\sum_{C\in\mathcal A:C\subseteq B,\ x\in C}y_C.
+\]
+Indeed sets containing $x$ are crossed by $e$, while each other positive subset of $B$ is crossed once internally. Tightness in \eqref{eq:tight} gives the formula by summing over internal edges. Use $h=g=0$ for an uncovered singleton. No strict ancestor separates the two contracted vertices. It follows that
+\[
+ w_e+g_B(x)+g_D(y)=h_B+h_D .
+\]
+A finite system with more edges than vertices has a nonzero rational left null vector for its unsigned incidence matrix. Applying that vector to these equations would give a nontrivial rational relation among the $w_e$, since all the $g$ terms are sums on edges internal to the contracted sets. Almost surely there is no such relation, simultaneously for all finite choices. This proves the count.
+
+\subsection{Why four distinct samples are impossible}
+Declare two dual vertices equivalent when they coincide or some positive set contains both. Laminarity gives an equivalence relation. The finite classes are the top-level vertices above. An infinite class is exhausted by an increasing chain of positive sets. Each sample has at most one unsatisfied edge leaving such a class, since two would both leave some sufficiently large member of the chain. In fact there are none. Otherwise every vertex of this infinite class could send one unit of mass to the inner endpoint of its sole exiting edge, contradicting the stationary mass-transport identity.
+
+Call an edge variable when its membership in $U$ differs across the four samples. On the finite classes contract at top level and keep the variable edges between classes. Every nonisolated vertex has degree at least two by fixed parity. In fact each has degree two. To see this represent each class by its lexicographically first vertex. Count the edges whose two representatives lie in a large square. Their number is at most the number of nonisolated representatives there by the preceding finite count. Divide by area, average and pass to the limit. For clarity, first count only edges whose representatives are at distance at most $M$ from one another, using the full bound on the right. Taking the side to infinity and then $M$ to infinity gives mean degree at a representative, counted per lattice site, at most twice the density of nonisolated representatives. This proves the assertion. Along each degree-two component the unordered bipartition of sample indices according to edge membership is constant, by parity. Internal configurations of finite classes are fixed by their exits. Thus each component allows at most two restrictions of the four samples.
+
+All discrepancies are therefore partitioned among the top-level components and the infinite classes, with disjoint vertex sets even before contraction. A pair can differ on only one such part by the single-wall property. Comparing each sample to the first, all differences must occur on the same part, since differences on two different parts would give a disconnected discrepancy between two samples. If the four samples were distinct, this part would have to be an infinite class.
+
+In such a class call a positive set good if its four exits are distinct. A positive set containing witnesses to all six pairwise differences internally is good. Every ancestor of a good set is good, since identical exits would determine the same internal configuration. There must almost surely be two disjoint good sets in the class. Otherwise the good sets would form a chain with a least finite member, whose first vertex could receive a unit of mass from every vertex of the infinite class. Choose a least common positive ancestor $A$ of two disjoint good sets. It has at least two good children among the maximal proper positive subsets.
+
+Contract the children inside $A$ as above. Keep variable internal edges and the four exits of $A$ as half-edges. Every nonisolated vertex has degree at least two by parity. The sum of degree minus two over these vertices is at most four by the finite count, since there are four half-edges. Each good child contributes two. Thus there are exactly two good children and every other nonisolated vertex has degree two. Cut the two good vertices into four terminals each and regard the four external ends as terminals too. Each terminal is labeled by the unique sample using its edge. Following a chain through degree-two vertices preserves the unordered bipartition of the samples. Consequently the terminals are paired with identical labels, including chains consisting of just one edge. But every label occurs precisely three times, once at each good child and once at the parent. This contradiction excludes four distinct samples.
+
+Conditional independence now implies that almost surely the bond kernel is supported on at most three points. Otherwise four disjoint cylinder events of positive conditional probability would allow four distinct samples. This proves Theorem~\ref{th:support}.
+
+\section{A star--triangle test for the case of three states}\label{app:three}
+The same contraction argument gives a stronger restriction in the remaining three-state case. It is useful to keep the signs of the effective weights. The following test uses distributions with arbitrary boundary choices only through the stationary result above.
+
+Take three independent samples given $J$ as in Appendix~\ref{app:stationary}. In this appendix work on the event that they are distinct, if it has positive probability. Call an edge variable if its three unsatisfied-edge indicators are not all equal. Give it the label $i$ of the exceptional sample, and weight
+\[
+ c_e=\begin{cases}
+  |J_e| &\text{if one sample leaves the edge unsatisfied},\\
+ -|J_e| &\text{if two samples leave it unsatisfied}.
+ \end{cases}
+\]
+A positive set will be called a three-exit set when the three samples have distinct exits. A junction is a dual vertex with three incident variable edges.
+
+\begin{theorem}\label{th:star}
+Almost surely on the indicated event the variable graph is connected, with degrees two and three at its nonisolated vertices. It is exhausted by finite subgraphs with three outgoing edges. A three-exit set has zero, one or three maximal proper positive subsets with three exits. After suppressing chains of degree-two vertices the finite graphs are obtained by successive replacements of a junction by a triangle. The three labels occur once each at every junction.
+
+Add the signed weights along a degree-two chain. Starting at the smallest triangles and proceeding towards their ancestors, write $c_i$ for the current weight on the side opposite the outgoing edge labeled $i$. Then the three weights are positive and satisfy all strict triangle inequalities. Replacing the triangle by a star contributes the signed amount
+\begin{equation}\label{eq:star}
+ c_i-\frac{c_1+c_2+c_3}{2}<0
+\end{equation}
+to the outgoing chain labeled $i$. In particular every original chain between consecutive junctions has positive signed sum and can absorb all the subtractions assigned to it before it enters a triangle.
+\end{theorem}
+
+\begin{proof}
+The arguments for infinite classes and top-level components apply unchanged with three samples. Three distinct samples require all discrepancies to lie in one infinite class. Three-exit sets exhaust that class, since a sufficiently large member of the increasing chain contains witnesses to all three pair discrepancies. Their variable graph is connected. Each pair discrepancy is a single wall, and any two such walls share the exiting edge of their common sample at a three-exit set. Within any three-exit set a pair discrepancy is a path between its two exits, since the full wall is a simple doubly infinite path and has just those two crossings. Inside a positive set with fewer exits there is either no variable edge or just one path, by the same argument and uniqueness given an exit.
+
+Contract maximal proper positive subsets of a three-exit set $A$ and keep the three exiting half-edges. Write $n$ for the number of nonisolated vertices of this graph of variable edges, $m$ for its number of internal edges, and $s$ for the number of nonisolated uncovered singletons. We have the strengthened count $m\le n-s$ since the $s$ potentials $h_B$ in Appendix~\ref{app:stationary} are zero. In the incidence argument simply remove those columns. Each nonisolated vertex has degree at least two, and the excess is
+\[
+ 1\le\sum_v(\deg(v)-2)=2m+3-2n\le3-2s.
+\]
+The lower bound follows by oddness. Each child with three exits contributes one and a child with fewer contributes zero. At an uncovered singleton degree is at most four. If $s=1$, the total excess is one. In this case the singleton may have degree two or three. If $s=0$, the total excess is one or three. Thus two children with three exits are impossible, and if there are none, there is a unique trivalent singleton. No vertex of degree four occurs. All three labels occur at a trivalent vertex by the parity constraint for each pair, and a degree-two chain has a single label.
+
+One can also check the degree assertion in the original graph directly. If $n_i$ counts incident variable edges with label $i$, then $n_i+n_j\in\{0,2\}$ for every distinct $i,j$, since the corresponding wall is simple. The only nonzero triples are permutations of $(2,0,0)$ and the triple $(1,1,1)$.
+
+After suppressing degree-two chains, add a vertex joining the three external half-edges. No extra cycle component is possible since the projection of each pair path remains connected and includes its two exits. If there is just one interior trivalent vertex, there are three arms from it to the external vertex. If there are three interior trivalent vertices, each label is a perfect matching on the four vertices. Two matching colors cannot coincide because their union is connected by the pair-path property. Thus the graph is the complete graph on four vertices. Removing the added vertex leaves a triangle with one outgoing edge at each corner. This proves the asserted recursion by descending through the children. A maximal chain of degree-two vertices cannot be infinite. A ray extending forever from a last junction would allow its interior degree-two vertices to send one unit of mass each to that junction, contrary to stationarity. A doubly infinite chain without a junction would contradict connectedness and existence of a smallest three-exit set.
+
+For the energy assertion take as reference the edgewise majority of the three unsatisfied indicators, which need not itself satisfy the parity constraints. In the resulting difference coordinates sample $i$ selects precisely the edges labeled $i$, at signed costs $c_e$. Any finite parity-preserving change on the variable graph is allowed, since its difference is a finite even dual subgraph. Each of the three samples is strictly optimal against every nontrivial such change by Gaussian genericity. At a degree-two vertex the difference coordinates have even parity, so the two incident bits are identical and their costs add.
+
+Consider an innermost triangle in the reduced graph. Its corners have odd parity in these coordinates. Sample $i$ selects only outgoing edge $i$ and the side opposite it. Toggling the triangle gives
+\[
+ c_i<c_j+c_k\qquad(\{i,j,k\}=\{1,2,3\}).
+\]
+Adding two such inequalities proves positivity of the remaining cost. With the three outgoing bits fixed, the allowed outgoing words have one or three selected bits. If only bit $i$ is selected, the optimal internal cost is $c_i$. If all three are selected, the optimal cost is zero, by positivity. On these four words the same cost is
+\[
+ \frac{c_1+c_2+c_3}{2}
+ +\sum_{i=1}^3 \left(c_i-\frac{c_1+c_2+c_3}{2}\right)
+       \mathbf 1_{\{\text{outgoing bit }i\text{ selected}\}} .
+\]
+Thus the single odd junction with the three added arm costs \eqref{eq:star} is an exact elimination. Each subsequent finite competitor lifts to a competitor before elimination by choosing the minimizing triangle word. Strict optimality of the three samples persists. This proves the argument inductively inside every finite three-exit set. Each original junction-to-junction chain lies inside some such set and is eventually absorbed into a triangle when that set is reduced to a single junction. Prior arm corrections only subtract from its original signed sum.
+\end{proof}
+
+The test concerns an entire nested realization of effective couplings. The chains and their hierarchy are chosen using the disorder. Treating their effective costs as independent Gaussian variables would ignore this selection. The test leaves open the probability of the three-state case.
+
+\begin{thebibliography}{9}
+\bibitem{ej} J. Edmonds and E. L. Johnson, \emph{Matching, Euler tours and the Chinese postman}, Math. Programming \textbf{5} (1973), 88--124.
+\bibitem{ns} C. M. Newman and D. L. Stein, \emph{Are there incongruent ground states in 2D Edwards--Anderson spin glasses?} \href{https://arxiv.org/abs/cond-mat/0103395}{arXiv:cond-mat/0103395v2}, Theorem 1.
+
+\bibitem{chat} S. Chatterjee, \emph{Spin glass phase at zero temperature in the Edwards--Anderson model}, \href{https://arxiv.org/abs/2301.04112}{arXiv:2301.04112}.
+\bibitem{thomas} C. K. Thomas and A. A. Middleton, \emph{Exact algorithm for sampling the two-dimensional Ising spin glass}, Phys. Rev. E \textbf{80} (2009), 046708. \href{https://arxiv.org/abs/0906.5519}{arXiv:0906.5519}.
+\bibitem{tm} C. K. Thomas and A. A. Middleton, \emph{Numerically exact correlations and sampling in the two-dimensional Ising spin glass}, Phys. Rev. E \textbf{87} (2013), 043303. \href{https://arxiv.org/abs/1301.1252}{arXiv:1301.1252}.
+\bibitem{record} EA model project, \emph{Notes on planar ground states}, entries F1--F2, C1--C2, J23, J27 and J33--J34, file \texttt{PLANAR\_NOTES.md}. The stationary premise is separated in \eqref{eq:S}.
+\end{thebibliography}
+\end{document}

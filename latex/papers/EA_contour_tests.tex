@@ -1,0 +1,246 @@
+\documentclass[11pt]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,booktabs,microtype}
+\usepackage[a4paper,margin=1.08in]{geometry}
+\usepackage[colorlinks=true,allcolors=blue]{hyperref}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{proposition}[theorem]{Proposition}
+\newcommand{\E}{\mathbb E}
+\newcommand{\PP}{\mathbb P}
+\newcommand{\R}{\mathbb R}
+\newcommand{\Var}{\operatorname{Var}}
+\newcommand{\tr}{\operatorname{tr}}
+\newcommand{\op}{\mathrm{op}}
+\newcommand{\HS}{\mathrm{HS}}
+\newcommand{\one}{\mathbf 1}
+\newcommand{\av}[1]{\langle #1\rangle}
+\newcommand{\dd}{\,\mathrm d}
+\numberwithin{equation}{section}
+\setlength{\emergencystretch}{1em}
+\newcommand{\Cov}{\operatorname{Cov}}
+\newcommand{\Lip}{\operatorname{Lip}}
+\newcommand{\dist}{\operatorname{dist}}
+\newcommand{\D}{\mathcal D}
+\newcommand{\G}{\Gamma}
+\title{Separated tests on a complex contour at zero field\\
+\large Spatial and ultrametric tails with shrinking tolerances}
+\author{EA project research notes}
+\date{December 2026}
+\begin{document}
+\maketitle
+
+\begin{abstract}
+For the zero-field triangle identity of the EA project we distinguish the width of the transition of a test from its target error. Gaussian smoothing followed by Fourier inversion and a Cauchy integral gives power accuracy for a separated test using $O(\log d/\log\log d)$ distinguished replicas. The resulting probability bounds at gap $s$ are $d^{-c s}$ for a spatial discrepancy above a fixed positive level and $d^{-c s^2}$ for a violation of ultrametricity. The spatial result concerns logarithmic distances.
+\end{abstract}
+
+\section{Results}
+
+Use the zero-field Gaussian Edwards--Anderson model of \cite{tri} on products of $d$ cycles of lengths at least two. Each unordered nearest-neighbor edge is counted once and has an independent coupling of variance $\beta^2/m$ in the exponent, with $m$ the common degree and $\beta>0$ fixed. Write $S$ for simple walk, $X_i^{ab}=\sigma_i^a\sigma_i^b$ for independent replicas at the same disorder, and $R^{ab}=SX^{ab}$. Expectation includes the disorder. We use the change-of-law and analytic continuation estimates of \cite{tri}, which in turn use \cite{windows,stars}, and the fixed-threshold signed discrepancy estimate of \cite{upper}. As in those notes assume the local limit of $|R_x^{12}|$ has positive mass below every fixed positive number.
+
+\begin{theorem}\label{t:main}
+For each $0<v_0<1$ there are constants $C,c>0$ such that the following inequalities hold for all sufficiently large $d$, uniformly for sites at distance at most $c\log d$ and for $0<s<1$.
+\begin{enumerate}
+\item If $s\log d\ge C\log(2/s)$ then
+\begin{equation}\label{e:spatial}
+ \PP\big(|R_x^{12}-R_y^{12}|>s,\
+        \max(|R_x^{12}|,|R_y^{12}|)\ge v_0\big)\le d^{-cs}.
+\end{equation}
+\item For $Z_{ab}=(R_x^{ab})^2$ or $Z_{ab}=R_x^{ab}R_y^{ab}$, if $s^2\log d\ge C\log(2/s)$ then
+\begin{equation}\label{e:um}
+ \PP\big(Z_{23}<\min(Z_{12},Z_{13})-s,\
+            \max(Z_{12},Z_{13})\ge v_0\big)\le d^{-cs^2}.
+\end{equation}
+\end{enumerate}
+\end{theorem}
+
+The power on the right of each estimate tends to zero with the tolerance. For example, \eqref{e:spatial} permits $s$ a sufficiently large multiple of $\log\log d/\log d$ with a tail smaller than any prescribed inverse power of $\log d$ by increasing that multiple. The lower cutoff $v_0$ remains fixed.
+
+\section{The test estimate}
+
+Choose three distinct sites $x_1,x_2,x_3$ within $c\log d$ of each other. Put $L_{ab}=(R_{x_i}^{ab})_{i=1}^3$ and
+\begin{equation*}
+ G_{ab}=\G(L_{ab}),\qquad
+ \G(u)=(u_1u_2,u_1u_3,u_2u_3).
+\end{equation*}
+For $r\ge2$ distinguished replicas let $F$ be an old test on these replicas and $H_{1a}$ a test on the pair $1,a$, both with values in $[0,1]$. The bar denotes conditional expectation over one fresh label at fixed disorder and first replica. For a test $\psi_{1a}$ on the same pair and $t\ge0$, write
+\begin{align*}
+ D_t&=(1+t\overline H)^{-1},\\
+ \D_t(F,H;\psi)&=\E F D_t\left((r-1+D_t)\bar\psi+
+             tD_t\overline{H\psi}
+             -\sum_{a=2}^r\psi_{1a}-\E\psi_{12}\right).
+\end{align*}
+This is the geometric average of the prediction discrepancy of \cite[Section 1]{tri}. Its norm as a linear functional of $\psi$ in supremum norm is at most $2r+2$, using $tD_t\overline H\le1$. Write $d_\infty$ for maximum distance.
+
+\begin{proposition}\label{p:contour}
+There are $b,c_1>0$ such that the following holds for sufficiently large $d$. Suppose $0<\Delta\le1$ and
+\begin{equation}\label{e:budget}
+ (r+8)\log(2/\Delta)\le c_1\log d,\qquad 0\le t\le d^b.
+\end{equation}
+The factors $F,H$ each use at most $d^b$ entries of $R$ and have Lipschitz constants at most $d^b$ in maximum norm. For any two closed subsets $A_0,A_1$ of $[-1,1]^3$ at $d_\infty$ distance at least $\Delta$ there exists a test $\psi$ with values in $[0,1]$, depending only on these sets, $\Delta$ and $d$, for which
+\begin{align}
+ \psi|_{A_0}&\le d^{-b},\qquad \psi|_{A_1}\ge1-d^{-b},\notag\\
+ |\D_t(F,H;\psi(G))|&\le d^{-b}.\label{e:pred}
+\end{align}
+\end{proposition}
+
+\begin{proof}
+First consider a real direction $a$ with $\|a\|_1=1$. For a parameter $\eta$ take the rectangle $\mathcal C_\eta$ with vertices $\pm2\pm i\eta$, oriented positively. We claim that for an absolute constant $C_2$ or one depending on the inputs, with $d^{-\tau}\le\eta\le1$ and sufficiently small fixed $\tau>0$,
+\begin{equation}\label{e:res}
+ \left|\D_t\left(F,H;\frac1{w-a\cdot G}\right)\right|
+ \le (1+t)(C_2/\eta)^{r+8}d^{-1/3}
+       +C(r+t+1)^2 d^{2b-1/2+\xi}\eta^{-2}
+ \qquad(w\in\mathcal C_\eta).
+\end{equation}
+Here $\xi\in(0,1/100)$ is the projection parameter of \cite{tri}, and $b<\tau/10$.
+
+For clarity, the first term is the estimate for the projected discrepancy in Section 4 of \cite{tri} before the choice of height depending on the replica count. We verify the changes of range needed in applying that estimate. Its real-interval input, the three-star change of law, holds through $d^\theta$ labels for a fixed $\theta>0$. Take $\tau$ less than $\theta/4$ and less than the continuation exponent allowed there. In the geometric averaging proof, truncating the sum at $d^\theta/2$ extra labels therefore works for all $r=O(\log d)$ and one additional label. Mark sizes and Lipschitz constants, including any product of the bounded repeated factors up to the truncation, fit the allowance $d^6$. The holomorphic bound in the disk interpolation has logarithm $O(r+1)$ and the bound in the continuation by disks has logarithm $O((r+3)\log d)$. For $r=O(\log d)$ both are absorbed by the same power savings in those proofs. The estimates on reciprocal powers one and two and on the first derivative still have error $\exp(-d^{\gamma'})$ for a fixed $\gamma'>0$. Conjugation treats the lower horizontal edge. On the two vertical sides use the disk coordinate $\zeta=-1/w$, where $|\zeta|\le1/2$. The small disk bound on $|\zeta|\le1/8$ and the holomorphic bound $C^{r+2}$ on $|\zeta|\le3/4$ in that proof extend the saving to $|\zeta|\le5/8$ by three circles, including the needed derivative by Cauchy's inequality. On these sides the real part of $\pm(w-g)$ is at least one for every real $|g|\le1$. This gives the required lower bounds on the denominators, including their positive combinations and the expectation of the reciprocal, by the same argument as for the imaginary parts on the horizontal sides.
+
+In transferring the score, each factor, its first derivative and any extra mark containing a projected resolvent fit the indicated size bounds after division of the old test by a polynomial in $d$. The geometric factor $H$ needs no rescaling. The estimate on replacing one score uses the two-sample error $d^{-1/3}$ and only the bounds on the denominators and on $r$. Thus the projected bound in Section 4 of \cite{tri} applies, increasing $C_2$ to absorb numerical constants and factors polynomial in $r$. Finally each ordinary entry differs from its projection by at most $d^{-1/2+\xi}$ in second norm. The Lipschitz and count bounds on $F,H$ give errors at most $C d^{2b-1/2+\xi}$ in first norm. The resolvent has supremum norm at most $\eta^{-1}$ and Lipschitz constant at most $C\eta^{-2}$ in the original three entries. Taking the difference of the displayed formula for $\D_t$ and using the Lipschitz constant $t$ of the reciprocal as a function of $\overline H$ gives the second term in \eqref{e:res}.
+
+We next construct a separated test. For a fixed large numerical constant $K$ put
+\begin{equation*}
+ \sigma=\frac{\Delta}{K\sqrt{\log d}},\qquad
+ V=\frac{K^2\log d}{\Delta},\qquad
+ \eta=\frac{\Delta}{100 K^2}.
+\end{equation*}
+Take $c_1$ sufficiently small depending on $K,C_2,\tau$. Then \eqref{e:budget} ensures $\eta\ge d^{-\tau}$ and $(C_2/\eta)^{r+8}\le d^{1/20}$. Decrease $\tau$ if necessary to be below $1/100$. Thus \eqref{e:res} is at most $d^{-1/5}$. For $0\le v\le V$, Cauchy's integral formula for $\exp(ivz)$ on this rectangle gives
+\begin{equation}\label{e:fourier}
+ |\D_t(F,H;\exp(iv a\cdot G))|
+ \le C e^{v\eta}d^{-1/5}\le C d^{-1/5+1/100}.
+\end{equation}
+Here the contour encloses every real $a\cdot G\in[-1,1]$.
+
+Let $J$ be the indicator of the $\Delta/3$ neighborhood of $A_1$ in $\R^3$ in maximum distance. Take $\psi$ to be $J$ convolved with the centered Gaussian density of covariance $\sigma^2 I_3$. The Gaussian tail bounds give $\psi\le d^{-2}$ on $A_0$ and $\psi\ge1-d^{-2}$ on $A_1$ for $K$ large. If either set is empty one can also use a constant test. Since $J$ has uniformly bounded integral, the absolute Fourier coefficient of $\psi$ is at most $C\exp(-\sigma^2 |u|^2/2)$. The integral over $\|u\|_1>V$ is at most $C\sigma^{-3}e^{-\sigma^2 V^2/12}\le d^{-2}$ for the same choices of constants. On the rest apply \eqref{e:fourier} with $v=\|u\|_1$ and $a=u/v$ for $u\ne0$. The constant frequency contributes zero. Fourier inversion therefore bounds the left side of \eqref{e:pred} by
+\begin{equation*}
+ C \sigma^{-3}d^{-1/5+1/100}+(2r+2)d^{-2}.
+\end{equation*}
+Decreasing $c_1,b$ gives the result. The contour height was a fixed fraction of the gap throughout.
+\end{proof}
+
+\begin{corollary}\label{c:squares}
+Fix $0<q<1$. Proposition~\ref{p:contour} applies, after decreasing its constants, to separated tests on
+\begin{equation*}
+ (P^X_{ab},P^Y_{ab})=\big((R_{x_1}^{ab})^2,(R_{x_2}^{ab})^2\big)
+\end{equation*}
+with the extra assumption that every point of $A_1$ has maximum coordinate at least $q$. Both sets now lie in $[0,1]^2$. The resulting score takes the exact values $0,1$ on pairs whose squares lie in the respective sets. Its values between the sets may depend on all three entries of $L_{ab}$. The assertion also holds for tests on a single square.
+\end{corollary}
+\begin{proof}
+On the cube of possible inputs $v=(v_{12},v_{13},v_{23})$ define
+\begin{equation*}
+ B_i(v)=\min\left(1,\frac{|v_{ij}v_{ik}|}{\max(|v_{jk}|,q/16)}\right),
+ \qquad \{i,j,k\}=\{1,2,3\}.
+\end{equation*}
+The map $B=(B_1,B_2)$ is Lipschitz with constant depending only on $q$. Each $B_i(\G(u))\le u_i^2$. When $\max(|u_1|,|u_2|)\ge\sqrt q/2$ and $\max_{i,j}|u_i-u_j|\le\sqrt q/4$, both coordinates are exact. For the separated sets in the corollary consider the two closed sets of points $\G(u)$ with $\max_{i,j}|u_i-u_j|\le\sqrt q/4$ and $(u_1^2,u_2^2)$ in $A_0$ or $A_1$, respectively. Their separation is at least $c_q\Delta$ by the bounds on $B$. This also holds if the $A_0$ point is below $q/4$ in both coordinates.
+
+Apply Proposition~\ref{p:contour} to these two sets. Its three-dimensional Gaussian smoothing yields the errors $d^{-2}$ on these sets proved above. By \cite[Theorem 1.1]{upper} the probability of the complementary distance error $\max_{i,j}|u_i-u_j|>\sqrt q/4$ is $o(d^{-1/2})$ after decreasing the distance constant. On pairs whose squares lie in $A_i$ replace this score by $i$, for $i=0,1$, leaving the other values unchanged. This alters $\D_t$ by at most $C(r+t+1)(d^{-2}+o(d^{-1/2}))$. The corrected score is in $[0,1]$ and equals the desired constants on the two sets. Its values in the transition region may still use all three entries. Decrease $b$ to absorb the costs.
+\end{proof}
+
+\section{The geometric count at these scales}
+
+We record the part of the geometric argument of \cite{geo,tri,anchor} used here. Let $Z$ be $R_{x_1}R_{x_2}$, a single square, or a fixed convex combination of the squares in Corollary~\ref{c:squares}. Suppose $u\ge q>0$ and
+\begin{equation}\label{e:mass}
+ \PP(Z_{12}\le u)\ge\alpha,\qquad 0<\alpha\le1/2.
+\end{equation}
+For $0<h\le1$ let $H$ be zero at $Z\le u+h/2$, one at $Z\ge u+h$, linear in between. Take $0\le F\le1$ on $r$ old labels, vanishing unless all $Z_{1i}\le u$ for $2\le i\le r$. Suppose the size and Lipschitz bounds of Proposition~\ref{p:contour} hold and
+\begin{equation}\label{e:sc}
+ (r+8)\log(4/h)\le c_1\log d.
+\end{equation}
+Use a separated score $\psi$ equal to zero on $Z\le u$ and one on $Z\ge u+h/2$ with $|\D_t|\le d^{-b}$ for $0\le t\le d^b$. It exists by Corollary~\ref{c:squares} or, for a product, by Proposition~\ref{p:contour} directly. In the latter case the error $d^{-2}$ on the specified sets can again be set to zero there at cost $C(r+t+1)d^{-2}$. We allow harmless decreases of $c_1,b$ depending on $q$.
+
+Write $p=\E F>0$, $\phi(t)=\E F D_t$. From $H\psi=H$, $\psi\ge0$, the vanishing witness terms and $\E\psi_{12}\le1-\alpha$, we get
+\begin{equation*}
+ -t\phi'(t)\le(1-\alpha)\phi(t)+d^{-b},
+ \qquad
+ \phi(T)\ge\tfrac12 p T^{-(1-\alpha)}-d^{-b}/(1-\alpha)
+ \quad(1\le T\le d^b).
+\end{equation*}
+The latter follows by integrating from one and using $\phi(1)\ge p/2$.
+
+Fix a desired group size $N\ge2$. Call a candidate successful if it satisfies $F>0$ against the original witnesses and has $Z<u+h$ to every other candidate. Sample $J+1$ candidates with the same witnesses, where $J$ is independent geometric of mean $T$ on the nonnegative integers. By exchangeability the expected number of successes is at least
+\begin{align*}
+ \E(J+1)F\prod_{i=r+1}^{r+J}(1-H_{1i})
+ &=(1+T)(\phi(T)+T\phi'(T))\\
+ &\ge (\alpha/2)pT^\alpha-C_\alpha(1+T)d^{-b}.
+\end{align*}
+
+Choose $T=(K_\alpha(N+1)/p)^{1/\alpha}$ with $K_\alpha$ a sufficiently large constant. If $T\le d^b$ the displayed lower bound exceeds $4N$. The contribution of $J>\lceil T^2\rceil$ to the count is bounded by $(T^2+T+3)\exp(-T^2/(1+T))$, smaller than one. Thus at some fixed $j\le\lceil T^2\rceil$ there is an outcome with $N$ successes. Moreover the probability of at least $N$ successes is at least $1/(j+1)$, as the expected count exceeds $2N$ for a suitable $j$. A union bound and exchangeability give the following probability lower bound for $N$ specified candidates to have $F>0$ and all mutual entries below $u+h$,
+\begin{equation}\label{e:next}
+ (j+1)^{-N-1}\ \ge\ \exp\{-C_\alpha N(\log(2N)+\log(1/p))\}.
+\end{equation}
+In the last round only existence is needed.
+
+\section{Spatial agreement}
+
+\begin{proof}[Proof of \eqref{e:spatial}]
+We first compare $P^X=(R_x)^2$ and $P^Y=(R_y)^2$ at distinct $x,y$. Use a third pole at a neighbor of $x$ different from $y$, decreasing the distance constant if needed. Fix $0<v<1$, set $\lambda=v/16$ and take a target gap $0<\delta\le1$. Put
+\begin{equation*}
+ a=\lambda\delta/200,\qquad N=\lceil1/a\rceil,\qquad
+ \delta\log d\ge C\log(2/\delta).
+\end{equation*}
+All scores will have their upper set inside the region where at least one square is at least $v/2$. By the local limit there is fixed $0<\alpha<1/2$ such that each square is at most $v/4$ with probability at least $\alpha$. Use the two-round argument of \cite{anchor}.
+
+Suppose the probability of a pair with maximum square at least $v$ and gap larger than $\delta$ exceeds $d^{-\kappa\delta}$ with $\kappa>0$ to be chosen. By exchange of the sites using the reflection $w\mapsto x+y-w$, and binning the two entries at mesh $a$, there exist targets $A\ge v$, $A-B>\delta$ such that the boxes of radius $a$ about $(A,B)$ and $(B,A)$ each have probability at least
+\begin{equation*}
+ p_0=c_2 a^2 d^{-\kappa\delta}
+\end{equation*}
+for a numerical $c_2>0$. Take centers from the indicated event. Apply Corollary~\ref{c:squares} at $r=2$, $t=0$ with $F$ one on the first box and zero beyond radius $2a$, and the score one on the reversed box and zero beyond radius $2a$. Take linear transitions for the old cutoffs throughout the proof. The old-label score is nonnegative. Thus with probability at least $(p_0^2-d^{-b})/2\ge p_0^2/4$, the entries on $12$ and $13$ are within $2a$ of the two respective targets.
+
+Take a new cutoff $F$ equal to one there, vanishing beyond radius $3a$ in either pair. Use Section 3 with
+\begin{equation*}
+ Z=(1-\lambda)P^X+\lambda P^Y,\quad
+ u=(1-\lambda)A+\lambda B+3a,\quad h=4a .
+\end{equation*}
+The witness bounds hold since $\lambda<1/2$. Also $u\ge v-\lambda$ and $Z\le P^X+\lambda$, so \eqref{e:mass} holds. By \eqref{e:next}, with probability at least
+\begin{equation}\label{e:pone}
+ p_1=\exp\{-C_{\alpha,v}N(\log(2/\delta)+\kappa\delta\log d)\}
+\end{equation}
+there are $N$ specified common labels $i\in I$ retaining both target constraints to the two witnesses within $3a$, and all mutual values of $Z$ are at most $A-\lambda(A-B)+7a$. We verify the size requirements below.
+
+Let $M_b=N^{-2}\sum_{i,j\in I} P^b_{ij}$ for $b=X,Y$, counting the diagonal as one. We have $(1-\lambda)M_X+\lambda M_Y\le A-192a$. Thus on an event of probability at least $p_1/2$ there is a single fixed choice of $b$ for which $M_b\le A-192a$. Retain the witness $w$ with target $A$ for that choice and discard the other. On the remaining $N+1$ labels take an old test one on the event
+\begin{equation*}
+ M_b\le A-192a,\qquad |P^b_{iw}-A|\le3a\quad(i\in I),
+\end{equation*}
+vanishing beyond distance $a$ in these coordinates. Use Section 3 with $w$ as anchor, $Z=P^b$, $u=A+4a$, $h=4a$. There exist $N$ successful candidates. Both $P^b$ are Gram arrays with diagonal one, by taking tensor squares of the local spin vectors. If $z,z'$ are the mean vectors in this representation on the two groups, the stated constraints give
+\begin{equation*}
+ \|z\|^2\le A-191a,\qquad
+ \|z'\|^2\le A+9a,\qquad z\cdot z'\ge A-4a .
+\end{equation*}
+This contradicts $\|z-z'\|^2\ge0$.
+
+In both rounds $r\le N+2$, the old entry count is at most $C N^2$ and the largest Lipschitz constant is at most $C/a$. The required $\log T$ and $\log(2/p_0^2)$ are bounded by
+\begin{equation*}
+ C_{\alpha,v}'N(\log(2/\delta)+\kappa\delta\log d).
+\end{equation*}
+Taking the constant in the size condition on $\delta$ sufficiently large, then $\kappa$ sufficiently small, makes this bound at most $b\log d/2$ and ensures \eqref{e:sc} and the initial test budget. This justifies every comparison.
+
+Apply the result with $v=v_0^2$, $\delta=v_0s$. If the signs agree, the gap of squares on the event in \eqref{e:spatial} is larger than $\delta$. Opposite signs there incur a fixed gap of at least $v_0$, which costs $o(d^{-1/2})$ by \cite[Theorem 1.1]{upper} for a possibly smaller distance constant. Changing constants in the statement absorbs both terms.
+\end{proof}
+
+\section{Ultrametricity}
+
+\begin{proof}[Proof of \eqref{e:um}]
+Set $a=s^2/10^4$ and $N=\lceil1/a\rceil$. There is an $\alpha>0$ with $\PP(Z_{12}\le v_0)\ge\alpha$ by the marginal law, since $|R_x^{12}|\le v_0$ suffices. If the probability in \eqref{e:um} exceeds $d^{-\kappa s^2}$, ordering the last two labels and binning their three entries at mesh $a$ gives targets $A\ge B>D$ on pairs $12,13,23$ respectively with $A\ge v_0$, $B-D>s$ and probability at least $p_0=c_3 a^3 d^{-\kappa s^2}$ within distance $a$ of the targets.
+
+First use Section 3 with label one as anchor, a cutoff equal to one on these constraints vanishing beyond tolerance $2a$, and $u=A+2a$, $h=2a$. For $N$ specified replacements the probability of the new constraints is at least \eqref{e:next}. Cross entries are within $2a$ of their targets and entries between replacements are at most $A+4a$. Use these constraints with a cutoff decreasing to zero over a further $a$, and replace label two with $u=A+5a$, $h=2a$. This produces a second group of $N$ successful candidates.
+
+As before $r\le N+2$, with $O(N^2)$ entries and Lipschitz bounds $O(1/a)$. The logarithm of the required $T$ is at most $C_\alpha N(\log(2/s)+\kappa s^2\log d)$. Taking the constant in the hypothesis on $s^2\log d$ sufficiently large and $\kappa$ sufficiently small ensures \eqref{e:sc} and $T\le d^b$.
+
+The product array $Z$ is Gram by tensor multiplication. Let $z_1,z_2$ be the two group means and $z_3$ the unit vector of the remaining label. We have $\|z_i\|^2\le A+9a$ for $i=1,2$ and $z_1\cdot z_2\ge A-4a$. Hence
+\begin{equation*}
+ B-D\le8a+|(z_1-z_2)\cdot z_3|
+          \le8a+\sqrt{26a}<s ,
+\end{equation*}
+a contradiction.
+\end{proof}
+
+\begin{thebibliography}{9}
+\bibitem{tri} EA project. A triangle of deleted stars in zero field. \texttt{EA\_zero\_triangle.tex}.
+\bibitem{windows} EA project. \texttt{EA\_zero\_windows.tex}.
+\bibitem{stars} EA project. \texttt{EA\_zero\_stars.tex}.
+\bibitem{upper} EA project. \texttt{EA\_zero\_unclipped.tex}.
+\bibitem{geo} EA project. \texttt{EA\_geometric.tex}.
+\bibitem{anchor} EA project. \texttt{EA\_anchor\_gram.tex}.
+\end{thebibliography}
+\end{document}

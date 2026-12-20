@@ -1,0 +1,177 @@
+\documentclass[11pt]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,booktabs,microtype}
+\usepackage[a4paper,margin=1.08in]{geometry}
+\usepackage[colorlinks=true,allcolors=blue]{hyperref}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{proposition}[theorem]{Proposition}
+\newcommand{\E}{\mathbb E}
+\newcommand{\PP}{\mathbb P}
+\newcommand{\R}{\mathbb R}
+\newcommand{\Var}{\operatorname{Var}}
+\newcommand{\tr}{\operatorname{tr}}
+\newcommand{\op}{\mathrm{op}}
+\newcommand{\HS}{\mathrm{HS}}
+\newcommand{\one}{\mathbf 1}
+\newcommand{\av}[1]{\langle #1\rangle}
+\newcommand{\dd}{\,\mathrm d}
+\numberwithin{equation}{section}
+\setlength{\emergencystretch}{1em}
+\newcommand{\Cov}{\operatorname{Cov}}
+
+\newcommand{\cE}{\mathcal E}
+\newcommand{\oo}{\mathsf o}
+\newcommand{\pn}[1]{\|#1\|_{2,n}}
+\newcommand{\ind}{\mathbf 1}
+\title{Removing short extensions of a deleted path\\
+\large Averaging over fresh coordinate directions on a product torus}
+\author{EA project research draft}
+\date{December 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+We compare raw replica products in a Gaussian Edwards--Anderson system with those after extending a deleted connected set to reach prescribed sites. Each extension may contain an arbitrary fixed power of the logarithm of the dimension in vertices. We use a positive external field variance to compensate the neighboring field shifts exactly in their one-site marginals. Mixing the resulting likelihood ratios over random paths makes their second moment close to one. The estimate allows general bounded functions of products at all target sites, so the polynomial expansion into individual products can be performed before removing the extensions.
+\end{abstract}
+
+\section{Statement and geometry}
+
+Let $V=(\mathbb Z/L\mathbb Z)^d$, $L\ge3$, with nearest neighbors, $n=L^d$. On the induced graph after deleting $B\subset V$ use the exponent
+\[
+ \sum_{i\sim j,\ i,j\notin B}w_{ij}\sigma_i\sigma_j
+ +\sum_{i\notin B}H_i\sigma_i,
+ \qquad w_{ij}\sim N(0,s^2),\quad s^2=\beta^2/(2d),\quad H_i\sim N(0,v)
+\]
+with independent variables, each edge counted once, and fixed $\beta,v>0$. Write $\E_B$ for the annealed law of independent replicas given disorder. For comparisons extend spins by plus on deleted vertices, and put $X_i^{ab}=\sigma_i^a\sigma_i^b$.
+
+Suppose $B$ is connected and $A\subseteq V\setminus B$ is a finite list of target sites, with repetitions removable. Choose for each distinct target $x$ a deterministic nearest-neighbor path
+\[
+ v_0^x\in B,\quad v_1^x,\ldots,v_{p_x}^x=x,
+ \qquad m=\sum_{x\in A}p_x\le(\log d)^C
+\]
+for some fixed $C$. These preliminary paths may intersect. Assume that the union of $B$ and all these paths has a common constant coordinate value in each of at least $d/2$ coordinate directions. We call this set of directions $D$. This holds if $|B|+m=o(d)$, because the union is connected. Translate to give these directions constant value zero.
+
+Here is the random extra set $U$ to delete. Choose $m$ distinct directions in $D$ uniformly without replacement, one for each step of every preliminary path. For one such path write $\alpha_i$ for its assigned directions and $b_j=\sum_{i=1}^j e_{\alpha_i}$. Include the following vertices:
+\begin{enumerate}
+\item $v_{j-1}+b_j$ and $v_j+b_j$ for $1\le j\le p_x$, in that order.
+\item Starting from $v_{p_x}+b_{p_x}$ remove the directions $\alpha_1,\ldots,\alpha_{p_x-1}$ successively and include each resulting vertex.
+\end{enumerate}
+Use the union over the targets. The first vertex is adjacent to the core $B$, the last to $x$. Every included vertex has a nonempty set of fresh coordinates equal to one. Consequently $U$ misses all targets and $B$, $B\cup U$ is connected, and every target is on its exterior boundary. Also $|U|\le3m$.
+
+\begin{theorem}\label{t:transfer}
+Take $h=(\log d)^{1/4}$ and a positive integer $r$ with $\log r\le h/4$. Let $G$ be any test of the $r$ replicas with $|G|\le1$. Suppose replacing the spins at any allowed $U$ by plus changes $G$ by at most $\epsilon_d$ uniformly. Then
+\begin{equation}\label{e:transfer}
+ \left|\E_B G-\E_U\E_{B\cup U}G\right|
+ \le \epsilon_d+d^{-1/2+o(1)}+O_{\beta,v}(rm e^{-2h}).
+\end{equation}
+In particular the last two errors together are at most $e^{-h}$ eventually. The estimate is uniform in the locations, the core, and the tests. It permits arbitrary raw spin tests at the targets. No vertex-transitivity assumption on the graph after deleting $B$ is required.
+\end{theorem}
+
+\section{Likelihood ratios}
+
+Fix $U$ and write $V'=V\setminus B$. For $j\in V'\setminus U$ set
+\[
+ \xi_j^U=\sum_{i\in U:i\sim j} w_{ij},\qquad
+ r_j^U=\Var(\xi_j^U)=s^2|\{i\in U:i\sim j\}|.
+\]
+Thus $\max_j r_j^U\le3ms^2=o(1)$ and $\sum_j r_j^U\le\beta^2|U|$. Under a modified disorder law leave all bond distributions unchanged. Give the sites of $U$ independent fields conditioned to lie in $[h,h+1]$. At all other sites take
+\[
+ H_j=H'_j-\xi_j^U,\qquad H'_j\sim N(0,v-r_j^U),
+\]
+using independent inputs $H'_j$ independent also of the bonds and fields at $U$. This smaller variance gives each $H_j$ its original marginal distribution. With $\phi_v$ the density of $N(0,v)$, the likelihood ratio relative to the original disorder on $V'$ is
+\[
+ L_U=\prod_{i\in U}\frac{\ind_{[h,h+1]}(H_i)}{p_h}
+ \prod_{j\in V'\setminus U}
+ \frac{\phi_{v-r_j^U}(H_j+\xi_j^U)}{\phi_v(H_j)},\qquad
+ p_h=\int_h^{h+1}\phi_v(z)\dd z.
+\]
+
+\begin{lemma}\label{l:overlap}
+For any two allowed extensions $U,W$,
+\begin{equation}\label{e:mix}
+ \E L_U L_W\le
+ \exp\left(C_{\beta,v}(1+h)^2\big(|U\cap W|+m^2/d\big)\right),
+\end{equation}
+where the expectation uses the original disorder on $V'$.
+\end{lemma}
+\begin{proof}
+Integrate the fields first. The vertices of $U\cap W$ contribute $p_h^{-|U\cap W|}$. For $j$ outside $U\cup W$, the two shifts have covariance
+\[
+ c_j=s^2|\{i\in U\cap W:i\sim j\}|.
+\]
+Their bond inputs are independent between distinct such $j$ and independent of bonds internal to $U\cup W$. Averaging over these bonds and $H_j$ gives $(1-c_j/v)^{-1}$. Indeed the expected product of the two conditional field densities at $(z,z)$ equals the bivariate Gaussian density there with variances $v$ and covariance $c_j$. Integrate this density divided by $\phi_v(z)$ over $z$. Since $\sum_j c_j\le\beta^2|U\cap W|$, the product of these factors is at most $e^{C_{\beta,v}|U\cap W|}$.
+
+For $j\in U\triangle W$, let $\xi_j,r_j$ denote the shift and its variance from the set which does not contain $j$. The remaining expression is the expectation of
+\[
+ \prod_{j\in U\triangle W}
+ \frac{\phi_{v-r_j}(z_j+\xi_j)}{\phi_v(z_j)}
+\]
+over the internal bonds and independent $z_j$ of law $N(0,v)$ conditioned on $[h,h+1]$. Its log is at most
+\[
+ C_v\sum_j r_j-\sum_j \frac{z_j\xi_j}{v-r_j},
+\]
+by dropping the two nonpositive quadratic terms. Given the $z_j$, the variance of the linear sum is at most $2\sum_j z_j^2 r_j/(v-r_j)^2$ because each bond appears at most twice. Here $\sum_j r_j\le 18m^2s^2$. The Gaussian moment formula and $p_h^{-1}\le e^{C_v(1+h)^2}$ prove \eqref{e:mix}.
+\end{proof}
+
+\begin{lemma}
+For the mixed likelihood $\bar L=\E_U L_U$,
+\[
+ \E(\bar L-1)^2\le d^{-1+o(1)}.
+\]
+\end{lemma}
+\begin{proof}
+For independent extensions $U,W$ let $N$ be the number of common chosen fresh directions. Then $|U\cap W|\le3N$. Indeed assign the two vertices at step $j$ of the first part of each path to $\alpha_j$. In the second part assign each vertex to the first direction still present. Each vertex is assigned to a direction in its support, and each direction is used at most three times. Every vertex shared by the two extensions must be assigned in $U$ to a direction used by both systems.
+
+For $a\ge0$, conditional on the first set of directions, the second sample has at each step probability at most $m/(|D|-m)$ of using a direction in the first sample. Consequently
+\[
+ \E e^{aN}\le \left(1+(e^a-1)\frac{m}{|D|-m}\right)^m.
+\]
+Apply \eqref{e:mix} with $a=3C_{\beta,v}(1+h)^2=o(\log d)$. Since $m$ is polylogarithmic, $\E\bar L^2=\E_{U,W}\E L_U L_W\le1+d^{-1+o(1)}$. The likelihood has mean one.
+\end{proof}
+
+\section{Restoring the core model}
+
+\begin{proof}[Proof of Theorem~\ref{t:transfer}]
+Using Cauchy--Schwarz against the disorder-conditional expectation of $G$, the replacement of the original law by the mixture of modified laws costs $d^{-1/2+o(1)}$. Now fix a choice $U$ in that mixture. At fixed disorder let $Z(S)$ be the partition sum constrained to exactly the set $S\subseteq U$ being minus on $U$. Then
+\[
+ \frac{Z(S)}{Z(\varnothing)}
+ =e^{-2\sum_{i\in S}H_i-2\sum_{i\in S,j\in U\setminus S:i\sim j} w_{ij}}
+ \left\langle
+ e^{-2\sum_{i\in S,j\in V'\setminus U:i\sim j} w_{ij}\sigma_j}
+ \right\rangle',
+\]
+where the prime denotes the Gibbs law on $V'\setminus U$ with fields $H'_j$. The compensating shifts ensure that this law is independent of every bond in the exponents. The expected ratio is at most
+$\exp((-2h+2\beta^2)|S|)$, since the sum of bond variances is at most $\beta^2|S|$. Thus the expected probability that a replica has any minus on $U$ is bounded by
+\[
+ (1+e^{-2h+2\beta^2})^{|U|}-1\le C_\beta m e^{-2h}.
+\]
+Pinning all $r$ replicas to plus changes the expectation by at most twice $r$ times this bound.
+
+Under that pin the remaining law is exactly the primed law above. Changing the independent variances $v-r_j^U$ back to $v$ costs at most $C_v(\sum_j(r_j^U)^2)^{1/2}=O_{\beta,v}(m/\sqrt d)$ in total variation by Gaussian relative entropy and Pinsker. This change is on the disorder alone and has no factor $r$. With the plus extension convention the result already proves \eqref{e:transfer} without the term $\epsilon_d$ when exactly the same test is applied on the extended configurations. An error of $\epsilon_d$ allows modifying the test on $U$ before applying the deleted-system comparison, for example by using a projected mark computed from the exterior configuration only.
+\end{proof}
+
+\begin{corollary}\label{c:gg}
+Use the projected old marks $F$ of \cite[Theorem 1.1]{bridge} with at most $\ell$ old labels. If
+\[
+ (|B|+3m)\log^2(d\ell)+m\log d=o(d/\log d),\qquad \log\operatorname{Lip}_+(F)=o(d),
+ \qquad \log(\ell+1)\le h/4 ,
+\]
+where $\operatorname{Lip}_+$ is the maximum of one and the Lipschitz constant on the list of projected coordinates, then for every bounded $\psi:\{-1,1\}^A\to[-1,1]$, writing $\psi_{ab}=\psi((X_i^{ab})_{i\in A})$, eventually
+\[
+ \left|\E_B F\left(\sum_{a=2}^\ell\psi_{1a}-\ell\psi_{1,\ell+1}\right)
+            +\E_B F\,\E_B\psi_{12}\right|\le e^{-h/2}.
+\]
+\end{corollary}
+\begin{proof}
+Expand $\psi$ in products of the raw coordinates with coefficient absolute sum at most $2^{|A|}$. At each fixed extension $U$, all products use the same deleted system. Therefore \cite[Theorem 1.1]{bridge} gives the identity in that system with error at most $2^{|A|}e^{-cd/\log d}$. The constant product satisfies it exactly. By the first part of the same theorem applied twice, $\E_{B\cup U}F$ differs from $\E_B F$ by at most $2e^{-cd/\log d}$ uniformly. Here $B$ is the same fixed connected core throughout. In the case of coordinate changes on $U$, an orthogonal translation-invariant projector of rank at most $ne^{-\gamma d}$ followed by a translation-invariant contraction changes any prescribed output coordinate by at most $2\sqrt{3m}e^{-\gamma d/2}$. This follows by Cauchy--Schwarz and the constant diagonal of the projector. The resulting Lipschitz error is exponentially small.
+
+Average over $U$ and apply Theorem~\ref{t:transfer} to the recombined bounded functions $F\psi_{1a}$ and $\psi_{12}$. The total additional error is at most $(2\ell+1)e^{-h}$ eventually. In particular the factor $2^{|A|}$ multiplies only the original bridge error.
+\end{proof}
+
+For two poles on a torus with a shortest joining path of length $k\le d/\log^4 d$, one may take $B$ to be a translate of this path by one step in a direction absent from the path. Each pole then has a neighboring core vertex. If the targets are sampled from walks of at most $J$ steps from either pole, a hit on $B$ requires use of this reserved direction. For simple or lazy simple random walks the probability of any such hit is at most $|A|J/d$. All other targets have preliminary path lengths at most $J+1$. Thus for polylogarithmic $J,|A|,\ell$ the corollary applies after averaging the endpoints with an additional error $O(\ell |A|J/d)$. The result transfers the new raw tests to the core model. It leaves the separate question of approximating old unprojected walk averages there.
+
+\begin{thebibliography}{9}
+\bibitem{bridge} EA project. \emph{Long paths as probes of joint overlaps}. \texttt{EA\_bridge.tex}.
+\end{thebibliography}
+\end{document}

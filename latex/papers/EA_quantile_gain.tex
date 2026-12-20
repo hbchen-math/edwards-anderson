@@ -1,0 +1,118 @@
+\documentclass[11pt]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,booktabs,microtype}
+\usepackage[a4paper,margin=1.08in]{geometry}
+\usepackage[colorlinks=true,allcolors=blue]{hyperref}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{proposition}[theorem]{Proposition}
+\newcommand{\E}{\mathbb E}
+\newcommand{\PP}{\mathbb P}
+\newcommand{\R}{\mathbb R}
+\newcommand{\Var}{\operatorname{Var}}
+\newcommand{\tr}{\operatorname{tr}}
+\newcommand{\op}{\mathrm{op}}
+\newcommand{\HS}{\mathrm{HS}}
+\newcommand{\one}{\mathbf 1}
+\newcommand{\av}[1]{\langle #1\rangle}
+\newcommand{\dd}{\,\mathrm d}
+\numberwithin{equation}{section}
+\setlength{\emergencystretch}{1em}
+\newcommand{\Cov}{\operatorname{Cov}}
+\title{A strict gain over normal reflections\\
+\large Local cuts missed by every equal-height move on a facet}
+\author{EA project research notes}
+\date{19 December 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+In a free Gaussian square, allow every reflection across a separating facet, with arbitrary measurable weighting. Even if the reflection may pass through a point outside that facet, adding the reverse-quantile edges of the companion paper strictly increases the optimal quadratic covering value. A fixed finite pattern gives a lower bound of order $c^2/R^3$ for the increase at radius $c/\sqrt R$. The gain is too small to prove the half-level limit.
+\end{abstract}
+\section{Two families of moves}
+Take independent standard Gaussian interactions on a free $R$ by $R$ square. Include a uniform ordered pair of distinct vertices as probes. As in \cite{rays}, gauge the unique optimizing bond word to all plus. This yields a vector $X$ with conditional Gaussian law on the cone
+\[
+ K=\{X:X(D)\ge0\text{ for all cuts }D\},\qquad
+ X(D)=\sum_{e\in D}X_e .
+\]
+Write $\nu$ for the law including the probes, which are unchanged by each move. Let $G_D$ negate the entries on $D$. For each separating inclusion-minimal nonempty cut $D$ put
+\[
+ d=|D|,\quad g=X(D),\quad h=\one_D/d,\quad Y=X-gh,\quad s_D=c\sqrt{d/R}.
+\]
+Thus $Y(D)=0$. The equal-height rule sends $X$ to $G_DY+gh$ if the image is in $K$ and $2g\le s_D$. The old and new disorders before regauging differ by $2gh$. Include all such edges in $\mathcal N$. They are involutions preserving Gaussian measure on their domains by orthogonality and preservation of $g$. In particular we allow an edge even when $Y\notin K$.
+
+The second family $\mathcal Q$ uses $B=D$ in the reverse-quantile rule of \cite{rays}, with the same radius and a height cap $G=0.8$. Its edges send $X$ to $G_DY+g'h$ with $g+g'\le s_D$. Let $\alpha,\gamma$ be the entrance heights for $Y+th,G_DY+th$ in $K$. For $s_D\le G$, $\alpha+\gamma<s_D$, put
+\[
+ F_+(u)=\int_\alpha^{\max(u,\alpha)}e^{-v^2/(2d)}\dd v,\qquad
+ F_-(u)=\int_\gamma^{\max(u,\gamma)}e^{-v^2/(2d)}\dd v
+\]
+on $[0,s_D]$. The rule pairs the heights by
+\[
+ F_+(g)+F_-(g')=\min\{F_+(s_D-\gamma),F_-(s_D-\alpha)\}.
+\]
+It uses the points of each ray up to the indicated common mass. Both densities have the same factor in $Y$. Reversing the mass coordinate is an involution preserving conditional Gaussian measure, with the displacement bound by \cite{rays}.
+
+For a family $\mathcal F$ take the infimum $V(\mathcal F)$ of $\int u^2\dd\nu$ over measurable functions satisfying $u(X)+u(X')\ge2$ almost everywhere on each allowed edge, using the restriction of $\nu$ to the domain of each move. This is the value in \cite{it}.
+\begin{theorem}\label{t:gain}
+For $R\ge80$, $0<c\le3/4$ there is an absolute constant $b>0$ such that
+\[
+ V(\mathcal N\cup\mathcal Q)-V(\mathcal N)\ge b\,c^2 R^{-3}.
+\]
+\end{theorem}
+\begin{proof}
+It suffices to exhibit a set of measure at least $bc^2R^{-3}$ paired by a measure-preserving involution in $\mathcal Q$, with both ends isolated for $\mathcal N$. Take the union $E$ of the set and its image. For any feasible $u$ for the larger family, integration of $u^2(X)+u^2(X')\ge2$ gives $\int_E u^2\dd\nu\ge\nu(E)$. Replacing $u$ by zero on $E$ is feasible for the smaller family.
+
+\paragraph{A local pattern.}
+Use a square of side 12, with inner square $\{1,\ldots,10\}^2$ and outer ring $Q$. Inside let
+\[
+ A=\left(\{2,\ldots,9\}^2\setminus
+ \{(3,2),(7,2),(3,9),(7,9)\}\right)\cup\{(1,5)\},
+\]
+and let $P$ be the rest of the inner square. All three sets are connected. The numbers of edges between them are
+\[
+ |AP|=41,\qquad |PQ|=39,\qquad |AQ|=1.
+\]
+Indeed the initial side-eight boundary has 32 edges. The four indentations add eight and the extension to the left adds two, one meeting $Q$. Fix one probe in $P$ and one in $Q$. Write $D=\partial P$, $F=\partial A$, $H=\partial(P\cup A)$. In particular $|D|=80$ and $|H|=40$. Each side of $D$ is connected in the entire graph.
+
+In the original disorder require all bonds within each set to lie in $[1000,1001]$, the edges from the ring to the exterior to have magnitude at most one and all edges between the three sets to have magnitude at most one. We refine this last condition below. Any maximizer, even after any displacement of norm at most one, is constant on each set. Otherwise making the sets constant gains at least $2(1000-1)$ at internal edges while losing at most $4(81+48)$ on the others incident to them. Once the ring is constant the exterior can be optimized independently, since its optimal value is unchanged by jointly reversing the ring and exterior.
+
+Any minimal separating cut that does not split a set is either $D$ or $H$. Indeed fix the side containing the ring. The side containing $P$ must be connected and cannot reach the exterior without passing through the ring. The same conclusions hold at the new gauged point constructed below, because all modified local edges between sets have magnitude at most two and internal strong edges are unchanged. The estimate with $4$ replaced by $6$ still suffices. Thus no other minimal cut can support a move of $\mathcal N$, since the separating cut of a move records the change of optimizing words.
+
+\paragraph{Two isolated ends.}
+Set $s=s_D=c\sqrt{80/R}\le3/4$. Locally use the original couplings as the entries of $X$ and impose
+\[
+ \begin{split}
+ .0395s<g=X(D)<.0400s,\qquad
+ &.01995s<\epsilon=-Y(F)<.02005s,\\
+ &.70<t=Y(H)<.80 .
+ \end{split}
+\]
+These constraints force the three sets to have common sign in the maximizer. Indeed $X(F)=-\epsilon+41g/80>0$, $X(H)=t+39g/80>0$ and $X(D)>0$. These are all three nontrivial local cuts. Thus the local entries used in the conditions are the gauged ones as well. On either ray for heights from zero to $s$, the same strong-bond estimate reduces the test to these three cuts. The exterior is unchanged and optimized once the ring is fixed.
+
+Since $Y(D)=0$, negating $D$ exchanges the two sums on $F,H$. Therefore
+\[
+ \alpha=80\epsilon/41<g<80\epsilon/39=\gamma .
+\]
+In particular the equal-height move on $D$ is impossible at $X$. Also $X(H)>s_H/2=s/(2\sqrt2)$ excludes the other cut. The right side of the quantile equation is at least
+\[
+ (s-\alpha-\gamma)\exp(-s^2/160)>.91s.
+\]
+Since $F_+(g)\le g<.04s$, the height is paired with $g'>.87s$. At $X'=G_DY+g'h$ one has
+\[
+ X'(D)=g'>s/2,\qquad
+ X'(H)=-\epsilon+39g'/80>s/(2\sqrt2).
+\]
+Both equal-height moves thus fail at this end, this time by length. The same involution on $D$ works for the entire set of successful local data.
+
+\paragraph{Probability of the pattern.}
+The conditions on $g,\epsilon,t$ cost at most a constant factor times $s^{-2}$ in inverse probability. They are invertible linear coordinates on the three sums of bonds between sets. Indeed those sums for $Y$ are $-(t+\epsilon)/2,(t+\epsilon)/2,(t-\epsilon)/2$ on $AP,PQ,AQ$, respectively, and restoring $X$ adds $41g/80,39g/80,0$. All three resulting sums have absolute value below $0.5$. For independent Gaussian entries restricted to $[-1,1]$, the densities of these sums are bounded below on this compact interval. Thus the probability of the event is bounded below by a fixed positive constant times $s^2$, including all fixed restrictions on strong and exterior bonds. Gauging the exterior changes none of these restrictions.
+
+Use at least a constant times $R^2$ disjoint placements of the side-12 square and one prescribed ordered probe pair for each. These probe events are disjoint and their total probability is bounded below by a constant times $R^{-2}$. The involution can be chosen according to this probe pair. Multiplying by the bound for local disorder gives the claim.
+\end{proof}
+
+The estimate uses only the normal direction on the additional quantile edges. It does not require oblique segments. The small constant and the negative power of $R$ in the estimate give no positive limiting mass. The numerical comparison in \cite{rays} concerns the usual midpoint requirement on the normal family.
+\begin{thebibliography}{9}
+\bibitem{rays} EA project. \texttt{EA\_reflection\_tests.tex}.
+\bibitem{it} EA project. \texttt{EA\_harmonic.tex}.
+\end{thebibliography}
+\end{document}

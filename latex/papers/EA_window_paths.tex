@@ -1,0 +1,127 @@
+\documentclass[11pt]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,booktabs,microtype}
+\usepackage[a4paper,margin=1.08in]{geometry}
+\usepackage[colorlinks=true,allcolors=blue]{hyperref}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{proposition}[theorem]{Proposition}
+\newcommand{\E}{\mathbb E}
+\newcommand{\PP}{\mathbb P}
+\newcommand{\R}{\mathbb R}
+\newcommand{\Var}{\operatorname{Var}}
+\newcommand{\tr}{\operatorname{tr}}
+\newcommand{\op}{\mathrm{op}}
+\newcommand{\HS}{\mathrm{HS}}
+\newcommand{\one}{\mathbf 1}
+\newcommand{\av}[1]{\langle #1\rangle}
+\newcommand{\dd}{\,\mathrm d}
+\numberwithin{equation}{section}
+\setlength{\emergencystretch}{1em}
+\newcommand{\Cov}{\operatorname{Cov}}
+
+\newcommand{\dist}{\operatorname{dist}}
+\newcommand{\ind}{\mathbf 1}
+\newcommand{\cD}{\mathcal D}
+\title{Intersections of paths lifted in fresh coordinates\\
+\large A conditional estimate with sparsely marked contacts}
+\author{EA project research draft}
+\date{December 2026}
+\begin{document}
+\maketitle
+
+\begin{abstract}
+We extend a prescribed geodesic using windows of distinct random coordinate directions. For two paths constructed with a common suffix, we estimate contacts in the two prefixes, conditionally on the suffix. A constant number of vertices may be completely fixed by the suffix. At the other vertices the estimate allows a small power of the dimension per coincidence and an arbitrary fixed power at a sparse set of marked contacts. For independent full paths the weighted expectation on the contact event tends to zero at a polynomial rate.
+\end{abstract}
+
+\section{Construction}
+
+On $V=(\mathbb Z/L\mathbb Z)^d$, $L\ge3$, let $v_0=0,v_1,\ldots,v_k=z$ be a prescribed nearest-neighbor geodesic, with $1\le k\le d/\log^4 d$. Let $W\ge1000$ be a fixed even integer. Pick an ordered list of $k+W$ distinct axes $\alpha_1,\ldots,\alpha_{k+W}$ uniformly without replacement among coordinates unused by the geodesic. There are at least $d-k$ available directions. Write
+\[
+ [a,b]_\alpha=\sum_{r=a}^b e_{\alpha_r}.
+\]
+Every vertex in the following ordered list is the indicated $v_j$ plus the displacement given by an interval, called its support in the list of fresh axes.
+\begin{enumerate}
+ \item At layer zero visit $v_0+[1,t]_\alpha$ for $1\le t\le W$, in increasing order.
+ \item At each layer $j=1,\ldots,k$ visit
+ \[
+ v_j+[j,j+W-1]_\alpha,\qquad
+ v_j+[j,j+W]_\alpha,\qquad
+ v_j+[j+1,j+W]_\alpha
+ \]
+ in this order.
+ \item At the end of layer $k$ append $v_k+[t,k+W]_\alpha$ for $t=k+2,\ldots,k+W$.
+\end{enumerate}
+All intervals are nonempty. The resulting list gives a simple connected path of $3k+2W-1$ vertices, disjoint from the geodesic. Its first and last vertices are adjacent to $0$ and $z$ respectively. Indeed consecutive vertices differ by one original or one fresh step, distinct layers have distinct projections onto the original coordinates, and the supports at each layer are distinct. These statements include side three.
+
+Cut the list anywhere, allowing an empty prefix or suffix. Reveal the ordered values of all axes appearing in the suffix. These are exactly the indices $a,\ldots,k+W$, where $a$ is the smallest left endpoint of a suffix interval, or $a=k+W+1$ for empty suffix. If $a\le W$, reveal the remaining axes as well. This last case occurs only for a short prefix. Otherwise the indices $1,\ldots,a-1$ correspond to a uniform ordered sample without replacement from the remaining pool. Call a prefix vertex fixed if all of its support indices have been revealed. Let $U,U'$ be conditionally independent copies of the prefix with this same suffix and these same revealed axes.
+
+A vertex in either prefix is a \emph{contact} if it lies at distance at most one from a vertex of the other prefix. Count the total number of such vertices on the two lists by $C$ and let $E$ be the number of shared vertices exclusive of fixed vertices, counting each shared vertex once. A nonfixed vertex cannot coincide with a fixed vertex because it has a fresh coordinate unavailable to the latter. Write $\cD(U,U')$ for the pairs $(D,D')$ of subsets of the respective contact lists subject to the following rules on each prefix.
+\begin{itemize}
+\item There are no marked vertices among the first or last $20W$ layers of the prefix.
+\item Every interval of at most $W$ consecutive layers contains at most $R$ marked vertices.
+\end{itemize}
+The same estimates below hold if both rules use positions along the vertex list instead of layers.
+
+\begin{theorem}\label{t:main}
+Fix $B\ge0$, an integer $R\ge1$ and $C_0\ge1$. Suppose $W\ge1000(1+B R)$ and $0\le\eta\le 1/1000$. Set
+\begin{equation}\label{e:Z}
+ Z=C_0^C\,d^{\eta E}
+ \sum_{(D,D')\in\cD(U,U')}d^{B(|D|+|D'|)} .
+\end{equation}
+Uniformly in the cut and the revealed axes one has
+\[
+ \E[Z\mid\text{revealed axes},U']\le C_{W,C_0}.
+\]
+At most $O(W)$ vertices of each prefix are fixed. For two independent full paths, with no axes revealed,
+\begin{equation}\label{e:full}
+ \E[Z\ind_{\{C>0\}}\mid U']\le C_{W,C_0} d^{-1/2},\qquad
+ \E[Z\mid U']=1+O_{W,C_0}(d^{-1/2}).
+\end{equation}
+Deterministically the number of pairs at distance at most two between either two such lists, including a list paired with itself, is $O_W(k+1)$. The exponential estimate $\E[Z\mid\text{revealed axes},U']\le C_{W,C_0}$ also holds with distance two for contacts, without \eqref{e:full} in that convention.
+\end{theorem}
+
+\section{Proof}
+
+The left endpoints of support intervals are nondecreasing along the path. Thus for $a>W$ fixed vertices in the prefix can occur only at left endpoint $a$ itself, which occurs at most three times in this case, all at the end of the prefix. If $a\le W$ the whole prefix has $O(W)$ vertices and no marks are possible. For the rest of the proof take $a>W$. The projection to the original axes sends two vertices at distance at most two to layers with indices differing by at most two, since the original path is geodesic. Each layer contains at most $W+2$ vertices. This proves the deterministic pair count.
+
+Fix $U'$ and the revealed axes. For each unrevealed index $r$ say there is a hit at $r$ if $\alpha_r$ lies among the directions used in the second prefix at layers $j$ with $|j-r|\le W+2$. There are at most $c_W$ such directions. For distinct unrevealed indices,
+\begin{equation}\label{e:hit}
+ \PP\{r_1,\ldots,r_b \text{ are all hits}\mid U',\text{revealed axes}\}
+ \le (2c_W/d)^b
+\end{equation}
+by sequential exposure since at least $d-2k-W\ge d/2$ choices remain for all large $d$. A common vertex forces a hit at every unrevealed index of its support. A contact on the first path forces hits at all but at most two unrevealed support indices, using even the distance-two convention. Indeed a missing fresh coordinate uses up one step. Any support index at layer $j$ differs from $j$ by at most $W$, so the corresponding second vertex contributes to the candidate list for that hit.
+
+Call a layer of the first list interior if $1\le j<k$ and $j+W<a$. All of its vertices then belong to the prefix and all their support indices are unrevealed. The remaining prefix vertices are called boundary vertices. They occur at the initial ramp and in at most $W+2$ final layers. In particular their total number is $O(W)$ and they are within the first or last $6W$ positions. For every nonfixed boundary vertex assign one unrevealed index. At the initial ramp use the largest index, which is unrevealed since $a>W$. Elsewhere use the left endpoint. This index is unrevealed at each nonfixed vertex and occurs at most three times among vertices outside the initial ramp. Consequently the number $E_\partial$ of nonfixed shared boundary vertices satisfies
+\begin{equation}\label{e:bdry}
+ E_\partial\le 4S,\qquad
+ S=\sum_{r\in I_\partial}\ind_{\{r\text{ hit}\}},\qquad
+ |I_\partial|=O(W),
+\end{equation}
+for a deterministic set $I_\partial$ of assigned indices. In particular
+$\PP(E_\partial\ge t\mid U',\text{revealed axes})\le (C_W/d)^{\lceil t/4\rceil}$
+for integer $t\ge1$ by the union bound. The number four multiplying $S$ does not depend on $W$.
+
+Next partition the unrevealed index interval into consecutive blocks of length $W$, allowing a last shorter block. A block is dense if it has at least $W/3$ hits. Denote the number of dense blocks by $N$. Each first-list contact at an interior layer $j$ requires at least $W-2$ hits in $[j,j+W]$. This interval meets at most two blocks, so it meets a dense block. For any fixed dense block the possible such $j$ lie in an interval of at most $2W$ layers. The corresponding second contacts lie within two further layers on either side. Second contacts paired with first boundary vertices occur only within two layers of that boundary and cannot be marked. These observations imply
+\begin{align}
+ C&\le C'_{W}+18 W N,\qquad E\le4S+18 W N,\label{e:geom}\\
+ |D|+|D'|&\le20R N\qquad ((D,D')\in\cD(U,U')).\nonumber
+\end{align}
+Indeed away from the two ramps there are just three vertices per layer. Count the ramps separately in $C'_W$. At most $2W+4$ consecutive layers on either list contribute to a dense block. For the version using positions along the list, after excluding the unmarked ramps these layers give at most $3(2W+4)\le7W$ consecutive positions on each list.
+
+The number of pairs of marked subsets is bounded by $2^C$. From \eqref{e:geom} it follows that
+\[
+ Z\le C_{W,C_0}\ d^{4\eta S}
+       \big((2C_0)^{18W}d^{18W\eta+20B R}\big)^N.
+\]
+We show its second moment is bounded. By \eqref{e:hit} and expansion in subsets, for every $x\ge1$,
+\[
+ \E x^S\le (1+2c_W x/d)^{|I_\partial|},\qquad
+ \E x^N\le (1+C_W x d^{-W/3})^{k+W},
+\]
+conditionally as above. For the second inequality use disjointness of the prescribed dense blocks and choose the required hit positions with at most $2^W$ choices per block. Take $x=d^{16\eta}$ in the first inequality and
+$x=(2C_0)^{72W}d^{72W\eta+80B R}$ in the second. Both bounds are uniformly finite since $72W\eta+80B R\le 0.152W<W/3-1$. Cauchy--Schwarz proves the asserted second moment bound for $Z$, hence also the expectation bound.
+
+Finally with full paths and the distance-one convention, a contact of any boundary vertex of the first path forces at least one hit in the union of the boundary supports. Both supports are nonempty, so a failure to share even one fresh coordinate would require at least two steps. No axes were revealed, and this union has size $O(W)$. Contacts with first interior vertices require $N\ge1$. Thus by \eqref{e:hit} the probability of any contact is $O_W(d^{-1}+d^{1-W/3})$. By Cauchy--Schwarz the weighted expectation on that event is $O_{W,C_0}(d^{-1/2})$. Off the event $Z=1$. This proves \eqref{e:full}.
+\end{document}

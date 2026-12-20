@@ -1,0 +1,223 @@
+\documentclass[11pt]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,booktabs,microtype}
+\usepackage[a4paper,margin=1.08in]{geometry}
+\usepackage[colorlinks=true,allcolors=blue]{hyperref}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{proposition}[theorem]{Proposition}
+\newcommand{\E}{\mathbb E}
+\newcommand{\PP}{\mathbb P}
+\newcommand{\R}{\mathbb R}
+\newcommand{\Var}{\operatorname{Var}}
+\newcommand{\tr}{\operatorname{tr}}
+\newcommand{\op}{\mathrm{op}}
+\newcommand{\HS}{\mathrm{HS}}
+\newcommand{\one}{\mathbf 1}
+\newcommand{\av}[1]{\langle #1\rangle}
+\newcommand{\dd}{\,\mathrm d}
+\numberwithin{equation}{section}
+\setlength{\emergencystretch}{1em}
+\newcommand{\Cov}{\operatorname{Cov}}
+\title{Gaussian ground states on a square lattice with sparse slits\\
+\large A fixed spanning graph with a vanishing density of deleted bonds}
+\author{EA project research notes}
+\date{December 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+We construct a fixed connected spanning subgraph of the square lattice by deleting a matching. In the free square of radius $N$ the fraction of deleted bonds tends to zero. For arbitrary $1/2<\alpha<1$ one can arrange that only $O(N^{1+\alpha}\log N)$ bonds are missing and the Gaussian correlation deficit needed to reach any fixed noise level of a ground-state spin product is $O(N^{-2\alpha})$ for every pair at distance comparable with $N$. The same estimate holds for the curve averaged over all distinct pairs. The proof exposes signs of small sums across pairs of locally rigid columns in two correlated disorders. With high probability every path crossing a prescribed large strip uses many such signs, even in the regions where perpendicular strips meet. The graph depends on $\alpha$ and is not translation invariant. The conclusion for the intact square remains open.
+\end{abstract}
+
+\section{Statement}
+
+Let $G$ be a spanning subgraph of the nearest-neighbor lattice on $\mathbb Z^2$ and $G_N$ its induced graph on $[-N,N]^2\cap\mathbb Z^2$. We will have $G_N$ connected for all $N$. With independent standard Gaussian bonds, maximize
+\[
+        \sum_{uv\in E(G_N)}J_{uv}\sigma_u\sigma_v,
+            \qquad \sigma\in\{-1,1\}^{V(G_N)} .
+\]
+There are no fields or boundary terms. Almost surely the maximizing bond products are unique, since two different bond words tie on a null hyperplane. For distinct probes $x,y$ let $f_{xy}(J)=\sigma_x\sigma_y$. For an independent copy $Z$, put
+\[
+ C_{xy}(p)=\E f_{xy}(J)f_{xy}(J'),\qquad
+ J'=(1-p)J+\sqrt{p(2-p)}Z,\qquad 0\le p\le 1.
+\]
+Write $p_q(x,y)$ for the deficit giving correlation $q\in(0,1)$ and $\bar p_q$ for the corresponding level of the uniform ordered distinct pair average. The curves are continuous and strictly decreasing from one to zero by their Hermite expansions and the sign symmetry at one probe.
+
+For $k\ge1$ choose positive integers $b_k$ such that
+\begin{equation}\label{e:ass}
+ (1+\eta)b_k\le b_{k+1}\le A b_k,\qquad
+             k b_k=o(2^k),\qquad b_k/2^{k/2}\longrightarrow\infty
+\end{equation}
+eventually, with fixed $A<\infty$ and $\eta>0$. Put $K=\lfloor\log_2 N\rfloor$ and $B=b_K$ for $N\ge2$.
+
+\begin{theorem}\label{t:main}
+There is a single connected spanning graph $G$ obtained by deleting a matching, with at most $C N B\log N$ missing bonds in $G_N$. Every $G_N$ is connected. For every $\epsilon>0$ there is $c_\epsilon>0$ such that, for large $N$ and every pair satisfying $\|x-y\|_\infty\ge\epsilon N$,
+\begin{equation}\label{e:main}
+   C_{xy}(p)\le \exp\{-c_\epsilon \min\{p B^2,B\sqrt p\,\log N\}\},
+                \qquad 0\le p\le1 .
+\end{equation}
+In particular
+\[
+       p_q(x,y)\le C_{q,\epsilon} B^{-2},
+                    \qquad \bar p_q\le C_q B^{-2}.
+\]
+One can replace the separation condition by $d_{G_N}(x,y)\ge\epsilon N$, with new constants. For the Hermite degree $D$ drawn according to the squared normalized coefficients of any such $f_{xy}$,
+\begin{equation}\label{e:tail}
+     \PP\{D\le c_\epsilon B^2\}\le
+                  \exp\{-c_\epsilon(\log N)^2\}
+\end{equation}
+after decreasing $c_\epsilon$. Constants may also depend on the sequence in \eqref{e:ass}.
+\end{theorem}
+
+Here are three choices, rounded to integers and adjusted on a finite initial segment.
+\begin{center}
+\begin{tabular}{@{}lll@{}}\toprule
+$b_k$ & Missing bonds, upper bound & Level, upper bound \\ \midrule
+$2^{\alpha k}$, $1/2<\alpha<1$ &
+ $O(N^{1+\alpha}\log N)$ & $O(N^{-2\alpha})$ \\
+$k 2^{k/2}$ & $O(N^{3/2}(\log N)^2)$ & $O(1/(N(\log N)^2))$ \\
+$2^k/k^2$ & $O(N^2/\log N)$ & $O((\log N)^4/N^2)$ \\ \bottomrule
+\end{tabular}
+\end{center}
+At each fixed positive $c$, the correlation at $p=c/d_{G_N}(x,y)$ therefore vanishes uniformly over the stated pairs. For the first choice the bound there is $\exp(-c_{\epsilon,c}N^{\alpha-1/2}\log N)$. A bounded neighborhood about a uniform root is intact with probability tending to one. The locations of the missing bonds matter to the proof.
+
+\section{A conditional sign estimate}
+
+We first work in any finite connected subgraph of the square lattice. A test uses two adjacent columns of two vertices each with both vertical and both horizontal bonds present. A test of width one uses just a single horizontal bond and its endpoints. Rotated versions are allowed. In the displayed orientation the horizontal bonds of a test are its central bonds. All descriptions below rotate with the test. Use a deterministic family of tests with disjoint vertex sets. The outside bonds incident to their vertices may be shared.
+
+For a width $w\in\{1,2\}$ test write $X$ for the vector of central couplings and set
+\[
+       T=w^{-1/2}\sum_{i=1}^w X_i,\qquad
+       V=X-w^{-1/2}T\one.
+\]
+Use the same definitions for $J'$. The pair $(T,T')$ is a standard Gaussian pair of correlation $1-p$, independent of $(V,V')$ and of the other bonds. For $0<p\le1/2$ call a test successful if in both samples
+\begin{enumerate}
+\item every vertical bond of the test has value in $[2,3]$,
+\item every bond from its vertices to the exterior has absolute value at most $1/8$,
+\item $\|V\|_\infty\le 1/16$ and $|T|\le\sqrt p/16$, with the primed conditions in the second sample.
+\end{enumerate}
+In the two samples of a successful test both columns necessarily have constant spin in every optimizer. Indeed a broken vertical bond can be repaired by flipping one endpoint, gaining at least four and losing at most $2\cdot3/8$ elsewhere. This holds for both signs of each scalar. On configurations constant within each column, the central score is exactly $\sqrt w\,T$ times the two column spins multiplied together.
+
+There is a numerical $a>0$ for which each test succeeds with probability at least $a\sqrt p$. For a vertical bond use the common and difference coordinates $(J+J')/2$ and $(J-J')/2$, independent with standard deviations in $[\sqrt{3}/2,1]$ and $[0,1/2]$ respectively. Requiring the first to lie in $[2.3,2.7]$ and the second in $[-0.2,0.2]$ suffices. The small absolute values and small residuals have uniform positive probability by restricting the original and innovation coordinates near zero. Finally $|T|\le\sqrt p/32$ and absolute scalar innovation at most $1/64$ suffice for the last two scalar bounds. Their joint probability is at least a constant times $\sqrt p$. Only a bounded number of independent coordinates are used.
+
+Let $D_*$ be the least number of successful central bonds traversed along any graph path from $x$ to $y$, counting each central bond as one. This is a random weighted distance, with all other costs zero.
+\begin{lemma}\label{l:sign}
+For $0<p\le1/2$,
+\begin{equation}\label{e:sign}
+                   C_{xy}(p)\le\E e^{-D_*}.
+\end{equation}
+\end{lemma}
+\begin{proof}
+Reveal both residuals of every test and all bond pairs off the central bonds, leaving the scalar pairs unrevealed. Reveal both scalar magnitudes at each test. This determines all the successes since vertex sets are disjoint. Also reveal both scalar signs at unsuccessful tests. The remaining sign pairs $(s_i,s'_i)$ are conditionally independent between tests and each marginal sign is fair. Comparing the bivariate normal densities gives
+\[
+ \E[s_i s'_i\mid\text{revealed data}]
+       =\tanh\left(\frac{(1-p)|T_iT'_i|}{p(2-p)}\right)\le e^{-1}.
+\]
+All sign assignments have positive conditional probability. The almost sure uniqueness of the two bond words thus holds for every assignment outside one null set of data.
+
+Remove the successful central bonds and contract the remaining connected components. Each successful test joins two components, possibly the same, since each of its two columns is connected. Keep one edge per test in this quotient multigraph. Its ordinary distance between the probe components is $D_*$. To see this, project paths to the quotient and lift quotient paths using zero-cost connections inside components.
+
+Fixing the revealed data gives possibly different Boolean functions of the remaining signs in the two samples. In either sample reverse spins throughout one component. This operation preserves the constraints of constant spins within successful columns. It preserves all noncentral scores, and agrees on the successful central terms with negating the scalar signs incident to that component, excluding loops. Thus the probe product transforms with the character of the two probe components, with a trivial character if they coincide. This argument uses optimization restricted to the constant-column configurations, which always gives the unrestricted optimum.
+
+By this symmetry each nonzero Walsh coefficient in either function is indexed by an edge set of the quotient with odd-degree vertices exactly the two probe components when distinct, or none when equal. Its cardinality is at least $D_*$. In the conditional product expectation only equal Walsh sets survive. Their multipliers are products of the indicated sign correlations. Cauchy--Schwarz and Parseval bound the absolute conditional expectation by $e^{-D_*}$. Averaging proves \eqref{e:sign}.
+\end{proof}
+
+\section{The fixed graph}
+
+Partition the integers into pairs $I_j=\{2j,2j+1\}$, $j\in\mathbb Z$. We specify disjoint consecutive runs of pair indices, called strips on an axis. Their sizes will always be measured in pairs. For all sufficiently large integers $k$, partition the interval of indices $[2^k,2^{k+1})\cap\mathbb Z$ into $k$ consecutive intervals of lengths differing by at most one. Place a centered run of size $b_k$ in each, rounding either way, and reflect all these runs by $j\mapsto-j$. Take no other runs. By \eqref{e:ass} one may choose the initial $k$ so each run has at least four unused indices on each side within its interval. Use the same rule on both axes. Define $h(i)$ as the size of the run containing $i$ on the first axis, zero outside the runs, and define $v(j)$ similarly on the second.
+
+The type of a $2$ by $2$ block $I_i\times I_j$ is determined by the following rule.
+\begin{align*}
+ \mathrm{H}&\quad\text{if } h(i)>0\text{ and }h(i)\ge v(j),\\
+ \mathrm{V}&\quad\text{if } v(j)>h(i),\\
+ \mathrm{O}&\quad\text{if } h(i)=v(j)=0 .
+\end{align*}
+Across the common boundary of two vertically neighboring H blocks delete both vertical bonds. Across the common boundary of two horizontally neighboring V blocks delete both horizontal bonds. Make no other deletions. In particular, keep all bonds between different types. An H block can lose only vertical bonds, at most one at each vertex. The analogous statement holds in V blocks, so the deleted bonds form a matching.
+
+The full coordinate axes are retained. From any vertex off the axes at least one of the two steps reducing its distance to the origin is available. Thus $G_N$ is connected with diameter at most $4N$. The number of axis coordinates in runs inside $[-N,N]$ is at most
+\[
+         C\sum_{k\le K} k b_k\le C' K B.
+\]
+Here the lower growth ratio in \eqref{e:ass} bounds the sum geometrically. Every missing bond has an endpoint with a coordinate in a run. This proves the asserted deletion bound.
+
+For each vertex choose target coordinates outside the runs within distance $2B+2$ in each direction, moving toward zero where necessary to remain in the box. For large $N$ these distances suffice by eventual monotonicity and the intervening gaps. While both coordinates differ from their targets, at least one step toward the targets is available. Once the first coordinate is correct the entire column is available for vertical motion, and once the second is correct the entire row is available for horizontal motion. Two such target points are joined by a Manhattan shortest path using their intact rows and columns. Consequently
+\begin{equation}\label{e:metric}
+             d_{G_N}(x,y)\le\|x-y\|_1+C B .
+\end{equation}
+In particular the full rows and columns also exhibit a grid subdivision with $(2-o(1))N$ lines in each direction.
+
+\section{Crossing the strips}
+
+Call a strip complete if all its coordinate pairs are contained in $[-N,N]$. For a complete first-axis strip $S$ of size $b$, and a second-axis pair $I_j$ meeting the box, the blocks in $S\times I_j$ are either all H or all V. Here and below we also use $S$ for the union of its coordinate pairs and intersect transverse pairs with the box. In the H case call this rectangle a horizontal channel. In the V case, $I_j$ belongs to a second-axis strip of size strictly larger than $b$. Likewise, in a complete second-axis strip, every column pair gives a vertical channel if it is of type V throughout, and otherwise lies in a first-axis strip with size at least as large. This priority by size will allow a path to change channels only at a comparable cost.
+
+Use the following deterministic tests throughout $G_N$. In a horizontal channel of $b$ pairs use the boundaries between pairs number $1$ and $2$, $3$ and $4$, and so on in increasing coordinate order. At each such boundary take the test on the two columns touching it, across the full transverse pair. A transverse pair truncated at the box boundary uses the width-one test. Use the rotated prescription in every vertical channel of a complete second-axis strip. All test vertex sets are disjoint. Within any one channel their sets of incident bonds are also disjoint, since successive tested boundaries are four lattice steps apart. Thus success indicators are independent within each channel.
+
+\begin{lemma}\label{l:path}
+Consider a complete first-axis strip $S$ of size $b$. Let $M_S$ be the minimum number of successes over the following two classes of channels taken together.
+\begin{enumerate}
+\item the horizontal channels of $S$,
+\item the vertical channels of complete second-axis strips whose transverse coordinate pair is inside $S$.
+\end{enumerate}
+For a complete second-axis strip exchange the two axes as well as horizontal and vertical throughout. Any path staying in the strip and joining its first and last coordinate lines traverses at least $M_S$ successful central bonds.
+\end{lemma}
+\begin{proof}
+Take a first-axis strip and a path from its left to its right edge. It must visit an H block, since paths entirely in V blocks cannot cross any boundary between adjacent column pairs. We use strips with at least two pairs, ensured by the initial choice of scale.
+
+Successive H vertices along the path, ignoring the intermediate V vertices, can lie in different row pairs only by crossing an intervening run of V rows. Indeed neighboring H blocks in different row pairs have no joining vertical bond. Each maximal run of V rows inside the strip consists of exactly one second-axis strip, possibly truncated at the box boundary, since distinct strips are separated by unused pairs. To pass from H rows on one side to H rows on the other, the entire intervening strip must be present. A V excursion between those sides is confined to one column pair and traverses a complete vertical channel. It crosses all its tested boundaries, as required.
+
+If no such excursion occurs, all H vertices visited belong to the same horizontal channel. Every boundary between column pairs must be crossed, and the two endpoints of any such crossing belong to H blocks because all V crossings in that direction are deleted. Thus every tested boundary of that horizontal channel is traversed. The proof for the other axis is the same, with equality of strip sizes assigned to H in both arguments.
+\end{proof}
+
+\begin{lemma}\label{l:cost}
+There are numerical $c,C>0$ such that if $S$ has size $b$ and $b\sqrt p\ge C\log N$, then
+\begin{equation}\label{e:cost}
+                   \E e^{-M_S}\le e^{-c b\sqrt p}
+                 \qquad(0<p\le1/2).
+\end{equation}
+For complete strips on one fixed axis the variables $M_S$ are independent.
+\end{lemma}
+\begin{proof}
+Every channel in the family has length at least $b$ pairs by the priority rule. Each has at least $\lfloor b/2\rfloor$ independent tests with individual success probabilities at least $a\sqrt p$. Its number $Y$ of successes therefore satisfies
+\[
+             \E e^{-Y}\le(1-(1-e^{-1})a\sqrt p)^{\lfloor b/2\rfloor}
+                           \le e^{-c_0 b\sqrt p}.
+\]
+The family has at most $(2N+1)^2$ channels, since they are disjoint. Bound the maximum of $e^{-Y}$ by the sum to get \eqref{e:cost}. All tests belonging to the family have vertices in $S$ and use only incident bonds. The separation between strips on the same axis ensures that different families on that axis use disjoint pairs of disorder variables.
+\end{proof}
+
+If $0<p\le1/2$ and $\mathcal S$ consists of complete strips on one axis strictly between the two probe coordinates, then
+\begin{equation}\label{e:product}
+ C_{xy}(p)\le \prod_{S\in\mathcal S}\E e^{-M_S}.
+\end{equation}
+Indeed any probe path contains a crossing subpath inside each such strip, by taking the last visit to its near edge before the first visit to the far edge. The subpaths charge disjoint bonds, so $D_*\ge\sum_{S\in\mathcal S}M_S$. Apply Lemmas~\ref{l:sign}--\ref{l:cost}. No independence between perpendicular families is needed.
+
+\section{Noise and Hermite degree}
+
+\begin{proof}[Proof of Theorem~\ref{t:main}]
+If one probe coordinate differs by at least $\epsilon N$, there are at least $c_\epsilon\log N$ complete strips strictly between the coordinates on that axis with sizes at least $c_\epsilon B$. Here are details of the count. The intervening interval contains a subinterval of length at least $\epsilon N/4$ on one side of zero at absolute distance at least $\epsilon N/8$ from zero, up to rounding. Passing to full pair indices and reflecting if necessary leaves an interval of length at least $\epsilon N/10$ with indices between $\epsilon N/20$ and $N$. Its dyadic index levels belong to $[K-C_\epsilon,K]$. Every partition interval at those levels has length at most $C N/\log N$, and discarding the two partially intersected intervals still leaves at least $c_\epsilon\log N$ whole intervals. Their runs have the stated sizes by the upper growth ratio in \eqref{e:ass}.
+
+Choose a sufficiently large fixed $L=L_\epsilon$ and take
+\[
+                  p_0=L^2(\log N)^2/B^2 .
+\]
+For large $N$ this is below $1/2$ and Lemma~\ref{l:cost} applies to each of the counted strips throughout $p_0\le p\le1/2$. By \eqref{e:product} we have
+\[
+              C_{xy}(p)\le e^{-c_0 B\sqrt p\,\log N}
+                         \qquad(p_0\le p\le1/2).
+\]
+In particular,
+\begin{equation}\label{e:p0}
+             C_{xy}(p_0)\le e^{-c_1(\log N)^2}
+\end{equation}
+for $c_1=c_1(\epsilon)>0$. The normalized Hermite polynomials of a standard Gaussian pair at correlation $\rho$ have cross moments $\one_{m=n}\rho^n$, by comparing the exponential generating functions. Tensorization and Parseval thus give
+\[
+              C_{xy}(p)=\E(1-p)^D .
+\]
+The constant term vanishes by gauge symmetry at $x$. In particular the correlation is nonincreasing in $p$ and log-convex in $s=-\log(1-p)$ by H\"older. Interpolate \eqref{e:p0} from $s=0$ to $s_0=-\log(1-p_0)\le2p_0$. This proves \eqref{e:main} for $p\le p_0$. The direct estimate covers $p_0\le p\le1/2$, and monotonicity extends it to $1/2\le p\le1$ with a smaller constant. On $D\le c_2 B^2$ the multiplier at $p_0$ is at least $e^{-2L^2 c_2(\log N)^2}$. Taking $c_2<c_1/(4L^2)$ gives \eqref{e:tail}.
+
+The level bound for separated pairs follows directly. For the averaged level the fraction with $\|x-y\|_\infty<\epsilon N$ is at most $C(\epsilon+1/N)^2$. Choose $\epsilon$ sufficiently small depending on $q$ and bound the correlations of the other pairs by $q/2$ at a common deficit $C_q/B^2$. The distance variant follows by \eqref{e:metric} and $B=o(N)$. The geometry and deletion assertions were proved in Section~3.
+\end{proof}
+
+The construction uses long deterministic sequences of missing transverse bonds. Although they constitute a vanishing fraction of the volume, at the chosen boundaries they exclude all paths changing between neighboring channels. This last step has no direct analogue when those bonds are restored.
+\end{document}

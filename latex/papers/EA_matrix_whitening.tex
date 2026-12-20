@@ -1,0 +1,597 @@
+\documentclass[11pt]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,microtype}
+\usepackage[margin=1in]{geometry}
+\usepackage[colorlinks=true,allcolors=blue]{hyperref}
+\newcommand{\E}{\mathbb E}
+\newcommand{\PP}{\mathbb P}
+\newcommand{\R}{\mathbb R}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\Var}{\operatorname{Var}}
+\newcommand{\one}{\mathbf 1}
+\newcommand{\dd}{\,\mathrm d}
+\newcommand{\cF}{\mathcal F}
+\newcommand{\cL}{\mathcal L}
+\newcommand{\tr}{\operatorname{tr}}
+\newcommand{\op}{\mathrm{op}}
+\newcommand{\HS}{\mathrm{HS}}
+\newcommand{\dK}{d_{\rm K}}
+\newcommand{\eps}{\varepsilon}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{proposition}[theorem]{Proposition}
+\numberwithin{equation}{section}
+\setlength{\emergencystretch}{1em}
+\newcommand{\vy}{\boldsymbol y}
+\title{Whitening several planar spin overlaps with a covariance matrix measured from the same samples}
+\author{}
+\date{}
+\begin{document}
+\maketitle
+\vspace{-2em}
+\begin{abstract}
+For a fixed number of weighted overlap sums in a planar Gaussian Edwards--Anderson system we prove a joint standard normal limit after multiplication by the inverse square root of their empirical covariance matrix. We also prove a Gaussian mixture approximation for the original vector uniformly over convex sets. Jointly with the normalized vector we keep track of the covariance on its relative scale, even when its condition number grows. The conclusions are conditional on the first system and uniform over all temperatures, including zero, when $r p^{7/2}/(1+\log(1/p))^4\to\infty$. The weights may be chosen from a polynomial number of deterministic profiles after seeing the first system. An arbitrary additional sign at each site may depend on that system as well. For arbitrary bounded weights chosen from the first system we obtain the same comparisons after adding vanishing Gaussian noise under the weaker assumption $r p^3/(1+\log(1/p))^4\to\infty$. For the ordinary scalar overlap we obtain an equivalence between a central limit theorem and concentration of the measured scale, with a range depending on the finite-volume second moment. The proof uses a matrix version of comparison on distance shells and an estimate on the least eigenvalue which is uniform over directions.
+\end{abstract}
+
+\section{Statement}
+Let $W$ be a deterministic square of side $r$ in a finite square $\Lambda\subset\Z^2$, with free boundary and nearest-neighbor bonds. Use independent arrays $J,Z_0$ of independent standard Gaussian couplings, and set $J'=(1-p)J+\sqrt{p(2-p)}Z_0$ for $0<p\le1$. Take independent spin samples $\sigma,\tau$ given the respective disorders, from Gibbs weights proportional to $\exp(\beta\sum_{xy}J_{xy}\sigma_x\sigma_y)$ and its counterpart at $J'$. At $\beta=\infty$ sample uniformly among maximizers, retaining independent global signs. Write $\cF=\sigma(J,\sigma)$ and $s_x=\sigma_x\tau_x$.
+
+Fix $k\ge1$, $C_0<\infty$ and $c_0>0$. Consider a deterministic list of at most $r^{C_0}$ profiles $(w_x)_{x\in W}$ of column vectors in $\R^k$, satisfying
+\begin{equation}\label{eq:design}
+ \max_x\|w_x\|\le C_0,\qquad
+ r^{-2}\sum_{x\in W}w_x w_x^\top\succeq c_0 I_k .
+\end{equation}
+Choose one of these profiles and signs $e_x\in\{-1,1\}$ by any $\cF$-measurable rule. The sign $e_x$ multiplies the entire vector at $x$. Define
+\begin{equation}\label{eq:stat}
+ X=\frac1r\sum_{x\in W}w_x e_x s_x,\qquad
+ V=\frac1{r^2}\sum_{x,z\in W}K(x-z) w_x w_z^\top e_x e_z s_xs_z .
+\end{equation}
+
+We use the kernel of \cite{shell}. Fix an even smooth nonnegative function $\phi$ on $\R^2$ supported in the square of maximum-norm radius $1/8$, positive on the square of radius $1/16$. For dyadic $j=1,2,4,\ldots$ normalize $\psi_j(x)=c_j\phi(x/j)$ on $\Z^2$ to have $\ell^2$ norm one with $c_j>0$. Take
+\begin{equation}\label{eq:scales}
+ L=1+\log(1/p),\qquad \mathcal R=r p^{7/2}/L^4,\qquad t=\mathcal R^{1/10}
+\end{equation}
+and $a$ the least dyadic integer at least $p^{-9/4}L t^2$. Then
+\begin{equation}\label{eq:K}
+ K(u)=\sum_{j\le a}\omega_j\sum_z\psi_j(z)\psi_j(z+u),\qquad
+ \omega_j=j^2\bigg/\sum_{i\le a} i^2 ,
+\end{equation}
+with dyadic scale sums. In particular $V$ is a weighted sum of positive semidefinite matrices, and the term $j=1$ ensures $V\succeq c_0\omega_1 I_k$.
+
+Write $\mathcal P_k$ for the positive definite real symmetric matrices. Use the relative metric
+\begin{equation}\label{eq:metric}
+ d(A,B)=\inf\{s\ge0:e^{-s}A\preceq B\preceq e^s A\}
+       =\|\log(A^{-1/2}B A^{-1/2})\|_{\op}.
+\end{equation}
+This is the Thompson metric. The triangle inequality follows directly from the first formula. On $\R^k\times\mathcal P_k$ use the sum of Euclidean distance and $d$. Write $d_{\rm BL}$ for the supremum of absolute differences of means of functions with modulus and Lipschitz constant at most one, and $d_{\rm cvx}$ for the supremum of absolute probability differences on Borel convex subsets of $\R^k$. Let $G$ be a standard normal vector independent of both systems.
+
+\begin{theorem}\label{thm:joint}
+Suppose $\mathcal R\to\infty$. Uniformly in the choices above and $\beta\in[0,\infty]$,
+\begin{align}
+ \E\,d_{\rm BL}\big(\cL((V^{-1/2}X,V)\mid\cF),\cL((G,V)\mid\cF)\big)&\to0,\label{eq:white}\\
+ \E\,d_{\rm cvx}\big(\cL(V^{-1/2}X\mid\cF),\cL(G)\big)&\to0,\label{eq:whiteconvex}\\
+ \E\,d_{\rm cvx}\big(\cL(X\mid\cF),\cL(V^{1/2}G\mid\cF)\big)&\to0 .\label{eq:half}
+\end{align}
+For each deterministic list the maximum over profile and sign choices may be taken inside each expectation. Moreover, for a constant $c>0$ depending only on the fixed parameters,
+\begin{equation}\label{eq:lower}
+ \PP\big(\lambda_{\min}(V)<c\sqrt p\,t^{-1/3}\big)\to0 .
+\end{equation}
+At zero temperature one may omit $t^{-1/3}$ from this lower bound.
+\end{theorem}
+
+All matrix square roots are the positive ones. The conditional mixing distribution in \eqref{eq:half} is that of $V$ given the first system. The theorem does not assume concentration of this distribution or that correlations between different coordinates stay away from $\pm1$ by a deterministic constant.
+
+For example, use $k$ windows with weights $(\one_{W_i}(x))_{i=1}^k$. All choices of square subwindows form a polynomial-size list, and one may restrict to those satisfying \eqref{eq:design}. This includes disjoint windows of side at least $c r$ even if their boundaries are adjacent. Taking $e_x=\sigma_x$ gives the corresponding assertion for the second spin sample. The simultaneous normalization by the full empirical covariance handles possible dependence between nearby windows. The companion note \cite{mix} treats coordinatewise normalization with more freedom in the signs and in degenerate designs.
+
+\begin{corollary}[Regularization for arbitrary bounded weights]\label{cor:reg}
+Allow any $\cF$-measurable vectors $w_x$ with $\|w_x\|\le C_0$, with no list or lower bound in \eqref{eq:design}. Allow the same signs as in \eqref{eq:stat}. Choose a deterministic parameter $p^{5/4}\le\kappa\le2$ and suppose
+\begin{equation}\label{eq:general}
+  L_\kappa=1+\tfrac45\max(0,\log(1/\kappa)),\qquad
+ \mathcal R_\kappa=r p\kappa^2/L_\kappa^4\to\infty .
+\end{equation}
+In this assertion take $t=\mathcal R_\kappa^{1/10}$ and let $a$ be the least dyadic integer at least $(p\kappa)^{-1}L_\kappa t^2$ in \eqref{eq:K}. Let $G_0$ be standard Gaussian independent of both systems and $G$. Put
+\begin{equation}\label{eq:reg}
+ \zeta=\kappa/(p\sqrt t),\qquad
+ \widetilde X=X+\zeta G_0,\qquad
+ \widetilde V=V+\zeta^2 I .
+\end{equation}
+Then \eqref{eq:white}--\eqref{eq:half} hold with $\widetilde X,\widetilde V$ in place of $X,V$, uniformly over these rules. In particular, for any $h=h_r$ with $h/\zeta\to\infty$ and all Borel convex $C$,
+\begin{equation}\label{eq:enlarged}
+ \PP(X\in C\mid\cF)\le
+ \PP(V^{1/2}G\in C^{+h}\mid\cF)+\Delta_r ,
+\end{equation}
+and likewise with $X$ and $V^{1/2}G$ interchanged. Here $C^{+h}$ denotes the open $h$-neighborhood of $C$, and the same nonnegative $\Delta_r$ works for all $C$, with $\E\Delta_r\to0$. One can take $h=(\kappa/p)t^{-1/4}$.
+\end{corollary}
+
+Choosing $\kappa=p$ gives additive enlargements $h=t^{-1/4}\to0$ for the original sums under $rp^3/L^4\to\infty$. In particular $p=r^{-\alpha}$ with $0<\alpha<1/3$ is allowed for this conclusion. The enlargement matters for a distribution concentrated near a lower-dimensional set. For $\kappa>p$ the assertion still holds, though the stated enlargement need not vanish. Choosing $\kappa=p^{5/4}$ recovers the scales of Theorem~\ref{thm:joint} and gives $h=p^{1/4}t^{-1/4}$.
+
+\begin{corollary}[A criterion for deterministic normalization]\label{cor:chi}
+Take the ordinary overlap sum $X=r^{-1}\sum_{x\in W}s_x$ and let $\chi=\E X^2$. Then $1\le\chi\le4p^{-2}$. Suppose
+\begin{equation}\label{eq:chi}
+ \frac{rp^3\chi}{(1+\max\{0,\log(1/(p\sqrt\chi))\})^4}\longrightarrow\infty .
+\end{equation}
+Use $V$ in \eqref{eq:stat} with $w_x=e_x=1$, and use the scale of Corollary~\ref{cor:reg} at $\kappa=p\sqrt\chi$. The following are equivalent.
+\begin{enumerate}
+ \item $X/\sqrt\chi$ converges in distribution to $N(0,1)$.
+ \item $V/\chi\to1$ in probability.
+ \item $\E\,d_{\rm cvx}(\cL(X/\sqrt\chi\mid\cF),N(0,1))\to0$.
+\end{enumerate}
+\end{corollary}
+
+The sufficient range for this equivalence includes $rp^3/L^4\to\infty$, in particular $p=r^{-\alpha}$ for $0<\alpha<1/3$. It includes all $rp\to\infty$ when $\chi\ge c p^{-2}$ for some fixed $c>0$. The equivalence leaves the concentration of $V/\chi$ open. Section~\ref{sec:test} gives a version for vector normalizations measurable in the first system.
+
+The proof of the regularized comparison uses no lower bound on $V$. The Gaussian perturbation in \eqref{eq:reg} accounts exactly for the added covariance in the moment recursion. To remove that perturbation in Theorem~\ref{thm:joint} we need a lower bound on the smallest eigenvalue of $V$. We prove that bound next.
+
+\section{A uniform lower bound on the covariance}
+This section uses only the setting of Theorem~\ref{thm:joint}, with $\kappa=p^{5/4}$. We first prove \eqref{eq:lower}. Put $\delta=\sqrt p\,t^{-1/3}$, or $\sqrt p$ at zero temperature. Let $\eps=a/r$ and $n=\lfloor\eps^{-1/2}\rfloor$. By \eqref{eq:scales},
+\begin{equation*}
+ \eps\asymp p^{5/4}L^{-3}t^{-8},\qquad
+ n/\log r\to\infty,\qquad a^2\delta/\log r\to\infty .
+\end{equation*}
+
+Draw $n$ independent sites $z_i$ uniformly in $W$ trimmed by $a$ layers, independently of the spin systems. They are pairwise separated in maximum norm by more than $2a$ except with probability $O(n^2\eps^2)=o(1)$. At each site take a uniform independent residue class modulo five in both coordinates. Inside the square $|x-z_i|_\infty\le a/16$ take as candidate centers all sites in that class. For separated choices their $5$ by $5$ squares are disjoint. Put
+\begin{equation*}
+ W_i^*=\sum_{x\in W}\psi_a(x-z_i)w_x e_x s_x,\qquad
+ D_i=\sum_{x\text{ candidate at }i}\psi_a(x-z_i)^2 w_x w_x^\top .
+\end{equation*}
+For every deterministic profile, $\|D_i\|_{\op}\le C$ and $\E D_i\succeq c I_k$. Indeed each $x$ at distance at least $2a$ from the boundary has at least $c a^2$ choices of $z_i$ within this smaller square, each with $\psi_a(x-z_i)\ge c/a$, and the residue class selects $x$ with probability $1/25$. The omitted boundary has $O(ar)$ sites with bounded weights. Thus \eqref{eq:design} gives the assertion. Applying Hoeffding's inequality to the entries and taking a union bound over the list, with probability tending to one
+\begin{equation}\label{eq:designavg}
+ n^{-1}\sum_i D_i\succeq c' I_k
+\end{equation}
+for every profile. This calculation precedes discarding nonseparated choices.
+
+We use the protected centers of \cite[Section 8]{shell}, including their thermal version. We give the details of selection because the chosen profile can depend on the first disorder. In each candidate square use the eight bonds in the ring surrounding the center, the four spokes and the twelve outward bonds incident to the ring. The following choices give independent eligibility at probability at least $c\delta$ in each square. Thin eligibility by independent auxiliary coins to a common probability $c'\delta$.
+\begin{itemize}
+\item At $\beta\le1$ require all four $J'$ spokes to have absolute value at most $1/4$. Conditional on the disorders and all other spins the eligible second spins are independent with variances bounded below, by their bounded local fields.
+\item At $1<\beta\le t^{1/3}/\sqrt p$, require the same bound, absolute spoke sum at most $1/\beta$, ring bonds at least $20$, and outward bonds of magnitude at most one, all for $J'$. The probability is at least $c/\beta$ since three spokes may lie in $[-1/32,1/32]$ and the fourth within $1/(8\beta)$ of minus their sum. Require also that the second spins on the ring coincide. Given the disorders and spins exterior to all eligible ring-and-center regions, these regions are independent. Aligning a nonconstant ring gains at least $80-2(12+1)$ in score. Comparing the $2^9$ assignments gives a fixed positive lower bound on the probability of alignment. Thin this success independently to a constant probability conditional on the disorders and exterior spins, using the exact conditional probabilities. Thus given the candidate locations, the final selection indicators are independent Bernoulli variables of probability a constant times $\delta$. The extra test and thinning do not depend on the center spins once the rings and exterior are known. These center spins are conditionally independent with variances bounded below by the spoke sum constraint.
+\item At $\beta>t^{1/3}/\sqrt p$, including infinity, keep the same $J'$ ring and outward bounds. Require $|J_e|\le1/4$ on the spokes, $|\sum_{\rm spokes} J_e|\le q_0=\sqrt{p(2-p)}$, and the four spoke innovations $(Z_0)_e$ all in $[1,2]$ or all in $[-2,-1]$. This has probability at least $c\sqrt p$ by the same interval argument. Hide just the common sign of the innovations at selected centers. These signs are independent and fair given the other disorder data, auxiliary coins and first sample. The new spoke sum has the hidden sign and magnitude at least $3q_0$, with each magnitude at most $9/4$.
+
+Impose ring alignment in the second law at the selected sites, normalizing separately at each disorder. At zero temperature this already holds by the gain $80-2(12+4\cdot9/4)=38$. At finite temperature the total variation cost is at most $C n a^2 e^{-38\beta}=o(1)$ by local comparison, since $\log(na^2)=O(L+\log t)$. Summing out the center contributes $2\cosh(\beta\sum J'_e)$, independent of the ring sign, or an additive score $|\sum J'_e|$ upon optimization. Hence the other second spins reveal no information on the hidden signs. For zero temperature use a representative fixed outside the centers with an independent global sign. Relative to its ring a selected center is then fair. At finite temperature its mean averages two hyperbolic tangents of opposite signs and thus has modulus at most $1/2$. The remaining center signs are independent after the exterior is revealed.
+\end{itemize}
+
+In all cases let $D_i'$ be the restriction of $D_i$ to finally selected centers. Conditional just on the separated candidate locations, the selection indicators are independent of one another with probability $c'\delta$ (adjusting $c'$ after thinning). For fixed profiles each summand in $D_i$ has norm at most $C/a^2$. Bernstein's inequality applied entrywise to the sum over $i$ gives deviations of size $c''n\delta$ with probability at most $C e^{-c n a^2\delta}$, for any sufficiently small fixed $c''>0$. A union bound over the list and \eqref{eq:designavg} imply
+\begin{equation}\label{eq:design2}
+ \sum_i D_i'\succeq c n\delta I_k
+\end{equation}
+simultaneously with probability tending to one. Also with high probability each row contains at most $C a^2\delta$ selected centers by the same inequality and a union bound. These estimates are made before the data-dependent choice of profile is used.
+
+Now reveal all data except for the independent signs described above, so the profile and all $e_x$ are known. The matrix with rows $(W_i^*)^\top$ is a fixed conditional mean matrix $B$ plus an independent-row centered matrix $H$. The sum of the conditional row covariances of $H$ dominates $c\sum_i D_i'$ since the extra sign is common to every coordinate at a site. Each row has conditional second and fourth norm moments bounded by $C\delta,C\delta^2$, by the count bound and expansion of centered independent bounded summands. Conditional Chebyshev therefore gives $H^\top H\succeq c n\delta I_k$ with high probability. Let $P_B$ project onto the column space of $B$. Its rank is at most $k$, so conditional independence of the centered rows gives $\E[\|P_B H\|_{\HS}^2\mid\text{revealed data}]\le Ck\delta$. Consequently
+\begin{equation*}
+ \sum_i W_i^*(W_i^*)^\top=(B+H)^\top(B+H)
+ \succeq H^\top(I-P_B)H\succeq c n\delta I_k
+\end{equation*}
+with probability tending to one, also in the original law by the variation bound.
+
+Finally, conditional on the two systems the $z_i$ were independent uniform draws. If the spatial mean matrix of the bump outer products on the trimmed square has least eigenvalue below $c\delta/2$, testing a minimizing unit vector and using Markov's inequality gives conditional probability at most $1/2$ of the sample lower bound with constant $c$. Therefore the spatial mean has least eigenvalue at least $c\delta/2$ with probability tending to one. The trimmed square has $(1-o(1))r^2$ sites and $\omega_a\ge3/4$. This proves \eqref{eq:lower}.
+
+\section{Multilinear trace estimates}
+The proof of Corollary~\ref{cor:reg} and its normalization criterion does not use the preceding section. From now on we use the parameter $\kappa$, the scales $t,a$ and the arbitrary bounded weights of Corollary~\ref{cor:reg}. We recover Theorem~\ref{thm:joint} by taking $\kappa=p^{5/4}$ under its additional profile assumptions.
+View the vectors $y_x=(p/r)w_x e_x s_x$ as columns, with $\vy$ the matrix whose rows are $y_x^\top$. Put
+\begin{equation*}
+ S=\sum_x y_x=p X,\qquad U=\vy^\top K\vy=p^2 V,\qquad
+ T=\lceil L_\kappa+\log t\rceil,\qquad \lambda=\kappa^2/t.
+\end{equation*}
+Here and below a kernel also denotes its matrix restricted to $W$. The relevant size parameter is $N_0=rp=\kappa^{-2} L_\kappa^4 t^{10}$, which tends to infinity. In particular
+\begin{equation}\label{eq:size}
+ \sum_x\|y_x\|\le C_0 N_0,\qquad \lambda^{-1}\le N_0,\qquad
+ \log N_0\asymp T,\qquad \log(pa)=O(T).
+\end{equation}
+We have
+\begin{equation}\label{eq:orders}
+ T^3\eps/\sqrt\lambda\to0,\qquad \eps^{-1/T}=O(1),\qquad
+ \eps=a/r\asymp \kappa L_\kappa^{-3}t^{-8},\qquad
+ \zeta=\sqrt\lambda/p .
+\end{equation}
+These follow by substitution, using $\kappa\le2$ and $pa\asymp\kappa^{-1}L_\kappa t^2$. For $\kappa=p^{5/4}$ under the additional assumptions of Theorem~\ref{thm:joint}, the previous section gives
+\begin{equation}\label{eq:tiny}
+ \lambda\|(U+\lambda I)^{-1}\|_{\op}\to0\quad\text{in probability}.
+\end{equation}
+Constants may depend on $k,C_0,c_0$ and the cutoffs. We write $\|\cdot\|_q$ for unconditional $L^q$ norms, using the operator norm on matrices.
+
+Take $M(u)=\eta(u/a)$ with the smooth even cutoff $\eta$ of \cite{shell}, equal to one on $|u|_\infty\le1$ and zero outside radius two, with values in $[0,1]$. Define $b_0$ as the largest dyadic integer at most $a\min(1,\kappa^{1/3})$, and
+\begin{equation}\label{eq:R}
+ R_0=(1-K)\eta(\cdot/b_0),\quad
+ R_b=(1-K)(\eta(\cdot/b)-\eta(2\cdot/b)),\quad
+ \rho=b/a
+\end{equation}
+for dyadic $b_0<b\le a$. Then $M-K=R_0+\sum_b R_b$. If $\kappa\ge1$ there are no shells and $b_0=a$.
+
+\begin{lemma}\label{lem:logs}
+The bounds in \cite[Lemma 2.1]{shell} on $K\circ K$, $K^{-1/2} M K^{-1/2}$ and the shell matrices hold with the present $T$. More precisely, for $u\ne0$ and $\nu=|u|_\infty$,
+\begin{equation}\label{eq:pointwise}
+ 0\le 1-K(u)\le C(\nu/a)^2(1+\max\{0,\log(a/\nu)\}).
+\end{equation}
+For $b_0<b\le a$ and $K_b$ the kernel of largest scale $b$,
+\begin{equation}\label{eq:opb}
+ |R_b(u)|\le CT\rho^2,\qquad
+ \|K^{-1/2}R_b K^{-1/2}\|_{\op}\le CT,\qquad
+ R_bK^{-1}R_b\preceq CT^2\rho^2 K_b .
+\end{equation}
+\end{lemma}
+\begin{proof}
+The bounds $K\circ K\preceq CK$, $\|K^{-1/2} M K^{-1/2}\|_{\op}\le C$ in that lemma have no logarithmic factor. For \eqref{eq:pointwise}, the autocorrelation $k_j$ of $\psi_j$ satisfies $0\le1-k_j(u)\le C\min(1,\nu^2/j^2)$ by the squared norm of the translated difference. Sum the weights below $\nu$ directly and count the remaining dyadic scales. On a shell, $1+\log(a/b)=O(T)$ since $b/a>\kappa^{1/3}$. Hence the pointwise estimate there. For a fourth coordinate difference, the bound
+\begin{equation*}
+ \|\nabla_i^4 R_b\|_{\ell^1}\le C(1+\log(a/b))/a^2
+\end{equation*}
+also counts only scales above $b$. Indeed, when $j\le 2b$ the autocorrelation vanishes on the support of $\eta(\cdot/b)-\eta(2\cdot/b)$, so the fourth difference of the product with $1-k_j$ has $\ell^1$ norm at most $C/b^2$ before the weight. These weights sum to $O(b^2/a^2)$. For $j>2b$ the bound at each of the two radii in \cite[(2.11)]{shell} is $C/j^2$ before the weight. Thus $|\widehat R_b(\xi)|\le CT b^4 a^{-2}(1+b|\xi|_\infty)^{-4}$ by the pointwise bound and summation by parts. The same Fourier comparison as in \cite[(2.12)]{shell} proves \eqref{eq:opb}, including after restriction to $W$.
+\end{proof}
+
+Define
+\begin{align*}
+ y^{(x)}_v&=(1-M_{xv})y_v,\qquad
+ N_x=\sum_v M_{xv}y_v,\qquad N_x^b=\sum_v(R_b)_{xv}y_v,\\
+ U_x&=(\vy^{(x)})^\top K\vy^{(x)},\qquad F_x=U-U_x,\\
+ Y&=\vy^\top R_b\vy,\qquad Y_x=(\vy^{(x)})^\top R_b\vy^{(x)},\qquad
+ F_x^b=Y-Y_x .
+\end{align*}
+
+The scalar gauge bound of \cite[(3.1)]{shell} is
+\begin{equation}\label{eq:gauge}
+ \E\left|\E\left[\prod_{z\in\boldsymbol x}s_z\,\middle|\,\cF\right]\right|
+ \le e^{-p d_*(\boldsymbol x)}
+\end{equation}
+for any even list, with $d_*$ the least total pairing distance in $\ell^1$. It follows from the Hermite degree forced by the odd sites of the list. All bounded profile coefficients and signs may be taken outside the inner expectation. Thus the same Gaussian comparison applies to arbitrary mixed coordinate monomials, with one scalar Gaussian field of covariance $C_0^2(p/r)^2 e^{-p|x-z|_1/2}$. In particular, as in \cite[Lemma 3.1]{shell},
+\begin{align}
+ \|F_x\|_q+\|F_x^b\|_q&\le C q\eps^2\qquad(q\ge2),\label{eq:Fbasic}\\
+ \|\vy^\top R_0\vy\|_q&\le C_q T\big((pa)^{-2}+(b_0/a)^3\eps\big)=o(\lambda)
+ \qquad(q\ge2\ \text{fixed}).\label{eq:Rnear}
+\end{align}
+Indeed after absolute values each entry in the first estimate is compared to the square of a Gaussian sum on a square of side $O(a)$. For the second use the nonnegative entries of $R_0$ and the scalar trace and Hilbert--Schmidt bounds. In detail, write $\Gamma$ for the comparison covariance. By \eqref{eq:pointwise}, counting displacements at maximum-norm distance $j$ gives
+\begin{equation*}
+ \tr(R_0\Gamma)\le C\frac{p^2}{a^2}\sum_{j\ge1} j^3 e^{-pj/2}
+   (1+\max\{0,\log(a/j)\})\le CT(pa)^{-2}.
+\end{equation*}
+For the last bound use $\log(pa)=O(T)$ and $\max(0,\log(1/(pj)))\le 1/(pj)$. Also $|R_0(u)|\le CT(b_0/a)^2$ by \eqref{eq:pointwise} and $1+\log(a/b_0)=O(T)$. The Hilbert--Schmidt term is at most $C r^{-2}\|R_0\|_{\HS}\le CT(b_0/a)^3\eps$ by row sums of $\Gamma$ and the support of $R_0$. Finally $(pa)^{-2}\le\kappa^2 L_\kappa^{-2}t^{-4}$ and $(b_0/a)^3\le\kappa$, giving $o(\lambda)$ by \eqref{eq:orders}.
+
+For $\lambda\le\mu\le1$ let $A=U+\mu I$ and use the normalized quantities
+\begin{equation*}
+ \xi_x=A^{-1/2}y_x,\quad n_x=A^{-1/2}N_x,\quad
+ f_x=A^{-1/2}F_x A^{-1/2},\quad
+ n_x^b=A^{-1/2}N_x^b,\quad f_x^b=A^{-1/2}F_x^b A^{-1/2}.
+\end{equation*}
+An expression such as $[\xi_x n_x^u f_x^v]$ below means the product of any chosen scalar entries of the indicated factors, with repetitions allowed.
+
+\begin{lemma}\label{lem:trace}
+For fixed $q\ge2$ the following bounds hold uniformly for integers in the indicated ranges once $r$ is sufficiently large.
+\begin{align}
+ \left\|\sum_x[\xi_x n_x^u f_x^v]\right\|_q
+ &\le (CT\eps/\sqrt\mu)^{u+2v-1},\qquad 2\le u+2v\le4T,\label{eq:trace1}\\
+ \left\|\sum_x[\xi_x n_x^b (f_x^b)^u f_x^v]\right\|_q
+ &\le CT^2(CT\eps/\sqrt\mu)^{2(u+v)}
+ \rho^{2\one_{\{u\ge1\}}},\qquad 1\le u+v\le2T.
+ \label{eq:trace2}
+\end{align}
+In \eqref{eq:trace2} the superscript $b$ on $n_x^b$ denotes one shell factor.
+\end{lemma}
+\begin{proof}
+We spell out the extension of \cite[Section 4]{shell}, in particular why the random directions in $A^{-1/2}$ cause no coefficient loss in the two retained factors. Each occurrence of a basic normalized site coordinate contracts $y_v$ against a vector $d=A^{-1/2}e_i$ for a coordinate unit vector $e_i$. Write $y(d)=\vy d$ and set
+\begin{equation*}
+ z_d=K^{1/2}y(d),\quad
+ D_d=K^{1/2}\operatorname{diag}(y(d))K^{1/2},\quad
+ P=K^{-1/2} M K^{-1/2},\quad P_b=K^{-1/2}R_b K^{-1/2}.
+\end{equation*}
+Deterministically $\|d\|\le\mu^{-1/2}$, $\|z_d\|^2=d^\top U d\le1$ and $\|D_d\|_{\HS}^2\le C$ since $K\circ K\preceq CK$. Also $\|P\|_{\op}\le C$ and $\|P_b\|_{\op}\le CT$ by Lemma~\ref{lem:logs}.
+
+For a vector $v$ of products of local factors, write $D_{d,v}=K^{1/2}\operatorname{diag}(y(d)_x v_x)K^{1/2}$. The local factors in $v_x$ may be any linear term $N_x,N_x^b$ or any of the quadratic terms obtained by writing $F_x,F_x^b$ as the sum of two chains minus one triangle, with one direction $d$ per basic site variable. Explicitly the quadratic terms use $H=K$ or $R_b$ and have the forms
+\begin{equation*}
+ \sum_{i,j}M_{xi}H_{ij}y(d_1)_i y(d_2)_j,\qquad
+ \sum_{i,j}M_{xi}H_{ij}M_{xj}y(d_1)_i y(d_2)_j ,
+\end{equation*}
+including the reversed chain. With $l$ the total degree of $v_x$ in the site variables and $l\le4T$, one has
+\begin{equation}\label{eq:tr}
+ \|D_{d,v}\|_{2T}\le (CT\eps/\sqrt\mu)^{l+1},\qquad
+ \|D_{d,v}P_b\|_{2T}\le CT\rho(CT\eps/\sqrt\mu)^{l+1}.
+\end{equation}
+The first bound gains a further factor $CT\rho^2$ if a linear shell factor occurs in $v_x$. Indeed, expand the $l+1$ random directions against the coordinate basis. There are at most $k^{l+1}$ terms, each with scalar coefficient at most $\mu^{-(l+1)/2}$ pointwise. For each fixed coordinate choice the proof of \cite[Lemma 4.1]{shell} applies without change by \eqref{eq:gauge}. In brief, the trace of the $T$-th power of the product of the matrix with its transpose expands into $2T(l+1)$ site positions in a connected graph. For each Gaussian pairing retain its $T(l+1)$ edges in a spanning tree. Their row sums cost $C/r^2$ each and the other tree edges cost $Ca^2$ each. The root has $r^2$ choices. Taking the $2T$-th root after summing the pairings gives $(CT\eps)^{l+1}$ since $\eps^{-1/T}$ stays bounded. A shell edge can be bounded by $CT\rho^2$ times its support indicator. For the second bound use $R_b K^{-1} R_b\preceq CT^2\rho^2 K_b$ from \eqref{eq:opb}, with $K_b$ the kernel of largest scale $b$. The trace then has alternating edges $K,K_b$, with the same bounds. This proves \eqref{eq:tr}.
+
+To prove \eqref{eq:trace1}, if a triangle occurs choose one. The aggregate has the form $\tr(D_{d,v}P D_{d_1}D_{d_2}P)$, with $v$ containing the remaining factors. The two middle matrices are bounded in Hilbert--Schmidt norm and the first in operator norm by \eqref{eq:tr}. If there are at least two factors, all chains or linear terms, take two. Each is a vector of the form $K^{1/2}P z_{d_1}$ or $K^{1/2}P D_{d_1}z_{d_2}$. Their remaining vectors after removing $K^{1/2}$ are paired through $D_{d,v}$. Bound both endpoint $z$ vectors by one, and each remaining $D$ in operator norm by \eqref{eq:tr}. A single chain gives $z_d^\top P D_{d_1} z_{d_2}$. Thus exactly two of the $1+u+2v$ basic factors are retained without a power of $\mu^{-1/2}$. H\"older uses at most three operator norms.
+
+In \eqref{eq:trace2} a selected triangle inserts $P_b$ or $I$ between the two middle matrices, and $v$ includes the linear shell factor. The extra cost is at most $CT^2\rho^2$. With no triangle, take the linear shell factor and a shell chain if $u\ge1$, or any chain otherwise. This gives
+\begin{equation*}
+ z_d^\top P_b D_{d',v}P D_{d_1}P' z_{d_2},\qquad
+ P'=P_b\ \text{if }u\ge1,\quad P'=I\ \text{otherwise}.
+\end{equation*}
+Apply \eqref{eq:tr} to $D_{d',v}P_b$ and $D_{d_1}P'$. When $u\ge1$ both yield a gain $\rho$. The expansion of quadratic terms in both assertions costs at most three per factor, absorbed in the constant inside the power. This proves the lemma.
+\end{proof}
+
+\section{Analytic functions of the deleted covariance}
+The next lemma permits tests depending on all entries of the empirical covariance. We need a polynomial approximation of degree $\mu^{-1/2}$ up to logarithms. To achieve it for matrix arguments we first lift a positive semidefinite matrix to a square root, then average out the extra orthogonal coordinates.
+
+Put $D=\lceil \kappa^{-1}L_\kappa t\rceil$. In the following lemma the parameters are either
+\begin{equation}\label{eq:params}
+ (\mu,d,D_*)=(\lambda,a,D)
+ \quad\text{or}\quad
+ (\lambda\rho^{-2},b/2,\lceil \rho \kappa^{-1}L_\kappa t\rceil)
+\end{equation}
+for a shell $b$. Then $D_*\le D$, $D\eps^2\to0$, $D_*\sqrt\mu\ge L_\kappa\sqrt t$ and $pd/D_*\to\infty$ uniformly. Indeed $pa\ge\kappa^{-1}L_\kappa t^2$ and $\rho>\kappa^{1/3}$ for all the shells, so $\lambda\le\lambda\rho^{-2}\le1$ and $\rho\kappa^{-1}L_\kappa t\to\infty$.
+
+Let $\Psi$ be a scalar holomorphic function on the complex symmetric matrices $B$ with $\Re B\succ0$. Allow $\Psi$ to be $\cF$-measurable, with deterministic constants $C_1$ in the growth bound
+\begin{equation}\label{eq:growth}
+ |\Psi(B)|\le C_1\big(1+\|B\|_{\op}+\|(\Re B)^{-1}\|_{\op}\big)^{C_1}.
+\end{equation}
+This includes any fixed product of entries of $B^{-1}$ and $B^{-1/2}$. Indeed $\|(B+sI)^{-1}\|_{\op}\le(\lambda_{\min}(\Re B)+s)^{-1}$ for $s\ge0$, and integrating against $s^{-1/2}\dd s/\pi$ gives a holomorphic extension of the inverse square root.
+
+\begin{lemma}\label{lem:remote}
+Let $Z_x$ be a polynomial of bounded degree with deterministic coefficients in the entries of $y_v$ at distances $|v-x|_\infty>d$. The chosen weights and signs are included in $y_v$. Suppose that replacing all coefficients by their moduli and every scalar site coordinate by $C_0p/r$ gives a value at most $N_0^{C_1}$. This holds for any fixed product of entries of the remote linear and quadratic forms above by \eqref{eq:size}. Then for every coordinate $i$ and every fixed $A_0>0$,
+\begin{equation}\label{eq:remote}
+ \sum_x \E\left|\E[y_{x,i} Z_x\Psi(U_x+\mu I)\mid\cF]\right|=o(N_0^{-A_0}).
+\end{equation}
+\end{lemma}
+\begin{proof}
+Fix a large $B_0\ge1$. We first approximate $\Psi(\mu I+H H^\top)$ as a function of the $l=k^2$ entries of a real $k$ by $k$ matrix $H$ in the cube $[-\sqrt{B_0},\sqrt{B_0}]^l$. Use the substitution
+\begin{equation*}
+ H_{ij}=\frac{\sqrt{B_0}}2(z_{ij}+z_{ij}^{-1}),\qquad
+ |\log|z_{ij}||\le c_{B_0,k}\sqrt\mu .
+\end{equation*}
+For a sufficiently small constant this gives $\|\Im H\|_{\op}\le\sqrt{\mu/2}$, hence
+\begin{equation*}
+ \Re(\mu I+HH^\top)=\mu I+(\Re H)(\Re H)^\top-(\Im H)(\Im H)^\top
+ \succeq (\mu/2)I .
+\end{equation*}
+The function is bounded there by $C_{B_0}\mu^{-C_1}$ after increasing the constant. Expand in a multiple Laurent series. The coefficient at a multi-index $\nu\in\Z^l$ is bounded by $C_{B_0}\mu^{-C_1}e^{-c_{B_0,k}\sqrt\mu|\nu|_1}$ by choosing the appropriate circles. Truncate at $|\nu|_\infty\le D_*$ and pair opposite powers in each coordinate. The result $P(H)$ is a sum of products of Chebyshev polynomials $T_j(H_{uv}/\sqrt{B_0})$, $j\le D_*$. For some fixed $C_2$,
+\begin{align}
+ \sup_{|H_{ij}|\le\sqrt{B_0}}
+ |P(H)-\Psi(\mu I+HH^\top)|
+ &\le N_0^{C_2}e^{-c_{B_0,k}D_*\sqrt\mu},\label{eq:cube}\\
+ |P(H)|&\le N_0^{C_2}
+   \left(2\max\{1,\|H\|_{\op}/\sqrt{B_0}\}\right)^{lD_*}
+ \qquad(H\text{ real}).\label{eq:tail}
+\end{align}
+Here the first supremum is on the real cube. The first estimate sums geometric tails, and the second uses $|T_j(x)|\le(2\max(1,|x|))^j$. The coefficient sum in monomials is at most $N_0^{C_2}3^{lD_*}$ by the Chebyshev recurrence.
+
+For a positive semidefinite $Q$ take $H=Q^{1/2}O$ with a uniform orthogonal matrix $O$. Then $\E_O P(H)$ is a polynomial $P_0(Q)$ in the entries of $Q$ of degree at most $lD_*$ and coefficient sum at most $N_0^{C_2}C_k^{lD_*}$ after enlarging constants. We verify the latter point. Integrate the columns of $O$ from last to first. Conditional on the preceding columns, column $j$ is uniform on the unit sphere in their orthogonal complement of dimension $s=k-j+1$. The corresponding column of $H$ has odd moments zero, and a product of $2u$ of its entries has conditional mean given by the pairing sum with covariance factors
+\begin{equation*}
+ Q_{ab}-\sum_{h<j}H_{ah}H_{bh},
+\end{equation*}
+divided by $s(s+2)\cdots(s+2u-2)$. This follows by writing a standard Gaussian on the complement as radius times direction. The number of pairings divided by that denominator is at most one. Expansion of each pair thus costs at most $k$ in coefficient sum. Counting every $Q$ entry as two degrees preserves total degree at each of the $k$ integrations. This proves the asserted exponential bound and also applies at singular $Q$. All coefficients are measurable in any first-system data used by the function. The sum of their individual essential upper bounds is also at most $N_0^{C_2} C_k^{lD_*}$ after increasing $C_2$, since each coefficient obeys this estimate and there are at most $(1+lD_*)^l$ monomials.
+
+If $\|Q\|_{\op}\le B_0$ then $Q^{1/2}O$ lies in the cube, so \eqref{eq:cube} applies to $P_0(Q)$ with target $\Psi(\mu I+Q)$. For $\|Q\|_{\op}>B_0$ the bound in \eqref{eq:tail} becomes $N_0^{C_2}(4\|Q\|_{\op}/B_0)^{lD_*/2}$. For every fixed $C_3$ and $1\le j\le C_3 D$,
+\begin{equation*}
+ \E\|U_x\|_{\op}^j\le C^j .
+\end{equation*}
+Indeed, use the trace, expand its powers and apply \eqref{eq:gauge} after bounding the profile entries. The resulting moment is bounded by $C^j$ times the $j$-th moment of the positive Gaussian quadratic form with kernel $K$ used in \cite[Lemma 3.1]{shell}. Its covariance-weighted eigenvalues have bounded sum and maximum $O(\eps^2)$, so the estimate there applies since $C_3D\eps^2\to0$. Consequently $P_0(U_x)$ has polynomially bounded second moment for large enough $B_0$, and the probability of $\|U_x\|_{\op}>B_0$ is at most $(C/B_0)^{D_*}$. Since $D_*\sqrt\mu/\log N_0\to\infty$, Cauchy--Schwarz and \eqref{eq:cube} show that the total approximation cost is smaller than every fixed inverse power of $N_0$.
+
+Finally the exposed occurrence of $x$ in every even monomial must pair at distance greater than $d$. Take $e^{-pd/2}$ out of \eqref{eq:gauge} and use Gaussian comparison on the remainder. After bounding coefficients by absolute values, each monomial of degree $j$ in the entries of $U_x$ is dominated in the Gaussian moment expansion by $C^j$ times the corresponding power of the same scalar positive form. Apply Cauchy--Schwarz with its $2j$-th moment and the fixed-degree monomials from $Z_x$ and the exposed coordinate. Each monomial of fixed degree $m$ in the site coordinates has Gaussian $L^2$ norm at most $C_m(C_0 p/r)^m$, so the weighted coefficient bound on $Z_x$ controls their sum. In particular the exposed coordinate gives a factor $C p/r$ and summation over $x$ costs only $C N_0$ after including this factor. The same observation controls the sum of approximation errors since $|y_{x,i}|\le C_0 p/r$. The sum of the coefficientwise upper bounds for $P_0$ gives an overall cost at most $N_0^{C_4}\exp(C_4D_*)e^{-pd/2}$, proving \eqref{eq:remote}.
+\end{proof}
+
+\section{Comparison of the matrix quadratic forms}
+\begin{proposition}\label{prop:matrix}
+For any fixed $q\ge2$,
+\begin{equation}\label{eq:matrix}
+ \left\|(U+\lambda I)^{-1/2}\vy^\top(M-K)\vy(U+\lambda I)^{-1/2}\right\|_q\to0 .
+\end{equation}
+\end{proposition}
+\begin{proof}
+Fix a shell. Use $A=U+\mu I$ with $\mu=\lambda\rho^{-2}$, and set
+\begin{equation*}
+ Z_*=A^{-1/2} Y A^{-1/2},\qquad s_*=T^2\eps/\sqrt\lambda .
+\end{equation*}
+We show for each fixed integer $m\ge1$ that
+\begin{equation}\label{eq:relative}
+ B:=\|Z_*\|_{2m}\le C_m \rho^2 s_* .
+\end{equation}
+Since $A\preceq\rho^{-2}(U+\lambda I)$, each shell then costs at most $C_m s_*$ in \eqref{eq:matrix} for $2m\ge q$. The sum is $O(Ts_*)=o(1)$ by \eqref{eq:orders} and the inner term costs $o(1)$ by \eqref{eq:Rnear}.
+
+Write $H_x=(I-f_x)^{-1}$. We have
+\begin{align*}
+ \tr(Z_*^{2m})&=\sum_x(n_x^b)^\top Z_*^{2m-1}\xi_x,\\
+ (n_x^b)^\top [H_x(Z_*-f_x^b)]^{2m-1}H_x\xi_x
+ &=(N_x^b)^\top[(U_x+\mu I)^{-1}Y_x]^{2m-1}(U_x+\mu I)^{-1}y_x .
+\end{align*}
+By Lemma~\ref{lem:remote} the expectation of the sum of the second terms is $o(N_0^{-A_0})$ for every fixed $A_0$. To expand them replace each $H_x$ by its geometric series, retaining total degree at most $T$ in $f_x$. All deterministic polynomial bounds after summing in $x$ use \eqref{eq:size}. Specifically each term keeps one exposed coordinate of size at most $C p/r$ and all other site sums are bounded in absolute coefficient norm at scale $C_0p/r$ by powers of $N_0$. The aggregate truncation error is also $o(N_0^{-A_0})$. Indeed on $\|f_x\|_{\op}\le c_m$ the absolute tail is bounded by $C(p/r)$ times a fixed polynomial in $N_0$ times $(C_m\|f_x\|_{\op})^T$, using the at most exponentially many products of a given degree. For larger norm the same bound holds with a larger constant, since the exact expression is polynomially bounded by its form on the right, and every retained power is at most $(\|f_x\|_{\op}/c_m)^T$ if $c_m\le1$. By \eqref{eq:Fbasic}, the mean cost of that power is at most $(C_m T\eps^2/\lambda)^T$. Since $T\asymp\log N_0$ and $T\eps^2/\lambda\to0$, this suffices.
+
+The term with no $f_x$ or $f_x^b$ gives $\tr(Z_*^{2m})\ge\|Z_*\|_{\op}^{2m}$. The terms with $u$ factors $f_x^b$, $v$ factors $f_x$, $j=u+v\ge1$ have $2m-1-u$ factors $Z_*$ independent of the summation index. After expanding their matrix entries there are at most $C_m^{j+1}$ terms. By H\"older and \eqref{eq:trace2}, their total expected absolute value after summation in $x$ is at most
+\begin{equation*}
+ B^{2m-1-u} C_m T^2(C_m T\eps/\sqrt\lambda)^{2j}
+ \rho^{2j+2\one_{\{u\ge1\}}}
+ \le B^{2m-1-u}(C_m s_*)^{2j}\rho^{2(u+1)} .
+\end{equation*}
+Here $u\le2m-1$, $v\le T$, so $j\le2T$ eventually. Since $2j\ge u+1$ and $s_*\to0$, summing the geometric bound over $v$ gives
+\begin{equation*}
+ B^{2m}\le o(N_0^{-A_0})+
+ C_m\sum_{u=0}^{2m-1}B^{2m-1-u}(\rho^2s_*)^{u+1}.
+\end{equation*}
+Taking $A_0>2m$ and dividing by $(\rho^2 s_*)^{2m}$ proves \eqref{eq:relative}, because $N_0\rho^2s_*=pa\rho^2 T^2/\sqrt\lambda\ge1$ by $\rho>\kappa^{1/3}$ on the shells and $pa\ge\kappa^{-1}L_\kappa t^2$.
+\end{proof}
+
+\section{Smoothing functions of the covariance}
+For any $\cF$-measurable real function $g$ on $\mathcal P_k$ bounded by one and Lipschitz with constant at most one for \eqref{eq:metric}, fix an even integer $N\ge k$. Let $W_N=N^{-1}\sum_{i=1}^N G_iG_i^\top$ for independent standard normal $k$-vectors, independent of the main experiment. Define
+\begin{equation}\label{eq:smooth}
+ g_N(A)=\E_{W_N}\,g(A^{1/2}W_N A^{1/2}).
+\end{equation}
+Since congruence by an invertible matrix preserves \eqref{eq:metric}, we have
+\begin{equation}\label{eq:approx}
+ \sup_A |g_N(A)-g(A)|\le\E\min(2,d(W_N,I))\longrightarrow0
+ \qquad(N\to\infty).
+\end{equation}
+
+\begin{lemma}\label{lem:smooth}
+For each fixed $N$, $g_N$ satisfies \eqref{eq:growth} after holomorphic extension. For every $A\succ0$ and sufficiently small real symmetric $f$ the function $g_N(A^{1/2}(I-f)A^{1/2})$ has a power series in the entries of $f$ with constant term $g_N(A)$ and coefficient sum in each positive degree $j$ at most $C_{k,N}^j$ independently of $A$ and $g$.
+\end{lemma}
+\begin{proof}
+Writing the Gaussian density in \eqref{eq:smooth} gives the extension
+\begin{equation*}
+ g_N(B)=(2\pi)^{-kN/2}(\det B)^{-N/2}
+ \int_{\R^{k\times N}} g(HH^\top/N)
+  \exp\big(-\tfrac12\tr(H^\top B^{-1}H)\big)\dd H .
+\end{equation*}
+Define the integrand arbitrarily on the null set of deficient rank. For $\Re B\succ0$,
+$\Re(B^{-1})=(B^{-1})^*(\Re B)B^{-1}\succ0$, so the integral is locally dominated by an integrable Gaussian and holomorphic. Its absolute value including the prefactor is bounded by
+\begin{equation*}
+ \big(|\det B|\det(\Re(B^{-1}))\big)^{-N/2}
+ =\left(\frac{|\det B|}{\det(\Re B)}\right)^{N/2}.
+\end{equation*}
+This proves \eqref{eq:growth}. For $B=A^{1/2}(I-f)A^{1/2}$ the factors $\det A$ cancel in the ratio. Thus this bound depends only on $k,N$ on a fixed complex polydisc in the symmetric entries of $f$ on which $\|f\|_{\op}\le1/2$. The coefficient claim follows by Cauchy's formula.
+\end{proof}
+
+\section{Restoration with inverse square roots}
+For the rest of the proof put
+\begin{equation*}
+ A=U+\lambda I=p^2\widetilde V,\qquad
+ S_*=S+\sqrt\lambda G_0=p\widetilde X,\qquad
+ Z=A^{-1/2}S_*=\widetilde V^{-1/2}\widetilde X .
+\end{equation*}
+
+\begin{lemma}\label{lem:analytic}
+For any positive definite $k$ by $k$ matrix $A$ and real symmetric $f$ of sufficiently small norm, let $A'=A^{1/2}(I-f)A^{1/2}$. Both
+\begin{equation*}
+ A^{1/2}(A')^{-1/2},\qquad (A')^{1/2}A^{-1/2}
+\end{equation*}
+have power series in the entries of $f$ with constant term $I$, and coefficient sum in each positive degree $j$ bounded by $C_k^j$, uniformly in $A$.
+\end{lemma}
+\begin{proof}
+Use the integral formulas
+\begin{equation*}
+ B^{-1/2}=\frac1\pi\int_0^\infty t^{-1/2}(B+tI)^{-1}\dd t,
+ \qquad B^{1/2}=\frac1\pi\int_0^\infty t^{-1/2}B(B+tI)^{-1}\dd t .
+\end{equation*}
+These follow by diagonalizing $B$. Diagonalize $A$ with eigenvalues $a_i>0$ and expand $(A'+tI)^{-1}$ in powers of $A^{1/2}f A^{1/2}$ between copies of $(A+tI)^{-1}$. In the first expression of the lemma, the absolute scalar coefficient for a path $i_0,\ldots,i_j$ through entries of $f$ is
+\begin{equation*}
+ \frac1\pi\int_0^\infty t^{-1/2}
+ \prod_{l=0}^{j-1}\frac{a_{i_l}}{a_{i_l}+t}
+ \frac{\sqrt{a_{i_j}}}{a_{i_j}+t}\dd t\le1 .
+\end{equation*}
+For the transpose of the second expression use $A'(A'+tI)^{-1}=I-t(A'+tI)^{-1}$. For positive degree replace just the factor $a_{i_0}/(a_{i_0}+t)$ by $t/(a_{i_0}+t)$ in this integral, up to sign. The same bound follows. The number of paths and the orthogonal change of basis each cost at most an exponential in $j$ for fixed $k$. These bounds also justify integration of the series at sufficiently small norm.
+\end{proof}
+
+\begin{proposition}\label{prop:pivot}
+For every deterministic unit vector $d$, integer $j\ge0$ and any first-system measurable function $g$ as above,
+\begin{equation}\label{eq:pivot}
+ \E\left|\E\big[((d^\top Z)^j-\gamma_j)g(A)\mid\cF\big]\right|\to0,
+ \qquad \gamma_j=\E[(G)_1^j] .
+\end{equation}
+All fixed moments of $\|Z\|$ are uniformly bounded.
+\end{proposition}
+\begin{proof}
+We first use $g_N$ in place of $g$, for fixed $N$. Odd powers vanish by simultaneous reversal of the second sample and $G_0$. For even $j\ge2$ set $A_x=U_x+\lambda I$. The conditional mean of
+\begin{equation}\label{eq:deletedZ}
+ \sum_x (y_x^\top A_x^{-1/2}d)
+ \big(d^\top A_x^{-1/2}(S_*-N_x)\big)^{j-1} g_N(A_x)
+\end{equation}
+is $o(1)$ in $L^1$ by Lemmas~\ref{lem:remote} and~\ref{lem:smooth}. Indeed one may first expand the power and integrate the fixed-degree Gaussian monomials in $G_0$. The factors remaining after the exposed site use only sites outside the deleted neighborhood and matrix functions of the specified type.
+
+Write $D_x=A^{1/2}A_x^{-1/2}$. The two leading factors at a site in \eqref{eq:deletedZ} are
+\begin{equation*}
+ \xi_x^\top D_x d,\qquad
+ ((D_x d)^\top(Z-n_x))^{j-1}.
+\end{equation*}
+By Lemmas~\ref{lem:analytic} and~\ref{lem:smooth} the entire expression at a site has an expansion in $f_x$, with coefficients polynomial in $Z,n_x$ and linear in $\xi_x$. The sum of absolute scalar coefficients at degree $v$ after expanding the entries is at most $C_{j,N}^{v+1}$, independently of $A$. The coefficients apart from the indicated local variables do not depend on $x$. Truncate at degree $T$. The total mean error is smaller than every inverse power of $N_0$ by exactly the small-norm and large-norm split in Proposition~\ref{prop:matrix}, using \eqref{eq:Fbasic}. In the large-norm case use \eqref{eq:deletedZ} itself to bound the exact quantities, since $|g_N(A_x)|\le1$ and $A_x\succeq\lambda I$. In both parts of this split the polynomial bound in $N_0$ after retaining $C p/r$ from the exposed site may now include a factor $C_j(1+\|G_0\|^j)$, which has bounded expectation and is independent of $f_x$.
+
+The term with neither $f_x$ nor $n_x$, after summation, equals
+\begin{equation*}
+ (d^\top Z)^j g_N(A)-
+ \sqrt\lambda\,(G_0^\top A^{-1/2}d)(d^\top Z)^{j-1}g_N(A).
+\end{equation*}
+Given the two systems, integration by parts in $G_0$ gives exactly
+\begin{equation}\label{eq:ibp}
+ \sqrt\lambda\,\E_{G_0}[(G_0^\top A^{-1/2}d)(d^\top Z)^{j-1}]
+ =(j-1)\lambda(d^\top A^{-1}d)\,\E_{G_0}[(d^\top Z)^{j-2}].
+\end{equation}
+The term linear in $n_x$ at $f_x=0$ is
+\begin{equation*}
+ -(j-1)(d^\top Z)^{j-2}g_N(A)
+ \,d^\top A^{-1/2}\vy^\top M\vy A^{-1/2}d .
+\end{equation*}
+By Proposition~\ref{prop:matrix} its quadratic factor may be replaced by $d^\top A^{-1/2} U A^{-1/2}d=1-\lambda d^\top A^{-1}d$. H\"older's inequality bounds the resulting mean absolute error by $o(1)(1+\|Z\|_j^{j-2})$. Adding the contribution in \eqref{eq:ibp} leaves the full coefficient $j-1$ in the conditional recursion, even when $U$ is singular.
+
+Every remaining term has $u\le j-1$ factors $n_x$ and $v\le T$ factors $f_x$, with $u+2v\ge2$. Apply \eqref{eq:trace1} at $q=j$ to each aggregate over $x$, and H\"older with the remaining powers of $Z$. Their total cost is at most
+\begin{equation*}
+ C_{j,N}(1+\|Z\|_j^{j-1})
+ \sum_{\substack{0\le u\le j-1,\ v\ge0\\u+2v\ge2}}
+ (C_{j,N}T\eps/\sqrt\lambda)^{u+2v-1}
+ =o(1)(1+\|Z\|_j^{j-1}).
+\end{equation*}
+Here the infinite series merely bounds the finite expansion, where $u+2v\le4T$ eventually. Taken together these calculations give the recursion
+\begin{equation*}
+ \E\left|\E\big[\big((d^\top Z)^j-(j-1)(d^\top Z)^{j-2}\big)
+ g_N(A)\mid\cF\big]\right|\le o(1)(1+\|Z\|_j^{j-1}).
+\end{equation*}
+Apply it first at $g=1$ in the $k$ coordinate directions. Since $k$ is fixed, the inequality $\|z\|^j\le C_{k,j}\sum_i|z_i|^j$ bounds $\|Z\|_j^j$ by $C_{k,j}(1+\|Z\|_j^{j-2})+o(1)(1+\|Z\|_j^{j-1})$. All quantities are finite and this bounds $\|Z\|_j$. Induction proves \eqref{eq:pivot} for $g_N$. Letting $N\to\infty$ using \eqref{eq:approx} and the uniform moments proves it for $g$.
+\end{proof}
+
+\section{Conditional convergence}
+\begin{proof}[Proof of Corollary~\ref{cor:reg} and Theorem~\ref{thm:joint}]
+By polarization \eqref{eq:pivot} compares all mixed conditional moments in the coordinates of $Z$ with those of $G$, weighted on both sides by $g(A)$. In particular for each bounded continuous $h$ on $\R^k$,
+\begin{equation}\label{eq:joint}
+ \E\left|\E\big[g(A)(h(Z)-h(G))\mid\cF\big]\right|\to0 .
+\end{equation}
+To see this take $0\le g\le1$ first. The two weighted conditional distributions are finite measures of the same mass in $[0,1]$. Along any subsequence extract a further subsequence giving almost sure convergence of the countable list of moment differences, using a product space if needed. For each such outcome take any further subsequence on which the common mass converges. At limiting mass zero the claim is immediate. Otherwise the first measure converges to that mass times standard Gaussian measure by tightness, uniform integrability from higher even moments and Gaussian moment determinacy. This proves \eqref{eq:joint}. For general $g$ apply this argument separately to its positive and negative parts.
+
+Apply this to any first-system measurable bounded Lipschitz test $F(z,B)$ of modulus and Lipschitz constant at most one. On a fixed large ball in $z$ choose a finite continuous partition of unity subordinate to balls of radius $\eta$ centered at $z_i$. It may be extended with nonnegative functions $h_i$ on $\R^k$ whose sum is at most one and whose supports stay in those balls, by using continuous tent functions and normalizing where their sum is bounded below. Then $F(z,A/p^2)$ is approximated there within $\eta$ by
+\begin{equation*}
+ \sum_i h_i(z) F(z_i,A/p^2).
+\end{equation*}
+For each $i$ the test $g(A)=F(z_i,A/p^2)$ satisfies the requirements of \eqref{eq:joint} since a common scaling preserves $d$. The complement of the ball has arbitrarily small mean cost by tightness of $Z,G$. This proves the conditional comparison in expected bounded Lipschitz distance for $(Z,A/p^2)$ and $(G,A/p^2)$. Indeed on a separable metric space the bounded Lipschitz unit ball has a countable pointwise dense subset, by restriction to a countable dense set and equicontinuity. Dominated convergence allows measurable selection within $1/r$ of the supremum from this subset.
+
+This gives \eqref{eq:white} for the regularized pair in \eqref{eq:reg}. For $\kappa=p^{5/4}$ under the assumptions of Theorem~\ref{thm:joint} we additionally have, by \eqref{eq:tiny},
+\begin{equation*}
+ d(\widetilde V,V)=\log(1+\lambda/\lambda_{\min}(U))\to0
+ \quad\text{in probability}.
+\end{equation*}
+Since $A,U$ commute and $Z$ is tight,
+\begin{equation*}
+ V^{-1/2}X-Z=(U^{-1/2}A^{1/2}-I)Z-\sqrt\lambda\,U^{-1/2}G_0\to0
+ \quad\text{in probability}
+\end{equation*}
+as well. Boundedness of the tests now gives \eqref{eq:white} for the original pair.
+
+We finish by proving the uniform comparison on convex sets. For closed convex $C\subseteq\R^k$ and positive definite $B$ put $C_B=B^{-1/2}C$. In the product space consider the event
+\begin{equation*}
+ D_C=\{(z,B):z\in C_B\}.
+\end{equation*}
+Approximate its indicator from above by $(1-\operatorname{dist}(\cdot,D_C)/\eta)_+$ and from below by one minus the analogous function for its complement. The cost in the conditional comparison is at most $\eta^{-1}$ times the bounded Lipschitz distance for $0<\eta<1$, plus the mean difference of the two envelopes under the Gaussian comparison law. We claim the latter difference tends to zero uniformly in $C$ and $B$ as $\eta\downarrow0$.
+
+Indeed for $d(B,B')\le2\eta$, Lemma~\ref{lem:analytic} gives
+\begin{equation*}
+ \|B^{-1/2}(B')^{1/2}-I\|_{\op}\le C_k\eta .
+\end{equation*}
+Use that lemma with $f=I-B^{-1/2}B'B^{-1/2}$, whose norm is at most $e^{2\eta}-1$, and transpose its second matrix. For $\|z\|\le R$ and $\|z'-z\|\le2\eta$, the point $B^{-1/2}(B')^{1/2}z'$ thus lies within $C_{k,R}\eta$ of $z$. Its membership in $C_B$ is equivalent to $z'\in C_{B'}$. Consequently a difference between the two envelopes for $\|z\|\le R$ requires $z$ to lie within $C_{k,R}\eta$ of $\partial C_B$.
+
+On any fixed ball the Gaussian measure of the $s$-neighborhood of the boundary of a convex set tends to zero uniformly as $s\downarrow0$. For completeness, if this failed take a sequence of closed convex sets and intersect each with the ball of radius $R+2$. Discard empty intersections since they have no such boundary points in the smaller ball for small $s$. A subsequence of the compact intersections converges in Hausdorff distance, by compactness of the space of nonempty compact subsets of a compact metric space, or by taking successive finite nets. The limit is compact convex. A point in the smaller ball lying in infinitely many of these shrinking neighborhoods belongs to the limit and cannot be in its interior. In fact a small simplex surrounding any interior point has vertices approximable from the intersections, and their convex hull then contains a fixed neighborhood of that point. The boundary of a convex set has Lebesgue measure zero, including when its interior is empty. This contradiction proves uniformity. Letting $R$ grow gives the claim for the Gaussian law without restriction to the ball.
+
+This proves \eqref{eq:half} by \eqref{eq:white}. The proof of \eqref{eq:whiteconvex} uses $C_B=C$ throughout. For a pair of laws the supremum over Borel convex sets equals the supremum over compact convex sets, by inner regularity for both laws and taking the convex hull of the two compact approximants. Each compact convex set is a decreasing intersection of finite intersections of rational closed half spaces, by strict separation of each exterior point and compactness of the set. Hence a countable class gives the same supremum, proving measurability. The same argument applies to the regularized pair. For Theorem~\ref{thm:joint} there are finitely many choices of profile and $2^{r^2}$ choices of signs. The estimates apply uniformly to any first-system measurable rule, so measurable maximization is valid. Only the polynomial-size list of profile outer products was used in the union bound for the least eigenvalue.
+
+Finally, for \eqref{eq:enlarged} the law of $\widetilde V^{1/2}G$ given $\cF$ is the law of $V^{1/2}G+\zeta G_0$ given $\cF$. Both $\widetilde X$ and the latter vector therefore have couplings within $h/2$ of their unperturbed versions except with probability at most $\PP(\zeta\|G_0\|\ge h/2)$. Use the regularized \eqref{eq:half} on the convex set $C^{+h/2}$. This proves both inequalities with $\Delta_r$ equal to the conditional convex distance in the regularized comparison plus twice that tail probability.
+\end{proof}
+
+\section{An adaptive normalization criterion}\label{sec:test}
+We prove Corollary~\ref{cor:chi} as part of a more general test.
+\begin{proposition}\label{prop:criterion}
+Take any of the bounded profiles and scales in Corollary~\ref{cor:reg}. Let $B$ be positive definite and $\cF$-measurable, with $\lambda_{\min}(B)\ge c(\kappa/p)^2$ for fixed $c>0$. Then the following are equivalent.
+\begin{enumerate}
+ \item $B^{-1/2}X$ converges in law to $G$.
+ \item $B^{-1/2}VB^{-1/2}\to I$ in probability.
+ \item $\E\,d_{\rm cvx}(\cL(B^{-1/2}X\mid\cF),\cL(G))\to0$.
+\end{enumerate}
+\end{proposition}
+\begin{proof}
+Write $Y=B^{-1/2}X$, $P=B^{-1/2}VB^{-1/2}$ and define $\widetilde Y,\widetilde P$ with the regularized quantities. We have
+\begin{equation*}
+ \|\widetilde Y-Y\|\le(ct)^{-1/2}\|G_0\|,\qquad
+ \|\widetilde P-P\|_{\op}\le(ct)^{-1}.
+\end{equation*}
+Given the first system, the invertible map $B^{-1/2}$ preserves the convex distance. Thus the regularized \eqref{eq:half} compares $\widetilde Y$ with $\widetilde P^{1/2}G$ in expected conditional convex distance, by equality of the corresponding Gaussian covariance matrices given both systems.
+
+If $P\to I$, the law of $\widetilde P^{1/2}G$ given both systems tends in mean total variation to standard Gaussian law, by continuity of the densities at $I$ and boundedness of the distance. This proves the third assertion for $\widetilde Y$. To remove the perturbation, use the two conditional convex enlargement inequalities between $Y$ and $\widetilde Y$ given by their coupling with enlargement $t^{-1/4}$ and error $\PP(\|G_0\|\ge\sqrt c\,t^{1/4})$. For a lower bound on the probability of a closed convex $C$ use its inner erosion $\{x:x+\overline B(0,t^{-1/4})\subseteq C\}$, which is convex. The uniform Gaussian boundary estimate from the preceding section gives the third assertion for $Y$. This implies the first.
+
+Conversely, convergence in law of $Y$ to $G$ implies the same for $\widetilde Y$. By the comparison on half spaces, each projection of $\widetilde P^{1/2}G$ then has the correct normal limit. For a fixed vector $v$ and $s=1,2$, characteristic functions at $\sqrt{2s}\,v$ give
+\begin{equation*}
+ \E e^{-s v^\top\widetilde P v}\to e^{-s\|v\|^2}.
+\end{equation*}
+Thus $e^{-v^\top\widetilde P v}\to e^{-\|v\|^2}$ in mean square. Taking logarithms in probability, then using the coordinate vectors and pairwise sums, gives $\widetilde P\to I$ and therefore $P\to I$.
+\end{proof}
+
+\begin{proof}[Proof of Corollary~\ref{cor:chi}]
+The common inverse temperature and the nonnegative disorder correlation imply $\E s_x s_y\ge0$ by expanding the common two-spin Gibbs expectation in the Gaussian Hermite basis. Each contribution is a square times $(1-p)^j$ for some degree $j$. The degree is at least $|x-y|_1$ by the gauge argument, and the squared coefficients sum to at most one. The diagonal is one, so
+\begin{equation*}
+ 1\le\chi\le\sum_{z\in\Z^2}(1-p)^{|z|_1}=((2-p)/p)^2 .
+\end{equation*}
+In particular $p^{5/4}\le p\sqrt\chi\le2$ and \eqref{eq:chi} is equivalent to \eqref{eq:general} at $\kappa=p\sqrt\chi$. Apply Proposition~\ref{prop:criterion} with $B=\chi$.
+\end{proof}
+
+\begin{thebibliography}{9}
+\bibitem{shell} \emph{Conditional normal limits for the planar overlap by comparison on dyadic shells}. Companion note, December 2026. The scalar comparison and trace estimates used here are given in Sections 2--6 of \texttt{EA\_shell\_scale.pdf}.
+\bibitem{mix} \emph{Gaussian mixtures for the Edwards--Anderson overlap in a planar window}. Companion note, December 2026.
+\end{thebibliography}
+\end{document}

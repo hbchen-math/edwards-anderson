@@ -1,0 +1,264 @@
+\documentclass[11pt]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,booktabs,microtype}
+\usepackage[a4paper,margin=1.08in]{geometry}
+\usepackage[colorlinks=true,allcolors=blue]{hyperref}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{proposition}[theorem]{Proposition}
+\newcommand{\E}{\mathbb E}
+\newcommand{\PP}{\mathbb P}
+\newcommand{\R}{\mathbb R}
+\newcommand{\Var}{\operatorname{Var}}
+\newcommand{\tr}{\operatorname{tr}}
+\newcommand{\op}{\mathrm{op}}
+\newcommand{\HS}{\mathrm{HS}}
+\newcommand{\one}{\mathbf 1}
+\newcommand{\av}[1]{\langle #1\rangle}
+\newcommand{\dd}{\,\mathrm d}
+\numberwithin{equation}{section}
+\setlength{\emergencystretch}{1em}
+\newcommand{\Cov}{\operatorname{Cov}}
+
+\newcommand{\pn}[1]{\|#1\|_{2,n}}
+\newcommand{\cE}{\mathcal E}
+\newcommand{\cP}{\mathcal P}
+\newcommand{\cA}{\mathcal A}
+\title{Probes of the physical local field\\
+\large A heat equation inside the Gaussian comparison}
+\author{EA project research draft}
+\date{17 December 2026}
+\begin{document}
+\maketitle
+
+\begin{abstract}
+We insert a function of the physical field inside the Gaussian comparison by continuing it in the cumulative variance with a backwards heat equation and a drift. This restores the exact identity for the diagonal Hessian. A second Gaussian variable observes the sum of the incident bonds. Its correlation can be moved from the bonds to an independent site field on a band of typical configurations.
+\end{abstract}
+
+\section{Result}
+Let $S$ be symmetric, nonnegative with zero diagonal, $s_i=\sum_j S_{ij}\le1$, $n^{-1}\sum_i s_i\to1$ and $\Delta=n^{-1}\tr S^2\to0$. Write $S_0=S+\operatorname{diag}(1-s_i)$. All original inputs $J_{ij}$ for $i<j$ and $g_i$ are independent standard Gaussians. Set $H_i=h+\sqrt v\,g_i$, $v\ge0$, $h^2+v>0$, $B=\beta^2>0$, $\beta>0$. Sample $\sigma$ from the Gibbs measure with exponent
+\[
+ L(\sigma)+\sum_i H_i\sigma_i,\qquad
+ L(\sigma)=\beta\sum_{i<j}\sqrt{S_{ij}}J_{ij}\sigma_i\sigma_j.
+\]
+Put $U_i=\beta\sum_j\sqrt{S_{ij}}J_{ij}\sigma_j$, $G_i=\beta\sum_j\sqrt{S_{ij}}J_{ij}$. Expectations include the spin sample unless indicated. Write $\pn z=n^{-1/2}|z|$ with $|\cdot|$ Euclidean norm.
+\begin{theorem}\label{th:main}
+Let $F=(F_i)$ take values in $[-1,1]^n$ in deterministic sets admitting nets of size $\exp(o(n))$ at each fixed radius in $\|\cdot\|_{2,n}$. It may depend on the disorder, spin sample and additional randomness. For any bounded continuous function $f$ set $f_i=f(H_i,G_i,U_i,\sigma_i)$. Then
+\[
+ \frac1n\sum_i\big|\E F_i(f_i-\E f_i)\big|\longrightarrow0 .
+\]
+One may allow polynomial growth in $H_i,G_i$ with a uniform bound in the other arguments.
+\end{theorem}
+
+We use convergence of the pressure to the scalar SK Parisi value $P$ with minimizer $\mu$ \cite[Theorem 1.1]{act}. Write $a=\min\operatorname{supp}\mu>0$ and $m=\E\Phi'_\mu(0,H)$ with the spatial derivative and standard SK equation at covariance $Bt^2/2$. For every fixed $\epsilon>0$ the band
+\[
+ \cA=\{\sigma:\pn{S\sigma-m\one}\le\epsilon\}
+\]
+has Gibbs mass tending to one in probability \cite[Theorem 1.1]{probe}. Apply that theorem with independent layers and a single spin in the first layer, using $S$ on the centered site probes. The vector of independent site means averages to $m$ by the assumptions on $S$. We use the scalar comparison in \cite[Lemmas 2.1 and 2.2]{trial} and modify the differentiation argument of \cite[Sections 2--4]{upper}.
+
+
+\section{Observing the sum of the bonds}
+
+Fix $\gamma>0$ small and $r=\beta\gamma m$, $u=r^2$. Let $Z^p$ be a vector of iid standard Gaussians with joint Gaussian covariance
+\[
+ \E Z^p_i J_{kl}=\gamma\sqrt{S_{kl}}(\one_{i=k}+\one_{i=l}).
+\]
+Indeed the matrix of these cross covariances times its transpose is $\gamma^2(\operatorname{diag}(s_i)+S)\preceq2\gamma^2 I$. Use independent auxiliary noise for the remaining covariance, and keep $H$ independent. At the physical endpoint we first treat
+\[
+ A_i^p=\Re\big\{\varphi(H_i,\sigma_i)e^{\mathrm i d Z^p_i+\mathrm i l U_i}\big\},
+\]
+where $d,l$ are real and $\varphi$ is complex, smooth, bounded by one, with bounded derivatives. Constants may depend on the parameters and test.
+
+Let $Z^0$ be an independent standard normal vector, $W_i=rZ_i^0$. For $0\le t\le1$ take
+\[
+ Z_i=\sqrt t Z_i^p+\sqrt{1-t} Z_i^0,\quad
+ T_i=\sqrt t U_i+\sqrt{1-t}W_i+Y_i,\quad
+ Q_i=Bt+(1-t)u+y_{iK}.
+\]
+Here $Y_i=\sum_{j=1}^K\sqrt{a_{ij}}\,g_{ij}$ with independent fresh normals and $a_{ij}=y_{ij}-y_{i,j-1}\ge0$, $y_{i0}=0$. We use $y_{iK}\le 2B+1$. For deterministic $|c_i|\le1$, define
+\begin{align*}
+ f_i(T,Z,Q)&=\Re\{\varphi(H_i,\sigma_i)e^{\mathrm i d Z+
+ \mathrm i l(T-\sigma_i(Q-B))+l^2(Q-B)/2}\},\\
+ \rho_i(T,Z,Q)&=\log(1+\lambda c_i f_i(T,Z,Q)),\qquad
+ V_i=\sigma_i+\partial_T\rho_i .
+\end{align*}
+For $|\lambda|$ sufficiently small all derivatives used below of $\rho_i$ in $T,Z,Q$ are bounded by $C|\lambda|$. Require also $|V_i|\le\sqrt{2}$. The identity
+\begin{equation}\label{eq:heat}
+ 2\rho_{i,Q}+\rho_{i,TT}+V_i^2=1
+\end{equation}
+follows from $2f_{i,Q}+f_{i,TT}+2\sigma_i f_{i,T}=0$. At $t=1,y=0$, $\rho_i=\lambda c_i A_i^p+O(\lambda^2)$.
+
+Set $w=1/(K+1)$, $\nu_j=jw$. Use the logarithmic Gaussian recursion
+\begin{align*}
+ X_K&=\log\sum_{\sigma\in\cA}\exp\left(\sqrt t L(\sigma)+
+ \sum_i\{(H_i+\sqrt{1-t} W_i+Y_i)\sigma_i+\rho_i(T_i,Z_i,Q_i)\}\right),\\
+ X_{j-1}&=\nu_j^{-1}\log\E_j e^{\nu_j X_j},\qquad
+ \mathcal F(t,y)=Bt/4+(v+(1-t)u)/2+(2n)^{-1}\sum_i y_{iK}-X_0/n .
+\end{align*}
+Level $j$ integrates $g_{\cdot j}$, and level one also integrates all remaining disorder. Tilt the law at each level by $\exp(\nu_j(X_j-X_{j-1}))$. Write $\cE_j$ for conditional expectation under this law given the first $j$ levels and $\cE=\cE_0$. Brackets are terminal Gibbs averages.
+
+
+\section{Gaussian identities}
+
+Write $(x,y)_w=w\sum_{j=1}^K x_j y_j$ and $[x,y]=n^{-1}\sum_i(x_i,y_i)_w$ on arrays, with induced norms $|\cdot|_w,\|\cdot\|$. Extend constants or common rows by repetition. Put
+\begin{gather*}
+ m_i^j=\cE_j\av{V_i},\quad P_{ik}^j=\cE_j\av{V_i V_k},\quad
+ C^j=P^j-m^j(m^j)^\top,\\ p_{ij}=\cE(m_i^j)^2,\quad
+ L_j=n^{-1}\sum_{ik}S_{ik}\cE(P_{ik}^j)^2 .
+\end{gather*}
+Then, uniformly in the coefficients $c_i$,
+\begin{align}
+ \nabla_y\mathcal F&=p/2,\label{e:space}\\
+ \partial_t\mathcal F&=\tfrac B4\sum_j wL_j-\tfrac u2[p,1]+O(\epsilon+\lambda^2+1-n^{-1}\sum_i s_i).
+ \label{e:time}
+\end{align}
+Indeed the Hessian $A^j$ of $X_j$ in the accumulated site fields $Y$ (varying also $T$, keeping $Q$ fixed) satisfies
+\[
+ A^j=\operatorname{diag}(\cE_j\av{\rho_{i,TT}})
+       +\nu_{j+1}C^j+\sum_{k>j}w\cE_j C^k.
+\]
+This follows by differentiating each logarithmic average, which adds the covariance of the first derivatives times its parameter. For positive increments the score
+\[
+ \chi_i^j=g_{ij}m_i^j/\sqrt{a_{ij}}+2\cE_j\av{\rho_{i,Q}}
+\]
+has expectation $2\partial_{a_{ij}}X_0=1-\sum_{k\ge j}w p_{ik}$ by Gaussian integration by parts against the level $j$ tilt, the Hessian formula and \eqref{eq:heat}. Taking differences proves \eqref{e:space}. These formulas extend to one-sided derivatives by continuity.
+
+For \eqref{e:time}, if the covariance of the level-one Gaussian input changes by $\dot C$, its contribution to $2\partial_t X_0$ is the contraction of $\dot C$ with
+\[
+ \cE\av{\nabla^2 E+\nabla E(\nabla E)^\top}-
+ \sum_j w\cE\big((\cE_j\av{\nabla E})(\cE_j\av{\nabla E})^\top\big),
+\]
+where $E$ denotes the terminal exponent, keeping the explicit $Q_i$ fixed. This follows by the same Hessian formula and the first-level tilt. Singular Gaussian inputs follow by regularization. Use as coordinates the physical couplings, site fields $\sqrt{1-t}W$ and $Z$. The respective diagonal covariance derivatives are $BS_{ik}$, $-u$, zero. For a physical coupling, $i<k$,
+\[
+ E'=\sigma_i\sigma_k+\rho_{i,T}\sigma_k+\rho_{k,T}\sigma_i
+ =V_i V_k+O(\lambda^2),\qquad E''=\rho_{i,TT}+\rho_{k,TT}.
+\]
+Thus $E''+(E')^2=1-2\rho_{i,Q}-2\rho_{k,Q}+O(\lambda^2)$. The site analogue is $1-2\rho_{i,Q}$. The explicit $2(B-u)\sum_i\cE\av{\rho_{i,Q}}$ cancels the derivative terms up to row deficits.
+
+
+The cross covariance derivatives with $Z_i$ are $\beta\gamma S_{ik}$ at incident couplings and $-r$ at the site field. In the derivative against $Z_i$ each product contains a factor $\rho_{i,Z}$, so one may replace the other first derivative by its unperturbed value at $O(\lambda^2)$ cost. After summing over $k$ it then contains
+$\sigma_i\beta\gamma((S\sigma)_i-m)$ from one sample, whether paired with the same sample or a conditionally independent copy. The mixed second derivatives likewise sum to $\rho_{i,TZ}\beta\gamma((S\sigma)_i-m)$. The band bounds all these costs by $Cn\epsilon$ in total. This proves \eqref{e:time}.
+
+\section{Comparison at a minimum}
+
+Take nondecreasing quantiles $q_j$ of $\mu$ at $jw$, $1\le j\le K$. Write
+\[
+ \theta(t)=v+(1-t)u,\qquad y^*=Bq-u,\qquad
+ \Psi(y)=\tfrac12(\theta(0)+y_K)-\E\phi_{0,y}(h+\sqrt{\theta(0)}\,g).
+\]
+Here $\phi_{0,y}$ applies the scalar recursion with increments $y_j-y_{j-1}$ and parameters $\nu_j$ to $\log(2\cosh)$, without any other disorder. Set $D=2\nabla\Psi(y^*)$, $b=D\sqrt{v+Bq}$. Use
+\[
+ V(t,y)=\Psi(y^*)-(D,v+Bq)_w+
+ \min_z\{\tfrac12[z,y+\theta(t)]+\tfrac12[b^2/z,1]+\tfrac{Bt}4[z,S_0z]\}.
+\]
+The rows are nondecreasing in $[2m_0,2]$ with $m_0>0$ fixed small. By \cite[Lemmas 2.1 and 2.2]{trial} for $u$ small enough, $u\le Bm_0$, $u\le Ba/2$, the minimizer $z$ is unique,
+\begin{align*}
+ &\nabla_y V=z/2,\quad \partial_t V=\tfrac B4[z,S_0z]-\tfrac u2[z,1],
+ \quad V(1,0)\ge\Psi(y^*)-\tfrac B4(q,q)_w,\\
+ & V(0,y)\le n^{-1}\sum_i\Psi(y_i)-c_0\|y-y^*\|^2 \quad(\max_i y_{iK}\le 2B).
+\end{align*}
+Here $c_0>0$ is uniform in $K$ and the spatial gradient is Lipschitz. These are the scalar trial estimates there with shift $\kappa=u$ and a single layer. They use only the size of the shift and stochasticity of the completed matrix.
+
+For small $\delta,\eta>0$ minimize over $t,y$ in the indicated ranges and arrays $z'$ with nondecreasing rows in $[m_0,2]$,
+\begin{equation}\label{e:min}
+ \mathcal F(t,y)-V(t,y)+\mathcal D(t,y,z')+R(y)+\tau t,
+\end{equation}
+where
+\[
+ \mathcal D=\|y-(1-t)(BS_0 z'-u)\|^2/(2\delta),\qquad
+ R=n^{-1}\sum_i\left(\eta y_{iK}-\tfrac{\eta}{2K}\sum_j\log a_{ij}\right).
+\]
+All increments are positive by the logarithm and $R\ge0$. The upper constraint is inactive for $\delta$ sufficiently small at fixed $K$ and $0<\eta\le1$. Indeed testing stationarity or the one-sided minimum condition by moving a whole row toward $y_i^0=(1-t)(BS_0z'-u)_i$ gives
+\[
+ |y_i-y_i^0|_w^2\le C_B\delta .
+\]
+
+Here the directional derivative of the logarithmic part of $nR$ is at most $\eta/2$ since $y_i^0$ has nonnegative increments. Thus $y_{iK}<2B+1$ when $C_B\delta<w$. Stationarity in each increment shows $a_{ij}\ge c(K,\eta,\delta,B)>0$ by isolating the logarithmic derivative.
+
+\begin{lemma}\label{l:link}
+At a minimum with $t>0$, for fixed mesh and regularizers,
+$\sum_j w L_j\ge [p,S_0p]-Cw-o_n(1)$
+with $C$ independent of $K,\eta,\delta$.
+\end{lemma}
+\begin{proof}
+Put $z^j=\chi^j-\cE\chi^j$ in this proof only. At fixed mesh and regularizers $\cE z^j(z^j)^\top\preceq C_* I$ with $C_*$ independent of $n$. Vary $\sqrt{a_{ij}}$ by $s b_i/(2\sqrt{a_{ij}})$ in level $j$. Then $\dot X_j=b\cdot\chi^j/2$. The minimum gives $\ddot X_0\le C_*|b|^2$ by symmetric differences using the Lipschitz gradient of $V$ and the increment bounds. The second derivative of the exponent is at least $-C_*\sum_i b_i^2(1+g_{ij}^2)$ by the derivative bounds on $\rho$. This lower bound holds also for the log sum and $X_j$ by nonnegativity of the variance terms. Moreover $\cE g_{ij}^2\le C_*$ by integration by parts since $|\partial_{g_{ij}}X_j|\le \sqrt{2a_{ij}}$. Summing the variances from level $j$ back to one gives $\ddot X_0\ge w\cE(b\cdot z^j)^2/4-C_*|b|^2$. Hence $\cE\pn{Sz^j}^2\le C_*\Delta=o_n(1)$.
+
+
+Put $x_i^j=(m_i^j)^2-p_{ij}$, $\partial_i=a_{ij}^{-1/2}\partial_{g_{ij}}$ and
+$D_i^j=(g_{ij}/\sqrt{a_{ij}}-\nu_j m_i^j)m_i^j-A^j_{ii}$.
+This is the conditional adjoint of $\partial_i$ applied to $m_i^j$, with $\cE_{j-1}D^j=0$. The Hessian formula and \eqref{eq:heat} yield
+\[
+ D^j=z^j+\sum_{k\ge j}w\cE_j x^k=w x^j+z^j-\cE_j z^{j+1},\qquad z^{K+1}=0 .
+\]
+Put $b^j=x^j-\cE_{j-1}x^j$. Then $\sum_j\cE\pn{b^j}^2\le C$ by bounding by the sum of the squared increments of the squared means, since the means are bounded martingales (bound the first term separately). Write $(a,b)_S=n^{-1}\cE a^\top S b$. By the bound on $Sz^j$,
+\[
+ w(x^j,x^j)_S=(D^j,x^j)_S+o_n(1)=(D^j,b^j)_S+o_n(1)=w(b^j,b^j)_S+o_n(1).
+\]
+Thus $\sum_j w|(x^j,x^j)_S|\le Cw+o_n(1)$.
+
+
+Writing $M_j=\operatorname{diag}(m_i^j)$, integration by parts gives
+$n^{-1}\tr(S\cE M_j A^j M_j)=(D^j,x^j)_S/2$. For $k>j$,
+$-C I\preceq\cE_{k-1} A^k\preceq C_* I$. The lower bound uses the diagonal perturbation of a positive semidefinite matrix. The upper follows from positivity of the conditional second moment matrix of the scores $g_{ik}/\sqrt{a_{ik}}-\nu_k m_i^k$, which by integration by parts is $\operatorname{diag}(1/a_{ik})-\nu_k\cE_{k-1}A^k$. Thus $n^{-1}\tr(S\cE M_j A^k M_j)=o_n(1)$ by Cauchy--Schwarz. Off the diagonal, triangular inversion gives
+\[
+ C^j=A^j/\nu_{j+1}-\sum_{k>j}\frac w{\nu_k\nu_{k+1}}\cE_j A^k .
+\]
+Since $S$ has zero diagonal and $w/\nu_{j+1}\le1$, this gives
+$\sum_j w|n^{-1}\tr(S\cE M_j C^j M_j)|\le Cw+o_n(1)$.
+Expand $(P^j_{ik})^2$ and discard $(C^j_{ik})^2$. The last two summed estimates give the claim since replacing $S$ by $S_0$ in the bounded product of $p$ costs $o_n(1)$.
+\end{proof}
+
+Write $\bar z=(p+z)/2$, admissible for $z'$ by the martingale property and $p_{ij}\le2$. At a positive minimizing time,
+$\partial_t\mathcal D\ge[BS_0\bar z-u,\nabla_y\mathcal D]$
+by varying $z'$ toward $\bar z$ (choose $z'=\bar z$ at $t=1$). Therefore \eqref{e:space}, \eqref{e:time} and Lemma~\ref{l:link} give
+\begin{align*}
+ \partial_t(\mathcal F-V+\mathcal D)
+ &\ge [BS_0\bar z-u,(p-z)/2+\nabla_y\mathcal D]
+       -C(w+\epsilon+\lambda^2)-o_n(1)\\
+ &\ge -2B\eta-C(w+\epsilon+\lambda^2)-o_n(1).
+\end{align*}
+The bracket equals $-[BS_0\bar z-u,\nabla R]$ by stationarity. The direction is nonnegative and nondecreasing in each row. Taking $\tau=2B\eta+C(w+\epsilon+\lambda^2)+\eta$ excludes a positive minimizing time for large $n$.
+
+
+\section{The scalar derivative and concentration}
+
+At time zero replace $y$ in $\mathcal F-V$ by $y^0=BS_0z'-u$, at cost at most $\mathcal D+C\delta$ by the spatial gradient bounds. Its last entries are bounded by $2B$. Drop the band, decreasing $\mathcal F$. The recursion then factorizes into sites. At $\lambda=0$ each contribution is $\Psi(y_i^0)+O(w)$, since replacing the outer expectation over $H,W$ by a log average at parameter $w$ costs at most $w(v+u)/2$ by Gaussian concentration.
+
+For the unrestricted scalar log recursion with $c_i=1$, let $A(y)$ denote its derivative at zero in $\lambda$, including the level-one averaging of $H,W,Z^0$. Uniformly over $K$ and $y_K\le 2B$ we have
+\[
+ |A(y)|\le C,\qquad |A(y)-A(y^*)|\le C |y-y^*|_w ,
+\]
+and the second derivative of this log recursion in $\lambda$ is bounded for small $\lambda$. Indeed the terminal exponent has bounded first and second $\lambda$ derivatives. At each level the first derivative is the conditional expectation of the terminal derivative including the spin. The variance terms in the second derivative are thus bounded in sum by its second moment since the parameters are at most one. By \eqref{e:space} the path derivative of $A$ in coordinate $j$ is $-w\partial_\lambda p_j/2$ in ordinary coordinates.
+
+The derivatives $\partial_\lambda p_j$ are bounded uniformly. Indeed the log derivative of the tilted density of a single trajectory including the spin is
+\[
+ \partial_\lambda E-\partial_\lambda X_K+
+ \sum_{k=1}^K \nu_k(\partial_\lambda X_k-\partial_\lambda X_{k-1})
+\]
+with $E$ the terminal exponent. Summation by parts bounds it by a constant, as well as the analogous expression stopped at any level or restricted to future levels. Thus both the conditional mean of $V_i$ and its averaged square have bounded derivatives, using also the derivative bound on $V_i$. This proves the estimates by integrating on segments and taking continuous limits at zero increments.
+
+The initial strict quadratic remainder now absorbs the error from replacing $A(y_i^0)$ by $A(y^*)$ at cost $C\lambda^2$. Hence the minimum of \eqref{e:min} is at least
+\[
+ -\lambda A(y^*)n^{-1}\sum_i c_i-C(\lambda^2+w+\delta).
+\]
+Evaluate at $t=1$, $y_{ij}=\xi j$ for small $\xi>0$. Take $n\to\infty$, then $\eta\downarrow0$, $\xi\downarrow0$ and $\delta\downarrow0$, using \eqref{e:space}. At $y=0$ Jensen bounds $X_0$ below by the expected log sum. Along a mesh subsequence $A(y^*)\to A_*$ by boundedness. The value $B/4+v/2-\Psi(y^*)+B(q,q)_w/4$ tends to $P$. Indeed the scalar path has total variances $v+Bq_j$ at levels $j\ge1$ and initial variance $v+u$. Replacing $v+u$ by $v$ costs $O(wu)$ by the first-level integration formula, and the ordinary quantile approximation then applies \cite[Section 9]{upper}. Thus, uniformly for deterministic $c$,
+\[
+ \limsup_n\left(\frac1n\E\log\sum_{\sigma\in\cA}
+ e^{L(\sigma)+H\cdot\sigma+\lambda\sum_i c_i(A_i^p-A_*)}-P\right)
+ \le C(\lambda^2+\epsilon).
+\]
+
+
+The normalized logarithms here and in the original unrestricted pressure are $C/\sqrt n$-Lipschitz in standard Gaussian inputs. In particular the maps from the bonds to $U$ at a fixed spin configuration and to $G$ have operator norm at most $\sqrt{2B}$ by the row bounds. For a fixed deviation first take $|\lambda|$ small with either sign, then $\epsilon$ small. Gaussian concentration and exponential Markov yield an exponentially small probability for the deviation
+$|n^{-1}\sum c_i(A_i^p-A_*)|$ above this threshold inside the band. The mass outside the band vanishes independently of $c$. Hence we may maximize over any fixed sequence of sets of $\exp(o(n))$ probes. Taking the signs of $\E A_i^p-A_*$ yields $n^{-1}\sum_i|\E A_i^p-A_*|\to0$. Apply the net result to the vectors $F$ multiplied by the deterministic signs of $\E F_i(A_i^p-\E A_i^p)$, and then send the net radius to zero. This proves the desired conclusion for $A_i^p$.
+
+For $F$ in the original experiment use auxiliary noise independent of all original variables given $J$. Integrating this noise replaces $e^{\mathrm i d Z_i^p}$ by
+$e^{-d^2(1-\gamma^2 s_i)/2}e^{\mathrm i d\gamma G_i/\beta}$. The deterministic factor is bounded away from zero at each fixed $d$, and all frequencies are available. Finally $U_i$ has uniform exponential moments of every fixed order. Conditional on the model with incident bonds removed, the denominator for their reinsertion is at least $\exp\av{\sigma_i U_i}_{\rm del}$ by Jensen. For every fixed spin the resulting upper bound integrates an exponential of a Gaussian linear combination with uniformly bounded variance. This proves the moment assertion for either sign of the exponent. Approximation by bounded trigonometric polynomials on growing compact sets (periodize after a continuous cutoff and take Fej\'er means) proves the theorem. Polynomial factors in $H,G$ follow by truncation.
+\begin{thebibliography}{9}
+\bibitem{act} EA project. \texttt{EA\_activation\_v2.tex}.
+\bibitem{probe} EA project. \texttt{EA\_conditional\_pair.tex}.
+\bibitem{trial} EA project. \texttt{EA\_coupled\_trial.tex}.
+\bibitem{upper} EA project. \texttt{EA\_finite\_Parisi\_upper.tex}.
+\end{thebibliography}
+\end{document}

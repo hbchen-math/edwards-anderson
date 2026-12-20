@@ -1,0 +1,454 @@
+\documentclass[11pt]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,microtype}
+\usepackage[a4paper,margin=1in]{geometry}
+\usepackage[colorlinks=true,allcolors=blue]{hyperref}
+\newcommand{\E}{\mathbb E}
+\newcommand{\R}{\mathbb R}
+\newcommand{\PP}{\mathbb P}
+\newcommand{\tr}{\operatorname{tr}}
+\newcommand{\Var}{\operatorname{Var}}
+\newcommand{\Cov}{\operatorname{Cov}}
+\newcommand{\av}[1]{\langle #1\rangle}
+\newcommand{\dd}{\,\mathrm d}
+\newcommand{\pn}[1]{\|#1\|_{2,n}}
+\newcommand{\bn}[1]{\|#1\|_{1,n}}
+\newcommand{\one}{\mathbf 1}
+\newcommand{\KL}{\operatorname{KL}}
+\newcommand{\G}{\mathcal G}
+\newcommand{\D}{\mathcal D}
+\newcommand{\N}{\mathcal N}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\setlength{\emergencystretch}{1em}
+\title{Local replica identities, thermal fields and cavity fields\\on graphs of high degree}
+\author{EA project research draft}
+\date{17 December 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+At zero mean field we obtain conditional Ghirlanda--Guerra identities for neighborhood overlaps and a generating identity of all orders. These results use Gaussian concentration and hold independently of any pressure formula. Under additional pressure and support inputs we identify the joint law at a uniform vertex of the Gibbs magnetization, a thermal spin, its local field and any fixed early iterate of message passing. A posterior trial law with small relative entropy gives the thermal field. Varying the value of a Gaussian site field then determines the distribution of the cavity log odds by an integral transform. In the broken phase the resulting law contains a nondegenerate additive field independent of the early iterates. The conclusions about powers of the magnetization concern disorder averages.
+\end{abstract}
+
+\section{Model and local identities}\label{sec:local}
+Let $S=(s_{ij})$ be a symmetric nonnegative matrix with zero diagonal on $n$ sites. Put $d_i=\sum_j s_{ij}\le1$. We assume
+\begin{equation}\label{eq:diffuse}
+ \rho_n=\frac1n\tr S^2\to0
+ \quad\text{and}\quad
+ \frac1n\sum_i(1-d_i)\to0 .
+\end{equation}
+For example $S$ can be adjacency divided by degree on any sequence of regular graphs of diverging degree. With independent standard Gaussian inputs $g_i,J_{ij}$ for $i<j$ let $W_{ij}=\sqrt{s_{ij}}J_{ij}$, $W_{ji}=W_{ij}$, $W_{ii}=0$ and $H_i=\sqrt v\,g_i$. The Gibbs weight of a sign vector $\sigma$ is
+\begin{equation*}
+ \exp\left(\frac\beta2 \sigma^\top W\sigma+H\cdot\sigma\right)
+\end{equation*}
+with $\beta>0$ and $v\ge0$. Replicas $\sigma^a$ are sampled independently given the disorder. Write $\av{\cdot}$ for Gibbs expectation and $\E$ for full expectation, including replicas when present. Write $\|x\|_{p,n}^p=n^{-1}\sum_i |x_i|^p$. Put
+\begin{equation*}
+ X_i^{ab}=\sigma_i^a\sigma_i^b,\qquad
+ R_i^{ab}=(SX^{ab})_i,\qquad
+ L_i^{ab}=X_i^{ab}R_i^{ab} .
+\end{equation*}
+For an integer $l\ge1$, let $\G_l=\sigma(\sigma^1,\ldots,\sigma^l)$ denote the information in the complete spin configurations, without the disorder. For real $u,w$ define
+\begin{align*}
+ Z_i^{ab}(u,w)&=v u X_i^{ab}+\beta w L_i^{ab},\\
+ D_i(u,w)&=\av{\exp Z_i^{1,l+1}(u,w)}_{l+1},\\
+ A_i(u,w)&=\exp\left\{u H_i\sigma_i^1+w (W\sigma^1)_i\sigma_i^1
+       -\tfrac12(vu^2+d_i w^2)\right\}.
+\end{align*}
+The bracket in $D_i$ averages only the additional replica.
+
+
+\begin{theorem}\label{thm:local}
+Let $P$ be any deterministic nonnegative matrix whose row and column sums are at most one and $n^{-1}\tr(P^\top P)\to0$, for instance $P=S$. The following statements hold at every fixed $l$, independently of the pressure formula. Define
+\begin{equation}\label{eq:generating}
+ B_i(u,w)=\frac{\exp\{\sum_{a=1}^l Z_i^{1a}(u,w)\}}{D_i(u,w)^l}.
+\end{equation}
+For all fixed real $u,w$,
+\begin{equation}\label{eq:generate}
+ \E\bn{P\big(\E[B(u,w)\mid\G_l]-\E A(u,w)\big)}\longrightarrow0 .
+\end{equation}
+The same assertion holds after any fixed partial differentiation in $(u,w)$. In particular, take $Y^{ab}=L^{ab}$, or $Y^{ab}=X^{ab}$ when $v>0$. For $Q=\E Y^{12}$,
+\begin{equation}\label{eq:gg}
+ \E\left\|\,\E[P Y^{1,l+1}\mid\G_l]
+ -\frac1l\left(PQ+\sum_{a=2}^l P Y^{1a}\right)\right\|_{1,n}\longrightarrow0 .
+\end{equation}
+\end{theorem}
+
+The site and link identities in \eqref{eq:gg} allow any bounded test of the entire observed spin array and the root. The identity for $L$ involves one additional spatial averaging. The higher derivatives of \eqref{eq:generate} give mixed identities involving several extra replicas through the powers of $D_i$. They do not assert the Ghirlanda--Guerra identities for arbitrary functions of a single overlap.
+
+\begin{proof}
+Make the transformation $g_i\mapsto\sigma_i^1g_i$, $J_{ij}\mapsto \sigma_i^1\sigma_j^1J_{ij}$. In the resulting coordinates $\sigma^1$ consists of independent fair signs independent of the transformed Gaussian inputs, whose density relative to the original standard Gaussian law is
+\begin{equation*}
+ 2^n\exp\{\beta\one^\top W\one/2+H\cdot\one\}/\mathcal Z ,
+\end{equation*}
+where $\mathcal Z$ is the partition function. This follows by changing signs for each fixed spin vector in the joint law. In these coordinates the negative log density relative to Lebesgue measure has Hessian bounded below by the identity since $\log\mathcal Z$ is convex. We use the resulting Gaussian concentration for Lipschitz functions as in \cite[Theorem~1.1]{align}. The transformed variables $H_i$ and $(W\one)_i$ are Lipschitz with constants at most $\sqrt v$ and one, respectively. Their means are bounded uniformly, by Gaussian integration by parts in the original law,
+\begin{equation}\label{eq:means}
+ \E H_i\sigma_i^1=v(1-\E X_i^{12}),\qquad
+ \E (W\sigma^1)_i\sigma_i^1=\beta(d_i-\E L_i^{12}).
+\end{equation}
+Thus all fixed exponential moments of their absolute values are uniformly bounded.
+
+
+Write $A^{(k)}$ for any fixed mixed derivative of $A$ including order zero. If both transformed variables are clipped to $[-M,M]$, the resulting vector of tests is a Lipschitz function of the full input in Euclidean norm, with constant depending on $M,u,w,k,v$. Indeed $\sum_i ((W-W')\one)_i^2\le2\|J-J'\|_2^2$ by row Cauchy--Schwarz. The standard deviation after applying row $i$ of $P$ is at most $C_M(\sum_j P_{ij}^2)^{1/2}$ by concentration. Average in $i$ and then remove the truncation by the exponential moment bound and the column sums to obtain
+\begin{equation}\label{eq:weak}
+ \E\bn{P(A^{(k)}-\E A^{(k)})}\longrightarrow0 .
+\end{equation}
+
+For fixed configurations of all $l$ replicas, tilting the Gaussian inputs by $A_i$ shifts $g_i$ by $u\sqrt v\,\sigma_i^1$ and the incident $J_{ij}$ by $w\sqrt{s_{ij}}\sigma_i^1\sigma_j^1$. The ratio of the spin probabilities in the shifted and original systems is exactly \eqref{eq:generating}. Thus $\E[A_i\mid\G_l]=\E[B_i\mid\G_l]$. Differentiating this finite-volume equality is justified by the exponential moments and bounded $X,L$. Conditional Jensen applied to \eqref{eq:weak} gives \eqref{eq:generate}. At zero, differentiating in $w$ gives $\beta\sum_{a\le l}L_i^{1a}-l\beta\av{L_i^{1,l+1}}_{l+1}$. Use \eqref{eq:means} and $L_i^{11}=d_i$. The derivative in $u$ gives the other identity.
+\end{proof}
+
+\begin{corollary}\label{cor:second}
+With $(Y^{ab},Q)$ as in Theorem~\ref{thm:local}, fix a deterministic row-averaging matrix $P$ as there. Use $i$ uniform and independent and set $Z^{ab}=(P(Y^{ab}-Q))_i$. Then
+\begin{equation*}
+ \E Z^{12} Z^{13}=\tfrac12\E (Z^{12})^2+o(1),
+ \qquad
+ \E Z^{12}Z^{34}=\tfrac13\E (Z^{12})^2+o(1).
+\end{equation*}
+The same relations hold with different choices of $Y,P$ in the two factors, and with the corresponding cross product in place of the square.
+\end{corollary}
+\begin{proof}
+Apply \eqref{eq:gg} with $l=2$, testing by the first factor, then with $l=3$ after interchanging replicas $1$ and $3$ in the identity for the second factor. In the second application both terms sharing one index give half the same-pair expectation.
+\end{proof}
+
+
+\section{The one-site law}\label{sec:statement}
+Assume for the remainder that $v>0$. Here we use two additional inputs.
+
+\begin{enumerate}
+\item The expected pressure per spin tends to the SK Parisi value. For the upper bound one may use the direct comparison \cite{upper}. The construction below gives the corresponding pressure lower bound from the interval property and the finite entropy estimate \cite[Theorem~2]{post}.
+\item The support of the SK Parisi measure $\nu$ is an interval $[q,b]\subset(0,1)$, possibly a singleton. In the broken phase this step in \cite[Lemma~7.1]{press} relies on a recent preprint \cite[(B.1)]{lop}. The additional results below are conditional on these inputs. Theorem~\ref{thm:local} and Corollary~\ref{cor:second} are independent of them.
+\end{enumerate}
+
+In the notation of \cite[Section~7]{press}, $\alpha(t)=\nu([0,t])$ and
+\begin{equation*}
+ \partial_t\Phi=-\tfrac{\beta^2}2(\Phi_{xx}+\alpha\Phi_x^2),
+ \qquad \Phi(1,x)=\log(2\cosh x).
+\end{equation*}
+Let $Z$ be a standard Gaussian, $H=\sqrt v\,Z$ and $B$ an independent Brownian motion. Use the Parisi diffusion
+\begin{equation*}
+ X_0=H,\quad \mathrm dX_t=\beta^2\alpha(t) M_t\dd t+\beta\dd B_t,
+ \quad M_t=\Phi_x(t,X_t),\quad a(t,x)=\beta\Phi_{xx}(t,x).
+\end{equation*}
+Thus $X_q=H+\beta B_q$, $M_b=\tanh X_b$, $\E M_t^2=t$ on $[q,b]$, and $\mathrm d M_t=a(t,X_t)\dd B_t$. Write $\bar q_j=\int t^j\nu(\mathrm dt)$.
+
+We include an early message-passing history. It can be omitted when only the one-site observables are of interest. Put
+\begin{equation*}
+ g_0(z)=\frac{\sqrt q\tanh z}{\|\tanh Z\|_2},\qquad
+ f(z,y)=\Phi_x(q,\sqrt v\,z+\beta y),\qquad
+ \lambda=\E a(q,X_q).
+\end{equation*}
+Define the finite vectors by
+\begin{equation}\label{eq:amp}
+ x^0=g_0(g),\quad u^1=Wx^0,\quad x_i^s=f(g_i,u_i^s),\quad
+ u^{s+1}=Wx^s-\lambda x^{s-1}\qquad(s\ge1).
+\end{equation}
+Let $c_0=\E g_0(Z) f(Z,B_q)$, $c_{s+1}=\E f(Z,Y)f(Z,Y')$ for a centered Gaussian pair of variances $q$ and covariance $c_s$ independent of $Z$. The sequence increases to $q$ by the scalar contraction argument of \cite[Section~7]{press}, including at unit endpoint derivative. Use a centered Gaussian sequence $(U^s)_{s\ge1}$ of variances $q$ with $\E U^s U^t=c_{s-1}$ for $s<t$. Couple it so $U^s\to B_q$ in $L^2$ and take it independent of $Z$ and Brownian increments after $q$. Its covariance is valid by the state evolution recursion, and the $L^2$ limit exists since $c_s\to q$.
+
+
+At a uniformly sampled site $I$, independent of the rest, set
+\begin{equation*}
+ m_i=\av{\sigma_i},\qquad \xi_i=\operatorname{atanh}m_i-H_i,\qquad
+ T_i=H_i+\beta(W\sigma^1)_i .
+\end{equation*}
+The field $\xi_i$ is the log odds divided by two when the site field $H_i$ is suppressed. The variable $T_i$ is the local field in one actual spin configuration.
+
+\begin{theorem}\label{thm:thermal}
+Under the additional inputs of Section~\ref{sec:statement}, for every fixed $s\ge0$,
+\begin{equation}\label{eq:thermal}
+ (H_I,u_I^1,\ldots,u_I^s,T_I,\sigma_I^1)
+ \ \Longrightarrow\ (H,U^1,\ldots,U^s,X_1,\sigma_*),
+\end{equation}
+where given the scalar path and history the final sign $\sigma_*$ has mean $\tanh X_1$. For every bounded Lipschitz test of these variables the expectations converge in empirical $L^1$ over the sites. For any $P$ as in Theorem~\ref{thm:local}, let $F_i$ be that test on the left and $c$ its limiting expectation. Then
+\begin{equation}\label{eq:row}
+ \E\bn{P(F-c\one)}\to0 .
+\end{equation}
+For each fixed positive deviation the probability that the norm in \eqref{eq:row} exceeds it is exponentially small in $n$. In \eqref{eq:gg} one may consequently use $Q=\bar q_1\one$ for $X$ and $Q=\bar q_2\one$ for $L$.
+\end{theorem}
+
+\begin{theorem}\label{thm:cavity}
+The law in \eqref{eq:thermal} with $\xi_I$ appended converges uniquely. Its marginal on the Gaussian history, $H$ and the cavity field has the representation
+\begin{equation}\label{eq:cavity}
+ (H,(U^s)_{s\ge1},\beta B_q+V),
+ \qquad
+ \E\tanh(x+V)=\Phi_x(q,x)\quad (x\in\R).
+\end{equation}
+Here $V$ is independent of the Gaussian history and $H$, symmetric, and satisfies
+\begin{equation*}
+ \E e^{tV}\le \exp\{\tfrac12\beta^2(1-q)t^2\}.
+\end{equation*}
+The joint law including the thermal variables is determined by the transform in Section~\ref{sec:inversion}. Independence of $V$ from the thermal variables is not asserted.
+
+In particular for every integer $k\ge0$,
+\begin{equation}\label{eq:moments}
+ \frac1n\sum_i \E m_i^k\longrightarrow\E F_k(H+\beta B_q),\qquad
+ F_0=1,\quad F_1=\Phi_x(q,\cdot),\quad
+ F_{k+1}=F_{k-1}-F_k'/k\quad(k\ge1).
+\end{equation}
+Thus the means of all single-site products of $k$ independent replicas agree with those of the SK model in the limit. The residual $V$ is nondegenerate exactly when $b>q$.
+\end{theorem}
+
+
+\section{From a trial law to a thermal law}\label{sec:trial}
+\subsection{Concentration and change of measure}
+Write $\mathbb P_n$ for the joint law of disorder and one thermal sample, together with optional independent Gaussian labels. Let
+\begin{equation*}
+ K_W=\sup_{\|z\|_\infty\le1}\pn{Wz}.
+\end{equation*}
+As in \cite[Lemma~5.1]{press}, $\PP_n(K_W>C)\le e^{-cn}$ for suitable absolute constants and $\E K_W^p$ is bounded for each fixed $p$. Indeed each fixed sign vector gives a Gaussian image with covariance norm at most two and expected squared norm at most $n$. Use concentration and a union bound over signs. The event is invariant under the gauge transformation in Theorem~\ref{thm:local}.
+
+If $F_i$ is as in Theorem~\ref{thm:thermal}, then for any deterministic $|y_i|\le1$ and fixed $\epsilon>0$,
+\begin{equation}\label{eq:exp}
+ \PP_n\left(\left|n^{-1}\sum_i y_i(F_i-\E F_i)\right|>\epsilon\right)
+ \le C_\epsilon e^{-c_\epsilon n}.
+\end{equation}
+To see this, express the test in the transformed coordinates. The raw fields $H_i,u_i^j,T_i$ all acquire the factor $\sigma_i^1$ relative to the corresponding fields in the transformed system with spin vector $\one$. This uses oddness of $g_0$ and of $f$ under simultaneous sign reversal. Given the transformed inputs, the remaining signs are independent and each enters just one summand, so bounded differences gives \eqref{eq:exp} around their conditional average. On $K_W\le C$ this conditional average has a uniform modulus of continuity in the Euclidean distance of the full transformed input divided by $\sqrt n$. Indeed
+\begin{equation*}
+ \bn{Wz}\le K_W\pn z,\qquad
+ \pn{(W-W')z}\le\sqrt{2/n}\|J-J'\|_2\|z\|_\infty .
+\end{equation*}
+Thus the raw answers have controlled normalized $L^1$ differences and the bounded Lipschitz updates have controlled normalized $L^2$ differences by induction. The claim follows for the conditional average by Lipschitz continuity of the test. The strong log concavity used in Theorem~\ref{thm:local} gives exponential concentration for such a modulus on the good set. Indeed intersect either median half with this set, keeping probability at least $1/3$. Distance to the intersection is one-Lipschitz with bounded mean by its lower Gaussian tail. The upper tail then bounds the mass outside any fixed multiple of $\sqrt n$ in distance. Boundedness lets us replace the median by the mean, proving \eqref{eq:exp}.
+
+As a consequence, if $\mathbb Q_n$ are trial laws with $\KL(\mathbb Q_n\|\mathbb P_n)=o(n)$, then
+\begin{equation}\label{eq:transfer}
+ \frac1n\sum_i|\E_{\mathbb Q_n} F_i-\E_{\mathbb P_n} F_i|\to0 .
+\end{equation}
+Take deterministic signs of the expectation differences for $y_i$, and apply the two-point entropy inequality to the exceptional event in \eqref{eq:exp}. Its trial probability is at most $(\KL+\log2)/(c_\epsilon n-\log C_\epsilon)$. The same argument works for successive limits when the normalized entropy goes to zero in successive upper limits.
+
+
+\subsection{A posterior sample}
+We give the details of the entropy comparison needed here because the direction of the relative entropy matters. Let $\mathcal H$ be a fixed finite history of $k$ adaptive queries of $W$, including all independent labels. A query reveals $Wx$ for a vector $x$ determined by previous answers and the labels. Suppose $z\in[-1,1]^n$ is a center computed from the history and append the query $Wz$. We count this last query in $k$. Write $\kappa_i=1-z_i^2$, $\pi_z$ for independent signs of means $z_i$, and $a(v)_{ij}=\sqrt{s_{ij}}v_i v_j$ on unordered edges. The scalar coefficient $a(t,x)$ of the diffusion will always have two arguments.
+
+Given the history the conditional Gaussian bond input has mean $\bar J$ and covariance an orthogonal projection $\Pi$ of codimension at most $kn$, by sequential linear conditioning. Keep the original law of the history. Draw $\eta\sim\pi_z$, $v'=\eta-z$, and an independent standard Gaussian edge vector $N$. Form
+\begin{equation}\label{eq:planted}
+ J^\circ=\bar J+\Pi N+\beta\Pi a(v') .
+\end{equation}
+Write $\mathbb Q_n$ for the law of $(J^\circ,H,\eta)$ and the auxiliary labels. All the recorded answers are unchanged, since the new input is in the affine fiber specified by the history. Write $W^\circ$ for the associated matrix and $\mathcal D(z)$ for the relative entropy of the law of $N+\beta a(v')$ against standard Gaussian noise at fixed $z$. Use $\operatorname{ent}$ for the entropy of a sign at a given mean. Put
+\begin{equation*}
+ \Theta(z)=\tfrac\beta2 z^\top Wz+H\cdot z+\sum_i\operatorname{ent}(z_i)
+          +\tfrac{\beta^2}4\kappa^\top S\kappa .
+\end{equation*}
+With $p_n$ the expected pressure per spin we claim
+\begin{equation}\label{eq:KL}
+ \frac1n\KL(\mathbb Q_n\|\mathbb P_n)
+ \le p_n-\frac1n\E\Theta(z)
+ +\frac{\beta^2}2\sqrt{k\rho_n/2}+\beta\sqrt{\E\mathcal D(z)/n}.
+\end{equation}
+
+Condition first on the history. Relative to the conditional Gaussian input and the independent prior $\pi_z$, the entropy of the joint trial pair is $\beta^2\E_{\pi_z}\|\Pi a(v')\|_2^2/2$ by the Gaussian mean shift. In changing the reference prior to the true Gibbs law we add the mean log partition function at $J^\circ$, subtract $\sum_i\operatorname{ent}(z_i)$ and subtract the mean trial exponent. The latter equals
+\begin{equation*}
+ \beta\bar J\cdot a(z)+H\cdot z+\beta^2\E_{\pi_z}\|\Pi a(v')\|_2^2 .
+\end{equation*}
+Indeed the constant and linear terms of $a(\eta)$ around $z$ are orthogonal in expectation to all centered products on distinct sites. Also $\bar J\cdot a(z)=z^\top Wz/2$ since the last query fixes the quadratic form. The sum of omitted variances satisfies
+\begin{equation}\label{eq:cost}
+ \sum_e s_e(1-\Pi_{ee})\le(\sum_e s_e^2)^{1/2}\sqrt{kn}=n\sqrt{k\rho_n/2}.
+\end{equation}
+Thus $\E_{\pi_z}\|\Pi a(v')\|_2^2=\sum_{i<j}\Pi_{ij,ij}s_{ij}\kappa_i\kappa_j\ge\kappa^\top S\kappa/2-n\sqrt{k\rho_n/2}$. The marginal entropy of the new bond input relative to the original conditional law is bounded by $\mathcal D(z)$ by projection. The log partition function is $\beta\sqrt{n/2}$-Lipschitz in that conditional Gaussian input. The exponential entropy inequality therefore bounds the increase in its expectation by $\beta\sqrt{n\mathcal D(z)}$. Averaging gives \eqref{eq:KL}.
+
+
+\subsection{The field in the trial sample}
+The following holds at fixed depth, with convergence in expected squared empirical norm,
+\begin{equation}\label{eq:decomp}
+ (W^\circ\eta)_i=(Wz)_i+\sum_{j\ne i}\sqrt{s_{ij}}N_{ij}v'_j
+      +\beta v'_i(S\kappa)_i+o(1).
+\end{equation}
+For a bond input $J'$ write $W(J')$ for its matrix. Since $W^\circ z=Wz$, expand $W^\circ v'$. The mean-square cost per spin of $W(\bar J)v'$ is at most $2n^{-1}\sum_e s_e \E\bar J_e^2=o(1)$ by independence of the centered signs given the history and $\E\bar J_e^2=\E(1-\Pi_{ee})$. For $W((I-\Pi)N)v'$ the same estimate follows conditionally from \eqref{eq:cost}. For the projected shift error use
+\begin{equation*}
+ \|W(J')v'\|_2^2\le 8\|J'\|_2^2,\qquad
+ \E_{\pi_z}\|(I-\Pi)a(v')\|_2^2\le\sum_e s_e(1-\Pi_{ee}).
+\end{equation*}
+The first bound uses $|v'_j|\le2$ and row Cauchy--Schwarz. The unprojected shift equals $\beta v'_i(S(v')^2)_i$, where the square inside $S$ is coordinatewise. Independence gives
+$\E_{\pi_z}\pn{S((v')^2-\kappa)}^2\le16\rho_n$. This proves \eqref{eq:decomp}.
+
+For one-site expectations, conditional on the history and signs, we may replace the Gaussian sum in \eqref{eq:decomp} at site $i$ by $\sqrt{(S(v')^2)_i}\,G$, where $G$ is standard normal independent of these data. Only the marginal at that site is used. Hence if $S\kappa$ tends in expected empirical $L^1$ to $(1-b)\one$, the one-site law of the trial field $H_i+\beta(W^\circ\eta)_i$ is approximated in average bounded Lipschitz tests by
+\begin{equation}\label{eq:approx}
+ H_i+\beta(Wz)_i+\beta^2(1-b)(\eta_i-z_i)+\beta\sqrt{1-b}\,G .
+\end{equation}
+This holds jointly with $\eta_i$ and any recorded data, provided the test has a fixed Lipschitz constant.
+
+
+\section{The field generated by the centers}\label{sec:center}
+We use the polynomial construction of \cite[Sections~4--8]{press}. We give the calculation for $Wz$ because convergence of its average energy alone would not determine the local law. In this section all successive limits are taken in the order
+\begin{equation*}
+ n\to\infty,\qquad p\to\infty,\qquad k_0\to\infty,\qquad K\to\infty ,
+\end{equation*}
+where $p$ indexes polynomial accuracy, $k_0$ the number of initial queries, and $K$ the number of diffusion increments. Each depth is fixed while $n$ increases. Vanishing errors refer to successive upper limits of their absolute values.
+
+\begin{lemma}\label{lem:center}
+For the centers $z$ described below, $n^{-1}\E\Theta(z)\to\lim p_n$, $n^{-1}\E\mathcal D(z)\to0$, and $\E\bn{S\kappa-(1-b)\one}\to0$ in the stated order. For every fixed $s$ the joint one-site law of
+\begin{equation}\label{eq:center}
+ \big(H_i,u_i^1,\ldots,u_i^s,z_i,H_i+\beta(Wz)_i-\beta^2(1-b)z_i\big)
+\end{equation}
+converges to that of $(H,U^1,\ldots,U^s,M_b,X_b)$. Convergence of bounded Lipschitz expectations holds in empirical $L^1$ over $i$.
+\end{lemma}
+\begin{proof}
+Recall the full-memory recursion used in \cite[Lemma~4.1]{press}. A polynomial query $f_j$ in site labels and previous states gives a new state
+\begin{equation}\label{eq:query}
+ u^{j+1}=W f_j-\sum_{s'=1}^j(\E\partial_{s'} f_j)f_{s'-1}.
+\end{equation}
+In the scalar description, the states $U^{j+1}$ are centered jointly Gaussian, independent of all labels, with covariance $\E U^{j+1}U^{r+1}=\E f_j f_r$. The derivatives are taken in the earlier states and averaged in this scalar description. The cited moment proof gives empirical $L^1$ convergence of site expectations for all continuous functions of polynomial growth. We use \eqref{eq:query} for the polynomial history only, and retain the notation \eqref{eq:amp} for the separate early iterates, whose finitely many queries may be appended.
+
+At the initial stage approximate $g_0,f$ by polynomials $g_p,f_p$ in Gaussian $L^2$ normalized to second moment $q$, with $Y\sim N(0,q)$ independent of $Z$. Use $g_p$ then $f_p(Z,U^j)$ at each positive stage, obtaining $Y=U^{k_0}$ and querying $f_p(Z,Y)$ as well. The scalar Onsager coefficient is $\lambda_p=q^{-1}\E Yf_p(Z,Y)\to\lambda$. The successive covariances tend to those in Section~\ref{sec:statement} as $p\to\infty$ at each fixed depth. Moreover, the actual $u^s$ in \eqref{eq:center} can be replaced at negligible average $L^1$ cost by the polynomial states at fixed $s$. Indeed the bounded Lipschitz update $f$ converts $L^1$ error to squared $L^2$ error, while $W$ converts $L^2$ to $L^1$ using $K_W$. The polynomial approximation error evaluated on the polynomial history has limiting mean square equal to its scalar error. This gives the induction of \cite[Section~8, (15)]{press}.
+
+
+When $q<b$, let $\tau=(b-q)/K$, $t_j=q+j\tau$. Query $\sqrt\tau\,Z'$ for fresh standard Gaussian labels. Its scalar state is $\Delta_1$. Next query $P_j\Delta_{j+1}$, successively for $j=0,\dots,K-1$, producing $\Delta_{j+2}$. Here $P_j$ depends polynomially on $Z,Y,\Delta_1,\ldots,\Delta_j$, has second moment one and approximates $a(t_j,\widehat X_j)/\|a(t_j,\widehat X_j)\|_2$ in scalar $L^2$ to within $1/p$, where
+\begin{equation*}
+ \widehat X_0=H+\beta Y,\qquad
+ \widehat X_{j+1}=\widehat X_j+\beta^2\alpha(t_j)\Phi_x(t_j,\widehat X_j)\tau+\beta\Delta_{j+1}.
+\end{equation*}
+The scalar increments are independent $N(0,\tau)$ independent of the initial history and labels, by orthogonality of the queries in the state recursion. The center $z$ is the site version of $\theta=\tanh\widehat X_K$. Denote by $w$ the site vector obtained from the polynomial
+\begin{equation*}
+ F=f_p(Z,Y)+\sum_{j=0}^{K-1}P_j\Delta_{j+1}.
+\end{equation*}
+When $q=b$, take $\theta=f(Z,Y)$ and omit the increment stage and all its terms.
+
+Realize the scalar increments as Brownian increments starting at $q$ and the scalar initial history in its Gaussian coupling with $Y$. Then $\widehat X_j-X_{t_j}\to0$ in $L^2$ uniformly in $j$, where the diffusion here starts at $X_q=H+\beta Y$. This is the Euler estimate of \cite[Section~8]{press}, using spatial Lipschitz continuity and monotonicity of $\alpha$. When $q<b$, $\E a(t,X_t)^2=1$ on $[q,b]$. Hence the coefficients $P_j$ approach $a(t_j,X_{t_j})$ uniformly in scalar $L^2$. By the stochastic integral representation of $M_b$, both $\theta,F$ approach $M_b$ in $L^2$. The score and entropy claims follow from \cite[Section~8, (18)]{press}, using the comparison of \cite[Theorem~2]{post}. For the statement on $S\kappa$, apply \cite[Lemma~5.1]{press} with the test $(1-z^2)r$ and $r=Sy$, $0\le y_i\le1$. By symmetry, taking the supremum controls the empirical $L^1$ norm of $S(\kappa-(1-\E\theta^2)\one)$ up to a factor two. Then use $\E\theta^2\to b$ and \eqref{eq:diffuse}.
+
+To compute the local field, replace $Wz$ by $Ww$ at negligible average $L^1$ cost using $\bn{W(z-w)}\le K_W\pn{z-w}$. Append $F$ as a polynomial query. Its scalar state is
+\begin{equation*}
+ U^{k_0+1}+\sum_{j=0}^{K-1}\Delta_{j+2},
+\end{equation*}
+since $F$ is a sum of the earlier queries. This tends to $B_b$ jointly with the fixed early states. Indeed $U^{k_0+1}-Y$ tends to zero in $L^2$ as $p\to\infty$ then $k_0\to\infty$, and shifting the increment sum by one step costs $\sqrt{2\tau}$ in $L^2$.
+
+
+The response correction to add to this state in \eqref{eq:query} to recover $Ww$ has scalar law
+\begin{equation}\label{eq:onsager}
+ \lambda_p f_p(Z,U^{k_0-1})+
+ (\E P_0)\sqrt\tau Z'
+ +\sum_{j=1}^{K-1}(\E P_j)P_{j-1}\Delta_j ,
+\end{equation}
+for $k_0\ge2$. Indeed terms differentiating a coefficient $P_j$ have zero expectation by independence and centering of $\Delta_{j+1}$. Differentiating the increment itself yields its mean coefficient and multiplies the input producing that increment. In the singleton case retain only the first term. Put $\bar a(t)=\E a(t,X_t)$. The first term tends to $\bar a(q)M_q$ since $U^{k_0-1}-Y\to0$ in the indicated order. The second vanishes. The sum tends in $L^2$ to $\int_q^b\bar a(t)\dd M_t$, by the It\^o isometry, continuity of $\bar a$ and the coefficient approximations. The missing last interval costs $O(\sqrt\tau)$.
+
+Applying It\^o's formula to $\Phi_{xx}$ gives $\bar a'(t)=-\beta\alpha(t)\E a(t,X_t)^2$ almost everywhere. Thus on the support interval $\bar a'(t)=-\beta\alpha(t)$ and $\bar a(b)=\beta(1-b)$. Integration by parts shows that the limit of \eqref{eq:onsager} is
+\begin{equation*}
+ \bar a(q)M_q+\int_q^b\bar a(t)\dd M_t
+ =\beta(1-b)M_b+\beta\int_q^b\alpha(t)M_t\dd t .
+\end{equation*}
+Together with the limiting state $B_b$, this yields \eqref{eq:center} by the SDE for $X_b$. The empirical $L^1$ convergence over sites follows throughout from the rooted moment comparison and the averaged error estimates.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:thermal}]
+Append the fixed early iterates to the query history. The conditional law of $\eta_i$ has mean $z_i$. By Lemma~\ref{lem:center} and \eqref{eq:approx}, the limiting terminal field and spin under the trial law have the scalar description
+\begin{equation*}
+ X_b+\beta^2(1-b)\eta+\beta\sqrt{1-b}\,G,\qquad
+ \E[\eta\mid X_b,\text{ earlier data}]=\tanh X_b,
+\end{equation*}
+with $G$ independent. Since $\alpha=1$ above $b$, the conditional transition to time one is precisely this mixture of two shifted Gaussian laws. Indeed the density relative to the driftless transition is $\exp(-\beta^2(1-b)/2)\cosh(x)/\cosh(X_b)$ at terminal value $x$, by the heat semigroup transform with $\cosh$. Under this mixture the posterior mean of the sign is $\tanh x$, giving the asserted joint law. By \eqref{eq:KL} and Lemma~\ref{lem:center} the entropy divided by $n$ vanishes in successive limits. Apply \eqref{eq:transfer} to conclude \eqref{eq:thermal} in the asserted empirical sense.
+
+
+For \eqref{eq:row}, take $y=P^\top a$ with $a\in[-1,1]^n$ in \eqref{eq:exp}. At every fixed accuracy this set has a net of cardinality $\exp(o(n))$ in normalized Euclidean norm. Retain singular directions of $P$ above a fixed positive cutoff, of number $o(n)$ by the trace condition, and use a volumetric net of the unit ball there. The discarded norm is bounded by the cutoff. A union bound and duality give exponential concentration for $\bn{P(F-\E F)}$ at each fixed positive deviation. The empirical convergence of the deterministic means gives the rest.
+
+Finally \eqref{eq:thermal} applies also to the means in \eqref{eq:means} by uniform exponential tails. With $Q(t)=\E M_t^2$, we have
+\begin{equation*}
+ \E\Phi_{xx}(t,X_t)=1-Q(1)+\int_t^1\alpha(u)Q'(u)\dd u
+ =1-\alpha(t)Q(t)-\int_{(t,1]}Q(u)\nu(\mathrm du).
+\end{equation*}
+In particular $\E H\sigma_*=\E H M_0=v(1-\bar q_1)$ by Gaussian integration by parts and $Q(u)=u$ on the support. Using the two stochastic integrals for $X,M$ gives
+\begin{equation*}
+ \E (X_1-H)\sigma_*=\beta^2\int_0^1
+ \left(\alpha(t)Q(t)+\E\Phi_{xx}(t,X_t)\right)\dd t
+ =\beta^2(1-\bar q_2).
+\end{equation*}
+Substitute into \eqref{eq:means}, use the mean row deficit and the column sums of $P$. This proves the replacement of $Q$ in \eqref{eq:gg}.
+\end{proof}
+
+\section{Recovering the cavity field}\label{sec:inversion}
+
+\begin{lemma}\label{lem:remove}
+For fixed $s$ the input $u_i^s$ in \eqref{eq:amp} can be replaced by a function $\widetilde u_i^s$ of the disorder other than $H_i$ with
+\begin{equation*}
+ \frac1n\sum_i\E|u_i^s-\widetilde u_i^s|\to0 .
+\end{equation*}
+\end{lemma}
+\begin{proof}
+The marginal state evolution alone does not imply this approximation. We use its rooted expansion. For each fixed polynomial approximation, replace the state at a root by the full sum of directed messages from \cite[proof of Lemma~4.1]{press}, excluding immediate reversals of an edge along every branch. Its difference from the polynomial state tends to zero in average mean square. Indeed the squared difference has the rooted polynomial expansion of that lemma, with index exclusions. The limit agrees with the complete graph, where the directed recursion has vanishing residual in the polynomial iteration and the full difference tends to zero by the bounded operator norm moments.
+
+Now exclude any return to the root along every branch. The difference has vanishing average mean square by the same expansion. For clarity, each surviving leading term in the square has index quotient a tree with every edge doubled, since a variance beyond a spanning tree costs at most $\tr S^j/n\le\rho_n$ for some $j\ge2$. A path without immediate reversal on a tree cannot return to its starting point. All terms in this difference therefore have vanishing contribution. The fully excluded message is independent of the label at its root and measurable in the remaining disorder, since labels in a full directed answer first enter on neighbors. For the bounded-update iteration \eqref{eq:amp}, apply the averaged approximation in Lemma~\ref{lem:center} and take polynomial accuracy to infinity. One can use $\widetilde u_i^s=\E[u_i^s\mid W,(H_j)_{j\ne i}]$ since conditional expectation costs at most twice the $L^1$ distance to any such approximation.
+\end{proof}
+
+
+\begin{proof}[Proof of Theorem~\ref{thm:cavity}]
+At site $i$ put $c_i=\tanh\xi_i$. Consider the experiment in which $I$ is uniform as before, the disorder has its original law, but a single spin configuration is sampled with $H_I$ replaced by zero. Denote the local interaction by $D_I=\beta(W\sigma)_I$ in this experiment. Let $\Lambda_n$ be the law of
+\begin{equation*}
+ \big((\widetilde u_I^s)_{s\ge1},\,c_I,\,D_I,\,\sigma_I\big)
+\end{equation*}
+under the modified experiment. These variables are independent of $H_I$, since the cavity log odds $\xi_I$ omit that field exactly. To return to the original joint law, multiply the product of $\Lambda_n$ and the $N(0,v)$ field law by
+\begin{equation}\label{eq:tilt}
+ \frac{1+\sigma_I\tanh H_I}{1+c_I\tanh H_I}.
+\end{equation}
+This follows by tilting a single sign and dividing by its conditional Gibbs normalizer. In particular the inverse density is at most $e^{2|H_I|}$.
+
+The laws $\Lambda_n$ are tight on the countable product. The early iterates are tight by Lemma~\ref{lem:remove} and state evolution, the signs and $c_I$ are bounded, and $D_I$ is tight under the true law by the moment bounds for \eqref{eq:means}. The inverse density and Cauchy--Schwarz transfer that tightness. Also $\xi_i$ is uniformly sub-Gaussian. Given the disorder off the incident edges, with $\pi$ the spin law after deleting $i$, one has
+\begin{equation*}
+ \xi_i=\tfrac12\log\frac{\pi\exp(\beta\sum_{j\ne i}W_{ij}\sigma_j)}
+                              {\pi\exp(-\beta\sum_{j\ne i}W_{ij}\sigma_j)} .
+\end{equation*}
+This is an odd function of the independent standard normal star inputs with Lipschitz constant at most $\beta$ by the row bound. Thus any limiting $c$ lies strictly between $-1$ and $1$ almost surely.
+
+Let $\Lambda$ be any subsequential limit and write its coordinates as $(\mathbf U,c,D,s_*)$. For any bounded continuous test $F$ of finitely many history coordinates and $D$, and any sign $s$, Theorem~\ref{thm:thermal} and \eqref{eq:tilt} determine
+\begin{equation}\label{eq:Stieltjes}
+ \int \frac{F(\mathbf U,D)\one_{\{s_*=s\}}}{1+c\tanh h}\dd\Lambda
+ =\frac{\E[F((U^j)_j,X_1-H)\one_{\{\sigma_*=s\}}\mid H=h]}
+ {1+s\tanh h}.
+\end{equation}
+Indeed first integrate against bounded continuous compactly supported tests of the field $H_I$. The denominator on the left is bounded away from zero on such compacts, so passage to the limit is justified. Lemma~\ref{lem:remove} allows the modified early states in the thermal assertion. Equality first holds at almost every $h$. Both sides are continuous in $h$ by dominated convergence on compacts and continuity of the diffusion in its starting point. The field law has full support, giving equality for every real $h$.
+
+
+As $\tanh h$ ranges over $(-1,1)$, expansion of the left side around zero determines the integrals of $c^k F(\mathbf U,D)\one_{\{s_*=s\}}$ for every $k$. Polynomial density on $[-1,1]$ gives uniqueness of $\Lambda$, hence convergence along the original sequence. Formula \eqref{eq:tilt} recovers the full joint law from $\Lambda$.
+
+The disorder marginal of $(\mathbf U,\xi)$, $\xi=\operatorname{atanh}c$, is independent of $H$ in the original experiment since the entire spin sum removes the tilt. For bounded continuous tests of finitely many early states, use $\E[\sigma_I\mid \text{disorder},I]=\tanh(H_I+\xi_I)$ and condition on the field as above. The martingale property $\E[\sigma_*\mid H,\mathbf U]=\Phi_x(q,H+\beta B_q)$ gives
+\begin{equation*}
+ \E[\tanh(h+\xi)\mid\mathbf U]=\Phi_x(q,h+\beta B_q)
+ \quad\text{for all real }h,\ \text{almost surely}.
+\end{equation*}
+Here $B_q$ is the $L^2$ limit of the history coordinates. One can take a common full probability set by using rational $h$ and then continuity. Set $V=\xi-\beta B_q$. The conditional transform $\E[\tanh(x+V)\mid\mathbf U]=\Phi_x(q,x)$ identifies the conditional law uniquely. For example, writing $z=\tanh V$, $t=\tanh x$, use
+\begin{equation*}
+ 1-t\tanh(x+V)=\frac{1-t^2}{1+tz}
+\end{equation*}
+and the same power series argument. Thus $V$ is independent of the history, and its symmetry follows from oddness of $\Phi_x(q,\cdot)$. The limiting exponential moment of $\xi$ is bounded by $e^{\beta^2 t^2/2}$ from the star estimate. Divide by the independent Gaussian factor $e^{\beta^2 q t^2/2}$ to obtain the claimed bound for $V$.
+
+Finally $F_k(x)=\E\tanh^k(x+V)$ satisfies \eqref{eq:moments} by differentiation. We have
+\begin{equation*}
+ \E\Var\big(\tanh(H+\beta B_q+V)\mid H,\mathbf U\big)
+ =\bar q_1-q,
+\end{equation*}
+since $\E m_I^2\to\bar q_1$ and $\E M_q^2=q$. The conditional variance vanishes if and only if $V$ is constant by strict monotonicity. This is equivalent to $\bar q_1=q$, or $q=b$.
+\end{proof}
+
+The inversion requires a positive Gaussian field variance. At exactly zero field finite-volume magnetizations vanish by symmetry. Even at positive variance \eqref{eq:moments} is a statement about expected multi-overlaps. It does not imply their self-averaging or identify the entire distribution of a two-replica spatial overlap.
+
+
+\section{A graph-independent combination of local overlaps}
+One application of the generating identity clarifies what is determined at second order in the star. Keep the additional assumptions of Section~\ref{sec:statement}. Define
+\begin{equation*}
+ D_n=\E (R_I^{12})^2,\qquad
+ J_n=\E X_I^{23}R_I^{12}R_I^{13}.
+\end{equation*}
+Here $I$ is uniform as before. In spin moments the second expression is
+\begin{equation*}
+ J_n=\frac1n\sum_{i,j,k}s_{ij}s_{ik}
+ \E\big[\av{\sigma_j\sigma_k}\av{\sigma_i\sigma_j}\av{\sigma_i\sigma_k}\big].
+\end{equation*}
+Then
+\begin{equation}\label{eq:triangle}
+ 2J_n-D_n\longrightarrow
+ \frac{\E(X_1-H)^2}{\beta^4}-\frac1{\beta^2}-1+2\bar q_2 .
+\end{equation}
+Indeed at $l=1$ the Gaussian shift identity gives $\E A_i(0,w)=\E B_i(0,w)$. The second derivative at zero reads
+\begin{equation*}
+ \E (W\sigma^1)_i^2-d_i
+ =\beta^2\E\left[d_i^2-2d_iL_i^{12}
+           +2L_i^{12}L_i^{13}-(L_i^{12})^2\right].
+\end{equation*}
+Use $X_i^{12}X_i^{13}=X_i^{23}$, the mean row deficit, Theorem~\ref{thm:thermal} and its uniform moment bounds to conclude. For example \eqref{eq:triangle} gives a lower bound on $\liminf D_n$ by subtracting its right side from $2\bar q_2^2$, since $J_n$ is the squared prediction norm of $L_I^{12}$ given $I$, the disorder and the first replica. Formula \eqref{eq:triangle} does not separate $J_n$ and $D_n$.
+
+\begin{thebibliography}{9}
+\bibitem{align} EA project, \emph{Magnetization, disorder noise and neighborhood overlaps at the de Almeida--Thouless line}, Theorem~1.1.
+\bibitem{press} EA project, \emph{A criterion for the Sherrington--Kirkpatrick pressure and a bound for estimating the magnetization}, Sections~4--8.
+\bibitem{post} EA project, \emph{A posterior variational proof of the Onsager lower bound for adaptive Gaussian queries}, Theorems~1 and 2.
+\bibitem{upper} EA project, \emph{A direct Parisi upper bound by Gaussian differentiation on diffuse variance profiles}, Theorem~1.1.
+\bibitem{lop} P.~Lopatto,
+\emph{Parisi measure of the Sherrington--Kirkpatrick model with external field},
+\href{https://arxiv.org/abs/2610.00127}{arXiv:2610.00127v1} (2026).
+\end{thebibliography}
+\end{document}

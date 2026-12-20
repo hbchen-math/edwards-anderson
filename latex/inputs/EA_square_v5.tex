@@ -1,0 +1,583 @@
+\documentclass[11pt]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,microtype}
+\usepackage[margin=1.035in]{geometry}
+\usepackage[hidelinks]{hyperref}
+\hypersetup{pdftitle={Site errors, perimeter and low excitations in the planar Edwards--Anderson model}}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\newcommand{\E}{\mathbb E}
+\newcommand{\Pp}{\mathbb P}
+\newcommand{\one}{\mathbf 1}
+\newcommand{\Ent}{\operatorname{Ent}}
+\newcommand{\dd}{\,\mathrm{d}}
+\newcommand{\R}{\mathbb R}
+\newcommand{\cA}{\mathcal A}
+\title{Site errors, perimeter and low excitations in the\\ planar Edwards--Anderson model}
+\date{12 December 2026}
+\author{}
+\begin{document}
+\maketitle
+\begin{abstract}
+At correlation $1-z/r$, even after editing an $\epsilon$ fraction of the relative spins in a square of side $r$, the number of remaining disagreement bonds is at least $c_z r/(\epsilon+r^{-1/2})$ with probability tending to one as $r\to\infty$ and $\epsilon\to0$. We obtain an exponential estimate, also for pairs of configurations of small score deficit. The proof constructs a Gaussian path whose consecutive pairs have a prescribed conditional law. We also show that a proposed uniform-integrability estimate for two marked excitations in one environment fails. Using earlier stationary results, we obtain an exponential bound for fixed positive overlap at every fixed multiple of the score deficit $p^3r^2$ when $p\to0$ and $pr\to\infty$. The order of the half-overlap threshold in the free square remains open.
+\end{abstract}
+
+\section{The model and the estimates}
+On the nearest-neighbor graph of $\Lambda_L=\{1,\ldots,L\}^2$ use free boundary conditions and write
+\begin{equation*}
+ H_J(\sigma)=\sum_{e=xy}J_e\sigma_x\sigma_y
+ \quad\text{and}\quad
+ \Delta_J(\sigma)=\max_{\sigma'} H_J(\sigma')-H_J(\sigma),\qquad \sigma\in\{-1,1\}^{\Lambda_L}.
+\end{equation*}
+Let $J,Z$ be independent standard Gaussian bond vectors, $0<p\le1$, $\rho=1-p$ and $K=\rho J+\sqrt{1-\rho^2}Z$. A maximizing spin word is unique up to sign almost surely since distinct bond words have different scores almost surely. In any deterministic square window $W$ of side $2\le r\le L$, put
+\begin{equation*}
+ \eta_x=\sigma_x\tau_x
+ \quad\text{and}\quad Q=r^{-2}\sum_{x\in W}\eta_x.
+\end{equation*}
+For a sign word $v$ on $W$, let $B(v)$ count internal nearest-neighbor bonds with opposite signs at their endpoints. Write $d_W(v,w)$ for the fraction of sites where $v,w$ differ after the better global sign choice. In particular $d_W(\eta,\one)=(1-|Q|)/2$. All constants below are independent of the placement and the outer square.
+
+\begin{theorem}\label{th:main}
+There are absolute constants $c,C,\epsilon_0>0$ with the following property. For $0\le\epsilon\le\epsilon_0$ write
+\begin{equation}\label{eq:scale}
+ T=\frac{r^2p^2}{p+\epsilon^2}.
+\end{equation}
+Except on an event of probability at most $C e^{-cT}$, simultaneously for all $\sigma,\tau,v$,
+\begin{equation}\label{eq:main}
+ \Delta_J(\sigma)+\Delta_K(\tau)\le cpT\quad\text{and}\quad d_W(v,\eta)\le\epsilon
+ \quad\Longrightarrow\quad
+ B(v)\ge\frac{cr^2p}{\epsilon+\sqrt p}.
+\end{equation}
+In particular the probability that such an affordable pair has $|Q|\ge1-2\epsilon$ is at most $C e^{-cT}$.
+\end{theorem}
+
+For instance, at $p=z/r$ and $\epsilon=r^{-1/4}$ the bound on the perimeter is $c_zr^{5/4}$, with failure probability at most $C_z e^{-c_z\sqrt r}$ and admissible total deficit $c_zr^{-1/2}$. The bound of order $r/(\epsilon+r^{-1/2})$ was previously obtained for the expectation in the case of optimizing words. The earlier high probability bound in that regime was logarithmic after division by $r$ (Section 1 of the earlier note on perimeter and the half-overlap threshold).
+
+For the two optimizing words define $S(p)=(\E Q^2-r^{-2})/(1-r^{-2})$ and let $p_a$ solve $S(p_a)=a$ for $0<a<1$. A gauge change $J_{xy}\mapsto s_xs_yJ_{xy}$ multiplies the product of the optimizing spins at $x,y$ by $s_xs_y$. Thus the odd edges in each contributing Hermite coefficient of this product contain an $x$--$y$ path. By orthogonality the covariance is a positive mixture of $(1-p)^k$ with $k\ge |x-y|_1$. This proves existence and uniqueness and gives $p_a\le C_a/r$ by summation. The two-mark estimate in Section~\ref{sec:marks} concerns a proposed way to improve this upper scale. Section~\ref{sec:entropy} treats larger deficits in the chaos regime. We specify separately where the stationary results recorded in the project are used.
+
+\section{A Gaussian path with a prescribed event at each step}\label{sec:path}
+Write $\gamma$ for standard Gaussian measure in $\R^m$, and $R_b$ for the law of a pair of such vectors with cross covariance $b\,\mathrm{Id}$. Write $H(\nu\mid\mu)$ for relative entropy, with value $+\infty$ unless $\nu\ll\mu$.
+
+\begin{lemma}\label{lem:coupling}
+Let $0\le b<1$ and let $\nu_1,\nu_2$ have finite entropy with respect to $\gamma$. There exists a coupling $\pi$ of these measures such that
+\begin{equation*}
+ H(\pi\mid R_b)\le\frac{H(\nu_1\mid\gamma)+H(\nu_2\mid\gamma)}{1-b}.
+\end{equation*}
+The coupling can be chosen measurably for probability kernels on Euclidean spaces.
+\end{lemma}
+\begin{proof}
+We recall the transport calculation for completeness. For $G\sim\gamma$ the successive conditional quantile map $T$ to $\nu$ satisfies
+\begin{equation}\label{eq:transport}
+ \E|T(G)-G|^2\le2H(\nu\mid\gamma).
+\end{equation}
+In dimension one first use a smooth density relative to the Gaussian bounded above and below by positive constants. For the increasing transport, change of variables and Gaussian integration by parts give
+\begin{equation*}
+ H(\nu\mid\gamma)=\tfrac12\E(T(G)-G)^2+\E[T'(G)-1-\log T'(G)].
+\end{equation*}
+The bounds on the density give at most linear growth of $T$ by comparing Gaussian tails. Integration by parts follows by truncation, using $T'\ge0$. For a general density first truncate it above and below, normalize, and smooth by Gaussian Ornstein--Uhlenbeck averaging. Truncation gives convergence of the entropy by integrability of its positive part. Smoothing contracts entropy by Jensen's inequality and converges in law as the smoothing time decreases to zero. Quantiles converge almost everywhere under weak convergence, so Fatou's lemma proves the inequality. Applying it successively to the coordinate laws conditional on the preceding target coordinates and using the chain rule for entropy gives \eqref{eq:transport}. Conditional distribution functions and their generalized inverses can be chosen measurably, for example by using rational levels in the inverse.
+
+For $(V,U)\sim R_b$ apply the two maps separately and write $V'=V+A$ and $U'=U+B$. Mutual information cannot increase under separate maps, by the relative entropy inequality for images. In the expansion of
+\begin{equation*}
+ H(\mathcal L(V',U')\mid R_b)=H(\nu_1\mid\gamma)+H(\nu_2\mid\gamma)+I(V',U')-\E\log\frac{\mathrm dR_b}{\mathrm d(\gamma\otimes\gamma)}(V',U')
+\end{equation*}
+subtract the same identity for $V,U$. All linear terms cancel since $\E[U\mid V]=bV$ and $\E[V\mid U]=bU$. The remaining excess over the two marginal entropies is at most
+\begin{equation*}
+ \frac{b^2\E(|A|^2+|B|^2)-2b\E[A\cdot B]}{2(1-b^2)}
+ \le\frac{b}{2(1-b)}\E(|A|^2+|B|^2).
+\end{equation*}
+Apply \eqref{eq:transport} to both terms.
+\end{proof}
+
+\begin{lemma}\label{lem:path}
+Suppose $0<\theta\le\pi/2$, $j\ge1$ is an integer and $j\theta\le\pi/2$. For any measurable set $A\subset\R^m\times\R^m$ let $\delta=R_{\cos\theta}(A)$. Suppose that a measurable event $E$ on the two endpoints holds for every path $x_0,\ldots,x_j$ with
+\begin{equation*}
+ (x_{i-1},x_i)\in A\ \text{for odd }i
+ \quad\text{and}\quad (x_i,x_{i-1})\in A\ \text{for even }i.
+\end{equation*}
+There exists $b_j\in[0,1)$ depending only on $j,\theta$ such that
+\begin{equation}\label{eq:path}
+ 1-b_j\ge c j^2(1-\cos\theta)
+ \quad\text{and}\quad R_{b_j}(E)\ge\delta^{2j^2}.
+\end{equation}
+\end{lemma}
+\begin{proof}
+Suppose $\delta>0$. Set $\rho=\cos\theta$, $s=\sin\theta$ and $\alpha=1-1/j$. Under the reference law start the first pair with $R_\rho$. At step $i$, $1\le i<j$, given the past, set
+\begin{equation*}
+ V_i=(\rho X_i-X_{i-1})/s,\qquad U_i=\alpha V_i+\sqrt{1-\alpha^2}\,G_i
+ \quad\text{and}\quad X_{i+1}=\rho X_i+sU_i
+\end{equation*}
+using independent standard $G_i$. Thus $V_{i+1}=-sX_i+\rho U_i$. Inductively $X_i,V_i$ are independent standard Gaussian vectors. The endpoints have law $R_{b_j}$. To compute their covariance, replace each velocity update independently by keeping the velocity with probability $\alpha$ and replacing it by an independent Gaussian otherwise. This preserves the covariance recursion since the conditional mean velocity remains $\alpha V_i$. For a given reset schedule the correlation is the product of $\cos(k\theta)$ over the successive lengths $k$ of the runs of rotation. All factors lie in $[0,1]$. With probability $\alpha^{j-1}\ge e^{-1}$ for $j\ge2$ there is no reset. Hence $1-b_j\ge e^{-1}(1-\cos(j\theta))$, which gives the first assertion, also immediate for $j=1$.
+
+We now change the law. Give the first pair law $R_\rho(\cdot\mid A)$, and prescribe this law and its transpose alternately on successive pairs. Their common marginal at $X_i$ agrees. Given $X_i=x$, let $\nu_x^-$ and $\nu_x^+$ be the incoming and outgoing velocity laws prescribed by these adjacent pairs. Both are standard Gaussians conditioned on sections. The average of each entropy relative to $\gamma$ is at most $\log(1/\delta)$ by the chain rule for its pair. Use Lemma~\ref{lem:coupling} at $b=\alpha$, then sample the outgoing velocity using the conditional kernel of this coupling given the incoming velocity. This realizes all prescribed pairs by induction. The cost of the transition given the past, averaged at $x$, is the coupling entropy relative to $R_\alpha$ minus $H(\nu_x^-\mid\gamma)$. It is at most $j$ times the sum of the two section entropies. Hence the full path entropy relative to the reference is at most
+\begin{equation*}
+ [1+2j(j-1)]\log(1/\delta)\le 2j^2\log(1/\delta).
+\end{equation*}
+Since the new law gives the endpoint event probability one, this cost is at least $\log(1/R_{b_j}(E))$. This proves \eqref{eq:path}.
+\end{proof}
+
+\section{Disagreements at a prescribed separation}\label{sec:separation}
+For $1\le D\le r/8$ an integer, set
+\begin{equation*}
+ A_D(v)=r^{-2}\#\{x:x,x+(D,0)\in W,\ v_x\ne v_{x+(D,0)}\}.
+\end{equation*}
+The same estimates hold in the vertical direction. We will prove the following result.
+\begin{theorem}\label{th:direction}
+For $pD\le1$, except with probability at most $C\exp(-cr^2p/D)$,
+\begin{equation}\label{eq:direction}
+ A_D(\sigma\tau)\ge c\sqrt{pD}
+ \quad\text{whenever}\quad \Delta_J(\sigma)+\Delta_K(\tau)\le cr^2p^2/D.
+\end{equation}
+\end{theorem}
+
+\subsection{Testing separated pairs}
+Take $M$ pairs with all $2M$ sites mutually at distance at least $D$ in the graph metric. A pattern is the vector of their $M$ spin products. Order the patterns by the best full score attainable with each pattern. All patterns are feasible. At a fixed rank the pattern transforms under site gauges by the same signs as the products, since the gauge preserves every score after the change of variables in the spins. The almost sure uniqueness suffices throughout, using an arbitrary measurable convention on ties.
+
+\begin{lemma}\label{lem:ranks}
+For fixed ranks $a,b$ let $H$ be the Hamming distance between their patterns at $J,K$, respectively. If $pD\le1$, then
+\begin{equation*}
+ \Pp(H\le cM\sqrt{pD})\le e^{-c'MpD}.
+\end{equation*}
+\end{lemma}
+\begin{proof}
+Write $\theta=\arccos(1-p)$ and take $j=\max(1,\lfloor 1/(2\sqrt{pD})\rfloor)$. Since $\theta\le(\pi/2)\sqrt p$, we have $j\theta\le\pi/2$ and $(1-b_j)D\ge c_1>0$ by Lemma~\ref{lem:path}. Use the relation in that lemma with the indicated bound on $H$. The ranks alternate between $a$ and $b$, so at each intermediate vertex the two comparisons use the same pattern. The endpoint Hamming distance is at most $jcM\sqrt{pD}\le c M$.
+
+Under $R_{b_j}$ let $Y_i$ be the product of the endpoint values on pair $i$. For any $k$ of these pairs the product observable in each environment has gauge character given by the corresponding $2k$ sites. The odd edges of a contributing Hermite index therefore have precisely those odd vertices. Decomposition into edge-disjoint paths pairing them and cycles gives degree at least $kD$. For normalized probabilists' Hermite polynomials the mixed moment of indices $\alpha,\beta$ in $R_t$ equals $\one_{\alpha=\beta}t^{|\alpha|}$, by the Gaussian exponential generating function. Hence by Cauchy--Schwarz, even for different ranks,
+\begin{equation*}
+ \left|\E\prod_{i\in I} Y_i\right|\le b_j^{D|I|}\le e^{-c_1|I|}.
+\end{equation*}
+The endpoint distance $H_*$ satisfies
+\begin{equation*}
+ \E e^{-H_*}=\E\prod_{i=1}^M\left(\frac{1+e^{-1}}2+\frac{1-e^{-1}}2Y_i\right)
+ \le\left(\frac{1+e^{-1}}2+\frac{1-e^{-1}}2 e^{-c_1}\right)^M=e^{-c_2M}.
+\end{equation*}
+Thus $H_*\le c_2M/2$ costs at most $e^{-c_2M/2}$. Use \eqref{eq:path} and $j^2\le 1/(pD)$.
+\end{proof}
+
+\subsection{The number of affordable patterns}
+We give a finite estimate that also applies after prescribing spins outside the tested region. Suppose the scores are $F_u=c_u+g\cdot u$, where $g$ is standard Gaussian in $\R^l$, $u$ ranges over a nonempty subset of $\{-1,1\}^l$, and the offsets are fixed. Set $F=\max_u F_u$ and $Y=\sum_u\exp(\beta(F_u-F))$.
+\begin{lemma}\label{lem:count}
+For all $\beta>0$ we have $\E Y^{1/2}\le\exp(Cl/\beta)$. In particular for $N(B)=\#\{u:F_u\ge F-B\}$,
+\begin{equation}\label{eq:count}
+ \Pp(\log N(B)>s)\le\exp(C\sqrt{l B}-s/2),\qquad B,s\ge0.
+\end{equation}
+\end{lemma}
+\begin{proof}
+Use the probability weights proportional to $e^{\beta F_u}$. Their entropy is at least $\log Y$ and at most the sum of the binary marginal entropies $h(q_i)$, where $q_i$ is the probability of $u_i=1$ and $h(q)=-q\log q-(1-q)\log(1-q)$. Thus
+\begin{equation*}
+ \frac{\mathrm d}{\mathrm dt}\E Y^t\le\sum_i\E[Y^t h(q_i)],\qquad 0\le t\le1/2.
+\end{equation*}
+Fix all coordinates except $g_i=x$. If both signs occur, the two partial partition functions agree at a unique point $x_0$, and $q_i=(1+e^{-2\beta(x-x_0)})^{-1}$. The ratio of the total partition functions at $x$ and $x_0$ is $\cosh(\beta(x-x_0))$. Since $F$ is one-Lipschitz along this line,
+\begin{equation*}
+ Y(x_0)/2\le Y(x)\le Y(x_0)e^{2\beta|x-x_0|}.
+\end{equation*}
+Using $h(q_i)\le C(1+\beta|x-x_0|)e^{-2\beta|x-x_0|}$ and the bounded Gaussian density, integration in $x$ gives $\E_i[Y^t h(q_i)]\le (C/\beta)Y(x_0)^t\le(C'/\beta)\E_iY^t$. When only one sign occurs the entropy vanishes. Integration in $t$ proves the first bound. Use $N(B)\le e^{\beta B}Y$ and $\beta=\sqrt{l/B}$, taking a limit for $B=0$.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{th:direction}]
+Pack $\lfloor r/(4D)\rfloor^2=M$ disjoint squares of side $4D$ in $W$. In each square choose $x$ uniformly in the first $D$ by $D$ corner and $y=x+(D,0)$, independently of the disorder. For any fixed choices the endpoints satisfy Lemma~\ref{lem:ranks}. There are $l=MD$ bonds in the straight connecting paths. Conditional on the remaining bonds, optimization with fixed signs on these $l$ bonds gives exactly the affine scores of Lemma~\ref{lem:count}. Each such sign word specifies the pattern. Hence the number of patterns affordable at deficit $B$ is at most $N(B)$.
+
+Take $B=c_3 r^2p^2/D$ and $s=c_4MpD$. Since $\sqrt{MD B}\le C\sqrt{c_3}MpD$, we can first choose $2c_4<c'$ from Lemma~\ref{lem:ranks} and then $c_3$ so small that \eqref{eq:count} is at most $e^{-s/4}$. Outside this exceptional event in either copy every affordable pattern has rank at most $e^s$. The union bound on both ranks in Lemma~\ref{lem:ranks} costs at most $e^{2s}$. Thus the probability of any affordable pair with $H\le cM\sqrt{pD}$ is at most $C e^{-c_5MpD}$ on this grid.
+
+If \eqref{eq:direction} fails, select the first witnessing pair in a deterministic order before sampling the grid. The expected $H$ over the grid for this pair is at most $r^2 A_D(\sigma\tau)/D^2$. Since $M\ge r^2/(64D^2)$, reducing the constant in \eqref{eq:direction} gives conditional probability at least $1/2$ of satisfying the preceding upper bound on $H$. Averaging proves the theorem.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{th:main}]
+Take $D=\max(1,\lceil C_0\epsilon^2/p\rceil)$ with $C_0$ sufficiently large. If $D>1$, then $pD\le2C_0\epsilon^2\le1$ on choosing $\epsilon_0$ small. Since $T$ is comparable to $r^2p/D$ up to fixed constants, $D>r/8$ makes $T$ bounded, in which case the probability estimate is trivial on increasing $C$. Otherwise, changing an $\epsilon$ fraction of sites affects $A_D$ by at most $2\epsilon$. Each unequal horizontal pair has a disagreement bond on its segment and each bond serves at most $D$ segments. Thus, by \eqref{eq:direction},
+\begin{equation*}
+ \frac{D B(v)}{r^2}\ge A_D(v)\ge c\sqrt{pD}-2\epsilon\ge (c/2)\sqrt{pD}.
+\end{equation*}
+This yields \eqref{eq:main}. A constant $v$ gives the last assertion.
+\end{proof}
+
+\subsection{Combined areas at different scales}
+Let $E_i\subset W$ be any finite family for which $v$ equals a constant sign times $\prod_i(-1)^{\one_{E_i}}$. Write $a_i=\min(|E_i|,r^2-|E_i|)$ and $\ell_i=B((-1)^{\one_{E_i}})$. This includes the sets filled by contours, allowing overlaps and cancellation. For $u\ge1$ let $\mathcal D$ consist of the dyadic integers satisfying
+\begin{equation*}
+ \max(1,C_0\epsilon^2/p)\le D\le\min(r/8,1/p,r^2p/u).
+\end{equation*}
+If $\mathcal D\ne\varnothing$, except with probability at most $Ce^{-cu}$, for every pair with total deficit at most $cr^2p^2/\max\mathcal D$ and every $v$ at distance at most $\epsilon$ from $\sigma\tau$, every such family satisfies
+\begin{equation}\label{eq:areas}
+ \sum_i\sqrt{a_i\ell_i}\ge c r^2\sqrt p\,|\mathcal D|.
+\end{equation}
+Indeed the error probabilities in Theorem~\ref{th:direction} sum to at most $Ce^{-cu}$ since $r^2p/D$ doubles at each decreasing scale. For all retained $D$,
+\begin{equation*}
+ c r^2\sqrt{pD}\le r^2 A_D(v)\le\sum_i\min(2a_i,D\ell_i).
+\end{equation*}
+The two bounds for each piece count endpoints on its smaller side and segments traversing its boundary. Multiply by $D^{-1/2}$ and sum, splitting each geometric series at $2a_i/\ell_i$ and omitting constant pieces. This proves \eqref{eq:areas}. For optimizing words at $p=z/r$ and $\epsilon=0$, taking $u=\sqrt r$ gives a lower bound of order $r^{3/2}\log r$ with probability tending to one.
+
+\subsection{Lists at the half threshold}
+Given a common standard Gaussian parent $G$, take independent daughters $\sqrt{1-p}\,G+\sqrt p\,Z_i$. Suppose a list of $m$ words determined by $G$ contains an approximation within site error $\epsilon\le\epsilon_0/2$ of one optimizing daughter with unconditional probability $b>0$. The probability that both daughters are approximated by the same list entry is at least $b^2/m$, by assigning the first successful entry and applying Cauchy--Schwarz. Their mutual distance is then at most $2\epsilon$. By Theorem~\ref{th:main}, with $U=\log(Cm/b^2)$,
+\begin{equation*}
+ rp\le C\left(U/r+\epsilon\sqrt U\right).
+\end{equation*}
+This holds in particular at $p=p_{1/2}$. It does not assume or prove that the required lists exist.
+
+
+\section{The two marked excitations in one environment}\label{sec:marks}
+Fix sites $x,y$, put $d=|x-y|_1$ and let $F(J)$ be their optimizing spin product. Write $u$ for the optimizing bond word, and $v_e$ for the maximizing bond word subject to the opposite sign at $e$. Set
+\begin{equation*}
+ H_e=J\cdot(u-v_e)/2
+ \quad\text{and}\quad I_e=\{g:u_g\ne (v_e)_g\}.
+\end{equation*}
+Let $A,B$ consist of bonds with an endpoint at distance between $\lfloor d/8\rfloor$ and $\lfloor d/4\rfloor$ from $x,y$, respectively. Count $(e,f)\in A\times B$ for which $v_e,v_f$ both reverse $F$, their two change indicators restricted to $e,f$ have determinant of absolute value one, and
+\begin{equation}\label{eq:two}
+ h/1024\le H_e,H_f\le h/2
+ \quad\text{and}\quad |H_e-H_f|\ge h/8.
+\end{equation}
+Denote the count by $Z_{xy}(h)$. The determinant forces the two words to be distinct.
+
+\begin{theorem}\label{th:two}
+There are absolute constants $c>0,d_0<\infty$ such that for every $d\ge d_0$ and $0<h\le2/d$,
+\begin{equation*}
+ \E Z_{xy}(h)\ge c h^2 d^2.
+\end{equation*}
+Both cuts on every counted event have diameter and size at least $c d$.
+\end{theorem}
+\begin{proof}
+Write $J_g=s_g R_g$ with independent signs and magnitudes. For fixed magnitudes expand $F$ on the sign cube. Sample a set $T$ with law given by the squares of its Walsh coefficients. As in the Gaussian expansion, its odd boundary is $\{x,y\}$, so it contains a simple connecting path. Let $D_e$ be half the identity minus half the reflection of sign $e$. The operator $D_eD_f$ projects onto sets containing both edges.
+
+Call an edge admissible if all other bonds incident to either endpoint have magnitude at most $20$. Except on a magnitude event of probability $Ce^{-cd}$, every connecting path uses at least $d/17$ admissible edges in each annulus. Indeed the part from the last inner-layer visit before first reaching the outer layer has length $k\ge d/8-1$. If at least half of this part is inadmissible, a greedy choice retains at least $k/72$ inadmissible edges with disjoint testing neighborhoods. Each test uses at most six bonds and a bond belongs to at most six tests. For a specified path segment the probability is at most $2^k(12e^{-200})^{k/72}$. There are at most $Cd^2 4^k$ possible segments, and $8(12e^{-200})^{1/72}<1$. Sum over $k$ and repeat from the other endpoint.
+
+Let $m_A,m_B$ count admissible edges of $T$ in the two annuli and write $I_A=\E m_A$, $I_B=\E m_B$. For large $d$, both annuli contain at most $d^2/5$ edges, since the number from layer $i$ to layer $i+1$ in the full lattice is $8i+4$. Write $G_e$ for admissibility. We have $I_A=\sum_{e\in A}\E[\one_{G_e}(D_eF)^2]$ and
+\begin{equation}\label{eq:walsh}
+ \sum_{e\in A,\, f\in B}\E[\one_{G_e\cap G_f}(D_eD_fF)^2]
+ =\E m_A m_B\ge\frac d{35}(I_A+I_B)\ge c d^2.
+\end{equation}
+Indeed off the exceptional event $m_A m_B\ge(d/34)(m_A+m_B)$, and the expected error is exponentially small up to a polynomial factor.
+
+Erase the two coordinates $J_e,J_f$ and fix the exterior. Admissibility of both is now determined because the annuli are separated. For each sign choice $s,t$ at the marked bonds, optimize over the remaining degrees of freedom. The four scores, up to an additive constant, are
+\begin{equation*}
+ sX+tY+wst,\qquad X=J_e+a
+ \quad\text{and}\quad Y=J_f+b.
+\end{equation*}
+Let $L_{st}$ be the pair product in each sector. By flipping an endpoint of one edge we can move to its neighboring sector while changing the exterior score by at most $120$. Thus $|a\pm w|,|b\pm w|\le60$ for admissible marks. Reflecting one axis and its sector labels if necessary, take $w\ge0$.
+
+We remove the exteriors where $L_{st}=\pm s$ or $\pm t$ and $w<h/1024$. For $L_{st}=\pm s$, write $q$ and $q_e$ for the conditional second moments of $D_eD_fF$ and $D_eF$. If $|J_e+a|>w$ the winning first sign is independent of $J_f$. Thus a nonzero mixed difference requires $|J_e+a|\le w$ or $|-J_e+a|\le w$. Also the first sign is increasing in $J_e$, so the two values of $D_e F$ obtained by reflecting $J_f$ are zero or the same unit sign. Hence $|D_eD_fF|\le1/2$. If $|J_e|>|a|+w$, reflection of $J_e$ certainly flips $F$. With $\phi,\Phi$ the Gaussian density and distribution function, this gives
+\begin{equation*}
+ q\le w\phi((|a|-w)_+),\qquad q_e\ge2\Phi(-|a|-w)
+ \quad\text{and}\quad q\le40 w q_e.
+\end{equation*}
+For the last inequality put $t=|a|+w\le60$. For $t\ge1$ integration by parts gives $\phi(t)/\Phi(-t)\le t+1/t$, and below one the ratio is at most $3$. Moreover $\phi((t-2w)_+)/\phi(t)\le e^{2tw}=1+o(1)$ uniformly. Treat $L_{st}=\pm t$ by exchanging the two axes. Integrating before summing, the removed mass in \eqref{eq:walsh} is at most
+\begin{equation*}
+ \frac{40 h}{1024}(|B|I_A+|A|I_B)\le \frac d{64}(I_A+I_B).
+\end{equation*}
+In particular the remaining mass is at least $cd^2$. The restriction involving $w$ was imposed on the exterior integral, where it is measurable.
+
+For every surviving nonconstant label pattern we now exhibit a region of conditional Gaussian probability at least $c h^2$ giving \eqref{eq:two} with the required contrary words. All the following coordinate changes have absolute determinant one and the regions lie in a fixed bounded square.
+
+\smallskip
+\noindent\emph{Step 1.} If $L_{st}=\pm st$, choose a ground sector with $st=-1$. If there is a unique minority label and it has $st=-1$, choose that sector. Both single changes reverse the label. Prescribe the two single half-gaps in $(h/8,3h/16)$ and $(3h/8,7h/16)$. The double half-gap is their sum plus $2w$, so both single changes are the actual contrary words. For a unique minority at $st=1$ and $w<h/1024$, make the same choice starting from the minority. The double gap is now the sum minus $2w$ and still exceeds either single gap.
+
+\smallskip
+\noindent\emph{Step 2.} For the remaining minority case take it to be $++$ by reflecting both axes. The same construction works for $L_{st}=\pm s$. Now $w\ge h/1024$. Relative to $++$ the half-gaps of $-+,--,+-$ are respectively
+\begin{equation*}
+ A_0=X+w,\qquad B_0=X+Y
+ \quad\text{and}\quad C_0=Y+w=B_0-A_0+2w.
+\end{equation*}
+Require $h/1024<A_0<3h/2048$ and $3h/8<B_0<7h/16$. Then $0<A_0<B_0<C_0$. The two contrary sectors are $-+$ and $--$, with masks $(1,0)$ and $(1,1)$. They both reverse the label. Exchange the axes for $L_{st}=\pm t$.
+
+\smallskip
+These exhaust the nonconstant labels. Constant labels contribute zero to \eqref{eq:walsh}. Since $q\le1$, integration gives the desired lower bound.
+
+Each shore of the flip from $u$ to $v_e$ is connected. Otherwise one could omit a component disjoint from the endpoints of $e$, improving the contrary score by strict optimality of $u$. Thus the cut is minimal. In the dual it is a single simple cycle with the outer face identified, since a separate cycle would itself give a subcut by parity around every plaquette. Splitting the outer face into tips leaves consecutive edges, so diameter is bounded by cut size up to an absolute factor. If the diameter were less than $d/32$, the bounding rectangle of the cut endpoints would miss both probes and span neither side of the ambient square. Its complement is connected, contradicting reversal. This also applies to $f$.
+\end{proof}
+
+\subsection{Why the single-environment test fails}
+For a uniform ordered distinct pair in $W$ put $Z_r=\one_{\{d\ge r/2\}}Z_{xy}(1/r)$. Since $d\le2(r-1)$, Theorem~\ref{th:two} yields $\E Z_r\ge c$ for large $r$. For the following conclusion we use the earlier project results E20 and S13. The absolute half-gap between the optimal pair sectors has decreasing density, and its density at zero averaged over the pairs is $o(r)$ uniformly in the outer size and placement. Changing the averaging normalization from $r^4$ to $r^2(r^2-1)$ has no effect on this estimate. Thus
+\begin{equation*}
+ \Pp(Z_r>0)=o(1)
+ \quad\text{and}\quad
+ \liminf_{r\to\infty}\E[Z_r\one_{\{Z_r>K\}}]\ge c\qquad\text{for every fixed }K.
+\end{equation*}
+Indeed one reversal in the count already forces an absolute pair half-gap at most $1/(2r)$. The contribution below $K$ is bounded by $K\Pp(Z_r>0)$. This disproves uniform integrability even with the strict gap restrictions above. It gives no lower bound of the required order for the \emph{same} marks to pass in both correlated disorders.
+
+
+\section{Sparse spin constraints and boundary traces}\label{sec:entropy}
+We use the following inputs as recorded in the planar note. Their previous proofs are not reproduced here.
+\begin{enumerate}
+\item[(i)] Every stationary joint law of iid standard Gaussian bonds on $\mathbb Z^2$ and a ground-state bond field has the same conditional law $\kappa_J$ given the disorder. This law is uniform on $N\le3$ fields, with $N$ deterministic (J27 and J33--J34).
+\item[(ii)] In the ordinary free-square limit, the spatially averaged right density at zero of the absolute pair half-gap at displacement $v$ is $d_*(v)$, where $d_*(k e_i)/k\to0$ in both axial directions (S10 and S13).
+\end{enumerate}
+No assertion below needs $N=1$. For a square $W$ write $\Delta_J^W(\sigma)$ for the maximum score improvement by changing only sites strictly inside $W$. This quantity is determined by the word and bonds in $W$, and is at most $\Delta_J(\sigma)$.
+
+\begin{theorem}\label{th:chaos}
+Fix $0<a<1$. There are $c_a,C_a>0$ such that
+\begin{equation}\label{eq:cost}
+ \Pp\left(\exists\,\sigma,\tau:\ |Q|\ge a,\ \Delta_J(\sigma)+\Delta_K(\tau)\le c_a p^3r^2\right)
+ \le C_a e^{-c_a p^2r^2}.
+\end{equation}
+This assertion is independent of (i)--(ii). Using (i)--(ii), as $p\to0$ and $pr\to\infty$, for every fixed $A>0$,
+\begin{equation}\label{eq:costlimit}
+ \E\max_{\Delta_J(\sigma)+\Delta_K(\tau)\le A p^3r^2}|Q|\longrightarrow0.
+\end{equation}
+Using (i), for any fixed $\lambda>0$, \eqref{eq:cost} holds also with both deficits replaced by $\Delta^W$ if $p\sqrt r\ge\lambda$ and $r\ge r_0(a,\lambda)$. Thus the two perimeter traces can be selected together after observing both disorders.
+\end{theorem}
+
+\subsection{A sparse table of additional scores}
+Take a deterministic set $P$ of sites of mutual distance at least $m\to\infty$, with $L\ge m$. Add to $H_J$ any finite table of scores depending on the spins in $P$ modulo a global sign. The table is independent of the bonds and can have arbitrary dependencies between its entries. Denote by $d(x,y)$ the right density at zero of the absolute half-difference between the optimal augmented scores for $\sigma_x\sigma_y=\pm1$.
+
+\begin{lemma}\label{lem:sparse}
+Under (i)--(ii), for each fixed $B<\infty$ we have $\sup_{|x-y|_1\le Bm}d(x,y)=o(m)$, uniformly over the choices of the table, set and box.
+\end{lemma}
+\begin{proof}
+Remove $J_e$ and let $u_e^\pm$ denote the two maximizing bond words with prescribed sign at $e$. Write $t_e$ for the value of $J_e$ at their tie. For an ordered simple path $\gamma$ from $x$ to $y$ let $u(\gamma)$ denote the product of $u$ along $\gamma$. Then
+\begin{equation}\label{eq:edgedensity}
+ d(x,y)=2\sum_{e\in\gamma}\E\left[\phi(t_e)\one_{\{u_e^+(\gamma)\ne u_e^-(\gamma),\ u_e^+(f)=u_e^-(f)\ \text{for all preceding }f\in\gamma\}}\right].
+\end{equation}
+Indeed, assign the small-gap event to the first path edge on which the pair-sector maximizers differ. Conditional on the table and all other bonds, each possible orientation at this edge gives a half-difference of slope $\pm1$ wherever it applies. The conditional probability of an absolute half-gap at most $h$ with these different signs is at most $4h\|\phi\|_\infty$. At zero the two competitors must tie globally at $t_e$. The two sign-restricted optimizers are unique almost surely and persist as the relevant pair winners on the two sides of this tie when their pair signs differ. This gives \eqref{eq:edgedensity} by dominated convergence. Alternatively use the first differing edge in a fixed ordering of all bonds. Each summand then has a weight independent of the pair times the indicator that a cut separates $x,y$. Thus $d$ is a pseudometric, and \eqref{eq:edgedensity} gives $d(x,y)\le2\|\phi\|_\infty |x-y|_1$.
+
+Root uniformly in any contained square of side tending to infinity. A fixed neighborhood of the root meets neither the ambient boundary nor $P$ with probability tending to one, by the separation assumption. The local laws of the disorder, optimizing word and single-edge data $(t_e,u_e^+,u_e^-)$ are tight. In fact when an endpoint is away from $P$, a flip there bounds the threshold by the sum of the other incident magnitudes. Any subsequential limit is stationary, and every fixed finite variation leaves the additional score unchanged eventually in probability. Therefore the limiting ordinary word is a ground state and has conditional law $\kappa_J$ by (i).
+
+We explain how to recover both words at a threshold, since knowing the marginal law of each does not in general identify their coupling. The marked triple is independent of $J_e$ jointly with the disorder off $e$, as follows by taking limits of bounded cylinder tests. Given the latter disorder, the conditional probability of $\{t_e<b,\ u_e^+\in C\}$ is $\kappa_{J_{\ne e},b}\{u:u(e)=+1,\ u\in C\}$ for almost every $b$ and every cylinder $C$. This follows by using the winning word at $J_e=b$. One-sided limits determine the distribution of $(t_e,u_e^+)$ and likewise of $(t_e,u_e^-)$. By (i) the threshold distribution function takes values in $\{0,1/N,\ldots,1\}$ on a dense set, so it has finite support conditionally.
+
+Fix a second edge $f$. Retain also the four optimal scores $c_{s,t}$ for signs $s,t$ at $e,f$, omitting both coordinates and subtracting a common score. They are tight by local flips, using the two nonshared endpoints for adjacent edges when the patch avoids $P$. They are independent of $(J_e,J_f)$ jointly with the other bonds. In the limit, at $b=J_f$,
+\begin{equation*}
+ t(b)=\tfrac12\left(\max_{v=\pm1}(c_{-,v}+vb)-\max_{v=\pm1}(c_{+,v}+vb)\right)
+ \quad\text{and}\quad 2t'(b)=u_e^-(f)-u_e^+(f).
+\end{equation*}
+Here $t_e=t(b)$, and the slope identity passes to the limit since $J_f$ avoids the breakpoints almost surely. Sample two arrays independently conditional on the disorder off $e,f$, possibly from different subsequential limits, then use a common independent $J_f$. Two such piecewise affine functions can agree with different slopes at only finitely many points. Consequently conditional on the disorder off $e$, the two independent draws have equal slopes whenever their thresholds agree, almost surely. Every threshold atom has positive probability in both draws. Thus the slope at each atom is deterministic given that atom and the disorder off $e$, and common to both laws. Doing this for every $f$ recovers the second word from the first and the threshold. This identifies the marked law with the one obtained for free squares without a table.
+
+By \eqref{eq:edgedensity}, the mean density for each fixed displacement in any growing rooting square tends to $d_*(v)$. To handle an axial segment of length at most $Bm$, first split it into a bounded number of pieces of length at most $m/2$. Translate each piece uniformly over a fitting square of shifts of side $\lfloor\delta m\rfloor$ with both coordinates of size at most $\delta m$, where $0<\delta<1/8$. By the pseudometric inequality the translation costs at most $C\delta m$ per piece. Split the translated segment into steps of fixed length $k$ and a remainder. Each averaged step has density $d_*(ke_i)+o(1)$ uniformly, since the rooting argument applies along every sequence of fitting squares. Dividing by $m$ and taking an upper limit gives at most $C_B\delta+B d_*(ke_i)/k$. Send $k$ to infinity and $\delta$ to zero. Two axial segments suffice for an arbitrary displacement.
+\end{proof}
+
+\subsection{An entropy estimate for sparse observations}
+Consider a pattern $w$ of $M$ binary observations, each the spin product at two sites in $P$ at distance at most $Bm$. Use only feasible patterns. Let $F_w$ be the maximal original score for the pattern, $F=\max_w F_w$, $\pi_w\propto e^{\beta F_w}$, and $Y=\sum_w e^{\beta(F_w-F)}$. Then for some $\varepsilon_m\to0$, uniformly over $\beta>0$,
+\begin{equation}\label{eq:entropy}
+ \E\log Y\le\E H(\pi)\le\varepsilon_m M m/\beta
+ \quad\text{and}\quad
+ \E\log\#\{w:F_w\ge F-b\}\le 2\sqrt{\varepsilon_m M m b},\qquad b\ge0.
+\end{equation}
+Here $H(\pi)$ denotes Shannon entropy. To prove this, for one nonconstant observation take $L_0$ to be the logarithm of the ratio of its positive to negative probabilities and $q_k=(1+e^{-L_0-k})^{-1}$. Add independent standard Gumbel variables divided by $\beta$ to the pattern scores, with a further bonus $k/\beta$ for a positive observation. These offsets define a table as in Lemma~\ref{lem:sparse}. Conditional on the bonds, the two group maxima are independent Gumbel variables with scale $1/\beta$ and location difference $(L_0+k)/\beta$. Indeed multiplying their distribution functions $\exp(-e^{-t})$ after location and scale changes gives this formula. Their difference has logistic density by taking the logarithm of the ratio of two independent standard exponentials. The density at zero of the absolute half-difference is $4\beta q_k(1-q_k)$. The conditional density is bounded at fixed $\beta$, so the lemma gives $4\beta\E q_k(1-q_k)=o(m)$ uniformly in $k,\beta$.
+
+The summand with $k$ nearest to $-L_0$ gives
+\begin{equation*}
+ h(q_0)\le C(1+|L_0|)e^{-|L_0|}\le C'\sum_{k\in\mathbb Z} e^{-|k|/2}q_k(1-q_k).
+\end{equation*}
+Sum over observations using entropy subadditivity. This proves the first part of \eqref{eq:entropy}. Bound the logarithm of the count by $\beta b+\log Y$ and optimize over $\beta$ for the second part.
+
+One consequence is that Theorem~\ref{th:direction} holds with the deficit bound $A r^2p^2/D$ for any fixed $A$, with failure probability $o(1)$ if $D\to\infty$ and $r^2p/D\to\infty$. Indeed take $m=D$ in \eqref{eq:entropy} on the same grid. The expected logarithm of the count is $o(MpD)$, so the rank truncation follows by Markov's inequality. In particular the constant in the deficit bound of \eqref{eq:main} can be arbitrarily large if $\epsilon^2/p\to\infty$ and $T\to\infty$, at the cost of replacing the failure estimate by $o(1)$.
+
+\subsection{Fixed positive overlap}
+We prove the first two assertions of Theorem~\ref{th:chaos}. Fix a large $b=b(a)$, put $m=\lceil b/p\rceil$ and assume $pr$ sufficiently large. Trim $W$ to a square with side a multiple of $m$. For $|Q|\ge a$ the trimmed absolute overlap is at least $3a/4$. On a fraction at least $a/4$ of the $m^2$ translates of the $m$-spaced grid the absolute grid overlap is at least $a/2$, by averaging signed overlaps after a common sign choice. Each grid has $M=\lfloor r/m\rfloor^2$ points. Order the projective spin words on these sites by best attainable score in each disorder.
+
+For fixed ranks let $V$ be the sum of the relative spins at the grid sites. For every even subset of size $k$ the product has absolute expectation at most $e^{-pmk/4}$ by the Hermite argument in Lemma~\ref{lem:ranks}, using disjoint balls of radius $\lfloor m/3\rfloor$ at the sites. The argument also works with prescribed spins farther away if all gauges inside those balls are allowed. Only even products occur in the expansion
+\begin{equation*}
+ \E\cosh(tV)\le(\cosh t+e^{-b/4}\sinh t)^M,\qquad t>0.
+\end{equation*}
+Choose $b$ large and then $t>0$ sufficiently small so that $\log(\cosh t+e^{-b/4}\sinh t)<ta/4$. The probability of $|V|\ge aM/2$ is at most $2e^{-taM/4}$. A union over ranks at most $e^{c_0 M}$ in each copy preserves an exponential bound for small enough $c_0$.
+
+A spanning tree of neighboring grid pairs specifies the projective word and uses $m(M-1)$ bonds on its expanded paths. By \eqref{eq:count} at deficit $c_a p^3r^2$, the log count exceeds $c_0M$ with probability at most $e^{-c M}$ for small $c_a$. This proves \eqref{eq:cost} by averaging over translates, increasing $C_a$ for bounded $pr$. At deficit $A p^3r^2$ with $p\to0$, \eqref{eq:entropy} gives expected log count $o(M)$, so the same rank bound holds with failure $o(1)$. This proves \eqref{eq:costlimit} by boundedness.
+
+In the notation of the project, J51 gives uniform convergence in mean of the normalized cost of prescribing feasible signed overlap $q$ to the even convex function $I(p,q)$ at fixed $p$. Consequently for $0<a<1$,
+\begin{equation}\label{eq:bulk}
+ \lim_{p\downarrow0}\ \inf_{a\le |q|\le1}\frac{I(p,q)}{p^3}=+\infty.
+\end{equation}
+Indeed, evenness and convexity reduce the infimum to $q=a$. If its ratio stayed bounded along $p_i\downarrow0$, choose $r_i$ individually large enough that $r_i p_i\to\infty$ and the rounded level has cost per site at most $(A+1)p_i^3$ with probability tending to one, for some finite $A$. This uses continuity at the interior level and the stated convergence for each fixed $p_i$. It contradicts \eqref{eq:costlimit}.
+
+\subsection{Optimizing over boundary traces}\label{sec:boundary}
+Fix $0<\delta<1/16$ small compared with $a$. For each square obtained by trimming between $\lceil\delta r\rceil$ and $\lfloor2\delta r\rfloor$ layers from $W$, call its perimeter a rim. For every $\eta>0$, we construct lists of at most $e^{\eta r}$ signed words on each rim in each copy. Each list uses only the bonds within a fixed distance $H=H(\eta,\delta)$ of that rim. For every $b_r=o(r^2)$, except with probability $C_{\delta,\eta}e^{-c_{\delta,\eta}r^2}$ or less, every pair with both local deficits at most $b_r$ occurs on its respective lists at some common rim.
+
+To see this, fix a large integer $k$. By (i) the signed word on a fixed segment of $k$ sites in a stationary ground state belongs to a disorder-measurable list of at most six words including global reversals. For any $\zeta>0$ approximate that list by one depending on a finite neighborhood, with failure probability below $\zeta$. The finitely many list-selection events can be approximated in measure by finite unions of cylinder boxes with Gaussian-null boundaries. Resolve overlaps in a fixed order. Use translates of these tests in each of the two directions and take $H$ large enough for both. A start is missed when the signed segment fails its test.
+
+In a square of side $B$, count missed starts at distance greater than $H$ from its boundary. The expected maximum, over all words optimal under changes of strictly interior spins, divided by $B^2$, has upper limit at most $2\zeta$. Otherwise choose a maximizing word, root uniformly and take a stationary subsequential limit. All fixed variations are then allowed at the root, and (i) and the null boundaries of the cylinder tests contradict the excess. Take $B$ fixed large enough also that boundary strips have fraction at most $C\zeta$. By finiteness and bounded convergence, allowing a fixed sufficiently small local deficit $b_0>0$ gives mean maximum at most $4\zeta B^2$.
+
+Tile $W$ by disjoint $B$-squares, ignoring strips of width less than $B$. These maxima are independent bounded variables. Their sum exceeds $5\zeta r^2$ with probability at most $Ce^{-cr^2}$ by the bounded-variable exponential inequality. The local deficits of a given word in the tiles sum to at most its local deficit in $W$, since the interior improvements can be made simultaneously on disjoint bonds. At most $b_r/b_0$ tiles can violate the local tolerance. Charging those tiles in full costs $o(r^2)$ starts. Including the omitted strips, every eligible word thus misses at most $C\zeta r^2$ starts, simultaneously in both copies by a union bound.
+
+Partition each side of each rim into disjoint consecutive segments of $k$ sites, treating corners and leftovers separately. For the two words together there is a common rim with at most $C\zeta r/\delta$ missed segments. On each rim allow all choices of exceptional segments up to this bound, arbitrary signs there and on leftovers, and the six listed choices elsewhere. The log size per rim is at most
+\begin{equation*}
+ (4r/k)\log 12+(C k\zeta r/\delta+4k+4)\log2.
+\end{equation*}
+Choosing $k$ large and then $\zeta$ small proves the claim.
+
+Now suppose $\lambda\le p\sqrt r\le B_a$ with $B_a$ fixed. The local tolerance $c_a p^3r^2$ is $o(r^2)$. Condition on all bonds except those incident to the square obtained by trimming $\lceil3\delta r\rceil$ layers, in both copies. All lists are then fixed. Measure overlap in the square obtained by trimming $\lceil4\delta r\rceil$ layers. Its side is at least $r/2$ and its absolute overlap is at least $a/2$ whenever $|Q|\ge a$. For a fixed pair of listed rim words optimize in the entire interiors of the respective rims, keeping those rims fixed. The deficit under such changes cannot exceed the local deficit in $W$. The measurement grid lies at distance at least $m$ from the conditioned bonds for large $r$, since $m=O_\lambda(\sqrt r)$. Hence the conditional rank argument for \eqref{eq:cost} applies. It only needs gauges in the unconditioned balls and independent Gaussian bonds along the connecting tree. Two different projective grid words necessarily differ on some tree bond, ensuring absence of ties between their scores.
+
+The union over at most $O(r)e^{2\eta r}$ choices is absorbed by the bound $C_a e^{-c_a p^2r^2}$ on choosing $\eta$ sufficiently small compared with $c_a\lambda^2$. The compression error has exponential rate in $r^2$ and is absorbed as well. When $p\sqrt r>B_a$, use every signed prescription of a single fixed rim instead. Their number for the two copies is at most $2^{8r}$, absorbed on choosing $B_a$ sufficiently large. This proves the last part of Theorem~\ref{th:chaos}.
+
+The same argument gives a local version of Theorem~\ref{th:direction} when $r^2p/D\ge\lambda r$ for fixed $\lambda>0$ and $D=o(r)$. Use blocks inside the measurement square. For the fixed-rank probability use the alternating laws in Lemma~\ref{lem:path} with the two fixed rim prescriptions attached to their respective ranks. The gauges inside balls give degree at least $cD$ per pair even with prescribed rims. The rank count is unchanged. For $r^2p/D$ larger than a sufficiently large multiple of $r$ use all rim words. Otherwise $r^2p^2/D=O(r)$ and the list argument applies. The lower bound on the measurement square gives the corresponding one on $W$ by the side ratio. In particular, for $p=z/r$ even arbitrary locally optimal traces have at least $c_zr^{3/2}$ disagreement bonds with probability at least $1-C_z e^{-c_zr}$.
+
+
+\section{Exponential estimates at every fixed deficit coefficient}\label{sec:tilt}
+Here we strengthen \eqref{eq:costlimit} using the same inputs (i)--(ii). The proof uses the marked law at a tie. It is important to control the coupling of the two tied words, since the path test in \eqref{eq:edgedensity} involves both.
+
+\begin{theorem}\label{th:upgrade}
+Fix $A>0$ and $0<a<1$. For all sufficiently small $p$,
+\begin{equation}\label{eq:upgrade}
+ \Pp\left(\exists\,\sigma,\tau:\ |Q|\ge a,\ \Delta_J(\sigma)+\Delta_K(\tau)\le A p^3r^2\right)
+ \le C_a e^{-c_a p^2r^2}.
+\end{equation}
+For $p\sqrt r\ge\lambda>0$ and sufficiently large $r$, the same conclusion holds for local deficits. The cutoffs may depend on $A$ and, in the local case, $\lambda$. In Theorem~\ref{th:direction}, for $D$ sufficiently large depending on $A$, the deficit bound can be increased to $A r^2p^2/D$ with the same form of exponential error. In particular, in Theorem~\ref{th:main} one may use $A pT$ in place of $cpT$ whenever $\epsilon^2/p$ is sufficiently large depending on $A$.
+\end{theorem}
+
+We use two families of $M$ observations. The first consists of products on edges of a spanning tree of an $m$-spaced square grid of probes, so there are $M+1$ probes. The second consists of the $M$ pairs in the blocks of side $4m$ of Theorem~\ref{th:direction}. In either family the probes are mutually $m$-separated, and the segments for the observations have length $m$. For the conditional version one may fix all exterior data as in Section~\ref{sec:boundary}, provided the segments and probes have a buffer of width $m$ in the unconditioned square. The free square requires no buffer. After fixing exterior data, optimize all remaining non-Gaussian degrees of freedom for each feasible word on the free bonds, keeping its resulting offset. A pattern is determined by this bond word.
+
+\begin{proposition}\label{prop:moment}
+Let $Y=\sum_w\exp(\beta(F_w-F))$ for the observation patterns above. For every fixed $0<s_0<1$,
+\begin{equation}\label{eq:moment}
+ \log\E Y^{s_0}=o(Mm/\beta)\qquad (m\to\infty)
+\end{equation}
+uniformly over $\beta>0$ and the indicated choices of probes and exterior data. In particular $\log\E Y=o(M)$ at $\beta=cm$ for any fixed $c>0$.
+\end{proposition}
+
+\subsection{Ties under a change of measure}
+Fix an observation $j$ and an integer $k$. Let $G_w$ be independent standard Gumbel variables. For $0\le s\le s_0$ put
+\begin{align*}
+ \widehat F&=\max_w\big(F_w+(G_w+k\one_{\{w_j=+1\}})/\beta\big),
+ &Y_{j,k}&=\sum_w e^{\beta(F_w-F)+k\one_{\{w_j=+1\}}},\\
+ W_s&=\frac{\exp(s\beta(\widehat F-F))}{\Gamma(1-s)\E Y_{j,k}^s}.
+\end{align*}
+Use $\E_s^{j,k}$ for expectation with density $W_s$ and $\E_s$ for the case $k=0$. The marginal density on $J$ is $Y_{j,k}^s/\E Y_{j,k}^s$ by the Gumbel maximum law. It lies between $e^{-s|k|}$ and $e^{s|k|}$ times the density for $k=0$. The latter law has entropy at most $M\log2$ relative to the Gaussian product since $1\le Y\le 2^M$.
+
+Write $\widehat u$ for the maximizing bond word in the perturbed problem, $\widehat u_e^\pm$ for its two sign-restricted words and $\widehat t_e$ for their tie coordinate. For a nonnegative test $h$ define
+\begin{equation*}
+ \Lambda_e(h)=\E_{J_{\ne e},G}\big[\phi(\widehat t_e)W_s(J^{(e)},G)
+ h(J^{(e)},\widehat u_e^+,\widehat u_e^-)\big],
+\end{equation*}
+where $J^{(e)}$ replaces $J_e$ by $\widehat t_e$. All the measures in this paragraph refer to the same $j,k,s$. The density $d_s^{j,k}(x,y)$ of the absolute perturbed half-gap at zero in this law obeys \eqref{eq:edgedensity} with the weighted tie measures in place of the expectations including $\phi(t_e)$. Indeed $W_s$ is continuous in the Gaussian variables and is bounded at fixed volume by an integrable constant times $\exp(s\max_w G_w)$. The first-difference proof and the pseudometric property therefore hold. On the line $J_e=x$ the derivative of $\log W_s$ is $s\beta(\widehat u(e)-u(e))$, where $u$ maximizes the original score. It is nonpositive below the perturbed tie and nonnegative above. Thus $W_s$ is minimized at the tie, giving
+\begin{equation}\label{eq:min}
+ \Lambda_e(1)\le\|\phi\|_\infty
+ \quad\text{and}\quad d_s^{j,k}(x,y)\le2\|\phi\|_\infty |x-y|_1
+\end{equation}
+for paths in the free square or core. For a bounded nonnegative smooth cylinder $h$ of the disorder and one word, with bounded derivatives, integrate on either side of $\widehat t_e$ and use the same signs of the derivative. For $\xi=\pm1$ this gives
+\begin{equation}\label{eq:one}
+ \Lambda_e\big(h(J,\widehat u_e^\xi)\big)
+ \le \E_s^{j,k}\left[\xi(J_e h(J,\widehat u)-\partial_e h(J,\widehat u))\one_{\{\widehat u(e)=\xi\}}\right].
+\end{equation}
+The notation on the left evaluates $h$ at the tied disorder. Moreover, as measures on the disorder,
+\begin{equation}\label{eq:switch}
+ \operatorname{proj}_J\left(\Lambda_e|_{\widehat u_e^+(f)\ne\widehat u_e^-(f)}\right)
+ =\operatorname{proj}_J\left(\Lambda_f|_{\widehat u_f^+(e)\ne\widehat u_f^-(e)}\right).
+\end{equation}
+Indeed with the other coordinates and offsets fixed, a tie segment where both signs change has slope $1$ or $-1$ in the $(J_e,J_f)$ plane. The two projections integrate the same density times $W_s$ with identical Jacobian. The finitely many segment endpoints are null for both integrals.
+
+\subsection{Spatial averages with a different bonus at each segment}
+For every fixed $k$ we claim, uniformly in $s,\beta$,
+\begin{equation}\label{eq:avg}
+ M^{-1}\sum_{j=1}^M d_s^{j,k}(x_j,y_j)=o(m),
+\end{equation}
+where $x_j,y_j$ are the endpoints of observation $j$. Split each segment into two parts of length at most $\lceil m/2\rceil$. Translate a part by a common displacement of its endpoints, uniformly in a fitting square of side $\lfloor\delta m\rfloor$ within distance $2\delta m$ of zero, for $0<\delta<1/8$. By \eqref{eq:min} the cost is at most $C\delta m$. Split the translated part into steps of fixed length $l$ with a remainder. Work with one orientation and one step position at a time. If an orientation has $o(M)$ segments its contribution is negligible by \eqref{eq:min}. Along a subsequence we may thus suppose its size $M'$ is at least a fixed positive multiple of $M$.
+
+Choose $j$ uniformly from these $M'$ segments, use its own tilted law, and root at the translated step origin. The squares of possible origins have bounded overlap by separation of the original grid sites and the bounded number of incident segments. For fixed $\delta$ and bounded translated stencils the probability of hitting the boundary or a probe tends to zero. Translating each rooting square by a fixed vector costs $o(1)$ in total variation. Thus rooted limits are stationary. We verify the Gaussian marginal carefully because the measure now varies with $j$.
+
+For a bounded local function of the bonds, let $U_j$ be its average over the possible origins for $j$, subtracting its Gaussian mean and dropping origins where the stencil does not fit. Under the original law, for any signs $\xi_j$, the sum $\sum_j \xi_j U_j$ has exponential moment at $t$ at most $\exp(C_\delta t^2 M'/m^2)$. Indeed it depends on $O_\delta(M'm^2)$ independent bonds, each changing the sum by at most $C_\delta/m^2$ by bounded overlap. Exposing the bonds in order gives the bound by the exponential inequality for bounded martingale differences. Summing over the $2^{M'}$ signs and using the entropy bound for the common law at $k=0$ yields
+\begin{equation*}
+ \E_s\sum_j |U_j|\le \frac{M\log2+M'\log2+C_\delta t^2 M'/m^2}{t}=o(M')
+ \qquad(t=m).
+\end{equation*}
+This uses the entropy inequality obtained by Jensen's inequality after a density change. The bound on the marginal density ratio for fixed $k$ now gives $(M')^{-1}\sum_j\E_s^{j,k}|U_j|=o(1)$. Thus the rooted disorder tends to the iid Gaussian law. Rooted second moments of every fixed coordinate are bounded as well. Under the common tilt, the sum of expected squares over the $O_\delta(M'm^2)$ distinct coordinates in these stencils is $O_\delta(M'm^2+M)$ by the entropy inequality applied to one fourth of that sum of squares. Use bounded overlap, divide by $M'\lfloor\delta m\rfloor^2$ and apply the same density ratio.
+
+Away from the probes every fixed finite spin change preserves the extra scores. Thus the ordinary joint law of the rooted disorder and $\widehat u$ in the limit is the one in (i). The rooted averages of the finite measures $\Lambda_e$ for every fixed translated bond are tight. For the off-edge disorder this follows from the minimum property of $W_s$ and the rooted second moments. For the tied coordinate itself, the mass outside $[-B,B]$ is at most $\sup_{|t|>B}\phi(t)$ by the same property. Bond signs lie in a compact product. Origins with a missing neighborhood are negligible by \eqref{eq:min}. Extract simultaneous limits $\Lambda^\infty_e$ for every fixed bond.
+
+\subsection{Domination of the pair of tied fields}
+Let $R_e^*$ be the stationary tie measure obtained from the ordinary marks in Lemma~\ref{lem:sparse} by replacing $J_e$ by $t_e$ and weighting by $\phi(t_e)$. Under $R_e^*$ each jump $(u_e^+(f)-u_e^-(f))/2$ is a measurable function of the tied disorder by the slope argument of that lemma. Pass to the limit in \eqref{eq:one} using the second moment bound. The limiting right side is exactly the corresponding marginal of $R_e^*$ by unweighted Gaussian integration on the two half-lines. Hence both one-word marginals of $\Lambda_e^\infty$, including the tied disorder, are dominated by those of $R_e^*$. Where the ordinary jump at $f$ is nonzero, the two signs at $f$ are determined and opposite. They must therefore be the same prescribed signs in $\Lambda_e^\infty$.
+
+To exclude an extra jump at $f\ne e$ where the ordinary jump vanishes, the disorder marginal of $R_e^*$ on that event is singular to the disorder marginal of $R_f^*$. Indeed condition on the background off $e,f$. In the representation of $R_e^*$ by $J_e=t(J_f)$, a zero jump is an interior point of a constant piece almost surely. Given the background, the possible heights of such pieces lie in a countable set up to a null event. To see this, choose a countable dense set of deterministic $b$ for which $t(b)$ has atomic conditional law for almost every background, using Fubini and Lemma~\ref{lem:sparse}. Every interval of constancy of positive length contains one of these $b$. The union of their conditional atom sets is countable and measurable by the conditional kernels. In contrast, in $R_f^*$ the coordinate $J_e$ has an absolutely continuous marginal given the background, since it is a free Gaussian before weighting by $\phi(t_f)$. This proves the singularity. By \eqref{eq:switch}, which passes to the limit on field cylinders, the disorder marginal carrying an extra jump would be dominated by both singular measures. Consequently every jump agrees with the ordinary jump. The first word and the jump vector determine the second word, proving $\Lambda_e^\infty\le R_e^*$.
+
+Apply this domination to the nonnegative path tests in \eqref{eq:edgedensity}. The upper limit of the mean cost of a fixed step is at most $d_*(le_i)$, uniformly in the step position since the reasoning applies to every sequence of positions. The remainder costs $O(l)$ by \eqref{eq:min}. Dividing by $m$ yields an upper limit bounded by $C\delta+d_*(le_i)/l$ in each orientation. Send $l$ to infinity and then $\delta$ to zero. This proves \eqref{eq:avg}.
+
+\subsection{Integrating the tilt}
+Let $q_{j,k}$ be the logistic probability with log odds equal to the original log odds for product $j$ under $\pi$ plus $k$. Conditional on $J$, the two group maxima with bonuses are
+\begin{equation*}
+ F+\beta^{-1}(\log Y_{j,k}-\log T_\pm),
+\end{equation*}
+where $T_+,T_-$ are independent exponentials with rates $q_{j,k},1-q_{j,k}$. The conditional tilt weights their law by $\min(T_+,T_-)^{-s}/\Gamma(1-s)$. Consequently
+\begin{equation}\label{eq:logistic}
+ d_s^{j,k}(x_j,y_j)=4\beta(1-s)\E_s^{j,k}[q_{j,k}(1-q_{j,k})].
+\end{equation}
+Indeed set $T_+=t$ and $T_-=te^v$. At $v=0$ the density integral contains $\int_0^\infty t^{1-s}e^{-t}\dd t=\Gamma(2-s)$. The absolute half-gap is $|v|/(2\beta)$. For $|v|\le1$ a constant times $t^{1-s}e^{-t/e}$ dominates the integrand, justifying evaluation at zero.
+
+Choose $s_0<b<1$. As in the proof of \eqref{eq:entropy}, $h(q_{j,0})\le C_b\sum_k e^{-b|k|}q_{j,k}(1-q_{j,k})$. Compare the common tilted marginal on $J$ to the one with bonus $k$, paying at most $e^{s_0|k|}$. By \eqref{eq:logistic},
+\begin{equation*}
+ \frac{\mathrm d}{\mathrm ds}\log\E Y^s=\E_s\log Y
+ \le \frac{C_{b,s_0}}{\beta}\sum_{k\in\mathbb Z} e^{-(b-s_0)|k|}\sum_{j=1}^M d_s^{j,k}(x_j,y_j)
+ =o(Mm/\beta).
+\end{equation*}
+The last equality uses \eqref{eq:avg} for fixed $k$ and \eqref{eq:min} for domination. Integration proves \eqref{eq:moment}. At $\beta=cm$ use $\E Y\le 2^{(1-s_0)M}\E Y^{s_0}$ and send $s_0$ to one. This proves Proposition~\ref{prop:moment}.
+
+\begin{proof}[Proof of Theorem~\ref{th:upgrade}]
+For \eqref{eq:upgrade} use the grid of spacing $m=\lceil b(a)/p\rceil$ and $\beta=c_1m$. Its count at deficit $A p^3r^2$ is bounded by $e^{\beta A p^3r^2}Y$. Choose $c_1$ small depending on $a,A$ so the exponent is at most $c_0 M/2$ with the rank cutoff $e^{c_0M}$ used earlier. Proposition~\ref{prop:moment} gives failure probability at most $e^{-c_0M/4}$ for all sufficiently small $p$ by Markov's inequality. Use the same fixed-rank and rim bounds as in Theorem~\ref{th:chaos}. For the rim argument the larger budget is still $o(r^2)$ when $p\to0$.
+
+For Theorem~\ref{th:direction} use $m=D$ and $\beta=c_1/p$. At deficit $A r^2p^2/D$ the exponent in the count is at most $C c_1 A MpD$. Choose $c_1$ small enough to absorb this in the rank cutoff. Now \eqref{eq:moment} at $s_0=1/2$ gives $\log\E\sqrt Y=o(MpD)$, sufficient for the same exponential probability estimate by Markov's inequality. The last assertion follows by the choice of $D$ in Theorem~\ref{th:main}.
+\end{proof}
+
+
+\subsection{Cost of nearly full overlap}
+There is a consequence of Theorem~\ref{th:upgrade} for levels tending to one. Under J51 and the stationary inputs above, if $p\to0$, $\delta\to0$ and $\delta/\sqrt p\to\infty$, then
+\begin{equation}\label{eq:near}
+ \frac{\delta^2}{p^3}I(p,1-2\delta)\longrightarrow\infty.
+\end{equation}
+Indeed take $\epsilon=2\delta$ and $v$ constant. For every fixed $A$ and every sufficiently late term of the sequence, \eqref{eq:main} with the increased coefficient excludes absolute overlaps at least $1-4\delta$ at combined deficit $A r^2p^3/(p+4\delta^2)$ with probability tending to one as $r\to\infty$. The rounded level $1-2\delta$ lies strictly in this range for large $r$. Passing first to the bulk limit gives the assertion since $A$ is arbitrary.
+
+\section{A large deviation rate for widely separated observations}\label{sec:ldp}
+This section uses (i)--(ii) from Section~\ref{sec:entropy}. In the free square take an $m$-spaced $n$ by $n$ grid $P$ of $N=n^2$ probes. Here $N$ denotes the number of probes. Let $V_A$ be the maximum of $|N^{-1}\sum_{x\in P}\sigma_x\tau_x|$ over pairs of total deficit at most $A N/m$.
+
+\begin{theorem}\label{th:ldp}
+For every fixed $A\ge0$, if $N\to\infty$ and $pm\to\infty$, then for $0<a\le1$,
+\begin{equation*}
+ \lim\frac{1}{N}\log\Pp(V_A\ge a)
+ =-\frac{(1+a)\log(1+a)+(1-a)\log(1-a)}2,
+\end{equation*}
+where $0\log0=0$. The rate is for the sparse grid. It does not give the rate for all sites in $W$.
+\end{theorem}
+
+\subsection{A second moment of the number of grid words}
+Let $Y$ be as in Proposition~\ref{prop:moment} for the projective grid word specified by $N-1$ tree products. We show that
+\begin{equation}\label{eq:second}
+ \log\E Y^2=o(N)\qquad\text{at }\beta=c m,\quad c>0\ \text{fixed}.
+\end{equation}
+Take two independent arrays of Gumbels and use the perturbed maxima $F^1,F^2$ without bonuses and the winners $v^1,v^2$. For fixed $0<s<1$ use
+\begin{equation*}
+ W=\frac{\exp(s\beta(F^1+F^2-2F))}{\Gamma(1-s)^2\E Y^{2s}}.
+\end{equation*}
+Write $\E_W$ for this expectation. The Gaussian marginal has density $Y^{2s}/\E Y^{2s}$ and entropy at most $2N\log2$. The spatial averaging in Section~\ref{sec:tilt} applies to the same translated grid segments, now with a common tilt. In particular the rooted disorder is asymptotically iid and the first moments of rooted coordinates are uniformly integrable.
+
+We first verify that both fields agree with the unperturbed field $u$ at a generic root in the limit. Let $t_e$ be the unperturbed threshold, and let $Y_\pm$ be the two sums normalized by their own maxima with the sign at $e$ fixed and its bond coordinate omitted. Then $Y(t_e)\le Y_++Y_-$ and $Y(x)\ge Y_+$ for $x\ge t_e$, with the analogous bound on the other half-line. Integrating on the side corresponding to the larger sum yields
+\begin{equation*}
+ B_e:=\frac{\E_{J_{\ne e}}[\phi(t_e)Y(t_e)^{2s}]}{\E Y^{2s}}\le C\E_W(1+|t_e|),
+\end{equation*}
+using $\phi(t)/\Phi(-|t|)\le C(1+|t|)$. The threshold is bounded by the other incident magnitudes at one endpoint. Integrating $u(e)W$ by parts along $J_e$, including its jump, gives
+\begin{equation*}
+ s\beta\E_W\sum_{i=1}^2(1-u(e)v^i(e))=2B_e-\E_W[J_eu(e)].
+\end{equation*}
+After rooting the right side is bounded, so the two perturbed winners agree in the limit with $u$ on every finite stencil. The resulting joint law is the ordinary law on the diagonal by (i).
+
+Use the tie measure $\Lambda_e$ of the first perturbed word as in Section~\ref{sec:tilt}, now with $W$. Denote the two perturbed thresholds by $t_e^1,t_e^2$. Split into the restrictions $\Lambda_e^+$ for $t_e^1\ge t_e^2$ and $\Lambda_e^-$ for $t_e^1\le t_e^2$, allowing ties in both. In the first restriction retain also the positive endpoint of the second word, and in the other its negative endpoint. On $J_e>\max(t_e^1,t_e^2)$ both signs are positive, both words are constant along this line and $\partial_e W\ge0$. The boundary term in integration by parts includes the entire first restriction. Thus for bounded nonnegative smooth cylinder tests,
+\begin{equation*}
+ \Lambda_e^+(h(J,v_e^{1,+},v_e^{2,+}))
+ \le\E_W[(J_e h(J,v^1,v^2)-\partial_e h(J,v^1,v^2))\one_{\{v^1(e)=v^2(e)=1\}}],
+\end{equation*}
+with the reversed version for $\Lambda_e^-$. This bounds their masses in terms of $\E_W|J_e|$ and proves rooted tightness by testing coordinate tail cutoffs, using the bounded rooted second moments. In particular upper bounds at neighboring sites needed to translate the grid have uniformly bounded averages. Indeed in each step of the translation at most $C N$ edges are used with bounded multiplicity. Their expected absolute magnitudes sum to $O(N)$ by the entropy bound and the Gaussian exponential moment. Hence translation by distance $\delta m$ costs $O(\delta m)$ on average.
+
+In each limiting positive restriction the two recorded positive words agree, and their law with the tied disorder is dominated by the ordinary positive marginal of $R_e^*$. The same holds on the negative side. Thus the disorder marginal of the full limiting tie measure is dominated by twice the ordinary one. Identity \eqref{eq:switch} for the first word is unchanged by the weight. It excludes any extra jump as before. We give the additional argument to exclude a missing jump.
+
+In either restriction, if the two endpoints of the first word agree at $f\ne e$ in the limit, the recorded endpoint of the second word has that same sign. Impose this cylinder restriction already at finite volume for a fixed common sign $\xi$. With all other variables except $J_e,J_f$ fixed, the allowed $x=J_f$ form a ray in the direction $\xi$, up to endpoints. Indeed increasing $\xi x$ preserves both first sector winners, so $J_e=t_e^1$ stays constant. The recorded second sector winner was globally optimal at that tie and stays optimal, preserving the ordering of the thresholds. Both perturbed scores increase by the increment of $\xi x$ and the original score increases by at most this amount. Thus $W$ is nondecreasing along the ray.
+
+For the disorder projection $\nu$ of this restriction and every $R<\infty$ it follows that
+\begin{equation*}
+ \one_{\{|x|<R\}}\nu(\mathrm dJ_{\ne f},\mathrm dx)
+ \le \frac{\|\phi\|_\infty}{\Phi(-R)}\nu_{\ne f}(\mathrm dJ_{\ne f})\,\mathrm dx .
+\end{equation*}
+In fact the density at $x$ on the ray is bounded by the indicated constant times its integral from $x$ onward in the direction $\xi$, with all other disorder coordinates fixed. This passes to limits by continuous tests and shows that agreement cannot charge a countable set of $J_f$ values determined by $J_{\ne f}$. But the ordinary measure at an $e$-tie jumping at $f$ has precisely that support by \eqref{eq:switch} in the ordinary law and conditional atomicity of the $f$ threshold. The ordinary identity follows by taking rooted limits in the unweighted finite identity. This excludes missing jumps.
+
+The set of changed bonds therefore agrees with the ordinary one at the tied disorder. Only this set enters the first-difference path test, since the pair changes exactly when the number of changed path bonds is odd. The bound on a fixed step is now $2d_*(le_i)$ in place of $d_*(le_i)$, still sufficient by (ii). For the density of the perturbed pair half-gap in the first word the same calculation as \eqref{eq:logistic} gives $4\beta(1-s)\E_W[q_{j,0}(1-q_{j,0})]$, since the second array integrates out conditionally. Thus $N^{-1}\sum_j\E_W[q_{j,0}(1-q_{j,0})]\to0$. Continuity of binary entropy at zero and one and subadditivity give $\E_W\log Y=o(N)$. By convexity,
+\begin{equation*}
+ 0\le\log\E Y^{2s}\le 2s\E_W\log Y=o(N).
+\end{equation*}
+Use $Y\le 2^N$ and then let $s$ increase to one to obtain \eqref{eq:second}. If $N_A$ is the number of patterns within deficit $A N/m$, the inequality $N_A^2\le e^{2c A N}Y^2$ and then $c\downarrow0$ give $\log\E N_A^2=o(N)$.
+
+\begin{proof}[Proof of Theorem~\ref{th:ldp}]
+For a subset $S\subset P$ of even size define
+\begin{equation*}
+ f_S(J)=\sum_{w:\,F-F_w\le A N/m}\prod_{x\in S}w_x
+\end{equation*}
+using either representative of the projective word. Its gauge character has terminals $S$, so
+\begin{equation*}
+ 0\le\E f_S(J)f_S(K)\le e^{-pm|S|/2}\E N_A^2.
+\end{equation*}
+For $t\ge0$, expand the sum of $\cosh(t\sum_{x\in P}w_x w'_x)$ over individually affordable grid words in the two copies. Its mean is at most $\E N_A^2(\cosh t+e^{-pm/2}\sinh t)^N$. Markov's inequality and optimization over fixed $t$ give the asserted upper exponent, including $a=1$ by sending $t$ to infinity.
+
+For the lower bound take the actual winners and multiply their relative spins by one independent fair sign. Let $V$ be their signed grid sum. All even product expectations are nonnegative by the Hermite formula, so the empty term gives $\E e^{tV}\ge(\cosh t)^N$. The preceding upper bound at $A=0$ yields $N^{-1}\log\E e^{tV}\to\log\cosh t$ for all real $t$. For $0<a<b<1$, tilt by $e^{tV}$ with $t=\operatorname{arctanh} b$. The exponential bounds from $t\pm h$ for small $h>0$ give $V/N\to b$ in probability under the tilt since $(\log\cosh t)'=b$. Undo the tilt on $|V/N-b|<\varepsilon<b-a$ for a lower exponent $\log\cosh t-t(b+\varepsilon)$. Send $\varepsilon$ to zero and then $b$ down to $a$. At $a=1$, expand the indicator that all relative signs are positive. Odd terms vanish and even terms are nonnegative, so the probability is at least $2^{-N}$.
+\end{proof}
+
+\section{Scope}
+The estimates on perimeter and separated pairs hold at specified values of $p$. They neither assume nor establish that $p_{1/2}$ has order $1/r$. The one-environment count in Section~\ref{sec:marks} is large in expectation for a reason independent of the half threshold. The joint incidence of the same two marks in correlated disorders, with the orientations of the selected cuts retained, is still uncontrolled. The previously recorded bracket for $L=r$ remains $r^3p_{1/2}\to\infty$ and $p_{1/2}=O(1/r)$. No limiting law at that threshold is asserted.
+\end{document}

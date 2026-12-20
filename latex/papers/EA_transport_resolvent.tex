@@ -1,0 +1,227 @@
+\documentclass[11pt]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,microtype}
+\usepackage[a4paper,margin=1.02in]{geometry}
+\usepackage[colorlinks=true,allcolors=blue]{hyperref}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{proposition}[theorem]{Proposition}
+\numberwithin{equation}{section}
+\newcommand{\E}{\mathbb E}
+\newcommand{\PP}{\mathbb P}
+\newcommand{\R}{\mathbb R}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\one}{\mathbf 1}
+\newcommand{\eps}{\varepsilon}
+\setlength{\emergencystretch}{1.5em}
+\newcommand{\cC}{\mathcal C}
+\newcommand{\cT}{\mathcal T}
+\newcommand{\cS}{\mathcal S}
+\newcommand{\dd}{\,\mathrm d}
+\title{Quadratic transport for a spin product and its Gaussian resolvent\\
+\large A soft marginal penalty on the optimizing chamber}
+\author{EA project research note}
+\date{December 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+We minimize a quadratic displacement cost between opposite ground-state probe products, allowing the common chamber marginal to vary with a squared density penalty. In every finite Gaussian system the answer bounds a resolvent of the Hermite degree from above and is bounded by an arbitrarily small relative enlargement of a rescaled resolvent. Thus the quadratic problem detects every fixed noise level, including equality at one half. The upper comparison uses a path of measures weighted by the resolvent residual and a test with the inverse hyperbolic tangent to estimate the action near zero marginal density. A second transport problem with a common background recovers the resolvent to arbitrary relative accuracy at a fixed scale. No asymptotic improvement on the full-square threshold is asserted.
+\end{abstract}
+
+\section{The quadratic problem}
+
+Consider a finite connected graph, iid standard Gaussian disorder $J\sim\gamma$ on the edges and fixed distinct probes $x,y$. Let $u_{ij}=\sigma_i\sigma_j$ be the optimal bond products for maximizing $J\cdot u$. They are unique almost surely. Put $f=\sigma_x\sigma_y$. In the winning gauge $X_e=u_eJ_e$ the law $\nu$ is $\gamma$ conditioned on
+\[
+ \cC=\{X:X(D)>0\text{ for every nonempty spin cut }D\},
+       \qquad X(D)=\sum_{e\in D}X_e.
+\]
+Indeed the chambers for the possible winning words are gauge copies of $\cC$, so the winning word is uniform and independent of $X$. Let $G_D$ negate all coordinates of $D$, and define
+\[
+        d_-(X,Y)=\min_{D\text{ separating }x,y}\|X-G_DY\|.
+\]
+Write $d_+$ for the analogous minimum over nonseparating cuts, allowing the empty cut.
+
+For $t>0$ put
+\begin{equation}\label{e:cost}
+  \cT_t=\inf_\pi\left\{
+       \int(1-m)^2\dd\nu+\frac1t\int d_-^2\dd\pi\right\}.
+\end{equation}
+The infimum is over finite nonnegative symmetric measures on $\cC^2$ with marginal $m\nu$ and $m\in L^2(\nu)$. The mass may vary. The zero plan costs one. The quadratic displacement is related to the radius tests of \cite{direct,harmonic}. Its role here is a finite-scale comparison to the Gaussian resolvent.
+
+Let $A=J\cdot\nabla-\Delta$ denote the nonnegative Gaussian operator, and $D$ the total degree under squared normalized Hermite coefficients of $f$. The distribution of $D$ has mass one and $D\ge1$ by gauge symmetry. Set
+\[
+ R_t=\langle f,(I+t A)^{-1}f\rangle
+             =\E\frac1{1+tD}
+             =\int_0^\infty e^{-v}\E e^{-tvD}\dd v .
+\]
+Here $\E e^{-sD}$ is the relative-spin correlation at deficit $1-e^{-s}$.
+
+\begin{theorem}\label{t:comparison}
+In every finite graph, for any $t>0$ and $0<\delta\le3/(5\pi^2)$,
+\begin{equation}\label{e:main}
+       R_t\le\cT_t\le (1+\pi^2\delta/3)R_{\delta t}.
+\end{equation}
+A minimizing plan exists. Every minimizer has marginal density at most two and is supported, up to a null set, on $d_-\le\sqrt{2t}$.
+\end{theorem}
+
+All statements can be averaged over any independent finite probe law using the same probe pair at both endpoints. In the transport problems this means couplings stay in a single probe fiber and each fiber contributes according to its probability. In particular, the following criterion uses the same threshold as in the square-window problem.
+
+\begin{corollary}\label{c:level}
+In free Gaussian squares with uniform ordered distinct probes in side-$r$ square windows, use $R_t,\cT_t$ for the averaged quantities and $p_q$ for the deficit at which the averaged correlation reaches $q\in(0,1)$. Along any sequence with $r\to\infty$,
+\[
+   r p_q\to0
+      \quad\Longleftrightarrow\quad
+   \limsup_{r\to\infty}\cT_{c/r}\le q\ \text{for every }c>0.
+\]
+Equivalently, one may ask for some sequence $t_r=o(1/r)$ and plans in \eqref{e:cost} with upper limiting cost at most $q$.
+\end{corollary}
+\begin{proof}
+Take any weak subsequential limit of $D/r$ on $[0,\infty]$, including infinite values. It has no atom at zero, since the odd support of every contributing index contains a path between the probes, and the probability of probe distance at most $\eta r$ is $O((\eta+1/r)^2)$. Along this subsequence, the correlations at deficit $1-e^{-c/r}$ and $R_{c/r}$ converge to the integrals of $e^{-cx}$ and $(1+cx)^{-1}$, respectively, with both functions zero at infinity. For either test the supremum over $c>0$ of the limiting values is the mass on finite points. If that mass is at most $q$, each test at fixed $c>0$ gives a value strictly less than $q$ by the absence of an atom at zero.
+
+Thus $r p_q\to0$ is equivalent to the mass on finite points being at most $q$ for every subsequential limit. This is also equivalent to $\limsup R_{c/r}\le q$ for every $c>0$. Use \eqref{e:main} and then let $\delta\downarrow0$ in the upper bound. The final assertion follows by monotonicity in the cost scale and diagonal selection.
+\end{proof}
+
+\section{Transport facts and the lower bound}
+
+For finite measures of equal mass use $W_2^2$ to denote the integral of squared displacement under optimal coupling, with no normalization. For every centered $g\in L^2(\gamma)$ write
+\[
+           \cS(g)=\langle g,A^{-1}g\rangle
+            =\sup_{\varphi}\left(2\int g\varphi\dd\gamma
+                                     -\int|\nabla\varphi|^2\dd\gamma\right).
+\]
+Smooth compactly supported tests suffice by Gaussian Sobolev density. We use the usual comparison with quadratic transport \cite{peyre}. If $\rho_0,\rho_1$ are densities relative to $\gamma$ with equal mass and $0\le\rho_i\le M$, then
+\begin{equation}\label{e:lower}
+       \cS(\rho_1-\rho_0)\le M W_2^2(\rho_0\gamma,\rho_1\gamma).
+\end{equation}
+Indeed along displacement interpolation the densities relative to $\gamma$ are at most $M$. For clarity, the Euclidean Jacobian inequality for the optimal map from $\rho_0\gamma$ to $\rho_1\gamma$ bounds the Lebesgue density at a fraction $s$ of the displacement by the geometric interpolation of the two endpoint Lebesgue densities. This follows by concavity of log determinant on the positive definite matrices applied to $(1-s)I+s\,DT$, with the usual almost everywhere change of variables for the quadratic optimal map $T$. Divide by the Gaussian density, which is log concave. This gives the same density bound for the Gaussian reference as in the displacement proof of \cite[Theorem 2.5]{peyre}. Integrate the gradient of a smooth test along the segments and apply Cauchy--Schwarz to get
+\[
+ \left|\int(\rho_1-\rho_0)\varphi\dd\gamma\right|
+          \le W_2(\rho_0\gamma,\rho_1\gamma)
+                 \left(M\int|\nabla\varphi|^2\dd\gamma\right)^{1/2}.
+\]
+The zero-mass case is immediate. This proves \eqref{e:lower}. In the other direction we use the dynamic transport bound \cite{bb}. For a weak continuity equation from time $a$ to $b$,
+\[
+ \partial_s\rho_s+\operatorname{div}_\gamma j_s=0,\qquad
+ \operatorname{div}_\gamma j=\operatorname{div}j-J\cdot j ,
+\]
+one has
+\begin{equation}\label{e:action}
+ W_2^2(\rho_a\gamma,\rho_b\gamma)\le
+       (b-a)\int_a^b\int |j_s|^2/\rho_s\dd\gamma\dd s .
+\end{equation}
+Only paths continuous with their second moments and with finite displayed action will be used.
+
+\paragraph{Folding and unfolding.}
+Identify a chamber function $m(X)$ with its gauge-invariant pullback $m(u(J)J)$. For each prescribed marginal $m\nu$ the least transport cost in the second term of \eqref{e:cost} before division by $t$ equals
+\begin{equation}\label{e:fold}
+                    W_2^2(m(1+f)\gamma,m(1-f)\gamma).
+\end{equation}
+Indeed folding a coupling of the original measures to the chamber can only decrease its cost by the minimum defining $d_-$. Symmetrizing the folded coupling preserves its cost and marginals. Conversely, for each pair $X,Y$ in a chamber coupling choose the first minimizing separating gauge in a fixed order. Unfold $X$ by a uniform bond word of positive probe product, and $Y$ by its product with that minimizing gauge. The second word is uniform among words of negative probe product, even given $X,Y$. This gives the required marginals and attains the chamber cost.
+
+\paragraph{Existence and constraints.}
+A minimizing sequence has bounded $L^2$ marginal densities, hence bounded masses and uniform tightness of both marginals on the open chamber. Pass to weak limits of the plans and weak $L^2$ limits of their marginal densities. Testing against bounded continuous functions identifies the limiting marginal. Lower semicontinuity of both terms in \eqref{e:cost} gives existence. If a minimizing $\pi$ is varied to $(1+s k)\pi$ for a bounded symmetric function $k$ and small $s$ of either sign, the first variation gives
+\[
+             m(X)+m(Y)+d_-(X,Y)^2/t=2
+                           \qquad\pi\text{-almost everywhere}.
+\]
+Nonnegativity proves the marginal and distance bounds. Integrating this equality also gives $\cT_t=1-\int m^2\dd\nu$ at a minimizer.
+
+\paragraph{The resolvent identity.}
+For centered $g$ the following minimization is diagonal in the Hermite basis,
+\begin{equation}\label{e:var}
+ R_t=\inf_g\left\{\|f-g\|_2^2+t^{-1}\cS(g)\right\},
+      \qquad g=f-(I+tA)^{-1}f\quad\text{at the minimum}.
+\end{equation}
+For a minimizing plan in \eqref{e:cost}, $g=mf$ is centered by gauge symmetry. Since $m\le2$, the two densities in \eqref{e:fold} are bounded by four and their difference is $2g$. Equations \eqref{e:lower} and \eqref{e:var} give the lower bound $R_t\le\cT_t$.
+
+\section{The upper bound and the small-density region}
+
+Fix $s>0$, set $h=(I+s A)^{-1} f$, and put
+\[
+                  m=1-fh,\qquad g=mf=f-h=sAh .
+\]
+The resolvent is an average of Gaussian heat operators with positive times, so $|h|<1$ almost everywhere since both signs have positive measure. Thus $0<m<2$, and $m$ is a function on the chamber by the gauge covariance of $h$.
+
+The following estimate keeps the movement finite where the marginal becomes small.
+\begin{lemma}\label{l:atanh}
+One has
+\begin{equation}\label{e:atanh}
+          s\int\frac{|\nabla h|^2}{m}\dd\gamma
+                       \le 2R_s-\frac53\|h\|_2^2 .
+\end{equation}
+\end{lemma}
+\begin{proof}
+For $0<a<1$ use the Lipschitz test $\operatorname{arctanh}(a h)$ in the weak equation for $h$. This gives
+\[
+      s\int\frac{a|\nabla h|^2}{1-a^2 h^2}\dd\gamma
+              =\int(f-h)\operatorname{arctanh}(a h)\dd\gamma .
+\]
+Put $v=|h|$. Pointwise
+\[
+ (f-h)\big(\operatorname{arctanh}(a h)-a h\big)
+     \le(1-v)(\operatorname{arctanh}v-v)
+     \le\frac{v^3}{3(1+v)}\le\frac{v^2}{6}.
+\]
+The first inequality follows by distinguishing the two signs of $fh$, and the second uses the positive power series. The integral on the right is therefore at most $a(R_s-\|h\|_2^2)+\|h\|_2^2/6$. Apply monotone convergence on the left as $a\uparrow1$ and use $1/m\le 2/(1-h^2)$.
+\end{proof}
+
+For $-\pi/2\le\theta\le\pi/2$ use in \eqref{e:action}
+\[
+         \rho_\theta=m(1+f\sin\theta),\qquad
+         j_\theta=s\cos\theta\,\nabla h .
+\]
+The weak equation holds since $\operatorname{div}_\gamma\nabla h=-Ah$. The densities vary continuously with second moments. Since $\cos^2\theta/(1+f\sin\theta)=1-f\sin\theta$ on the interior, integrating in $\theta$ gives
+\[
+ W_2^2(m(1+f)\gamma,m(1-f)\gamma)
+       \le\pi^2 s^2\int |\nabla h|^2/m\dd\gamma .
+\]
+Thus with $s=\delta t$ we have
+\[
+ \cT_t\le\|h\|_2^2+\pi^2\delta
+                   \left(2R_s-\tfrac53\|h\|_2^2\right).
+\]
+If $\delta\le3/(5\pi^2)$ the coefficient of $\|h\|_2^2$ is nonnegative. Use $\|h\|_2^2\le R_s$ to prove the upper bound in \eqref{e:main}. This completes Theorem~\ref{t:comparison}.
+
+\section{A transport problem that recovers the finite resolvent}
+
+If a common background density is allowed, a convex transport problem gives a relative approximation at the same scale. For $0<\epsilon<1/2$ define
+\begin{equation}\label{e:regular}
+ \mathcal B_{\epsilon,t}
+  =\inf_{0\le m\le2}
+    \left\{\|1-m\|_{L^2(\nu)}^2+
+      \frac{W_2^2((1+\epsilon mf)\gamma,(1-\epsilon mf)\gamma)}
+                         {4\epsilon^2 t}\right\},
+\end{equation}
+where $m$ is a chamber function. The transport term can be computed on $\cC\times\{\pm1\}$ with respective marginals
+\[
+     \tfrac12(1+\epsilon a m(X))\nu(\dd X),\qquad
+     \tfrac12(1-\epsilon a m(X))\nu(\dd X)
+\]
+on each sign $a$. The squared cost from $(X,a)$ to $(Y,b)$ is $d_{ab}(X,Y)^2$, using $d_+$ on equal signs and $d_-$ otherwise. The argument of \eqref{e:fold} applies separately to each sign pair. Both marginals depend affinely on $m$, and the objective is convex jointly in the plan and $m$.
+
+\begin{theorem}\label{t:reg}
+For every graph and every $t>0$,
+\[
+     \frac{R_t}{1+2\epsilon}
+     \le R_{(1+2\epsilon)t}\le \mathcal B_{\epsilon,t}
+     \le R_{(1-2\epsilon)t}\le\frac{R_t}{1-2\epsilon}.
+\]
+\end{theorem}
+\begin{proof}
+Take $g=mf$. Equation \eqref{e:lower} bounds the squared transport cost below by $4\epsilon^2\cS(g)/(1+2\epsilon)$. For the upper bound use \eqref{e:action} along $\rho_a=1+a g$ for $-\epsilon\le a\le\epsilon$, with flux $\nabla A^{-1}g$. Since $\rho_a\ge1-2\epsilon$, the squared cost is at most $4\epsilon^2\cS(g)/(1-2\epsilon)$. Apply \eqref{e:var} at the two indicated scales. Its minimizer at any scale $s$ has the required form $g=mf$, $0\le m\le2$, by the argument preceding Lemma~\ref{l:atanh}. The outer bounds follow termwise on the Hermite coefficients.
+\end{proof}
+
+Thus $\mathcal B_{\epsilon,t}$ tends to $R_t$ as $\epsilon\downarrow0$ with a relative error uniform in the system and the scale. Knowing these limits for all $t$ determines the Hermite degree law, since
+\[
+              z^{-1} R_{1/z}=\E[(z+D)^{-1}],\qquad z>0,
+\]
+is its Stieltjes transform. These formulas supply finite transport comparisons. Neither comparison supplies the missing uniform upper estimate in Corollary~\ref{c:level}.
+
+\begin{thebibliography}{9}\raggedright
+\bibitem{direct} EA project, \emph{Moving ordinary disorder across a change of ground state}, \texttt{EA\_directed.tex}.
+\bibitem{harmonic} EA project, \emph{An explicit iteration for opposite-sign transport}, \texttt{EA\_harmonic.tex}.
+\bibitem{bb} J.-D. Benamou and Y. Brenier, \emph{A computational fluid mechanics solution to the Monge--Kantorovich mass transfer problem}, Numer. Math. 84 (2000), 375--393.
+\bibitem{peyre} R. Peyre, \emph{Comparison between $W_2$ distance and $\dot H^{-1}$ norm, and localization of Wasserstein distance}, ESAIM COCV 24 (2018), 1489--1501, \href{https://doi.org/10.1051/cocv/2017050}{doi:10.1051/cocv/2017050}.
+\end{thebibliography}
+\end{document}

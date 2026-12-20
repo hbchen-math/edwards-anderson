@@ -1,0 +1,271 @@
+\documentclass[11pt]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,microtype}
+\usepackage[a4paper,margin=1.03in]{geometry}
+\usepackage[colorlinks=true,allcolors=blue]{hyperref}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\numberwithin{equation}{section}
+\newcommand{\E}{\mathbb E}
+\newcommand{\PP}{\mathbb P}
+\newcommand{\R}{\mathbb R}
+\newcommand{\one}{\mathbf 1}
+\newcommand{\dd}{\,\mathrm d}
+\newcommand{\cD}{\mathcal D}
+\newcommand{\eps}{\varepsilon}
+\setlength{\emergencystretch}{1.5em}
+\title{Dispersion of the odd Hermite support of a relative spin\\in a Gaussian spin glass}
+\author{Research draft}
+\date{17 December 2026}
+\begin{document}
+\maketitle
+
+\begin{abstract}
+Choose a short interval of rows on each of many vertical cuts of a free rectangle. We bound the probability that the Hermite degree of the relative ground-state spin is linear in the distance and its odd support crosses almost every chosen interval an odd number of times. The bound is exponential in the number of cuts for fixed width. It still excludes polynomially many prescribed tubes of width up to a small multiple of the logarithm of the distance divided by its iterated logarithm count. The proof uses a local event on which the optimizer depends on the couplings in an interval only through their sum. The Gaussian averaging kernel then has a symmetric part that disappears after projection onto odd degree on that interval. Selecting intervals from parity labels on a sparse set of other bonds yields a conditional mutual information bound. We also obtain an obstruction to narrow localization of functions of boundary scores.
+\end{abstract}
+
+\section{The bound}
+
+On a free nearest-neighbor rectangle with independent standard Gaussian bonds $J_e$, maximize $\sum_{e=ij}J_e\sigma_i\sigma_j$ over spins in $\{-1,1\}$. Distinct feasible bond words have almost surely different scores. For two sites $x,y$ at graph distance $d\ge1$, put $f=\sigma_x\sigma_y$ at the maximum and let $H_\alpha$ be the orthonormal product Hermite polynomials. Write
+\begin{equation*}
+ \pi(\alpha)=(\E f H_\alpha)^2,\qquad
+ D(\alpha)=\sum_e\alpha_e,\qquad
+ A(\alpha)=\{e:\alpha_e\text{ is odd}\}.
+\end{equation*}
+By Parseval, $\pi$ is a probability law. By changing all signs incident to a vertex the set of odd-degree vertices in $A$ is $\{x,y\}$ almost surely under $\pi$. In particular, a cut separating the two sites contains an odd number of edges of $A$.
+
+Orient the axes so that $y_1-x_1\ge d/2$. A cut $C_i$ consists of the horizontal edges from column $i$ to $i+1$. For each index in a deterministic set $I\subset [x_1,y_1-1]\cap\mathbb Z$, specify an interval of $k_i$ consecutive rows, $1\le k_i\le m$. Denote by $X_i$ the edges on the cut in these rows, also using $X_i$ for their couplings. Put
+\[
+ N_i=\sum_{e\in X_i}\alpha_e,\qquad
+ M=\#\{i\in I:N_i\text{ even}\},\qquad n=|I|.
+\]
+An even sum means that an odd number of marked edges must lie on the remainder of the cut. The intervals may have arbitrary and unrelated centers.
+
+Let $\log^*m$ be the number of natural logarithms needed to reach a value at most one and $L_m=1+\log^*m$. Constants in the proof are absolute unless indicated.
+
+\begin{theorem}\label{t:main}
+For some absolute $B$, write $a_m=\exp(-BmL_m)$. For every $0<t\le1$,
+\begin{equation}\label{e:main}
+ \E_\pi\!\left[2^{-M}\exp\!\left(-t\sum_{i\in I}N_i\right)\right]
+ \le \exp(-a_m n\sqrt t).
+\end{equation}
+In particular, for $n\ge1$, $s\ge0$ and $k\ge0$,
+\begin{equation}\label{e:tail}
+ \pi\left\{M\le k,\ \sum_{i\in I} N_i\le s\right\}
+ \le 2^k\exp\left(-\frac{a_m^2n^2}{4(n+s)}\right).
+\end{equation}
+The same upper bound holds with $D$ in place of $\sum_i N_i$.
+\end{theorem}
+
+There is also a noise interpretation of \eqref{e:main}. Correlate each bond of $X_i$ with its copy at $e^{-t}$ by independent Gaussian pairs. On the remainder $C_i\setminus X_i$, reverse the whole set of signs with probability $1/4$ and otherwise leave it unchanged, independently across cuts and of all Gaussian inputs. Keep all other bonds unchanged. Orthogonality and the parity of the full cuts show that the mean product of the two relative spins is exactly the left hand side. Taking reversal probability $1/2$ gives instead the weight $\one_{\{M=0\}}$. This perturbation differs from homogeneous Gaussian noise on a square. When the chosen intervals are the full cuts on a strip, $M=0$ and the bound also holds for homogeneous Gaussian noise by monotonicity in all Gaussian noise times.
+
+\begin{corollary}\label{c:predict}
+Fix $C\ge1$ and $\eta>0$. If $n\ge\eta d$ there exists $B_{C,\eta}$ such that for $\lambda_m=\exp(-B_{C,\eta}mL_m)$,
+\[
+ \pi\{D\le Cd,\ M\le\lambda_m d\}\le e^{-\lambda_m d}.
+\]
+Consequently for a sufficiently small $c=c(C,\eta)>0$, any family of $\exp(o(\sqrt d))$ deterministic specifications with $n\ge\eta d$ and $mL_m\le c\log d$ has total probability $o(1)$ of covering the odd support on all but $\sqrt d$ of the chosen cuts at degree $D\le Cd$. Here covering means that every marked edge on each covered cut lies in the specified interval.
+\end{corollary}
+\begin{proof}
+Apply \eqref{e:tail} with $s=Cd$, use $n\le d$ and absorb the factor $2^k$ by increasing $B_{C,\eta}$. Choose $c$ so that $\lambda_m d\ge\sqrt d$ and sum over the family.
+\end{proof}
+
+In particular the family can consist of all affine tubes of this width with end ordinates in an interval of length $O(d)$ about the height of $x$. Rounding the two ordinates to integers and enlarging the intervals by two rows at either end reduces to $O(d^2)$ specifications, with the constant in the width restriction decreased if necessary. Empty intervals outside the physical rectangle can be replaced by any singleton for this upper bound.
+
+\begin{corollary}\label{c:entropy}
+For each fixed $C$ there exists $\delta_C>0$ such that for every deterministic edge set $A_0$,
+\[
+ \pi\{D\le Cd,\ |A\mathbin{\triangle}A_0|\le\delta_C d\}\le e^{-\delta_C d}.
+\]
+The same estimate holds using only the horizontal edges of the separating cuts in the symmetric difference.
+\end{corollary}
+\begin{proof}
+On each separating cut choose a single edge of $A_0$ if one exists, and otherwise an arbitrary edge. Every cut with even $N_i$ has at least one discrepancy with $A_0$, since the entire cut has odd parity. Apply Corollary~\ref{c:predict} with $m=1$ and $\eta=1/2$.
+\end{proof}
+
+Thus if $\pi(D\le Cd)$ stays bounded below, the conditional law of the odd support has min-entropy at least $\delta_C d-O(1)$. For singletons alone, the proof below needs no property of the optimizer beyond gauge covariance and boundedness. Larger intervals require an additional argument.
+
+\section{A local event for a specified interval}
+
+We use a version of the nested partitions for strip separators in \cite[Section~2]{strip}. Here the separator has a specified location in a taller rectangle and is split at the cut into two facing columns. We need the set of allowed cut couplings to be symmetric in their scalar sum.
+
+\begin{lemma}\label{l:local}
+Fix $X=X_i$ with $k=k_i$ rows. Write $X=r h+\xi$ with $h=(1,\ldots,1)/\sqrt k$ and $\xi\perp h$. There are an event $E$ using bonds other than $X$ within $H_m\le c_1L_m$ columns of the cut and a symmetric Borel set $B\subset h^\perp$ such that
+\[
+ \PP(E)\ge e^{-c_2mL_m},\qquad
+ \gamma_{h^\perp}(B)\ge e^{-c_2m}.
+\]
+Here $\gamma$ is standard Gaussian measure in the indicated space. Suppose the cut is at least $H_m$ columns from either vertical side. On $E$ and
+\begin{equation}\label{e:box}
+ |r|\le m^{-1/2},\qquad \xi\in B,
+\end{equation}
+both columns facing the cut are constant on the specified rows in every maximizing spin configuration, for all assignments of the other bonds. Thus $f$ depends there on $X$ only through $r$, up to null sets.
+\end{lemma}
+
+\begin{proof}
+Take $B$ to be the set where all partial sums of $\xi$ have absolute value at most one. The linear map from the $k-1$ free partial sums to $\xi$ is the oriented incidence map of a path. Its volume factor is $\sqrt k$ since the Gram determinant of its columns is $k$ by the tridiagonal recurrence. On this image all entries have absolute value at most two, giving the required Gaussian mass. For $k=1$ the perpendicular space is zero. On \eqref{e:box} the vector $X$ is the sum of this path divergence and a constant vector of $\ell^1$ norm at most one.
+
+Use a copy of the following partition sequence on each side, starting on the facing column and proceeding outward one column per level. At level zero the whole interval is one part. Split a sufficiently large part of size $u$ into consecutive children of sizes from $\lceil\log u\rceil$ to $2\lceil\log u\rceil$. This is possible by distributing the remainder after forming $\lfloor u/\lceil\log u\rceil\rfloor$ children. For bounded sizes use singletons directly. Continue until every part is a singleton, preserving singletons on all intervening levels. The number of levels is at most $c_1L_m$ as two successive steps reduce a large size to at most its logarithm. Enlarge $H_m$ by a constant if necessary to include all bonds used below.
+
+Require vertical bonds within each part to lie in $[40,41]$, all vertical bonds between parts and the bonds just beyond the two row ends to have absolute value at most one, omitting absent bonds. Between consecutive levels and for each child, require the vector of horizontal bonds over this child to be a path divergence with coefficients in $[-1,1]$ plus a source on its first row of absolute value at most $1/a$, where $a$ is the number of children of its parent. These are the requirements defining $E$. The map from path coefficients and the source to the entries is unimodular by elimination from the last row, and all entries have absolute value at most three. The negative log probability per child is at most a constant times its size plus $\log a$. A parent of size $u$ has $a\log a=O(u)$, giving the claimed bound for the whole event.
+
+Make every nonconstant part constant simultaneously, preserving all previously constant parts. The outermost singleton columns are unchanged. If $q$ vertical bonds inside parts were broken, at most $q$ parts change and the vertical gain inside parts is at least $80q$. The other vertical terms lose at most $4q$. For a divergence term between levels, summation by parts against the rowwise spin products costs at most twice the number of broken internal bonds in the child and corresponding portion of its parent. The same applies at the facing cut for $\xi$. After the change all these divergence terms vanish. Each broken bond is used at most twice, for a total loss at most $4q$. The sources between levels lose at most $4q$ since a changed part has at most one parent and the sources to its children have total absolute value at most one. The constant term at the facing cut loses at most $2q$ if $q\ge1$. The net gain is strictly positive whenever $q\ge1$. The argument also applies with any fixed constraints on sites not changed in this procedure.
+
+For configurations constant on both facing parts, the contribution of $X$ is one of $\pm\sqrt k\,r$. Maximizing within this collection suffices throughout \eqref{e:box}. A fixed tie rule in this collection works, and the ordinary maximizing bond word is almost surely unique.
+\end{proof}
+
+\section{Gaussian averaging}
+
+First take a subset $I'$ of cuts separated from each other by at least $2H_m+3$ columns, all at least $H_m$ columns from the vertical sides. Thus the events $E_i$ of Lemma~\ref{l:local} are mutually independent and independent of the entire array $(X_i)_{i\in I'}$. For $i\in I'$ let $P_i$ be the orthogonal projection onto functions odd under simultaneous reversal of the coordinates in $X_i$, and $T_i$ the Gaussian averaging operator on these coordinates with correlation $u=e^{-t/2}$. These operators commute and
+\begin{equation}\label{e:all}
+ \left\|\prod_{i\in I'}T_i P_i f\right\|_2^2
+ =\E_\pi\left[\one_{\{N_i\text{ odd for all }i\in I'\}}
+ \exp\!\left(-t\sum_{i\in I'}N_i\right)\right].
+\end{equation}
+
+Put $F=\prod_{i\in I'}P_i f$. Then $|F|\le1$. On $E_i$ and \eqref{e:box}, $P_i f$ is odd in $r_i$ alone by Lemma~\ref{l:local}, since $B_i$ is symmetric. The other projections preserve this identity even when the other coordinates do not satisfy their boxes. Independence of the defining coordinates of $E_i$ from \emph{all} the $X_j$ is important here.
+
+Given Gaussian inputs $z_i$ of $T_i$, let $s_t=(1-e^{-t})^{1/2}$. The averaging kernel has independent scalar and perpendicular Gaussian parts with mean components of $u z_i$ and standard deviation $s_t$. On $E_i$ remove from this kernel the product of the perpendicular part restricted to $B_i$ and the scalar subdensity
+\[
+ \one_{\{|r|\le m^{-1/2}\}}
+ \min\{\varphi_{s_t}(r-u z_{i,\parallel}),
+            \varphi_{s_t}(-r-u z_{i,\parallel})\},
+\]
+where $\varphi_s$ is the centered normal density with standard deviation $s$. Off $E_i$ remove nothing. Write $b_i$ for the removed mass. Every term using at least one removed measure integrates $F$ to zero by the scalar oddness above. Integrating against the remaining positive measures gives
+\begin{equation*}
+ \left|\prod_{i\in I'}T_i F\right|
+ \le\prod_{i\in I'}(1-b_i).
+\end{equation*}
+
+For $|z_{i,\parallel}|\le s_t$ the scalar integral over $|r|\le s_t/\sqrt m$ is at least $c/\sqrt m$, and the input event has probability at least $c s_t$. The perpendicular probability averaged over its independent input is $\gamma_{h_i^\perp}(B_i)$. Thus $\E b_i\ge e^{-c_3mL_m}\sqrt t$ for $0<t\le1$. The $b_i$ are independent. Squaring the last display and using $(1-b_i)^2\le1-b_i$ bounds \eqref{e:all} by
+\begin{equation}\label{e:hit}
+ \exp\big(-e^{-c_3mL_m}|I'|\sqrt t\big).
+\end{equation}
+
+\begin{proof}[Proof of Theorem~\ref{t:main}]
+When $n\ge 8(H_m+1)$, discard indices near the two vertical sides and take a separated set $I'$ as above of size at least $c n/(H_m+1)$ by a greedy choice. Apply \eqref{e:hit} to a random subset of $I'$ obtained by retaining each cut independently with probability $1/2$. For each realization the weight $\exp(-t\sum_{i\in I}N_i)$ is at most the corresponding weight on the retained subset. The probability of retaining no cut with even $N_i$ is at least $2^{-M}$. Averaging gives the bound
+\[
+ \left(\frac{1+\exp(-e^{-c_3mL_m}\sqrt t)}{2}\right)^{|I'|}.
+\]
+This implies \eqref{e:main} after increasing $B$.
+
+For $1\le n<8(H_m+1)$ one may use any one cut $i\in I$. We include the argument to avoid a restriction on $n$. Put $p_o=\|P_i f\|_2^2$. A crude bound for the left side of \eqref{e:main} is
+\[
+ \tfrac12(1-p_o)+\|T_iP_i f\|_2^2.
+\]
+Oddness on the whole $k_i$-dimensional block alone yields a kernel overlap of order $t^{k_i/2}$, which is insufficient here. Instead, on any fixed exterior, $f$ is a sign which is constant on each cell of finitely many affine comparisons. The following elementary bound works for every bounded sign function. If $Z,W$ are independent standard Gaussian vectors on the cut interval and $Z(\theta)=Z\cos\theta+W\sin\theta$, then
+\[
+ \PP\{ f(Z)\ne f(-Z)\}\le q\,\PP\{f(Z)\ne f(Z(\pi/q))\}
+\]
+for every positive integer $q$, by subdividing the semicircle and using stationarity. The exterior is held fixed. Average also over that exterior. The left hand side is $p_o$. Choose $q=\lceil \pi/\arccos(e^{-t})\rceil\le c_4/\sqrt t$. By nonnegativity of the squared Hermite coefficients, disagreement at angle $\arccos(e^{-t})$ is at least disagreement at the smaller angle $\pi/q$. Consequently
+\[
+ 1-\|T_i f\|_2^2\ge 2p_o\sqrt t/c_4.
+\]
+The left side of \eqref{e:main} is at most $\|T_i f\|_2^2$ and also at most $(1+p_o)/2$. Taking the smaller bound gives \eqref{e:main} after adjusting $B$. The case $n=0$ is immediate. For \eqref{e:tail} apply \eqref{e:main} with $\sqrt t=a_m n/(2(n+s))$ and use the minimum of the weight on the event in question.
+\end{proof}
+
+\section{Intervals chosen from the parity on other bonds}
+
+The intervals in Theorem~\ref{t:main} were prescribed in advance. We now choose them from part of the spectral sample itself. The price is an information term for a specific joint distribution of couplings and spectral labels.
+
+Partition the rows into successive intervals of $m$ rows, allowing a final shorter interval. Let $U$ consist of the vertical bonds that go between intervals. For each $b\subset U$, let $P_b$ project in the $U$ coordinates onto functions odd in each bond in $b$ and even in each bond in $U\setminus b$. Thus
+\[
+ P_b f(J)=2^{-|U|}\sum_{\omega\in\{-1,1\}^{U}}
+       \left(\prod_{e\in b}\omega_e\right) f(\omega J_U,J_{U^c}).
+\]
+Use the joint probability law
+\begin{equation}\label{e:joint}
+ \nu\{B=b,J\in\dd z\}=|P_bf(z)|^2\,\gamma(\dd z).
+\end{equation}
+Its $B$ marginal is the law of $A\cap U$ under $\pi$. Its $J$ marginal is standard Gaussian, since the squared projections sum pointwise to the average of $|f|^2$ over the signs on $U$. Let $\nu_0$ retain the joint law of $(B,J_U)$ but take $J_{U^c}$ independently standard Gaussian.
+
+\begin{theorem}\label{t:info}
+Fix $C\ge1$. There are $c_0$ absolute and $B_C$ depending only on $C$ such that for $d\ge c_0 L_m$ and $\lambda_m=\exp(-B_CmL_m)$ there is an event $\mathcal A$ with
+\begin{equation}\label{e:test}
+ \nu_0(\mathcal A)\le e^{-\lambda_m d},\qquad
+ \sqrt{\pi(D\le Cd)}\le\sqrt{\nu(\mathcal A)}+2e^{-\lambda_m d}.
+\end{equation}
+In particular
+\[
+ I_\nu(B;J_{U^c}\mid J_U)
+ \ge \lambda_m d\left(\sqrt{\pi(D\le Cd)}-2e^{-\lambda_m d}\right)_+^2-\log 2 .
+\]
+\end{theorem}
+
+Thus for any fixed partition width, persistent mass at linear degree requires information of order at least the distance even after conditioning on the couplings of the bonds whose labels are being read. The test uses only a path specified by these labels, the boundary couplings and a succession of local tests along that path.
+
+\begin{proof}
+Contract each interval of rows at each column to one vertex. Reduce parallel horizontal edges of $A$ modulo two, deleting loops. The resulting graph of marked edges on the contracted rectangle is determined by $b=A\cap U$. Indeed its vertical portion is $b$, and the parity of the horizontal edge at any one cut in one row interval is fixed by summing the degrees modulo two in this interval to the left of the cut. The only vertices with odd degree are the two contracted probes. Consequently if $D\le Cd$, the contracted graph contains a path of length at most $Cd$ between them. For every $b$ for which such a path exists, choose one deterministically. Ignore labels of $\nu$-probability zero. No discarded label contributes to $\pi(D\le Cd)$.
+
+Take a deterministic set of $n\ge c d/(H_m+1)$ separating cuts with the spacing and side margins of Section~3. This is possible by the lower bound on $d$ after increasing $c_0$. For each selected label $b$ and cut $i$, take $X_i$ to be the interval crossed by the first crossing of that cut along the chosen path. The function $P_b f$ is odd on $X_i$ by the parity just proved. We use a version of Lemma~\ref{l:local} in which the values on $U$ have already been specified.
+
+Call a cut usable if all bonds of $U$ touching the two facing columns at the ends of its chosen interval have absolute value at most $T$, where $T\ge1$. At most four bonds are tested. Take $T^2=c_7(C+1)(H_m+1)$ with $c_7$ sufficiently large. Except on a set of Gaussian probability at most $e^{-d}$ in $J_U$, \emph{every} such path of length at most $Cd$ has at least $n/2$ usable cuts. For any fixed path the tests are independent and each fails with probability at most $8e^{-T^2/2}$. Bound the probability of at least $n/2$ failures by $2^n(8e^{-T^2/2})^{n/2}$ and sum over at most $4^{Cd+1}$ paths starting from the contracted first probe. The assertion follows from the bound on $n$. This uniform estimate is needed because the selected path may depend on $J_U$ under \eqref{e:joint}.
+
+At each usable cut omit from the event of Lemma~\ref{l:local} every restriction on $U$, and on the two facing columns raise the vertical interval $[40,41]$ inside the chosen part to $[40+4T,41+4T]$. Denote the resulting event by $E'_i$. In the improvement procedure every changed part outside the facing columns touches at most one end of the original row interval, since the first split of a nonsingleton gives at least two children. Choose its constant spin to preserve the spin at that end if present. Thus the only possible losses on $U$ are at the facing columns, at most $4T$ per changed facing part. The extra gain more than pays for this. The proof of the lemma therefore holds simultaneously for all choices of the signs on $U$. The additional negative log probability is $O(mT^2)=O_C(mL_m)$. In particular, on $E'_i$ and the box of Lemma~\ref{l:local}, $P_b f$ is odd in $r_i$ alone.
+
+Choose $0<s\le\min(1/2,1/\sqrt m)$ and $t=-\log(1-s^2)$. Among usable cuts let $N$ count those satisfying
+\[
+ Q_i=E'_i\cap\{\xi_i\in B_i,\ |r_i|\le s\},
+\]
+where $B_i$ is the perpendicular set of Lemma~\ref{l:local}. Under $\nu_0$, given $(b,J_U)$, the $Q_i$ are independent and have probabilities at least $v_ms$ for some $v_m=\exp(-c_CmL_m)$. Define $\mathcal A$ by existence of the chosen path, at least $n/2$ usable cuts and $N\le v_msn/8$. The elementary binomial lower-tail bound gives $\nu_0(\mathcal A)\le e^{-c v_msn}$.
+
+It remains to estimate the low-degree projection away from this event. For each selected $b$ put
+\[
+ g_b=P_b f\cdot\one_{\{N>v_msn/8\}} .
+\]
+On each usable cut satisfying $E'_i$ and $\xi_i\in B_i$, the function $g_b$ is still odd in $r_i$ on $[-s,s]$ because the count uses only absolute values of the scalar variables. Let $R_b$ be Gaussian averaging with correlation $e^{-t/2}$ in the scalar directions of \emph{all} selected cuts for that $b$, including the unusable ones. These directions are fixed by $b$ alone.
+
+For clarity, remove the symmetric subdensity of Section~3 on $[-s,s]$ from the scalar kernel on usable cuts satisfying $E'_i$ and $\xi_i\in B_i$, leaving the other kernels unchanged. Write $h_i(z_i)$ for the removed mass at scalar input $z_i$, zero on the unchanged kernels. The decision to remove is independent of all scalar directions at these cuts. Cauchy--Schwarz on the remaining positive product measure gives the pointwise inequality
+\[
+ |R_b g_b|^2\le\prod_i(1-h_i(z_i))\,R_b(|g_b|^2).
+\]
+The scalar Gaussian kernels are reversible. When the sampled value $r_i$ has $|r_i|\le s$, its conditional input has law $N(e^{-t/2}r_i,s^2)$, so $|z_i|\le s$ has probability bounded below by an absolute constant. On this input interval the removed mass on a tested kernel is bounded below by another positive constant. Integrating the last display in the reverse order therefore gives
+\[
+ \|R_b g_b\|_2^2\le \int |g_b|^2 e^{-cN}\dd\gamma
+ \le e^{-c'v_msn}\|P_b f\|_2^2 .
+\]
+
+Write $\Pi$ for projection onto total degree at most $Cd$. By rotation invariance of the spaces of polynomials of bounded total degree, $\|\Pi g_b\|_2^2\le e^{tCd}\|R_b g_b\|_2^2$. Choose $s$ a sufficiently small constant times $v_m/((C+1)(H_m+1))$, so $tCd\le c'v_msn/2$ since $t\le2s^2$. In the Hilbert direct sum over the selected labels, apply the triangle inequality to $\Pi P_b f$. The part on $\mathcal A$ has norm at most $\sqrt{\nu(\mathcal A)}$, the part with too few usable cuts has norm at most $e^{-d/2}$ by the uniform path estimate, and the part with $N>v_msn/8$ has norm at most $e^{-c'v_msn/4}$. These three cases can be taken disjoint by assigning all large counts to $g_b$. The sum of squared norms of $\Pi P_b f$ over the labels is $\pi(D\le Cd)$, since the original sign projections commute with $\Pi$. This proves \eqref{e:test} after adjusting $B_C$.
+
+Finally, the Gaussian marginal of $J$ is a product, so the relative entropy of $\nu$ with respect to $\nu_0$ equals $I_\nu(B;J_{U^c}\mid J_U)$. Applying the binary entropy inequality to $\mathcal A$ yields the result.
+\end{proof}
+
+\section{A consequence for functions of optimized scores}
+
+Take a rectangle as in \cite{tangent}, with terminal sites on the two end columns and optionally on either horizontal boundary. Omit the vertical bonds on the end columns. For each assignment of terminal signs, take the maximum score subject to that assignment. Let $g$ be a function of the resulting score vector, valued in a separable real Hilbert space and belonging to Gaussian $H^1$. For a set of edges $U$ write $\cD_U(g)=\sum_{e\in U}\E\|\partial_e g\|^2$ and $\cD=\cD_{\text{all edges}}$.
+
+Take $n\ge1$ distinct cuts at distance at least $H_m+2$ columns from the ends, with the intervals as before, avoiding all rows on prescribed horizontal boundaries. Write $Y_i=C_i\setminus X_i$. Assume that reversing all the bonds of any one full cut reverses $g$. This holds in particular under the gauge conditions in \cite{tangent}. The cuts now need no separation from each other.
+
+\begin{proposition}\label{p:g}
+If $\cD(g)\le Kn$ then, for some absolute $B'$,
+\begin{equation}\label{e:g}
+ \E(\|g\|-1)^2+\frac1n\sum_{i\in I}\cD_{Y_i}(g)
+ \ge \frac{\exp(-B'mL_m)}{1+K}.
+\end{equation}
+\end{proposition}
+\begin{proof}
+Fix $i$ and apply Lemma~\ref{l:local} on its interval. The event $E_i$ involves no bond of $Y_i$. Since the improvement in the lemma changes no terminal, it applies to all terminal assignments simultaneously, uniformly in $Y_i$. On $E_i$ and \eqref{e:box}, $g$ depends on $X_i$ only through $r_i$. In particular its average over $Y_i$ is odd as a function of $r_i$ there, by the simultaneous sign reversal and symmetry of $B_i$.
+
+Fix $0<\delta\le1/\sqrt m$ and write
+\[
+ Q_i=E_i\cap\{\xi_i\in B_i,\ |r_i|\le\delta\}.
+\]
+It has probability at least $v_m\delta$ with $v_m=\exp(-c_5mL_m)$ and $c_5$ large. On $Q_i$, separate $g$ into its average over $Y_i$ and its deviation. The second moment of the deviation on $Q_i$ is bounded by $\cD_{Y_i}(g)$ by Gaussian Poincar\'e, as the event is independent of these inputs. The averaged function has trace zero at $r_i=0$ by oddness, so integrating its derivative on $[-\delta,\delta]$ gives
+\[
+ \E\one_{Q_i}\|g\|^2\le
+ \cD_{Y_i}(g)+c_6\delta^2\cD_{X_i}(g).
+\]
+Here the Gaussian density is bounded above and below on $[-1,1]$. The one-dimensional fundamental theorem applies to almost every section by the Sobolev property, and averaging over $Y_i$ commutes with weak differentiation in $r_i$. Jensen's inequality bounds the squared norm of this derivative by the averaged derivative energy.
+
+Use $1\le2\|g\|^2+2(\|g\|-1)^2$ on $Q_i$ and average over $i$. The $X_i$ are disjoint. The left side of \eqref{e:g} is therefore at least $v_m\delta/2-c_6K\delta^2$. Take $\delta=v_m/(4(1+c_6)(1+K))$ and absorb absolute factors into $B'$.
+\end{proof}
+
+At bounded energy per cut, near constancy of the norm and vanishing mean energy outside a prescribed corridor force its width to diverge. For example, if the left side of \eqref{e:g} is at most $u$, then $mL_m\ge (B')^{-1}\log(1/((1+K)u))$. This estimate does not exclude a width $\eps b$ at length $b$ when $b$ can be arbitrarily large compared with $1/\eps$. Likewise, Corollary~\ref{c:predict} controls prescribed intervals. A path chosen after seeing $A$ can have exponentially many possible itineraries. Neither estimate proves that the degree divided by distance tends to infinity in a square.
+
+\begin{thebibliography}{9}
+\bibitem{strip} EA project. \emph{Thermal and disorder crossover on a Gaussian spin-glass strip}. Research draft, \texttt{EA\_strip\_transfer.tex}.
+\bibitem{tangent} EA project. \emph{A necessary condition for linear Hermite degree in the planar Edwards--Anderson model}. Research draft, \texttt{EA\_tangent\_scores.tex}.
+\end{thebibliography}
+\end{document}

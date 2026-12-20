@@ -1,0 +1,210 @@
+\documentclass[11pt]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,booktabs,microtype}
+\usepackage[a4paper,margin=1.08in]{geometry}
+\usepackage[colorlinks=true,allcolors=blue]{hyperref}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{proposition}[theorem]{Proposition}
+\newcommand{\E}{\mathbb E}
+\newcommand{\PP}{\mathbb P}
+\newcommand{\R}{\mathbb R}
+\newcommand{\Var}{\operatorname{Var}}
+\newcommand{\tr}{\operatorname{tr}}
+\newcommand{\op}{\mathrm{op}}
+\newcommand{\HS}{\mathrm{HS}}
+\newcommand{\one}{\mathbf 1}
+\newcommand{\av}[1]{\langle #1\rangle}
+\newcommand{\dd}{\,\mathrm d}
+\numberwithin{equation}{section}
+\setlength{\emergencystretch}{1em}
+\newcommand{\Cov}{\operatorname{Cov}}
+\newcommand{\Lip}{\operatorname{Lip}}
+\newcommand{\rank}{\operatorname{rank}}
+\title{A bounded projection for samples along a single walk\\
+\large Uniform estimates on products of cycles}
+\author{EA project research notes}
+\date{December 2026}
+\begin{document}
+\maketitle
+
+\begin{abstract}
+On a product of $d$ cycles, a bounded function $X$ can be replaced by a clipped function of an exponentially small fraction of its Fourier coefficients. Along a stationary lazy walk of length at most $d$, the average of the difference has a Gaussian tail at the independent sample scale. This is uniform over the cycle lengths. The proof uses a product of trapezoidal Fourier multipliers with a correction in a small number of coordinates. The clipped functions are admissible in the connected deletion identity for Gaussian spin glasses.
+\end{abstract}
+
+\section{Statements}
+
+Let $V=\prod_{i=1}^d \mathbb Z/L_i\mathbb Z$ with $L_i\ge3$, $n=|V|$. Write $S$ for simple nearest-neighbor walk, $T=(I+S)/2$, and use the normalized scalar product $\av{f,g}=n^{-1}\sum_x f(x)g(x)$ and associated norm $\|\cdot\|_2$. Take $U_0=0$ and $U_1,\dots,U_{m-1}$ a $T$-walk. For a deterministic realization $u$ define the contractions
+\begin{equation*}
+ B_{u,\pm} f(x)=m^{-1}\sum_{j=0}^{m-1} f(x\pm u_j),\qquad
+ B_u=\tfrac12(B_{u,+}+B_{u,-}).
+\end{equation*}
+The symbols $B_U$ and $B_{U,\pm}$ include the random choice of the walk. Repeated sites in these averages retain their multiplicity.
+
+\begin{theorem}\label{t:main}
+For all sufficiently large $d$ there are absolute constants $c,C,\gamma>0$ and a translation- and coordinate-reflection-invariant orthogonal projector $P$ of rank at most $ne^{-\gamma d}$ with the following properties. For each $X:V\to[-1,1]$ there is a function $h_X:V\to[-1,1]$, equivariant under those symmetries and determined by $PX$, such that
+\begin{align}
+ \|h_X-h_Z\|_2&\le e^{\gamma d/10}\|P(X-Z)\|_2,\label{e:lip}\\
+ \|h_X-h_Z\|_\infty&\le e^{-cd}\quad\text{if $X,Z$ differ at at most $e^{cd}$ sites}.\label{e:stability}
+\end{align}
+For $1\le m\le d$, $0<\rho\le2$, and $x$ uniformly distributed on $V$ independently of $U$,
+\begin{equation}\label{e:walk}
+ \PP_{x,U}\big(|B_U(X-h_X)(x)|>\rho\big)\le C e^{-c\rho^2m}.
+\end{equation}
+The same bound holds for $B_{U,+}$ and $B_{U,-}$. For any translation-invariant random $X$ independent of $U$, one may fix $x$ and average over $X,U$ in \eqref{e:walk}.
+
+For pair products $X^{ab}_x=\sigma_x^a\sigma_x^b$ in the Gaussian model of \cite[Theorem 1.1]{mixed}, all its conclusions hold when using coordinates of $B_u h_{X^{ab}}$ for arbitrary fixed $u$, including shifts and convex combinations. More generally one may use any of the translation-invariant linear contractions of that theorem acting on $h_{X^{ab}}$. The permitted scales are unchanged. For a connected deletion of size $k$, terminal subset $A$, $l$ labels with $r$ distinguished labels, and maximum factor Lipschitz constant $M\ge1$, they are
+\begin{equation}\label{e:budget}
+ k\log^2(dr)+|A|\log d=o(d),\qquad
+ \log l+\log M=o(d).
+\end{equation}
+The assertion on deletions assumes the concentration and field hypotheses of that theorem. The remaining assertions are deterministic or concern a walk and require no spin glass input.
+\end{theorem}
+
+Thus two lists consisting of the same displacement sequence and its reflection give an exponentially accurate terminal test at fixed tolerance with only $2m$ visited sites. At any two poles $x,z$, the reflection $w\mapsto x+z-w$ interchanges the two symmetrized averages for every fixed template $u$ when acting on the input. For random $U$ the law of the entire field of these averages inherits all coordinate reflections of the input law.
+
+\section{An exact Fourier cutoff}
+
+Write $\theta_i$ for the principal angle of a frequency on the $i$th cycle. The multiplier of $T$ is
+\begin{equation*}
+ \tau(\theta)=1-\frac{1}{2d}\sum_{i=1}^d(1-\cos\theta_i).
+\end{equation*}
+In particular $0\le T\le I$. Set $\mathcal E(f)=\av{f,(I-T)f}$.
+
+\begin{lemma}\label{l:cut}
+Take $\gamma=1/8$ and $\eta=\gamma/200$. There are a real Fourier projection $P$ and a real Fourier multiplier $K$ with $0\le K\le I$ such that
+\begin{align*}
+ \rank(P)&\le n e^{-\gamma d},&
+ P((Kf)^2)&=(Kf)^2,\\
+ \|Kf\|_\infty&\le e^{\eta d}\|f\|_\infty,&
+ \|(I-K)f\|_2^2&\le C\mathcal E(f).
+\end{align*}
+Both operators commute with translations and individual coordinate reflections.
+\end{lemma}
+\begin{proof}
+Use $B=\pi/12$, a small $b\in(0,B)$ and a small $\delta\in(0,1/16)$. Project onto those modes with at most $2\lfloor\delta d\rfloor$ coordinates outside $[-2B,2B]$. Under uniform frequency the coordinates are independent and
+\begin{equation*}
+ \PP(|\theta_i|\le2B)=(2\lfloor L_i/12\rfloor+1)/L_i\le1/2 .
+\end{equation*}
+Hoeffding gives the claimed rank bound.
+
+On the angle circle set $F_a(\theta)=(1-|\theta|/a)_+$ for $a<\pi$ using principal angles. This function has nonnegative Fourier coefficients summing to one. Indeed it is the normalized circular autocorrelation of an interval of length $a$, and the coefficients are summable by Parseval. The convolution operator with Fourier multiplier $F_a$ sampled on the frequencies of a finite cycle has supremum norm at most one. It is a probability mixture of shifts, reducing the Fourier series indices modulo the length of the cycle.
+
+Let $K_i$ act in coordinate $i$ by the multiplier
+\begin{equation*}
+ \kappa(\theta_i)=\frac{B F_B(\theta_i)-bF_b(\theta_i)}{B-b}.
+\end{equation*}
+This equals one on $[-b,b]$, vanishes off $[-B,B]$ and takes values in $[0,1]$. Its supremum operator norm is at most $L=(B+b)/(B-b)$. Put
+\begin{equation*}
+ K=\sum_{\substack{I\subseteq\{1,\dots,d\}\\ |I|\le\lfloor\delta d\rfloor}}
+       \prod_{i\in I}(I_{\rm op}-K_i)
+       \prod_{i\notin I}K_i,
+\end{equation*}
+where $I_{\rm op}$ denotes the identity operator. Its multiplier equals the probability of at most $\lfloor\delta d\rfloor$ successes in independent Bernoulli trials of probabilities $1-\kappa(\theta_i)$. Thus $0\le K\le I$. Its supremum operator norm is bounded by
+\begin{equation*}
+ L^d (1+L)^{\delta d}\exp\{d[-\delta\log\delta-(1-\delta)\log(1-\delta)]\}.
+\end{equation*}
+First choose $b$ and then $\delta$ small enough that the bound is at most $e^{\eta d}$.
+
+The multiplier vanishes when more than $\lfloor\delta d\rfloor$ angles lie outside $[-B,B]$. Adding two frequencies with nonzero multiplier therefore gives a frequency in the range of $P$, proving the square identity. The multiplier equals one when at most $\lfloor\delta d\rfloor$ angles lie outside $[-b,b]$. Otherwise $1-\tau(\theta)\ge\delta(1-\cos b)/2$. Parseval proves the energy bound. Evenness gives all stated symmetries.
+\end{proof}
+
+\section{The bounded function and its residual}
+
+Define $\chi(a)=[a]_{[-1,1]}$ and $\Psi(a)=\int_0^a\chi(s)\,{\rm d}s$. Set $\lambda=e^{-\gamma d/10}$. On the real range of $P$ let $v_X$ be the unique minimizer of
+\begin{equation*}
+ \av{\Psi(v),1}-\av{X,v}+\frac\lambda2\|v\|_2^2 .
+\end{equation*}
+Existence and uniqueness follow from coercivity and strict convexity. The function $h_X=\chi(v_X)$ is equivariant by uniqueness. The first-order condition is
+\begin{equation}\label{e:first}
+ P(X-h_X)=\lambda v_X .
+\end{equation}
+Taking the scalar product with $v_X$ and using $(X-\chi(v_X))v_X\le1$ pointwise gives $\|P(X-h_X)\|_2\le\sqrt\lambda$. Taking the difference of the conditions for $X,Z$ and testing against $v_X-v_Z$, monotonicity of $\chi$ gives
+\begin{equation}\label{e:ridge}
+ \|h_X-h_Z\|_2\le\|v_X-v_Z\|_2\le\lambda^{-1}\|P(X-Z)\|_2.
+\end{equation}
+This proves \eqref{e:lip}. The same estimate holds in the unnormalized Euclidean norm. Each column of $P$ in that norm has length $(\rank(P)/n)^{1/2}$ by translation invariance. When $X-Z$ is supported on $q$ sites we obtain
+\begin{equation}\label{e:col}
+ \|h_X-h_Z\|_{\ell^2(V)}\le2q\lambda^{-1}e^{-\gamma d/2}.
+\end{equation}
+This proves \eqref{e:stability} for all large $d$, also after any Euclidean contraction.
+
+Write $g=X-h_X$. For all real $f$ the identity in Lemma~\ref{l:cut} gives
+\begin{align*}
+ |\av{g,(Kf)^2}|&\le \sqrt\lambda\,\|Kf\|_\infty\|Kf\|_2
+       \le e^{-(\gamma/20-\eta)d}\|f\|_\infty^2,\\
+ |\av{g,f^2-(Kf)^2}|&\le 4\|f\|_2\|(I-K)f\|_2.
+\end{align*}
+Consequently there are absolute $a,C>0$ such that
+\begin{equation}\label{e:form}
+ |\av{g,f^2}|\le C\|f\|_2\sqrt{\mathcal E(f)}+ e^{-ad}\|f\|_\infty^2 .
+\end{equation}
+The supremum error will be used only for a finite number of tilted walk steps. This is important when $n$ is arbitrarily large compared to $d$.
+
+\section{A finite-time exponential estimate}
+
+Let $G$ be multiplication by $g$. For $|t|\le1$ put $A=e^{tG/2} T e^{tG/2}$. As $\|g\|_\infty\le2$, Taylor expansion in Euclidean operator norm gives
+\begin{equation*}
+ \|Af\|_2^2=\|Tf\|_2^2+
+ t\big(\av{Tf,G Tf}+\av{T^2f,Gf}\big)+O(t^2)\|f\|_2^2 .
+\end{equation*}
+We have $\|Tf\|_2^2\le\|f\|_2^2-\mathcal E(f)$, $\|Tf-f\|_2\le\sqrt{\mathcal E(f)}$ and $\|T^2f-f\|_2\le2\sqrt{\mathcal E(f)}$. Hence the coefficient of $t$ differs from $2\av{g,f^2}$ by at most $8\|f\|_2\sqrt{\mathcal E(f)}$. Applying \eqref{e:form} and absorbing a mixed term into the energy gives
+\begin{equation}\label{e:iter}
+ \|Af\|_2^2\le (1+Ct^2)\|f\|_2^2+2|t|e^{-ad}\|f\|_\infty^2 .
+\end{equation}
+
+For $f_j=A^j e^{tg/2}$ we have $\|f_j\|_\infty\le e^{(2j+1)|t|}$. Taking $|t|\le\min(1,a/12)$ and $0\le j\le m-1\le d-1$, the last term in \eqref{e:iter} is at most $2e^{-ad/2}$. Iteration yields $\|f_{m-1}\|_2^2\le C e^{Cmt^2}$. For the stationary walk $x+U_j$, its exponential moment is
+\begin{equation*}
+ \E_{x,U}\exp\left(t\sum_{j=0}^{m-1}g(x+U_j)\right)
+   =\av{e^{tg/2},f_{m-1}}\le C e^{Cmt^2}.
+\end{equation*}
+Taking $t=\pm c_0\rho$ with a sufficiently small absolute $c_0$ proves the claimed tail for $B_{U,+}$. Symmetry gives it for $B_{U,-}$ and a union bound gives it for $B_U$. Under a translation-invariant random input we obtain the estimate at fixed $x$ by averaging over translations, using equivariance. All bounds on the probability of a bad event remain true with twice the prefactor after conditioning $U$ on any event of probability at least $1/2$.
+
+\section{Admissibility of the marks}
+
+We check the use of the projected mark assumption in \cite{bridge,mixed}. At each pair take at most $d^{10}$ linear contractions of $h_{X^{ab}}$ commuting with translations, and a bounded Lipschitz function of these entries as a function of the translated root. In the repeated case this function is
+\begin{equation*}
+ F_0(\sigma^1,\ldots,\sigma^r)\prod_{i=r+1}^l(1-H(\sigma^1,\sigma^i)),
+ \qquad |F_0|\le1,\qquad 0\le H\le1 ,
+\end{equation*}
+with the indicated factors using these same coordinates. The overall Lipschitz constant in maximum norm is at most $(l+1)M$.
+
+First the vector of marks over all translated roots has a net at any prescribed precision $e^{-c_1d}$ in normalized Euclidean norm, for fixed $c_1>0$, with logarithmic cardinality at most $ne^{-\gamma d+o(d)}$. Indeed use internal nets for the possible $PX^{ab}$ inside the normalized unit ball of the range of $P$, of precision
+\begin{equation*}
+ \tau=\frac{\lambda e^{-c_1d}}{2(l+1)M l^2 d^{10}}.
+\end{equation*}
+By \eqref{e:ridge}, contraction and the bound of the maximum by a sum, the resulting mark precision suffices. One can equivalently take internal representatives of jointly realizable tuples on each product cell, at cost two in precision. The logarithm of the number of cells is at most
+\begin{equation*}
+ l^2\,\rank(P)\log(1+2/\tau)\le ne^{-\gamma d+o(d)}
+\end{equation*}
+by \eqref{e:budget}. Thus the large factor $\lambda^{-1}$ costs only a term of order $d$ in the logarithm per Fourier coordinate. It does not enter the Lipschitz estimate of the local likelihood.
+
+Second, setting $X^{ab}$ equal to one throughout the deletion in every pair costs at most $2k(l+1)M e^{-2\gamma d/5}$ in the mark uniformly, by \eqref{e:col}. These two observations give exactly the net and the replacement estimates used in Sections 2 and 3 of \cite{bridge}, decreasing their small concentration constants if needed. The marks depend only on spin products, so gauge invariance is preserved. Once the plus values are set, the mark depends only on the exterior spins. The conditional polynomial argument, including the repeated factor, then requires only boundedness and the displayed product structure. In particular no linearity in the spin products is used in the interpolation or the extraction of the tree coefficient. The estimates of \cite[Theorem 1.1]{mixed} give both asserted identities with error $e^{-cd}$ under \eqref{e:budget}. This proves Theorem~\ref{t:main}.
+
+\section{Approximation of ordinary local overlaps}
+
+\begin{corollary}\label{c:ordinary}
+For a translation-invariant random $X:V\to[-1,1]$ independent of $U$, set $R=SX$. Uniformly in $x$, for $B=B_U,B_{U,+}$ or $B_{U,-}$,
+\begin{equation*}
+ \E |(Bh_X)(x)-R(x)|^2
+ \le C/m+C\sup_{\operatorname{dist}(x,y)\le m}\E|R(y)-R(x)|^2 ,
+ \qquad m\le d .
+\end{equation*}
+The estimate also holds with $X$ in place of $h_X$. Both bounds remain valid with twice the constant when conditioning $U$ on an event of probability at least $1/2$.
+\end{corollary}
+
+\begin{proof}
+Integrate \eqref{e:walk} to bound the mean square discrepancy between the two versions by $C/m$. For the positive orientation, condition on $X$ and write $V_j=x+U_j$, adding a final walk step. The variables $X(V_{j+1})-(TX)(V_j)$ are bounded martingale differences. Since $X-SX=2(X-TX)$, telescoping the endpoints gives
+\begin{equation*}
+ \sum_{j=0}^{m-1}(X-R)(V_j)
+ =2\left[X(V_0)-X(V_m)+\sum_{j=0}^{m-1}\big(X(V_{j+1})-(TX)(V_j)\big)\right].
+\end{equation*}
+Division by $m$ gives a second moment at most $C/m$. Apply Jensen to the average of $R(V_j)-R(x)$. Reflection and convexity yield the claim for the remaining averages. Condition only after taking the unconditional estimate.
+\end{proof}
+
+\begin{thebibliography}{9}
+\bibitem{bridge} EA project. Long paths as probes of joint overlaps. \texttt{EA\_bridge.tex}.
+\bibitem{mixed} EA project. A simultaneous estimate for all interpolation orders in connected Gaussian deletions. \texttt{EA\_mixed\_grid\_v1.tex}.
+\end{thebibliography}
+\end{document}

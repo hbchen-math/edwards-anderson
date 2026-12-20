@@ -1,0 +1,268 @@
+\documentclass[11pt]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,microtype}
+\usepackage[a4paper,margin=1.08in]{geometry}
+\usepackage[colorlinks=true,allcolors=blue]{hyperref}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newcommand{\E}{\mathbb E}
+\newcommand{\PP}{\mathbb P}
+\newcommand{\R}{\mathbb R}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\cL}{\mathcal L}
+\newcommand{\cI}{\mathcal I}
+\newcommand{\one}{\mathbf 1}
+\newcommand{\dd}{\,\mathrm d}
+\newcommand{\TV}{\mathrm{TV}}
+\numberwithin{equation}{section}
+\setlength{\emergencystretch}{1em}
+\title{Replacing a Gaussian perturbation by vertex signs in the law of the site overlap}
+\author{}
+\date{}
+\begin{document}
+\maketitle
+\vspace{-2em}
+\begin{abstract}
+Given the initial bonds, how much of the conditional distribution of a perturbed ground state can one predict from gauge-invariant observations of the perturbation? We give a quantitative estimate for arbitrary spin products and obtain a comparison of conditional overlap distributions. In a square of side $L$ at correlation deficit $p=o(L^{-20/11})$, one can freeze a single Gaussian perturbation and vary only independent vertex signs. This recovers the distribution of the overlap at its original bounded scale, in expected Wasserstein distance. Two independent sign choices from this same perturbation give the overlap law at deficit $2p-p^2$ after averaging the initial bonds. The results use the threshold-cell estimate of the companion paper on marked degrees. They neither determine the location of the half-overlap point nor control relative error for small fluctuations.
+\end{abstract}
+
+\section{Observation and prediction}
+
+In the free nearest-neighbor cube $V=[L]^d$ with edge set $E$, $d\ge2$ fixed, let $\sigma(H)$ maximize $\sum_{uv\in E}H_{uv}\sigma_u\sigma_v$. Use independent fair global signs in different samples. Let $J,Z$ be independent arrays of independent standard Gaussians and write
+\[
+ K=(1-p)J+\sqrt{\beta}Z,\qquad \beta=p(2-p),\quad 0<p\le1/4,\qquad \tau=\sigma(K).
+\]
+For a deterministic $S\subset E$, reveal the magnitudes of $Z$ on $S$ and all products of signs of $Z$ around cycles in $S$. Write $\cI$ for these observations. Given $J,\cI$, a new sample of the perturbation on $S$ can be obtained from its present value by multiplying $Z_{xy}$ by $\epsilon_x\epsilon_y$ with independent fair vertex signs. Resample the remaining bonds of $Z$ from scratch. Indeed cycle data classify the sign orbits, by first setting signs along a spanning forest. Conditional on the data, each such orbit has its uniform law.
+
+For $A\subset V$ write $f_A(\tau)=\prod_{x\in A}\tau_x$. Define
+\[
+ \Delta_A=\E(f_A(\tau)\mid J,\cI)-\E(f_A(\tau)\mid J),\qquad
+ \gamma=\frac1{4d+2},\qquad \nu=\frac1{2d-1+\gamma}.
+\]
+The constants below depend only on $d$ unless indicated otherwise.
+
+\begin{theorem}\label{t:gain}
+Uniformly in $A,S,L,p$,
+\begin{equation}\label{e:gain}
+ \E\Delta_A^2\le C\left((|S|p^{1+\gamma})^\nu+|A|p^\gamma\right).
+\end{equation}
+In particular, on any fixed set of $m$ sites the expected total variation distance between the spin laws conditioned on $(J,\cI)$ and on $J$ is at most
+\[
+ C\,2^{m/2}\left((|S|p^{1+\gamma})^\nu+m p^\gamma\right)^{1/2}.
+\]
+\end{theorem}
+
+The total variation assertion follows by Parseval on the sign cube and Cauchy--Schwarz, using all subsets of the $m$ sites. It allows $m$ growing logarithmically when both terms inside the parentheses vanish by a power. The estimate for a single product permits much larger sets. For odd $|A|$ or empty $A$, $\Delta_A=0$.
+
+\subsection{The law of the overlap}
+
+Fix a deterministic probability vector $(a_x)$ on $V$. For the conditional measures $\mu=\cL(\tau\mid J,\cI)$ and $\mu_0=\cL(\tau\mid J)$, let $\mu^{w}$ and $\mu_0^{w}$ be their pushforwards by $\tau\mapsto\sum_x w_x\tau_x$. Let $W_1$ be Wasserstein distance with cost $|s-t|$. Put
+\[
+ q=(|S|p^{1+\gamma})^\nu+p^\gamma .
+\]
+
+\begin{theorem}\label{t:law}
+For $q<1$,
+\begin{equation}\label{e:law}
+ \E\sup_{|w_x|\le a_x}W_1(\mu^w,\mu_0^w)
+ \le \frac{C}{1+\log(1/q)} .
+\end{equation}
+The same bound holds, with a constant depending on $k$, for the laws under $\mu^{\otimes k}$ and $\mu_0^{\otimes k}$ of
+\[
+ \sum_x w_x \prod_{i=1}^k \tau_x^i .
+\]
+\end{theorem}
+
+For example take $w_x=|W|^{-1}\one_{\{x\in W\}}\sigma_x(J)$ for a deterministic window $W$. The fair sign in the first sample can also be fixed or conditioned on. More generally one may select a subwindow of a deterministic region of size at least a fixed positive fraction of that region by any rule after the observations. Use $a_x$ uniform on that region and rescale by the inverse fraction. Both conditional laws use the same selected weights.
+
+\begin{corollary}\label{c:orbit}
+Suppose $S=E$ and $L^d p^{1+\gamma}\to0$. For a realized $J,Z$, form
+\[
+ K^i_{xy}=(1-p)J_{xy}+\sqrt{\beta}\epsilon_x^i\epsilon_y^i Z_{xy}
+\]
+with independent families of vertex signs. Given $J,Z,\sigma(J)$, the overlap in any deterministic window between $\sigma(J)$ and $\sigma(K^1)$ has law within $o(1)$ in expected $W_1$ of its usual conditional law given $J,\sigma(J)$ under fresh Gaussian noise.
+
+The unconditional overlap of $\sigma(K^1),\sigma(K^2)$ has law within $o(1)$ in $W_1$ of ordinary overlap at deficit $\beta$. For the expectation of its square the difference is nonnegative and at most $Cq$.
+\end{corollary}
+\begin{proof}
+Given $J,Z$, the two sign experiments have independent laws $\mu$. Apply Theorem~\ref{t:law} with $k=1,2$ and average for the second conclusion. With independent fresh noises, the two disorders are jointly Gaussian of correlation $(1-p)^2=1-\beta$. For the squared overlap, writing $a$ for uniform window weights, the exact difference is
+\[
+ \sum_{x\ne y} a_xa_y \E\Delta_{\{x,y\}}^2 ,
+\]
+by conditional variance. This gives the asserted bound by Theorem~\ref{t:gain}.
+\end{proof}
+
+In $d=2$ the condition of Corollary~\ref{c:orbit} is $p=o(L^{-20/11})$. It holds at $p=c r^{-1.85}$ for any fixed $c>0$ when $L=O(r)$. This checks the regime used for the finite-square measurements in the accompanying experiment. It remains open whether this condition holds at the actual half-level. The comparison is meaningful without convergence of either overlap law. It does not imply that conditioning on the initial disorder is immaterial.
+
+\section{A uniform estimate on concentration of degree}
+
+For a nonempty even set $A$, take the squared normalized Hermite coefficients of $f_A(\sigma(J))$ as a probability measure $\Pi_A$ on bond indices $\alpha$. Write $N=\sum_e\alpha_e$ and $d_e$ for maximum-norm distance of the midpoint of $e$ to the nearest site of $A$.
+
+\begin{lemma}\label{l:remote}
+For $j\ge1$, put $h=\lfloor j^{1/(2d+1)}\rfloor$. Then
+\begin{align}
+ \Pi_A(\alpha_e=j)&\le Cj^{-3/2},\label{e:local}\\
+ \Pi_A(\alpha_e=j,\ N\le Dj)&\le C D^{2d-1}j^{-2-\gamma}
+                  && (D\ge1,\ d_e\ge10h).\label{e:remote}
+\end{align}
+\end{lemma}
+
+\begin{proof}
+We give the modifications to Sections 10--12 of \cite{marked} in detail. In particular the constant in \eqref{e:remote} must be independent of $D$. With the other couplings fixed, the label of the winner changes at most once as $J_e$ varies. The normalized degree-$j$ coefficient is zero or the signed threshold coefficient $2\phi(T)\mathcal H_{j-1}(T)/\sqrt j$ for the standard normal density $\phi$, normalized Hermite polynomial $\mathcal H_{j-1}$ and exchange threshold $T$. Its uniform bound $Cj^{-3/4}$ in \cite[Section 10]{marked} gives \eqref{e:local} by Parseval.
+
+Use the block of $n\le C h^d$ other bonds within midpoint distance $2h$ of $e$ and freeze all remaining coordinates. The labels of the two sector winners are now their $A$-products. Whenever the two labels differ, the cut across the exchange separates two sites of $A$. Otherwise the relative spin is common on $A$ and evenness gives the same label. In particular this plaquette-connected cut exits the block. Indeed the endpoint box of a cut confined to the block would miss $A$ and span no coordinate direction, so its connected complement in $V$ would join all of $A$. Thus every active threshold cell has the same path of at least $h$ steps available as in \cite[Section 12]{marked}. Its choice depends only on the two words. The projected-face multiplicity and line partition used there are unchanged, since fixing the words fixes the new labels as well.
+
+Set $\lambda=\sqrt j$ and let $G_s$ be the centered Gaussian density with covariance $s^2 I$. In the block, multiply the normalized coefficient by $j^{3/4}$ and the square root of the Gaussian density to get a Lebesgue function $u$. By the uniform two-wave approximation in \cite[Section 10]{marked}, $|u|\le C\phi_n^{1/2}$ and, up to an $O(j^{-1/2})$ error in norm, $u$ is a sum of two waves of the form
+\[
+ F(z)=\sum_P c_P\one_P(z) A_P(z)e^{i\lambda a_P\cdot z},\qquad
+ A_P(z)=\phi_n(z)^{1/2}\phi(a_P\cdot z+t_P)^{1/2}.
+\]
+Here $\phi_n$ is the standard Gaussian density, the sum is over disjoint active cells, $|c_P|\le C$, $a_P$ is the slope of the threshold, possibly negated with the intercept for the second wave, and each coordinate has modulus at most one. In particular $|a_P|^2\ge h$.
+
+Use the Gaussian convolution of width $s_0=1/(\lambda\sqrt D)$, in place of $1/\lambda$ in \cite[Section 12]{marked}. We claim
+\begin{equation}\label{e:heat}
+ \|G_{s_0}* F\|_2^2\le C\left(e^{-h/D}
+                +\frac{D^{2d-1}}{\lambda\sqrt h}
+                +\frac{D^{2d-2} n}{\lambda^2}\right).
+\end{equation}
+To see this write $a=a_P$ and let $u_l$ be the signed coordinate unit vectors of $a$ on the first $h$ edges of the path after $e$. Put $v_l=\sum_{i<l}u_i$ and
+\begin{align*}
+ K_l(x,z)&=G_{s_0}(x-z)\exp\left(i\lambda(a\cdot z+v_l\cdot(x-z))\right),\\
+ B_u(w)&=\int_0^1 e^{-(1-s^2)/(2D)} e^{i(1-s)\lambda u\cdot w}\dd s.
+\end{align*}
+Differentiating the integrand times $K_l$ in $s$ gives
+\[
+ K_l=e^{-1/(2D)}K_{l+1}
+      -\frac{i}{\lambda D}u_l\cdot\nabla_z\left(K_l B_{u_l}(x-z)\right).
+\]
+Integration by parts on each cell and iteration yield a last term of norm at most $Ce^{-h/(2D)}$. The interior derivatives cost $C\sqrt n/\lambda$ in norm by disjointness, the derivative bound $C(1+|z|)\phi_n^{1/2}$ and $\sum_{l\ge1}e^{-(l-1)/(2D)}\le CD$.
+
+
+For \eqref{e:heat} group the projected faces by the edge $g$ tested, the breaking sector and the side, as in \cite[Section 12]{marked}, but combine all values of $l$ within this group. For a given active cell its chosen path is simple. Thus $g$ occurs at most once, with $l$ determined by the cell. The same projection multiplicity bound holds, with $l$ now part of the label. Set $r_g$ equal to the midpoint distance from $e$ in maximum norm, so $l\ge r_g$. We check that the squared norm of this group's boundary integral, including $e^{-(l-1)/(2D)}$ but before multiplication by $1/(\lambda D)$, is at most
+\begin{equation}\label{e:group}
+ C e^{-r_g/(2D)}\left(\lambda D/\sqrt h+n\right).
+\end{equation}
+As in that proof use projection perpendicular to the tested coordinate. The surface Jacobian cancels the absolute normal component. Each projected point has at most one contributing face within the group. If the labels are different at the two projected points $y,y'$ in the squared norm, the absolute integral is bounded by
+\[
+ C s_0^{-1}\PP\{L(Y)\ne L(Y+U)\}\le Cn
+\]
+after extracting a common factor at most $C e^{-r_g/D}$ from the two exponential prefactors. Here $L(y)$ denotes the face label, $Y$ is standard normal and $U$ is independent centered normal of covariance $2s_0^2 I$ in the projection space. This is the coordinate-line estimate of \cite[Section 12]{marked} at width $s_0$. It uses a bounded number of changes on every generic line, independent of $A$. Extending the second point to the affine plane specified by the first gives the same error. Replacing the second amplitude by the first costs at most $C s_0^{-1}(1+\sqrt n)\E|U|\le Cn$, by the amplitude bound there.
+
+On a common extended plane let $b$ be the support size of the normal and project onto its tangent space with subscript $\parallel$. Gaussian integration of the phases, as in \cite[Section 12]{marked}, gives the upper bound
+\[
+ C \frac{\lambda\sqrt D}{\sqrt b}
+ \exp\left(-\frac{l-1}{D}-\frac{|w_\parallel|^2}{D}\right),\qquad
+ w=a-v_l-(1-(s+s')/2)u_l ,
+\]
+after discarding a factor $e^{-(s-s')^2/(4D)}\le1$. Here $s,s'$ range over $[0,1]$. We have $|a-w|\le\sqrt l$ and $|a_\parallel|^2\ge h-b$. The exponential is therefore at most $C e^{-l/(2D)}e^{-|a_\parallel|^2/(4D)}$. If $b<h/2$ the last factor is at most $e^{-h/(8D)}\le C\sqrt{D/h}$. If $b\ge h/2$ use $b^{-1/2}\le\sqrt{2/h}$. This proves \eqref{e:group}.
+
+There are at most a fixed number of groups for each $g$. Summing the norms costs a factor $\sum_g e^{-r_g/(4D)}\le C D^d$ by the polynomial size of midpoint balls. Dividing by $\lambda D$ and squaring gives \eqref{e:heat}.
+
+To finish, use the Hermite semigroup at $2\sinh t=1/(Dj)$ in \cite[Section 12]{marked}. The projection to block degree at most $Dj$ costs a factor $e^{Djt}\le e^{1/2}$. The multiplier $e^{nt/2}$ is bounded and the error for the input Gaussian weight is $O(n/(Dj))$ in norm. Thus \eqref{e:heat}, the two-wave approximation, and Parseval in the frozen variables give
+\[
+ \Pi_A(\alpha_e=j,N\le Dj)\le C j^{-3/2}
+ \left(e^{-h/D}+\frac{D^{2d-1}}{\sqrt{jh}}
+             +\frac{D^{2d-2}n}j+\frac{n^2}{D^2j^2}+\frac1j\right).
+\]
+Use $n\le Ch^d$ and $h^{2d+1}\le j$ for the last three terms. Finally $e^{-h/D}\le C(D/h)^{d+1}\le C D^{2d-1}/\sqrt{jh}$ since $\sqrt{jh}\asymp h^{d+1}$ and $d\ge2$. This proves \eqref{e:remote}.
+\end{proof}
+
+\section{From degrees to the conditional laws}
+
+\begin{proof}[Proof of Theorem~\ref{t:gain}]
+For even nonempty $A$ sample $\alpha$ from $\Pi_A$. Keep each of its degree units independently with probability $\beta$, obtaining counts $M_e$. By the Hermite splitting identity in \cite[Section 11]{marked}, $\E\Delta_A^2$ is the probability that the retained counts are nonzero in total, vanish off $S$, and have even incidence at every vertex. This identity uses orthogonality on $(J,Z)$ followed by gauge averaging in $Z$, so it holds for any square-integrable probe of $K$.
+
+For a fixed index put
+\[
+ B=\sum_{e\in S}\min(1,\beta\alpha_e)+\beta\sum_{e\notin S}\alpha_e,\qquad
+ j=\max_{e\in S}\alpha_e .
+\]
+An empty $S$ gives zero gain. On one color class the incidence counts restricted to $S$ are independent, with means $a_v=\beta\sum_{e\in S:e\ni v}\alpha_e$. Their even probabilities are at most $e^{-c\min(1,a_v)}$ since $\beta\le1/2$. Thus the event costs at most $e^{-c_d B}$ conditionally, using degree at most $2d$ and the probability of retaining nothing off $S$.
+
+Put $P=2d-1$ and $m=\lceil B\rceil$. If $\beta j\ge1$ then $N\le m(j+1/\beta)\le 2mj$. At most $C|A|j^{d/(2d+1)}$ bonds have distance below $10h$ of $A$. Use the union bound over maximizing bonds, Lemma~\ref{l:remote} and the weight $e^{-c_d(m-1)}$ to sum $m$. The cost is at most
+\[
+ C\sum_{j\ge1/\beta}(|A|j^{-1-\gamma}+|S|j^{-2-\gamma})
+ \le C(|A|\beta^\gamma+|S|\beta^{1+\gamma}).
+\]
+
+If $\beta j<1$ then $B=\beta N$. A vertex in the chosen color class must have incidence at least two. At each such candidate use the second factorial moment and retain the evenness bound elsewhere. Since $\sum_v a_v^2\le 2d\sum_{e\in S}(\beta\alpha_e)^2$, the conditional cost is bounded by
+\[
+ C e^{-c_d B}\sum_{e\in S}(\beta\alpha_e)^2.
+\]
+For $0<\delta\le1$, terms with $\beta\alpha_e<\delta$ contribute at most $C e^{-c_d B}\delta B\le C\delta$. For the others set $i=\alpha_e$, so $\delta\le\beta i<1$ and $N\le (m/(\beta i))i$. Apply the lemma with $j$ there equal to $i$ and $D=m/(\beta i)$, summing over bonds and then $m\ge1$ as above. Their total cost is at most
+\begin{align*}
+ C\sum_{\delta\le\beta i<1}
+ \left(|A|(\beta i)^2 i^{-1-\gamma}+|S|(\beta i)^{2-P}i^{-2-\gamma}\right)
+ &\le C\left(|A|\beta^\gamma+|S|\beta^{1+\gamma}\delta^{1-P-\gamma}\right).
+\end{align*}
+The last sum uses $P+\gamma>1$ and is valid also for $\delta<\beta$. Choose $\delta=(|S|p^{1+\gamma})^{1/(P+\gamma)}$ when this is at most one, and use the trivial bound otherwise.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{t:law}]
+Consider the assertion for a general fixed $k$. For each integer $m\ge1$ let $R_m$ be the supremum over the weights in the theorem of the absolute difference of the two $m$th moments. Expand the powers and for each list of sites $x_1,\ldots,x_m$ let $A$ be the sites occurring an odd number of times. The difference of the corresponding spin expectations is at most $k|\Delta_A|$ since the $k$ copies are conditionally independent and $|u^k-v^k|\le k|u-v|$ on $[-1,1]$. Thus
+\[
+ \E R_m\le k\sum_{x_1,\ldots,x_m}a_{x_1}\cdots a_{x_m}\E|\Delta_A|
+          \le C k\sqrt{mq}.
+\]
+This bounds the supremum even when the choices use the observations.
+
+For completeness, each $1$-Lipschitz $f$ on $[-1,1]$ with $f(0)=0$ has a polynomial approximation of degree at most $2b$, uniform error $C/b$ and sum of absolute coefficients at most $C\,9^b$. Convolve $f(\cos t)$ on the circle with the normalized kernel $(\sin(bt/2)/\sin(t/2))^4$. The integral of the unnormalized kernel is comparable to $b^3$, using $|t|\le1/b$ for the lower bound and $C\min(b^4,|t|^{-4})$ for the upper bound on $[-\pi,\pi]$. Its normalized first absolute moment is at most $C/b$. The even convolution has cosine coefficients bounded by two and degree at most $2b$. Substitute the Chebyshev polynomials, whose coefficient sums are at most $3^m$ at degree $m$ by the recurrence.
+
+By the dual formula for $W_1$ the required expectation is at most
+\[
+ C/b+C\,9^b\sum_{m=1}^{2b}\E R_m
+ \le C/b+C k\,9^b b^{3/2}\sqrt q.
+\]
+Taking $b$ a sufficiently small fixed multiple of $\log(1/q)$ rounded up proves the claim, enlarging the constant for bounded logarithm.
+\end{proof}
+
+\section{Doubling the noise across a random cut}\label{s:cut}
+
+There is a direct formulation using a single pair of Gaussian disorders. Write $u$ for the deficit between these two disorders and fix a set $S$ of bonds. Given independent fair vertex signs $\epsilon$, give the bonds in $S$ deficits
+\[
+ u_{xy}=u(1-\epsilon_x\epsilon_y)\in\{0,2u\}.
+\]
+Give every other bond deficit $u$. The Gaussian pairs are independent across bonds conditional on the signs. For an even site set $A$ let $C_A^\epsilon(u)$ be the expected product of the two $A$-products at this choice of deficits, with the signs fixed. Write $C_A(u)$ for its homogeneous counterpart. A deterministic probability mixture of these curves with $|A|\le k$ will be denoted by $F^\epsilon,F$. For example $k=2$ suffices for the off-diagonal squared site response in any fixed window.
+
+\begin{theorem}\label{t:cut}
+For $0<u\le b\le 1/4$, with $\gamma,\nu$ from Section 1,
+\begin{align}
+ 0\le\E_\epsilon F^\epsilon(u)-F(u)&\le C((|S|u^{1+\gamma})^\nu+k u^\gamma),\label{e:cutgain}\\
+ \operatorname{Var}_\epsilon F^\epsilon(u)&\le C\sqrt u,\label{e:cutvar}\\
+ \E_\epsilon\sup_{0\le u\le b}|F^\epsilon(u)-F(u)|
+ &\le C\left((|S|b^{1+\gamma})^\nu+kb^\gamma+b^{1/6}\right).\label{e:cutcurve}
+\end{align}
+The upper bounds can be truncated at one. In particular for full squares, fixed $k$ and $b=o(L^{-20/11})$ the entire response curves on this interval agree up to $o(1)$ in probability over a single random cut.
+\end{theorem}
+
+\begin{proof}
+For fixed $A$, let $\Pi_A$ be as before, including the point mass on zero when $A$ is empty. By the Gaussian product formula,
+\[
+ C_A^\epsilon(u)=\E_{\Pi_A}
+ (1-u)^{\sum_{e\notin S}\alpha_e}
+ \prod_{e=xy\in S}(1-u+u\epsilon_x\epsilon_y)^{\alpha_e}.
+\]
+Thin $\alpha$ at rate $u$ as in the proof of Theorem~\ref{t:gain}. The Walsh coefficient of this function of $\epsilon$ at $B\subset V$ is the probability of no retained units off $S$ and odd incidence set exactly $B$. All coefficients are nonnegative and sum to at most one. The constant coefficient includes $C_A(u)$ from no retained units anywhere. Its excess is exactly $\E\Delta_A^2$ evaluated at $p=1-\sqrt{1-u}$ by the thinning identity. This proves \eqref{e:cutgain} since $p\le u$.
+
+For $B\ne\varnothing$, choose $v\in B$. The coefficient is bounded by
+\[
+ \sum_{e\ni v}\sum_{j\ge1}\min(1,uj)\Pi_A(\alpha_e=j)\le C\sqrt u
+\]
+by \eqref{e:local}. Both the maximum and the sum bounds persist for the mixture. Parseval gives \eqref{e:cutvar} with no restriction on $S$ or $k$.
+
+The functions $F^\epsilon$ are continuous nonincreasing on $[0,b]$ by the product formula. Choose at most $2+1/s$ points including the endpoints so the mean function $\E_\epsilon F^\epsilon$ changes by at most $s$ between consecutive points. The expected maximal deviation from the mean on the grid is at most $C u_*^{1/4}/\sqrt s$ for $0<s\le1$, with $u_*=b$, by summing variances before taking a square root. Monotonicity increases this by at most $s$ off the grid. Take $s=b^{1/6}$ and add \eqref{e:cutgain}.
+\end{proof}
+
+For the off-diagonal response define $u_a$ by $F(u_a)=a$, and $u_a^\epsilon$ by first passage below or at $a$, with value $+\infty$ if none occurs. The off-diagonal $F$ decreases strictly by gauge symmetry, which excludes degree zero for every distinct pair. On the event that the supremum error in \eqref{e:cutcurve} is at most $\eta$, whenever $0<a-\eta<a+\eta<1$ and $u_{a-\eta}\le b$,
+\[
+ u_{a+\eta}\le u_a^\epsilon\le u_{a-\eta}.
+\]
+This does not give a relative threshold error without further control of the slope. In contrast the variance estimate \eqref{e:cutvar} alone always gives concentration about the random-cut mean as $u\downarrow0$, even when the comparison with homogeneous noise is inconclusive.
+
+
+\begin{thebibliography}{1}
+\bibitem{marked} \emph{The marginal Hermite degrees of a ground-state spin product}.
+Companion research note, \texttt{EA\_marked\_degrees.pdf}, Sections 10--12, 17 December 2026.
+\end{thebibliography}
+\end{document}

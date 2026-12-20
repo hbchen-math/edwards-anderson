@@ -1,0 +1,225 @@
+\documentclass[11pt]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,booktabs,microtype}
+\usepackage[a4paper,margin=1.08in]{geometry}
+\usepackage[colorlinks=true,allcolors=blue]{hyperref}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{proposition}[theorem]{Proposition}
+\newcommand{\E}{\mathbb E}
+\newcommand{\PP}{\mathbb P}
+\newcommand{\R}{\mathbb R}
+\newcommand{\Var}{\operatorname{Var}}
+\newcommand{\tr}{\operatorname{tr}}
+\newcommand{\op}{\mathrm{op}}
+\newcommand{\HS}{\mathrm{HS}}
+\newcommand{\one}{\mathbf 1}
+\newcommand{\av}[1]{\langle #1\rangle}
+\newcommand{\dd}{\,\mathrm d}
+\numberwithin{equation}{section}
+\setlength{\emergencystretch}{1em}
+\newcommand{\Cov}{\operatorname{Cov}}
+\newcommand{\pn}[1]{\|#1\|_{2,n}}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\cD}{\mathcal D}
+\newcommand{\cA}{\mathcal A}
+\title{Zero-field link chaos at a vanishing resampling rate\\
+\large Projection on bond variables and the geometry of two local arrays}
+\author{EA project research draft}
+\date{December 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+We give a proposed proof that a vanishing density of independently resampled bonds destroys the mean link overlap when the density dominates a normalized spectral rank. We assume the zero-field local cascade and spatial synchronization from the companion papers. The estimate uses only the absolute values in the cascade. Its main ingredients are an orthogonal projection on the newly sampled bonds and an average of the incident link products. The latter average yields two Gram arrays, each with the origin in its closed convex hull. Vanishing conditional mixed differences then force every conditional cross entry to vanish.
+\end{abstract}
+
+\section{Statement}
+
+Let $W_{ij}$, $1\le i<j\le n$, be independent centered bonds of variances $C_{ij}$, extending both arrays symmetrically with zero diagonal. Assume
+\[
+ d_i=\sum_j C_{ij},\qquad
+ \frac1n\sum_i|d_i-1|\to0,\qquad
+ \frac1n\sum_{i<j}\E W_{ij}^2\one_{\{|W_{ij}|>\delta\}}\to0
+ \qquad(\delta>0).
+\]
+Use the zero-field Ising exponent $\beta\sum_{i<j}W_{ij}\sigma_i\sigma_j$, $\beta>0$ fixed, and thermal brackets at fixed disorder. Define
+\[
+ S_{ij}=\frac{C_{ij}}{\max(1,d_i,d_j)},\quad
+ \Delta=\frac{\tr S^2}{n},\quad e_n=1-\frac1n\one^\top S\one,\quad
+ \pn x^2=\frac1n\sum_i x_i^2 .
+\]
+Then $S\one\le\one$ and $\sum_{ij}(C_{ij}-S_{ij})\le2\sum_i(d_i-1)_+=o(n)$. Thus $e_n\to0$. Also $\Delta\to0$, since $S_{ij}\le1$ and at $C_{ij}>2\delta^2$ at least half the variance comes from $|W_{ij}|>\delta$.
+
+For ordinary independent replicas at the same disorder let
+\[
+ X_i^{ab}=\sigma_i^a\sigma_i^b,\qquad
+ R^{ab}=SX^{ab},\qquad
+ \eta_n=\frac1n\sum_{ij}S_{ij}\E(R_i^{12}-R_j^{12})^2 .
+\]
+Our input is that $\eta_n\to0$ and, at an independent uniform site $I$, the array $(|R_I^{ab}|)$ converges on all finite restrictions to the scalar Ruelle cascade of the zero-field SK Parisi measure $\mu$ of covariance $\beta^2q^2/2$. These are supplied by the proposed local results \cite{signed,lind}. We also use $0\in\operatorname{supp}\mu$, included in the scalar support statement used in \cite{signed}. This covers $\mu=\delta_0$.
+
+Choose $\rho_n>0$ tending to zero sufficiently slowly that $(\eta_n+e_n)/\rho_n\to0$. Let
+\begin{equation}\label{e:P}
+ P=\one_{[1-\rho_n,1]}(S),\qquad
+ r_n=\frac{\operatorname{rank}P}{n}\le \frac{\Delta}{(1-\rho_n)^2}
+\end{equation}
+for large $n$. Let the base disorder $\cD$ consist of independent bonds $W^0_e$ of the stated laws, with $e$ an unordered pair. Conditional on $\cD$, form system $A$ by replacing each bond independently with probability $p_n$ by a fresh independent draw from its original law. Let $\E_A$ denote expectation over this resampling conditional on $\cD$, and $\av{\cdot}_A$ thermal expectation at fixed resampled bonds.
+
+\begin{theorem}\label{t:link}
+Under the stated inputs, if $p_n\to0$ and $r_n=o(p_n)$ then
+\begin{equation}\label{e:link}
+ \frac1n\sum_{ij}S_{ij}
+ \E\left[\left(\E_A\av{\sigma_i\sigma_j}_A\right)^2\right]\longrightarrow0 .
+\end{equation}
+The conclusion holds with $C$ in place of $S$ as weights, or with the normalized rows of $C$, taking zero on empty rows. Equivalently the expected link overlap of two thermal samples in systems related by independent bond replacement at probability $s_n=1-(1-p_n)^2$ tends to zero.
+\end{theorem}
+
+Thus $\Delta=o(p_n)$ suffices. For nearest-neighbor tori of dimension $d\to\infty$, side $L\ge3$, with variances $1/(2d)$ on the edges, the rank estimate in \cite[Section~1]{moving} applies verbatim, giving $r_n\le e^{-cd}$ eventually with some absolute $c>0$, $r_n=n^{-1+o(1)}$ for bounded $L$, and $d^{-1}\log r_n\to-\infty$ if $L\to\infty$. Only the Fourier eigenvalues and $\rho_n\to0$ enter that estimate.
+
+\begin{corollary}\label{c:max}
+Let $(W_e,W'_e)$ be independent pairs over edges, both coordinates having the prescribed law $\pi_e$. Suppose on every edge the conditional expectation operator from the second coordinate to the first has norm at most $1-s_n$ on centered $L^2$, where $0<s_n\le1$ and $r_n=o(s_n)$. Then
+\[
+ \frac1n\sum_{ij} S_{ij}
+ \left|\E\left[\av{\sigma_i\sigma_j}_{W}\av{\sigma_i\sigma_j}_{W'}\right]\right|\to0.
+\]
+This includes edge-dependent replacement probabilities at least $s_n$.
+\end{corollary}
+\begin{proof}
+Decompose $m=\av{\sigma_i\sigma_j}$ orthogonally as $\sum_F m_F$ over subsets of edges, with each term centered in every coordinate of $F$ and constant in the rest. The conditional expectation operator on the whole product preserves each such subspace. Its norm there is at most $(1-s_n)^{|F|}$, by applying each coordinate operator in turn, integrating over the remaining coordinates. Hence
+\[
+ |\E m(W)m(W')|\le\sum_F(1-s_n)^{|F|}\E m_F^2 .
+\]
+The right hand side is exactly the expectation for replacement at rate $s_n$, and increases on reducing that rate to $\min(s_n,\sqrt{r_n})$. Here $r_n\to0$ and $r_n\ge1/n$ eventually by the Rayleigh quotient of the constant vector. Apply Theorem~\ref{t:link} to the reduced rate.
+\end{proof}
+
+\section{A bond covariance estimate}
+
+Write $\omega_e(\sigma)=\sigma_i\sigma_j$ at $e=\{i,j\}$, and $S_e=S_{ij}$, $C_e=C_{ij}$. Let $\Cov_A$ mean thermal covariance, and put $p=p_n$. We need exact control of a weighted sum over all pairs of edges. The following construction uses the single-bond change of measure in \cite[Section~3]{moving}. We include the proof since it does not use the nonzero-field spin estimate of that paper.
+
+\begin{lemma}\label{l:bond}
+There exist uniformly bounded random variables $c_e$ determined by the base and the system $A$ disorder such that
+\begin{align}
+ &\frac1n\sum_e S_e\E|c_e-1|^2\to0,\label{e:c}\\
+ &L_{ef}=\E_A\big[c_f\Cov_A(\omega_e,\omega_f)\big],
+ \qquad \sum_f S_f |L_{ef}|^2\le \frac{1}{\beta^2 p}
+ \quad\text{for every }e\text{ almost surely}.\label{e:L}
+\end{align}
+\end{lemma}
+\begin{proof}
+Choose $b=b_n\to0$ slowly enough that
+$\sum_f\E W_f^2\one_{\{|W_f|>b\}}=o(n)$.
+Write $\pi_f$ for the bond law, $\alpha_f=\pi_f([-b,b])$ and $\bar x_f$ for its conditional mean on this interval, chosen zero if $\alpha_f=0$. Put
+\[
+ g_f(x)=(x-\bar x_f)\one_{\{|x|\le b\}},\qquad
+ v_f=\int g_f^2\,\dd\pi_f\le C_f.
+\]
+In system $A$ write $W^A_f=(1-B_f)W^0_f+B_f U_f$ for independent replacement indicators $B_f$ of parameter $p$ and fresh draws $U_f\sim\pi_f$. Conditional on $\cD$, the variables $B_f g_f(U_f)$ are orthogonal and centered with squared norms $pv_f$. For
+\[
+ D_{ef}=p^{-1}\E_A[B_f g_f(U_f)\av{\omega_e}_A]
+\]
+Bessel's inequality gives $\sum_{f:v_f>0}D_{ef}^2/v_f\le1/p$.
+
+Call $f$ active if $C_f>0$ and $|W^0_f|\le b$. For active $f$ with $|x|=|W^A_f|\le b$ put $q=\av{\omega_f}_A$ and
+\begin{equation}\label{e:coef}
+ c_f=\frac{1}{\beta C_f(1-p+p\alpha_f)}
+  \int g_f(s)\frac{\tanh(\beta(s-x))}{1+q\tanh(\beta(s-x))}\,\pi_f(\dd s).
+\end{equation}
+Set $c_f=0$ otherwise. At fixed other bonds, changing just $x$ to $s$ changes the thermal mean of $\omega_e$ by
+\[
+ \Cov_A(\omega_e,\omega_f)
+ \frac{\tanh(\beta(s-x))}{1+q\tanh(\beta(s-x))}.
+\]
+Integrating this change against $g_f(s)\pi_f(\dd s)$ gives a result independent of $x$ since $\int g_f\dd\pi_f=0$. On active edges the probability of $|x|\le b$ conditionally on the base and other bonds is $1-p+p\alpha_f$. Therefore, for $C_f>0$,
+\[
+ L_{ef}=\frac{\one_{\{f\ {\rm active}\}}}{\beta C_f}D_{ef}.
+\]
+Here the fresh-$s$ average of the thermal mean times $g_f(s)$, averaged also in the other bonds of $A$, is exactly $D_{ef}$ by conditioning on $B_f=1$. Since $S_f v_f\le C_f^2$, the bound \eqref{e:L} follows.
+
+For $|x|,|s|\le b$ the derivative in $s$ of the fraction in \eqref{e:coef} is $\beta+O_\beta(b)$ uniformly in $|q|\le1$. Subtracting the value at $\bar x_f$ in the integral shows
+\[
+ c_f=\frac{v_f}{C_f}(1+O_\beta(b+p))
+\]
+on the active retained event. In particular $c_f$ is uniformly bounded for large $n$. The missing variance $C_f-v_f$ is at most twice the omitted second moment. For $\alpha_f\ge1/2$ this follows by centering and Cauchy--Schwarz to bound $\alpha_f\bar x_f^2$, while for $\alpha_f<1/2$ the retained second moment is at most the omitted one. Moreover $C_f\pi_f(|x|>b)$ is at most the omitted second moment, since the conditional second moment above a threshold is at least the full second moment. Both $W_f^0,W_f^A$ have marginal law $\pi_f$. Using $S_f\le C_f$ and $\sum C_f=O(n)$ now proves \eqref{e:c}.
+\end{proof}
+
+\section{Averaged link products}
+
+Conditional on the base, construct a second independent resampling $B$ with the same parameters. Draw thermal samples in each system with independent continuation given both disorders. Use $\sigma^\alpha$ for labels of $A$, $\tau^b$ for labels of $B$, and write $\xi^a$ for either kind of sample when working with a single combined array. Define for all labels
+\[
+ X^{ab}=\xi^a\xi^b,\qquad R^{ab}=SX^{ab},\qquad
+ U^{ab}=S(X^{ab}R^{ab})
+\]
+with coordinatewise products. At each site $i$ the combined matrix $U_i$ is positive semidefinite, since
+\[
+ U_i^{ab}=\sum_{j,k}S_{ij}S_{jk}\,
+             \omega_{\{j,k\}}(\xi^a)\omega_{\{j,k\}}(\xi^b).
+\]
+Its diagonal is $(S^2\one)_i$, tending to one at the uniform site. Within either system,
+\begin{equation}\label{e:within}
+ \E\pn{U^{ab}-(R^{ab})^2}^2
+ \le\frac1n\sum_{ij} S_{ij}\E(R_j^{ab}-R_i^{ab})^2\longrightarrow0
+\end{equation}
+by Cauchy--Schwarz applied to $S(X^{ab}R^{ab})-R^{ab}SX^{ab}$, and spatial synchronization. For the diagonal the same bound tends to zero by the mean row deficit. We shall condition only on the two within-system absolute overlap arrays. For every bounded Lipschitz function of finitely many entries of these two arrays evaluated at each site, with resulting vector $F$,
+\begin{equation}\label{e:mark}
+ \E\pn{F-PF}^2\le\frac{\E F^\top(I-S)F}{n\rho_n}
+ \le C_F\frac{\eta_n+e_n}{\rho_n}\to0.
+\end{equation}
+Indeed expand the quadratic form into half the weighted sum of squared edge differences and a row deficit term. The absolute value function is one-Lipschitz.
+
+\begin{lemma}\label{l:mixed}
+For any two distinct labels $\alpha,\alpha'$ of $A$ and any two distinct labels $b,b'$ of $B$,
+\[
+ \E\pn{P(U^{\alpha b}-U^{\alpha' b}-U^{\alpha b'}+U^{\alpha' b'})}^2\to0 .
+\]
+\end{lemma}
+\begin{proof}
+Use the incidence matrix $V_{ie}=\sqrt{S_e}\one_{\{i\in e\}}$. Since $VV^\top=\operatorname{diag}(S\one)+S$, $\|V\|_{\op}\le\sqrt2$. Put
+\[
+ h_e=\sqrt{S_e}
+  \big(\omega_e(\sigma^\alpha)-\omega_e(\sigma^{\alpha'})\big)
+  \big(\omega_e(\tau^b)-\omega_e(\tau^{b'})\big),
+ \qquad \widetilde h_e=c_e^A c_e^B h_e,
+\]
+using the coefficients from Lemma~\ref{l:bond} in each system separately. The mixed difference in the claim before applying $P$ equals $SVh$. We have $|h|^2\le 8n$ since $\sum_e S_e\le n/2$, and $\E|\widetilde h-h|^2=o(n)$ by \eqref{e:c} and boundedness. Set $M=V^\top S P S V$. It has norm at most two and rank at most $n r_n$. Conditional independence of the systems given $\cD$ gives
+\[
+ \E[h_e\widetilde h_f\mid\cD]=4\sqrt{S_eS_f}\,L_{ef}^2 .
+\]
+Indeed in either system the product of the two thermal differences has expectation twice the covariance at fixed disorder, and the coefficient $c_f$ is spin independent. Consequently
+\begin{align*}
+ \frac1n\E|PSVh|^2
+ &=\frac1n\E h^\top M\widetilde h+o(1)
+ =\frac4n\sum_{ef} M_{ef}\sqrt{S_e S_f}\,\E L_{ef}^2+o(1)\\
+ &\le\frac4n(\tr M^2)^{1/2}
+       \left(\sum_{ef} S_e S_f\E L_{ef}^4\right)^{1/2}+o(1)
+ \le C_\beta\sqrt{r_n/p}+o(1)\longrightarrow0 .
+\end{align*}
+The last inequality uses $\tr M^2\le4nr_n$, uniform boundedness of $L_{ef}$, \eqref{e:L}, and $\sum_e S_e\le n/2$. This argument permits signed entries of the spectral projection.
+\end{proof}
+
+\section{Zero in both convex hulls}
+
+\begin{proof}[Proof of Theorem~\ref{t:link}]
+At a uniform independent site $I$ take any joint subsequential limit of the two within-system absolute arrays and the full array $U_I$. The entries are bounded by one. Let $\cA$ be the sigma field of the two limiting absolute arrays, and denote the conditional mean matrix of the limiting $U_I$ given $\cA$ by $G$. This is positive semidefinite almost surely by conditioning all finitely supported rational quadratic forms. Its two diagonal blocks are the squares of the respective absolute arrays, including the diagonal one, by \eqref{e:within}. For cross entries one has almost surely
+\begin{equation}\label{e:cross}
+ G_{\alpha b}-G_{\alpha' b}-G_{\alpha b'}+G_{\alpha' b'}=0 .
+\end{equation}
+Indeed testing by a function as in \eqref{e:mark} gives the normalized pairing of the vector $F$ with the mixed difference. The projection error tends to zero by \eqref{e:mark} and boundedness, and the pairing with $PF$ tends to zero by Lemma~\ref{l:mixed}. Approximation by these tests proves the conditional identity. Take all countably many identities simultaneously.
+
+For each block and each fixed $0<q<1$, almost surely infinitely many equivalence classes of the relation $|R^{ab}|>q$ occur in the limit. In fact, condition on the old overlaps of that block alone. With $k$ labels occupying $l$ classes, the Ghirlanda--Guerra rule gives the probability of joining a particular class of size $j$ as $(j-1+\mu((q,1]))/k$. The classes are disjoint by ultrametricity, so the probability of a new one is $l\mu([0,q])/k$. It is at least a fixed positive constant divided by $k$, since $0$ belongs to the support. The probability of no new class after any fixed label is therefore zero. Apply this at countably many thresholds tending to zero in both marginal arrays.
+
+Realize $G$ by two sequences of unit vectors $v_\alpha,w_b$ in one Hilbert space. In either block a mean of $k$ vectors from distinct classes at threshold $q$ has squared norm at most $1/k+q^2$. Hence both closed convex hulls contain zero. Equation~\eqref{e:cross} reads
+\[
+ \langle v_\alpha-v_{\alpha'},w_b-w_{b'}\rangle=0 .
+\]
+Take convex combinations in $\alpha'$ and $b'$ tending to zero. This gives $\langle v_\alpha,w_b\rangle=0$ for all $\alpha,b$. In particular the unconditional expected mixed entry of $U_I$ tends to zero, since all limit laws have this property.
+
+Finally $n^{-1}\sum_i U_i^{\alpha b}$ differs from $n^{-1}(X^{\alpha b})^\top S X^{\alpha b}$ by at most $e_n$, by symmetry and the row deficits. Conditional independence given the base identifies the expectation of this last expression with the left side of \eqref{e:link}. The profile replacements cost $o(1)$ by the bounded products and the mean row error. For the equivalent formulation, on each edge the two independently resampled systems use a common draw with probability $(1-p)^2$ and independent draws otherwise. This proves all assertions.
+\end{proof}
+
+\begin{thebibliography}{9}
+\bibitem{signed} EA project. \emph{The signed local overlap array at zero field}. Research draft \texttt{EA\_zero\_RPC.tex}.
+\bibitem{lind} EA project. \emph{Zero-field universality of the signed cascade}. Research draft \texttt{EA\_signed\_Lindeberg.tex}.
+\bibitem{moving} EA project. \emph{Chaos under a vanishing density of resampled bonds}. Research draft \texttt{EA\_moving\_chaos.tex}.
+\end{thebibliography}
+\end{document}

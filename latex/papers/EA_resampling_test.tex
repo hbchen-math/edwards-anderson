@@ -1,0 +1,163 @@
+\documentclass[11pt]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,booktabs,microtype}
+\usepackage[a4paper,margin=1.08in]{geometry}
+\usepackage[colorlinks=true,allcolors=blue]{hyperref}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{proposition}[theorem]{Proposition}
+\newcommand{\E}{\mathbb E}
+\newcommand{\PP}{\mathbb P}
+\newcommand{\R}{\mathbb R}
+\newcommand{\Var}{\operatorname{Var}}
+\newcommand{\tr}{\operatorname{tr}}
+\newcommand{\op}{\mathrm{op}}
+\newcommand{\HS}{\mathrm{HS}}
+\newcommand{\one}{\mathbf 1}
+\newcommand{\av}[1]{\langle #1\rangle}
+\newcommand{\dd}{\,\mathrm d}
+\numberwithin{equation}{section}
+\setlength{\emergencystretch}{1em}
+\newcommand{\Cov}{\operatorname{Cov}}
+
+\newcommand{\T}{\mathsf T}
+\newcommand{\Lo}{\mathsf L}
+\newcommand{\Hi}{\mathsf H}
+\newcommand{\Df}{\mathsf D}
+\newcommand{\Er}{\mathsf E}
+\title{A joint test for a hierarchy with moving levels\\
+\large A negative prediction error from breaking a tie}
+\author{EA project research notes}
+\date{December 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+A hierarchy obtained by resampling adjacent levels satisfies the marked predictions at every single time. We compute an exact signed discrepancy for a joint test of two times. It is an integral over pairs that were distinct and subsequently became tied. The discrepancy is bounded away from zero in units of the time difference to the power $5/2$ at short times. This separates this example and its spatial version from the joint polynomial predictions for the projected field of the Gaussian spin model.
+\end{abstract}
+
+\section{Statement}
+
+Use the stationary uniform hierarchy process of \cite[Theorem 1.1]{res}, with
+\[
+ X_t=Q_{12}(t),\qquad Y_t=Q_{13}(t),\qquad Z_t=Q_{23}(t).
+\]
+The entries are reflected Brownian motions of variance rate two on $[0,1]$. Let $P_t$ be their scalar transition operator. The proof uses the adjacent-level resampling construction of that process, including its stationary finite-grid approximations. Write $f$ for a polynomial on $[0,1]$ with $f'(0)=f'(1)=0$, and put $u_t=P_t f$. Set $H_t=f(X_t)f(Y_t)$ and
+\begin{equation}\label{e:delta}
+ D(h)=2\E H_0 H_h-\E f(X_0)^2 f(X_h)^2
+                 -\big(\E f(X_0)f(X_h)\big)^2 .
+\end{equation}
+The joint Ghirlanda--Guerra identity tested with both old mark and new test equal to $(x,y)\mapsto f(x)f(y)$ at times $0,h$ would give $D(h)=0$.
+\begin{theorem}\label{t:main}
+For $h>0$ the discrepancy is
+\begin{equation}\label{e:identity}
+ D(h)=-2\int_0^h\E\left[(f(X_0)-f(Y_0))^2
+              \one_{\{X_t=Y_t\}} u'_{h-t}(X_t)^2\right]\dd t .
+\end{equation}
+For $f(x)=x^2(1-x)^2$ there are numerical constants $c,h_0>0$ such that
+\begin{equation}\label{e:power}
+ D(h)\le -c h^{5/2},\qquad 0<h\le h_0 .
+\end{equation}
+\end{theorem}
+
+\section{Product calculation}
+
+We recall the properties of the process used below. Under the stationary law at a single time, the pair $(X_t,Y_t)$ is the half mixture of two independent uniform entries and two identical uniform entries. Conditional on the entire $X$ history the law of $Y_t$ is half uniform and half the point mass at $X_t$. In particular
+\begin{equation}\label{e:tie}
+ \PP\{X_t=Y_t\mid (X_s)_s\}=1/2 .
+\end{equation}
+
+The following relation is specific to the generator of the adjacent-level construction.
+\begin{lemma}\label{l:product}
+For all $h>0$,
+\begin{equation}\label{e:duhamel}
+ \E H_0 H_h
+ =\E H_0 u_h(X_0)u_h(Y_0)
+  +2\int_0^h\E H_0\one_{\{X_t=Y_t\}}u'_{h-t}(X_t)^2\dd t .
+\end{equation}
+\end{lemma}
+\begin{proof}
+Use the midpoint grid of $M$ levels of \cite[Sections 2 and 3]{res}, with rate $2M^2$ per adjacent pair of levels. Write $L_M$ for the generator on three labels. On one coordinate it is the second difference with mesh $1/M$, reflected at the endpoints by repeating the boundary value outward. This follows from consistency under restriction, even conditionally on the entire current tree. The conditional scalar law from either level of a ringing pair is uniform on that pair.
+
+At time $t$ apply the product rule to $g(X_t)g(Y_t)$ with $g=u_{h-t}$. The single-coordinate generator terms cancel the time derivative up to a uniform $o(1)$. Indeed the even periodic extension of $f$ is $C^2$ by the two endpoint conditions. Heat evolution on the circle preserves a common modulus of continuity of the second derivatives, uniformly down to time zero. Symmetric second differences therefore approximate $g''$ uniformly, and $\partial_t u_{h-t}=-u''_{h-t}$.
+
+The extra generator term is the conditional rate sum of the products of the two increments of $g$. It vanishes for levels more than one step apart. For distinct neighboring levels its absolute value is bounded by $C_f$, and the stationary probability of this case is $O(1/M)$ by the one-time prediction. On $X_t=Y_t$ it can be replaced in averaged absolute error $O_f(1/M)$ by the rate sum of the squared increment of $g(X_t)$. Indeed a discrepancy requires a transition from equality to unequal neighbors. The stationary rate of these transitions equals the reverse rate by reversibility. The latter is at most $C M^2$ times the probability of unequal neighbors, while each product costs at most $C_f/M^2$. The scalar squared-increment rate converges uniformly to $2g'(X_t)^2$ by the same smoothness, including the endpoints.
+Multiply by the bounded initial value $H_0$ and integrate the finite-chain expectation identity from $0$ to $h$. Pass to the process limit of \cite{res}. One may first take rational $h$, using finite-dimensional convergence at all intermediate times by the uniform scalar second moment bound $\E|X_s-X_t|^2\le 2|s-t|$ from the folded walk. The same bound and continuous paths also remove any restriction on $h$. The equality indicator under the integral is allowed since
+\[
+ \PP\{0<|X_t-Y_t|\le\eta\}\le C(\eta+1/M)
+\]
+by the grid one-time prediction, with the corresponding bound $C\eta$ in the limit. Approximate the indicator by a continuous cutoff, then send $\eta$ to zero. Bounded convergence now proves \eqref{e:duhamel}.
+\end{proof}
+
+\begin{proof}[Proof of \eqref{e:identity}]
+The first term on the right of \eqref{e:duhamel} equals
+\[
+ \tfrac12\big(\E f(X_0)u_h(X_0)\big)^2
+   +\tfrac12\E f(X_0)^2u_h(X_0)^2
+\]
+by the one-time law. For the scalar process,
+\[
+ \E f(X_0)^2 f(X_h)^2
+ =\E f(X_0)^2u_h(X_0)^2
+   +2\int_0^h \E f(X_0)^2 u_{h-t}'(X_t)^2\dd t ,
+\]
+by differentiating $P_t(u_{h-t}^2)$ in $t$. Inserting both formulas into \eqref{e:delta}, use \eqref{e:tie} to place the same equality indicator in the last integral at cost of a factor two. Symmetry between $X$ and $Y$ on that event completes the square and gives \eqref{e:identity}.
+\end{proof}
+\section{A lower bound for the tie term}
+
+\begin{proof}[Proof of \eqref{e:power}]
+Take $f(x)=x^2(1-x)^2$. Fix closed intervals $I\subset\operatorname{int} J\subset J\subset(0,1/2)$ with $I$ of positive length. Both $f'$ and $u'_v$ are bounded below by a positive constant on $J$ for all sufficiently small $v\ge0$ by continuity in $C^1$.
+
+Let $A_t$ be the event that $X_t$ is strictly the largest of $X_t,Y_t,Z_t$. By ultrametricity this is the event $Y_t<X_t$. Thus the conditional probability of $A_t$ given the entire $X$ history is $X_t/2$. It follows that
+\begin{equation}\label{e:switch}
+ \PP\{X_0\in I,\ \one_{A_t}\ne\one_{A_0}\}
+ \ge \tfrac12\E \one_{\{X_0\in I\}}|X_t-X_0|\ge c_I\sqrt t
+\end{equation}
+for all small $t>0$. For the last bound use an increment of the underlying unfolded Brownian motion between $\sqrt t$ and $2\sqrt t$.
+
+The cost of any of the three increments exceeding a fixed small constant $\eta>0$ in absolute value is at most $6e^{-\eta^2/(4t)}$. On the remaining event in \eqref{e:switch}, all three values at both times are in $J$, for $\eta$ small enough in terms of $I,J$. Indeed at the time of a strict lead the two lower values agree, and the gap is at most $2\eta$ since at the other time the lead fails.
+The equality pattern in the triple determines the strict leader or the absence of one. Hence at least one pair changes from a tie to distinct values or conversely. By exchangeability and time reversal, the probability of
+\[
+ X_0\ne Y_0,\quad X_t=Y_t,\quad X_0,Y_0,X_t,Y_t\in J
+\]
+is at least $c'_I\sqrt t$. The one-time law gives $\PP\{0<|X_0-Y_0|\le b\sqrt t\}\le b\sqrt t$. Choose $b>0$ small enough to retain half the lower bound. Then $|f(X_0)-f(Y_0)|\ge c b\sqrt t$ on the remaining event. The integrand in \eqref{e:identity} is at least $c' t^{3/2}$ for $0<t<h$ sufficiently small. Integrating proves \eqref{e:power}.
+\end{proof}
+
+\section{The spatial example}
+
+For an independent random time offset $H\ge0$ we must account for the centering term. Write $c(h)=\E f(X_0)f(X_h)$. If the times are randomized independently of the process with absolute difference $H$, stationarity and reversibility give the discrepancy
+\[
+ \E D(H)+\Var(c(H)).
+\]
+The variance term can dominate the conditional discrepancy. Indeed
+\begin{equation}\label{e:small}
+ |D(h)|\le C h^{5/2}(1+|\log h|)^{3/2}
+ \qquad (0<h<1/2).
+\end{equation}
+In \eqref{e:identity} restrict to increments of $X,Y$ up to $\sqrt{20t|\log t|}$. The discarded part costs $O(t^5)$ in the integrand by the scalar Gaussian tails. On equality at $t$, the initial gap is at most $2\sqrt{20t|\log t|}$ on this restriction. Its square is $O(t|\log t|)$, and the event with nonzero initial gap has probability $O(\sqrt{t|\log t|})$ by the one-time law. Boundedness of $u_v'$ proves \eqref{e:small}. Also
+\[
+ c(h)=c(0)-h\int_0^1 f'(x)^2\dd x+o(h)
+\]
+by the Neumann heat equation and integration by parts.
+
+Take now the spatial example of \cite[Theorem 5.1]{res} at two adjacent sites differing on one axis of length $L$. By its cosine formula,
+\[
+ H=a_d|\sin\theta|,\qquad
+ a_d=\frac{L}{\pi d^2}\sin(\pi/L),\qquad
+ \theta\ \text{uniform on }[0,2\pi].
+\]
+Here $a_d$ is bounded above and below in units of $d^{-2}$ uniformly in $L\ge3$. Consequently for the displayed nonconstant polynomial $f$ the discrepancy is
+\[
+ a_d^2\left(\int_0^1 f'(x)^2\dd x\right)^2
+       \Var(|\sin\theta|)+o(a_d^2),
+\]
+strictly positive and of order $d^{-4}$.
+
+By contrast, in \cite[Theorem 1.1]{poly} the same test on an active edge, with the bounded old mark $f(X_0)f(X_h)$ in the notation of \eqref{e:delta}, has discrepancy at most $O(d^{-B})$ for any preassigned $B>4$. Indeed its total degree as a two-variable polynomial is eight. Normalize the old mark and the polynomial by fixed constants as needed. Here the two spatial observations in the polynomial identity are those of the projected field. This excludes the indicated example at the accuracy of the new polynomial identities. It does not prove that every process obeying those identities has negligible global variation.
+
+\begin{thebibliography}{9}
+\raggedright
+\bibitem{res} EA project. \texttt{EA\_resampled\_cascade.tex}.
+\bibitem{poly} EA project. \texttt{EA\_polynomial\_marks.tex}.
+\end{thebibliography}
+\end{document}

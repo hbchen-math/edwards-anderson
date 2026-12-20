@@ -1,0 +1,140 @@
+\documentclass[11pt]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,booktabs,microtype}
+\usepackage[a4paper,margin=1.08in]{geometry}
+\usepackage[colorlinks=true,allcolors=blue]{hyperref}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{proposition}[theorem]{Proposition}
+\newcommand{\E}{\mathbb E}
+\newcommand{\PP}{\mathbb P}
+\newcommand{\R}{\mathbb R}
+\newcommand{\Var}{\operatorname{Var}}
+\newcommand{\tr}{\operatorname{tr}}
+\newcommand{\op}{\mathrm{op}}
+\newcommand{\HS}{\mathrm{HS}}
+\newcommand{\one}{\mathbf 1}
+\newcommand{\av}[1]{\langle #1\rangle}
+\newcommand{\dd}{\,\mathrm d}
+\numberwithin{equation}{section}
+\setlength{\emergencystretch}{1em}
+\newcommand{\Cov}{\operatorname{Cov}}
+
+\newcommand{\cR}{\mathcal R}
+\newcommand{\nn}[1]{\|#1\|_{2,n}}
+\title{A two-point criterion for the global cascade\\
+\large Independence and coincidence of spatial overlap arrays}
+\author{EA project research draft}
+\date{17 December 2026}
+\begin{document}
+\maketitle
+
+\begin{abstract}
+For two sites drawn by any coupling of the uniform distribution with itself, the covariance of their neighborhood overlaps has nonnegative lower limit. If it tends to zero the two entire arrays become independent. If it tends to the Parisi variance they coincide in the limit. Applied to independent uniform sites, this gives criteria for spatial self-averaging and for the global SK overlap array in terms of a single susceptibility. The proof uses the marked Ghirlanda--Guerra identities and empirical intersection counts of clusters at two overlap levels.
+\end{abstract}
+
+\section{Two sites}
+
+Use the hypotheses and notation of \cite[Theorem 1.1]{univ}. Thus the independent centered bonds have variances $C_{ij}$, zero diagonal, mean absolute row-sum defect tending to zero and
+$n^{-1}\sum_{i<j}\E W_{ij}^2\one_{|W_{ij}|>\epsilon}\to0$ for each $\epsilon>0$. The exponent is
+$\beta\sum_{i<j}W_{ij}\sigma_i\sigma_j+\sum_i H_i\sigma_i$
+with independent $H_i\sim N(h,v)$ independent of the bonds, $\beta>0$, $h^2+v>0$. Use the trimmed matrix $S_{ij}=C_{ij}/\max(1,\sum_k C_{ik},\sum_k C_{jk})$ and $R^{ab}=S X^{ab}$, $X_i^{ab}=\sigma_i^a\sigma_i^b$ for independent thermal replicas. Write $\mu$ for the SK Parisi minimizer, $b$ for its mean, $V$ for its variance and $\cR_\mu$ for its Ruelle cascade overlap array. All variances below include thermal and disorder randomness unless otherwise indicated.
+
+
+Take sites $I,J$ drawn independently of the spin glass, each uniform with arbitrary joint law. For any subsequential limit $(A,B)$ of $(R_I,R_J)$, both marginal arrays have law $\cR_\mu$. Write $A_{ab},B_{ab}$ for entries.
+
+\begin{theorem}\label{th:pair}
+For bounded nondecreasing $f,g$,
+\begin{equation}\label{e:pos}
+ \Cov(f(A_{12}),g(B_{12}))\ge0 .
+\end{equation}
+In particular $0\le \Cov(A_{12},B_{12})\le V$. Equality at the upper endpoint holds precisely when $A=B$ almost surely. Equality at zero holds precisely when $A$ and $B$ are independent as entire arrays.
+\end{theorem}
+
+\begin{proof}
+For any bounded measurable test $F$ of the first $k$ replicas of both arrays, the marked identity is
+\begin{equation}\label{e:GG}
+ k\E F f(A_{1,k+1})=\E F\int f\,\dd\mu+
+ \sum_{a=2}^k \E F f(A_{1a})
+\end{equation}
+and likewise with $A,B$ exchanged. Indeed first take continuous tests. When $J=\pi(I)$ for a permutation $\pi$, the marks $F(R_i^{[k]},R_{\pi(i)}^{[k]})$ have subexponential covering numbers at fixed normalized radius by the same property of each factor (truncate singular values of $S$ using $\tr S^2=o(n)$). Changing the root spins at $i$ affects the second array by at most $2 S_{\pi(i),i}$ per entry, vanishing on average by Cauchy--Schwarz, and leaves the first unchanged. Uniform continuity thus suffices for the marked identity in \cite[Section 5]{univ} and \cite[Section 3]{rpc}. Its error tends to zero uniformly over permutations since any sequence is permitted. Every coupling is a convex combination of these by the doubly stochastic matrix theorem. The scalar factor in the product term converges to the same constant in site-averaged absolute error by \cite[Theorem 1.1]{univ}. Passage to a subsequence and bounded measurable extension give \eqref{e:GG}.
+
+
+Take $f(x)=\one_{x\ge s}$, $g(x)=\one_{x\ge t}$ for $s,t\in[0,1]$. Let $a_0=\E f(A_{12})$, $b_0=\E g(B_{12})$, and $M_j$ denote the expectation of the product of the two indicators sharing $j$ replica indices. The joint law is invariant under simultaneous permutations. From \eqref{e:GG} at $k=2,3$,
+\[
+ M_1=(M_2+a_0 b_0)/2,\quad
+ M_0=(2M_1+a_0 b_0)/3,\quad
+ M_2-2M_1+M_0=(M_2-a_0 b_0)/3 .
+\]
+By ultrametricity each threshold defines a partition of $N$ replica labels. For the first and second partitions let $p_u,q_v$ be empirical block frequencies and $r_{uv}$ the empirical frequencies of their intersections. Then
+\[
+ \lim_{N\to\infty}\E\sum_{u,v}(r_{uv}-p_u q_v)^2
+ =M_2-2M_1+M_0.
+\]
+Indeed the three terms count a pair, a triple and a quadruple, with coinciding indices contributing $O(1/N)$. This proves \eqref{e:pos} by positive superposition, including either endpoint convention by monotone limits. The upper equality follows from $\E(A_{12}-B_{12})^2=2(V-\Cov(A_{12},B_{12}))$ and exchangeability.
+
+Suppose $\Cov(A_{12},B_{12})=0$. Integration over $s,t$ and nonnegativity show $M_2=a_0b_0$ at every pair of continuity thresholds in $(0,1)$. We show that one can permute the replica indices of the two arrays separately without changing their joint law.
+
+
+Fix finite lists of continuity thresholds in the two arrays, with largest thresholds $s,t$. Omit thresholds producing singleton partitions almost surely. At level $s$ we then have $a_0>0$, and the expected total empirical mass of blocks of size at most $\delta N$ tends to zero as $N\to\infty$ and then $\delta\downarrow0$. Indeed for $k<N$ the probability that the first label is alone among the first $k+1$ labels is $\prod_{j=1}^k(1-a_0/j)$ by \eqref{e:GG}. Given the block sizes, a uniform label in a block of size at most $\delta N$ avoids all matches among $k$ other uniform distinct labels with probability at least $1-k\delta N/(N-1)$. First choose $k$ large and then $\delta$ small. The same holds for the second partition. There are at most $1/\delta^2$ pairs of remaining blocks. The squared discrepancy bound above and Cauchy--Schwarz now give
+$\E\sum_{uv}|r_{uv}-p_uq_v|\to0$.
+
+Draw any fixed number of independent uniform replica labels from $[N]$. The chance of a repetition tends to zero. Conditionally on the partitions, the paired block labels in these draws have product sampling law from $r$. Replacing $r$ by $p\otimes q$ costs vanishing expected total variation. Each coarser partition is determined by the corresponding finest block labels and the fixed nested partitions. Thus in the limit the joint threshold arrays are invariant under separate permutations. Continuity thresholds determine the arrays, giving the general claim.
+
+Finally take a bounded nonnegative weight depending only on the first $r$ replicas of $B$. Under this weight the $A$ array satisfies its ordinary Ghirlanda--Guerra identities for all $k$. Indeed, for $k<r$ apply \eqref{e:GG} at $r$ to this weight times a test of the first $k$ entries of the replica list of $A$. The $r-k$ extra terms are identical to the left-hand expectation without its factor $r$, by separate permutation symmetry. Cancel them. This includes $k=1$, so the marginal remains $\mu$ under any such normalized weight of positive mean.
+
+The array remains ultrametric, so its full law is unchanged. Indeed the conditional marginals of a new column determine its joint distribution because a set of lower thresholds either contradicts ultrametricity with the old array or reduces to the strongest threshold. This proves independence by arbitrary bounded weights. The converse is immediate.
+\end{proof}
+
+\section{Global criteria}
+
+Write $Q_{ab}=n^{-1}\sum_i X_i^{ab}$, $W_n=\Var(Q_{12})$, and
+\[
+ K_{ij}=\av{\sigma_i\sigma_j}-\av{\sigma_i}\av{\sigma_j},\qquad
+ T_n=n^{-2}\sum_{ij}\E K_{ij}^2 .
+\]
+The connected spin-glass susceptibility per site is $n T_n$ with this convention. Define the random probability measure $\Lambda_n=n^{-1}\sum_i\delta_{R_i}$ on infinite arrays, with product topology.
+\begin{theorem}
+Under the above assumptions $W_n=3T_n+o(1)$, $\Var(\av{Q_{12}})=T_n+o(1)$ and $\limsup W_n\le V$. The following are equivalent.
+\begin{enumerate}
+\item $T_n\to V/3$.
+\item The global array $Q$ converges in law to $\cR_\mu$.
+\item The two arrays at independently chosen uniform sites converge jointly to two copies of the same realization of $\cR_\mu$.
+\item $\Lambda_n$ converges in law to the random point mass $\delta_{\cR_\mu}$.
+\end{enumerate}
+The following are also equivalent.
+\begin{enumerate}
+\item $T_n\to0$.
+\item $Q_{12}\to b$ in mean square.
+\item The arrays at independently chosen uniform sites converge jointly to independent realizations of $\cR_\mu$.
+\item $\Lambda_n$ converges in probability to the deterministic distribution of $\cR_\mu$.
+\end{enumerate}
+\end{theorem}
+
+
+\begin{proof}
+Take independent uniform sites in Theorem~\ref{th:pair}. The spatial mean of each $R^{ab}$ differs deterministically from $Q_{ab}$ by at most the mean row deficit. Thus on a jointly converging subsequence $W_n\to\Cov(A_{12},B_{12})$. Apply the calculation for $M_j$ with both functions the identity on $[0,1]$. Expanding the square gives $T_n\to M_2-2M_1+M_0$, and $\Var(\av{Q_{12}})\to M_0-b^2$, both equal to $(M_2-b^2)/3$. This proves the variance statements and both equivalences with the two-site criteria. In the coincidence case the global average differs from the overlap at a uniform site in mean square by a quantity tending to zero by Jensen's inequality. Conversely convergence of the global array to the cascade implies convergence of its variance. For the statements on $\Lambda_n$, use compactness. In any subsequential limit $\Lambda$, the two-site law is $\E(\Lambda\otimes\Lambda)$. Diagonal support forces a point mass almost surely, with the correct marginal. A product law forces $\Var(\int f\,\dd\Lambda)=0$ on a countable determining class. Both implications reverse.
+\end{proof}
+
+For stochastic $S$ with a uniform spectral gap at eigenvalue one, the first set of conditions holds by the edge estimate and the Poincar\'e inequality. The examples of \cite{range} give all limiting values in $[0,V]$ for $W_n$ even on simple regular graphs of diverging vertex connectivity. The upper bound here needs no condition on the negative spectrum.
+
+\section{On a homogeneous torus}
+For identically distributed bonds after standardization on the nearest-neighbor torus $(\mathbb Z/L\mathbb Z)^d$, $L\ge3$, with variance $1/(2d)$ before standardization, assume the Lindeberg condition as $d\to\infty$. Put
+\[
+ c_n(x)=\Cov(R_0^{12},R_x^{12}),\qquad N=L^d.
+\]
+
+
+By translation invariance the coupling $J=I+x$ tests any deterministic displacement, so
+\[
+ \min_x c_n(x)\ge-o(1),\qquad
+ W_N=\frac1N\sum_x c_n(x).
+\]
+Here $n=N$. For any sequence of displacements $x_n$, $c_n(x_n)\to0$ is equivalent to asymptotic independence of the two local arrays, and $c_n(x_n)\to V$ to their coincidence. In the first global regime all displacements, even those of maximal distance, have coincidence. Indeed by translation invariance the squared distance in $L^2$ between the local overlap and $Q_{12}$ is independent of the site and tends to zero. In the second regime the average of $|c_n(x)|$ tends to zero, so all but a vanishing fraction of displacements have joint laws approaching the product law, in any fixed weak metric. This follows by compactness and the sequential criterion above. These criteria leave open which behaviors arise on general sequences of growing tori when $V>0$.
+\begin{thebibliography}{9}
+\bibitem{univ} EA project. The local overlap array under a Lindeberg condition. \texttt{EA\_universal\_RPC.tex}.
+\bibitem{rpc} EA project. The local overlap array at identical disorder. \texttt{EA\_local\_RPC.tex}.
+\bibitem{range} EA project. How much can the global overlap vary at fixed degree and SK pressure? \texttt{EA\_global\_variance.tex}.
+\end{thebibliography}
+\end{document}

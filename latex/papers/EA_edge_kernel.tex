@@ -1,0 +1,297 @@
+\documentclass[11pt]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,microtype}
+\usepackage[a4paper,margin=1in]{geometry}
+\usepackage[colorlinks=true,allcolors=blue]{hyperref}
+\newcommand{\E}{\mathbb E}
+\newcommand{\R}{\mathbb R}
+\newcommand{\PP}{\mathbb P}
+\newcommand{\tr}{\operatorname{tr}}
+\newcommand{\Var}{\operatorname{Var}}
+\newcommand{\Cov}{\operatorname{Cov}}
+\newcommand{\av}[1]{\langle #1\rangle}
+\newcommand{\dd}{\,\mathrm d}
+\newcommand{\pn}[1]{\|#1\|_{2,n}}
+\newcommand{\bn}[1]{\|#1\|_{1,n}}
+\newcommand{\one}{\mathbf 1}
+\newcommand{\op}{\mathrm{op}}
+\newcommand{\cP}{\mathcal P}
+\newcommand{\cA}{\mathcal A}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\numberwithin{equation}{section}
+\setlength{\emergencystretch}{1em}
+\title{The susceptibility on an edge at identical disorder\\
+\large A field-dependent kernel and local replica identities}
+\author{EA project research draft}
+\date{17 December 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+On a high-degree spin glass in a nonzero field, assume that the pressure at the parameter of interest converges to the SK Parisi value. We compute the bond-disorder average of the squared connected spin correlation conditional on all the site fields. The limit in edge-weighted mean absolute error is one third of a covariance over the Parisi measure. This includes the deterministic nonzero field. The proof differentiates a comparison bound in arbitrary bounded relative changes of the bond variances. Gaussian projections of the bonds then give conditional Ghirlanda--Guerra identities for spatial averages, with no separate site randomness needed.
+\end{abstract}
+
+\section{Results}
+
+Let $S=S_n$ be symmetric, entrywise nonnegative with zero diagonal. Assume
+\[
+ S\one\le\one,\qquad n^{-1}\one^\top S\one\to1,\qquad
+ \Delta=n^{-1}\tr S^2\to0.
+\]
+The exponent of the Gibbs law is
+\[
+ H(\sigma)=\beta\sum_{i<j}\sqrt{S_{ij}}J_{ij}\sigma_i\sigma_j+
+ \sum_i H_i\sigma_i,\qquad H_i=h+\sqrt v\,g_i,\qquad B=\beta^2>0.
+\]
+All the $J_{ij},g_i$ are independent standard normals. Write $H$ also for the field vector, $\E_J$ for expectation over the bonds alone and $\E$ for expectation over all disorder and any thermal samples present. Let
+\[
+ m_i=\av{\sigma_i},\qquad m_{ij}=\av{\sigma_i\sigma_j},\qquad C_{ij}=m_{ij}-m_i m_j.
+\]
+Use independent replicas at the same disorder, $X_i^{ab}=\sigma_i^a\sigma_i^b$ for $a\ne b$.
+
+Let $\mu$ be the SK Parisi minimizer at these parameters, $\alpha(t)=\mu([0,t])$, and
+\[
+ \partial_t\Phi=-\tfrac B2\big(\Phi_{xx}+\alpha\Phi_x^2\big),
+ \qquad \Phi(1,x)=\log(2\cosh x).
+\]
+Throughout assume
+\begin{equation}\label{e:hyp}
+ h^2+v>0,\qquad
+ \frac1n\E\log Z\longrightarrow
+ \cP=\E\Phi(0,H_1)-\frac B2\int_0^1 t\alpha(t)\dd t.
+\end{equation}
+The only pressure equality assumed is at this one parameter. No interval condition on $\operatorname{supp}\mu$ is required in the implication.
+
+For the solution started at $Y_0=x$ of
+\[
+ \dd Y_t=B\alpha(t)\Phi_x(t,Y_t)\dd t+\beta\dd W_t
+\]
+with a standard Brownian motion $W$, define
+\begin{align*}
+ d_t(x)&=\E_x\Phi_x(t,Y_t)^2,\qquad
+ b(x)=\int d_t(x)\,\mu(\dd t),\\
+ K(x,y)&=\int d_t(x)d_t(y)\,\mu(\dd t)-b(x)b(y).
+\end{align*}
+In particular $b(x)=1-\Phi_{xx}(0,x)$. The identity follows by integrating the mean drift $-B\alpha(t)\E_x\Phi_{xx}(t,Y_t)^2$ of the second derivative and using $\partial_t d_t(x)=B\E_x\Phi_{xx}(t,Y_t)^2$. As usual $a=\min\operatorname{supp}\mu>0$ and $\E d_t(H_1)=t$ on the support. The latter equality is the scalar first-order condition, obtained by moving mass of the minimizer in the variation of the Parisi functional, as recalled in \cite[Section~7]{press}. We write $b_i=b(H_i)$, $K_{ij}=K(H_i,H_j)$.
+
+Say that $A\sim_S A'$ if
+\[
+ \frac1n\E\sum_{i,j}S_{ij}|A_{ij}-A'_{ij}|\longrightarrow0.
+\]
+This tests convergence against every bounded array of weights observable from the fields when the two arrays depend only on the fields.
+
+\begin{theorem}\label{t:main}
+Under \eqref{e:hyp} one has $n^{-1}\sum_i\E|\E_J m_i^2-b_i|\to0$ and
+\begin{align}
+ \E_J m_{ij}^2&\sim_S b_i b_j+K_{ij},\label{e:edge}\\
+ \E_J(m_{ij}m_i m_j)&\sim_S b_i b_j+K_{ij}/2,\label{e:three}\\
+ \E_J(m_i^2m_j^2)&\sim_S b_i b_j+K_{ij}/3,\label{e:four}\\
+ \E_J C_{ij}^2&\sim_S K_{ij}/3.\label{e:chi}
+\end{align}
+Consequently, for $T\sim\mu$,
+\begin{equation}\label{e:average}
+ \lim_n\frac1n\sum_{i,j}S_{ij}\E C_{ij}^2=\frac13\Var(T).
+\end{equation}
+For a nonsingleton $\mu$, $K(x,y)>0$ at every pair of finite fields.
+\end{theorem}
+Indeed the averaged conclusion uses independence of the fields at the two distinct endpoints and $\E d_t(H_1)=t$. Strict positivity follows since $d_t(x)$ is strictly increasing by the martingale derivative formula and $\Phi_{xx}>0$. The variance in \eqref{e:average} concerns a sample from the Parisi measure. No convergence of the distribution of the global overlap to this measure is presumed.
+
+We will prove a second result. Let $P=P(H)$ be any nonnegative matrix with row and column sums at most one and $n^{-1}\E\tr(P^\top P)\to0$. It is enough to take square matrices. Write $\|z\|_{r,n}^r=n^{-1}\sum_i|z_i|^r$. Let $\mathcal G_l$ contain exactly the field vector and the first $l$ full spin configurations.
+
+\begin{theorem}\label{t:gg}
+For each fixed $l\ge1$,
+\begin{equation}\label{e:gg}
+ \E\bn{\E[P X^{1,l+1}\mid\mathcal G_l]
+  -\frac1l P\bigg(b+\sum_{a=2}^l X^{1a}\bigg)}\longrightarrow0.
+\end{equation}
+Here $b$ denotes the vector of the $b_i$. Arbitrary field-dependent matrices as above may be used along the sequence.
+\end{theorem}
+
+\section{An upper comparison near the original variance profile}
+
+This section derives a uniform expansion of the heterogeneous upper bound from \cite{hetero}. The freedom to make a separate choice at each bond after seeing all fields is important. Conditional on $H$, write $p_H(S',s)$ for the expected pressure per site with bond profile $S'$ and additional independent centered Gaussian fields of variances $s_i\ge0$. Denote normalized site averages by an overline. Norms of site paths use the average of the integrals on $[0,1]$. Write
+\[
+ (f,g)=\int_0^1 f(u)g(u)\dd u,\qquad
+ [f,g]=\frac1n\sum_i(f_i,g_i).
+\]
+Products of paths in an argument are pointwise. With $q$ the quantile function of $\mu$, take
+\[
+ A=Bq,\qquad d_i(u)=d_{q(u)}(H_i),\qquad
+ R_{ij}=(d_i,d_j).
+\]
+
+\begin{lemma}\label{l:upper}
+For any symmetric $T=T(H)$ with $|T_{ij}|\le S_{ij}$, any $|x|\le1/2$ and $0\le s_i\le 1$, one has
+\begin{align}
+ p_H(S+xT,s)
+ &\le \cP+\frac{Bx}{4n}\sum_{ij}T_{ij}(1-R_{ij})
+   +\frac1{2n}\sum_i s_i(1-b_i)\notag\\
+ &\hspace{1.7cm}{}+C\big(x^2+\overline{s^2}\big)+e_n(H).\label{e:upper}
+\end{align}
+Here $e_n\ge0$ is common to all choices with $\E e_n\to0$. The constant depends only on the fixed scalar parameters.
+\end{lemma}
+
+\begin{proof}
+Use the scalar function $\Psi_z$ of \cite[Section~1]{hetero}. On a step path it is half the terminal variance minus the iterated logarithmic Gaussian average of $\log(2\cosh)$ at starting field $z$. Its continuous extension uses the $L^1$ path norm. We need the support inequality
+\[
+ \Psi_{H_i}(U)\ge \Psi_{H_i}(A)
+              +(d_i\sqrt A,\sqrt U-\sqrt A)
+\]
+on nonnegative bounded nondecreasing paths. On steps this is the square-root convexity and derivative identity of \cite[Section~2]{hetero}. For clarity, the conditional slope at quantile $u$ equals $\E_{H_i}\Phi_x(q(u),Y_{q(u)})^2$ since on each time interval of constant $\alpha$ the conditional transition is a Gaussian displacement tilted by the exponential of $\alpha$ times the terminal scalar value on that interval. At $\alpha=0$ the transition is ordinary Brownian evolution. The identity extends by approximating $q$ by bounded monotone steps converging almost everywhere. Their distribution functions converge in $L^1$, giving uniform convergence of the scalar slopes by the stability estimate for the Parisi equation used in \cite[Section~7]{press}. Coupling the diffusions by one Brownian motion then gives convergence at each continuity point of $q$ by Gronwall, using $|\Phi_{xx}|\le1$. This proves the inequality by dominated convergence. The normalization is
+\[
+ \Psi_z(A)=B/2-\Phi(0,z),\qquad
+ B/4-\E\Psi_{H_1}(A)+B(q,q)/4=\cP .
+\]
+The first formula includes the final interval after $\sup\operatorname{supp}\mu$, where $\alpha=1$.
+
+Here we keep the endpoint infimum in the proof of \cite{hetero} instead of requiring an exact fixed point. Set $S'=S+xT$. Write $w=1/(k+1)$ and $I_j=[jw,(j+1)w)$, $1\le j\le k$. Use the averaged paths $\lambda_{ij}=w^{-1}\int_{I_j} d_i\sqrt A$, and the inner product $[\cdot,\cdot]_w$ with integration replaced by $w\sum_{j=1}^k$. In Sections~3--4 of \cite{hetero}, take $c_i=\Psi_{H_i}(A)-(d_i,A)$ in the comparison function. Its initial estimate uses just the support inequality proved above, and the contact argument uses only the form of the infimum. The fixed-point relation there first enters the endpoint estimate, which we replace here. Thus before that estimate one obtains
+\begin{align}
+ p_H(S',s)&\le B\bar s'/4+\bar s/2-\bar c
+ -\inf_z\left\{\tfrac12[s,z]_w+\tfrac12[\lambda^2/z,1]_w+
+       \tfrac B4[z,S'z]_w\right\}
+ +C(w+\sqrt\Delta/w^2),\label{e:inf}
+\end{align}
+where $\bar s'=n^{-1}\one^\top S'\one$, $\bar s=n^{-1}\sum_i s_i$, and $z$ has positive nondecreasing rows. Indeed use the time-one test with all cumulative variances equal to $s_i$. The field $H_i$ now has zero variance as an input to that proof. For the row norm use $S'/2$ and $2B$ in the comparison to keep the row sums at most one. This leaves all displayed main terms unchanged.
+
+Take $D_{ij}=\inf_{I_j}d_i$ and $A_j=\inf_{I_j} A$, using versions with $A\ge Ba$. We have $\lambda_{ij}\ge D_{ij}\sqrt{A_j}$. Replacing by this lower bound, consider the infimum at a fixed $j$, suppressing $j$ from $D$ and writing $L_i=s_i+B(S'D)_i$. Compare any $z_i=D_i e^{r_i}$ to $D$. The scalar $D_i$ is positive because $q\ge a>0$ and the diffusion at these times has nonzero variance and a positive transition density. By $e^r\ge1+r$ in the terms involving $s$ and $S'$, the change of the objective is bounded below by
+\[
+ \frac1{2n}\sum_i D_i\big\{A_j(e^{-r_i}-1)+L_i r_i\big\}
+ \ \ge\ -\frac1{2n}\sum_i D_i\big\{A_j-L_i+L_i\log(L_i/A_j)\big\}.
+\]
+At $L_i=0$ the product with its logarithm means zero. Since $A_j\ge Ba$, the braces on the right are at most $(L_i-A_j)^2/(Ba)$ by $\log t\le t-1$. Each monotone path in $[0,1]$ loses at most $w$ in integral on replacing it by these infima and omitting the first interval. The corresponding bound for $A$ is $Bw$. Using the row and column sums for products, and boundedness for squares, \eqref{e:inf} gives
+\begin{align*}
+ p_H(S',s)\le{}& B\bar s'/4+\bar s/2-\overline{\Psi_{H_i}(A)}
+   +\tfrac12[d,A]-\tfrac12[d,s]-\tfrac B4[d,S'd]\\
+ &\quad+C\|s+B S'd-A\|^2+C(w+\sqrt\Delta/w^2).
+\end{align*}
+Choose $w\to0$ with $\sqrt\Delta/w^2\to0$. The rows $d_i$ are independent with mean $q$, so
+\[
+ \E\|Sd-q\|^2\le \Delta+\overline{(1-S\one)^2}=o(1).
+\]
+In particular $[d,Sd]\to(q,q)$ in $L^1$, using independence again for $[d,q]$. The squared error involving $S'$ is bounded by $C(\|Sd-q\|^2+x^2+\overline{s^2})$. The scalar average obeys the law of large numbers. Collecting the terms proves \eqref{e:upper}.
+\end{proof}
+
+\begin{proof}[Proof of \eqref{e:edge}]
+At fixed $H$ deform the bond amplitudes by
+$\sqrt{S_{ij}}(1+xT_{ij}/(2S_{ij}))$ on the nonzero entries. The pressure is convex in $x$. At zero its derivative by Gaussian integration by parts is
+\[
+ \frac{B}{4n}\sum_{ij}T_{ij}(1-\E_J m_{ij}^2).
+\]
+The resulting variances differ from $S+xT$ by at most $x^2 S/4$ entrywise. Gaussian interpolation costs at most $Cx^2$ in pressure, by the same variance derivative formula. Take $T_{ij}=S_{ij}\operatorname{sign}(R_{ij}-\E_J m_{ij}^2)$ and $x>0$. The supporting line for the convex pressure and Lemma~\ref{l:upper} give, after averaging and using \eqref{e:hyp},
+\[
+ \limsup_n\frac{Bx}{4n}\E\sum_{ij}S_{ij}|R_{ij}-\E_Jm_{ij}^2|\le Cx^2.
+\]
+Let $x\downarrow0$.
+\end{proof}
+
+\section{An observable of the bonds}
+
+Define $M_i=\Phi_x(0,H_i)$, $c=\E M_1^2>0$, and $U_i(\sigma)=(S(M\sigma))_i$ with coordinatewise products. Let
+\[
+ \cA_\epsilon=\{\sigma:\pn{U(\sigma)-c\one}\le\epsilon\}.
+\]
+We use two earlier project results under precisely \eqref{e:hyp},
+\begin{equation}\label{e:inputs}
+ \E\av{\one_{\cA_\epsilon^c}}\to0\quad(\epsilon>0),
+ \qquad
+ \frac1n\sum_i\E m_i^2\to\int t\,\mu(\dd t)=\E b(H_1).
+\end{equation}
+For the first, use \cite[Theorem~1.1]{cond} with a singleton spin product, adjoining an independent system. The target is $M_i$ by the heat equation below $a$. The test matrix $S\operatorname{diag}(M)$ has norm at most one and squared Hilbert--Schmidt norm at most $n\Delta$. Moreover $\pn{S M^2-c\one}\to0$ in mean square by independence. The second result is \cite[Theorem~1.1]{moment}, including at $v=0$. These inputs use the pressure at the given parameter. For the second input its strictly one-sided version $\limsup n^{-1}\sum_i\E m_i^2\le\E b(H_1)$ would suffice.
+
+On unordered pairs define $(Dz)_{ij}=\sqrt{S_{ij}}(M_j z_i+M_i z_j)$. Then $\|D\|_{\op}^2\le2$ and
+\[
+ D^\top(\sqrt{S_{ij}}\sigma_i\sigma_j)_{i<j}=\sigma U(\sigma).
+\]
+Write
+\[
+ F_i=(D^\top J)_i\sigma_i^1,\qquad k_i=\beta c(1-b_i).
+\]
+
+\begin{lemma}\label{l:score}
+For every $P$ allowed in Theorem~\ref{t:gg},
+\[
+ \E\bn{P(F-k)}\to0.
+\]
+\end{lemma}
+
+\begin{proof}
+We first establish an upper tail for nonnegative probes. Fix $0\le y_i\le1$ chosen from the fields. Add $x\sum_i y_i F_i$, $x>0$, to the exponent of a single spin sample, and initially restrict the sum to $\cA_\epsilon$. Conditionally on the fields, the linear term in $x$ in the covariance of the Gaussian part of the new exponent at $\sigma,\tau$ is
+\[
+ x\beta\sum_i y_i\sigma_i\tau_i\big(U_i(\sigma)+U_i(\tau)\big).
+\]
+On the band it differs from $2x\beta c\sum_i y_i\sigma_i\tau_i$ by at most $2x\beta n\epsilon$. The quadratic term is bounded by $2nx^2$. By Gaussian interpolation of the two full covariances and then enlargement of the restricted spin sum, the expected log sum per site is bounded above by
+\[
+ p_H(S,2x\beta c y)+C(x\epsilon+x^2)
+ \le \cP+x n^{-1}y^\top k+C'(x\epsilon+x^2)+e_n(H)
+\]
+for sufficiently small $x$. This argument is the reason for using nonnegative probes.
+
+Fix $\delta>0$. Choose $x$ and $\epsilon$ small enough that $C'(\epsilon+x)\le\delta/8$. The conditional expected pressure $p_H(S,0)$ is at least $\cP-x\delta/8$ with probability tending to one over the fields, by \eqref{e:hyp} and the $\sqrt{v/n}$ Lipschitz bound in $g$. We can also assume $e_n(H)\le x\delta/8$. Conditional on such fields, the two normalized log sums, the restricted tilted one and the unrestricted original one, are $C/\sqrt n$-Lipschitz in $J$ whenever the band is nonempty. Gaussian concentration and exponential Markov therefore give
+\[
+ \sup_{0\le y\le1}\E_J\av{\one_{\cA_\epsilon}
+                    \one_{\{y^\top(F-k)>n\delta\}}}\le C_\delta e^{-c_\delta n}.
+\]
+The event is empty if the band is empty.
+
+The sum of the positive parts of $P(F-k)$ divided by $n$ is the supremum of $n^{-1}y^\top(F-k)$ over $y\in P^\top[0,1]^n$. This set lies in $[0,1]^n$ by the column bounds. At each fixed radius $r$ in normalized Euclidean norm it admits an internal net of cardinality $\exp(o(n))$ on a field event with probability tending to one. Indeed truncate singular values of $P$ below $r/4$ and use a packing bound in the remaining dimension, at most $16\tr(P^\top P)/r^2=o(n)$ there. The random norm $\pn{F-k}$ is bounded in second moment since $\E_J\|D^\top J\|_2^2\le n$. Apply the exponential estimate to the net, remove the band by \eqref{e:inputs}, and use the second moment to control the net error and the exceptional events. Sending $r$ and $\delta$ to zero gives
+\begin{equation}\label{e:positive}
+ \E\bn{(P(F-k))_+}\to0.
+\end{equation}
+
+Gaussian integration by parts yields
+\[
+ \E F_i=\beta\E\big[U_i(\sigma^1)-X_i^{12} U_i(\sigma^2)\big].
+\]
+By both assertions of \eqref{e:inputs}, $n^{-1}\sum_i\E(F_i-k_i)\to0$. Complete the column sums by the matrix $P'_{ij}=(1-\sum_lP_{lj})/n$. It is admissible and satisfies \eqref{e:positive}. Thus the expected normalized signed sum for $P$ is bounded below by $-o(1)$, because the combined signed sum for $P+P'$ has mean tending to zero. With \eqref{e:positive} this proves the claim.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{t:gg}]
+For an arbitrary bounded test of $\mathcal G_l$ multiply by $F_i$ and integrate by parts in the bonds. The resulting identity of conditional expectations is
+\[
+ \E[F_i\mid\mathcal G_l]
+ =\beta\E\left[U_i(\sigma^1)+\sum_{a=2}^{l}X_i^{1a} U_i(\sigma^a)
+       -lX_i^{1,l+1}U_i(\sigma^{l+1})\,\middle|\,\mathcal G_l\right].
+\]
+All dependence of the test on bonds comes through the replica samples. Apply $P$ and use Lemma~\ref{l:score} and conditional Jensen on the left. Every $U_i$ on the right can be replaced by $c$ with vanishing error in the averaged $L^1$ norm by \eqref{e:inputs} and the column bounds. Divide by $l\beta c$ and rearrange to get \eqref{e:gg}.
+\end{proof}
+
+\section{Identifying the edge moments}
+
+\begin{proof}[Completion of Theorem~\ref{t:main}]
+For $l=1$, integrate \eqref{e:gg} conditionally on the fields. Use a matrix all of whose rows equal $n^{-1}\one_{\{\E_Jm_j^2>b_j\}}$ in column $j$ and then take the complementary selector. These two rank-one tests give the site assertion.
+
+Let $0\le P_{ij}\le S_{ij}$ be arbitrary functions of the fields. Apply \eqref{e:gg} with $l=2$, multiply row $i$ by $X_i^{12}$ and take the average and expectation. The result is
+\[
+ \frac1n\E\sum_{ij}P_{ij}
+ \left(\E_J(m_{ij}m_i m_j)-\tfrac12 b_i b_j-\tfrac12\E_Jm_{ij}^2\right)\to0.
+\]
+Here $b_i$ replaces $\E_Jm_i^2$ by the site assertion. Taking the positive and negative selectors of the bracket times $S_{ij}$ and using \eqref{e:edge} proves \eqref{e:three}. Next apply \eqref{e:gg} starting at replica $3$ with $l=3$, testing again by $X_i^{12}$. The corresponding bracket is
+\[
+ \E_J(m_i^2m_j^2)-\tfrac13 b_i b_j-\tfrac23\E_J(m_{ij}m_i m_j).
+\]
+This proves \eqref{e:four}. Expanding $C_{ij}^2$ proves \eqref{e:chi}.
+\end{proof}
+
+\paragraph{Local consequences.}
+For a bounded measurable $f$ with $|f|\le1$, set
+\[
+ Z_i=f(H_i)(X_i^{12}-b_i),\qquad
+ D_f(t)=\E[f(H_1)d_t(H_1)],\qquad
+ v_f=\E[f(H_1)^2(1-b(H_1)^2)] .
+\]
+Then
+\[
+ \frac1n\E Z^\top S Z\to\Var_{\mu}(D_f),\qquad
+ \liminf_n\E\pn{S Z}^2\ge\frac{\Var_{\mu}(D_f)^2}{v_f}\qquad(v_f>0).
+\]
+Indeed the edge and site laws give the first limit and $\E\pn Z^2\to v_f$, so the second follows by Cauchy--Schwarz. The same statements hold with $X_i^{12}$ replaced by $m_i^2$, with $\Var_{\mu}(D_f)$ replaced by $\Var_{\mu}(D_f)/3$ and $v_f$ still an upper bound by Jensen. Thus in the broken phase even the local spatial average of the squared magnetizations has positive fluctuations. These bounds do not impose a common overlap between distinct large disconnected components.
+
+\begin{thebibliography}{9}
+\bibitem{press} EA project. A criterion for the Sherrington--Kirkpatrick pressure and a bound for estimating the magnetization, Section 7. \texttt{EA\_pressure\_criterion.tex}.
+\bibitem{hetero} EA project. Parisi upper bounds at every self-consistent path for heterogeneous spin glasses, Sections 1--4. \texttt{EA\_heterogeneous\_upper.tex}.
+\bibitem{cond} EA project. Products of finitely many spin systems at correlated disorder and the law of the magnetization after bond noise. \texttt{EA\_conditional\_pair.tex}.
+\bibitem{moment} EA project. The mean site overlap in a constant field by varying the bond covariance. \texttt{EA\_constant\_field\_moment.tex}.
+\end{thebibliography}
+\end{document}

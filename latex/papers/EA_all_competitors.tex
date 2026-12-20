@@ -1,0 +1,186 @@
+\documentclass[11pt]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,microtype}
+\usepackage[a4paper,margin=1.02in]{geometry}
+\usepackage[colorlinks=true,allcolors=blue]{hyperref}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{proposition}[theorem]{Proposition}
+\numberwithin{equation}{section}
+\newcommand{\E}{\mathbb E}
+\newcommand{\PP}{\mathbb P}
+\newcommand{\R}{\mathbb R}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\one}{\mathbf 1}
+\newcommand{\eps}{\varepsilon}
+\setlength{\emergencystretch}{1.5em}
+\title{Simultaneous stability of all bounded-loss spin configurations\\
+\large A weighted criterion and its application to planar Gaussian squares}
+\author{EA project research note}
+\date{December 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+On any prescribed connected network of $n$ edges in a free planar Gaussian square, every spin configuration within bounded score loss of the optimum differs from the optimum on $o(n)$ network bonds, simultaneously, in probability and in mean. The competitor may depend arbitrarily on the whole disorder. We prove a finite weighted bound in terms of the second moment of the masses of critical cut classes. On bounded degree graphs this gives an equivalence between the assertion for every bounded loss and the absence of a class of macroscopic mass. The proof uses the injective map of the project note on sector fields. Applications include simultaneous perturbations of bounded total absolute size, adaptive choices of constraints with bounded repair cost, thermal samples, and random observation networks carrying bounded information about the disorder.
+\end{abstract}
+
+\section{Simultaneous control}
+
+Let $J_e$ be iid standard normals on a finite simple graph. A bond word $v$ records the products $\sigma_i\sigma_j$ on its edges, for spins in $\{\pm1\}$. We maximize $J\cdot v$, optionally prescribing spins at any deterministic set of sites. All candidates in this note respect this same prescription unless specified otherwise. Denote the unique optimal bond word by $u$, defined off a null set. For a deterministic probability measure $\mu$ on the edges, set
+\[
+      S(v)=\{e:v_e\ne u_e\},\qquad
+      L(v)=\tfrac12 J\cdot(u-v)\ge0,\qquad
+      R_\mu(b)=\max_{v:\, L(v)\le b}\mu(S(v)).
+\]
+For each variable edge $e$ let $C_e$ be the mismatch set of the best candidate reversing the sign at $e$, with $H_e$ its half loss. Group all variable edges by equality of their whole cuts $C_e$. Give each forced edge its own singleton class. Put
+\[
+                      \Gamma_\mu=\E\sum_B\mu(B)^2
+\]
+over these classes. In particular $\Gamma_\mu\ge\sum_e\mu_e^2$.
+
+\begin{theorem}\label{t:finite}
+There is a numerical constant $C$ such that for every graph, prescription, $\mu$ and $t>0$,
+\begin{equation}\label{e:all}
+     \E\max_v\left[\mu(S(v))-\frac{L(v)}{t}\right]
+                      \le C\min\{1,\sqrt t\,\Gamma_\mu^{1/4}\}.
+\end{equation}
+Consequently, for $b>0$,
+\begin{equation}\label{e:band}
+                  \E R_\mu(b)\le C\min\{1,b^{1/3}\Gamma_\mu^{1/6}\}.
+\end{equation}
+The same bound holds for $\E\mu(S(v_*))$ if $v_*$ is any random candidate with $\E L(v_*)\le b$.
+\end{theorem}
+
+If there are no forced edges and the maximum degree is uniformly bounded, the following are equivalent along any sequence.
+\begin{enumerate}
+\item $\Gamma_\mu\to0$.
+\item For every fixed $b$, $R_\mu(b)\to0$ in probability.
+\end{enumerate}
+Indeed the forward implication follows from \eqref{e:band}. For the reverse implication each variable edge $e$ in a class $B$ with $H_e\le b$ has $\mu(B)\le R_\mu(b)$ since $B\subseteq C_e$. Thus
+\[
+  \Gamma_\mu\le\E R_\mu(b)+\sum_e\mu_e\PP(H_e>b).
+\]
+An unpinned endpoint of any variable edge can be flipped at half cost bounded by the sum of the incident magnitudes. This gives uniform tightness, so one can send $b\to\infty$. The same equivalence holds if the sum of squared masses of forced edges tends to zero.
+
+\begin{corollary}\label{c:planar}
+On free nearest-neighbor Gaussian squares, let $A$ be any prescribed connected network of $n$ edges, with $n\to\infty$. Allow any fixed bound on the number of pinned sites. For every fixed $b$,
+\begin{equation}\label{e:main}
+     \E\max_{v:\,L(v)\le b}\frac{\#(S(v)\cap A)}{n}\longrightarrow0
+\end{equation}
+uniformly over networks, containing squares, and locations and signs of the pins. This remains true for a subset of comparable size, or with weights $\mu_e\le C_0/n$ supported on $A$.
+\end{corollary}
+\begin{proof}
+For unrestricted optimizers, \cite[Theorem 1.1 and Section 3]{network} gives $\Gamma_\mu\to0$ for the uniform weights on $A$. With a bounded number of pins the estimate
+\[
+                \sum_{e,f\in A}\PP(e\in C_f)=o(n^2)
+\]
+with empty cuts at forced edges holds by \cite[Section 3]{pins}. Since class equality for variable bonds implies this inclusion, and the singleton diagonal contributes at most $1/n$, the conclusion for $\Gamma_\mu$ still holds. The general weights increase the second moment by at most a fixed factor. Apply Theorem~\ref{t:finite}.
+\end{proof}
+
+The maximum in \eqref{e:main} is inside the expectation. Thus a single event controls even an exponentially large collection of disorder-dependent competitors. Also, for every $\eta>0$ the minimum half loss of changing at least $\eta n$ network signs tends to infinity in probability, with the value $+\infty$ allowed. More quantitatively, \eqref{e:band} allows any sequence $b=b_n=o(\Gamma_\mu^{-1/2})$.
+
+\section{A shift favoring the optimizer}
+
+We use the finite change of variables in \cite[Section 3]{fields}. Here are details for arbitrary weights and prescriptions. Put $\psi(h)=\min\{h/a,1\}$ for $a>0$, with $\psi(\infty)=1$. Set $H_e=\infty$ at forced edges and define
+\[
+        V_e=\mu_e u_e\psi(H_e),\qquad F_t(J)=J+t V(J).
+\]
+For a variable $e$, one has $u_e=\operatorname{sgn}(J_e-T_e)$ and $H_e=|J_e-T_e|$, with $T_e$ a Lipschitz function of the other couplings, found by maximizing separately with each sign at $e$. Hence $V$ has a globally Lipschitz version in each finite problem, and
+\begin{equation}\label{e:little}
+    \E\sum_e\mu_e(1-\psi(H_e))\le\sqrt{2/\pi}\,a .
+\end{equation}
+The optimum is unchanged at $F_t(J)$ if it is unique at $J$, and for every candidate
+\begin{equation}\label{e:gain}
+        L_{F_t(J)}(v)=L_J(v)+t\sum_{e\in S(v)}\mu_e\psi(H_e).
+\end{equation}
+
+\begin{lemma}\label{l:tv}
+For standard Gaussian measure $\gamma$ on the edge space,
+\begin{equation}\label{e:tv}
+  \|(F_t)_\#\gamma-\gamma\|_{\rm TV}
+         \le \frac t2\left(\sum_e\mu_e^2+\Gamma_\mu/a^2\right)^{1/2},
+\end{equation}
+where total variation is the supremum over events.
+\end{lemma}
+\begin{proof}
+First check injectivity on samples with a unique optimum. Two inputs with equal images must have the same optimum $u$. In that common gauge write $X_e=u_eJ_e$. Forced coordinates are translated by constants. For variable coordinates,
+\[
+ H_e(X)=\min_{S\ni e} X(S),\qquad X(S)=\sum_{f\in S}X_f,
+\]
+where the minimum is over mismatch sets of feasible candidates relative to this fixed $u$. Suppose $X,Y$ have equal images and let $D$ be the nonempty set of unequal coordinates. Choose the smallest flexibility over all coordinates in $D$ in either input, say $H_e(X)=h$ after interchanging inputs. Take a minimizing set $S$ in $X$. Each $f\in S\cap D$ has $H_f(X)=h\le H_f(Y)$. Equality of images implies
+\[
+                 X_f-Y_f=t\mu_f[\psi(H_f(Y))-\psi(h)]>0
+\]
+there, since the coordinates differ. Thus $Y(S)<X(S)=h$, contradicting $H_e(Y)\ge h$.
+
+At ordinary points the derivative of a variable row in the original coordinates is
+\[
+  \partial_f V_e=\mu_e u_eu_f\psi'(H_e)\one_{\{f\in C_e\}} .
+\]
+If $f\in C_e$ then $H_f\le H_e$ and equality forces $C_e=C_f$ by uniqueness. Sort by increasing flexibility. Each diagonal class block is rank at most one with trace $\mu(B)\psi'(H_B)$, where $H_B$ is the common half loss. Forced rows vanish. Consequently
+\[
+ \det DF_t=\prod_{B\ {\rm variable}}(1+q_B),\qquad
+ q_B=t\mu(B)\psi'(H_B)\ge0,\qquad
+ t\operatorname{div}V=\sum_{B\ {\rm variable}} q_B .
+\]
+By injectivity and the change of variables formula, then Gaussian integration by parts,
+\begin{align*}
+ D_{\rm KL}((F_t)_\#\gamma\Vert\gamma)
+    &=\tfrac{t^2}2\E\|V\|^2+
+        \E\sum_{B\ {\rm variable}}\left[q_B-\log(1+q_B)\right]\\
+    &\le \tfrac{t^2}2\left(\sum_e\mu_e^2+\Gamma_\mu/a^2\right).
+\end{align*}
+All maps are piecewise affine on a finite partition, so the usual substitution formula on each full-dimensional piece suffices. The inequality uses $q-\log(1+q)\le q^2/2$. Pinsker's inequality proves the lemma.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{t:finite}]
+The random maximum in \eqref{e:all} takes values in $[0,1]$. At the shifted disorder, \eqref{e:gain} bounds it simultaneously for all $v$ by $\sum_e\mu_e(1-\psi(H_e))$ at the original disorder. By \eqref{e:little} and \eqref{e:tv} its expectation at the original disorder is at most
+\[
+         \sqrt{2/\pi}\,a+
+         \tfrac t2\left(\sum_e\mu_e^2+\Gamma_\mu/a^2\right)^{1/2}.
+\]
+Set $a=\sqrt t\,\Gamma_\mu^{1/4}$ when this is at most one, and otherwise use the trivial bound. This proves \eqref{e:all}. For \eqref{e:band} add $b/t$ and choose $t=b^{2/3}\Gamma_\mu^{-1/6}$. The identical argument works for a random candidate of mean half loss at most $b$ by taking expectations before choosing $t$.
+\end{proof}
+
+\section{Applications and the scope of the result}
+
+\paragraph{Simultaneous adversarial changes.}
+Every optimizer for every choice of perturbed disorder $J+\Delta$ with $\sum_e|\Delta_e|\le b$ is included in \eqref{e:main}. Indeed optimality for the perturbed score gives
+\[
+       2L(v)\le\Delta\cdot(v-u)\le 2b .
+\]
+More generally any number of additional constraints may be considered simultaneously provided each permits repair of the original maximizing spin configuration with half loss at most $b$. For example one may select arbitrary sites and signs after seeing the disorder if the sum of magnitudes on the edges incident to the selected sites is at most $b$. Flip the necessary selected sites to repair the optimum. The same statements hold with a common tight random bound in place of $b$, by truncation. A bound on the number of adaptively placed sites alone does not give that repair estimate.
+
+\paragraph{Thermal samples.}
+Let $m$ be the number of edges, and draw a spin configuration with probability proportional to $\exp(\beta J\cdot v)$ in the prescribed sector. Assume the graph is connected and use the induced law of bond words. All feasible words have the same number of spin representatives, so the induced weights have the same exponential form. For the thermal mean denoted by brackets,
+\begin{equation}\label{e:thermal}
+                    \E\langle L(v)\rangle\le C m/\beta^2 .
+\end{equation}
+To see this, the entropy of the thermal word at fixed $J$ is at least $2\beta\langle L(v)\rangle$ by the single maximizing term in the partition function. It is at most the sum of the entropies of the individual bond signs. At a variable edge the conditional-on-disorder probability of the positive sign is
+\[
+        (1+\exp[-2\beta(J_e-T_{e,\beta})])^{-1},
+\]
+where the ratio of the two partial partition functions with that coupling omitted determines $T_{e,\beta}$ independently of $J_e$. Binary entropy of the logistic function is integrable on the real line, by exponential decay up to a linear factor. Integrating over $J_e$ using its bounded density yields $C/\beta$ per edge. Forced signs contribute zero. This proves \eqref{e:thermal}. Thus
+\[
+        \E\langle\mu(S(v))\rangle
+             \le C\min\{1,(m/\beta^2)^{1/3}\Gamma_\mu^{1/6}\}.
+\]
+In particular on the networks of Corollary~\ref{c:planar} the thermal fraction of different signs tends to zero whenever $\beta\ge c\sqrt m$ with fixed $c>0$.
+
+\paragraph{Observation networks chosen with limited information.}
+The network $A$ in Corollary~\ref{c:planar} can be random with mutual information $I(A;J)$ bounded uniformly. Indeed for the event that the maximum in \eqref{e:main} exceeds $\eta>0$, let $q$ be its probability if $A,J$ are made independent with unchanged marginals. Uniformity gives $q\to0$. Under the joint law its probability $p$ satisfies
+\[
+           p\log(1/q)\le I(A;J)+\log 2
+\]
+by relative entropy on the two-event partition. The case $q=0$ follows by absolute continuity. Hence $p\to0$ and boundedness gives convergence in mean.
+
+\paragraph{Ordinary spin overlap.}
+The conclusion concerns bond disagreements on prescribed sets. A single separating interface can meet a long prescribed probe path only once and still reverse the probe product. Also global noise of correlation deficit $z/r$ on a side-$r$ square gives the elementary expected loss bound $O(zr)$, outside the fixed-loss assertion. The estimate \eqref{e:band} would need $b^2\Gamma_\mu\to0$ for a growing allowance $b$. The ordinary half-level problem for relative spins remains open.
+
+\begin{thebibliography}{9}\raggedright
+\bibitem{fields} EA project, \emph{A Gaussian vector field for constrained critical cuts}, \texttt{EA\_sector\_fields\_v1.tex}.
+\bibitem{network} EA project, \emph{Noise stability on prescribed connected sets in the planar spin glass}, \texttt{EA\_network\_stability.tex}.
+\bibitem{pins} EA project, \emph{What finitely many pinned spins can change on a prescribed network}, \texttt{EA\_pin\_interfaces.tex}.
+\end{thebibliography}
+\end{document}

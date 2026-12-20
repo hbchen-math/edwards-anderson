@@ -1,0 +1,189 @@
+\documentclass[11pt]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,booktabs,microtype}
+\usepackage[a4paper,margin=1.08in]{geometry}
+\usepackage[colorlinks=true,allcolors=blue]{hyperref}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{proposition}[theorem]{Proposition}
+\newcommand{\E}{\mathbb E}
+\newcommand{\PP}{\mathbb P}
+\newcommand{\R}{\mathbb R}
+\newcommand{\Var}{\operatorname{Var}}
+\newcommand{\tr}{\operatorname{tr}}
+\newcommand{\op}{\mathrm{op}}
+\newcommand{\HS}{\mathrm{HS}}
+\newcommand{\one}{\mathbf 1}
+\newcommand{\av}[1]{\langle #1\rangle}
+\newcommand{\dd}{\,\mathrm d}
+\numberwithin{equation}{section}
+\setlength{\emergencystretch}{1em}
+\newcommand{\Cov}{\operatorname{Cov}}
+
+\newcommand{\pn}[1]{\|#1\|_{2,n}}
+\newcommand{\cR}{\mathcal R}
+\newcommand{\cG}{\mathcal G}
+\title{One finite replica tilt detects the ordinary global array\\
+\large A quantitative test including the zero-field signs}
+\author{EA project research draft}
+\date{December 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+A single expected log moment of the global overlap at any fixed nonzero argument characterizes convergence of the full ordinary replica array to its SK law. We give a two-sided bound on the deficit in terms of the missing second moment. The proof uses convexity at a finite tilt, so the assertion includes agreement of the local signs at zero field. We also obtain both endpoint selection scales from one spectral rank, and susceptibility bounds without an assumption of transitivity on the bond laws.
+\end{abstract}
+\section{The test}
+
+With independent centered bonds of variances $C_{ij}$ and independent fields $H_i\sim N(h,v)$ independent of the bonds use the Gibbs exponent
+\[
+ \beta\sum_{i<j} W_{ij}\sigma_i\sigma_j+\sum_i H_i\sigma_i,
+ \qquad 0<\beta<\infty,\quad \sigma\in\{-1,1\}^n .
+\]
+Extend $C$ by symmetry with zero diagonal. Put $d_i=\sum_j C_{ij}$ and assume
+\[
+ \frac1n\sum_i |d_i-1|\to0,\qquad
+ \frac1n\sum_{i<j}\E W_{ij}^2\one_{\{|W_{ij}|>\delta\}}\to0
+ \quad(\delta>0).
+\]
+Set $S_{ij}=C_{ij}/\max(1,d_i,d_j)$. The total entrywise difference between $C$ and $S$ is $o(n)$. For replicas of the same system put
+\begin{gather*}
+ X_i^{ab}=\sigma_i^a\sigma_i^b,\quad R^{ab}=SX^{ab},\\
+ L_{ab}=n^{-1}(X^{ab})^\top SX^{ab},\qquad
+ Q_{ab}=n^{-1}\sum_i X_i^{ab},\quad \pn x^2=n^{-1}\sum_i x_i^2.
+\end{gather*}
+Drop the labels for $a,b=1,2$. Let $\mu$ be the SK Parisi law for this field and covariance $\beta^2 q^2/2$, with endpoints $a,u$. Let $\cR$ be its Ruelle cascade array, multiplied in zero field by $\varepsilon_j\varepsilon_k$ on entry $(j,k)$ using independent uniform signs independent of the array. Write
+\[
+ b=\E\cR_{12},\quad b_2=\E\cR_{12}^2,\quad
+ V=b_2-b^2,\qquad
+ \kappa=\begin{cases}1&h=v=0,\\2/3&h^2+v>0.\end{cases}
+\]
+In particular $b=0$ in zero field.
+
+For a fixed real $t$ define
+\[
+ \Psi_n(t)=\E\log\av{e^{t Q}},\qquad
+ \Psi_*(t)=\lim_{m\to\infty}
+ \E\log\left(m^{-1}\sum_{j=1}^m e^{t\cR_{2j-1,2j}}\right).
+\]
+Here unbracketed expectations of replica statistics include the samples. The limit exists by exchangeability on disjoint pairs. In terms of a pressure per site with coupling $\lambda$, $p_n(\lambda)=\Psi_n(n\lambda)/n$.
+
+\begin{theorem}\label{t:finite}
+Put $D_n=b_2-\E Q^2$. Then $\liminf D_n\ge0$ and at each fixed $t$,
+\begin{align*}
+ \tfrac12 t^2 e^{-2|t|}\kappa D_n-o(1)
+ &\le \Psi_*(t)-\Psi_n(t)\\
+ &\le \tfrac12 t^2 e^{2|t|}\kappa D_n+o(1).
+\end{align*}
+Consequently $\Psi_n(t)\to\Psi_*(t)$ at one prescribed $t\ne0$ if and only if the entire ordinary global overlap array converges in law to $\cR$. This is also equivalent to $p_n''(0)/n\to\kappa V$.
+\end{theorem}
+
+\begin{proof}
+The only inputs for this section are the local laws \cite{signed,univ} and, in a nonzero field, the two-site identities of \cite{spatial}. The array at an independent uniform vertex $I$ converges to $\cR$. Write $\bar R=n^{-1}\sum_i R_i$. Since $S$ is symmetric substochastic with average row deficit tending to zero, $|\bar R-Q|=o(1)$ uniformly. Hence $\E Q\to b$ and
+\begin{equation}\label{e:d}
+ \E\pn{R-Q\one}^2=D_n+o(1).
+\end{equation}
+This proves the first assertion and the equivalence of $D_n\to0$ with convergence of the global array, by using \eqref{e:d} for every pair. The local law also gives
+\[
+ \frac1n\sum_i\E\log\av{e^{tR_i}}\longrightarrow\Psi_*(t).
+\]
+Indeed approximate the inner means by averages over $m$ independent pairs conditional on the disorder. Bounded variance and the Lipschitz bound for the logarithm on $[e^{-|t|},e^{|t|}]$ give a uniform error $O_t(m^{-1/2})$.
+
+Write $\Var_{\cG^2}$ for variance over the pair at fixed disorder. We have
+\begin{equation}\label{e:vars}
+ \frac1n\sum_i \E\Var_{\cG^2}(R_i)=\kappa V+o(1),\qquad
+ \frac1n p_n''(0)=\E\Var_{\cG^2}(Q)=\kappa\Var(Q)+o(1).
+\end{equation}
+In zero field the conditional means vanish by symmetry. In a nonzero field the first follows from the local law and $\E\cR_{12}\cR_{34}=b^2+V/3$ by the scalar Ghirlanda--Guerra identities. The second follows from $\Var(\av Q)=\Var(Q)/3+o(1)$ in \cite{spatial}. Thus the spatial average of $\E\Var_{\cG^2}(R_i-\bar R)$ is $\kappa D_n+o(1)$ by expanding the squares.
+
+
+For each fixed disorder differentiate
+$\log\av{\exp(t((1-z)\bar R+zR_i))}$ twice in $0\le z\le1$. The average first derivative at zero vanishes. The second derivative is $t^2$ times the variance of $R_i-\bar R$ under the tilted law. Its density relative to the original pair lies between $e^{-2|t|}$ and $e^{2|t|}$. The characterization of variance as the infimum of expected squared deviations from constants gives the same comparison factors for variances. Taylor's formula with integral remainder, averaging and replacing $\bar R$ by $Q$ prove the bounds. Equation~\eqref{e:vars} proves the last equivalence.
+\end{proof}
+
+\section{Selection by a vanishing coupling}
+
+Define
+\[
+ e_n=1-\frac{\one^\top S\one}n,\quad
+ \eta_n=\frac1n\sum_{ij}S_{ij}\E(R_i-R_j)^2,\quad
+ P=\one_{[1-\rho_n,1]}(S),\quad r_n=\frac{\operatorname{rank}P}{n}.
+\]
+Take $\rho_n\downarrow0$ slowly enough that $(e_n+\eta_n)/\rho_n\to0$, possible by the edge estimate of \cite{signed,univ}. We have $1/n\le r_n\le\tr(S^2)/(n(1-\rho_n)^2)=o(1)$ eventually. Define $l=a$ in a field of positive second moment and $l=-u$ in zero field.
+
+\begin{theorem}\label{t:edges}
+Let $\lambda_n>0$ tend to zero. If $r_n=o(\lambda_n)$ then
+\[
+ \E\av{|Q-u|}_{\lambda_n}+\E\av{|Q-l|}_{-\lambda_n}\to0 ,
+\]
+where the subscript denotes coupling the pair by $\exp(n\lambda Q)$. If $n\lambda_n\to0$ then $p'_n(\pm\lambda_n)\to b$. On nearest-neighbor tori $(\mathbb Z/L_d\mathbb Z)^d$ of bounded side $L_d\ge3$, $n=L_d^d$, variances $1/(2d)$, every fixed derivative level strictly between $b$ and either endpoint is therefore reached at a coupling of absolute value $n^{-1+o(1)}$.
+\end{theorem}
+
+
+\begin{proof}
+We explain the extension of the observation argument of \cite{global} to general graphs and zero field. First
+\begin{equation}\label{e:proj}
+ \E\pn{(P-S)X}^2\to0.
+\end{equation}
+On the range of $P$ the operator difference has norm at most $\rho_n$. On its complement use
+$\rho_n\E\pn{(I-P)R}^2\le n^{-1}\E R^\top(I-S)R\le\eta_n/2+e_n$.
+
+Put $p=\sqrt{r_n\lambda_n}$. Reveal spins of a sample $\sigma$ independently at rate $p$, denoting the indicators by $B_j$. Draw a second sample independently given the disorder and revealed data from the conditional Gibbs law. Relative to the original product, the expected entropy of this pair is at most $np\log 2$ by averaging the conditional log cost of the revealed values and convexity. Its expected overlap equals the mean square of the conditional spin means, averaged over sites.
+
+To bound this last quantity, draw $K$ independent auxiliary samples $\tau^r$ from the ordinary Gibbs law. At root $i$ retain the $M$ largest values of
+$p^{-1}\sum_j P_{ij} B_j\sigma_j\tau_j^r$, for fixed $K\ge M$. Their estimation error relative to $R_i^{0r}=(S(\sigma\tau^r))_i$, maximized over all $K$ and averaged over $i$ in expected square, is at most
+$K(r_n/p+\E\pn{(P-S)X}^2)=o(1)$ by conditional variance. As in \cite[Section~2]{global}, let $z_{ij}$ be the average spin at $j$ among the selected samples. The conditional means are unchanged by the independent auxiliary samples. Thus the desired mean square is at least
+\[
+ \frac1n\sum_{ij}S_{ij}\E(2\sigma_jz_{ij}-z_{ij}^2)
+ \ \ge\ 2\E T_M((R_I^{0r})_{r\le K})-u-M^{-1}-o(1),
+\]
+where $T_M$ averages the largest $M$ entries. Indeed the error of ranking is bounded by twice the maximal estimation error. The off-diagonal terms in $z_{ij}^2$ cost at most $u+o(1)$ after summation since the positive excess of the maximum pair overlap at $I$ over $u$ tends to zero in mean.
+
+
+In the limiting cascade infinitely many labels have overlap with label zero above any fixed $q<u$, almost surely. For the unsigned cascade the conditional probability for each new label is at least $\mu((q,1])/k$ given the first $k$ labels including zero, by the Ghirlanda--Guerra identities. In zero field infinitely many successes survive the independent signs for $0<q<u$. The case $u=0$ follows immediately. Let $K\to\infty$ and then $M\to\infty$. The lower limit of the trial overlap is at least $u$. By the entropy inequality,
+$p_n'(\lambda_n)\ge p_n(\lambda_n)/\lambda_n\ge u-o(1)$ since $p=o(\lambda_n)$. Apply the unrestricted upper bound on the limiting derivative and the concentration proposition in \cite{upper}. For negative couplings use spin reversal in zero field and the moving negative tilt of \cite{moving} otherwise. Its spatial mean square conclusion implies the claim for $Q$ by the row deficit bound.
+
+Finally $p_n''(\lambda)\le n$ and $p_n'(0)\to b$. On bounded-side tori the Fourier eigenvalues are averages of cosines over the coordinates. If they are at least $1-\rho_n$ only $o(d)$ frequencies can be nonzero, so $\operatorname{rank}P=\exp(o(d))$. Comparing at $n^{-1\pm\epsilon}$ and using monotonicity proves the level statement.
+\end{proof}
+
+\section{A lower bound on susceptibility}
+
+\begin{proposition}
+Put $\gamma=b_2$ in zero field and $\gamma=V/3$ otherwise. Then
+\[
+ p_n''(0)\max_i P_{ii}\ \ge\ \gamma-o(1).
+\]
+In particular for the tori above and $\gamma>0$ one has $p_n''(0)=n^{1-o(1)}$ even if the bond distributions are different on different edges. For $L_d\to\infty$, $d^{-1}\log p_n''(0)\to\infty$ under the same positivity assumption.
+\end{proposition}
+
+
+\begin{proof}
+Let $m$ and $K$ be the Gibbs mean vector and covariance of the spin vector. Write $A_{ij}=\E K_{ij}^2$. As in \cite[Section~5]{global},
+\[
+ p_n''(0)=\frac1n\sum_{ij}A_{ij}+\frac2n\E m^\top K m
+ \ge\frac1n\sum_{ij}A_{ij}.
+\]
+Expand $\tr(PA)/n$ in four replicas. Since $P=P^\top P$, by \eqref{e:proj} we may replace $PX^{ab}$ by $R^{ab}$ in each inner product. This gives
+\[
+ \frac1n\tr(PA)\to
+ \E(\cR_{12}^2-2\cR_{12}\cR_{13}+\cR_{12}\cR_{34})=\gamma .
+\]
+Use independence of signs at zero field and the two scalar identities giving mixed moments $b^2+V/2$ and $b^2+V/3$ otherwise. Now $P_{ij}\le\max_i P_{ii}$ and $A_{ij}\ge0$, proving the bound. For a torus $P_{ii}=r_n$ by translation invariance of the variance profile alone. With unbounded sides tending to infinity,
+\[
+ r_n^{1/d}\le e^{t\rho_n}\frac1{L_d}\sum_{j=0}^{L_d-1}
+     \exp\{-t(1-\cos(2\pi j/L_d))\}.
+\]
+Take the upper limit at fixed $t>0$ and then let $t\to\infty$ to get zero by dominated convergence.
+\end{proof}
+
+The susceptibility exponent leaves open saturation of the normalized susceptibility on tori. Theorem~\ref{t:finite} separates these two requirements. On stochastic profiles with second largest eigenvalue $\lambda_2(S)\le1-\delta$ for a fixed $\delta>0$ the edge estimate already implies $D_n\to0$ by the Poincar\'e inequality.
+
+\begin{thebibliography}{9}\raggedright
+\bibitem{signed} EA project. \texttt{EA\_signed\_Lindeberg.tex}. The signed cascade.
+\bibitem{univ} EA project. \texttt{EA\_universal\_RPC.tex}. The nonzero-field array.
+\bibitem{spatial} EA project. \texttt{EA\_spatial\_criteria.tex}. Two-site identities.
+\bibitem{global} EA project. \texttt{EA\_global\_overlap\_v2.tex}. Observations and susceptibility.
+\bibitem{upper} EA project. \texttt{EA\_upper\_endpoint.tex}. Positive selection.
+\bibitem{moving} EA project. \texttt{EA\_moving\_chaos.tex}. Negative selection.
+\end{thebibliography}
+\end{document}

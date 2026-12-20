@@ -1,0 +1,178 @@
+\documentclass[11pt]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,microtype}
+\usepackage[a4paper,margin=1.02in]{geometry}
+\usepackage[colorlinks=true,allcolors=blue]{hyperref}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{proposition}[theorem]{Proposition}
+\numberwithin{equation}{section}
+\newcommand{\E}{\mathbb E}
+\newcommand{\PP}{\mathbb P}
+\newcommand{\R}{\mathbb R}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\one}{\mathbf 1}
+\newcommand{\eps}{\varepsilon}
+\setlength{\emergencystretch}{1.5em}
+\title{A Gaussian isoperimetric lower bound for opposite-sign transport\\
+\large Conditional half-spaces and a limitation of the fixed-sector method}
+\author{EA project research note}
+\date{December 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+The minimum quadratic covering cost for points of opposite sign within distance $a$ admits a sharp lower bound at fixed Gaussian sign mass. The extremizer is a half-space. Conditioning on a Gaussian parent and using the degree obstruction from gauge symmetry then gives a bound linear in $a\sqrt r$ near zero for the ordinary planar Edwards--Anderson problem in a side-$r$ window. With $a=c/\sqrt r$ the lower limit is at least $0.3835c-0.074c^3$. We also give a free-square example showing why the variance of a signed gap alone cannot provide the desired short transport when the two maximizing sectors and all exterior coordinates are held fixed.
+\end{abstract}
+
+\section{The two Gaussian slabs}
+
+Let a standard Gaussian vector have a measurable sign $f\in\{+1,-1\}$, defined outside a null set. For $d>0$ suppose a nonnegative measurable cost $u$ satisfies
+\begin{equation}\label{e:constraint}
+         u(x)+u(y)\ge2
+   \quad\text{if } f(x)\ne f(y),\quad \|x-y\|<d .
+\end{equation}
+The constraint may omit an exceptional set of points of Gaussian measure zero. Write $\Phi,\phi$ for the standard normal distribution and density. For $0<\pi<1$ put
+\[
+ t=\Phi^{-1}(\pi),\qquad
+ A=\Phi(t)-\Phi(t-d),\qquad B=\Phi(t+d)-\Phi(t),\qquad
+ L(\pi,d)=\frac{4AB}{A+B}.
+\]
+Use $L=0$ at $\pi=0,1$.
+
+\begin{theorem}\label{t:slab}
+If $\PP(f=+1)=\pi$ then $\E u^2\ge L(\pi,d)$. Equality is attainable for a half-space of mass $\pi$.
+\end{theorem}
+\begin{proof}
+Assume $0<\pi<1$ and use unnormalized quantiles
+\[
+ Q_\pm(v)=\inf\{q:\PP(f=\pm1,\,u\le q)\ge v\}
+\]
+for $v$ between zero and the corresponding sign mass. Clipping $u$ at two only improves the cost. For $0<h<1$ take
+\[
+      z=\Phi(t-d)+hA,\qquad w=1-\Phi(t)-hB .
+\]
+The function $v\mapsto \Phi(\Phi^{-1}(v)+d)$ is strictly concave since its derivative is $\exp(-d\Phi^{-1}(v)-d^2/2)$. Hence
+\[
+             \Phi(\Phi^{-1}(z)+d)>\Phi(t)+hB=1-w .
+\]
+The Gaussian isoperimetric inequality \cite{iso} now guarantees that sets of masses at least $z$ and $w$ contain a pair at distance strictly below $d$. Apply it to the two quantile sublevels, omitting the exceptional null set. Thus $Q_+(z)+Q_-(w)\ge2$. Integrating only the indicated parts of the two quantile functions gives
+\[
+   \E u^2\ge\int_0^1\left[AQ_+(z)^2+BQ_-(w)^2\right]\,dh
+          \ge\frac{4AB}{A+B}.
+\]
+For $f=+1$ on $\{x_1\le t\}$ use constant costs $2B/(A+B)$ and $2A/(A+B)$ on the respective slabs $t-d\le x_1\le t$ and $t<x_1\le t+d$, and zero elsewhere. These are feasible and give equality.
+\end{proof}
+
+Two useful scalar consequences are
+\begin{align}
+ L(\pi,d)&\ge (2\Phi(d)-1)(1-|2\pi-1|),\label{e:hazard}\\
+ L(\pi,d)&\ge \sqrt{2/\pi_{\rm c}}\, d\big[1-(2\pi-1)^2\big]
+                     -\frac{2\phi(1)}3d^3 ,\label{e:cubic}
+\end{align}
+where $\pi_{\rm c}=3.14159\ldots$ is the circle constant. For \eqref{e:hazard} assume $t\ge0$ by symmetry. Then $L\ge 2B$ and
+\[
+   \frac{1-\Phi(t+d)}{1-\Phi(t)}
+      \le \frac{1-\Phi(d)}{1-\Phi(0)} .
+\]
+Indeed the left ratio is the conditional expectation of the decreasing function $\exp(-dZ-d^2/2)$ for $Z$ standard normal given $Z\ge t$.
+
+For \eqref{e:cubic} use the concavity and homogeneity of $(v,w)\mapsto4vw/(v+w)$, also immediate from its representation as the minimum of $v s^2+w(2-s)^2$. They give
+\begin{align*}
+ L(\pi,d)
+ &\ge\int_0^d\frac{4\phi(t-x)\phi(t+x)}{\phi(t-x)+\phi(t+x)}\,dx\\
+ &=2\phi(t)\int_0^d \frac{\exp(-x^2/2)}{\cosh(tx)}\,dx
+ \ge 2\phi(t)d-\tfrac13(1+t^2)\phi(t)d^3 .
+\end{align*}
+We used $\cosh(y)\le\exp(y^2/2)$. Further, $(1+t^2)\phi(t)\le2\phi(1)$ and $1-(2\Phi(t)-1)^2\le \exp(-t^2/2)$, the latter by enclosing the radius-$|t|$ disk in the centered square of half-side $|t|$ for two independent standard normals. These inequalities prove \eqref{e:cubic}.
+
+\section{Conditioning and the ordinary Gaussian window}
+
+For independent standard Gaussian bonds $J$ on the free square, choose a uniform ordered distinct pair $x,y$ of sites in an arbitrary side-$r$ square window. Let $u_e^*(J)$ be the unique maximizing bond products for the score $\sum_{e=ij}J_e\sigma_i\sigma_j$, and $f(J)=\sigma_x\sigma_y$. The probes are included in all averages and held fixed within comparisons. With $Z$ independent standard Gaussian disorder write
+\[
+ C(p)=\E[f(J)f((1-p)J+\sqrt{2p-p^2}\,Z)] .
+\]
+Gauge to $X_e=J_eu^*_e(J)$. Its law is the Gaussian law restricted to the cone where every nonempty spin cut has positive sum, normalized to mass one, by the gauge action on the optimizing words. For a cut $D$ let $G_D$ reverse its coordinates and write
+\[
+ d_-(X,Y)=\min_{D\text{ separating }x,y}\|X-G_DY\|.
+\]
+As in \cite{direct,harmonic}, $V_a$ is the infimum of $\E u(X,x,y)^2$ over nonnegative costs with sum at least two between two points of the cone with equal probes and $d_-<a$.
+
+\begin{theorem}\label{t:ordinary}
+For every $0<s\le1$ and $a>0$, let $J=\sqrt{1-s^2}\,G+sZ$ with independent standard Gaussian arrays $G,Z$. Write $\pi(G,x,y)=\PP(f(J)=+1\mid G,x,y)$ and $d=a/s$. Then
+\begin{align}
+ V_a&\ge \E L(\pi(G,x,y),d),\label{e:parent}\\
+ V_a&\ge(2\Phi(d)-1)(1-\sqrt{C(s^2)}), \label{e:one}\\
+ V_a&\ge \sqrt{2/\pi_{\rm c}}\, d(1-C(s^2))-\frac{2\phi(1)}3 d^3 .
+ \label{e:two}
+\end{align}
+\end{theorem}
+\begin{proof}
+Pull any feasible cost back to $J$. If two original points have opposite signs, their maximizing words differ by a separating cut. Applying the first winning gauge to both disorders proves $d_-\le\|J-J'\|$. Thus given $G,x,y$ the cost in the $Z$ variable satisfies \eqref{e:constraint} with $d=a/s$. The tie set has conditional measure zero. This proves \eqref{e:parent}. Two independent daughters given $G$ have correlation $1-s^2$, so $\E(2\pi(G,x,y)-1)^2=C(s^2)$. Apply \eqref{e:hazard} and Cauchy--Schwarz, or apply \eqref{e:cubic}.
+\end{proof}
+
+\begin{corollary}\label{c:linear}
+At every fixed $c>0$ and in every sequence of windows with $r\to\infty$,
+\begin{equation}\label{e:linear}
+ \liminf_{r\to\infty} V_{c/\sqrt r}\ge 0.3835 c-0.074 c^3 .
+\end{equation}
+For the harmonic iteration $H_n(a)$ of \cite{harmonic} started from two independent cone points, the same bound holds with $V_{c/\sqrt r}$ replaced by $H_{n_r}(c/\sqrt r)$ whenever $n_r/(m\log(2+mr))\to\infty$, where $m$ is the number of bonds.
+\end{corollary}
+\begin{proof}
+In the normalized Gaussian Hermite expansion of the relative spin a nonzero coefficient must have odd-order edges with boundary $\{x,y\}$. Indeed changing the gauge at a single site multiplies the sign by minus one precisely at a probe and multiplies the Hermite polynomial by the parity of its incident orders. The odd edges contain a path between the probes. The total degree is therefore at least $\|x-y\|_1$. The Hermite correlation identity gives
+\[
+ C(s^2)\le\E_{x,y}(1-s^2)^{\|x-y\|_1}.
+\]
+Take $s=k/\sqrt r$ for fixed $k>0$. The right side converges by Riemann sums to
+\[
+       \left[\int_0^1 2(1-v)e^{-k^2 v}\,dv\right]^2
+          =\left[\frac{2(k^2-1+e^{-k^2})}{k^4}\right]^2=:R(k).
+\]
+The distinct-pair convention changes the limit by zero. Formula \eqref{e:two} gives the lower bound
+\[
+    \sqrt{2/\pi_{\rm c}}\,\frac{1-R(k)}k c
+             -\frac{2\phi(1)}{3k^3}c^3 .
+\]
+Using $k=13/10$ and rounding down proves \eqref{e:linear}.
+
+For the iteration one may use any fixed $0<\eta<1$ instead of $1/2$ as the smaller radius fraction in the discretization of \cite[Theorem 2.1]{harmonic}. Indeed cubes of side $(1-\eta)a/(4\sqrt m)$ have diameter $(1-\eta)a/4$. Joining cells that contain a pair at distance below $\eta a$ still puts the complete product at distance below $a$. The same entropy estimate for the integer cube indices gives
+\[
+       H_n(a)\ge V_{\eta a}
+              -\frac{C_0m\log(2+\sqrt m/((1-\eta)a))}{n}
+\]
+with a numerical constant $C_0$. The error tends to zero at each fixed $c,\eta$ for the sequence in the corollary. Apply the first part with $\eta c$ and let $\eta\uparrow1$.
+\end{proof}
+
+The bound is linear near zero and uniform in placement. The desired half-level statement would require a lower limit of at least $1/2$ even as $c\downarrow0$. The half-space argument by itself does not provide that.
+
+\section{A restriction on transport at fixed sector optima}
+
+Fix $n\ge3$ and use the free square $[n]^2$, with $x=(1,1)$ and $y=(n,2)$. Let $D$ consist of the $n$ vertical bonds between the first and second rows. Consider the two words that are all plus and plus off $D$ with minus on $D$, respectively. Write $z_i$ for the disorder on the $i$th edge of $D$ and $X$ for the fixed disorder off $D$. The two words are the maximizers in the two respective probe sectors exactly when, up to ties,
+\begin{equation}\label{e:body}
+   \left|\sum_{i\in F\cap D}z_i\right|
+         \le \sum_{e\in F\setminus D} X_e\qquad
+   \text{for every nonseparating cut }F .
+\end{equation}
+This follows by comparison in the first sector to a flip on $F$, and then by the same comparison in the second sector. The conditional law of $z$ given these sector optima and $X$ is a standard Gaussian restricted to this centrally symmetric body $K_X$. The winning sign is the sign of $S=\sum_i z_i$.
+
+\begin{proposition}\label{p:body}
+There are positive-probability exterior events on which
+\[
+        \operatorname{Var}_{K_X} S\asymp1,\qquad |D|=n,
+\]
+yet the conditional probability of finding an opposite-sign point of $K_X$ within distance $a$ is at most $C(a+n^{-2})$. In particular a bound uniform over fixed exteriors at radii of order $\sqrt{\operatorname{Var}_{K_X} S/|D|}$ cannot move a positive fraction of the conditional law.
+\end{proposition}
+\begin{proof}
+Take every horizontal edge of row one in $[n^{-3},2n^{-3}]$ and every other exterior edge in $[2,3]$. All constraints except the empty cut are strict at zero. Indeed a cut contained in $D$ must be empty or all of $D$, by connectivity of the two sides. For $i\ge2$, flipping only $(i,1)$ is nonseparating and gives $|z_i|\le4n^{-3}$. Any nonseparating cut containing rung one has $(1,2)$ and $y$ on opposite sides, hence crosses a horizontal edge of row two, of capacity at least two. It follows that at every feasible $z_2,\ldots,z_n$ the conditional interval for $z_1$ contains $[-1,1]$. Cuts avoiding rung one impose no constraint on $z_1$, and those containing it are satisfied throughout this interval.
+
+Conditionally on the other entries the density of $z_1$ is thus bounded above by an absolute constant, its variance is bounded below by a positive constant by its mass on each of $[-1,-1/2]$ and $[1/2,1]$, and its second moment is bounded above. The variance assertion follows by total variance and $|S-z_1|\le4n^{-2}$. Two feasible points with opposite signs and distance below $a$ require $|z_1|\le a+4n^{-2}$ at the first point. The density bound proves the claim.
+\end{proof}
+
+The exterior event in this example is rare. It excludes a deterministic estimate based solely on that conditional variance. It leaves open estimates averaged over the winning sectors, or moves that change the exterior coordinates or the two sectors.
+
+\begin{thebibliography}{9}\raggedright
+\bibitem{iso} Gaussian isoperimetric inequality of Borell and Sudakov--Tsirelson. See M. Ledoux, \href{https://www.math.univ-toulouse.fr/~ledoux/Villani2.pdf}{\emph{The concentration of measure phenomenon}}, Gaussian isoperimetry.
+\bibitem{direct} EA project, \emph{Moving ordinary disorder across a change of ground state}, \texttt{EA\_directed.tex}.
+\bibitem{harmonic} EA project, \emph{An explicit iteration for opposite-sign transport}, \texttt{EA\_harmonic.tex}.
+\end{thebibliography}
+\end{document}

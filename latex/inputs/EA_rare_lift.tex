@@ -1,0 +1,172 @@
+\documentclass[11pt]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,booktabs,microtype}
+\usepackage[a4paper,margin=1.08in]{geometry}
+\usepackage[colorlinks=true,allcolors=blue]{hyperref}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{proposition}[theorem]{Proposition}
+\newcommand{\E}{\mathbb E}
+\newcommand{\PP}{\mathbb P}
+\newcommand{\R}{\mathbb R}
+\newcommand{\Var}{\operatorname{Var}}
+\newcommand{\tr}{\operatorname{tr}}
+\newcommand{\op}{\mathrm{op}}
+\newcommand{\HS}{\mathrm{HS}}
+\newcommand{\one}{\mathbf 1}
+\newcommand{\av}[1]{\langle #1\rangle}
+\newcommand{\dd}{\,\mathrm d}
+\numberwithin{equation}{section}
+\setlength{\emergencystretch}{1em}
+\newcommand{\Cov}{\operatorname{Cov}}
+
+\newcommand{\T}{\mathsf T}
+\newcommand{\Lo}{\mathsf L}
+\newcommand{\Hi}{\mathsf H}
+\newcommand{\Df}{\mathsf D}
+\newcommand{\Er}{\mathsf E}
+\newcommand{\EE}{\mathcal E}
+\title{A high-accuracy comparison for long random deletions}
+\author{EA project research notes}
+\date{December 2026}
+\begin{document}
+\maketitle
+
+\section{Statement}
+Consider the nearest-neighbor Ising exponent on the $d$-torus of side $L\ge3$,
+\begin{equation*}
+ \sum_{ij}w_{ij}\sigma_i\sigma_j+\sum_i H_i\sigma_i,\qquad
+ w_{ij}\sim N(0,\beta^2/(2d)),\qquad H_i\sim N(h,v).
+\end{equation*}
+The inputs are independent and the edges unoriented, with fixed $\beta,v>0$ and $h\in\R$. Write $\E_B$ for expectation over the ordinary disorder and two independent thermal replicas on the induced graph off $B$, extended by plus spins on $B$. Denote full expectation by $\E_0$.
+
+Take a geodesic $v_0,\ldots,v_k$, $0\le k\le d/\log^4d$. From a prescribed pool of at least $d/2$ axes unused by the geodesic draw an ordered sample of $k+W$ distinct axes $\alpha_i$ uniformly. Write $[s,t]$ for the displacement $\sum_{i=s}^t e_{\alpha_i}$. The list $B$ starts with $v_0+[1,W]$. In layer $j$, $1\le j\le k$, append to the list the three sites with base $v_j$ and respective displacements
+\begin{equation*}
+ [j,j+W-1],\qquad [j,j+W],\qquad [j+1,j+W].
+\end{equation*}
+This is a connected path, with its ends at distance $W$ from the two poles. Every site has at most nine neighbors in the list by projection on the old axes.
+
+\begin{theorem}\label{t:lift}
+For some $c>0$ set $R=\lceil\exp(c\sqrt{\log d})\rceil$, $W=R^3$. For all sufficiently large $d$, uniformly in the above data, every function $0\le G\le1$ of the two spin samples fixed before the lift satisfies
+\begin{equation}\label{e:lift}
+ \E_{\rm lift}\E_B G\le (1+o(1))(\E_0 G^2)^{1/2}
+                         +\exp(-R).
+\end{equation}
+\end{theorem}
+
+The ends allow us to attach short paths by \cite{short}. For two prescribed families of walks starting at the poles using at most $d/4$ further axes, exclude every such axis from the pool. The walks miss the core and we can fix a test involving them before drawing the lift.
+
+\section{Interpolation}
+Use ordered insertion as in \cite{long}. Start with the ordinary model off the list. An absence $\T$ does nothing. On inserting $u$ sample fresh ordinary bonds to every present neighbor $i$, subtract $w_{iu}$ from the field of $i$ and give $u$ a field with a specified signed measure. Evaluate the normalized test after all operations. For spin plus the relative multiplier is one, and for minus it is
+\begin{equation*}
+ x_u\exp\left(-2\sum_{i\sim u,\ i\ {\rm present}}w_{iu}\sigma_i\right),
+ \qquad x_u=e^{-2H_u}.
+\end{equation*}
+Hence the last operation implements absence at $x_u=0$.
+
+Interpolate evaluation at zero at the nodes
+\begin{equation*}
+ x_j=u e^{-C_*m-j},\quad 0\le j<m,\qquad
+ x_m=u e^{-C_*m-2m}.
+\end{equation*}
+Average in $u$ with smooth probability density supported in $(1,2)$. The signed field density $q_m$ has mass one and its first $m$ positive $x$-moments vanish. The support lies in $|H|\le C m$, and
+\begin{equation}\label{e:tv}
+ \|q_m\|_\infty\le C,\qquad \|q_m\|_1\le1+C e^{-m}.
+\end{equation}
+The weight at $m$ is $\prod_{j<m}(1-x_m/x_j)^{-1}=1+O(e^{-m})$. At $j<m$ the factor from $m$ costs at most $2e^{j-2m}$. The remaining factors are bounded together by $\prod_{r\ge1}(1-e^{-r})^{-2}$. Smoothing translates a fixed density in $H$.
+
+Choose $C_*$ large, then $a>0$ small, and finally $c>0$ sufficiently small. Write
+\begin{equation*}
+ m_0=\lfloor a\sqrt{\log d}\rfloor,\quad m_1=R,\quad
+ \Lo=q_{m_0},\quad \Hi=q_{m_1},\quad
+ \Df=\Hi-\Lo,\quad \Er=\T-\Hi.
+\end{equation*}
+Put $N=40W(R+1)$. In particular $N e^{-m_0}=o(1)$. Use $\T=\Lo+\Df+\Er$ at each operation.
+
+\begin{lemma}\label{l:stop}
+After any given initial disorder consider at most $6N+3$ further insertions from the list, all subsequent positions absent. Suppose the letters are $\Lo,\Df$, with at most $2R$ occurrences of $\Df$, and possibly a final $\Er$. The supremum norm after integrating these insertions is at most $e^{-bR^2}$ if the final $\Er$ is used, and at most $e^{-b R m_0^2}$ if at least $R$ differences are used without $\Er$, for a fixed $b>0$.
+\end{lemma}
+
+\begin{proof}
+Select only the final error if present ($m=R$), otherwise select $R$ differences ($m=m_0$). Write $p$ for the number selected. Each selected measure has zero moments of orders zero through $m$, support in $[0,2e^{-C_*m}]$ in the $x$ variable, and bounded variation. Total variation over all letters is at most $e^{O(R)}$ by \eqref{e:tv}. Fix bonds within the segment, discarding the event that some exceeds one in absolute value at total cost $O(N)e^{-c_1d+O(R)}$. Take unselected letters in absolute variation and fix all their other bonds.
+
+Each remaining row consists of independent bonds to the initial graph. For any remaining selected set $I$, after fixing all other arguments at nonnegative real values, divide the single-sample partition function by its all-plus-on-$I$ term. The result is
+\begin{equation*}
+ D=1+\sum_{\varnothing\ne S\subset I}r_S\prod_{i\in S}x_i
+\end{equation*}
+where the sum includes $S=I$. The reference spin law with $I$ positive is independent of the free rows by compensation. In $r_S$ the change of the internal factors costs at most $e^{C|S|}$ by the neighbor bound. The remaining multiplier is the exponential of minus twice the sum of the rows of $S$ against the initial spins, averaged over that reference law. Thus $r_S$ uses only the rows of $S$ among the free rows. Jensen and Gaussian moments give for $u\ge1$
+\begin{equation*}
+ \E r_S^u\le e^{C u^2 |S|},\qquad
+ \PP(r_S>e^{C_1m|S|})\le e^{-b_1m^2|S|}
+\end{equation*}
+for fixed sufficiently large $C_1$ and some $b_1>0$.
+
+When all these tests pass, on the polydisc of radius $e^{-(C_1+2)m}$ one has $|D-1|\le (1+e^{-2m})^p-1=o(1)$ and the two-sample numerator is bounded by $(1+e^{-2m})^{2p}$. The normalized test is holomorphic and bounded by ten there. Cauchy's estimate with $C_*>C_1+5$ and the moment cancellations save $e^{-b_2m^2|I|}$ after integration in $I$, since each surviving monomial has degree at least $m+1$ in each variable.
+
+Otherwise take the first failing subset $S$ in a fixed order. Integrate its arguments in absolute variation. Take the absolute value of the integral over the remaining arguments before dropping the priority conditions. The retained bad event uses only the rows of $S$, so we may apply the same bound recursively on $I\setminus S$ with these fixed rows, then use the tail estimate on $S$. There are at most $(p+1)^{p+1}$ ordered lists of removed sets and remainders up to an immaterial constant factor. The resulting bound $e^{O(R\log(R+1))-b_3m^2p}$ suffices in both cases.
+\end{proof}
+
+\section{A conditional second moment}
+Take a prefix through layer $t<k$ and reveal $\alpha_{t+1},\ldots,\alpha_{k+W}$. Then all later vertices are fixed. Alternatively take the full list and reveal nothing. A word in $\Lo,\Df$ is allowed if every $W$ successive layers, including shorter end intervals, contain at most $R$ differences. For a proper prefix also require no differences in the final $20W$ layers, or in the whole prefix if shorter.
+
+\begin{lemma}\label{l:prefix}
+On the graph with the remaining suffix absent, sum the signed disorder measures of any subfamily of allowed words chosen by positions, averaging over the unrevealed axes. With respect to the ordinary disorder law there, the resulting density has second norm at most $d$ for a proper prefix, and at most $1+o(1)$ for the full list.
+\end{lemma}
+
+\begin{proof}
+For two conditional copies $U,U'$ of the prefix call a vertex a contact if within distance one of the opposite list. Let $C$ count contacts on both lists with multiplicity, $M$ count shared sites once, and $n_D$ count differences on both. The integral of the product of the two likelihoods is zero unless all differences are contacts. Otherwise its absolute value is bounded by
+\begin{equation}\label{e:cost}
+ \exp(C_2 C+C_2(k+1)/d^2)\,d^{\eta M}\exp(C_2 R^2 n_D),\qquad \eta=10^{-4}.
+\end{equation}
+
+Here are details for uniformity of the constants. Given the bonds, the likelihood is the product over sites of $f_i(H_i+\xi_i)/\phi(H_i)$, where $\phi$ is the $N(h,v)$ density, $f_i$ is the letter density on $U$ and $\phi$ elsewhere. The shift $\xi_i$ sums bonds to later insertions, with original sites preceding all insertions. The shifts within one list are independent with variances $O(1/d)$ by the nine-neighbor bound. A site only in $U$ contributes after field integration
+\begin{equation*}
+ \int f_i(z)\exp\left(-\frac{2(z-h-\xi_i)\xi'_i+(\xi'_i)^2}{2v}\right)\dd z.
+\end{equation*}
+This is its mass at noncontacts. At contacts the absolute value is bounded by $C_3\exp(C_3(R|\xi'_i|+\xi_i^2+(\xi'_i)^2))$ by \eqref{e:tv}. A shared site gives at most $C_3\exp(C_3 \xi_i^2+C_3 m_0^2)$ for low letters by the support and density bounds, and the same with $m_0$ replaced by $R$ otherwise. Take $a$ small enough that $C_3m_0^2\le\eta\log d$. By Cauchy--Schwarz between lists and independence within each, the second norm of the random contact factors costs at most $e^{O(C)}$ since $R=o(\sqrt d)$.
+
+Off both lists the factor is $\exp(\xi_i\xi'_i/v)$. These pairs of shifts are independent across such sites. The Gaussian determinant formula bounds the log second norm of their product by
+\begin{equation*}
+ C_4\sum_i\left(|\Cov(\xi_i,\xi'_i)|+\Var(\xi_i)\Var(\xi'_i)\right)
+ \le C_5(M+(k+1)/d^2).
+\end{equation*}
+Indeed shared incoming edges come only from shared sites. Distinct sites have at most two common neighbors and only $O(k+1)$ cross pairs have distance at most two by projection. A final Cauchy--Schwarz gives \eqref{e:cost}.
+
+Condition on the second axis list. Say that a free index $i$ in the first is a hit when its axis occurs in the second list at index within $W+3$ of $i$. For any prescribed $u$ distinct free indices the probability all hit is at most $(C_6 W/d)^u$ by successive sampling. Contacts have layer numbers differing by at most one. At a contact all but at most one of the first displacement's coordinates occur in the opposite displacement. This also holds at side three.
+
+Partition layers from zero into intervals $[bW,(b+1)W-1]$. For a proper prefix call layers $j\le t-W$ interior, and for the full list call every layer interior. Mark an interval active if it contains an interior contact on the first list. Such a block forces at least $W-1$ hits in the free part of $[bW,(b+2)W]$. For $r$ prescribed active blocks this forces at least $r(W-1)/3$ distinct hits in a union of at most $3rW$ indices. Thus the probability is at most
+\begin{equation*}
+ 2^{3rW}(C_6 W/d)^{r(W-1)/3}\le d^{-rW/4}.
+\end{equation*}
+If there are $r$ active blocks the first list has at most $3rW$ interior contacts. For a proper prefix let $H$ count hits among the last $W$ free indices, all if fewer. At a remaining contact $j>t-W$ there are at least $t-j$ free indices in the displacement, all among these last $W$. Hence $t-j\le H+1$. Put $H=0$ for a full list and let $I$ indicate a proper prefix. We obtain
+\begin{equation*}
+ M\le 3rW+3H+6I,\qquad C\le 10(3rW+3H+6I).
+\end{equation*}
+The second bound uses the nine-neighbor bound on the opposite list. Nonzero difference positions on either list must be within one layer of an interior contact on the first, by the proper-prefix restriction. Each active interval enlarged by one at both ends is covered by three intervals of length at most $W$, so $n_D\le 6Rr$.
+
+The number of contact-supported word pairs is at most $2^C$. Since $R^3=W$, their total cost in \eqref{e:cost} is at most
+\begin{equation*}
+ \exp(O((k+1)/d^2))\,d^{(rW+H+I)/100}
+\end{equation*}
+for large $d$. The hit estimate gives $\E d^{H/50}\le (1+C_6 Wd^{-1+1/50})^W=1+o(1)$. Also $\E d^{rW/50}\le1+\sum_{j\ge1}(2d)^j d^{-jW(1/4-1/50)}=1+o(1)$. Apply Cauchy--Schwarz. For a full list the resulting upper bound on the second moment is $1+o(1)$ including the no-contact case, and for a proper prefix it is at most $2d^{1/100}$. This proves the lemma.
+\end{proof}
+
+\section{Stopping and grouping}
+\begin{proof}[Proof of Theorem~\ref{t:lift}]
+Expand in list order and stop a term at the first $\Er$ or when a difference brings the count of differences in the current and preceding $N-1$ layers to $R$. Leave subsequent sites absent. Surviving complete words form an allowed family. Apply Lemma~\ref{l:prefix} to them, then Cauchy--Schwarz to the thermal expectation of $G$ and Jensen to its square. This gives the first term of \eqref{e:lift}.
+
+At a stop in layer $j$ keep the final $N$ layers through $j$. Among the preceding $N$ layers choose, working backwards, the first of $R$ disjoint consecutive blocks of $20W$ layers free of differences. This is possible since that preceding interval contains fewer than $R$ differences. Cut immediately after this block. If there are fewer than $2N$ layers through $j$, use the empty prefix. The prefix is allowed for its own length. The remaining segment through the stop has at most $6N+3$ sites and at most $2R$ differences by splitting into two intervals of at most $N$ layers.
+
+Group words by stop position, cut and the entire segment from the cut through the stop. There are at most $O(d) \exp(O(R\log N))$ groups by the difference count. Given the suffix axes, the graph before the segment is fixed and the segment operation is a common function of its disorder. All present sites receive the same compensation rule regardless of their origin. Hence the compatible early family is first averaged and summed in Lemma~\ref{l:prefix}, at cost at most $d$ in total variation. Lemma~\ref{l:stop} bounds the remaining function uniformly. The total absolute contribution of the stopped groups is at most
+\begin{equation*}
+ O(d^2)\exp\{O(R\log N)-b\min(R^2,Rm_0^2)\}\le e^{-R}.
+\end{equation*}
+This proves the claim.
+\end{proof}
+
+\begin{thebibliography}{9}
+\bibitem{long} EA project. \emph{Restoring a long deleted path in the ordinary Gaussian model}. \texttt{EA\_long\_deletion.tex}.
+\bibitem{short} EA project. \emph{Two-sample comparison for short deletions}. \texttt{EA\_rare\_deletion.tex}.
+\end{thebibliography}
+\end{document}

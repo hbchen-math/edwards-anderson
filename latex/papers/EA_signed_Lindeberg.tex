@@ -1,0 +1,227 @@
+\documentclass[11pt]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,booktabs,microtype}
+\usepackage[a4paper,margin=1.08in]{geometry}
+\usepackage[colorlinks=true,allcolors=blue]{hyperref}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{proposition}[theorem]{Proposition}
+\newcommand{\E}{\mathbb E}
+\newcommand{\PP}{\mathbb P}
+\newcommand{\R}{\mathbb R}
+\newcommand{\Var}{\operatorname{Var}}
+\newcommand{\tr}{\operatorname{tr}}
+\newcommand{\op}{\mathrm{op}}
+\newcommand{\HS}{\mathrm{HS}}
+\newcommand{\one}{\mathbf 1}
+\newcommand{\av}[1]{\langle #1\rangle}
+\newcommand{\dd}{\,\mathrm d}
+\numberwithin{equation}{section}
+\setlength{\emergencystretch}{1em}
+\newcommand{\Cov}{\operatorname{Cov}}
+
+\newcommand{\pn}[1]{\|#1\|_{2,n}}
+\newcommand{\sgn}{\operatorname{sgn}}
+\title{Zero-field universality of the signed cascade\\
+\large Replacing nonlinear observations by averages of auxiliary signs}
+\author{EA project research draft}
+\date{December 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+We extend the proposed zero-field Gaussian local array theorem to independent centered bonds satisfying an averaged Lindeberg condition, including unbounded incident variances. A nonlinear field at one site depends on the fields of all its neighbors. Direct replacement in a log sum would differentiate through all those neighbors. We sample auxiliary signs so that each bond in the sampled linear term acts on just two sites. To avoid exponential moment assumptions we perform integration by parts with compactly supported tests and remove the cutoffs only in the Gaussian one-field limit.
+\end{abstract}
+
+\section{Result}
+
+Let $W_{ij}$, $1\le i<j\le n$, be independent centered bonds with variance $C_{ij}<\infty$. Extend by symmetry with zero diagonal. Write $d_i=\sum_j C_{ij}$ and assume
+\begin{equation}\label{e:ass}
+ n^{-1}\sum_i|d_i-1|\longrightarrow0,\qquad
+ n^{-1}\sum_{i<j}\E W_{ij}^2\one_{\{|W_{ij}|>\delta\}}\longrightarrow0
+ \quad(\delta>0).
+\end{equation}
+Use $w_{ij}=\beta W_{ij}$ with $\beta>0$ fixed and $B=\beta^2$. Take Ising replicas with exponent $\sum_{i<j}w_{ij}\sigma_i\sigma_j$ at the same disorder. Define
+\[
+ S_{ij}=\frac{C_{ij}}{\max(1,d_i,d_j)},\qquad
+ X_i^{ab}=\sigma_i^a\sigma_i^b,\quad R^{ab}=SX^{ab},\qquad
+ \pn x^2=\frac1n\sum_i x_i^2 .
+\]
+The reference array $\mathcal T^{ab}=e_ae_b\mathcal R^{ab}$ is made from independent fair signs and an independent SK Ruelle cascade with Parisi marginal $\mu$ at zero field and microscopic diagonal one.
+
+
+\begin{theorem}\label{t:lind}
+Under \eqref{e:ass}, using the Gaussian inputs stated in \cite{zero}, for every continuous test $g$ of finitely many entries,
+\begin{equation}\label{e:law}
+ \frac1n\sum_i|\E g(R_i)-\E g(\mathcal T)|\to0,\qquad
+ \frac1n\sum_{ij}S_{ij}\E(R_i^{12}-R_j^{12})^2\to0 .
+\end{equation}
+The assertions also hold with overlap averages in normalized rows of $C$ (zero on empty rows) and with edge weights $C$. In particular every fixed centered unit-variance law on nearest-neighbor tori in diverging dimension, scaled by $1/\sqrt{2d}$, gives the signed local SK array.
+\end{theorem}
+
+We use the Gaussian result at the level of its proof. In particular the one-sample estimates needed for the nonlinear observations in \cite{zero} are stronger than just the convergence of overlap distributions. The inputs from that paper include the zero-field support theorem in \cite[Appendix B]{lopatto}. Every statement below concerns the unmodified physical Gibbs law.
+
+We have $S\one\le\one$, $\sum(C_{ij}-S_{ij})\le 2\sum_i (d_i-1)_+=o(n)$, and $\Delta=\tr S^2/n\to0$. For the last fact the variance mass on $C_{ij}>2\delta^2$ is bounded by twice the second moment mass on $|W_{ij}|>\delta$. This proves also $\sum_{ij} C_{ij}\min(1,\sqrt{C_{ij}})=o(n)$. All errors measured against a uniformly bounded function cost $o(1)$ on replacing $C$ by $S$ in a normalized sum over pairs. The normalized rows of $C$ differ from those of $S$ before renormalization by a vanishing average absolute row distance. A vanishing average bounded error still vanishes with row weights $d_i$ by \eqref{e:ass}. These observations justify the changes of weight.
+
+\section{One-sample transfer}
+
+Write $\E_G$ for the Gaussian comparison with independent $w_{ij}$ of variance $B S_{ij}$. Use the field $U_i=\sum_j w_{ij}\sigma_j$ of one sample. The tests $f(u,\sigma)$ are bounded, odd under joint sign reversal, smooth with bounded derivatives through order four. This class includes the spin probe and smooth odd truncations of the hyperbolic sine probes in \cite{zero}. Define
+\begin{align*}
+ P_i&=\sum_j w_{ij} f(U_j-w_{ij}\sigma_i,\sigma_j),\\
+ \bar P_i&=\sum_j w_{ij} f(U_j,\sigma_j)
+       -B\sigma_i\sum_j S_{ij}\partial_1 f(U_j,\sigma_j).
+\end{align*}
+We keep $S$ in the correction under both laws.
+
+
+\begin{lemma}\label{l:approx}
+Under both systems $n^{-1}\sum_i\E|P_i-\bar P_i|\to0$.
+\end{lemma}
+\begin{proof}
+Taylor expansion leaves an error bounded by a constant times
+\[
+ \sum_j(w_{ij}^2+BS_{ij})\min(1,|w_{ij}|)
+\]
+at site $i$, plus the absolute value of
+\[
+ \sum_j (w_{ij}^2-BC_{ij})\partial_1 f(U_j-w_{ij}\sigma_i,\sigma_j)
+\]
+and the deterministic row mismatch times a constant. Here in the Gaussian comparison use $S$ also in place of $C$. The first error vanishes on average by \eqref{e:ass}. Discard rows with $d_i>2$ at vanishing normalized cost by their total variance. For $0<\delta<1$ replace $w_{ij}^2-BC_{ij}$ by $D_{ij}$, the centered version of $w_{ij}^2\one_{\{|w_{ij}|\le\delta\}}$. This costs $o(1)$ on average for fixed $\delta$.
+
+Expand the second moment of the remaining sum. Diagonal terms are bounded by $C_f\delta^2 B d_i$. For distinct $j,k$ the product of the two derivatives at fixed spins excludes both $w_{ij}$ and $w_{ik}$. Its thermal expectation as a function of these variables has bounded mixed derivative by boundedness of spins and the observable. By centering in both variables the term is bounded by
+\[
+ C_f \E|D_{ij}w_{ij}|\ \E|D_{ik}w_{ik}|
+ \le C_f\delta^2 B^2 C_{ij}C_{ik},
+\]
+using Cauchy--Schwarz. This costs $O(\delta^2)$ per retained row after summation. Take square roots and then $\delta\downarrow0$.
+\end{proof}
+
+
+Call a vector family admissible if its values lie in the unit cube and have deterministic nets of size $\exp(o(n))$ at every fixed radius in $\pn\cdot$. Examples are $S[-1,1]^n$ by singular value cutoff, and continuous functions with values in the unit interval of any fixed finite number of such families. Deterministic bounded multipliers are allowed after rescaling.
+
+\begin{proposition}\label{p:transfer}
+Let $A_i=\psi(P_i,U_i,\sigma_i)$ for bounded continuous $\psi$, and $a_i=\E_G A_i$. For any admissible $F$, even depending on the disorder and samples,
+\begin{equation}\label{e:transfer}
+ \frac1n\sum_i|\E F_i(A_i-a_i)|\to0 .
+\end{equation}
+The same is true for a finite number of probes in $\psi$.
+\end{proposition}
+\begin{proof}
+First use smooth bounded $\psi$ with bounded derivatives through order three and one probe. Replace $P_i$ by $\bar P_i$ using Lemma~\ref{l:approx}, also in the center. Write $\bar A_i,\bar a_i$ for the resulting quantities. Fix $M>1+\sup|f|$. Conditional on the disorder and the sample draw independent signs $\tau_{jl}$, $1\le l\le k$, with means $f(U_j,\sigma_j)/M$. Use $\widehat P_i$ obtained by replacing just the first sum in $\bar P_i$ by
+\[
+ \frac Mk\sum_{l=1}^k\sum_j w_{ij}\tau_{jl}.
+\]
+Write $\widehat A_i$ for the corresponding probe. Conditional variance gives
+$\E\pn{\widehat P-\bar P}^2\le M^2 B(1+o(1))/k$ in either model. In the Gaussian model we also have, for fixed $\eta>0$ and sufficiently large fixed $k$,
+\begin{equation}\label{e:exp}
+ \PP_G\left\{n^{-1}\|\widehat P-\bar P\|_1>\eta\right\}\le C e^{-c n}.
+\end{equation}
+Indeed with probability at least $1-C e^{-cn}$ we have $\|w\|_{\infty\to2}\le K\sqrt n$ for a sufficiently large $K$. For each sign vector this follows by Gaussian concentration for the Euclidean norm, with mean at most $\sqrt{Bn}$ and Lipschitz constant $\sqrt{2B}$, then a union bound. On this event use conditional Hoeffding for each of the $2^n$ linear forms testing the $\ell^1$ norm. For each such form the squared coefficients sum to at most $M^2K^2n/k$ by symmetry, proving \eqref{e:exp}.
+
+
+For deterministic $y$ in the unit cube, $\sum_i y_i(\bar A_i-\bar a_i)/n$ has exponentially small tails at any fixed deviation in the Gaussian model by the Lipschitz argument in \cite[Section 2]{zero}. Let $\mathcal N$ be a symmetric list of size $\exp(o(n))$ containing zero. Given $\epsilon>0$, by \eqref{e:exp} fix $k$ large enough that
+\[
+ \PP_G\left\{\max_{y\in\mathcal N}\sum_i y_i(\widehat A_i-\bar a_i)>n\epsilon\right\}
+ \le C_\epsilon e^{-c_\epsilon n}.
+\]
+Therefore for sufficiently small fixed $t>0$,
+\[
+ \limsup_n\frac1n\E_G\log
+ \left\langle\sum_{y\in\mathcal N}
+  \exp\left(t\sum_i y_i(\widehat A_i-\bar a_i)\right)\right\rangle_{\sigma,\tau}
+ \le t\epsilon .
+\]
+Indeed take expectation inside the log by Jensen and use boundedness on the exceptional event.
+
+For fixed $k$ the log above is the difference of two log sums with bounded first three derivatives in each bond coordinate, uniformly in $n$. In the numerator include the conditional log probabilities of all auxiliary signs. These are smooth with bounded derivatives since $|f|/M$ is uniformly below one. At fixed spins and auxiliary signs a changed bond affects $U$ and the first term in $\widehat P$ only at its endpoints. In the correction term its derivatives are bounded in summed absolute value by the column sums of $S$. Thus the exponent has the required derivatives, and so does its log sum by the cumulant formulas. Taylor replacement therefore costs $o(n)$, using \eqref{e:ass}, its Gaussian analogue and the $o(n)$ variance mismatch. Explicitly the cubic remainder can be bounded by a constant times $w^2\min(1,|w|)$ using also the second derivative bound.
+
+
+By Jensen for the thermal and auxiliary draws the limiting expected maximum of the normalized centered statistics in the original model is therefore at most $\epsilon$. Reverting to $\bar P$ costs at most $C/\sqrt k$ by conditional variance. We may choose $k$ arbitrarily large at fixed $\epsilon$. Use a net for $F$ multiplied by the deterministic signs of the expectations in \eqref{e:transfer}, then send its radius and $\epsilon$ to zero. This proves the result for smooth bounded functions. It works for finitely many probes by sampling a separate family of signs for each. Applying the result first to smooth cutoffs yields tightness at a uniform site because in the comparison model all exponential moments are uniformly bounded by Gaussian row deletion \cite[Section 2]{zero}. Approximation on compact sets gives the general assertion.
+\end{proof}
+
+\section{Limiting identities with no moment condition beyond variance}
+
+Retain the notation of \cite{zero} for the array of probes. In particular let
+\begin{gather*}
+ p_{ij}^a=f(U_j^a-w_{ij}\sigma_i^a,\sigma_j^a),\quad
+ c_{ib}=\sum_j S_{ij}p_{ij}^1\sigma_j^b,\\
+ d_i(f)=\sum_j S_{ij}(p_{ij}^1)^2,\quad
+ C_i^{ab}(f)=\sum_j S_{ij} f(U_j^a,\sigma_j^a)\sigma_j^b.
+\end{gather*}
+We distinguish the marked overlap $C_i^{ab}(f)$ from the bond variance $C_{ij}$. The difference between deleted and full versions of the marks is $o(1)$ in mean absolute error at a uniform root, since $\sum_{ij} S_{ij}\E\min(1,|w_{ij}|)=o(n)$. Thus they can all be used in \eqref{e:transfer} after rescaling and approximation.
+
+
+Pass to a joint subsequential distributional limit of two random probability laws at a uniform site $I$. These are the annealed site law in the present model and that in the Gaussian comparison at the same index. Keep all fields, spins, marked overlaps and coefficients above for countably many probes closed under rational linear combinations, including $\sigma$ and smooth odd truncations of the probes of \cite{zero}. The laws are tight as random measures since their barycenters are tight by Proposition~\ref{p:transfer}. For instance choose compact sets with barycentric outside masses $\epsilon 2^{-2k}$ and impose outside masses at most $2^{-k}$ for all $k\ge1$ on the random measures. This gives a tight set of measures with failure probability at most $\epsilon$.
+
+Fix almost any pair of limiting laws. In the first, for $l$ old samples let $\mathcal A_l$ be generated by their $R,C(f)$ arrays and the first sample's $d(f)$ as in \cite{zero}. Then
+\begin{enumerate}
+\item The one-sample vector $(P^1(f),U^1,\sigma^1)$, jointly for all probes, is independent of $\mathcal A_l$ and has the one-sample law of the Gaussian comparison limit. In particular it has exponential moments of every fixed order in every fixed finite set of coordinates.
+\item $c_1(f)$ and $d(f)$ are deterministic and identical in the two limiting laws. Also $c_b(f)=C^{1b}(f)$ for every $b$.
+\end{enumerate}
+For the first assertion test Proposition~\ref{p:transfer} against continuous functions of the old marked arrays. Use a countable determining family, with $F=1$ included. For the second take $a_i=f(U_i,\sigma_i)\sigma_i$ or $f(U_i,\sigma_i)^2$. Testing with
+$F=S\sgn(S(a-\E_G a))$ gives $n^{-1}\E\|S(a-\E_G a)\|_1\to0$. The Gaussian comparison has the same property. Retain these bounded deterministic site centers in the subsequence as well. This proves the assertions. The ordinary field $U^1$ has the scalar terminal law by \cite{zero}.
+
+
+\begin{lemma}\label{l:ste}
+In the first limiting law, write $P=P^1(f)$, $c_b=c_b(f)$, $d=d(f)$. For $1\le a\le l$ and a test $G=G(P,U^1,\ldots,U^l)$ smooth with at most exponential growth, including its first derivatives, conditionally on $\mathcal A_l$ one has
+\begin{align}
+ \E[PG/B\mid\mathcal A_l]
+ &=\E\left[d\partial_PG+\sum_{b\le l}c_b\partial_b G
+       +G\Big(\sum_{b\le l}c_b\sigma^b-lc_{l+1}\sigma^{l+1}\Big)
+       \,\middle|\,\mathcal A_l\right],\label{e:p}\\
+ \E[U^a G/B\mid\mathcal A_l]
+ &=\E\left[c_a\partial_PG+\sum_{b\le l}R^{ab}\partial_bG
+       +G\Big(\sum_{b\le l} R^{ab}\sigma^b-lR^{a,l+1}\sigma^{l+1}\Big)
+       \,\middle|\,\mathcal A_l\right].\label{e:u}
+\end{align}
+The signs on the right can be replaced by their corresponding $\tanh U^b$ inside the expectations.
+\end{lemma}
+\begin{proof}
+First take smooth compactly supported $G$ and a bounded continuous multiplier of finitely many old marked overlaps. Use the deleted-row versions of all marks at the tested site $i$. At fixed spin tuples the marks and the coefficients $p_{ij}^1$ do not involve the incident bonds. Expand $P_i$ or $U_i^a$ on the left and use
+\[
+ |\E[w F(w)]-\E[w^2]\,\E F'(w)|
+ \le C_F\{\E[w^2\min(1,|w|)]+\E[w^2]\min(1,\sqrt{\E[w^2]})\},
+\]
+for centered $w$, by Taylor expansion at zero. The first two derivatives of $F$ here are bounded uniformly since the fields are linear in the incident row at fixed spins and all differentiated Gibbs factors have bounded scores. The errors are summable to $o(n)$, and replacing variances by $B S_{ij}$ has the same cost.
+
+
+Differentiating $G$ gives the first two terms inside each conditional expectation, since its arguments have derivatives $p_{ij}^1$ and $\sigma_j^b$. Differentiating the Gibbs measures gives the remaining terms. No quantity multiplying the sign in those terms depends explicitly on the spin at $i$ given the off-site spins, proving the conditional mean replacement. All terms now have bounded tests, including the left side thanks to compact support. Absolute errors integrated over the site index tend to zero, so the identities hold in almost every limiting law. Use countable determining tests first, then approximation. Exponential integrability in the limit, with H\"older for different replicas, permits removal of the cutoffs there.
+\end{proof}
+
+\section{Recovering the array and spatial agreement}
+
+We explain exactly which parts of \cite{zero} can now be applied. The left side of \eqref{e:p} for $G=e^{tP}$ is determined by the matched one-sample law. Writing $M(t)=\E e^{tP}$, the tilt by $e^{tP}/M(t)$ preserves the law of every $\mathcal A_l$. Equation \eqref{e:u} with $G=e^{tP+zU^b}$ and $a=b$ gives a log moment bound $Bz^2/2+2lB|z|$ for $U^b-Btc_b$ under this tilt conditional on $\mathcal A_l$ for $b\le l$. Thus the tilted conditional expectation of $c_b\tanh U^b$ differs from $|c_b|$ by at most $C_{B,l}/t$ for $t>0$, by $1-\tanh x\le2e^{-2x}$. Condition first on $\mathcal A_{l+1}$ for the extra replica. In particular
+\[
+ \E |c_2|=\lim_{t\to\infty}
+ \left(|c_1|+td-\frac{M'(t)}{B M(t)}\right),\qquad
+ l\,\E[|c_{l+1}|\mid\mathcal A_l]=\E|c_2|+\sum_{b=2}^l |c_b| .
+\]
+The first expression is the same in the matched Gaussian law. It equals $\int |L_f(r)|\mu(\dd r)$ by the Gaussian identification in \cite{zero}, with $L_f$ the scalar pair expectation there. This holds for every rational linear combination on the list.
+
+
+For clarity, no unbounded probe is evaluated on a finite non-Gaussian row. For each positive integer $z$, let $f_z(x)=\sinh(zx)/\E\exp(zY_1)$, where $Y_1$ has the zero-field scalar endpoint law. Take bounded smooth odd truncations converging pointwise to $f_z$, dominated in absolute value by $|f_z|$. For each bounded continuous test $a$ of the one-sample field, the same admissible test argument as for $d(f)$ shows that the limiting $S$-average is $\E a(Y_1)$ almost surely, using the Gaussian one-site identification. Applying this also to absolute differences of truncations bounds the corresponding differences of the limiting marked overlaps by the scalar $L^1$ distances. Thus their limits $C_z^{ab}$ exist with $|C_z^{ab}|\le1$. The scalar functions converge uniformly in $r$ by the common field marginal.
+
+The absolute-value reconstruction of \cite{zero} now applies. Briefly, for $\mu\ne\delta_0$, $L_{f_z}(r)\to1$ for $r>0$ and $\mu(\{0\})=0$. A subsequential limit $D^{ab}$ of $C_z^{ab}$ has absolute value one by the matched first absolute moment. Using the spin probe in linear combinations with this probe determines the law of $D^{ab}R^{ab}$ by its expected absolute distance from every real number. It is $\mu$ since $L_\sigma(r)=r$ on its support. Hence $D^{ab}=\sgn R^{ab}$. Keeping a third probe gives $C_z^{ab}=\sgn(R^{ab})L_{f_z}(|R^{ab}|)$ simultaneously. The conditional identities above give all the Ghirlanda--Guerra identities for $|R|$ conditioned on signed old overlaps by the same distance tests. The squared Gram array and the coherent-sign lemma of \cite{zero} then give the signed cascade law. If $\mu=\delta_0$ use the spin probe alone. This proves the first part of \eqref{e:law} by arbitrary subsequence extraction.
+
+
+For edge agreement draw an ordered edge $(I,J)$ with probabilities proportional to $S_{ij}$. Its endpoint distribution is asymptotically uniform in total variation. Pass to a joint limit of $A=R_I^{12},D=R_J^{12}$ and the fields and signs at $J$. They have the required limiting exponential moments by the one-sample comparison. In \eqref{e:u} for $l=2$ at $J$ one may condition additionally on $A$, for tests of the two fields alone. Indeed at fixed edge $A,D$ are functions of the sampled spins alone, and the total approximate integration by parts errors are still $o(1)$ since the sampling probabilities of $J$ are at most $(1+o(1))/n$. Remove the contribution of spin $J$ from $A$ to replace root signs by conditional means, at vanishing cost since $\E S_{IJ}=o(1)$. Also $U_J^1$ is independent of $(A,D)$ in the limit. For products of continuous functions of $A,D$ this follows from \eqref{e:transfer} by summing first over $I$, using admissibility of $S$-averages and the Gaussian scalar one-site law.
+
+For each fixed $z$ the edge identity
+\[
+ \frac{\E[e^{zU_J^1}\tanh U_J^2\mid A]}{\E e^{zY_1}}
+    =\sgn(A)L_{f_z}(|A|)
+\]
+follows by first using bounded odd truncations against $\sigma_J^2$, summing over $J$ to obtain the marked overlap at $I$, and removing the truncations only in the limit. Joint replica reversal supplies the exponential from the hyperbolic sine. This verifies all the inputs in the edge argument of \cite{zero}.
+
+
+In detail the tilted second field minus $BzD$ has bounded exponential moments conditionally on $A,D$, uniformly in $z$. For nontrivial $\mu$ this gives agreement of signs by sending $z$ to infinity. Restricting the centered field to a fixed interval of tilted probability at least one half then gives
+\[
+ c_B\E[e^{-2Bz|D|}\mid A]\le 1-L_{f_z}(|A|)\le C_B e^{-2Bz|A|}.
+\]
+The last inequality is scalar. Thus $|D|\ge|A|$ almost surely, and equality follows by symmetry. This proves the remaining assertion, immediate for $\mu=\delta_0$.
+
+\begin{thebibliography}{9}
+\bibitem{zero} EA project. \emph{The signed local overlap array at zero field}. Gaussian proof, \texttt{EA\_zero\_RPC.tex}.
+\bibitem{lopatto} P.~Lopatto. \emph{Parisi measure of the Sherrington--Kirkpatrick model with external field}. \href{https://arxiv.org/abs/2610.00127}{arXiv:2610.00127}, 2026.
+\end{thebibliography}
+\end{document}

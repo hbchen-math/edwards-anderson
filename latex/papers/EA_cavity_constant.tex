@@ -1,0 +1,315 @@
+\documentclass[11pt]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,microtype}
+\usepackage[a4paper,margin=1in]{geometry}
+\usepackage[colorlinks=true,allcolors=blue]{hyperref}
+\newcommand{\E}{\mathbb E}
+\newcommand{\R}{\mathbb R}
+\newcommand{\PP}{\mathbb P}
+\newcommand{\tr}{\operatorname{tr}}
+\newcommand{\Var}{\operatorname{Var}}
+\newcommand{\Cov}{\operatorname{Cov}}
+\newcommand{\av}[1]{\langle #1\rangle}
+\newcommand{\dd}{\,\mathrm d}
+\newcommand{\pn}[1]{\|#1\|_{2,n}}
+\newcommand{\bn}[1]{\|#1\|_{1,n}}
+\newcommand{\one}{\mathbf 1}
+\newcommand{\op}{\mathrm{op}}
+\newcommand{\cP}{\mathcal P}
+\newcommand{\cA}{\mathcal A}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\numberwithin{equation}{section}
+\setlength{\emergencystretch}{1em}
+\newcommand{\st}{\mathsf S}
+\newcommand{\EE}{\mathcal E}
+\title{The full cavity law in a deterministic nonzero field\\
+\large Local probes obtained by projecting Gaussian bonds}
+\author{EA project research draft}
+\date{17 December 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+We identify the distribution of the log odds at a single vertex of a diffuse Gaussian Ising spin glass in a constant external field, assuming equality in the scalar Parisi upper bound. The statement extends to any finite list of systems with positive definite bond correlations. Gaussian labels extracted from the bonds replace the independent site variables used to invert the cavity transform in a random field. On a set of large Gibbs mass, a shift of one label acts like a shift of one site field. The joint law consists of a Gaussian vector and independent residuals.
+\end{abstract}
+
+\section{Results}
+
+Let $S$ be symmetric, nonnegative with zero diagonal, $S\one\le\one$, $n^{-1}\one^\top S\one\to1$, $n^{-1}\tr S^2\to0$. The spin exponent is
+\[
+ \beta\sum_{i<j}\sqrt{S_{ij}}J_{ij}\sigma_i\sigma_j+h\sum_i\sigma_i,
+ \qquad B=\beta^2>0,\qquad h\ne0.
+\]
+Each layer $\ell=1,\ldots,k$ has independent standard normal inputs across edges. At each edge the $k$ inputs have a joint Gaussian law with positive definite correlation matrix $R$, the same at each edge, and these vectors are independent across edges. Write
+\[
+ m_i^\ell=\av{\sigma_i^\ell},\qquad
+ \xi_i^\ell=\operatorname{atanh}m_i^\ell-h.
+\]
+Thus $\xi_i^\ell$ is the cavity field, defined by the half log ratio with the field at $i$ removed.
+
+Use the scalar SK Parisi minimizer $\mu$, put $a=\min\operatorname{supp}\mu>0$ and let
+\[
+ \partial_t\Phi=-\tfrac B2(\Phi_{xx}+\mu([0,t])\Phi_x^2),
+ \qquad \Phi(1,x)=\log(2\cosh x),\qquad F=\Phi_x(a,\cdot).
+\]
+Assume at this parameter
+\begin{equation}\label{e:hyp}
+ \frac1n\E\log Z\to\cP=\Phi(0,h)-\frac B2\int_0^1 t\mu([0,t])\dd t.
+\end{equation}
+Define $K(c)=\E F(h+Y)F(h+Y')$ for centered Gaussian arguments with variances $Ba$ and covariance $c$. Define $Q_{\ell\ell}=a$ and
+\begin{equation}\label{e:q}
+ Q_{\ell j}=K(B R_{\ell j}Q_{\ell j}),\quad \ell\ne j,
+ \qquad C=B R\circ Q
+\end{equation}
+where $\circ$ denotes entrywise product. The scalar support identities $K(Ba)=a$, $BK'(Ba)\le1$ imply existence and uniqueness in $[-a,a]$ by contraction. The derivative bound throughout $[-Ba,Ba]$ follows by Cauchy--Schwarz on Gaussian differentiation. Iterating from $aI$ shows $Q\succeq0$ by the Schur product theorem and the Gaussian representation of the update. In particular $C\succeq Ba\lambda_{\min}(R)I$.
+
+\begin{theorem}\label{t:law}
+There is a unique probability law $\nu$ on $\R$ with
+\begin{equation}\label{e:nu}
+ \int \tanh(x+z)\,\nu(\dd z)=F(x)\qquad(x\in\R).
+\end{equation}
+Let $G\sim N(0,C)$ and let $V_1,\ldots,V_k$ be independent with law $\nu$, independent of $G$. For each bounded continuous $f$ on $\R^k$,
+\begin{equation}\label{e:law}
+ \frac1n\sum_i\left|\E f((\xi_i^\ell)_\ell)-\E f(G+V)\right|\longrightarrow0.
+\end{equation}
+The law $\nu$ is symmetric. It is nondegenerate precisely when the support of $\mu$ contains more than one point. Its moment generating function satisfies $\E e^{t V_1}\le e^{B(1-a)t^2/2}$.
+\end{theorem}
+
+The one-layer conclusion gives every power of the magnetization at fixed disorder after disorder averaging. Indeed put $f_0(x)=1$, $f_1(x)=\Phi_x(0,x)$, and $f_{j+1}=f_{j-1}-f_j'/j$ for $j\ge1$. Then $n^{-1}\sum_i|\E m_i^j-f_j(h)|\to0$ by the transform and differentiation. The theorem also permits repeated powers of any one layer in a finite joint moment.
+
+\section{An auxiliary Gaussian observation}
+
+The statement in positive field variance in \cite{cond} uses the actual site fields to vary each argument in a transform of the cavity law. At zero field variance we instead reveal Gaussian projections of the bonds. Write
+\[
+ M=\Phi_x(0,h)\ne0,\qquad
+ (Dz)_{ij}=\sqrt{S_{ij}}(z_i+z_j)\quad(i<j),\qquad
+ c(\sigma)_{ij}=\sqrt{S_{ij}}\sigma_i\sigma_j .
+\]
+Then $\|D\|_{\op}^2\le2$ and $D^\top c(\sigma)=\sigma(S\sigma)$ coordinatewise. Fix a small $\gamma>0$ and put $s=\beta\gamma M$ and $u=s^2$. We first treat $R$ in a neighborhood of $I$. Use the representation
+\begin{equation}\label{e:decomp}
+ J^\ell=\widehat J^\ell+\gamma D Z^\ell,
+ \qquad\Cov(\widehat J^\ell,\widehat J^j)
+ =R_{\ell j} I-\one_{\{\ell=j\}}\gamma^2 DD^\top ,
+\end{equation}
+where all $Z_i^\ell$ are independent standard normals independent of the centered Gaussian residual arrays. This is admissible whenever $2\gamma^2<\lambda_{\min}(R)$. The labels are auxiliary observations and do not alter the joint law of the original inputs.
+
+Put $U_i^\ell=h+s Z_i^\ell$, $X_i^A=\prod_{\ell\in A}\sigma_i^\ell$ for $A\subseteq[k]$, and
+\[
+ b_A(x)=\E\prod_{\ell\in A}F(x_\ell+G_\ell'),\qquad
+ G'\sim N(0,C-u I).
+\]
+Take $u<Ba/4$ and $\lambda_{\min}(R)>1/2$. All replicas from different layers are conditionally independent given the disorders.
+
+\begin{lemma}\label{l:cond}
+For small enough fixed $\gamma>0$ and sufficiently small $\max_{\ell\ne j}|R_{\ell j}|$,
+\begin{equation}\label{e:conditional}
+ \frac1n\sum_i\E_Z\left|\E_{\widehat J}\prod_{\ell\in A}m_i^\ell-b_A(U_i)\right|\to0
+\end{equation}
+for every $A\subseteq[k]$. For a single layer put the maximum equal to zero.
+\end{lemma}
+
+\begin{proof}
+We give the changes to the small correlation comparison of \cite[Section~2]{cond}, using the signed shift in \cite[Section~2]{moment}. We include the trial function and the two endpoint estimates since the negative covariance in \eqref{e:decomp} is essential.
+
+\paragraph{Restriction and conditional fields.}
+For $\epsilon>0$ use the band
+\[
+ \cA_\epsilon=\{\sigma:\pn{S\sigma-M\one}\le\epsilon\},
+ \qquad \pn z=\|z\|_2/\sqrt n .
+\]
+By \cite[Theorem~1.1]{cond} with a singleton spin product, or \cite[Section~3]{moment}, the expected original Gibbs mass outside this band tends to zero. The band is eventually nonempty. On the band replacing the revealed field contribution $\beta\gamma\sum_i Z_i^\ell\sigma_i(S\sigma)_i$ by $s\sum_i Z_i^\ell\sigma_i$ costs at most $n\beta\gamma\epsilon\pn{Z^\ell}$ in the exponent. For the residual bonds,
+\begin{equation}\label{e:cov}
+ \left|B\gamma^2 c(\sigma)^\top DD^\top c(\tau)-u\sigma\cdot\tau\right|
+ \le 2n B\gamma^2\epsilon\qquad(\sigma,\tau\in\cA_\epsilon).
+\end{equation}
+These estimates are uniform and do not replace any Gaussian covariance by a matrix of indefinite sign in the actual recursion.
+
+\paragraph{Trial and recursion.}
+Complete $S$ on the diagonal by the deficits, writing $S_0$ for the resulting stochastic matrix, and let $\st$ denote its direct sum across layers. This corresponds to adding configuration-independent Gaussian constants, correlated across layers by $R$, only to the undeformed part of the Gaussian process. Leave $D$ unchanged. Write $\alpha=\max_{\ell\ne j}|R_{\ell j}|$, $\kappa=(k-1)B\alpha a$. Let $\Gamma$ have diagonal $\kappa$ and off-diagonal entries $C_{\ell j}$. It is positive semidefinite by diagonal dominance. Use
+\[
+ \theta(t)=(1-t)\kappa-tu,\qquad \zeta=\kappa+u,\qquad
+ x^*=Bq-\zeta
+\]
+for $0\le t\le1$, where $q_1\le\cdots\le q_K$ in $[a,1]$ form a quantile mesh for $\mu$, $w=1/(K+1)$. Scalar paths $x$ have nondecreasing coordinates $x_j\ge0$ with $x_0=0$ and inner product $(x,y)_w=w\sum_{j=1}^K x_jy_j$. Write $[\cdot,\cdot]$ for this inner product averaged over the $kn$ sites of all layers.
+
+For $\phi_{0,x}$ use the scalar recursion starting at a given field, with independent Gaussian increments of variances $x_j-x_{j-1}$ integrated backwards at log moment parameters $jw$, and terminal function $\log(2\cosh)$. Define
+\[
+ \Psi(x)=\tfrac12(\kappa+x_K)-\E\phi_{0,x}(h+\sqrt\zeta\,G_0),
+ \qquad d=2\nabla\Psi(x^*),\qquad b=d\sqrt{Bq-u}
+\]
+where $G_0$ is standard normal and the gradient uses the weighted scalar product. Consider
+\begin{align}
+ V(t,x)={}&\Psi(x^*)-(d,Bq-u)_w\notag\\
+ &+\min_z\left\{\tfrac12[z,x+\theta(t)]+\tfrac12[b^2/z,1]+\tfrac{Bt}4[z,\st z]\right\},\label{e:trial}
+\end{align}
+over nondecreasing rows $2m\le z_{ij}\le2$ for a small constant $m>0$.
+
+For $\zeta\le Ba/2$, all $b_j$ exceed a uniform $b_*>0$ by \cite[Lemma~2.1]{coupled}, since $h\ne0$. Choose $2m<\min(1,b_*/\sqrt{3B})$ and require $\zeta\le\min(Bm,b_*^2/8)$. Then $b_j^2/z+\theta(t)z$ is uniformly strongly convex in $\log z$ on the indicated range, with second derivative at least $b_*^2/2-2u$. The minimizer is unique, Lipschitz in $x$, and
+\[
+ \nabla_x V=z/2,\qquad \partial_t V=B[z,\st z]/4-\zeta[z,1]/2 .
+\]
+At $(1,0)$ replacing the logs by their average over sites decreases the objective by Jensen, using stochasticity of $\st$. For a common row $r$, the arithmetic-geometric mean inequality for $(Bq-u)r$ and $b^2/r$ gives
+\begin{equation}\label{e:end}
+ V(1,0)\ge \Psi(x^*)-\tfrac B4(q,q)_w.
+\end{equation}
+
+At time zero we have the strict estimate
+\begin{equation}\label{e:start}
+ V(0,x)\le\frac1{kn}\sum_i\Psi(x_i)-c_1\|x-x^*\|^2
+ \qquad(\max_i x_{iK}\le2B)
+\end{equation}
+with the norm of $[\cdot,\cdot]$. Indeed the strict scalar support inequality of \cite[Lemma~2.1]{coupled} uses the actual field variance $\zeta$. It also holds with the square roots using $\kappa$ in place of $\zeta$ since for $p,r\ge0$
+\[
+ \sqrt{(\zeta+p)(\zeta+r)}-(\zeta+p)
+ \ge \sqrt{(\kappa+p)(\kappa+r)}-(\kappa+p)
+\]
+by Cauchy--Schwarz, and the path derivatives are nonnegative. The constant shift $-u/2$ in $\Psi$ cancels. Thus the block minimization of \cite[Lemma~2.2]{coupled} applies with the square-root offset $\kappa$. Explicitly, the unconstrained positive ordered minimizer of the time-zero objective induces the path $b^2/z^2-\kappa$. It is nondecreasing, with each block of constant $z$ having the same mean as the corresponding input on that block and no larger final partial sums. Its range lies in $[0,2B]$, so the lower cutoff is inactive. Clipping $z$ above at two raises the induced path to its maximum with $b^2/4-\kappa$. The strict scalar remainder together with the block comparison in that lemma gives \eqref{e:start}. The constants there are uniform for sufficiently small $\zeta$, by the lower bounds on the scalar slopes with $h\ne0$.
+
+\paragraph{Comparison over the layers.}
+Keep the labels fixed. At time $t$ use the residual bonds from \eqref{e:decomp} times $\sqrt t$, the fixed fields $U$, and an independent Gaussian vector of covariance $(1-t)\Gamma$ across layers at each site. Integrate the residual bonds and these extra Gaussian fields at level one. Use independent Gaussian site increments of variances $x_{ij}-x_{i,j-1}$ at the respective levels. Restrict the terminal spins to the product of the $k$ bands. For any $\|y\|_2\le\sqrt n$, add $\lambda(t)\mathcal B$ to the exponent, with $\lambda(t)=\lambda_0-B\alpha t$ and
+\begin{align*}
+ \mathcal B={}&\sum_{\ell<j}
+ \big(X^{\{\ell,j\}}-Q_{\ell j}\one\big)^\top |S_0|\big(X^{\{\ell,j\}}-Q_{\ell j}\one\big)
+ +n^{-1}\big(y^\top(X^A-b_A(U))\big)^2,
+ \qquad |S_0|=(S_0^2)^{1/2}.
+\end{align*}
+Write $X_0^{\rm rec}$ for the backward logarithmic average of the terminal log sum with parameters $jw$ and put
+\[
+ \mathcal F(t,x)=Bt/4+\theta(t)/2+(2kn)^{-1}\sum_i x_{iK}
+                       -(kn)^{-1}X_0^{\rm rec}.
+\]
+The term $\theta(t)/2$ is a deterministic correction. It need not be the variance of any of the Gaussian variables.
+
+For $p_{ij}$ the tilted expectation of the squared conditional spin mean at level $j$ and $L_j$ the normalized $\st$-weighted sum of the squared conditional two-spin means under the same tilt, we have
+\begin{equation}\label{e:derivatives}
+ \nabla_x\mathcal F=p/2,\qquad
+ \partial_t\mathcal F\ge\frac B4\sum_j w L_j-\frac\zeta2[p,1]
+                    -C_k(Bw+B\gamma^2\epsilon).
+\end{equation}
+Here the conditional means integrate all future increments and spins after the indicated level. To check the diagonal derivative, use \eqref{e:cov} in Gaussian differentiation. The covariance derivative within a layer at product $z=\sigma\tau$ is $Bz^\top S_0 z/2-\zeta\one^\top z$ to error $2nB\gamma^2\epsilon$. Its self part cancels the time derivative of the deterministic terms. For two different layers the derivative is exactly
+\[
+ \tfrac B2 R_{\ell j}\left((z-Q_{\ell j}\one)^\top S_0(z-Q_{\ell j}\one)-nQ_{\ell j}^2\right).
+\]
+As in \cite[Section~2]{cond}, at each common level the expected value of $\mathcal B$ with independent conditional continuations of each layer is bounded by its original expectation. Indeed the terminal constraint factors by layer. Conditional future Gaussian transitions factor under the reference law, and replacing the tilted future by the product of its layer marginals decreases relative entropy at every transition after averaging. Every exponent term except $\lambda(t)\mathcal B$ retains its mean, so the claim follows by optimality in the Gibbs entropy formula when $\lambda(t)>0$. Using $-|S_0|\preceq S_0\preceq |S_0|$, the cross quadratic errors from the self terms and all the split terms together are at most $B\alpha\EE\mathcal B$ before normalization, where $\EE$ is tilted expectation. This is canceled by the derivative of $\lambda$. The remaining constants cost $O_k(Bw)$ after normalization since $1-Kw=w$. This proves \eqref{e:derivatives}.
+
+\paragraph{Initial estimate conditional on the Gaussian labels.}
+It suffices to compare at arrays
+\[
+ x=B\st z'-\zeta,\qquad m\le z'_{ij}\le 3/2,
+\]
+with ordered rows. They lie between zero and $2B$. At time zero enlarge the spin sum to remove the band, which decreases $\mathcal F$. The one-site functions are
+\[
+ \Psi_{U_i^\ell}(x_i^\ell)=\tfrac12(\kappa+x_{iK}^\ell)
+    -\E\phi_{0,x_i^\ell}(U_i^\ell+\sqrt\kappa\,G_0).
+\]
+Their mean over the labels equals $\Psi$. At each fixed mesh their empirical averages differ from the averages of $\Psi$ by $o(1)$ uniformly over the displayed arrays almost surely. Indeed at fixed paths the normalized average has Gaussian Lipschitz constant $O(n^{-1/2})$, and the paths admit nets of cardinality $\exp(o(n))$ at each fixed normalized radius by truncating singular values of $\st$, since $\tr S_0^2=o(n)$. The scalar functions are uniformly Lipschitz in path norm by their derivative bounds.
+
+For clarity, the linearization of $\lambda_0\mathcal B$ now proceeds as follows. Each summand takes the form $\|P_D(X^D-a_D)\|_2^2$ with $P_D=|S_0|^{1/2}$ for pairs and $P_A=y^\top/\sqrt n$ for the last term, treating duplicate labels separately. Use nets of the sets $P_D[-2,2]^n$ and the identity $\|z\|_2^2=\max_v(2v^\top z-\|v\|_2^2)$. The norms of these maps are at most one and $\tr|S_0|=o(n)$, so the same net estimate holds uniformly in $y$. At fixed $K$ the error in the normalized backward logarithmic average for passing to a maximum over the net is at most the log of its size divided by $wkn$ by subadditivity of the successive powers, in addition to the squared net radius times a fixed constant.
+
+At linear probes $l_D=2\lambda_0P_D^\top v_D$ the unrestricted zero-time recursion factors across sites. In each site it has Hessian in the probe coefficients bounded by $C_k I$ since the tilted Hessian of a bounded spin observable is at most its conditional variance. Replacing the level-one logarithmic average over the $\Gamma$ field by ordinary expectation costs $O_k(w)$ by Gaussian concentration in that field. At zero probes the linear coefficients at the target path are
+\[
+ b_D^K(U_i)=\E_{G^\Gamma}\prod_{\ell\in D}
+    \phi_{0,x^*}'(U_i^\ell+G_\ell^\Gamma),\qquad G^\Gamma\sim N(0,\Gamma).
+\]
+Their change at the actual paths is bounded by $2\sum_{\ell\in D}|x_i^\ell-x^*|_w$ by \cite[Lemma~2.1]{coupled}. Absorb this change times the probes by the strict remainder in \eqref{e:start}, at a cost $C_k\sum_D\pn{l_D}^2$. Taking $\lambda_0>0$ sufficiently small allows the net penalties $\lambda_0\sum_D\|v_D\|_2^2/(kn)$ to pay that cost and the Hessian bound. The remaining linear errors are at most a fixed multiple of
+\[
+ \sum_D n^{-1/2}\|P_D(b_D^K(U)-a_D)\|_2 .
+\]
+We used nets inside the images, so $\|v_D\|_2\le2\sqrt n$. By heat flow below $a$ and the scalar mesh limit,
+\[
+ \phi_{0,x^*}'(x)\longrightarrow \Phi_x(\zeta/B,x)
+        =\E F(x+\sqrt{Ba-\zeta}\,G_0)
+\]
+uniformly in $x$. Thus $b_D^K$ tends uniformly to $b_D$ since the covariance after adding the independent Gaussian variables to $G^\Gamma$ equals $C-uI$. The pair centers $a_D=Q_{\ell j}\one$ are the means of $b_D(U_i)$ by \eqref{e:q}. Their errors after applying $|S_0|^{1/2}$ vanish in normalized norm almost surely by independence, the trace bound and Gaussian concentration. The final center is $b_A(U)$ itself. This proves $\mathcal F(0,x)\ge V(0,x)-o(1)$ on the displayed arrays, uniformly over the probes, where the errors tend to zero first as $n\to\infty$, then the net radii go to zero and the mesh is refined. Fix $\alpha$ small enough that $B\alpha\le\lambda_0/2$.
+
+\paragraph{Conclusion at the endpoint.}
+For precision we recall the minimum argument of \cite[Section~5]{coupled}. Add to $\mathcal F-V$ the terms
+\[
+ \mathcal D=\frac{\|x-(1-t)(B\st z'-\zeta)\|^2}{2\delta},
+ \quad R_\eta=\frac\eta{kn}\sum_i x_{iK}
+ -\frac\eta{2knK}\sum_{i,j}\log(x_{ij}-x_{i,j-1}),\qquad Tt,
+\]
+and minimize also over $z'$ as above. At positive time and fixed mesh and positive $\delta,\eta$, the gradient bounds, Lipschitz gradient of $V$, and bounded moving profiles give the same positive lower increment bounds and the contact estimate
+\[
+ \sum_j w L_j\ge[p,\st p]-e_K-o(1),\qquad e_K=4\sqrt w(1+\log(K+1)),
+\]
+by \cite[Lemma~5.1]{coupled}. This estimate only uses the independent site increments, their tilted derivative formulas and bounded spin observables. A nonempty product restriction and the additional Gaussian inputs kept at level one preserve these hypotheses. With $z''=(p+z)/2$ admissible, vary $z'$ toward $z''$ or take $z'=z''$ at $t=1$. By \eqref{e:derivatives},
+\begin{align*}
+ \partial_t(\mathcal F-V+\mathcal D)
+ &\ge [B\st z''-\zeta,(p-z)/2+\nabla_x\mathcal D]
+       -Be_K/4-C_k(Bw+B\gamma^2\epsilon)-o(1).
+\end{align*}
+The pairing equals $-[B\st z''-\zeta,\nabla R_\eta]\ge-2B\eta$ by the nonnegative ordered direction. Taking $T=2B\eta+Be_K/4+C_k(Bw+B\gamma^2\epsilon)+\eta$ excludes a positive minimizing time. At zero replace $x$ by $B\st z'-\zeta$ at cost $\mathcal D+2\delta$ by the gradient bounds. Apply the initial estimate. Evaluate at time one and paths $x_{ij}=rj$ with $r>0$, then send $n$ to infinity, $\eta,r,\delta$ down to zero in order, and refine the mesh. Jensen and \eqref{e:end} bound the normalized expected restricted log sum with penalty by $\cP+C_k B\gamma^2\epsilon$ in the upper limit, since
+\[
+ B/4-u/2-\Psi(x^*)+\tfrac B4(q,q)_w\longrightarrow\cP.
+\]
+Indeed the total variance at the first step is $B q_1$ when the initial variance $\zeta$ is included. Replacing the ordinary initial average and first tilted average by a single Gaussian logarithmic average changes the value by $O(w)$ by Gaussian concentration.
+
+Return to the original revealed exponent on the band at additional cost $O(\epsilon)$ almost surely by the law of large numbers for the labels. The original normalized conditional log sum on the product of bands without penalty tends to $\cP$ almost surely after taking the expectation over the residuals. In the full disorder average the restriction costs $o(1)$ by the mass estimate and a bounded second moment of the normalized maximum absolute spin energy, obtained by a Gaussian union bound. The conditional expected log sum per spin is $O(n^{-1/2})$-Lipschitz in the labels by \eqref{e:decomp}, so concentration proves the conditional assertion. Subtract these log sums and use Jensen on the last quadratic penalty. The upper limit of the conditional mean square of $y^\top(X^A-b_A(U))/n$ under the restricted law is at most $C\epsilon$ uniformly over the probes. The bound also holds after label averaging by boundedness. The restriction can then be removed at cost $o(1)$ for each fixed $\epsilon$ by its original expected mass. Let $\epsilon$ go to zero through a countable sequence and use the signs of the conditional discrepancies for $y$. This gives \eqref{e:conditional}.
+\end{proof}
+
+\section{Shifting one label and identifying the law}
+
+\begin{proof}[Proof of Theorem~\ref{t:law}]
+For real $x=(x_1,\ldots,x_k)$ we first prove
+\begin{equation}\label{e:transform}
+ \frac1n\sum_i\left|\E\prod_{\ell=1}^k\tanh(x_\ell+\xi_i^\ell)
+     -\E\prod_{\ell=1}^k F(x_\ell+G_\ell)\right|\to0 .
+\end{equation}
+Assume $R$ is in the neighborhood of identity from Lemma~\ref{l:cond}. Shift $Z_i^\ell$ by $(x_\ell-h)/s$ at the chosen site only. The true change in the exponent in layer $\ell$ is
+\[
+ (x_\ell-h)\sigma_i^\ell(S\sigma^\ell)_i/M.
+\]
+Replacing this by $(x_\ell-h)\sigma_i^\ell$ costs $o(1)$ in expected magnetization averaged in $i$. In fact the two tilts have bounded absolute exponents at fixed $x$ and $M\ne0$. The absolute difference of normalized averages of any test bounded by one is therefore at most $C_x\av{|(S\sigma^\ell)_i-M|}$. Its expected site average vanishes by the band estimate. The changed magnetization for the exact site field shift is $\tanh(x_\ell+\xi_i^\ell)$, by the definition of the cavity field. Use a telescoping sum for the product.
+
+On the other hand this change in the label arguments under expectation multiplies the Gaussian measure by
+\[
+ L_i=\exp\left(\sum_\ell \frac{x_\ell-h}{s} Z_i^\ell
+                   -\frac12\sum_\ell\left(\frac{x_\ell-h}{s}\right)^2\right).
+\]
+The $L_i$ have a common bounded second moment for fixed $x$. By \eqref{e:conditional}, boundedness and Cauchy--Schwarz we may replace the conditional product mean by $b_{[k]}(U_i)$ against $L_i$ with vanishing averaged absolute error. Integrating the labels gives exactly $\E\prod_\ell F(x_\ell+G_\ell)$, since $(C-uI)+uI=C$. This proves \eqref{e:transform} for small correlations.
+
+For general positive definite $R$ choose $R_0$ positive definite and $0<t_*<1$ such that $R=(1-t_*)I+t_*R_0$, and vary $t$ on $(0,1)$ in $R(t)=(1-t)I+tR_0$. For fixed $x$ take deterministic signs of the site discrepancies in \eqref{e:transform} at $t_*$ and hold them fixed as $t$ varies. The signed average of the discrepancies extends holomorphically with locally uniform bounds to a common connected open neighborhood of $(0,1)$. Indeed the scalar covariance $C(t)$ is analytic by the implicit function theorem in \eqref{e:q}, using the contraction and the analytic Gaussian integral at strict interior covariance. Its positive definiteness gives the analytic Gaussian integral on the right of \eqref{e:transform} with locally bounded integrands after multiplication by the Gaussian density. The first product average is
+\[
+ \E_L\prod_{\ell=1}^k (T_{\sqrt t} f_{i,\ell})(L^\ell),
+ \qquad f_{i,\ell}(J)=\tanh(x_\ell+\xi_i(J)),
+\]
+with $L$ arrays of correlation $R_0$ and $T_z$ the Gaussian Ornstein--Uhlenbeck operator. For $k\ge2$, \cite[Lemma~3.1]{cond} gives a complex neighborhood of $(0,1)$ with $\|T_z\|_{L^k\to L^k}\le1$ independent of the dimension. Apply H\"older. For $k=1$ no continuation is needed. Convergence to zero on the small-correlation interval implies convergence at $t_*$ by normal families and the identity theorem. The choice of signs proves \eqref{e:transform} for $R$. Applying this to every sublist gives the corresponding marginal transforms.
+
+There is now a unique joint cavity law $\rho_R$ with full and marginal transforms
+\[
+ \int \prod_{\ell\in A}\tanh(x_\ell+z_\ell)\,\rho_R(\dd z)
+   =\E\prod_{\ell\in A}F(x_\ell+G_\ell),\qquad A\subseteq[k].
+\]
+Indeed the laws at each site are uniformly tight. Given all bonds except the incident ones in one layer, the half log ratio is odd in the incident Gaussian vector and is $\beta$-Lipschitz by differentiation. Thus each coordinate has moment generating function bounded by $e^{Bt^2/2}$. The averaged laws have a subsequential weak limit with the stated transforms. For uniqueness put $c_\ell=\tanh z_\ell$, $t_\ell=\tanh x_\ell$ and expand products using
+\[
+ \frac{1}{1+c_\ell t_\ell}
+  =\frac{1-t_\ell\tanh(x_\ell+z_\ell)}{1-t_\ell^2}.
+\]
+The resulting power series give every mixed moment on a compact cube. Moreover, at a uniform random site the laws themselves converge in probability to $\rho_R$. Indeed any subsequential distributional limit of these random probability measures is supported on solutions of all rational-argument transform identities by \eqref{e:transform}. Tightness and continuity give the assertion by uniqueness. This proves the convergence in \eqref{e:law} with target $\rho_R$.
+
+For completeness we give the short argument from \cite[Section~6]{cond} identifying this law. For each $N$ use $k=N$ and an equicorrelation $r_N\uparrow1$ strictly less than one. The off-diagonal entries of $C$ tend to $Ba$. In fact any subsequential limit of the corresponding nonnegative entries of $Q$ solves $q=K(Bq)$, whose only nonnegative solution is $a$ by $K(Ba)=a$, $BK'(Ba)\le1$ and strict convexity of $K$ on $[0,Ba]$. This convexity follows by Hermite expansion since $F$ is bounded and nonconstant, hence nonaffine. Take an exchangeable vector $Y$ of law $\rho_{R_N}$. Along a subsequence the random empirical law $\pi_N$ of its $N$ coordinates converges in distribution to a random law $\pi$ on $\R$, by the uniform Gaussian tails. Put $G_\pi(x)=\int\tanh(x+z)\pi(\dd z)$. In a fixed product of $p$ such transforms of $\pi_N$ replacing sampling with replacement by sampling without replacement costs at most $p(p-1)/N$. The joint transforms therefore give
+\[
+ \E\prod_{j=1}^p G_\pi(x_j)=\E\prod_{j=1}^p F(x_j+\sqrt{Ba}\,G_0).
+\]
+Repeated arguments are allowed. Compact moment determinacy on each finite list of rational arguments and continuity imply that almost surely $G_\pi$ is a translate of $F$. The translation is $F^{-1}(G_\pi(0))$ by strict monotonicity. Translating back one such realization gives a probability measure $\nu$ obeying \eqref{e:nu}, unique by the same power series argument. The product of independent residuals of this law added to the Gaussian vector of covariance $C$ realizes every prescribed transform. Hence $\rho_R$ has the stated representation.
+
+Oddness of $F$ gives symmetry of $\nu$. The sub-Gaussian bound follows by dividing the one-coordinate moment generating function bound by the independent Gaussian factor. Finally
+\[
+ \E\Var_V\big(\tanh(h+\sqrt{Ba}\,G_0+V_1)\big)
+  =1-\Phi_{xx}(0,h)-a=\int t\,\mu(\dd t)-a.
+\]
+Here the variance averages only the residual, the scalar transform gives the first equality, and the second follows from the drift of the second derivative and first variation on the support, as in \cite[Section~9]{press}. Strict monotonicity of $\tanh$ proves the claim.
+\end{proof}
+
+The theorem concerns averages over the bonds. It gives no concentration of the empirical distribution of the magnetizations at fixed disorder, or a law for spatial overlaps at identical disorder.
+
+\begin{thebibliography}{9}
+\bibitem{cond} EA project. Products of finitely many spin systems at correlated disorder and the law of the magnetization after bond noise. \texttt{EA\_conditional\_pair.tex}.
+\bibitem{moment} EA project. The mean site overlap in a constant field by varying the bond covariance. \texttt{EA\_constant\_field\_moment.tex}.
+\bibitem{coupled} EA project. A coupled Parisi upper bound on diffuse graphs with a constant or Gaussian external field. \texttt{EA\_coupled\_trial.tex}.
+\bibitem{press} EA project. A criterion for the Sherrington--Kirkpatrick pressure and a bound for estimating the magnetization. \texttt{EA\_pressure\_criterion.tex}.
+\end{thebibliography}
+\end{document}

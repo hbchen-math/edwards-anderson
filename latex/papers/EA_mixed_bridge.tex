@@ -1,0 +1,151 @@
+\documentclass[11pt]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,booktabs,microtype}
+\usepackage[a4paper,margin=1.08in]{geometry}
+\usepackage[colorlinks=true,allcolors=blue]{hyperref}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{proposition}[theorem]{Proposition}
+\newcommand{\E}{\mathbb E}
+\newcommand{\PP}{\mathbb P}
+\newcommand{\R}{\mathbb R}
+\newcommand{\Var}{\operatorname{Var}}
+\newcommand{\tr}{\operatorname{tr}}
+\newcommand{\op}{\mathrm{op}}
+\newcommand{\HS}{\mathrm{HS}}
+\newcommand{\one}{\mathbf 1}
+\newcommand{\av}[1]{\langle #1\rangle}
+\newcommand{\dd}{\,\mathrm d}
+\numberwithin{equation}{section}
+\setlength{\emergencystretch}{1em}
+\newcommand{\Cov}{\operatorname{Cov}}
+\title{A longer connected deletion in the repeated-test bridge}
+\author{EA project research notes}
+\date{December 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+For the Gaussian nearest-neighbor model we strengthen the repeated-test identity to connected deletions of size up to a sufficiently small constant times $d/\log^2d$. We test all unresolved interpolation levels together. Ordering a minimal failing set by level charges the sum of the squared levels in that set. The error in the identity is then exponentially small in $d$. We record the resulting sizes for the terminal construction at a fixed tolerance.
+\end{abstract}
+
+\section{The interpolation estimate}
+
+Use the model, projections and notation of \cite[Sections 1 and 2]{align}. We assume the concentration input there, including for a noncentered field whenever applicable. Thus on a product of cycles of lengths at least three we have independent $N(0,\beta^2/(2d))$ edge couplings and $N(h,v)$ site fields, with fixed $\beta,v>0$. For a connected set $D$ of $k$ vertices, $\E_D$ averages the induced model with plus extension, including independent replicas in common ordinary disorder. Write $\E_0$ in the full system. Take $U$ on the exterior vertex boundary of $D$ and write $X_U^{ab}=\prod_{i\in U}\sigma^a_i\sigma^b_i$.
+
+\begin{theorem}\label{thm:bridge}
+Let $2\le r\le l$, $\log l=o(d)$, and take the admissible projected marks of \cite[Lemma 2.1]{align} of the form
+\begin{equation*}
+ F=F_0(\sigma^1,\ldots,\sigma^r)
+       \prod_{i=r+1}^l(1-H(\sigma^1,\sigma^i)),\qquad
+ |F_0|\le1,\quad 0\le H\le1 .
+\end{equation*}
+In particular the projection has rank at most $n e^{-\gamma d}$ for a fixed $\gamma>0$, where $n$ is the number of sites, the number of coordinates per pair is polynomial, and the positive parts of the logarithms of the Lipschitz constants are $o(d)$. There are constants $a_*,c_*>0$ depending only on the model and projection bound such that whenever
+\begin{equation}\label{eq:budget}
+ k\log^2(dr)+|U|\log d\le a_* d,
+\end{equation}
+both quantities
+\begin{align*}
+ &\E_D F-\E_0F ,\\
+ &l\E_D[F X_U^{1,l+1}]
+       -\E_DF\,\E_D X_U^{12}
+       -\sum_{i=2}^l\E_D[F X_U^{1i}]
+\end{align*}
+are at most $e^{-c_* d}$ in absolute value for large $d$.
+\end{theorem}
+
+\begin{proof}
+Use the change of density and sparse grid of \cite[Sections 2--5]{bridge}, keeping the anchor sample fixed through the interpolation as in \cite[Section 2]{align}. We detail the changes to the grid estimate and to the exponential budgets. Let $m_0=\lceil\log(dr)\rceil$. The grid uses dyadic levels $m=m_0,2m_0,\ldots$. Its one-variable rule $D_m$ recovers the coefficient of degree $b=0$ or $1$ at zero on polynomials of degree at most $m$, in the variable $x=e^{-2H_i}$. Use the same $b$ at every site. Write $B_{m_0}=D_{m_0}$ and $B_m=D_m-D_{m/2}$ otherwise. The larger levels $m>m_0$ annihilate every degree through $m/2$. Their arguments are in $[0,4e^{-C_0 m/2}]$, their variation is at most $e^{Cm}$ and their field densities relative to the ordinary field and the first derivatives of those ratios are bounded by $e^{Cm^2}$. We take $C_0$ a sufficiently large fixed constant.
+
+\paragraph{Small total level.}
+There is a constant $c_0>0$ such that every tensor of levels $\mathbf m=(m_i)_{i\in D}$ with
+\begin{equation}\label{eq:small}
+ \sum_i m_i^2\le c_0 d
+\end{equation}
+applied to the centered probe of \cite[Section 3]{bridge} is bounded by $e^{-c_1d}$ for some fixed $c_1>0$, by taking $a_*$ small. To verify the constants, the net in \cite[Section 2]{bridge} has log cardinality bounded by $n\exp(-\gamma d+o(d))$ since $\log l=o(d)$. The translated gauge tests there have a budget $e^{\lambda d}$ for their supremum and Lipschitz norms, with some fixed $\lambda>0$ which can be decreased. The supported field ratios and their derivatives cost at most $\exp(C\sum_i m_i^2+O(\log d))$. Internal edge density ratios and derivatives cost $\exp(C k\log^2 d)$ by the $k\log_2 k$ edge bound. The crossing probe polynomial costs $\exp(C|U|\log d)$ in fourth norm and also in supremum and derivative norms on the standardized box of radius $2d$. The external compensation ratio has fourth moment $e^{O(k)}$, since $k/d=o(1)$. Use its truncation at $e^{\lambda d/2}$ and the box cutoff of the cited proof. On that box its logarithmic derivative is polynomial in $d$. For a noncentered field take the conditional gauge average as in \cite{shift,field}. The conditional sign probabilities form a product with bounded one-coordinate derivatives and the local list has polynomial length, giving at most a polynomial extra factor for the derivative bound. Thus choosing $c_0$ and then $a_*$ sufficiently small makes all positive exponents besides the truncation arbitrarily small multiples of $d$. This leaves the required budget for the concentration lemma, and the fourth moment estimate makes the truncation and box errors exponentially small. Setting the projected marks to their plus-extension convention on $D$ costs $e^{-\gamma d/2+o(d)}$ before applying the density factors. This proves the asserted bound. There are at most $(C\log d)^k=e^{o(d)}$ tensors in \eqref{eq:small}.
+
+\paragraph{A joint estimate above the base level.}
+We prove the following bound for any tensor with some $m_i>m_0$:
+\begin{equation}\label{eq:joint}
+ \exp\left(
+ C\left(k\log^2d+|U|\log d+\sum_i m_i\right)
+ -c_2\sum_{i:m_i>m_0}m_i^2
+ \right).
+\end{equation}
+We use the ordering argument of \cite[Section 2]{explicit} in the repeated-test calculation. Fix the internal bonds in the supports used for the tree probe, and fix the preceding exterior disorder in compensated coordinates. Every internal bond has magnitude at most $2/d$ and every site has total absolute internal interaction bounded by four. Pin the first sample to plus on $D$ and fix its exterior spins $\omega$. Its reference exterior law at the compensated fields is independent of all crossing rows, so we integrate in $\omega$ last. Work separately with the constant centering term. The selected-edge polynomial of the probe is put back after taking a second norm in the crossing bonds, which costs $\exp(C|U|\log d)$ by Cauchy--Schwarz.
+
+Take the base-level arguments in absolute variation. Initially let $I=\{i:m_i>m_0\}$, and at subsequent stages let $I$ consist of the still unresolved arguments. Fix exposed positive arguments and rows. As in \cite[Section 2]{align}, use the one-sample partition polynomial $Z$ normalized to one at zero on $I$, and its version $Z_H$ with the extra weight $H(\omega,\sigma)$ and the same normalization. Set $p=Z_H(0)$. If $p=0$, $Z_H$ vanishes identically, by positivity and the convention on deleted sites. Otherwise test both $Z$ and $Z_H/p$. Each coefficient $r_S$ for $S\subseteq I$ is an average of the exponential of the crossing rows in $S$ and internal cut terms against a probability independent of the unresolved rows. This holds for the second polynomial because the extra weight is a fixed function of the exterior spins.
+
+For both polynomials require, for each nonempty $S\subseteq I$,
+\begin{equation}\label{eq:test}
+ \log r_S\le C_1\sum_{i\in S}m_i .
+\end{equation}
+Choose $C_1$ a sufficiently large fixed constant, then $C_0>4(C_1+6)$. If a specified set $S$ fails and is minimal under inclusion for that polynomial, order its elements $i_1,\ldots,i_q$ by increasing $m_i$ and take successive prefixes $S_j$, including $S_0=\varnothing$. Summation by parts on the passing proper prefixes gives
+\begin{equation*}
+ \sum_{j=1}^q m_{i_j}\log(r_{S_j}/r_{S_{j-1}})
+     > C_1\sum_{i\in S} m_i^2 .
+\end{equation*}
+For each ratio the law tilted by the previous prefix is independent of the next crossing row. Changing the internal cut at one site costs a bounded factor. Jensen and Gaussian integration give
+\begin{equation*}
+ \E\left[(r_{S_j}/r_{S_{j-1}})^u\mid
+              \text{preceding rows}\right]\le e^{2\beta^2 u^2+C u},
+ \qquad u\ge1 .
+\end{equation*}
+Take successive orders $u=m_{i_j}$. Exponential Markov bounds the probability of the specified minimal failure by $\exp(-c\sum_{i\in S}m_i^2)$. This event uses only the rows of $S$ among the unresolved ones.
+
+As in \cite[Section 4]{bridge}, on a failure take the first minimal failure in a fixed order over both polynomials and sets, using absolute variation on those arguments. In the second moment calculation one first applies Cauchy--Schwarz against the normalized absolute variation. Drop priority conditions only in the resulting nonnegative bound, keeping minimality within that set. Continue on its complement. The probability of a specified ordered history is bounded, for each choice of exposed real arguments, by the product of the failure bounds by successive conditioning. There are at most $(2k+2)^k$ histories, which the positive term in \eqref{eq:joint} covers.
+
+If $I$ is nonempty and all tests pass, use the polydisc of radii $e^{-(C_1+5)m_i}$. Each normalized polynomial differs from one by at most
+\begin{equation*}
+ \prod_{i\in I}(1+e^{-5m_i})-1\le 1/(10r).
+\end{equation*}
+Thus $|Z_H/Z-p|\le p/2$ and $|1-Z_H/Z|^{l-r}\le1$. The $r$ other factors are bounded in product by a fixed constant, by taking absolute coefficients of the thermal sum and using $(1+1/(10r))^r/(1-1/(10r))^r$. The pinned anchor contributes a reciprocal normalization at most one, as in \cite{align}. The centering term has the same bound without the repeated factors. Cauchy's estimate and summation over degrees greater than $m_i/2$ in every remaining variable give a saving $\exp(-c\sum_{i\in I}m_i^2)$ besides the variation factors. If no variables remain the real thermal bound suffices. Combining with the ordered failure costs, taking the square root, and restoring the other factors proves \eqref{eq:joint}. In particular no factor counting levels divides the negative exponent.
+
+\paragraph{Summing and extracting.}
+Take $a_*>0$ so small that $k m_0^2\le c_0d/4$. For $\sum m_i^2>c_0d$ the last sum in \eqref{eq:joint} is at least three quarters of $\sum_i m_i^2$. Also $\sum_i m_i\le\sum_i m_i^2/m_0$. By a further decrease of $a_*$ the exponent in \eqref{eq:joint} is therefore at most $-c_3\sum_i m_i^2$ with fixed $c_3>0$. The tails sum to $O(e^{-c_3 c_0d/2})$, by retaining half the exponent and using $\sum_{m\ge m_0}e^{-c_3m^2/2}\le1$ in each variable. At fixed $d,l$ the tensor limit recovers the coefficient by the Taylor argument of \cite[Section 4]{bridge}. Its spanning-tree extraction for $b=1$ and the constant-term argument for $b=0$ now give the two assertions. Multiplication by $O(l)$ preserves an exponentially small error.
+\end{proof}
+
+\section{Terminal lists at a fixed tolerance}
+
+The following consequence separates the geometric costs from the constants in the later duplication argument. Put $K=d/\log^2d$. Let $T$ be lazy nearest-neighbor walk, $P=\one_{[3/4,1]}(T)$, and write $Y_y=[(PT^j X^{12})_y]_{[-1,1]}$.
+
+\begin{proposition}\label{prop:terminal}
+For any fixed tolerance $u>0$, target $B>0$, and fixed label bound $r_0\ge2$, there are positive constants $C_j,C_m,c$ such that for
+\begin{equation*}
+ H=c\sqrt K,\qquad j=\lceil C_j H\rceil,\qquad
+ m=\lceil C_m H\rceil
+\end{equation*}
+and distinct poles $x,z$ within distance $cK$, there are two lists of $m$ terminals and a connected deletion $D$ with all terminals exterior and adjacent. With $W_y$ the terminal average of $X^{12}$ at $y$ one has
+\begin{equation}\label{eq:terminal}
+ \PP_D\left(\max_{y=x,z}|W_y-Y_y|>u\right)\le e^{-BH}.
+\end{equation}
+The budget \eqref{eq:budget} holds for every subset of the terminals and $2\le r\le r_0$.
+\end{proposition}
+\begin{proof}
+Use the explicit construction in \cite[Sections 3 and 4]{explicit}. For two independent lists of $m$ walks, conditional Hoeffding and the spectral estimate give
+\begin{equation*}
+ \E_{\rm walks}\PP_0\left(\max_y|W_y-Y_y|>u/4\right)
+ \le C_u\big(e^{-c_u m}+(3/4)^{2j}\big).
+\end{equation*}
+Choose $C_m,C_j$ so this is at most $e^{-4(B+1)H}$ eventually. For every realized pair of lists the main and $2m$ terminal geodesics have total length at most $cK+2mj=o(d)$ and their base axes obey the same bound. Use pool exponent $1/3$ in \cite[Lemma 3.1]{explicit}, which permits $O(\sqrt K)$ paths. Their private pools together require $O(d^{1/3}\sqrt K)=o(d)$ axes. Choose the bounded-piece exponents there with $\rho=2/3$ and $a,b>0$ sufficiently small that $b<a^2v/(2\beta^2)$ and $a^2/2+2b+\rho<1$.
+
+The preliminary descents and the spanning tree construction add $O_W(m+1)$ short objects after the lifts. The lifted paths miss all terminals. After the descents the new sites use fresh axes, so the terminals stay exterior. Repeated terminals are allowed. If a pole is itself a terminal, its preliminary vertex has a junction as well. The possible extra sites after fixing the lifts form a set of size $O_W((m+1)d^2)$, so the plus substitution in $Y$ costs $o(u)$ uniformly. The comparison of \cite[Section 4]{explicit} therefore gives
+\begin{equation*}
+ \E_{\rm geom}\PP_D\left(\max_y|W_y-Y_y|>u\right)
+ \le e^{O_W((m+1)d^{-b})}
+ \left(2e^{-2(B+1)H}+O_W((m+1)e^{-d^{2/3}})\right).
+\end{equation*}
+Here the simultaneous lift estimate and Jensen were applied once after the short insertions. This is at most $e^{-BH}$ since $(m+1)d^{-b}=o(H)$. Finally the deletion size is at most $C_W(cK+2mj+m+1)$. Choose $c$ small after $C_m,C_j,W$ so the size and $|U|\le2m$ satisfy \eqref{eq:budget}. A deterministic choice follows by averaging.
+\end{proof}
+
+For the original scale $K=d/\log^4 d$, the same argument works with $H=\sqrt K$, distances at most $K$ and arbitrary fixed $C_m,C_j$ large enough for the displayed walk bound. The original budget of \cite[Lemma 2.1]{align} then holds without the small multiplier $c$.
+
+\begin{thebibliography}{9}
+\raggedright
+\bibitem{bridge} EA project. Long paths as probes of joint overlaps. \texttt{EA\_bridge.tex}.
+\bibitem{align} EA project. Rare disagreements of smoothed overlap arrays on high-dimensional tori. \texttt{EA\_rare\_alignment.tex}.
+\bibitem{explicit} EA project. An explicit range of growing tori for the nearest-neighbor overlap law. \texttt{EA\_explicit\_power.tex}.
+\bibitem{shift} EA project. \texttt{EA\_shifted\_bridge.tex}.
+\bibitem{field} EA project. A change of variables for the gauged Gaussian field. \texttt{EA\_field\_transport.tex}.
+\end{thebibliography}
+\end{document}

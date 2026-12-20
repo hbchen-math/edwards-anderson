@@ -1,0 +1,255 @@
+\documentclass[11pt]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,microtype}
+\usepackage[a4paper,margin=1.04in]{geometry}
+\usepackage[colorlinks=true,allcolors=blue]{hyperref}
+\newcommand{\E}{\mathbb E}
+\newcommand{\R}{\mathbb R}
+\newcommand{\Var}{\operatorname{Var}}
+\newcommand{\dd}{\,\mathrm d}
+\newcommand{\one}{\mathbf 1}
+\newcommand{\av}[1]{\langle #1\rangle}
+\newcommand{\dist}{\operatorname{dist}}
+\newcommand{\GG}{\mathsf{GG}}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\numberwithin{equation}{section}
+\setlength{\emergencystretch}{1.5em}
+\title{Two paths and joint stochastic stability at every field mean\\
+\large Neighborhood overlap agreement to distance $d/\log^4d$}
+\author{EA project research draft}
+\date{19 December 2026}
+\begin{document}
+\maketitle
+
+\begin{abstract}
+We use the local cascade law and the path comparison estimates of the EA project. Two disjoint connected insertions reaching the same terminals give joint Aizenman--Contucci identities using concentration of the original disorder alone. We show that joint stochastic stability together with equal Ghirlanda--Guerra marginals forces agreement. The argument uses a large Gaussian tilt, with the base random measure held fixed. The resulting conditional identities have random centering constants. The one-coordinate identities determine the second moments of these constants and remove the randomness on both marginals. This gives agreement on near-linear graph distances for every Gaussian field with positive variance and arbitrary mean.
+\end{abstract}
+
+\section{Result}
+
+On the nearest-neighbor torus $V=(\mathbb Z/L\mathbb Z)^d$, $L\ge3$, let $n=L^d$ and take independent Gaussian inputs in the Ising exponent
+\begin{equation*}
+ \sum_{ij} w_{ij}\sigma_i\sigma_j+\sum_i H_i\sigma_i,\qquad
+ w_{ij}\sim N(0,\beta^2/(2d))
+ \qquad\text{and}\qquad H_i\sim N(h,v).
+\end{equation*}
+Edges are counted once. Fix $\beta>0$, $h\in\R$ and $v>0$. Write $S$ for the simple walk matrix, $\sigma^a$ for independent thermal replicas at the same disorder, $X_i^{ab}=\sigma_i^a\sigma_i^b$ and $R^{ab}=SX^{ab}$. Expectations include the replicas unless specified otherwise. Use $\E_B$ for the ordinary law off a deleted set $B$ with the remaining variances unchanged and spins extended by plus on $B$. Write $\E_0$ for the full law.
+
+\begin{theorem}\label{t:main}
+Use the local array theorem \cite[Theorem~1.1]{local}, the sparse extrapolation estimates of \cite[Sections~3--4]{bridge}, the path comparison \cite[Theorem~1.1]{long} with its shifted-field extension \cite[Proposition~4.1]{shift}, and the synchronization theorem \cite[Theorem~1.1]{sync}. Then, uniformly in the side length,
+\begin{equation}\label{e:main}
+ \sup_{\dist(x,z)\le d/\log^4 d}\E_0\big(R_x^{12}-R_z^{12}\big)^2\longrightarrow0.
+\end{equation}
+For a fixed finite list of sites of pairwise distances in this range, the joint law of their arrays converges on each finite set of labels to repeated copies of the same SK cascade.
+\end{theorem}
+
+Only the neighborhood law is asserted. Estimate \eqref{e:main} has no rate that would permit summation over an increasing number of links. The conclusion thus leaves the global overlap question open outside the field ranges of the stronger project estimates.
+
+We give the probability argument first. It applies to any sequence of random Gibbs measures with two Gram arrays. The geometric part of the proof then verifies its hypothesis by a pair of insertions.
+
+\section{From a joint stability identity to agreement}
+
+Let $P$ be a random probability on a finite set. Sample independent replicas from it and write $Z_{ab}=(U_{ab},V_{ab})$ for two Gram kernels on these samples, both of diagonal one. The kernels can be random and are fixed together with $P$ before sampling. For a monomial $f(u,v)=u^p v^q$ of positive total degree put $C_{ab}=f(Z_{ab})$, again a Gram kernel of diagonal one. For $l\ge1$ define
+\begin{equation}\label{e:A}
+ A_l(C)=\sum_{\substack{a,b\le l\\a\ne b}} C_{ab}
+ -2l\sum_{a\le l} C_{a,l+1}+l(l+1)C_{l+1,l+2}.
+\end{equation}
+Consider a sequence of such systems, with expectation $\E$ including the base randomness and replicas. Suppose that for every fixed $l,f$ and every bounded continuous $F$ of the first $l$ labels of $Z$,
+\begin{equation}\label{e:AC}
+ \E F A_l(C)\longrightarrow0.
+\end{equation}
+
+\begin{proposition}\label{p:agreement}
+If \eqref{e:AC} holds and both marginal array laws converge to the same law satisfying the full Ghirlanda--Guerra identities, then $\E(U_{12}-V_{12})^2\to0$.
+\end{proposition}
+
+\subsection{Finite Gaussian changes}
+
+Given a Gram kernel $C$ as above, take a centered Gaussian vector $g_C(\sigma)$ of covariance $C(\sigma,\tau)$ on the finite configuration space, independent of the samples conditionally on the base randomness. Multiply $P$ by $e^{\sqrt s g_C}$ and normalize. Denote the new sampling bracket by $\av{\cdot}_s$. With the Gaussian randomness averaged, the derivative of an $l$-replica expectation is
+\begin{equation}\label{e:generator}
+ \frac{\mathrm d}{\mathrm ds}\E\av{F}_s=\tfrac12\E\av{F A_l(C)}_s .
+\end{equation}
+Throughout this section an outer expectation with a bracket averages the random inputs as well. For \eqref{e:generator}, differentiate the numerator and denominator of the product sampling law and apply Gaussian integration by parts. The first derivative in the Gaussian input inserts the signed sum of the first $l$ point masses minus $l$ times a new one. The second gives the two cross terms of coefficient $-l$ each, the new pair of coefficient $l(l+1)$ and the additional diagonal $-l C_{l+1,l+1}$, canceling the $l$ old diagonal entries. This also proves the right derivative at zero by continuity.
+
+\begin{lemma}\label{l:stable}
+Under \eqref{e:AC}, multiplying the Gibbs measure by the exponential of any fixed finite linear combination of independent such Gaussian vectors and renormalizing changes each fixed bounded continuous overlap test in expectation by $o(1)$.
+\end{lemma}
+
+\begin{proof}
+Combine the covariances into one kernel $K$ with constant diagonal $K_0$, a finite nonnegative linear combination of monomials. Linearity gives \eqref{e:AC} for $K$. For $s\in[0,1]$ write $W=e^{\sqrt s g_K}$. We need to apply \eqref{e:AC} to the operation of sampling with weight $W$, which depends on the whole Gibbs measure. We verify the approximation for the derivative.
+
+Independently change the original measure to $P_r$ by another copy of the Gaussian vector with exponent $\sqrt r\,g'_K$. Let
+\begin{equation*}
+ B(r)=\E\frac{P_r^{\otimes l}(F\prod_{j=1}^l W(\sigma^j))}{(P_r W)^l}.
+\end{equation*}
+By addition of independent Gaussian vectors, $B'(0)$ is the derivative in \eqref{e:generator} for $K$ at $s$. First replace $W$ by $W_M=\min(M,\max(1/M,W))$ for $M>1$. Then replace $x^{-l}$ by a polynomial on $[1/M,M]$ with arbitrarily small uniform error in the function and its first two derivatives. Such polynomials are obtained by polynomial approximation of the second derivative and two integrations. The resulting $B(r)$ is a finite linear combination of expectations at $P_r$ of bounded continuous overlap functions. Indeed expand the polynomial using extra independent samples and average the $W_M$ factors over their finite Gaussian law, which depends continuously on their covariance matrix, including singular matrices. Thus the new derivative at zero tends to zero by \eqref{e:generator} and \eqref{e:AC}.
+
+Here are details of uniformity in these two replacements. Use amplitude $\tau=\sqrt r$ for the extra change. The first two derivatives of its normalized probability at $\tau=0$ have densities relative to $P$ given by
+\begin{equation*}
+ g'_K-Pg'_K\qquad\text{and}\qquad
+ (g'_K-Pg'_K)^2-P(g'_K-Pg'_K)^2 .
+\end{equation*}
+The derivative in $r$ at zero is one half the expected second derivative in $\tau$, by symmetry. For each finite system differentiation is justified by finite Gaussian moments, using the normalized probability derivatives and, for the truncated weights, the bounds on their range. For the original ratio one can also use \eqref{e:generator} directly. After differentiation at zero there are finitely many products of integrals of $W$, the displayed densities and factors of $F$, with negative powers of $P W$ of order at most $l+2$. For every fixed $b\ge1$ the moments of $P W^{\pm b}$ are bounded uniformly to every fixed order by Jensen and the Gaussian exponential moments with variance at most $K_0$. The same bounds apply to $W_M$ since $W_M^{\pm1}\le1+W^{\pm1}$, and $(PW_M)^{-b}\le P W_M^{-b}$. All fixed moments of the displayed densities integrated against $P$ are bounded for the same reason. The Gaussian tails give $P|W_M-W|$ and $P|W_M^{-1}-W^{-1}|$ tending to zero in every fixed $L^b$, uniformly. By H\"older the derivative error tends uniformly to zero, first in the polynomial approximation for fixed $M$, then as $M\to\infty$. This proves $B'(0)\to0$ at each $s$.
+
+Finally \eqref{e:generator} bounds this derivative by a constant depending only on $l,K_0$ and $\|F\|_\infty$. Integrate in $s$ and use dominated convergence.
+\end{proof}
+
+\subsection{A conditional identity under large Gaussian changes}
+
+\begin{proof}[Proof of Proposition~\ref{p:agreement}]
+Pass to a subsequence with joint overlap law converging on every finite label set. List the nonconstant monomials as $f_j$, $j\ge1$, and use independent centered Gaussian vectors $g_j$ with these covariances. For a positive integer $m$ change the base probability by the factor
+\begin{equation*}
+ \exp\Big(m\sum_{j=1}^m 2^{-j}x_j g_j(\sigma)\Big),
+\end{equation*}
+where the $x_j$ are independent uniform on $[1,2]$, independent also of the other inputs. For each fixed $m$ this preserves the limiting joint law by Lemma~\ref{l:stable} and bounded convergence. Choose $m$ tending to infinity sufficiently slowly along a further subsequence that the perturbed law still has that limit. This is possible by diagonalization over countable dense families of continuous tests.
+
+Hold the base measure, both kernels and the $x_j$ fixed, and denote expectation over the Gaussian vectors and perturbed samples by $\mathcal E$. Put $M_j=\mathcal E f_j(Z_{12})$. For every fixed $j,l$ and bounded continuous $F$ of the first $l$ labels,
+\begin{equation}\label{e:cGG}
+ \mathcal E F\left(l f_j(Z_{1,l+1})-\sum_{a=2}^l f_j(Z_{1a})-M_j\right)\longrightarrow0
+ \quad\text{in }L^1\text{ over the held inputs}.
+\end{equation}
+
+For completeness, fix the other coefficients and vary $x=x_j$ in $[1/2,5/2]$. Write $b=m2^{-j}$, $g=g_j$, and let $P_m(x)$ denote the log normalizing factor, with $\overline P_m(x)$ its Gaussian mean at fixed base. Differentiation gives $P_m'=b\av{g}$ and $P_m''=b^2\av{(g-\av{g})^2}$ at the perturbed probability. Gaussian integration by parts gives
+\begin{equation*}
+ \overline P_m'(x)=b^2 x(1-\mathcal E f_j(Z_{12})),\qquad
+ 0\le\overline P_m'(x)\le5 b^2 .
+\end{equation*}
+Consequently the integral from one to two of $\mathcal E(g-\av g)^2$ is bounded by five, where $g$ inside this expression is evaluated at sample one. Gaussian Poincar\'e gives $\E_g|P_m-\overline P_m|\le C m$, since the squared Gaussian gradient is at most $C m^2$ by the unit diagonal of each covariance. For $0<\xi<1/2$, the upper and lower difference quotients of the two convex functions yield
+\begin{equation*}
+ \int_1^2\E_g|P_m'-\overline P_m'|\dd x\le C m/\xi+C b^2\xi .
+\end{equation*}
+Indeed the deterministic increment of $\overline P_m'$ between $x-\xi$ and $x+\xi$ integrates to at most $10b^2\xi$. Taking $\xi=m^{-1/2}$ proves $\int_1^2\mathcal E|g(\sigma^1)-\mathcal E g(\sigma^1)|\dd x=o(b)$ for fixed $j$. Integration by parts in $\mathcal E Fg(\sigma^1)$ now gives \eqref{e:cGG} by division by $b x$. All bounds were uniform in the base law.
+
+View the conditional array law after averaging over the perturbing Gaussian vectors as a random probability on the compact space of arrays. Pass to a subsequence on which its law converges weakly, and denote the limiting random probability by $\mathcal Q$. Its mean is the original joint limit. The probability $\mathcal Q$ is almost surely exchangeable and supported on pairs of Gram arrays of diagonal one, since these are closed conditions. By \eqref{e:cGG} and continuity of the functionals of the conditional law, almost surely $\mathcal Q$ satisfies all the joint Ghirlanda--Guerra identities with its own centering constants $\mathcal Q f_j(Z_{12})$. Use countable dense test families and extend by uniform approximation.
+
+For any one-coordinate monomial $f$ let $M=\mathcal Q f(Z_{12})$. With $l=2$ and $F=f(Z_{12})$, the conditional identities give
+\begin{equation*}
+ \E M^2=2\E\mathcal Q[f(Z_{12})f(Z_{13})]-\E\mathcal Q[f(Z_{12})^2].
+\end{equation*}
+The marginal identity for the original limit makes the right side $(\E M)^2$. Thus all the one-coordinate moments are deterministic. Since the two limiting marginals agree, the two one-pair laws under $\mathcal Q$ agree almost surely by moment determination on $[-1,1]$. The quantitative synchronization theorem \cite[Theorem~1.1]{sync} applied at every precision to these exact conditional identities gives $\mathcal Q(U_{12}-V_{12})^2=0$ almost surely. Taking the mean proves the proposition.
+\end{proof}
+
+\section{Two disjoint insertions}
+
+Return to the torus. Fix $l$ and a finite terminal set $A$. Let $B_1,B_2$ be disjoint connected sets off $A$ such that every site of $A$ has a neighbor in each. Put $B=B_1\cup B_2$, $k=|B|$, and suppose $k=O(d/\log^4 d)$. Define $C_{ab}=\prod_{j\in A} X_j^{ab}$.
+
+Take a projected mark $F$ as in \cite[Section~1]{bridge}. For our application it is a bounded Lipschitz function, of fixed norm, of finitely many entries at fixed displacements of $P S X^{ab}$ on the first $l$ labels, where $P$ is a translation-invariant orthogonal projection of rank at most $n e^{-\gamma d}$ for a fixed $\gamma>0$. We take $|F|\le1$. The displacements may vary with $d$.
+
+\begin{lemma}\label{l:two}
+For every fixed mean $h$ and $v>0$,
+\begin{equation}\label{e:deleted}
+ \big|\E_B F A_l(C)\big|\longrightarrow0
+\end{equation}
+uniformly for the indicated sets, with fixed bounds on the mark and the number of terminals.
+\end{lemma}
+
+\begin{proof}
+We specify the changes to the sparse coefficient extraction of \cite[Sections~2--5]{bridge}. Only a test of the disorder will be used. For any such local test $G$ on at most $d^{10}$ standard Gaussian coordinates with supremum and Lipschitz norms at most $e^{\lambda d}$, one has
+\begin{equation}\label{e:net}
+ |\E_0(F-\E_0 F)G|\le e^{-3\lambda d}
+\end{equation}
+for sufficiently small $\lambda>0$ depending on $\gamma$. In fact for the translates $G_i$ and any deterministic $|a_i|\le1$, $n^{-1}\sum_i a_iG_i$ has Lipschitz constant at most $d^5e^{\lambda d}/\sqrt n$, since the translated coordinate lists have multiplicity at most $d^{10}$. Cover the possible vectors of translated marks in normalized Euclidean distance at precision $e^{-6\lambda d}$. The log cardinality is at most $ne^{-\gamma d+o(d)}$ by covering each projected unit ball and applying the contractions and Lipschitz test. The expected maximum of the centered averages for these internal net vectors is bounded by the Lipschitz constant times the square root of twice the log of twice the cardinality, by ordinary Gaussian concentration. The approximation error is at most $2e^{-5\lambda d}$. Translation invariance proves \eqref{e:net}. The number $n\ge3^d$ permits decreasing $\gamma$ to at most $1/2$ throughout.
+
+Choose one spanning tree in each $B_s$. On every tree edge use the signed density of \cite[Eq.~(3.1)]{bridge}, of mass one and integrating $e^{-2w},e^{-4w}$ to zero. On every other internal edge, including those between the two sets, use a signed density of mass one integrating $e^{-4w}$ to one. All may be supported in $|w|\le2/d$ with density ratios and first derivatives at most $d^C$ by the same three translated bumps and Vandermonde system. Thus the product costs $e^{O(k\log^2d)}$, since $B$ spans at most $k\log_2 k$ edges by the coordinate entropy estimate of \cite[Section~3]{bridge}.
+
+Keep crossing bonds ordinary with variance $s^2=\beta^2/(2d)$. Draw independent $H'_j\sim N(h,v)$ on the exterior, then set
+\begin{equation*}
+ H_j=H'_j-\sum_{i\in B:i\sim j} w_{ij}\quad(j\notin B),
+ \qquad H_i=-\tfrac12\log x_i\quad(i\in B).
+\end{equation*}
+For each $j\in A$ choose one crossing edge $e_{1j}$ to $B_1$ and one $e_{2j}$ to $B_2$. Let $F^\circ$ be $F$ with the spins in $B$ replaced by plus. The function of the fugacities whose multilinear coefficient we extract is
+\begin{equation*}
+ g(x)=\E_{\rm mod}\left[(F^\circ-\E_0 F)
+       \prod_{j\in A}\frac{w_{e_{1j}}w_{e_{2j}}}{4s^4}\right].
+\end{equation*}
+Here the expectation uses the just specified signed disorder integrals and ordinary Gibbs sampling at the given inputs.
+
+We explain why the bound on the coefficient of $\prod_{i\in B}x_i$ in \cite[Section~4]{bridge} applies. The proof starts from the small integral bound of its field-density lemma. For $g$ above that bound follows from \eqref{e:net} without a sample gauge. The compensating density ratio is exactly \cite[Eq.~(3.1)]{shift} with the fields centered at $h$. Its fourth moment is at most $e^{Ck}$, by integrating first over the centered fields and using the independent row shifts of variances at most $ks^2=o(1)$ with sum $O(k)$. The fourth norm of the polynomial probe is $e^{O(|A|\log d)}$. Truncating the compensating ratio at $e^{\lambda d/2}$ and cutting off local standardized inputs outside $[-2d,2d]$ as in \cite[Section~3]{bridge} therefore has exponentially small cost. The logs of the internal density bounds are $o(d)$, and a field density test of ratio and first derivatives at most $e^{\lambda d/20}$ leaves the resulting truncated product within the bounds of \eqref{e:net}. Replacing $F$ by $F^\circ$ costs at most a fixed multiple of $\sqrt{k}e^{-\gamma d/2}$ pointwise.
+
+The coefficient estimate of \cite[Section~4]{bridge} uses the internal bonds only through their total variation and the bound on the sum of their absolute values at a site. Both bounds are unchanged. Its holomorphy estimate for the normalized replica average uses the absolute numerator bound by twice the product of the absolute one-sample sums, which holds here with all $l$ replicas unconstrained. The independent crossing rows for the failed-subset estimates are unchanged. The polynomial probe is outside the thermal expectation and enters only by its norm. For fixed $h$ the field quadrature on $|H|=O(m)$ still has ratio and first derivatives $e^{O(m^2)}$ relative to $N(h,v)$, as in \cite[Section~3]{shift}. Connectedness was needed to choose the final tree, and plays no role in this extrapolation. The budget $k\log^2(dl)+2|A|\log d=o(d/\log d)$ holds. Therefore the averaged multilinear coefficient is $o(1)$.
+
+For its exact value, relative to the exterior probability each subset $D\subset B$ of negative spins has multiplier
+\begin{equation*}
+ x^D\prod_{e\in\partial_B D}e^{-2w_e}\,
+ \exp\left(-2\sum_{i\in D,\ j\notin B}w_{ij}\sigma_j\right),
+\end{equation*}
+where $\partial_B D$ is the internal cut. A term in the multilinear coefficient assigns disjoint negative sets with union $B$ to the numerator replicas and to the independent replicas from expanding the inverse $l$th power of the denominator. Each tree edge joining different sets contributes $e^{-4w_e}$ and is killed. Thus each $B_s$ must be assigned as a whole, and the other internal edges integrate to one in every surviving term. Assignments to the same replica are allowed. If the two chosen labels are $a,b$, the Gaussian integral over crossing bonds yields
+\begin{equation*}
+ \exp(2s^2|\partial B|)\prod_{j\in A}X_j^{ab},
+\end{equation*}
+with $\partial B$ the crossing edges. Indeed each selected bond has tilted mean $-2s^2$ times its exterior spin in the assigned label.
+
+Two old labels give $\sum_{a,b\le l} C_{ab}$. One old and one new give $-2l\sum_{a\le l} C_{a,l+1}$. Both sets assigned to the same new label give $-l$, and to different new labels give $l(l+1) C_{l+1,l+2}$ by the second coefficient of the inverse power and the two orders of the sets. The old diagonal cancels $-l$. The full coefficient is therefore
+\begin{equation*}
+ \exp(2s^2|\partial B|)\E_B\big[(F-\E_0 F)A_l(C)\big].
+\end{equation*}
+Since $\E_B A_l(C)=0$ by replica exchangeability, this proves \eqref{e:deleted}.
+\end{proof}
+
+\section{Restoring fixed terminal products}
+
+The terminal lists used here have fixed length. We will first restore the ordinary model with the list held fixed, then average the list. We record a short comparison for this purpose.
+
+\begin{lemma}\label{l:hubs}
+In an induced subgraph of the torus, let $D_\alpha$ be $N\ge c d$ pairwise disjoint sets of at most $b$ sites each, for fixed $c,b>0$. With ordinary Gaussian inputs on that graph, deleting a uniformly chosen $D_\alpha$ changes the expectation of any fixed bounded test of a fixed number of replicas by $o(1)$ after averaging over $\alpha$, uniformly for tests of norm at most one. Spins on deleted sites are extended by plus.
+\end{lemma}
+
+\begin{proof}
+Use the field compensation of the previous section at $D_\alpha$ and give its sites independent fields uniform on $[M,M+1]$, $M=(\log d)^{1/4}$. Leave all internal bonds ordinary. For each negative subset, the expected exponential multiplier relative to the pinned exterior law is at most $e^{C_b}$ by the Gaussian variance bound, while its fugacity is at most $e^{-2M}$ if nonempty. Since the partition ratio is at least one, a union bound over the fixed replicas shows that the expected test differs from that in the deleted graph by $O_b(e^{-2M})$, with a constant also depending on the replica count and fixed parameters.
+
+Write $L_\alpha$ for the likelihood relative to the ordinary disorder. It has mean one and second moment $d^{o(1)}$ by the Gaussian field ratio bounds on the fixed sites and the compensation moment calculation. Each likelihood uses the incident bonds, the site fields in $D_\alpha$ and the exterior fields at its neighbors. For disjoint $D_\alpha,D_{\alpha'}$ the shared inputs consist of at most $b^2$ bonds and $O_b(1)$ fields, since two distinct vertices have at most two common neighbors. To see that $\E L_\alpha L_{\alpha'}=1+o(1)$ uniformly, remove from the compensation factors of both likelihoods every factor indexed by a shared exterior field or using a shared bond. This removes at most $O_b(1)$ factors. The modified products have mean one and are independent, since imposed fields on the two disjoint sets are distinct and all remaining exterior factors use disjoint input lists across the products. Each removed factor differs from one in fourth norm by $O_b(d^{-1/2})$. Indeed its shift is centered Gaussian of variance at most $b s^2$, independent of the field, and the estimate follows by expanding the Gaussian likelihood or by its first four moments. Within each likelihood distinct exterior factors and the imposed fields use disjoint inputs. The difference of the original and modified likelihoods is thus $O_b(d^{-1/2+o(1)})$ in second norm. Cauchy--Schwarz proves the claim on cross moments. Consequently $N^{-1}\sum_\alpha L_\alpha\to1$ in $L^2$, which gives the lemma.
+\end{proof}
+
+\begin{lemma}\label{l:paths}
+Let $x,z$ have distance at most $d/\log^4d$, and let $A$ be a fixed bounded number of sites each adjacent to one of the two poles. There are random disjoint connected sets $B_1,B_2$ as in Lemma~\ref{l:two} such that for every fixed number of replicas and test $|G|\le1$ fixed before the draw,
+\begin{equation*}
+ \big|\E_{\rm sets}\E_{B_1\cup B_2}G-\E_0G\big|=o(1)
+\end{equation*}
+uniformly in the data.
+\end{lemma}
+
+\begin{proof}
+Choose a geodesic $v_0=x,\ldots,v_k=z$. Call the coordinates it uses and the coordinates of all terminal steps occupied. Only $k+O(1)$ coordinates are occupied. For $k\ge4W$ use two lifted paths from \cite[Theorem~1.1]{long}, with the same geodesic and the fixed $W$ of that theorem, using fresh axes. Draw the first lift uniformly outside the occupied axes, and the second uniformly outside both the occupied axes and the axes of the first. They are disjoint, miss all terminals, and each has ends of the form $x+e_\alpha,z+e_{\alpha'}$, since every displacement in a lift has nonempty support on its fresh axes. The order of the size is $O(k+1)$.
+
+We specify the minor uniformities needed in applying the cited comparison twice. One may exclude $O(k+1)$ additional axes from the sampling pool. In the contact estimate of \cite[Section~2]{windows}, after suffix exposure at least $d-O(k+W+1)\ge d/2$ axes remain. The probability of prescribed hits at $m$ distinct fresh indices is still at most $(C_W/d)^m$ by sequential exposure, and the remainder of the counting uses only that bound and the fixed windows. For the second lift work in the induced graph with the first absent. All candidate vertices of the second lift are present. In the insertion argument of \cite[Sections~2--4]{long}, every variance and common-neighbor estimate uses only upper bounds on degrees, contacts and common neighbors. Deleting the first lift cannot increase any of these counts. The Gaussian rows to the remaining exterior are still independent and the normalized positive-spin multiplier is one. The prefix comparison uses a fixed graph with the suffix absent, which now has the first lift absent as well, independently of the unrevealed second-lift axes. The contact bounds and stopping rules are unchanged. The shifted-field calculation is \cite[Proposition~4.1]{shift}. These observations give the same comparison conditionally for the second lift, and then for the first.
+
+To attach terminals adjacent to $x$ to the first lift, take a uniform fresh axis $\zeta$ outside all the axes used above. Adjoin
+\begin{equation*}
+ x+e_\zeta,\qquad x+e_\zeta+e_\alpha
+ \qquad\text{and all}\qquad j+e_\zeta
+\end{equation*}
+for the terminals $j$ assigned to $x$. The first two sites connect the added set to the end $x+e_\alpha$ of the lift. Do the same at $z$ and on the other lift, each time with a new axis. Empty groups can be omitted. Each choice, conditionally on the previous ones, is among at least $d/2$ mutually disjoint candidate sets of bounded size, all disjoint from previous deletions and terminals by their fresh coordinate. Apply Lemma~\ref{l:hubs} to restore these choices in reverse order, followed by the two lift comparisons.
+
+If $k<4W$, for each of the two sets use the translated geodesic $\{v_i+e_\zeta:0\le i\le k\}$ with all $j+e_\zeta$ for $j\in A$. Use a new uniform unoccupied axis for each set. These sets are connected, meet the stated boundary requirement, and the same two applications of Lemma~\ref{l:hubs} suffice. Repetitions within a set are immaterial.
+\end{proof}
+
+\section{Application to the arrays}
+
+\begin{proof}[Proof of Theorem~\ref{t:main}]
+Fix any sequence of poles in the stated distance range, a positive integer $l$ and a monomial $f(u,v)=u^p v^q$ of positive total degree. Let $Z_{ab}=(R_x^{ab},R_z^{ab})$ and first take a bounded Lipschitz old test $F$ of the entries of $Z$ up to label $l$, normalized to norm at most one.
+
+For $0<\epsilon<1$ fixed take the spectral projector $P=\one_{\{|S|\ge\epsilon\}}$. Its relative rank is at most $2e^{-c\epsilon^2d}$ by Hoeffding's inequality applied to the independent centered cosines in the Fourier eigenvalue at a uniform frequency. Replace the old entries by the clipped entries of $P S X^{ab}$ and write $F_P$ for the new test. At any fixed site, translation invariance gives
+\begin{equation*}
+ \E_0\big|((I-P)S X^{ab})_i\big|^2
+ =\frac1n\E_0\big|(I-P)S X^{ab}\big|^2\le\epsilon^2.
+\end{equation*}
+Thus $\E_0|F-F_P|\le C_{F,l}\epsilon$.
+
+Independently select $p$ uniform neighbors of $x$ and $q$ of $z$, with replacement. Fix the list and let $A$ consist of the sites of odd multiplicity. Its spin product is the product over the entire list. If $A$ is empty, $A_l(C)=0$ identically for this product. Otherwise apply Lemma~\ref{l:two} with $F_P$ to the sets of Lemma~\ref{l:paths}, then restore the test $F_P A_l(C)$ by the latter lemma, normalizing by a constant depending only on $l$. The list and the test are fixed before those sets are drawn. This gives $\E_0 F_P A_l(C)=o(1)$ uniformly in the list. On averaging the list, the product at each replica pair has conditional mean $f(R_x^{ab},R_z^{ab})$ given the spins. We obtain \eqref{e:AC} for $Z$ by sending $d\to\infty$ and then $\epsilon\downarrow0$, and for all bounded continuous tests by uniform approximation.
+
+By \cite[Theorem~1.1]{local} and translation invariance, both marginal arrays converge to the same Ruelle probability cascade at $(\beta^2,h,v)$, which satisfies the full Ghirlanda--Guerra identities. Proposition~\ref{p:agreement} gives \eqref{e:main} along this arbitrary sequence. The joint finite-site conclusion follows by replica exchangeability and the union bound.
+\end{proof}
+
+\begin{thebibliography}{9}
+\raggedright
+\bibitem{local} EA project. A Gaussian pin in a deterministic external field. \texttt{EA\_deterministic\_pin.tex}.
+\bibitem{bridge} EA project. Long paths as probes of joint overlaps. \texttt{EA\_bridge.tex}.
+\bibitem{long} EA project. Restoring a long deleted path in the ordinary Gaussian model. \texttt{EA\_long\_deletion.tex}.
+\bibitem{shift} EA project. Shifted Gaussian fields in the connected-set identities. \texttt{EA\_shifted\_bridge.tex}.
+\bibitem{windows} EA project. The contact estimate for lifted paths. \texttt{EA\_window\_paths.tex}.
+\bibitem{sync} EA project. Quantitative synchronization of two overlap arrays. \texttt{EA\_quantitative\_sync.tex}.
+\end{thebibliography}
+\end{document}

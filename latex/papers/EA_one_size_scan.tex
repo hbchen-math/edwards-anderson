@@ -1,0 +1,103 @@
+\documentclass[11pt]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,microtype}
+\usepackage[margin=1.05in]{geometry}
+\usepackage[colorlinks=true,allcolors=blue]{hyperref}
+\setlength{\emergencystretch}{1em}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newcommand{\E}{\mathbb E}
+\newcommand{\PP}{\mathbb P}
+\newcommand{\eps}{\epsilon}
+\title{A single side length suffices for a sparse-noise placement test}
+\author{EA project research note}
+\date{}
+\begin{document}
+\maketitle
+\begin{abstract}
+For the Gaussian Edwards--Anderson model in a free planar square we prove a placement distinction using squared overlaps measured only on congruent growing squares. At a correlation deficit $\lambda/L^2$ with any fixed $\lambda>0$ the joint total variation distance between a scan along the rim and its translate into the interior stays positive. For $\lambda$ tending to infinity sufficiently slowly the distance tends to one. In both regimes the probability of exact agreement tends to one uniformly for individual windows. This refinement of the four-size scan in \cite{scan} uses slowly growing side lengths. It makes no claim about the half-overlap scale.
+\end{abstract}
+
+\section{Statement}
+
+Take independent standard Gaussian nearest-neighbor bond arrays $J,Z$ on $\{1,\ldots,L\}^2$ and put $K=(1-p)J+\sqrt{p(2-p)}Z$. Let $\sigma,\tau$ maximize the sums of coupling times spin product at $J,K$, respectively. Write $\xi_z=\sigma_z\tau_z$. Global sign choices will be immaterial. For a square $W$ of side $n$ we observe $Q_W^2=(n^{-2}\sum_{z\in W}\xi_z)^2$.
+
+Write $W_n(a,b)$ for the square starting at $(a,b)$ in the two positive directions. For each integer $x\in I_L=[\lceil L/3\rceil,\lfloor 2L/3\rfloor]$ record
+\[
+ W_i=W_n(x+i,y)\quad(0\le i\le5),\qquad V=W_n(x,y+1).
+\]
+The two laws of the list of observations use $y=1$ and $y=\lfloor L/2\rfloor$. We denote them by $\mathcal L_{\rm rim}$ and $\mathcal L_{\rm int}$. Repeated observations may be suppressed.
+
+\begin{theorem}\label{th:main}
+There is a deterministic sequence $a_L\to\infty$ such that for all $8\le n\le a_L$ and $0<u=L\sqrt p\le a_L$,
+\begin{enumerate}
+\item $\sup_W\PP(Q_W^2\ne1)=o(1)$ over every side-$n$ window in the square, uniformly over the indicated parameters.
+\item If $u\to u_0\in(0,\infty)$, then
+$\liminf\|\mathcal L_{\rm rim}-\mathcal L_{\rm int}\|_{\rm TV}\ge 1-e^{-c u_0}$ for an absolute $c>0$.
+\item If $u\to\infty$, then $\|\mathcal L_{\rm rim}-\mathcal L_{\rm int}\|_{\rm TV}\to1$.
+\end{enumerate}
+\end{theorem}
+
+The side $n$ may tend to infinity arbitrarily slowly within this range. The sequence $a_L$ has no explicit divergence rate here. For a fixed number of observations, part 1 forces the distance to tend to zero by a union bound. The separation exploits a growing set of locations.
+
+\section{A two-row measurement}
+
+Read the minority size $D_W=n^2(1-\sqrt{Q_W^2})/2$ from each observation. At an anchor take the event
+\begin{equation}\label{eq:test}
+ (D_{W_0},D_{W_1},D_{W_2},D_{W_3},D_{W_4},D_{W_5},D_V)
+       =(3,2,2,1,1,0,0).
+\end{equation}
+Write $E$ for its occurrence at some anchor. On \eqref{eq:test} the signs on $W_5\cup V$ are constant since these two squares intersect. All other sites of the list at the anchor lie among $(x+i,y)$ for $0\le i\le4$. Thus the minority sizes are the counts of exceptions to that constant, since $n^2>10$. Successive differences show that the exceptions are exactly at $i=0,2,4$. Hence $\xi$ alternates at six consecutive sites starting at $(x,y)$.
+
+We use two consequences of the facet estimates and the finite-loss comparison in \cite[Sections 2--3 and Corollary 5.2]{scan}. There are deterministic $\eps_L,\eta_L\to0$ such that for all $0<p\le1/2$,
+\begin{align}
+ \PP_{\rm rim}(E)&\le C u^3\eps_L,\label{eq:rim}\\
+ \max_{ij}\PP(\xi_i\ne\xi_j)&\le C u\eta_L,\label{eq:local}
+\end{align}
+where $ij$ denotes a nearest-neighbor bond. In detail, the first bound uses the three private rim bonds of three distinct facet crossings forced by six alternating signs. The second comes from projection off one marked bond $g$. One can take $\eta_L=L^{-1}\max_g\sqrt{\E K_g}$ where $K_g$ is the bond discrepancy of the two $J$-optimal words with opposite prescriptions at $g$. The vanishing of both sequences follows from the finite-loss test for the stationary kernel in \cite[Section 2.1]{remote}. These inputs do not assume a one-atom kernel.
+
+In particular the probability that $\xi$ is nonconstant on any specified connected region with at most $C_0 n^2$ sites is at most $C C_0 n^2u\eta_L$ by a union bound along a spanning tree. Take
+\[
+ a_L=(\eps_L+\eta_L+L^{-1})^{-1/4}.
+\]
+For all large $L$ the squares fit and $p\le1/2$. The right sides of \eqref{eq:rim} and the connected-region estimate tend to zero uniformly for fixed $C_0$. This proves part 1 and controls the rim test.
+
+\section{Interior trials and the conditional exterior}
+
+At an interior anchor take coordinates relative to $(x,y)$ and let
+\[
+ R=[-2,6]\times[-3,2],\qquad
+ U=(\{0,\ldots,4\}\times\{-1\})\ \cup\ (\{0,2,4\}\times\{0\}).
+\]
+Both $U$ and $R\setminus U$ are connected, and all sites of $R$ adjacent to its exterior are in the second part. The pattern $\xi=-1$ on $U$ and $\xi=+1$ elsewhere in the observed squares gives \eqref{eq:test}.
+
+Let $B$ bound both scores by one in magnitude on every bond joining $R$ to its exterior. Write $D$ for a fixed number larger than the number of bonds incident to $R$. For each of the two parts choose a spanning tree. Let $H$ be the following event on the internal bonds of $R$.
+\begin{itemize}
+\item Both scores lie in $[D,D+1]$ on tree bonds and have magnitude at most one on every other internal bond.
+\item The sum across the interface of the parts is positive for $J$ and negative for $K$.
+\end{itemize}
+Call the anchor active on $B\cap H$. In both optimizations each part must be constant, since repairing a violated tree bond by making both parts constant gains at least $2D$ at smaller total possible cost. Align the spins to be positive in the outer part in each system. The interface sums force $\xi=-1$ on $U$.
+
+For absolute $c,C>0$ and small $p$,
+\begin{equation}\label{eq:active}
+ c\sqrt p\le\PP(B\cap H)\le C\sqrt p .
+\end{equation}
+The upper bound follows from the sign difference probability $\arccos(1-p)/\pi$ for the two interface sums. For the lower bound let $d$ be the interface size. Restrict $J,Z$ on all but one interface bond to magnitude at most $1/(10d)$. Place the last $J$ so the sum lies in $(0,\sqrt p/4)$ and its $Z$ in $[-2,-1]$. All interface conditions then hold at cost at least $c\sqrt p$. The other requirements cost a fixed positive factor by taking $J$ strictly inside its intervals and $Z$ bounded.
+
+To control the exterior conditional on activity, first wire all sites of $R$ to spin $+1$ and optimize the spins outside $R$ using only the bonds not internal to $R$. This exterior is almost surely unique. Indeed two different configurations on the connected graph with $R$ contracted and fixed give different bond products. In each environment, the result agrees with the aligned exterior on $B\cap H$ since $U$ has no exterior neighbor and its optimized internal score is then constant. Let $G$ be the event that these two wired exterior configurations coincide throughout the union of the seven measured squares outside $R$.
+
+There is a second internal event $H_0$ having probability bounded below uniformly at small $p$. Take both scores in $[D,D+1]$ on a spanning tree of \emph{all} of $R$ and both magnitudes at most one on all other internal bonds. On $B\cap H_0$ the original optimizers, when aligned to $+1$ on $R$, are exactly the wired optimizers there and outside. Thus $B\cap H_0\cap G^c$ forces nonconstant $\xi$ on the connected union of $R$ and the seven squares, of size $O(n^2)$. Since $B,G$ use only the exterior and joining bonds, while $H,H_0$ use only the internal ones,
+\[
+ \PP(G^c\mid B\cap H)
+ =\frac{\PP(B\cap H_0\cap G^c)}{\PP(B)\PP(H_0)}
+ \le C n^2u\eta_L=o(1)
+\]
+by \eqref{eq:local}. This bound is uniform over anchors. It avoids dividing the local error probability by the small activation probability. Every active anchor at which $G$ holds gives \eqref{eq:test}.
+
+Choose interior anchors at spacing twelve within $I_L$. Their activity indicators are independent because the incident bond sets of the patches are disjoint. The expected number $\mu$ of active anchors lies between $c u$ and $C u$ by \eqref{eq:active}, and its variance is at most $\mu$. The expected number of active anchors failing $G$ is $o(\mu)$ by the conditional estimate. For bounded $u$ the probability of any such failure is $o(1)$, and the probability of no active anchor is at most $e^{-c u}$. For $u\to\infty$, with probability tending to one there are at least $\mu/2$ active anchors and fewer than $\mu/2$ failures by Chebyshev's and Markov's inequalities. In conjunction with \eqref{eq:rim} this proves parts 2 and 3 of Theorem~\ref{th:main}.
+
+\begin{thebibliography}{9}\raggedright
+\bibitem{scan} EA project, \emph{Asymptotic separation of two placements of a scan of squared site overlaps}, \texttt{EA\_singular\_scan.tex}.
+\bibitem{remote} EA project, \emph{Remote permutations of stationary states on sparse prescribed sets of Gaussian bonds}, \texttt{EA\_remote\_atom\_transport.tex}.
+\end{thebibliography}
+\end{document}

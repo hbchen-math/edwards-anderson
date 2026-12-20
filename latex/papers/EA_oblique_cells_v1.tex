@@ -1,0 +1,138 @@
+\documentclass[11pt]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,microtype}
+\usepackage[a4paper,margin=1.04in]{geometry}
+\usepackage[colorlinks=true,allcolors=blue]{hyperref}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\numberwithin{equation}{section}
+\newcommand{\E}{\mathbb E}
+\newcommand{\PP}{\mathbb P}
+\newcommand{\R}{\mathbb R}
+\newcommand{\one}{\mathbf 1}
+\newcommand{\dd}{\,\mathrm d}
+\newcommand{\sgn}{\operatorname{sgn}}
+\newcommand{\osc}{\operatorname{osc}}
+\newcommand{\cH}{\mathcal H}
+\setlength{\emergencystretch}{1em}
+\title{Matching across oblique sections of convex cells\\
+\large A directed test with nonzero entry thresholds}
+\author{EA project research note}
+\date{19 December 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+A cut of a spin-glass ground state can be chosen by minimizing a cost with arbitrary fixed offsets. In the corresponding convex cell, a line and its gauge image can enter the cell at different positive thresholds. We match their two available segments and bound the directed cost by one minus two thirds of the available input mass, up to an error that vanishes with the displacement radius. Arbitrary oblique directions and fractional collections of convex cells are permitted. This gives a test on the ordinary disorder without counting preimages separately.
+\end{abstract}
+
+\section{A fractional collection of cells}
+
+On a finite connected graph with independent standard Gaussian couplings $J$, maximize the spin score $\sum_{e=ij} J_e\sigma_i\sigma_j$. Fix two probes $x,y$. In the gauge of the winning word the input $W$ has the standard Gaussian law $\nu$ conditioned on the cone
+\begin{equation*}
+ K=\{W:W(B)\ge0\text{ for every cut }B\},\qquad
+ W(B)=\sum_{e\in B}W_e .
+\end{equation*}
+For a cut $D$ separating the probes let $S_D$ negate the coordinates of $D$. When $W,W'\in K$ have unique optimizing words, replacing $W$ by $S_DW'$ reverses the probe product. As usual, this operation can then be ungauged.
+
+Use a finite list of quadruples $(D,u,C,b)$ with the following data.
+\begin{itemize}
+\item The cut $D$ separates the probes. The vector $u$ supported on $D$ is a unit vector with $s:=\sum_{e\in D}u_e>0$.
+\item The set $C\subset K$ is closed and convex, $b\ge0$, and the list satisfies
+\begin{equation}\label{eq:pack}
+ \sum b\one_C(W)\le1\qquad\nu\text{-almost surely}.
+\end{equation}
+\end{itemize}
+The list may be chosen for each pair independently of the couplings. Fix $0<h\le1$. For each item and $P$ in the hyperplane $H_D=\{P:P(D)=0\}$ put
+\begin{equation*}
+ I(P)=\{t\in[0,h]:P+t u\in C\},\qquad
+ E=\{P\in H_D:I(P),I(S_D P)\text{ have positive length}\}.
+\end{equation*}
+For $W\in C$, use $t=W(D)/s$ and $P=W-tu$. Define
+\begin{equation}\label{eq:mass}
+ M_h=\E_\nu\sum b\one_C(W)\one_{\{0<t<h,\ P\in E\}},
+\end{equation}
+using the corresponding coordinates for each item. The base $P$ need not belong to $K$.
+
+\begin{theorem}\label{thm:main}
+There is a directed opposite-sign proposal of radius $2h$ with success probability $M_h$ and cost at most
+\begin{equation}\label{eq:cost}
+ 1-\left(\tfrac23-C_0 h\right)M_h
+\end{equation}
+for an absolute constant $C_0$. For uniform distinct probes in a side-$r$ window of the free square, if $h=o(r^{-1/2})$ and the probe average of $M_h$ has limit inferior at least $3/4$, then $rp_{1/2}\to0$.
+\end{theorem}
+
+For example one may choose a deterministic family of distinct separating cuts and fixed real offsets $\lambda_D$ and take the cells
+\begin{equation}\label{eq:offset}
+ C_D=\{W\in K:W(D)-\lambda_D\le W(B)-\lambda_B
+                   \text{ for every listed }B\}.
+\end{equation}
+The cells have weights one. Their ties have zero probability by absolute continuity. The list need not contain every separating cut. For a nonempty $A\subset D$ the choice $u=\one_A/\sqrt{|A|}$ is allowed. The two entry thresholds of \cite{rays} are then incorporated by intersecting the line with the cell and the length cutoff. With all separating cuts, zero offsets and $u=\one_D/\sqrt{|D|}$, the eligible mass is the short single-facet mass in \cite{facet}. Indeed the line segment in a cell of the cheapest separating cut is the positive part of an interval from the two constrained optimizer inequalities. Having positive length on both sides requires that interval to straddle zero.
+
+\section{The Gaussian cost of an oblique section}
+
+Fix an item. The set of pairs $(P,t)$ with $P\in H_D$ and $t\in I(P)$ is convex. Therefore $E$ is convex, by interpolation of positive-length intervals, and is invariant under $S_D$. The length $L(P)=|I(P)|$ is nonnegative and concave there, since convex combinations of the intervals are included in the intermediate interval. Use the standard Gaussian on $H_D$ conditioned on $E$, with expectations denoted $\E_E$ and items of zero base measure ignored. Let
+\begin{equation*}
+ U(P)=\int_{I(P)}e^{-t P\cdot u-t^2/2}\dd t,\qquad
+ V(P)=U(S_D P).
+\end{equation*}
+
+\begin{lemma}\label{lem:error}
+One has
+\begin{equation}\label{eq:error}
+ \E_E|U-L|\le C h\E_E L,\qquad
+ \E_E\frac{UV}{U+V}\ge(\tfrac13-C'h)\E_E U .
+\end{equation}
+\end{lemma}
+\begin{proof}
+The scalar $Z=P\cdot u$ is centered by symmetry, since $S_Du=-u$. It satisfies
+\begin{equation}\label{eq:mgf}
+ \E_E e^{z Z}\le e^{z^2/2}\qquad(z\in\R).
+\end{equation}
+In fact write $u_0$ for the orthogonal projection of $u$ on $H_D$. Completing the square gives the factor $e^{z^2\|u_0\|^2/2}$ times the ratio of the Gaussian masses of $E-zu_0$ and $E$. The translated mass is log-concave in $z$ by Pr\'ekopa's theorem and even by the gauge symmetry, hence maximized at zero.
+
+The function $L$ has log-concave survival under this law by its concavity and Pr\'ekopa's theorem. With $S(v)=\PP_E(L\ge v)$, log-concavity and $S(0)=1$ give $S(v+w)\le S(v)S(w)$ for nonnegative $v,w$. Integrating shows $\E_E L^2\le 2(\E_E L)^2$. Now
+\begin{equation*}
+ |U-L|\le L\big(e^{h|Z|+h^2/2}-1\big).
+\end{equation*}
+Cauchy--Schwarz, \eqref{eq:mgf} and the second moment bound on $L$ prove the first inequality of \eqref{eq:error}, since the $L^2$ norm of the quantity in parentheses is $O(h)$ uniformly for $h\le1$.
+
+The function $xy/(x+y)$, extended by zero at the origin, is one-Lipschitz separately in each variable on the nonnegative quadrant. By \cite[Lemma 1.1]{facet}, the expected value of this function at $(L(P),L(S_D P))$ is at least $\E_E L/3$, since the two lengths are concave and interchanged by the gauge. Apply the first bound of \eqref{eq:error} to both coordinates. For small $h$ it also gives $\E_E L\le 2\E_E U$. The second claim follows, enlarging the constant for the remaining $h$.
+\end{proof}
+
+\section{Sending the mass}
+
+\begin{proof}[Proof of Theorem~\ref{thm:main}]
+For input $W$ choose an item with probability $b$ if it satisfies the indicators in \eqref{eq:mass}, and fail with the unused probability. This is possible by \eqref{eq:pack}. Given the item and its coordinates $(P,t)$, draw $t'$ from $I(S_D P)$ with density proportional to $e^{-t'S_D P\cdot u-(t')^2/2}$ and use
+\begin{equation*}
+ W'=S_D P+t'u\in C .
+\end{equation*}
+Then $\|W-S_DW'\|=t+t'<2h$ almost surely and the spin product changes sign.
+
+The Jacobian of $(P,t)\mapsto P+tu$ relative to hyperplane volume times $\dd t$ is $s/\sqrt{|D|}$. Let $\dd\omega(P)$ denote the measure on $E$ with density
+\begin{equation*}
+ \frac{s}{\sqrt{|D|}}\frac{(2\pi)^{-m/2}}{\gamma(K)}
+ e^{-\|P\|^2/2}
+\end{equation*}
+relative to hyperplane volume, where $m$ is the number of bonds and $\gamma$ full Gaussian measure. Thus $\omega$ is a constant multiple of the conditional Gaussian used in Lemma~\ref{lem:error}. The mass sent by this item is $b\int U\dd\omega$. With its weight $b$ removed, the output density relative to $\nu$ on the target interval at $S_D P$ is $U(P)/V(P)$ and zero outside its target region.
+
+Let $w$ be the total output density and $\Psi(w)=(w-1)_+^2/(w+1)$. At any output all contributing items have that point in their own $C$. Thus \eqref{eq:pack}, convexity of $\Psi$ and $\Psi(0)=0$ imply
+\begin{align*}
+ \E_\nu\Psi(w)
+ &\le \sum b\int V\,\Psi(U/V)\dd\omega
+ =\sum b\int\left(U-2\frac{UV}{U+V}\right)\dd\omega\\
+ &\le(\tfrac13+C_0 h)M_h .
+\end{align*}
+The equality uses the symmetry of $(U,V)$ under $\omega$. Adding the probability of failure proves \eqref{eq:cost}. The final assertion follows from the directed criterion \cite[Theorem 1.1]{directed}.
+\end{proof}
+
+The estimate allows deterministic optimization over cells, offsets and directions. The missing step is to show that some such choices have enough eligible mass at the required radii in the ordinary square.
+
+\begin{thebibliography}{9}
+\raggedright
+\bibitem{directed} EA project. \emph{Moving ordinary disorder across a change of ground state}, \texttt{EA\_directed.tex}, December 2026.
+\bibitem{facet} EA project. \emph{Redistributing mass on opposite facet rays}, \texttt{EA\_facet\_rays\_v1.tex}, December 2026.
+\bibitem{rays} EA project. \emph{Matching rays across a spin-glass interface}, \texttt{EA\_reflection\_tests.tex}, December 2026.
+\end{thebibliography}
+\end{document}

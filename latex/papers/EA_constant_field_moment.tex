@@ -1,0 +1,185 @@
+\documentclass[11pt]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,booktabs,microtype}
+\usepackage[a4paper,margin=1.08in]{geometry}
+\usepackage[colorlinks=true,allcolors=blue]{hyperref}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{proposition}[theorem]{Proposition}
+\newcommand{\E}{\mathbb E}
+\newcommand{\PP}{\mathbb P}
+\newcommand{\R}{\mathbb R}
+\newcommand{\Var}{\operatorname{Var}}
+\newcommand{\tr}{\operatorname{tr}}
+\newcommand{\op}{\mathrm{op}}
+\newcommand{\HS}{\mathrm{HS}}
+\newcommand{\one}{\mathbf 1}
+\newcommand{\av}[1]{\langle #1\rangle}
+\newcommand{\dd}{\,\mathrm d}
+\numberwithin{equation}{section}
+\setlength{\emergencystretch}{1em}
+\newcommand{\Del}{\mathcal D}
+\newcommand{\spn}{\sigma^{1}\sigma^{2}}
+
+\newcommand{\norm}[1]{\|#1\|_{2,n}}
+\newcommand{\cA}{\mathcal A}
+\title{The mean site overlap in a constant field\\by varying the bond covariance}
+\author{EA project research draft}
+\date{17 December 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+For a diffuse Gaussian Ising spin glass in a nonzero constant field, equality of the pressure with the scalar Parisi value implies that the mean site overlap converges to the mean of the Parisi measure. At zero field variance the direct variance derivative is one-sided. We use a two-sided deformation of the bonds whose covariance derivative on a typical set agrees to first order with a site variance. A Gaussian comparison with a translated path supplies the upper bound at either sign.
+\end{abstract}
+\section{Statement}
+Let $S$ be symmetric, nonnegative with zero diagonal, $S\one\le\one$, $\one^\top S\one/n\to1$, $\tr S^2/n\to0$. For $\beta>0$ and $B=\beta^2$ use
+\[
+ H(\sigma)=\beta\sum_{i<j}\sqrt{S_{ij}}J_{ij}\sigma_i\sigma_j+
+ \sum_i(h+\sqrt v\,g_i)\sigma_i,
+\]
+where the inputs are independent standard normals. Write $p_n=n^{-1}\E\log\sum_\sigma e^{H(\sigma)}$, $m_i=\av{\sigma_i}$ for the Gibbs means and $\norm{x}=\|x\|_2/\sqrt n$. Take $h^2+v>0$. Suppose $p_n\to\mathcal P(\mu)$ for the SK Parisi minimizer $\mu$ in this normalization, with scalar solution $\Phi$ as in \cite{coupled}. Put $a=\min\operatorname{supp}\mu>0$, $\bar q=\int s\,\mu(\dd s)$.
+
+\begin{theorem}\label{t:moment}
+At this parameter alone,
+\[
+ q_n:=\frac1n\sum_i\E m_i^2\longrightarrow\bar q .
+\]
+\end{theorem}
+For $v>0$ one can fix $\mu$ and apply the one-system upper bound \cite{finite} at nearby positive field amplitudes $\sqrt v+s$. Convexity and equality at the origin give convergence of derivatives. The pressure derivative at zero is $\sqrt v(1-q_n)$ by Gaussian integration by parts, and the trial derivative is $\sqrt v(1-\bar q)$ by \cite[Section 9]{press}. We treat $v=0$ below.
+
+\section{An upper comparison with a translated field variance}
+Write $M=\Phi_x(0,h)$, nonzero by strict monotonicity and oddness of $\Phi_x$. Let $E$ be the edge set, and introduce
+\[
+ c(\sigma)_{ij}=\sqrt{S_{ij}}\sigma_i\sigma_j,\qquad
+ (Dz)_{ij}=\sqrt{S_{ij}}(z_i+z_j)\quad(i<j).
+\]
+Here $D:\R^n\to\R^E$ has squared operator norm at most two. For $|x|<1/4$, let $H_x$ have the same formula as $H$ with $J$ replaced by $(I+xDD^\top)^{1/2}J$. For $\epsilon>0$ let
+\[
+ \cA_\epsilon=\{\sigma:\norm{S\sigma-M\one}\le\epsilon\}.
+\]
+The key fact is $D^\top c(\sigma)=\sigma(S\sigma)$, with coordinatewise multiplication. Hence for all $\sigma,\tau\in\cA_\epsilon$,
+\begin{equation}\label{e:cov}
+ \left|c(\sigma)^\top DD^\top c(\tau)-M^2\,\sigma\cdot\tau\right|
+ \le 2n\epsilon .
+\end{equation}
+
+For a uniform mesh of size $w=1/(K+1)$ take quantiles $a\le q_1\le\cdots\le q_K\le1$ tending in law to $\mu$ as $K\to\infty$, with $q_0=0$. Write $(u,y)_w=w\sum_{j=1}^K u_j y_j$. For $z$ a nonnegative nondecreasing $K$-vector let $\Psi_h(z)$ denote the scalar function of \cite[Section 2]{coupled} with initial variance zero. Thus
+$\Psi_h(z)=z_K/2-\phi_{0,z}(h)$,
+where successive Gaussian increments of variances $z_j-z_{j-1}$ are integrated backwards with log moment parameters $jw$, terminal function $\log(2\cosh)$, and $z_0=0$. Write $f_z=\phi_{0,z}'$ and $\delta=BxM^2$.
+
+\begin{lemma}\label{l:upper}
+For all sufficiently small $|x|$, uniformly in $\epsilon$ for nonempty bands,
+\begin{align}
+ \limsup_n \frac1n\E\log\sum_{\sigma\in\cA_\epsilon}e^{H_x(\sigma)}
+ &\le \liminf_K \left\{\frac B4+\frac\delta2-\Psi_h(Bq+\delta)
+                 +\frac B4(q,q)_w\right\}+C|x|\epsilon .\label{e:upper}
+\end{align}
+Here $Bq+\delta$ denotes the last $K$ coordinates only. In addition, for any deterministic sequence of probes $\norm{l}\le R$ at $x=0$, with no restriction to a band,
+\begin{equation}\label{e:probe}
+ \frac1n\E\log\sum_\sigma e^{H(\sigma)+l\cdot(\sigma-M\one)}
+ \le\mathcal P(\mu)+C\norm{l}^2+o(1)
+\end{equation}
+with uniform $o(1)$ at fixed $R$.
+\end{lemma}
+
+\begin{proof}
+We supply the modifications to the single-layer case of \cite[Sections 2--5]{coupled}. Replace $S$ in the undeformed part of the covariance by its stochastic completion $S_0$ using independent Gaussian constants for diagonal deficits. This does not affect the expected pressure or restrictions. Keep $D$ and $c(\sigma)$ unchanged. For site paths $y_i$, use the same finite recursion with all bond variables at level one, multiplied by $\sqrt t$, independent site increments of variances $y_{ij}-y_{i,j-1}$, and deterministic field $h$. The terminal spin sum is on the band for \eqref{e:upper}, or on the entire cube with the extra linear potential in \eqref{e:probe}. For the level-zero log sum $X_0$ put
+\[
+ \mathcal F(t,y)=Bt/4+t\delta/2+\frac1{2n}\sum_i y_{iK}-X_0/n.
+\]
+Write $[u,y]=n^{-1}\sum_i(u_i,y_i)_w$, $\|u\|^2=[u,u]$, extending paths to common rows. Let $p_{ij}$ be the tilted expectation of the squared conditional spin mean at level $j$, $L_j$ the $S_0$-weighted mean of squared conditional two-spin moments, as in \cite[Section 3]{coupled}.
+
+
+Gaussian differentiation and \eqref{e:cov} give
+\[
+ \nabla_y\mathcal F=p/2,\qquad
+ \partial_t\mathcal F\ge\frac B4\sum_j w L_j
+                        +\frac\delta2[p,1]-2B|x|\epsilon .
+\]
+In fact the covariance derivative can be replaced on every pair of configurations in the sum by $B(\sigma\tau)^\top S_0(\sigma\tau)/2+\delta\sigma\cdot\tau$ at error $2Bn|x|\epsilon$. Its self term cancels the first two deterministic time derivatives of $\mathcal F$. There is no need to realize a Gaussian field of negative variance.
+
+Let $y^*=Bq+\delta$, $d=2\nabla\Psi_h(y^*)$ in the weighted inner product, $b=d\sqrt{y^*}$. Use
+\begin{align*}
+ V(t,y)=\Psi_h(y^*)-(d,y^*)_w+
+ \min_u\left\{\tfrac12[u,y+t\delta]+\tfrac12[b^2/u,1]
+                              +\tfrac{Bt}4[u,S_0u]\right\}
+\end{align*}
+over nondecreasing paths in $[2m_*,2]$ for a sufficiently small constant $m_*>0$. For $|\delta|<Ba/2$ the reference range is contained in $[Ba/2,2B]$. By \cite[Lemma 2.1]{coupled} applied at initial variance zero, $\min_j b_j\ge b_*>0$ uniformly. Choose $2m_*<\min(1,b_*/\sqrt{2B})$ and further impose $|\delta|\le\min(Bm_*/2,b_*^2/8)$. The sum $b_j^2/u+t\delta u$ is uniformly strongly convex in $\log u$ on this range, since its second derivative is at least $b_*^2/2-2|\delta|$. Consequently the constrained minimizer is unique, depends Lipschitz continuously on the paths, and
+\[
+ \nabla_y V=u/2,\quad \partial_t V=\tfrac B4[u,S_0u]+\tfrac\delta2[u,1].
+\]
+At $(1,0)$ Jensen in the logarithms lowers the objective on replacing each row by its geometric site average. For the common row $z$ use
+\[
+ \tfrac12(\delta,z)_w+\tfrac12(b^2/z,1)_w+\tfrac B4(z,z)_w
+ \ge (d,y^*)_w-\tfrac B4(q,q)_w+\tfrac B4(z-q,z-q)_w
+\]
+by the arithmetic-geometric mean inequality for $zy^*$ and $b^2/z$.
+
+At time zero the proof of \cite[Lemma 2.2]{coupled} gives
+\[
+ V(0,y)\le n^{-1}\sum_i\Psi_h(y_i)-c_0\|y-y^*\|^2
+ \qquad (y_{iK}\le2B).
+\]
+Indeed only the bounded reference path, $b=d\sqrt{y^*}$ and the lower cutoff enter this initial estimate. The unclipped one-site optimizer induces a path $b^2/u^2$ in $[0,2B]$ by its block conditions. Clipping $u$ above at two replaces that path by its maximum with $b^2/4\le2B$, and the lower cutoff is inactive. At time zero enlarging the spin sum to the full cube only decreases $\mathcal F$. This proves $\mathcal F(0,y)\ge V(0,y)$ in the restricted problem. For \eqref{e:probe} the one-site log sum changes by at most $l_i(f_{y_i}(h)-M)+l_i^2/2$ since the second derivative is bounded by one. Use $|f_{y_i}(h)-f_{y^*}(h)|\le2|y_i-y^*|_w$ and the strict remainder to get a lower bound on $\mathcal F(0,y)-V(0,y)$ of $-C\norm{l}^2-R|f_{Bq}(h)-M|$.
+
+For completeness take the moving penalty and barrier
+\[
+ \mathcal D=\frac{\|y-(1-t)(BS_0 z+\delta)\|^2}{2\alpha},
+ \qquad
+ R_\gamma=\frac\gamma n\sum_i y_{iK}
+      -\frac\gamma{2nK}\sum_{i,j}\log(y_{ij}-y_{i,j-1}),
+\]
+where $z$ has nondecreasing rows in $[m_*,3/2]$. The moving profile lies in the cone with entries at most $2B$. Minimize $\mathcal F-V+\mathcal D+R_\gamma+Tt$. At fixed positive $\alpha,\gamma$ and mesh, the stationarity calculation of \cite[Section 5]{coupled} applies since the profile bound, gradient bounds and positive increment barrier are unchanged. Thus increments are bounded below and the contact estimate gives
+$\sum_j w L_j\ge[p,S_0 p]-e_K-o(1)$,
+$e_K=4\sqrt w(1+\log(K+1))$.
+The proof uses only site Gaussian derivatives, convexity and bounded spin observables, all preserved by a nonempty restriction.
+
+With $z'=(p+u)/2$ admissible, vary $z$ toward $z'$ or set $z=z'$ at $t=1$ to obtain
+\[
+ \partial_t(\mathcal F-V+\mathcal D)
+ \ge [BS_0z'+\delta,(p-u)/2+\nabla_y\mathcal D]
+      -Be_K/4-2B|x|\epsilon-o(1).
+\]
+The pairing equals $-[BS_0z'+\delta,\nabla R_\gamma]\ge-2B\gamma$ by monotonicity of the direction. Taking $T=2B\gamma+Be_K/4+2B|x|\epsilon+\gamma$ excludes a positive minimizing time for large $n$. At zero replace $y$ by $BS_0z+\delta$, paying at most $\mathcal D+2\alpha$ by the gradient bounds. Apply the initial comparison. Evaluate at time one and paths $y_{ij}=s j$ with $s>0$. Send $n\to\infty$, then $\gamma,s,\alpha$ down to zero in that order. Jensen at time one and the terminal bound on $V$ give \eqref{e:upper} as $K\to\infty$. For \eqref{e:probe} use $f_{Bq}(h)\to M$ and the scalar recursion identity for the Parisi value, as in \cite[Section 5]{coupled}.
+\end{proof}
+
+\section{Differentiation at the original covariance}
+The limiting mesh expression in \eqref{e:upper} is
+\begin{equation}\label{e:trial}
+ \mathcal P(\mu)+\tfrac\delta2(1-\bar q)+O(\delta^2).
+\end{equation}
+To see this, let $\mu_\delta$ be the translate of $\mu$ by $\delta/B$. The support is strictly inside $(0,1)$ by the first variation, and the quantiles may be taken in that support. Apply the finite scalar identity to the paths $q_j+\delta/B$ for $j\ge1$, keeping the first atom at zero. In the limit the expression in braces in \eqref{e:upper} equals
+$\mathcal P(\mu_\delta)+\delta(1-\bar q)/2-\delta^2/(4B)$.
+The first variation of the translated functional vanishes at zero. Here is a direct justification. The second derivatives in the translation parameter of the finite trial values are uniformly bounded. Only the first increment variance $Bq_1+\delta\ge Ba/2$ changes in the recursion. Subtract the constant $\phi_{1,Bq}(h)$ from that level's function, which leaves a one-Lipschitz increment $\Delta(z)$ bounded by $|z|$.
+
+Differentiate $w^{-1}\log\int e^{w\Delta(z)}\varphi_{Bq_1+\delta}(z)\dd z$ twice against the Gaussian density $\varphi$. The integral is bounded below away from zero and both differentiated integrals are $O(w)$ by subtracting one from the exponential and using $|e^{w\Delta}-1|\le w|z|e^{|z|}$. This proves the bound. The finite derivatives at zero are bounded, and any subsequential limit would give a linear expansion with uniform quadratic error for the translated functional. Since it is minimized at zero, every such limit is zero. This proves \eqref{e:trial}.
+
+\begin{proof}[Proof of Theorem~\ref{t:moment} for $v=0$]
+First $\E\av{\one_{\cA_\epsilon^c}}\le e^{-c_\epsilon n}$ for each fixed $\epsilon>0$ and all large $n$. Indeed $\norm{(S-I)\one}=o(1)$. For deterministic $y$ with $\norm{y}\le1$ and $l=s y$, the expected normalized logarithm of $\av{\exp(l\cdot(\sigma-M\one))}$ is at most $Cs^2+o(1)$ by \eqref{e:probe} and pressure equality. Its sample value is $O(1/\sqrt n)$-Lipschitz in the Gaussian bonds. Choose $s>0$ sufficiently small relative to the fixed deviation. Gaussian concentration and exponential Markov give the desired exponential tail for $n^{-1}y^\top(\sigma-M\one)$, uniformly over probes and both signs. For the norm after applying $S$, keep singular values above $\epsilon/8$ and use a half-net of the corresponding right singular sphere, of size $\exp(o(n))$ since $\tr S^2=o(n)$. The discarded directions cost at most $\epsilon/4$. This proves the assertion and in particular nonemptiness.
+
+Let $P_\epsilon(x)$ denote the finite normalized expected restricted log sum. We have $P_\epsilon(0)=p_n+o(1)$. Indeed on the event of Gibbs band probability at least $1/2$ the difference before disorder expectation is at most $(\log 2)/n$. The complement has exponentially small probability, and the normalized maximal absolute spin energy has bounded second moment by the Gaussian maximum bound on $2^n$ variables of variance at most $Bn/2$ plus the fixed shift. Similarly the restricted means $m^\epsilon$ satisfy $\E\norm{m^\epsilon}^2=q_n+o(1)$ by the total variation bound.
+
+For either sign of $x$,
+\[
+ P_\epsilon(x)\ge P_\epsilon(0)+xP_\epsilon'(0)-C x^2 .
+\]
+Indeed $(I+xDD^\top)^{1/2}=I+xDD^\top/2+R_x$ with $\|R_x\|_{\op}\le C x^2$. The remainder in the spin exponent has Gaussian variance at most $C Bn x^4$ for each configuration, hence expected maximum absolute value at most $C_\beta n x^2$. Apply convexity of the log sum to its linear part. Gaussian differentiation of the restricted sum and \eqref{e:cov} now give
+\[
+ P_\epsilon'(0)=\tfrac12 B M^2(1-q_n)+O(B\epsilon)+o(1).
+\]
+Along any subsequence with $q_n\to q_\infty$, compare the lower bound with \eqref{e:upper} and \eqref{e:trial}. After taking size to infinity we have
+\[
+ \tfrac12 B M^2 x(\bar q-q_\infty)\le C(x^2+|x|\epsilon).
+\]
+First send $\epsilon$ down to zero. Divide by $|x|$ and take $x$ to zero from each side. Since $M\ne0$, this proves $q_\infty=\bar q$.
+\end{proof}
+
+At $h=v=0$ the magnetizations vanish by spin reversal, regardless of the mean of the Parisi measure. The nonzero-field assumption is essential to the statement.
+
+\begin{thebibliography}{9}
+\bibitem{coupled} EA project. Coupled Gaussian recursion and disorder chaos. \texttt{EA\_coupled\_trial.tex}.
+\bibitem{finite} EA project. A quantitative Parisi upper bound. \texttt{EA\_finite\_Parisi\_upper.tex}.
+\bibitem{press} EA project. The pressure criterion. \texttt{EA\_pressure\_criterion.tex}.
+\end{thebibliography}
+\end{document}

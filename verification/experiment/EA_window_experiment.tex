@@ -1,0 +1,287 @@
+\documentclass[11pt]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,graphicx,booktabs,microtype}
+\usepackage[a4paper,margin=1in]{geometry}
+\usepackage[colorlinks=true,allcolors=blue]{hyperref}
+\newcommand{\E}{\mathbb E}
+\newcommand{\PP}{\mathbb P}
+\newcommand{\R}{\mathbb R}
+\newcommand{\resp}{\widehat C}
+\newcommand{\dd}{\,\mathrm d}
+\newcommand{\one}{\mathbf 1}
+\newtheorem{proposition}{Proposition}
+\input{facts}
+\newcommand{\rows}[1]{\csname @@input\endcsname #1.tex }
+\setlength{\emergencystretch}{1em}
+\title{How much do distant bonds affect a ground state in a square window?}
+\author{}
+\date{}
+\begin{document}
+\maketitle
+\vspace{-2.5em}
+\noindent
+We compare zero-temperature Gaussian Edwards--Anderson ground states in the same free square. The main experiment uses 86,000 independent pairs of Gaussian arrays. The second uses 40,000 fresh pairs and freezes a strip of width $r/4$ between two noisy regions. Our purpose is to distinguish the effect of the exterior from a change confined to bonds crossing the window perimeter.
+
+\medskip
+\noindent\textbf{Finite-size findings.}
+At each tested $r=8,12,16,24,32$, the half-response point of a centered square in a square of side $2r$ is lower than the one for a free square of side $r$. The simultaneous upper bound on the largest ratio of these half-points is $\RatioBound$. Even with a frozen strip, the mixed difference in the second experiment is positive, with a simultaneous lower bound of $\FarMinimum$. This implies a lower bound of $\Additive$ on the mean squared error of a specific class of additive predictions defined in Section~\ref{sec:far}. These statements use the sampling convention in Section~\ref{sec:inference}. No asymptotic exponent follows.
+
+\begin{center}
+ \includegraphics[width=.95\linewidth]{response.pdf}
+\end{center}
+\vspace{-1em}
+\noindent\small
+In A the ordinate is the off-diagonal site response. In B it is the difference of four responses for a centered square of side $r$ inside side $2r$. Whiskers are simultaneous sampling intervals. A small horizontal offset separates the marks. Lines join observations.\normalsize
+
+\section{The response}
+In a free square $\Lambda$ of side $L$ let $\sigma(J)$ maximize $\sum_{e=xy}J_e\sigma_x\sigma_y$ over Ising spins. For independent arrays $J,Z$ of iid standard normal variables put
+\[
+ K_e=e^{-s_e}J_e+\sqrt{1-e^{-2s_e}}\,Z_e .
+\]
+On a window $W$ of side $r$ put $n=r^2$, $Q=n^{-1}\sum_{x\in W}\sigma_x(J)\sigma_x(K)$, and
+\[
+ \resp=\E S,\qquad S=\frac{nQ^2-1}{n-1}.
+\]
+When all $s_e=s$ we write $p=1-e^{-s}$. The level $p_{1/2}$ solves $\resp(p)=1/2$. Global spin choices have no effect. To recover the uncorrected squared overlap use $\E Q^2=1/n+(1-1/n)\resp$.
+
+\newpage
+\section{A matched comparison across window placements}
+We evaluated the full free square at $p=c r^{-1.85}$ for $c=0.4,0.7,1,1.5$, and at $0.12/r$. The fixed exponent $1.85$ supplies a reference grid. At $c=0.7$ the observed responses are between $\RangeLower$ and $\RangeUpper$, whereas at $0.12/r$ the response changes from $\WholeFirst$ to $\WholeLast$ across these sizes. The two curves give different finite-size predictions. A slowly varying correction, a different power, and multiple competing scales are still possible.
+
+\begin{center}
+\small
+\begin{tabular}{rrrrrrr}
+\toprule
+$r$ & Pairs & $0.7 r^{-1.85}$ & Interval & $0.12/r$ & Interval & $r\widetilde p_{1/2}$\\
+\midrule
+\rows{slope_rows}
+\bottomrule
+\end{tabular}
+\end{center}
+
+In the next table the side $r$ and the noise $0.7r^{-1.85}$ are fixed within each row. The second and third placements are in the same $2r$ square. Corner means average the four corners on each Gaussian pair, with $\Delta$ the paired difference of this average and the center. By symmetry they estimate the response of any one corner. Their differences are positive at the five tested sizes, with simultaneous lower bound $\MinPosition$. The last column uses the center in side $4r$, where available.
+\begin{center}
+\small
+\begin{tabular}{rrrrrrr}
+\toprule
+$r$ & Free & Center & Corners & $\Delta$ & Interval for $\Delta$ & Center in $4r$\\
+\midrule
+\rows{position_rows}
+\bottomrule
+\end{tabular}
+\end{center}
+
+For side $2r$ the dedicated grid uses $c=0.35,0.7,1.4$. The table below reports $10^3 p_{1/2}$. Each point estimate $10^3\widetilde p_{1/2}$ interpolates linearly in log response versus $s=-\log(1-p)$ on the bracketing grid interval. The bounds use convexity and the simultaneous intervals, with no interpolation assumption.
+\begin{center}
+\small
+\setlength{\tabcolsep}{4.2pt}
+\begin{tabular}{rrrrrrr}
+\toprule
+&\multicolumn{2}{c}{Free}&\multicolumn{2}{c}{Center in $2r$}&\multicolumn{2}{c}{Corner in $2r$}\\
+$r$ & Estimate & Bounds & Estimate & Bounds & Estimate & Bounds\\
+\midrule
+\rows{half_rows}
+\bottomrule
+\end{tabular}
+\end{center}
+A dash indicates an untested outer size. The free-square estimate at $r=64$ is $p=\WholeLastHalf$. The archive includes the unrounded values, small-window checks and standard errors computed over independent pairs. Neither the interpolation nor the shape of the graph is used in constructing the confidence bounds.
+
+\newpage
+\section{Two contributions to a single spectral index}\label{sec:far}
+Choose an ordered pair $x\ne y$ uniformly in $W$ and use $f_{xy}(J)=\sigma_x(J)\sigma_y(J)$. Let $\pi$ denote the mixture, over those choices, of the squared coefficients of $f_{xy}$ in the orthonormal Gaussian Hermite basis. These are probability laws by Parseval. For an index $\alpha$ put $K_A=\sum_{e\in A}\alpha_e$. The symbol $K_A$ here denotes a degree sum. The noise identity is
+\begin{equation}\label{eq:id}
+ \resp=\E_\pi \exp\left(-\sum_e s_e\alpha_e\right).
+\end{equation}
+Indeed $S$ is the average over distinct pairs of $f_{xy}(J) f_{xy}(K)$, and conditional Gaussian averaging is diagonal in the Hermite basis with this multiplier. Each pair function has mean zero by flipping the Gaussian bonds incident to one endpoint. In homogeneous noise the total degree is therefore at least one, which proves strict decrease and uniqueness of the half-point.
+
+\subsection{Inside the window and on its complement}
+Let $I$ consist of edges with both ends in the centered $r$ square in side $2r$, and $O$ its edge complement. Set $p=0.7r^{-1.85}$ and $s=-\log(1-p)$. Let $C,A,B$ be responses when perturbing all edges, only $I$, or only $O$, respectively. Under $\pi$ take $X=1-e^{-sK_I}$ and $Y=1-e^{-sK_O}$. Then
+\[
+ M=1+C-A-B=\E_\pi[XY].
+\]
+For the same index a useful lower bound on joint activity is
+\[
+ \pi\{\min(sK_I,sK_O)\ge\log(3/2)\}\ \ge\
+ 1+2C-\tfrac32(A+B).
+\]
+Indeed $\tfrac32 XY-\tfrac12(X+Y-XY)$ is at most one everywhere and nonpositive when $\min(X,Y)\le1/3$. The last column is a simultaneous lower bound obtained directly from the signed combination on each pair of arrays.
+\begin{center}
+\small
+\begin{tabular}{rrrrrrr}
+\toprule
+$r$ & $C$ & $A$ & $B$ & $M$ & Interval for $M$ & Joint lower bound\\
+\midrule
+\rows{mixed_rows}
+\bottomrule
+\end{tabular}
+\end{center}
+The two changes cannot be attributed solely to a mixture of indices supported entirely in one of the two regions. The lower bound on joint activity is at least $\MinJoint$ for each tested size. The complement $O$ here includes the boundary-crossing edges. The next experiment separates them from the remote bonds.
+
+\subsection{An intervening strip with no noise}
+Keep the same $I$. In one version take $O$ as above. In the other version keep in $O$ only edges with \emph{both} endpoints at maximum-norm distance greater than $r/4$ from $W$. In that version every bond in neither set is fixed. Write $F_{ij}$ for the response with times $(s_i,s_j)$ on $(I,O)$, where $s_0=s/16$ and $s_1=16s$. Define
+\[
+ D=F_{00}+F_{11}-F_{01}-F_{10},\qquad
+ g(x)=e^{-x/16}-e^{-16x}.
+\]
+Equation \eqref{eq:id} gives $D=\E_\pi[g(sK_I)g(sK_O)]\ge0$. Each factor suppresses both a degree near zero on this scale and a degree very large on this scale.
+
+\newpage
+\noindent\textbf{Reading the mixed difference.}
+Let $b=\max_{x\ge0}g(x)=g(\log(256)/(16-1/16))$. If $u,v$ straddle that maximizer and $m=\max(g(u),g(v))$, then
+\begin{equation}\label{eq:band}
+ \pi\{sK_I,sK_O\in[u,v]\}\ge \frac{D-bm}{b^2-bm}.
+\end{equation}
+On the complement the product is at most $bm$ and on the event it is at most $b^2$. The following estimates use $u=1/256$ and $v=48$. This is deliberately a wide interval. The data files also give two other bands, with the corresponding integer degree cutoffs.
+
+\begin{center}
+\small
+\setlength{\tabcolsep}{4.5pt}
+\begin{tabular}{rrrrrrr}
+\toprule
+$r$ & Fresh pairs & $D$ all & $D$ far & Interval, far & Band, all & Band, far\\
+\midrule
+\rows{band_rows}
+\bottomrule
+\end{tabular}
+\end{center}
+
+The last two columns are lower bounds using \eqref{eq:band}. The minimum bound with the intervening strip is $\FarBand$. The individual remote responses below also compare the change $F_{00}-F_{01}$ to $F_{10}-F_{11}$ when the inner noise is stronger. The same two arrays generate all four observations in each row of the raw data, which allows the contrast to be computed before estimating its uncertainty.
+
+\begin{center}
+\small
+\setlength{\tabcolsep}{4pt}
+\begin{tabular}{rrrrrrrr}
+\toprule
+$r$ & $F_{00}$ & $F_{01}$ & $F_{10}$ & $F_{11}$ & $F_{00}-F_{01}$ & Interval & $F_{10}-F_{11}$\\
+\midrule
+\rows{far_rows}
+\bottomrule
+\end{tabular}
+\end{center}
+
+\begin{proposition}\label{prop:additive}
+For each pair allow a prediction of $f_{xy}(J)$ of the form
+\[
+ u_{xy}(J_{I^c})+v_{xy}(J_{O^c})
+\]
+with arbitrary square-integrable functions. The smallest mean squared error averaged over pairs is $\pi\{K_I>0,K_O>0\}$ and is at least $D/b^2$. If only $O$ is completely resampled, independently of $J$, the loss of off-diagonal response is at least $(F_{00}-F_{01})/b$.
+\end{proposition}
+\begin{proof}
+The proposed sum spans exactly the Hermite indices with $K_I=0$ or $K_O=0$. Orthogonality gives the formula and the product in $D$ is at most $b^2$ on the omitted indices. For full resampling take the outer time to infinity and the inner time to zero in \eqref{eq:id}. The loss is $\pi(K_O>0)$, while $F_{00}-F_{01}=\E_\pi[e^{-sK_I/16}g(sK_O)]\le b\pi(K_O>0)$.
+\end{proof}
+
+For the far set in these finite sizes the simultaneous lower bound on loss under remote resampling is $\Loss$. We can also interpret this as a site statement. Let $H=(1-|Q|)/2$ be the minority fraction after the better global spin alignment under that resampling. Since $1-Q^2=4H(1-H)$ and $n\ge64$, the resulting lower bound on $\PP(H\ge0.025)$ is $\MinMinority$. Here we used the bound $4(0.025)(0.975)$ below that level and one elsewhere. These are inferences from the four-point experiment. The claims concern the specified finite sizes only.
+
+\newpage
+\section{A direct test at the half-response point}\label{sec:collar}
+In the preceding comparison we froze a strip and perturbed distant bonds. We now do the reverse. Perturb every edge except those with both endpoints at maximum-norm distance greater than $r/4$ from $W$. Use the same $66{,}000$ primary pairs with $L=2r\ge16$. The original score is recomputed and matched to the primary record on every pair. The table gives a paired difference, using the complete-noise observations at exactly the same $s=-\log(1-0.7r^{-1.85})$.
+
+Let $C(t)$ be the homogeneous response for this centered window. Write $C_{\rm near}(t)$ for the response with distant bonds left unchanged, and let $t_*$ and $\tilde t_*$ denote the respective times at half response. Both exist and are unique. For the second one this follows since each distinct site pair in $W$ has odd spectral incidence at both sites, where all incident edges receive noise. Write $p_*=1-e^{-t_*}$ and $\tilde p_*=1-e^{-\tilde t_*}$.
+
+\begin{proposition}\label{prop:threshold}
+Suppose $0<l\le t_*\le u\le s$. Set $\Delta=C_{\rm near}(s)-C(s)$. If $0\le x\le(l/s)\Delta$, then
+\[
+ C_{\rm near}(t_*)-\tfrac12\ge x,\qquad
+ \frac{\tilde p_*}{p_*}\ge\frac{1-e^{-u g_*(x)}}{1-e^{-u}},
+ \qquad g_*(x)=\frac{\log(1/2)}{\log(1/2+x)} .
+\]
+\end{proposition}
+\begin{proof}
+Write $A,B$ for the total spectral degrees in the perturbed and frozen sets of this test. At time $t$ the difference is $\E_\pi e^{-tA}(1-e^{-tB})$. For $0<t\le s$ this is at least $(t/s)\Delta$ by concavity in the second factor and monotonicity in the first. Jensen's inequality gives $C_{\rm near}(vt_*)\ge C_{\rm near}(t_*)^v$ for $v\ge1$, proving the time ratio bound $g_*(x)$. The ratio $(1-e^{-vt})/(1-e^{-t})$ is decreasing in $t>0$ for such $v$, by concavity of $1-z^v$ in $z=e^{-t}$.
+\end{proof}
+
+\begin{center}
+\small
+\setlength{\tabcolsep}{4.5pt}
+\begin{tabular}{rrrrrrr}
+\toprule
+$r$ & Pairs & $C_{\rm near}(s)$ & $\Delta$ & Interval for $\Delta$ & $x$ & Ratio bound\\
+\midrule
+\rows{collar_rows}
+\bottomrule
+\end{tabular}
+\end{center}
+Here $l,u$ are the simultaneous half-time bounds and $x$ uses the positive part of the lower endpoint for $\Delta$. All $u\le s$ on these data. All five lower bounds exceed one at the displayed precision.
+
+For an equal-weight mean over the five sizes, the measured change is $\MeanChange$ with interval $\MeanCI$. Multiplying the nonnegative lower bound by the smallest $l/s$ gives an average gain at the actual half-points of at least $\MeanGain$. The mean of the five ratios $\tilde p_*/p_*$ is at least $\MeanFactor$. Indeed $g_*(x)$ is convex on $[0,1/2)$ by two derivatives, so $g_*(x)\ge1+2x/\log2$. In converting this linear lower bound to a ratio of deficits use $1-e^{-t_*}\le t_*$ and bound the derivative of $1-e^{-v t_*}$ from below by $t_* e^{-(1+1/\log 2)\max u}$ on $1\le v\le1+1/\log 2$. This pooled estimate concerns the specified five sizes with equal weights.
+
+
+\newpage
+\section{Uncertainty and threshold inversion}\label{sec:inference}
+For the \CountStats{} scalar means listed in \texttt{intervals.csv}, the following construction has simultaneous coverage at least $95\%$ under independent sampling of the Gaussian pairs and auxiliary signs. It is a bounded-variable calculation. No independence is required among observations on the same pair or among the resulting intervals. The experiment is exploratory, and additional displays such as the change in the perimeter are descriptive.
+
+\paragraph{Bounded observations.}
+Use $S\in[-1/(n-1),1]$, with the corresponding linear bounds for each paired combination. Rescale any one observation affinely to $Y\in[0,1]$. Given $N$ independent pairs and a proposed mean $\mu$, use
+\[
+ B_+(\mu)=\frac1{|\mathcal A|}\sum_{a\in\mathcal A}\prod_{i=1}^N (1+a(Y_i-\mu)),\qquad
+ \mathcal A=\{2^{-7},2^{-6},\ldots,2^{-1},0.75,0.95\}.
+\]
+At the true mean its expectation is one and it is nonnegative. Use the same expression for $1-Y$ and $1-\mu$ for the other direction. Exclude means at which either statistic is at least $2\cdot320/0.05$. Markov's inequality and the union bound over at most 320 means and two directions prove the coverage. The statistics are monotone in opposite directions. We bisect, keep outward endpoints, undo the scaling and include the rounding allowance below. The secondary data use a disjoint seed range and a fixed number of pairs at each size. Stopping does not depend on the numerical values.
+
+For the pooled contrast in Section~\ref{sec:collar}, weight each paired difference at size $r$ by $N/(5N_r)$ before the common affine rescaling, where $N_r$ is its number of pairs and $N=\sum_r N_r$. Use the largest weight times $64/63$ as a common absolute bound. These independent observations may have different means. At the expected grand average the product of the expected test factors is at most one by the arithmetic-geometric mean inequality, so the coverage proof is unchanged. We use the largest size and weight for rounding in this interval.
+
+\paragraph{From finite grid points to half-points.}
+In homogeneous noise put $g_0(s)=\log\resp(1-e^{-s})$. By \eqref{eq:id} the function is convex by H\"older's inequality, with $g_0(0)=0$ and slopes at most $-1$. Let $\ell_i,u_i$ be lower and upper bounds for $g_0(s_i)$ from the response intervals. Nonpositive lower endpoints may be ignored. For $s_i<s_j$, the chord of the two upper endpoints bounds $g_0$ from above between the two times. To the right of $s_j$ a lower bound is
+\[
+ \ell_j+(s-s_j)(\ell_j-u_i)/(s_j-s_i).
+\]
+To the left of $s_i$ a lower bound is $\ell_i+(s-s_i)\min\{-1,(u_j-\ell_i)/(s_j-s_i)\}$. These follow by comparing consecutive secant slopes. Intersect the ensuing constraints for the crossing of $-\log 2$, including monotonicity and the observation at zero. The intervals in the half-point table use these bounds, converted back to $p$ and rounded outward.
+
+\paragraph{Numerical convention.}
+The generator uses the C++ \texttt{mt19937\_64} engine and the standard library normal distribution. The integer solver maximizes exactly for couplings rounded to the nearest multiple of $2^{-40}$. In ideal exact arithmetic with iid normal input, round one coordinate at a time. Given all other coordinates there is at most one threshold for the optimal sign of that bond. A first loss of uniqueness or change of word requires the unrounded coordinate to be within $2^{-41}$ of that threshold. The probability per system is at most $2L(L-1)2^{-40}/\sqrt{2\pi}$. We allow twice this times the observation range $n/(n-1)$ and the sum of the absolute coefficients of the contrast, plus $10^{-10}$ for interval inversion. This bound addresses quantization. The coverage statement idealizes the random draws and arithmetic and gives no certification of the pseudorandom generator or floating-point functions.
+
+\newpage
+\section{Optimization and checks}
+The four batches use 1,760,500 ground-state optimizations. The first three use 14, 9 and 2 solves per pair. The last uses 3 solves per pair. This counts the 66,000 repeated baseline solves in the third batch. Side lengths range from 8 to 64. Boundaries are free throughout.
+
+\paragraph{Reduction to a matching.}
+With the rounded integer scores $J_e$, cost $|J_e|$ is paid on edges where the spin product differs from the preferred sign. On the planar dual, including the outside face, those unsatisfied edges have odd incidence precisely at the faces with an odd number of negative scores. Conversely those parities make the corrected edge signs integrate to spins, since the elementary squares generate the cycle space. A feasible set decomposes into paths pairing the odd faces and extra cycles. Nonnegative edge costs thus give a lower bound by the least perfect matching cost on the odd faces with shortest-path distances. Conversely taking shortest paths for a matching and retaining edges of odd multiplicity gives a feasible set at most that costly. The optimal spin score is the sum of absolute couplings minus twice this cost.
+
+\paragraph{Why the sparse search can be checked.}
+The implementation starts with nearby pairs and uses an alternating-tree search with odd sets. Let $d_{ij}$ be exact shortest-path distances, $l_i$ the final doubled labels including the prices of odd sets containing $i$, and $z_A\ge0$ the doubled price of an odd set $A$. The inequalities are
+\[
+ l_i+l_j-2\sum_{A\ni i,j}z_A\le 2d_{ij}.
+\]
+Summing over a perfect matching gives twice its cost at least $\sum_i l_i-\sum_A (|A|-1)z_A$, because at most $(|A|-1)/2$ internal matching edges are possible in $A$. Equality with the returned primal cost certifies optimality. A missing violated inequality requires $d_{ij}<\max(l_i,l_j)$. The implementation searches to these radii whenever the existing neighbor lists do not already suffice, subtracts shared odd-set prices, and inserts any violations before reoptimizing. It checks the final matching and objective, reconstructs spins and checks every bond and the total spin score. The archive records observations and the code to repeat the checks. It does not store all of the dual prices from all solves.
+
+\paragraph{Separate tests.}
+Direct spin enumeration was compared at sides 2 through 4 on 200 instances at each size. An independent row transfer optimization was compared through side 14 on the sizes recorded in \texttt{tests.log}, including ties. In another check we reran the first $400,300,200,100,60,20,10$ Gaussian pairs of the main batch at increasing sides. For these 1,090 pairs a separate verifier recomputed every distance, built all shared prices from explicit set membership, and verified all pair inequalities with wide integer arithmetic. The observations matched the stored rows byte for byte. These checks cover 15,260 additional verifications. They are distinct from the routine certificate checks on every solve.
+
+\paragraph{Reproduction.}
+The archive includes the raw rows, source, analysis, build instructions and exact sampling grids. A Gaussian pair is the unit of sampling. A column corresponding to a different noise level, a corner, or a second use of the same array must stay with its original pair in any resampling calculation.
+\newpage
+\section{A separate experiment on a random cut}\label{sec:orbit}
+
+We tested a prediction of the companion paper \texttt{EA\_innovation\_orbits.pdf}. For each free square, take fresh independent Gaussian arrays $J,Z$ and independent uniform vertex signs $\epsilon_x$. Use $u=0.7L^{-1.85}$. For the two perturbations use the same arrays, with respective bond deficits
+\[
+ u_e=u\qquad\text{and}\qquad u_e=u(1-\epsilon_x\epsilon_y)\quad(e=xy).
+\]
+Thus the second intervention leaves every edge joining like signs fixed and doubles the deficit on all remaining edges. The cut has random size. No conditioning on this size is used.
+
+\begin{center}
+\small
+\begin{tabular}{@{}rrrrrr@{}}
+\toprule
+$L$ & Pairs & Homogeneous & Cut & Difference & Interval for difference\\
+\midrule
+\rows{orbit_rows}
+\bottomrule
+\end{tabular}
+\end{center}
+
+The entries compare the off-diagonal response of the full square. The difference uses cut minus homogeneous on each pair. The intervals in the final column come from the same simultaneous construction as those above, before imposing the theoretical sign. This additional experiment uses 21,500 new pairs in a separate seed range. It was designed after the other experiments to test the analytical comparison.
+
+\paragraph{What the statistic measures.}
+For a random distinct pair draw its squared Hermite index $\alpha$ and retain each of its units independently with probability $u$. If $M_e$ are the retained counts, the expected contrast is exactly
+\[
+ \PP\left(\sum_e M_e>0,\quad \sum_{e\ni x}M_e\text{ is even for every }x\right)\ge0 .
+\]
+Indeed the conditional response for given signs is the expectation of $\prod_{e=xy}(1-u+u\epsilon_x\epsilon_y)^{\alpha_e}$. Sign averaging keeps precisely the even-incidence terms. The term with no retention is the homogeneous response.
+
+Equivalently take a perturbation of the original disorder at deficit $p=1-\sqrt{1-u}$. The contrast is the extra mean squared prediction gain for a specified pair product averaged over distinct sites, when all innovation magnitudes and cycle sign products are added to the first disorder. It is an average of squared conditional-mean differences. A sampled contrast can be negative. All six simultaneous intervals here contain zero. These tests do not resolve a positive finite-size gain.
+
+\paragraph{Limit and limitations.}
+Section 4 of the companion paper bounds the contrast by $C((L^2u^{11/10})^{10/31}+u^{1/10})$. In particular it tends to zero for this choice of $u$. The resulting power in the first term is only $7/620$ since $2-(1.85)(1.1)=-0.035$. The estimate gives no useful numerical constant at these sizes. This is a comparison at a prescribed deficit. It does not show that the half-level belongs to the same range.
+
+
+\end{document}

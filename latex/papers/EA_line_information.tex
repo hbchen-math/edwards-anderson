@@ -1,0 +1,128 @@
+\documentclass[11pt]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,microtype}
+\usepackage[a4paper,margin=1.02in]{geometry}
+\usepackage[colorlinks=true,allcolors=blue]{hyperref}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{corollary}[theorem]{Corollary}
+\newcommand{\E}{\mathbb E}
+\newcommand{\PP}{\mathbb P}
+\newcommand{\R}{\mathbb R}
+\newcommand{\one}{\mathbf 1}
+\newcommand{\cD}{\mathcal D}
+\setlength{\emergencystretch}{1.5em}
+\title{Information shared by two boundary records on a noisy line}
+\author{EA project research note}
+\date{December 2026}
+\begin{document}
+\maketitle
+
+\begin{abstract}
+Keep the disorder fixed off a straight dual line and use two correlated inputs on the line. Under persistence of linear Hermite mass we show that the two ordinary optimized boundary records must share an unbounded amount of conditional information. We give a lower bound for the information density in terms of the transverse width in the stationary crossing theorem. This uses the two records with no further sign changes. It applies both to Gaussian noise and to independent changes of the signs with all magnitudes fixed.
+\end{abstract}
+
+\section{The two records}
+
+On the $m$ by $m$ grid of unit faces of the square $Q_m=\{0,\ldots,m\}^2$, edges correspond to primal bonds off the perimeter. For signed inputs $J$ on these edges write $T(J)$ for the odd vertices of the negative edges, and $W_a(D)$ for the minimum cost of an edge set with odd vertices $D$. Use the record
+\[
+ L(J)=\big(W_{|J|}(T(J)\oplus C)-W_{|J|}(T(J))\big)_C
+\]
+over all even sets $C$ of outermost faces, where $\oplus$ denotes symmetric difference. Fix a deterministic straight segment $D$ of dual edges with $|D|\ge\delta m$, $\delta>0$. We use independent standard Gaussian bonds, shared off $D$. Consider two choices of inputs $X,Y$ on $D$.
+\begin{itemize}
+\item In the Gaussian experiment $K$ consists of all off-segment bonds, $X$ is standard Gaussian independent of $K$ and $Y=\rho X+\sqrt{1-\rho^2}\,Z$ with $Z$ a fresh standard Gaussian and fixed $0<\rho<1$.
+\item In the sign experiment $K$ also includes all magnitudes on $D$. Here $X$ denotes the independent fair signs on $D$, and $Y$ the signs obtained by independent changes conditional on $K$, with probabilities $q_e(K)$ satisfying $1-2q_e(K)\ge\rho$ for a fixed $0<\rho<1$.
+\end{itemize}
+The records are $U=L(J^1)$ and $V=L(J^2)$ with the respective line inputs and common background $K$. No additional sign reversal is made. Let $P$ be the joint law of $(K,U,V)$ and $Q$ the law with the same $K$ and conditionally independent records having the same conditional marginals. Define the information density
+\[
+                   \imath=\log\frac{\mathrm dP}{\mathrm dQ}(K,U,V).
+\]
+Absolute continuity follows from the corresponding fact for the pair of line inputs. The mutual information at fixed background is $I(K)=\E_P[\imath\mid K]$.
+
+\begin{theorem}\label{t:main}
+Suppose that for some $C,\xi>0$ and a sequence of pairs $x,y$ in free Gaussian squares with $d=|x-y|_1\to\infty$ and $x$ at distance at least $\xi d$ from the rim, the relative ground-state spin $f=\sigma_x\sigma_y$ satisfies
+\[
+            \limsup\sum_{|\alpha|\le Cd}(\E fH_\alpha)^2>0
+\]
+in normalized product Hermites. Use any sequence of accuracies $\epsilon_m\downarrow0$ for which the stationary crossing theorem \cite[Theorem 1.1]{st} supplies its rectangle at half-width $w=10m$, with fixed constants and slope. Set $N_m=m/(1+\epsilon_m m)$. Then in either experiment, uniformly in the segments and allowed sign channels,
+\[
+       \lim_{c\downarrow0}\limsup_{m\to\infty}
+                     P\{\imath\le cN_m\}=0 .
+\]
+The same holds for $I(K)$ in place of $\imath$. In particular the conditional total variation distance of the joint and product laws of the two records tends to one in probability.
+\end{theorem}
+
+Here $N_m\to\infty$ but no explicit growth rate is supplied by the crossing theorem. The result strengthens the one-record information test of \cite{budget}, since one can discard the noisy line itself and retain just its record. In the sign experiment even the largest conditional atom of a single record tends to zero in probability. Indeed the likelihood ratio at $(K,U,V)$ is at most $1/P(U\mid K)$, with $P(U\mid K)$ denoting the conditional mass of the realized atom. Thus the chance to draw an atom of any fixed positive mass tends to zero, which also controls the largest mass.
+
+\section{Proof}
+
+\begin{proof}[Proof of Theorem~\ref{t:main}]
+Rotate the square so $D$ is vertical in the dual lattice. Its bonds form part of a single horizontal-bond separator in the primal lattice. We use the same placement construction as in \cite{rank} and the score representation of \cite{fixed}. Here are the details needed for the information bound.
+
+The rectangle of \cite{st} has columns $0,\ldots,2w$, rows $-Hw,\ldots,Hw$, no vertical end bonds, and a line of slope $\lambda$ with $|\lambda|\le H-5$ through $(w,0)$. Its Hilbert-valued function $g$ of optimized rim score differences has
+\[
+ \|g\|\le1,\qquad \E\|g\|^2\ge1-\epsilon_m,\qquad
+ \cD(g)\le Mw,\qquad \cD_{\rm off}(g)\le\epsilon_m w .
+\]
+The energy $\cD$ sums expected squared Gaussian derivatives. The last bound is for midpoints outside the strip of vertical radius $\epsilon_m w$ about the line. Reversing every horizontal bond at any one separator negates $g$, by applying the vertex gauges on one side.
+
+Averaging over separators between columns $w-2m$ and $w+2m$ gives a deterministic separator of total energy $O(1)$ and off-strip energy $O(\epsilon_m)$. Indeed average the total plus $\epsilon_m^{-1}$ times the off-strip energy. Align $D$ with this separator by horizontal translation. Divide $D$ into disjoint consecutive groups $D_i$ of length $\lceil 2\epsilon_m w+6\rceil$, dropping the remainder. Their number $n$ satisfies $n\ge c_\delta N_m$ for large $m$. For each $i$ use a vertical translation aligning the center of $D_i$ with the line up to rounding. The entire in-strip portion of the rectangle separator is contained in $D_i$, and all placements fit since the vertical margin exceeds $m$.
+
+Complete the different placements independently outside the square, including on its perimeter, with fresh Gaussian bonds denoted collectively by $R$. Use the same completion in both copies of a given test. Put $K_*=(K,R)$. Each resulting vector on the first copy has the form
+\[
+                    G_i(X,K_*)=g_i(U,K_*),
+\]
+and the second vector is $G_i(Y,K_*)=g_i(V,K_*)$. Indeed the best score off the square perimeter for a given perimeter spin assignment is $\sum_e |J_e|-2W_{|J|}(T(J)\oplus C)$ with $C$ determined by the prescribed spin differences. The unsatisfied bonds have this dual boundary, and conversely every such join gives consistent spin products around each face. Thus the record gives all differences between these scores, which suffice for the whole rectangle.
+
+\paragraph{Independent bands after projection.}
+Given $K_*$ let $F_i(X_{D_i},K_*)$ be the orthogonal projection of $G_i$ onto functions of $X_{D_i}$ that are odd under reversal of all inputs in $D_i$. This is obtained by first taking the conditional mean and then the sign half-difference. We have $\|F_i\|\le1$ and
+\begin{equation}\label{e:approx}
+       \E\|G_i-F_i\|^2=O(\epsilon_m),\qquad
+       \E\cD_i(F_i)=O(1).
+\end{equation}
+Here $\cD_i$ is the conditional sum of squared Hermite or Walsh coefficients times degree on the group, as appropriate. In the Gaussian case, expand the rectangle function in product Hermites. The odd parity on the full separator ensures that every discarded coefficient has positive degree on the separator outside $D_i$. The off-strip energy bounds the discarded mass. The retained degree in $D_i$ is bounded by the total separator energy. For signs the identical argument works in the conditional Walsh expansion on the complete separator signs, with all magnitudes fixed. The off-separator signs and the signs outside $D$ are held fixed in the actual projection. In the Walsh expansion, a term discarded by this projection has either a mark in $D\setminus D_i$ or even parity on $D_i$, which forces a mark on the remainder of the separator. After averaging over the fixed signs and magnitudes the weight of terms containing any given mark is the corresponding Gaussian sign half-difference energy, bounded by its Gaussian derivative energy. This proves \eqref{e:approx} for both experiments.
+
+Consider the average
+\[
+        A=\frac1n\sum_i\langle F_i(X_{D_i},K_*),
+                                 F_i(Y_{D_i},K_*)\rangle .
+\]
+Its summands are conditionally independent given $K_*$. Let $v$ be the average conditional squared norm of the $F_i$ and $B$ their average conditional degree energy. Then $v\to1$ in $L^1$ and $\E B=O(1)$ by \eqref{e:approx}. The conditional means of the summands use Hermite or Walsh multipliers bounded below at degree $j$ by $\rho^j$. Jensen on the combined squared coefficients gives
+\[
+                      \E[A\mid K_*]\ge v\rho^{B/v}
+                            \quad(v>0).
+\]
+The conditional variance is at most $1/n$. Thus $\lim_{b\downarrow0}\limsup P(A\le b)=0$. This also holds for the average formed from $g_i(U,K_*),g_i(V,K_*)$ by \eqref{e:approx} and Cauchy--Schwarz.
+
+\paragraph{A test using the two records only.}
+Independently given $(K,U,V)$ draw $\widetilde X$ from the one-record posterior of $X$ given $(K,U)$ and $\widetilde Y$ from that of $Y$ given $(K,V)$. Use fresh $R$ as above. Under $P$ the pairs $(K,U,\widetilde X)$ and $(K,V,\widetilde Y)$ retain their respective one-record laws. Consequently
+\[
+         \widetilde A=\frac1n\sum_i
+          \langle F_i(\widetilde X_{D_i},K_*),
+                  F_i(\widetilde Y_{D_i},K_*)\rangle
+\]
+is within $o_{L^1(P)}(1)$ of the average formed from the two record vectors, by the same two marginal estimates. In particular its lower tail at zero vanishes in the same iterated limit.
+
+Under $Q$, conditional on $K_*$, the two resampled lines are independent with their original product marginals. Each $F_i$ is odd, so the summands have mean zero, are independent across $i$ and lie in $[-1,1]$. Hoeffding's inequality gives $Q(\widetilde A\ge b\mid K_*)\le e^{-nb^2/2}$ for $b>0$. The posterior sampling and extra randomization use the very same kernels given $(K,U,V)$ under both laws, leaving the likelihood ratio unchanged. Therefore
+\[
+ P\{\imath\le nb^2/4\}
+       \le P\{\widetilde A<b\}+e^{-nb^2/4}.
+\]
+This gives the information density assertion. Conditional total variation tends to one in probability by using $\{\imath\ge\sqrt n\}$ as a test, since its unconditional errors tend to zero.
+
+Finally $\E_P[e^{-\imath}\mid K]\le1$ gives $\E_P[(\imath)_-\mid K]\le1$. For any $c>0$,
+\[
+          I(K)\ge cN_m P\{\imath\ge cN_m\mid K\}-1 .
+\]
+The first conclusion and Markov's inequality prove the second, completing the proof.
+\end{proof}
+
+\paragraph{Implication for the square-window problem.}
+A fixed positive probability of bounded conditional information along even one subsequence of segments contradicts the theorem under linear mass. Excluding that mass gives $rp_q\to0$ at every fixed level $0<q<1$ uniformly over square windows by the pair-average argument of \cite[Corollary 1.2]{fixed}. The information upper bound needed for this route is still open.
+
+\begin{thebibliography}{9}\raggedright
+\bibitem{st} EA project, \emph{A stationary crossing process for the odd Hermite support}, research draft \texttt{EA\_stationary\_corridors.tex}.
+\bibitem{budget} EA project, \emph{Testing a hidden defect with spatially concentrated noise}, research note \texttt{EA\_noise\_budget.tex}.
+\bibitem{rank} EA project, \emph{A rank test on one separator in the planar Gaussian spin glass}, research note \texttt{EA\_separator\_rank.tex}.
+\bibitem{fixed} EA project, \emph{Locating a plaquette defect at fixed linear noise}, research note \texttt{EA\_fixed\_noise\_defect.tex}.
+\end{thebibliography}
+\end{document}

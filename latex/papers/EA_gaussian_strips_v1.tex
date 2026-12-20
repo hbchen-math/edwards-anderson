@@ -1,0 +1,266 @@
+\documentclass[11pt]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,microtype}
+\usepackage[a4paper,margin=1.04in]{geometry}
+\usepackage[colorlinks=true,allcolors=blue]{hyperref}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\numberwithin{equation}{section}
+\newcommand{\E}{\mathbb E}
+\newcommand{\PP}{\mathbb P}
+\newcommand{\R}{\mathbb R}
+\newcommand{\one}{\mathbf 1}
+\newcommand{\dd}{\,\mathrm d}
+\newcommand{\sgn}{\operatorname{sgn}}
+\newcommand{\osc}{\operatorname{osc}}
+\newcommand{\cH}{\mathcal H}
+\setlength{\emergencystretch}{1em}
+\newcommand{\Var}{\operatorname{Var}}
+\newcommand{\Tr}{\operatorname{tr}}
+\newcommand{\divg}{\operatorname{div}}
+\newcommand{\calP}{\mathcal P}
+\title{A quadratic noise scale on ordinary Gaussian Ising strips\\
+\large Straight cuts and a two-scale count in the ground-state cone}
+\author{EA project research note}
+\date{19 December 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+On a free rectangle with $w$ rows and independent standard Gaussian nearest-neighbor bonds, take two sites separated by $d$ columns. For the ground-state relative spin we prove that the correlation deficit needed to reach any fixed noise level $q\in(0,1)$ is at most $C_q e^{Cw}/d^2$. This gives a gain over reciprocal distance even on strips growing as a sufficiently small constant times $\log d$. The proof counts straight cuts whose perpendicular projections reach a separating facet of the ground-state cone. We transfer concentration of a smoothed count at one scale to the much smaller scale needed for a reflection. The error is controlled by a joint small-ball estimate involving two cut sums and one vertical bond flexibility. For $w\le N$ a lower bound of order $1/(N^2w)$ applies to every probe pair in an $N$-column rectangle. We also give a lower bound independent of the distance to the ends. The exponential dependence of the upper bound on width leaves the comparable-side case open.
+\end{abstract}
+
+\section{The result}
+
+On the free rectangle
+\begin{equation*}
+ \Lambda=\{1,\ldots,N\}\times\{1,\ldots,w\}
+\end{equation*}
+let $J$ be independent standard Gaussian variables on all nearest-neighbor bonds. Denote by $u_e=\sigma_i\sigma_j$ the unique optimizing bond word for $\sum_{e=ij}J_e\sigma_i\sigma_j$, outside the null set of ties. Fix distinct sites $x,y$ and set $f=\sigma_x\sigma_y$. For an independent copy $Z$ write
+\begin{equation*}
+ C_{xy}(p)=\E[f(J) f((1-p)J+\sqrt{p(2-p)}Z)],\qquad
+ C_{xy}(p_q)=q,\quad 0<q<1 .
+\end{equation*}
+Gauge symmetry gives mean zero, so the threshold exists and is unique by the Hermite expansion. We also consider the threshold of the correlation averaged over uniform ordered distinct probes.
+
+\begin{theorem}\label{thm:main}
+There are a numerical constant $C$ and constants $C_q$ depending only on $q$ such that for any $N,w$ and probes separated by $d=|x_1-y_1|\ge1$ columns,
+\begin{equation}\label{eq:main}
+                 p_q\le C_q e^{Cw}/d^2 .
+\end{equation}
+For the averaged correlation the same upper bound holds with $N$ in place of $d$ when $Nw\ge2$. There are also lower bounds
+\begin{align}
+ p_q&\ge c_q/(N^2w) &&\text{for every pair if }w\le N,\label{eq:lowerfull}\\
+ p_q&\ge c_q e^{-C w\log(w+1)}/d^2 &&\text{for every pair with }d\ge1.\label{eq:lowerlocal}
+\end{align}
+The first lower bound applies to the average as well.
+\end{theorem}
+
+In particular $d p_q\to0$ whenever $d\to\infty$ and $w\le c\log d$ with a sufficiently small numerical $c>0$. This includes every $w=o(\log d)$. No assumption is made on the distance to the ends or to the sides of the strip. All horizontal and vertical bonds have the original Gaussian law.
+
+The argument will use numerical constants $C_0,C_1,\ldots$ independent of $q$ and of both side lengths. Increasing such a constant to absorb a numerical prefactor in $e^{C_iw}$ is allowed since $w\ge1$.
+
+\section{A perpendicular coordinate at a straight cut}
+
+In the winning gauge put $W_e=J_e u_e$ and $W(A)=\sum_{e\in A}W_e$. The law $\nu$ of $W$ is standard Gaussian conditioned on the convex cone
+\begin{equation*}
+ K=\{W:W(A)\ge0\text{ for every spin cut }A\}.
+\end{equation*}
+Indeed the chamber of each optimizing word is a coordinate sign image of this cone and Gaussian measure is invariant under those images.
+
+For each of the $d$ gaps between the two probe columns let $D_i$ be the $w$ horizontal bonds across the gap, called a seam. Let $V_i$ consist of the vertical bonds in the two adjacent columns. Set
+\begin{equation*}
+ t_i=W(D_i),\qquad P_i=W-\frac{t_i}{w}\one_{D_i},\qquad
+ G_i=\{P_i\in K\}.
+\end{equation*}
+The seam is a separating spin cut, so $t_i\ge0$. In every fiber with $P_i\in K$ the allowed values of $t_i$ are exactly $[0,\infty)$, by coordinatewise increase and the cut inequality for $D_i$. Conditionally on $P_i$ in this event its law under $\nu$ is the law $\mu_w$ of $\sqrt w\,|Z_0|$, with $Z_0$ standard normal.
+
+\begin{lemma}\label{lem:mass}
+For every seam,
+\begin{equation}\label{eq:mass}
+                      \nu(G_i)\ge e^{-C_0 w}.
+\end{equation}
+\end{lemma}
+\begin{proof}
+First delete the seam and optimize the two halves independently. Choose representatives of their spin configurations measurably without using the seam. In the two winning gauges the off-seam variables $W^0$ have the Gaussian law conditioned on the product $K_0$ of the two free ground-state cones. The seam values $X_1,\ldots,X_w$ in the same gauge are independent standard normal, independent of $W^0$.
+
+With probability at least $e^{-C_1 w}$,
+\begin{equation}\label{eq:margin}
+                  W^0-3\one_{V_i}\in K_0.
+\end{equation}
+Indeed $K_0+3\one_{V_i}\subset K_0$. Translating the Gaussian density gives for this probability
+\begin{equation*}
+ \E\exp\left(-3\sum_{e\in V_i}W^0_e-9|V_i|/2\right)
+ \ge \exp\left(-(3\sqrt{2/\pi}+9/2)|V_i|\right),
+\end{equation*}
+by Jensen and $|W^0_e|=|J_e|$. Independently, with probability at least $e^{-C_2 w}$ all partial sums $S_j=\sum_{r\le j}X_r$ belong to $[-1,1]$ and $S_w\in(0,1)$. At each step, including the last, the conditional probability of the required next position is bounded below numerically given the preceding positions in the indicated interval.
+
+On these events center the seam by replacing $X_r$ by $Y_r=X_r-S_w/w$. The partial sums of $Y$ have absolute value at most two and the final sum is zero. For any spin cut $A$, let $a_r$ indicate membership of seam bond $r$ in $A$. A change between $a_r$ and $a_{r+1}$ requires a vertical edge of $A$ in $V_i$ at that height. Summation by parts gives
+\begin{equation*}
+ \left|\sum_{r=1}^w a_rY_r\right|
+ \le 2\sum_{r<w}|a_r-a_{r+1}|\le2|A\cap V_i|.
+\end{equation*}
+The off-seam contribution is at least $3|A\cap V_i|$ by \eqref{eq:margin}. Thus the centered input lies in $K$, and so does the original one in these gauges, since $S_w>0$. Almost surely the latter must therefore be the full winning gauge. Its centered point is $P_i$, proving the lemma.
+\end{proof}
+
+\section{Comparing two scales}
+
+For $0<a\le b\le1$ put
+\begin{align*}
+ z_a&=\mu_w([0,a]),\qquad
+ z_b^*=\int(1-t/b)_+\,\mu_w(\dd t),\\
+ A_i&=\frac{\one_{G_i}\one_{\{0\le t_i\le a\}}}{z_a},
+ & B_i&=\frac{(1-t_i/b)_+}{z_b^*}.
+\end{align*}
+On $K$ all the $t_i$ are nonnegative. Both normalizers are bounded above and below by numerical constant multiples of $a/\sqrt w$ and $b/\sqrt w$, respectively. Crucially $A_i$ uses the projection condition and $B_i$ does not. Write $\bar A=d^{-1}\sum_i A_i$, $\bar B=d^{-1}\sum_i B_i$.
+
+\begin{lemma}\label{lem:second}
+For a numerical constant $C_3$,
+\begin{equation}\label{eq:var}
+ \E_\nu\bar A\ge e^{-C_0w},\qquad
+ \frac{\Var_\nu(\bar A)}{(\E_\nu\bar A)^2}
+       \le e^{C_3 w}\left(\frac1{da}+\frac1{db^4}+b\right).
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+The conditional half-normal law gives $\E_\nu A_i=\nu(G_i)$ and $\E_\nu A_i^2=\nu(G_i)/z_a$. This proves the mean bound. The second count is Lipschitz on $K$, with squared Lipschitz constant at most $w/(d b^2(z_b^*)^2)$, by disjointness of the seam coordinates. The Gaussian variance estimate on a convex restriction gives
+\begin{equation}\label{eq:large}
+ \Var_\nu(\bar B)\le C_4 w^2/(d b^4).
+\end{equation}
+For completeness, for an $L$-Lipschitz function $h$ on $K$, apply the midpoint Pr\'ekopa--Leindler inequality to $e^{\pm s h}$ times the restricted Gaussian density. The Gaussian midpoint gain $\|x-y\|^2/8$ absorbs $|s|L\|x-y\|/2$ at cost $s^2L^2/2$. Thus $\E_\nu e^{s h}\E_\nu e^{-s h}\le e^{s^2L^2}$. Expanding at zero gives $\Var_\nu h\le L^2$.
+
+For $i\ne j$ consider the double projection
+\begin{equation*}
+ P_{ij}=W-\frac{t_i}{w}\one_{D_i}-\frac{t_j}{w}\one_{D_j},
+ \qquad G_{ij}=\{P_{ij}\in K\}.
+\end{equation*}
+The seam directions are orthogonal, including for adjacent seams. On a fiber with $P_{ij}\in K$, both $G_i$ and $G_j$ hold throughout the allowed quadrant and the two coordinates have conditional law $\mu_w\otimes\mu_w$. Hence
+\begin{equation}\label{eq:cancel}
+ \E_\nu[(A_i-B_i)(A_j-B_j)\one_{G_{ij}}]=0 .
+\end{equation}
+
+We estimate the remaining fibers. For $0<u,v\le b$,
+\begin{equation}\label{eq:bad}
+ \nu\{t_i\le u,\ t_j\le v,\ G_{ij}^c\}
+             \le C_5 u v b .
+\end{equation}
+Indeed when the double projection fails there is a cut $A$ of negative sum at $P_{ij}$. At $W$ it costs less than $t_i+t_j\le2b$. It meets at least one seam in a nonempty proper subset. Otherwise the projection removes whole seam contributions only, and the sum becomes the sum at $W$ on the cut obtained by taking the symmetric difference with the fully included seams. Such a sum cannot be negative. A partial intersection forces a bond $e\in (V_i\cup V_j)\cap A$. The ordinary flexibility $H_e$, half the score loss at the best word reversing product $e$, then satisfies $H_e\le W(A)<2b$.
+
+Here is a dimension-free bound for the required small-ball probability, using the conditional Gaussian law twice. For a fixed candidate $e$, condition under $\nu$ on all $W$ coordinates except $W_e$. The constraints are $W_e\ge T$, where
+\begin{equation*}
+ T=\max_{A\ni e}\{-W(A\setminus\{e\})\}
+\end{equation*}
+over spin cuts. Thus $W_e$ is a standard normal truncated below at $T$, and $H_e=W_e-T$. For a numerical constant $C_6$,
+\begin{equation*}
+ \PP_\nu(H_e<2b\mid W_{-e})
+ \le C_6 b(1+T_+)\le C_6 b\E_\nu[1+(W_e)_+\mid W_{-e}].
+\end{equation*}
+For $T\le0$ use the density upper bound and a denominator at least $1/2$. For $T>0$, bound the numerator by $2b\phi(T)$ and integrate the Gaussian density on $[T,T+1/(1+T)]$ for a lower bound on the denominator, where $\phi$ is the standard Gaussian density.
+
+Multiply by the event $E=\{t_i\le u,t_j\le v\}$, measurable off the vertical bond $e$, and integrate. Next condition on the full double projection $P_{ij}$, which retains $W_e$. In these fibers $(t_i,t_j)$ has the product half-normal law $\mu_w\otimes\mu_w$ restricted to an increasing set in the positive quadrant. This follows because adding either seam vector preserves $K$. The event $E$ is decreasing there. By the elementary association inequality for product measures, proved by conditioning one coordinate at a time, its conditional probability is at most $\mu_w([0,u])\mu_w([0,v])\le C_7uv/w$. Consequently
+\begin{equation*}
+ \nu(E\cap\{H_e<2b\})\le C_6b\E_\nu[(1+(W_e)_+)\one_E]
+               \le C_7' b u v/w,
+\end{equation*}
+since $|W_e|=|J_e|$. Summing over at most $4w$ vertical bonds proves \eqref{eq:bad}.
+
+Use \eqref{eq:bad} for the four products on $G_{ij}^c$, with $u,v$ each equal to $a$ or $b$ according to the corresponding factor. The normalizers cancel the small lengths, giving
+\begin{equation*}
+ |\E_\nu[(A_i-B_i)(A_j-B_j)\one_{G_{ij}^c}]|
+                 \le C_8 w b .
+\end{equation*}
+The diagonal contributions are bounded by $2/z_a+2/(z_b^*)^2$. Together with \eqref{eq:cancel} this yields
+\begin{equation*}
+ \E_\nu(\bar A-\bar B)^2
+ \le C_9\left(\frac{\sqrt w}{da}+\frac{w}{db^2}+w b\right).
+\end{equation*}
+Combining with \eqref{eq:large} gives the absolute variance bound
+\begin{equation}\label{eq:absolute}
+  \Var_\nu(\bar A)\le C_{10}
+       \left(\frac{\sqrt w}{da}+\frac{w^2}{db^4}+w b\right).
+\end{equation}
+The exponential factor in \eqref{eq:var} enters on using the mean bound.
+\end{proof}
+
+\section{Reflection and the threshold}
+
+\begin{lemma}\label{lem:flip}
+The disorder with density $\bar A(W)/\E_\nu\bar A$ relative to the ordinary Gaussian law admits a coupling to itself under which $f$ reverses sign and the Euclidean displacement is at most $2a/\sqrt w$.
+\end{lemma}
+\begin{proof}
+The density is a convex mixture of the individually normalized weights $A_i$. For the component indexed by $i$ reflect the original input across the hyperplane normal to $(u_e\one_{\{e\in D_i\}})_e$ by
+\begin{equation}\label{eq:map}
+            J'_e=J_e-\frac{2 t_i}{w}u_e\one_{\{e\in D_i\}}.
+\end{equation}
+In the original winning gauge the new input is $P_i-(t_i/w)\one_{D_i}$. Negating the coordinates of $D_i$ at $P_i$ leaves the result in $K$, since $P_i\in K$ and $P_i(D_i)=0$. Indeed the seam flip is another maximizing word at this point. Write $S_i$ for this coordinate negation. The new winning gauge is therefore $S_iP_i+(t_i/w)\one_{D_i}\in K$. Uniqueness holds away from a null set since the reflection is orthogonal on each of finitely many original chambers. Thus the winning word changes by the separating cut $D_i$. The new seam sum still equals $t_i$ and its projection is $S_iP_i$, so the same component event holds and \eqref{eq:map} is an involution there. Piecewise orthogonality and injectivity preserve Gaussian measure on the event. Its displacement has length $2t_i/\sqrt w$.
+\end{proof}
+
+\begin{proof}[Proof of the upper bounds in Theorem~\ref{thm:main}]
+For noise time $s>0$ let $h=P_s f$ denote Gaussian averaging at correlation $e^{-s}$. It is bounded by one and has Lipschitz constant at most $e^{-s}/\sqrt{1-e^{-2s}}\le1/\sqrt{2s}$, by differentiation along each unit direction and Gaussian integration by parts. Apply Lemma~\ref{lem:flip}, subtracting the two expectations of $f h$ with the opposite signs of $f$. The error in replacing the common marginal by the ordinary law is at most its density standard deviation by Cauchy--Schwarz. We obtain
+\begin{equation}\label{eq:response}
+ C_{xy}(1-e^{-s})\le
+       \frac{\sqrt{\Var_\nu(\bar A)}}{\E_\nu\bar A}
+                   +\frac{a}{\sqrt{2ws}} .
+\end{equation}
+
+Put $R=e^{C_3w}$, enlarging $C_3$ if necessary. Take
+\begin{equation*}
+       b=\frac{q^2}{16R},\qquad a=\frac{16R}{q^2 d}.
+\end{equation*}
+For $d\ge(16R/q^2)^5$ we have $a\le b\le1$ and \eqref{eq:var} is at most $3q^2/16$. Set $s=8a^2/(wq^2)$. The right side of \eqref{eq:response} is less than $q$, proving the claimed upper bound in this range since $1-e^{-s}\le s$. For $d<(16R/q^2)^5$ use $p_q\le1$ and enlarge the numerical exponent and the $q$-dependent prefactor.
+
+For uniform ordered distinct probes the fraction with $|x_1-y_1|<\epsilon N$ is at most $4\epsilon+2/N$ for $Nw\ge2$. Take $\epsilon$ sufficiently small depending on $q$ and $N$ sufficiently large that this is at most $q/2$. On the other pairs apply \eqref{eq:main} at level $q/2$ with $d\ge\epsilon N$. Monotonicity of the correlations proves the averaged assertion, absorbing bounded $N$ into the prefactor.
+\end{proof}
+
+\section{Lower bounds by Gaussian rotation}
+
+We give two choices of how to count a change. For each bond $e$ write $T_e$ for its switching threshold in the original coordinates, half the difference of the optimal scores under products minus and plus at $e$ with the $e$ term omitted. Let $C_e$ be the cut on which those two constrained maximizers differ. Both $C_e$ and $T_e$ are determined by the input off $e$, and the optimizing product is $\sgn(J_e-T_e)$. Put $\theta=\arccos(1-p)$.
+
+\begin{lemma}\label{lem:rotation}
+The probability $P_{xy}$ that $f$ changes sign under the perturbation of Section~1 satisfies
+\begin{align}
+ P_{xy}&\le\theta\sqrt{2/\pi}\sum_e
+     \E\frac{\phi(T_e)\one_{\{C_e\text{ separates }x,y\}}}{\sqrt{|C_e|}},
+       \label{eq:charge}\\
+ P_{xy}&\le\theta\sqrt{2/\pi}\sum_{e\in\mathcal P}
+     \E[\phi(T_e)\sqrt{|C_e|}]
+       \label{eq:path}
+\end{align}
+for any deterministic primal path $\mathcal P$ from $x$ to $y$.
+\end{lemma}
+\begin{proof}
+Rotate $J(t)=J\cos t+Z\sin t$ up to time $\theta$. Almost surely there are only finitely many optimizer changes and each is a transverse tie of two words. Indeed two distinct score functions intersect only finitely many times and transversely outside a null set. Three distinct sign words are affinely independent. A triple tie would require that the projections of $J,Z$ onto the two-dimensional span of their differences be linearly dependent, a null event.
+
+At a crossing on cut $C$, every $e\in C$ has $C_e=C$ in a neighborhood of the crossing, since the two tied words are strict winners in their respective $e$ sectors. Put $Y_e(t)=J_e(t)-T_e(J(t))$. Its derivative at a regular time is the inner product of the Gaussian velocity with a signed vector on $C_e$ having all nonzero entries of magnitude one. This follows by differentiating the constrained maxima. Each relevant crossing contributes one to the limit of
+\begin{equation*}
+ \frac1{2h}\int_0^\theta\one_{\{|Y_e(t)|<h\}}|Y'_e(t)|\dd t
+\end{equation*}
+near that crossing. For \eqref{eq:charge}, weight the integrand by $\one_{\{C_e\text{ separates }x,y\}}/|C_e|$ and sum over all bonds. Each change of $f$ has total charge one. For \eqref{eq:path}, instead sum the unweighted integrals over $e\in\mathcal P$, which counts each such change at least once.
+
+Apply Fatou's lemma. At each $t$ the velocity is independent standard Gaussian given $J(t)$, so the mean absolute derivative is $\sqrt{2|C_e|/\pi}$ with this conditioning. Integrating next over $J_e(t)$ given the other inputs gives the density factor $\phi(T_e)$ in the limit by bounded convergence at fixed graph size. This proves both estimates.
+\end{proof}
+
+\begin{proof}[Proof of \eqref{eq:lowerfull}]
+A cut $C_e$ has two connected sides almost surely. Indeed at its switching threshold the two constrained winners are the only maximizing words, by uniqueness in both sectors off $e$. In the gauge of either winner, $C_e$ has sum zero and all cut sums are nonnegative. A disconnected side would partition $C_e$ into disjoint nonempty cuts, each of sum zero, giving additional maximizing words.
+
+For any such cut $C$ with $l=|C|<w\le N$, at most $l$ rows contain a horizontal bond of $C$, and at most $l$ columns contain a vertical bond of $C$. There is at least one remaining row and column. All remaining rows and columns lie on the same side of the cut, by their intersections. The other side is therefore contained in at most $l$ rows and $l$ columns. Its connectivity implies that its coordinate projections are intervals. If the probes are separated, this side contains one of them, and all bonds of $C$ lie within sup distance $l+1$ of that probe.
+
+For $k\le |C_e|<2k$ and $|C_e|<w$ a contributing $e$ in \eqref{eq:charge} is thus among at most $C_{11} k^2$ deterministic bonds near the probes. The sum over this range is at most $C_{12}k^{3/2}$. Summing over dyadic $k<w$ gives $O(w^{3/2})$. The remaining cuts have size at least $w$ and their sum is $O(Nw/\sqrt w)$. Consequently $P_{xy}\le C_{13} N\sqrt{wp}$, using $\theta\le C_{14}\sqrt p$. Since $C_{xy}(p)=1-2P_{xy}$, the result follows, including after averaging over the probes.
+\end{proof}
+
+\begin{proof}[Proof of \eqref{eq:lowerlocal}]
+A column is called rigid if every vertical bond there has magnitude at least four and each horizontal bond incident to it has magnitude at most $1/(2w)$. In any optimizer with an optional prescribed product at a bond not incident to this column, all these vertical bonds are satisfied. Otherwise changing the column alone to satisfy all of them gains at least eight and loses at most two from horizontal bonds. Its profile is thus fixed up to overall reversal. With its orientation fixed, optimization on its two sides separates. For a bond $e$ strictly to the left of a rigid column, the two constrained winners defining $C_e$ have the same bond products on its right, including all horizontal bonds from the column to the right. This uses almost sure uniqueness on that side for each possible fixed profile, of which there are only finitely many. The corresponding assertion holds to the left of a column strictly left of $e$. The separation also holds for $w=1$, where a column is a single site.
+
+Each column is rigid with probability at least $\exp(-C_{15} w\log(w+1))$ by independence and the elementary Gaussian small-ball bound. Events at columns of one fixed parity are independent, since their sets of incident bonds are disjoint. On either side of $e$, the distance to the first such rigid column, stopped at the end of the rectangle, has expectation bounded by $C_{16}\exp(C_{15}w\log(w+1))$, by a geometric tail. The intervening columns therefore give
+\begin{equation*}
+                \sup_e\E|C_e|\le e^{C_{17} w\log(w+1)} .
+\end{equation*}
+Take a primal path of length at most $d+w$ in \eqref{eq:path}. Use Cauchy--Schwarz, $d+w\le d(w+1)$ for $d\ge1$, and $\theta\le C_{14}\sqrt p$. This proves \eqref{eq:lowerlocal}.
+\end{proof}
+
+\paragraph{Scope.}
+This proof counts disjoint straight cuts and uses the exponential lower bound \eqref{eq:mass}. The upper bound leaves open whether $d p_q$ tends to zero when the width is comparable to the separation.
+
+\end{document}

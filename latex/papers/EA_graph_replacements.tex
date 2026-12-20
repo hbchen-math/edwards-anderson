@@ -1,0 +1,430 @@
+\documentclass[11pt]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,booktabs,microtype}
+\usepackage[a4paper,margin=1.08in]{geometry}
+\usepackage[colorlinks=true,allcolors=blue]{hyperref}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{proposition}[theorem]{Proposition}
+\newcommand{\E}{\mathbb E}
+\newcommand{\PP}{\mathbb P}
+\newcommand{\R}{\mathbb R}
+\newcommand{\Var}{\operatorname{Var}}
+\newcommand{\tr}{\operatorname{tr}}
+\newcommand{\op}{\mathrm{op}}
+\newcommand{\HS}{\mathrm{HS}}
+\newcommand{\one}{\mathbf 1}
+\newcommand{\av}[1]{\langle #1\rangle}
+\newcommand{\dd}{\,\mathrm d}
+\numberwithin{equation}{section}
+\setlength{\emergencystretch}{1em}
+\newcommand{\Cov}{\operatorname{Cov}}
+\newcommand{\cB}{\mathcal B}
+\newcommand{\cG}{\mathcal G}
+\newcommand{\cL}{\mathcal L}
+\newcommand{\sgn}{\operatorname{sgn}}
+\title{Two bond scales on deterministic graphs\\
+\large Gaussian disorder on square, honeycomb and triangular networks}
+\author{EA project research notes}
+\date{December 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+We give a path criterion for a spin product to decorrelate below the reciprocal of the probe distance. It applies to two deterministic bond scales whose ratio tends to infinity at any rate. On the square and honeycomb lattices, fixed periodic patterns suffice and the upper bound at a fixed correlation level is of order $d^{-2}+(Rd)^{-1}$ for distance $d$ and ratio $R$. For the triangular lattice we construct a pattern of period $m$ and obtain the upper bound $C/(md)$ when $m^6\le R$ and $m^3\le d$. Each construction has a simple planar version with independent standard Gaussian bonds. The proof uses a Gaussian noise estimate on the full space of functions which depend only on the isolated maximizing spin configuration away from near ties. We also give a comparison for finite two-terminal replacements and describe which disorder laws arise under elimination of a three-legged star.
+\end{abstract}
+
+\section{A criterion using two kinds of edges}
+
+Let $G=(V,E)$ be a finite connected loopless graph of maximum degree at most $\Delta$. Partition its edges into strong edges $E_s$ and weak edges $E_w$. Take distinct probes $x,y\in V$ at distance $d$ in $G$. All spin systems below have zero field and free boundary. For the weak edges take independent standard Gaussian bonds. On the strong edges use either of the following rules, with all input Gaussians independent.
+\begin{enumerate}
+\item Give each strong edge a Gaussian bond of standard deviation $R\ge1$.
+\item Replace each strong edge by $k$ paths of length two, with distinct fresh internal vertices and standard Gaussian bonds. Set $R=\sqrt{k}$.
+\end{enumerate}
+In the second model $d$ is measured before the replacements. The resulting distance lies in $[d,2d]$. Denote all the standard Gaussian inputs by $J$, so the first rule uses $RJ_e$ on a strong edge. Let $f(J)=\sigma_x\sigma_y$ for a maximizer of the sum of bond strengths times the corresponding spin products. Distinct bond words have distinct scores almost surely. With $Z$ an independent standard Gaussian vector define
+\begin{equation*}
+ J^{(p)}=(1-p)J+\sqrt{p(2-p)}Z,\qquad
+ C(p)=\E[f(J)f(J^{(p)})],\qquad 0\le p\le1.
+\end{equation*}
+Let $N$ be the degree under the squared orthonormal Hermite coefficients of $f$. A gauge change at $x$ reverses $f$, hence $N\ge1$ and $C(p)=\E(1-p)^N$. Write $p_q$ for the unique deficit with $C(p_q)=q$ for $0<q<1$.
+
+Write $\cB$ for the nontrivial connected components of $(V,E_s)$. A path uses $B\in\cB$ if it uses at least one strong edge of $B$. The parameters $a>0$ and $A\ge1$ will remain fixed. Let $m\ge1$. Assume
+\begin{enumerate}
+\item[(i)] each $B\in\cB$ has at most $A m^2$ vertices,
+\item[(ii)] every simple path from $x$ to $y$ having at most $a m d$ weak edges uses at least $a d/m$ distinct members of $\cB$.
+\end{enumerate}
+
+\begin{theorem}\label{t:main}
+Under \textup{(i)} and \textup{(ii)} there are $c,C_0>0$ depending only on $\Delta,a,A$ such that
+\begin{align}
+ C(p)&\le C_0\exp\left\{-c d\min\left(mp,\frac{\sqrt p}{m},\frac{R p}{m^5}\right)\right\},\label{e:bound}\\
+ \E(1/N)&\le C_0\left(\frac1{md}+\frac{m^2}{d^2}+\frac{m^5}{Rd}\right).\label{e:integral}
+\end{align}
+If every weak component has at most $A$ vertices and \textup{(ii)} holds without restricting the weak edge count, one can omit $mp$ in \eqref{e:bound} and $1/(md)$ in \eqref{e:integral}. In either case $p_q\le q^{-1}\E(1/N)$.
+\end{theorem}
+
+\begin{corollary}\label{c:fixed}
+If each connected component of each color has at most $A$ vertices, then for $d\ge2A$,
+\begin{equation}\label{e:fixed}
+ C(p)\le C_0\exp\{-c d\min(\sqrt p,Rp)\},
+ \qquad \E(1/N)\le C_0\left(d^{-2}+(Rd)^{-1}\right).
+\end{equation}
+In particular $C(b/d)\to0$ for each $b>0$ whenever $d,R\to\infty$, with no rate condition between them.
+\end{corollary}
+\begin{proof}
+A simple path with $l$ strong edges has at most $(l+1)(A-1)$ weak edges. Hence $l\ge(d+1)/A-1$. Each strong component supplies at most $A-1$ edges of the simple path. Use Theorem~\ref{t:main} with $m=1$ and $a=1/(2A^2)$.
+\end{proof}
+
+For the square lattice partition the vertices into translates of $\{0,1\}^2$ by $(2\mathbb Z)^2$. Edges internal to these squares are strong. The remaining edges are internal to the translated partition with offset $(1,1)$. For the honeycomb lattice properly color the hexagons with three colors by the usual coloring $i+2j$ modulo three on the triangular lattice of their centers, whose lattice steps are $(1,0),(0,1),(1,-1)$ and their negatives. Take the boundaries of the hexagons of one color as weak edges. Each vertex lies on exactly one selected hexagon, and the strong edges form a matching. These constructions restrict to arbitrary finite connected subgraphs. The second rule on simple planar graphs preserves simplicity and planarity by drawing the new paths in thin neighborhoods of the former edges.
+
+The random mask of \cite{two} uses critical percolation on the square. Here the partition is deterministic. Section~\ref{s:triangle} gives a construction on the triangular lattice for which the weak components need no size bound. Neither result includes the lattice with a common fixed bond scale.
+
+\section{One strong component}
+
+\subsection{A bound on conditional densities}
+
+The effective bond of a path with two bonds $J_1,J_2$ is
+\begin{equation*}
+ \frac{|J_1+J_2|-|J_1-J_2|}{2}
+ =\frac{|X|-|Y|}{\sqrt2},\qquad
+ (X,Y)=\frac1{\sqrt2}(J_1+J_2,J_1-J_2).
+\end{equation*}
+Indeed optimizing over the middle spin gives the score $|J_1\sigma_1+J_2\sigma_2|$ for the two terminal spins. The effective bonds add over parallel paths. In both models denote the resulting scalar on a strong edge $e$ by $U_e$. Its law is symmetric, and changing the signs of all its constituent bonds incident to one terminal reverses $U_e$ by an orthogonal transformation.
+
+\begin{lemma}\label{l:density}
+For $0<t\le1$, conditional on the entire input $J$, the variables $U_e(J^{(t)})$, $e\in E_s$, are independent with densities bounded by $C/(R\sqrt t)$ for an absolute $C$. The unconditional densities are bounded by $C/R$.
+\end{lemma}
+\begin{proof}
+The first rule is immediate. For the second rule, after the displayed rotation and division by $\sqrt{t(2-t)/2}$, the effective bond is a signed sum of $2k$ independent variables of the form $|g+z|$ with $g$ standard normal and arbitrary fixed $z$. The density on the positive half-line is $\phi(u-z)+\phi(u+z)$ for the standard Gaussian density $\phi$. It is bounded below by $\phi(1)$ on $[|z|,|z|+1]$, and its total variation on the real line, including the jump at zero, is bounded by an absolute constant. The unit interval part of this law and integration by parts respectively give for its characteristic function
+\begin{equation*}
+ |\chi_z(v)|\le 1-\phi(1)\left(1-\left|\frac{\sin(v/2)}{v/2}\right|\right)
+ \le e^{-c\min(v^2,1)},\qquad
+ |\chi_z(v)|\le C/|v|\quad(v\ne0).
+\end{equation*}
+The integral of the product of the absolute values of the $2k$ characteristic functions is at most $C/\sqrt k$ on $[-1,1]$. On the complement use the second bound twice and the first bound on the remaining factors to get $C e^{-c(2k-2)}$. Fourier inversion and rescaling prove the conditional estimate. Take $t=1$ for the unconditional estimate.
+\end{proof}
+
+\subsection{An isolated optimizing word}
+
+Fix the weak bonds $w=(w_e)_{e\in E_w}$ and a strong component $B$. Let $E(B)$ denote its strong edges. Define
+\begin{equation*}
+ W_B=\sum_{e\in E_w:\ e\cap V(B)\ne\varnothing}|w_e|,
+ \qquad \delta_B=|E(B)|W_B/R .
+\end{equation*}
+For each $e$ in $E(B)$, optimize the isolated score on $B$ without the term $U_e\sigma_i\sigma_j$, first with $\sigma_i\sigma_j=1$ and then with $\sigma_i\sigma_j=-1$. Denote the two maxima by $M_e^+,M_e^-$. With $h_e=(M_e^--M_e^+)/2$, the difference of the two constrained maxima including the term is $2(U_e-h_e)$. Define the exceptional event
+\begin{equation*}
+ D_B=\bigcup_{e\in E(B)}\{|U_e-h_e|\le W_B\}.
+\end{equation*}
+The threshold $h_e$ depends only on the other strong edges in $B$. By Lemma~\ref{l:density}, for the Gaussian input $X$ of $B$,
+\begin{equation}\label{e:strip}
+ \PP(X\in D_B)\le C\delta_B,\qquad
+ \sup_X\PP(X^{(t)}\in D_B\mid X)\le C\delta_B/\sqrt t .
+\end{equation}
+Here $w$ remains fixed. To see the second bound, condition additionally on all the other perturbed strong inputs before applying the density bound to edge $e$.
+
+Outside $D_B$ any word differing from the isolated optimum loses more than $2W_B$ in isolated score, by using an edge where it differs. Replacing the spins on $B$ can cost at most $2W_B$ on the weak edges. The full optimizer therefore uses the isolated word on $B$. For the other inputs held fixed, the dependence of $f$ on $X$ outside $D_B$ is only through that isolated word. Indeed once the word is imposed its strong score is constant across the remaining choices, and a connected word determines the spins up to a common sign. These assertions about $f$ hold almost surely, including when some weak edges have both ends in $B$.
+
+Let $\cL_B$ be the closed subspace of $L^2$ of $X$ whose members depend only on the isolated word on $D_B^c$, with arbitrary values on $D_B$. The group $\{-1,1\}^{V(B)}$ acts by multiplying each $U_{ij}$ by $\eta_i\eta_j$, using the corresponding sign changes at original vertices on the Gaussian input. This action preserves $D_B$, since each difference of constrained scores is preserved in absolute value. It permutes the isolated words transitively. For $S\subset V(B)$ denote by $\cL_{B,S}$ the subspace with character $\prod_{i\in S}\eta_i$ under this action.
+
+\begin{lemma}\label{l:loss}
+There is an absolute $c>0$ such that for every nonempty even-cardinality $S$ and $g\in\cL_{B,S}$,
+\begin{equation}\label{e:loss}
+ \E[g(X)g(X^{(p)})]\le
+ \exp\left\{-c\min\left(\sqrt p,\frac{p}{\delta_B}\right)\right\}\E g^2.
+\end{equation}
+The second expression in the minimum is omitted if $\delta_B=0$.
+\end{lemma}
+\begin{proof}
+Assume $\E g^2=1$ and $p>0$. Write $\xi(X)=\prod_{i\in S}\tau_i$ for any isolated maximizing spins $\tau$ on $B$. The even cardinality makes this independent of the spin convention. The sign $\xi$ has mean zero by a gauge at one site of $S$. On $D_B^c$, transitivity and the character constraint give $g=b\xi$ for some real $b$.
+
+For any balanced Gaussian sign $\xi$ and $0<t\le1$,
+\begin{equation}\label{e:rotate}
+ \PP(\xi(X)\ne \xi(X^{(t)}))\ge c_0\sqrt t .
+\end{equation}
+Indeed divide a quarter rotation from $X$ to an independent copy into $\lceil\pi/(2\arccos(1-t))\rceil$ equal steps. The chance of disagreement at the endpoints is $1/2$. Each step has disagreement probability at most that at deficit $t$ by Hermite expansion. The union bound gives \eqref{e:rotate}.
+
+Choose a large absolute $K$. If $\delta_B>1/K$ then $\E[g(X)g(X^{(p)})]\le1-p$ by centering, which gives \eqref{e:loss} with $c\le1/K$. Otherwise set $t=\max(p,K^2\delta_B^2)$. With $X'=X^{(t)}$, \eqref{e:strip} and \eqref{e:rotate} show that
+\begin{equation*}
+ \PP(X,X'\notin D_B,\ \xi(X)\ne\xi(X'))\ge (c_0/2)\sqrt t,\qquad
+ \sup_X\PP(X'\in D_B\mid X)\le1/8
+\end{equation*}
+for $K$ large enough. If $b^2\ge1/4$, the first estimate gives $\E(g(X)-g(X'))^2\ge (c_0/2)\sqrt t$. If $b^2<1/4$, the mass $\E[g(X)^2\one_{D_B}(X)]$ is at least $3/4$. On $X\in D_B$, $X'\notin D_B$ use $(u-v)^2\ge u^2/2-v^2$. Exchangeability and the second estimate give
+\begin{equation*}
+ \E(g(X)-g(X'))^2\ge \tfrac12\cdot\tfrac78\cdot\tfrac34-\tfrac18\cdot\tfrac14 .
+\end{equation*}
+Consequently $1-\E[g(X)g(X^{(t)})]\ge c_1\sqrt t$. In Hermite degree $j$ the loss $1-(1-p)^j$ is concave in $p$ and vanishes at zero. The loss at $p$ is at least $p/t$ times the loss at $t$. Since $p/\sqrt t\ge K^{-1}\min(\sqrt p,p/\delta_B)$, this proves \eqref{e:loss}.
+\end{proof}
+
+\section{Proof of Theorem~\ref{t:main}}
+
+\emph{Step 1. Retain the parity of the weak edges.}
+For $T\subset E_w$ project $f$ onto the subspace odd in each weak bond in $T$ and even in the rest. This projection has the form
+\begin{equation*}
+ \left(\prod_{e\in T}\sgn w_e\right) f_T(X,|w|),
+\end{equation*}
+where $X$ now denotes all strong inputs. Project further onto the characters indexed by $\mathbf S=(S_B)_{B\in\cB}$ of the strong components, writing the resulting coefficient as $f_{T,\mathbf S}(X,|w|)$. These projections are orthogonal and commute with Gaussian noise. Every $S_B$ of a nonzero coefficient is even in cardinality because the simultaneous sign change at all vertices of $B$ preserves all effective couplings. A gauge change at any original vertex gives the necessary identity
+\begin{equation}\label{e:boundary}
+ \partial T\ \triangle\ \bigcup_{B\in\cB} S_B=\{x,y\},
+\end{equation}
+where $\partial T$ denotes the vertices of odd degree in $T$ and $\triangle$ is symmetric difference.
+
+Call $B$ active when $S_B\ne\varnothing$. There is a simple $x$--$y$ path in the union of $T$ and all strong edges of active components. Otherwise the connected component of $x$ in this union contains an even number of vertices of $\partial T$, and either all or none of each $S_B$. This contradicts \eqref{e:boundary}. Its path uses at most $|T|$ weak edges.
+
+For fixed weak magnitudes, every $f_{T,\mathbf S}$ belongs to the Hilbert tensor product of the $\cL_{B,S_B}$. In fact the weak sign average preserves the restriction outside each $D_B$, since $W_B$ is independent of the weak signs. The strong character projections preserve it by gauge invariance. Membership in the tensor product follows by applying the commuting orthogonal projections onto the individual subspaces one at a time.
+
+\emph{Step 2. Estimate the cost of the active components.}
+The sum of the noise inner products for $|T|>a m d$ is at most $e^{-p a m d}$ by the Hermite expansion in the weak variables. For the remaining terms we may keep the weak variables fixed across the copies, increasing each inner product by the same expansion. In the version with bounded weak components and \textup{(ii)} for all paths, use this latter estimate for all $T$ and omit the first term entirely.
+
+At fixed magnitudes, the inner product for $f_{T,\mathbf S}$ under noise on the strong variables is at most
+\begin{equation}\label{e:product}
+ \|f_{T,\mathbf S}(\cdot,|w|)\|_2^2
+ \exp\left\{-c\sum_{B:\ S_B\ne\varnothing}\min(\sqrt p,p/\delta_B)\right\}.
+\end{equation}
+Indeed the Gaussian noise operator is positive semidefinite by Hermite expansion. The compression to the tensor product is the tensor product of its individual compressions, as is seen first on simple tensors. Lemma~\ref{l:loss} bounds the operator norm in each active factor, and the other norms are at most one.
+
+\emph{Step 3. Count paths with large incident weak weights.}
+Call $B$ exceptional in this step if $W_B>L m^2$ for a constant $L$ to be chosen. Consider any simple $x$--$y$ path using $l\ge a d/m$ distinct strong components and having at most $a m d$ weak edges. Its length is at most $(A+1)^2m^2l$. Indeed the path uses at most $A m^2l$ strong edges by simplicity and $a m d\le m^2 l$. In the version with bounded weak components, allow all weak edge counts. The weak subpaths have length at most $A-1$ each and there are at most $A m^2l+1$ of them, so the same length bound holds.
+
+The sum of $W_B$ over its $l$ components is bounded by twice the sum of at most $\Delta A m^2l$ independent absolute standard Gaussians. Therefore for a fixed such path the chance that at least half its components are exceptional is at most
+\begin{equation*}
+ \exp\{(-L/2+\Delta A\log\E e^{2|w_e|})m^2 l\},
+\end{equation*}
+where the expectation is for one standard Gaussian. The number of paths of the indicated length or less starting at $x$ is bounded by $(2+\Delta)^{(A+1)^2m^2l+1}$. Taking $L$ sufficiently large depending only on $A,\Delta$ and summing over integers $l\ge a d/m$, the probability of any such exception is at most $C e^{-c m d}$.
+
+On the complementary event, for each retained nonzero term the path from Step 1 visits at least $a d/(2m)$ active components with $\delta_B\le C m^4/R$. Insert this into \eqref{e:product}. For each fixed magnitude vector the sum of the squared norms is one, by orthogonality over the strong inputs and the weak signs. Averaging the bounds gives
+\begin{equation*}
+ C(p)\le e^{-p a m d}+C e^{-c m d}+
+ \exp\{-c(d/m)\min(\sqrt p,Rp/m^4)\}.
+\end{equation*}
+The first term is absent in the bounded weak component version. This proves \eqref{e:bound}. Integration uses $1/N\le2/(1+N)$ and $\E[1/(1+N)]=\int_0^1 C(p)\dd p$. Bound the exponential of the minimum by the sum of the three exponentials and extend each integral to infinity to obtain \eqref{e:integral}. Finally $(1-p)^N\le1/(pN)$ for $p>0$ gives the level bound.
+
+\section{A periodic partition of the triangular lattice}\label{s:triangle}
+
+Use the square lattice with an added diagonal in one fixed direction in each elementary square. Work in an integer rectangle with the induced free graph, so the distance $d$ is at most the sum of the coordinate displacements. The construction below also works for subgraphs whenever that sum is bounded below by a fixed positive multiple of $d$, with a corresponding change in constants.
+
+Take $m\ge32$ divisible by $16$. Define the periodic function $u$ on $\mathbb Z$ of period $m$ by its values on $0,\ldots,m-1$. Set it to zero outside $[m/4,3m/4)$, and on this interval put
+\begin{equation*}
+ u(m/4+2j)=u(m/4+2j+1)=
+ \begin{cases}
+ 0&\text{if $j$ is even},\\
+ m/8&\text{if $j$ is odd}
+ \end{cases}
+ \qquad (0\le j<m/4).
+\end{equation*}
+Label each vertex $(s,t)$ by
+\begin{equation}\label{e:labels}
+ \left(\left\lfloor\frac{s-u(t)}m\right\rfloor,
+       \left\lfloor\frac{t-u(s)}m\right\rfloor\right).
+\end{equation}
+Declare an edge strong when the two labels agree, and weak otherwise.
+
+\begin{proposition}\label{p:tri}
+For $d\ge8m$, the partition \eqref{e:labels} satisfies \textup{(i)} and \textup{(ii)} of Theorem~\ref{t:main} with absolute constants. Consequently when $m^6\le R$ and $m^3\le d$,
+\begin{equation}\label{e:tri}
+ \E(1/N)\le C/(m d),\qquad p_q\le C/(q m d).
+\end{equation}
+For this family $C(b/d)\to0$ for every $b>0$ as $m\to\infty$ under these two conditions.
+\end{proposition}
+\begin{proof}
+Each component of a single label lies in a rectangle with both dimensions at most $2m$ in vertices. Assume the first coordinate displacement is at least $d/2$, interchanging coordinates and the two probes as needed. There are at least $d/(2m)-2\ge d/(4m)$ disjoint full periods in the interval traversed in the first coordinate.
+
+In each such period $i$ consider the strip of columns $im+m/4,\ldots,im+3m/4-1$. The first label is $i$ throughout. A path between the probes must cross from the left column of the strip to the right one. Choose the segment ending at its first visit to the right column and beginning at its last prior visit to the left one. It stays in the strip. If the segment has a strong edge, it uses a strong component with first label $i$.
+
+If all these edges are weak, consider in order the first crossings within the segment of the cuts between the paired columns $s_j=im+m/4+2j$ and $s_j+1$. At such a crossing the two second coordinates differ by at most one. Their labels in \eqref{e:labels} differ, and $u(s_j)=u(s_j+1)$. The departing height is therefore within one of $u(s_j)+m\mathbb Z$. The departing heights for successive cuts differ in absolute value by at least $m/8-2\ge m/16$. Since there are $m/4$ cuts, the weak segment has at least $m^2/128$ edges. This argument includes diagonal crossings.
+
+The segments in different strips are disjoint. If a path uses at most $a m d$ weak edges, at most $128a d/m$ of its strips can have entirely weak segments. The other strips supply distinct strong components. Thus $a=1/2048$ works. In \eqref{e:integral} the inequalities $m^6\le R$ and $m^3\le d$ give \eqref{e:tri}. The bound on $C(b/d)$ follows either from \eqref{e:bound} or from $C(b/d)\le(d/b)\E(1/N)$.
+\end{proof}
+
+Given any diverging scale ratio and distance, one may take $m$ to be the largest multiple of $16$ no greater than $\min(R^{1/6},d^{1/3})$ for all sufficiently large indices. The pattern in this statement depends on the scales. With the second rule this gives simple planar graphs with a single Gaussian law on all physical edges.
+
+\section{A comparison for fixed two-terminal replacements}\label{s:fixed}
+
+We next separate a change of the effective bond distribution from a change of the noise acting on it. Fix a finite connected graph $B$ with two distinct terminals. For standard Gaussian input $X\in\R^n$ let $U=(M_+-M_-)/2$, where $M_\pm$ are the maximal scores at prescribed terminal spin product $\pm1$. The effective score at product $s$ is a constant plus $sU$. Let $F$ be the distribution function of $U$ and $\Phi$ that of a standard Gaussian. Put
+\begin{equation*}
+ \psi=\Phi^{-1}\circ F,\qquad Q=F^{-1}\circ\Phi,\qquad Y=\psi(U(X)).
+\end{equation*}
+The variable $Y$ is standard Gaussian. For a square-integrable function $h$ of a standard Gaussian vector let
+\begin{equation*}
+ \mathcal R_s(h)=\sum_\alpha\frac{\widehat h(\alpha)^2}{1+s|\alpha|},\qquad s>0,
+\end{equation*}
+where the coefficients are in the orthonormal Hermite basis.
+
+\begin{theorem}\label{t:fixed}
+On any finite connected base graph replace the edges independently by members of a fixed finite list of two-terminal graphs. Let $f$ be the spin product at two distinct base vertices as a function of the full Gaussian input. Let $h$ be the base spin product with bonds $Q_e(g_e)$ as a function of independent standard Gaussian scalars $g_e$, with the quantile $Q_e$ of the corresponding effective bond. Then
+\begin{equation}\label{e:res}
+ C^{-1}\mathcal R_s(h)\le\mathcal R_s(f)\le C\mathcal R_s(h)
+ \qquad(s>0)
+\end{equation}
+with $C$ depending only on the list. In particular the expectations of reciprocal Hermite degree are comparable. For any scale $d\to\infty$, vanishing correlation at every deficit $b/d$ for $b>0$ is equivalent in the two models.
+\end{theorem}
+
+The quantile in this statement is part of the base Hamiltonian. Even for a two-edge path the absolute effective bond is the minimum of two independent absolute Gaussians. Theorem~\ref{t:fixed} gives no replacement of this law by a Gaussian in the base optimization.
+
+\subsection{Regularity of the scalar coordinate}
+
+All constants in this section may depend on $B$. We give details because a Lipschitz bound on the effective bond alone provides just one direction of the comparison. Denote standard Gaussian measure on $\R^n$ by $\gamma_n$ and its density by $\phi_n$. For $n=1$ the graph has one bond and the comparison is immediate. Assume $n\ge2$.
+
+\begin{lemma}\label{l:coordinate}
+The density $r$ of $U$ is continuous and strictly positive. Both $\psi$ and $Q$ are Lipschitz. For a smooth compactly supported $v$ on $\R^n$, the function $b(t)=\E[v(X)\mid U=t]$ has a locally absolutely continuous version satisfying
+\begin{equation}\label{e:conditional}
+ \int |b'(t)|^2r(t)\dd t\le C\E|\nabla v(X)|^2 .
+\end{equation}
+\end{lemma}
+\begin{proof}
+\emph{Step 1. Fibers near zero.}
+Partition the input outside a null set into open polyhedral cones on which the two constrained maximizing bond words are fixed. On each cone $U=u\cdot X$, where $u$ is half the difference of two distinct words, hence nonzero. A facet between cones cannot have $U$ identically zero. Indeed a change of a constrained optimum and equality of the two constrained scores there would give three tied distinct bond words on the facet. Three distinct vertices of $\{-1,1\}^n$ are affinely independent, so a triple tie has codimension at least two. In particular the restriction of $U$ to each facet has a nonzero tangential gradient.
+
+Let $a_v$ denote the density of the pushforward of $v\,\gamma_n$ by $U$. On each cone this is obtained by integrating on $\{u\cdot X=t\}$ with factor $1/|u|$. The finite sum gives a bounded density for $r=a_1$. To differentiate weakly, integrate by parts on each cone with the constant vector $V=u/|u|^2$. The interior term of $a_v'$ is the pushforward density of
+\begin{equation*}
+ (V\cdot\nabla v-v V\cdot X)\,\gamma_n .
+\end{equation*}
+The other terms are pushforwards from facets of constant multiples of $v\phi_n$ times surface measure, since $V$ has constant normal component there. This follows by testing against a smooth compactly supported function $\zeta(t)$ and using $V\cdot\nabla(\zeta(U))=\zeta'(U)$. It holds for $v=1$ by Gaussian decay. By the nonzero tangential gradients each facet measure with $v=1$ has bounded pushforward density, as follows by extending the integral to its whole supporting hyperplane. The interior terms for $v=1$ have bounded densities on compact intervals by Gaussian integration. Thus $r$ has a locally Lipschitz version.
+
+For each $t$ there is an open piece of a cone cutting the level $t$. Indeed take a spanning tree, remove one edge on its terminal path, and assign weight one to the remaining tree edges and zero elsewhere. In each terminal sector the two remaining connected components are constant in any optimizer, giving a unique word and equal scores in the two sectors. These words persist in a neighborhood on which $U$ is a nonzero linear form. Positive dilation of this neighborhood supplies every level. The corresponding integrals over small balls give a positive lower bound locally for $r$.
+
+For $v$ general, a measure $\mu$ with bounded pushforward density $r_\mu$ satisfies
+\begin{equation*}
+ \int |a_{v,\mu}(t)|^2\dd t\le\|r_\mu\|_\infty\int |v|^2\dd\mu
+\end{equation*}
+by conditional Cauchy--Schwarz, where $a_{v,\mu}$ is the pushforward density with weight $v$. Apply this to the interior and facet terms. For a hyperplane $P$ through zero,
+\begin{equation*}
+ \int_P v^2\phi_n\dd\mathcal H^{n-1}\le C\int (v^2+|\nabla v|^2)\dd\gamma_n,\qquad
+ \int |X|^2v^2\dd\gamma_n\le C\int (v^2+|\nabla v|^2)\dd\gamma_n.
+\end{equation*}
+The first bound follows along normal lines from $|v(0)|^2\le C\int_{-1}^1(v^2+|v'|^2)$ and the positive lower bound of the Gaussian density on this interval. For the second use $\E X_i^2 v^2=\E v^2+2\E X_i v\partial_i v$ and absorb half the left side. Since $b=a_v/r$, the bounds just proved give \eqref{e:conditional} on $[-1,1]$ with right side $C\E(v^2+|\nabla v|^2)$ and local absolute continuity on every bounded interval.
+
+\emph{Step 2. The tails of the density.}
+The law is symmetric by a terminal gauge. For $t\ge1$ put $B(t)=\PP(U>t)$. From the Lipschitz bound $|U(X)|\le L|X|$ and dilation of a fixed ball in $\{U>1\}$ we get $e^{-Ct^2}\le B(t)\le C e^{-ct^2}$. Integrating the Gaussian tail of $|X|$ above a sufficiently large multiple of $t$ yields
+\begin{equation*}
+ \E[|X|^j\mid U>t]\le C_j t^j\qquad(j=2,4).
+\end{equation*}
+Indeed the tail integral beyond $M t$ is bounded by $C_j e^{-M^2t^2/4}$ before division by $B(t)$, and $M$ may be chosen large. Differentiating $B(t)=t^n\int_{\{U(z)>1\}}\phi_n(tz)\dd z$ gives
+\begin{equation}\label{e:radial}
+ \frac{t r(t)}{B(t)}=\E[|X|^2-n\mid U>t].
+\end{equation}
+In particular $r(t)/B(t)$ lies between $ct$ and $Ct$ for large $t$, using $|X|\ge t/L$ for the lower bound. Differentiation under this integral is justified locally in $t>0$ by a Gaussian bound times a polynomial. The corresponding Gaussian tail bounds imply $\psi(t)$ lies between $ct$ and $Ct$ for large $t$. Since $\phi(z)/(1-\Phi(z))$ lies between $z$ and $z+1/z$ for $z>0$ by integration by parts, $\psi'(t)=r(t)/\phi(\psi(t))$ is bounded above and away from zero in both tails. On compact intervals this follows by positivity and continuity. This proves the two Lipschitz assertions.
+
+\emph{Step 3. Conditional derivatives in the tails.}
+For $|t|\ge1$ the conditional moments $\E[|X|^j\mid U=t]$ are at most $C_j|t|^j$ for $j=2,4$. To see this, on each cone bound the numerator from $|X|>M|t|$ by integrating $|X|^j\phi_n(X)/|u|$ over the corresponding entire hyperplane outside this ball. The result is at most $C_j e^{-M^2t^2/4}$, uniformly over hyperplane offsets. Divide by $r(t)\ge c e^{-Ct^2}$ from Step 2 and use the trivial bound inside the ball.
+
+Dilation on each level gives $a_v(t)=|t|^{n-1}\int_{U(z)=\sgn t}v(|t|z)\phi_n(|t|z)|\nabla U(z)|^{-1}\dd\mathcal H^{n-1}(z)$ for $t\ne0$. Differentiating and subtracting the derivative of the denominator in $b=a_v/r$ gives
+\begin{equation*}
+ t b'(t)=\E[X\cdot\nabla v\mid U=t]-\Cov(v,|X|^2\mid U=t).
+\end{equation*}
+The derivative for $v=1$ again follows from Gaussian domination. By the conditional moment estimates and Cauchy--Schwarz,
+\begin{equation*}
+ |b'(t)|^2\le C\E[|\nabla v|^2+t^2v^2\mid U=t]\qquad(|t|\ge1).
+\end{equation*}
+Use $U^2\le L^2|X|^2$ and the second integral bound of Step 1. Together the estimates give the desired inequality with the additional term $C\E v^2$. Subtract $\E v$ throughout, permissible by the estimates for constants and linearity. The derivative is unchanged and $\Var(v)\le\E|\nabla v|^2$ by Hermite expansion. This proves \eqref{e:conditional}.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{t:fixed}]
+The pullback $P$ from the scalar Gaussian product to the full input by the independent maps $X_e\mapsto Y_e$ is an isometry, with $f=Ph$. Its adjoint is conditional expectation given all $Y_e$. Both maps are contractions in $L^2$ and satisfy
+\begin{equation*}
+ \E|\nabla Pv|^2\le C\E|\nabla v|^2,\qquad
+ \E|\nabla P^*w|^2\le C\E|\nabla w|^2.
+\end{equation*}
+The first inequality follows by Lipschitz composition in each input block. For the second apply Lemma~\ref{l:coordinate} in one block, compose $b$ with $Q_e$ and apply conditional Jensen in the other blocks. Sum over the blocks. Both arguments extend from smooth functions by approximation in the norm $\E(v^2+|\nabla v|^2)$, using cutoffs and smoothing on compact sets.
+
+By Hermite expansion and finite truncation,
+\begin{equation*}
+ \mathcal R_s(h)=\sup_v\frac{|\E hv|^2}{\E v^2+s\E|\nabla v|^2},
+\end{equation*}
+where the supremum is over functions of finite Gaussian Sobolev norm with positive denominator. Test the variational formula for $f$ on $Pv$ for the lower bound, and write $\E fw=\E hP^*w$ for the upper bound. This proves \eqref{e:res}. Multiplying by $s$ and sending $s$ to infinity gives the reciprocal comparison by monotone convergence. At $s=1/d$ the resolvent tends to zero exactly when $N/d\to\infty$ in probability, which is equivalent to vanishing correlation at every fixed $b/d$ by bounding $(1-b/d)^N$ on $N\le Md$ and its complement, then letting $M$ grow.
+\end{proof}
+
+\section{Eliminating a star and averaging independent copies}
+
+Take three spins $s_1,s_2,s_3$ coupled to one central spin by independent standard Gaussians $J_1,J_2,J_3$. Maximizing over the central spin gives
+\begin{equation}\label{e:star}
+ \left|\sum_i J_i s_i\right|=a(J)+\sum_{i<j}U_{ij}(J)s_i s_j,\qquad
+ U_{ij}(J)=2^{-3}\sum_{s\in\{-1,1\}^3}s_i s_j\left|\sum_l J_l s_l\right|.
+\end{equation}
+This is the expansion in even sign characters. Write $b_i=|J_i|$. A gauge at each terminal puts back the factor $\sgn(J_iJ_j)$ in $U_{ij}$ after evaluation at $b$. When the strict triangle inequalities hold, direct substitution gives
+\begin{equation*}
+ U_{ij}(b)=(b_i+b_j-b_l)/2\qquad(\{i,j,l\}=\{1,2,3\}).
+\end{equation*}
+If $b_1>b_2+b_3$, then $U_{12}(b)=b_2$, $U_{13}(b)=b_3$ and $U_{23}(b)=0$, with the other cases given by permutation. Thus $U_{12}U_{13}U_{23}\ge0$ almost surely and every coordinate has an atom at zero. Both properties exclude identification with independent Gaussian bonds, even after deterministic rescaling. This obstruction already occurs on a single star.
+
+Take a finite connected union of $M$ distinct triangular faces of one orientation on the triangular lattice, with the three boundary edges of each included face. These triangles have disjoint edge sets. Replace each by $k$ copies of the star with the same terminals and fresh centers. For $k=1$ this is a subgraph of the honeycomb lattice. For $k\ge3$ a single group of copies contains $K_{3,3}$, so this construction does not preserve planarity. Write $C_k$ for the correlation on the new graph at two original vertices, and $C_{\triangle}$ for that on the original triangular graph, both with independent standard Gaussian bonds. Let $U=U_{12}$ and define
+\begin{equation}\label{e:noisechange}
+ \rho(p)=\frac{\E[U(J)U(J^{(p)})]}{\E U^2},\qquad
+ \lambda=\frac{\E|\nabla U|^2}{\E U^2}.
+\end{equation}
+
+\begin{theorem}\label{t:clt}
+For all $0\le p\le1$,
+\begin{equation}\label{e:clt}
+ |C_k(p)-C_{\triangle}(1-\rho(p))|\le C\sqrt{M/k},
+ \qquad 1-\rho(p)=\lambda p+o(p)\quad(p\downarrow0).
+\end{equation}
+The constant in the bound is absolute. The same result holds for a finite connected graph of $M$ edges with two distinct probes when each edge is replaced by $k$ copies in parallel of a fixed two-terminal graph, with $C_\triangle$ replaced by the Gaussian correlation on the base graph. In that case $U$ is its effective bond and the constant may depend on the fixed graph.
+\end{theorem}
+
+In particular when $k/M\to\infty$ and the probe distance tends to infinity, the two Gaussian graph families have equivalent vanishing correlation at every positive constant times the reciprocal of distance. Indeed terminal distances are multiplied by two for the star construction and by the fixed terminal distance for the two-terminal construction. The number $\lambda$ is finite and positive, and monotonicity of correlation in the deficit allows any fixed factor above or below the asymptotic factor in \eqref{e:clt}. The estimate does not compare the ordinary honeycomb and triangular problems.
+
+\subsection{An estimate for sums in fixed dimension}
+
+We give a proof uniform in the law of each summand to handle the nearly identical pair as $p\downarrow0$. Write $\|\mu\|_{\rm TV}=\sup_{|h|\le1}|\int h\dd\mu|$ for signed measures.
+
+\begin{lemma}\label{l:sums}
+Let $V$ be a centered vector in fixed dimension $r$, with covariance identity and $\E |V|^4\le L$. Suppose its law dominates $\epsilon>0$ times the uniform probability on a ball of radius $\delta>0$, with arbitrary center. For independent copies, let $\nu_k$ be the law of $k^{-1/2}\sum_{i=1}^k V_i$. Uniformly in such laws,
+\begin{equation*}
+ \|\nu_k^{\otimes M}-\gamma_r^{\otimes M}\|_{\rm TV}
+ \le C_{r,L,\epsilon,\delta}\sqrt{M/k}.
+\end{equation*}
+\end{lemma}
+
+\begin{proof}
+\emph{Step 1. Smooth sums.}
+It suffices to consider $k$ large and $M\le k$. Add to a normalized sum an independent centered Gaussian of covariance $k^{-2} I$. Any such smoothed sum of $k$ or $k-1$ independent summands, each either $V$ or standard Gaussian and all scaled by $1/\sqrt k$, has a density whose derivatives through order six have uniformly bounded $L^1$ norms.
+
+To verify this, represent each summand before scaling as a mixture with fixed positive probability of a translated smooth density $b$ supported inside the ball of the assumption. Use a centered ball for the Gaussian summands. One can take $b$ proportional to the square of a smooth bump, so $\int |\nabla b|^2/b<\infty$ with zero integrand where $b=0$. By the exponential Markov bound on the mixture counts, with probability at least $1-Ce^{-ck}$ there are at least $ck$ such choices. Condition on the choices. A group of $l$ chosen summands scaled by $1/\sqrt k$ has a sum density with first derivative $L^1$ norm at most $C\sqrt{k/l}$ in each coordinate. Indeed the derivative as a signed measure is obtained by weighting the samples with $\sqrt k$ times the average of their logarithmic derivatives in this coordinate. Each logarithmic derivative has mean zero and bounded second moment, so Cauchy--Schwarz gives the estimate. Divide the $ck$ chosen summands into six groups of comparable size and assign at most one derivative to each group in the convolution. On the complementary event the added Gaussian alone bounds each derivative of order $j\le6$ by $C k^j$ in $L^1$, which is harmless after multiplication by $Ce^{-ck}$. This proves the assertion. For the original unsmoothed sum the same argument on the event of enough choices gives the first derivative bound there. Translating by the added Gaussian and integrating, the cost in total variation of smoothing is at most $C/k+Ce^{-ck}$.
+
+\emph{Step 2. One correction term.}
+For $|h|\le1$ replace the $k$ normalized Gaussian summands by copies of $V/\sqrt k$ successively, keeping the additional Gaussian. Write $R_i$ for the sum of the other $k-1$ terms and the additional Gaussian at the $i$-th step. The function $H_i(z)=\E h(R_i+z)$ has bounded derivatives through order six by Step 1. Taylor expansion to order three gives the increment
+\begin{equation*}
+ \frac{1}{6 k^{3/2}}\sum_{a,b,c=1}^r \E[V_aV_bV_c]\,\partial_{abc}H_i(0)+O(k^{-2}),
+\end{equation*}
+since the first two moments agree and the fourth moments are bounded. Replacing the other $k-1$ terms back by Gaussians changes $\partial_{abc}H_i(0)$ by at most $C/\sqrt k$. Indeed apply the second-order Taylor expansion to the third derivative at each replacement, with the same bounds through order six for sums with $k-2$ terms, obtained exactly as in Step 1. The error per replacement is $O(k^{-3/2})$. The resulting Gaussian has covariance $(1-1/k+k^{-2})I$ and its density derivatives of order three differ in $L^1$ by $O(k^{-1})$ from those for covariance $I$, by differentiating the Gaussian density in its variance.
+
+Summing and removing the smoothing by Step 1 proves
+\begin{equation*}
+ \|\nu_k-(1+k^{-1/2}P)\gamma_r\|_{\rm TV}\le C/k,\qquad
+ P=-\frac{1}{6\phi_r}\sum_{a,b,c=1}^r \E[V_aV_bV_c]\,\partial_{abc}\phi_r .
+\end{equation*}
+Here the Gaussian endpoint changes by $O(k^{-2})$ on removing its added variance. The polynomial $P$ has mean zero and bounded Gaussian second moment.
+
+\emph{Step 3. Products.}
+Let $\mu_k$ have density $(1+P/(2\sqrt k))^2$ relative to $\gamma_r$, normalized to integrate to one. It differs from $(1+k^{-1/2}P)\gamma_r$ in total variation by $O(k^{-1})$. Its square root density differs from one in $L^2(\gamma_r)$ by $O(k^{-1/2})$, using $||1+x|-1|\le|x|$. For products the squared $L^2$ distance of the square roots is at most $M$ times the single-copy distance squared, since the integral of their product is raised to power $M$. Cauchy--Schwarz therefore gives $\|\mu_k^{\otimes M}-\gamma_r^{\otimes M}\|_{\rm TV}\le C\sqrt{M/k}$. Telescoping the other comparison costs $CM/k$, which proves the lemma.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{t:clt}]
+Let $D$ be the vector of the three star coefficients divided by $\sqrt{\E U^2}$, or the normalized scalar in the two-terminal case. A gauge at any terminal preserves the input law jointly in the two copies. Distinct coefficient pairs have distinct characters, so all their mixed covariances vanish also across copies. Permutation symmetry makes the three diagonal covariances equal. Thus $D$ is centered with covariance identity and $\E[D(J)D(J^{(p)})^{\mathsf T}]=\rho(p)I$. The Lipschitz piecewise linear function $U$ has finite Gaussian Dirichlet energy. By Hermite expansion $0\le\rho(p)\le1-p$, and $(1-\rho(p))/p\to\lambda$ by dominated convergence with the Hermite degree as majorant.
+
+For $p>0$ use the vector
+\begin{equation*}
+ V=\left(\frac{D(J)+D(J^{(p)})}{\sqrt{2(1+\rho(p))}},
+          \frac{D(J^{(p)})-D(J)}{\sqrt{2(1-\rho(p))}}\right).
+\end{equation*}
+It is centered with covariance identity. Its fourth moment is bounded uniformly by Lipschitz continuity and $1-\rho(p)\ge p$. For the ball condition of Lemma~\ref{l:sums} write the pair of inputs as
+\begin{equation*}
+ J=\sqrt{1-p/2}\,G-\sqrt{p/2}\,H,\qquad
+ J^{(p)}=\sqrt{1-p/2}\,G+\sqrt{p/2}\,H
+\end{equation*}
+with independent standard $G,H$. There is an open cone on which $D$ is a linear map $L$ of full row rank. For a two-terminal graph this follows from the nonzero gradient on any open cone of fixed constrained words. For the star take positive inputs satisfying the strict triangle inequalities, where the three displayed linear forms have full rank. Choose a sufficiently small fixed ball of $(G,H)$ about $(G_0,0)$ with $G_0$ in this cone, so both inputs stay in it simultaneously for all $0<p\le1$. On this ball $V$ is the linear map
+\begin{equation*}
+ (G,H)\longmapsto
+ \left(\sqrt{\frac{2-p}{1+\rho(p)}}\,LG,\,
+       \sqrt{\frac{p}{1-\rho(p)}}\,LH\right).
+\end{equation*}
+Its nonzero singular values are uniformly bounded above and away from zero, since $p\le1-\rho(p)\le\lambda p$. The input density is bounded below on the fixed ball. Integrating along the kernel over a smaller concentric ball gives the required uniform lower density on an output ball of fixed positive radius.
+
+Apply Lemma~\ref{l:sums} independently over the $M$ groups of $k$ copies, and undo the linear change of coordinates. The normalized sums of the effective coefficients now differ in joint law by at most $C\sqrt{M/k}$ in total variation from independent Gaussian edge pairs of correlation $\rho(p)$. The common positive normalization does not change the optimal words. For the physical graph those sums give the exact optimization at original vertices by \eqref{e:star} or two-terminal elimination. Testing with the product of the two spin products proves \eqref{e:clt}. At $p=0$ both correlations are one.
+\end{proof}
+
+\begin{thebibliography}{9}
+\raggedright
+\bibitem{two} EA project. \emph{Two Gaussian scales suffice for escape from linear degree}. \texttt{EA\_two\_scales.tex}, December 2026.
+\end{thebibliography}
+\end{document}

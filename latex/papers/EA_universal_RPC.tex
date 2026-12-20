@@ -1,0 +1,247 @@
+\documentclass[11pt]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,booktabs,microtype}
+\usepackage[a4paper,margin=1.08in]{geometry}
+\usepackage[colorlinks=true,allcolors=blue]{hyperref}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{proposition}[theorem]{Proposition}
+\newcommand{\E}{\mathbb E}
+\newcommand{\PP}{\mathbb P}
+\newcommand{\R}{\mathbb R}
+\newcommand{\Var}{\operatorname{Var}}
+\newcommand{\tr}{\operatorname{tr}}
+\newcommand{\op}{\mathrm{op}}
+\newcommand{\HS}{\mathrm{HS}}
+\newcommand{\one}{\mathbf 1}
+\newcommand{\av}[1]{\langle #1\rangle}
+\newcommand{\dd}{\,\mathrm d}
+\numberwithin{equation}{section}
+\setlength{\emergencystretch}{1em}
+\newcommand{\Cov}{\operatorname{Cov}}
+
+\newcommand{\pn}[1]{\|#1\|_{2,n}}
+\newcommand{\cA}{\mathcal A}
+\newcommand{\iim}{\mathrm i}
+\title{The local overlap array under a Lindeberg condition\\
+\large A single Gaussian row and integration by parts on its neighbors}
+\author{EA project research draft}
+\date{17 December 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+We extend the local Ruelle cascade result to independent centered bonds under an averaged Lindeberg condition, allowing unbounded incident variances. The main replacement of a physical field by a conditional Gaussian uses two integrations by parts. One acts on a single Gaussian row. The other acts on the bonds joining its neighbors to the rest of the graph. Their terms involving extra replicas agree by concentration of the local magnetization. For random external fields one can use the external normals in the second step. This yields the local array under the same variance assumptions that characterize the full Gaussian pressure curve.
+\end{abstract}
+
+\section{Result and convention for exceptional rows}
+
+Take independent centered real bonds $W_{ij}$ for $i<j$, with finite variances $C_{ij}$, and extend both matrices by symmetry and zero diagonal. Assume
+\begin{equation}\label{e:ass}
+ d_i=\sum_j C_{ij},\qquad
+ \frac1n\sum_i|d_i-1|\to0,\qquad
+ \frac1n\sum_{i<j}\E W_{ij}^2\one_{\{|W_{ij}|>\epsilon\}}\to0
+ \quad(\epsilon>0).
+\end{equation}
+For independent $H_i\sim N(h,v)$ independent of the bonds, take the exponent
+\[
+ \beta\sum_{i<j}W_{ij}\sigma_i\sigma_j+\sum_i H_i\sigma_i,\qquad
+ \beta>0,\quad B=\beta^2,\quad v\ge0,\quad h^2+v>0 .
+\]
+As usual $\E$ includes independent Gibbs replicas at the same disorder. Let
+\[
+ S_{ij}=\frac{C_{ij}}{\max(1,d_i,d_j)},\quad
+ X_i^{ab}=\sigma_i^a\sigma_i^b,\quad R_i^{ab}=(S X^{ab})_i .
+\]
+Use the SK Parisi minimizer $\mu$ with these parameters, the scalar equation of \cite{rpc}, and the cascade array $\mathcal R_\mu$ with diagonal one.
+
+
+\begin{theorem}\label{t:main}
+For every bounded continuous $f$ of finitely many entries,
+\begin{align}
+ &\frac1n\sum_i|\E f(R_i)-\E f(\mathcal R_\mu)|\to0,\label{e:rpc}\\
+ &\frac1n\sum_{ij} S_{ij}\E (R_i^{12}-R_j^{12})^2\to0.
+\end{align}
+In \eqref{e:rpc} one may replace $S$ by $C$ throughout, or use rows of $C$ normalized by $d_i$ (zero if $d_i=0$). For the second assertion one may use weights $C_{ij}$ and normalized rows. For every fixed $k\ge1$,
+\[
+ \E\pn{S^kX^{12}-R^{12}}^2\to0,\qquad
+ n^{-1}\E(X^{12})^\top S^kX^{12}\to\int t^2\,\mu(\dd t),
+ \qquad \pn z=n^{-1/2}|z| .
+\]
+\end{theorem}
+
+For Gaussian bonds the last condition in \eqref{e:ass} is equivalent to $n^{-1}\sum_{ij}C_{ij}\min(1,C_{ij})\to0$. Indeed both are equivalent to vanishing mean variance mass on entries above any fixed positive threshold, by the Gaussian tail and bounded average row sum. Thus with average incident variance tending to one, the single pressure measurement of \cite{one} implies these conclusions simultaneously at every fixed nonzero field and positive inverse temperature.
+
+In general $s_i=\sum_j S_{ij}\le1$ and $\sum_{ij}(C_{ij}-S_{ij})\le 2\sum_i(d_i-1)_+=o(n)$. Also $\Delta=\tr S^2/n\to0$, since at $C_{ij}\ge\epsilon$ at least half of this variance comes from $|W_{ij}|>\sqrt{\epsilon/2}$. These facts prove the assertions about changing weights or normalizations given the trimmed result, by uniform continuity on compact sets, discarding rows with large error. For the weighted conclusion use $\sum_{i\in A}d_i\le |A|+o(n)$.
+
+\section{Transferring the one-sample tests}
+
+Set $G_i=\beta\sum_j W_{ij}$ and $U_i=\beta\sum_j W_{ij}\sigma_j$. Write $b=\int t\,\mu(\dd t)$, $c=B(1-b)$, $M(x)=\partial_x\Phi_\mu(0,x)$, $m=\E M(H)$. A test vector $F$ is bounded by one in each entry, with deterministic range admitting nets of size $\exp(o(n))$ at each fixed radius in normalized Euclidean distance. It can depend on the thermal samples and disorder.
+
+
+\begin{lemma}\label{l:transfer}
+For any bounded continuous $f$, writing $f_i=f(H_i,G_i,U_i,\sigma_i)$, one has
+\[
+ \frac1n\sum_i\big|\E F_i(f_i-A_f)\big|\to0 ,
+\]
+where $A_f$ is the scalar one-site expectation in the Gaussian case of \cite{joint}. This also holds for continuous functions bounded by $C_f(1+|G_i|+|H_i|)$.
+\end{lemma}
+
+\begin{proof}
+We state the replacement argument in detail. For any log sum with nonempty deterministic spin restriction and optional summation over additional labels, assume the exponent has uniformly bounded first three derivatives in each single bond coordinate $W_{ij}$. The unnormalized log sum has the same property with different constants by differentiation. Replacing the original bonds by independent normals of variances $S_{ij}$ therefore changes its expectation by $o(n)$. Indeed the total second-order mismatch is $O(\sum_{ij}(C_{ij}-S_{ij}))$. At an entry the Taylor remainder is at most $C x^2\min(1,|x|)$, whose sum of expectations is $o(n)$ by \eqref{e:ass} and its Gaussian analogue. The normalized log sum concentrates in probability by Efron--Stein with variance $O(1/n)$ if the first field derivatives are also bounded. This includes the unrestricted pressure with limit $P=P_{\rm SK}(\beta,h,v)$.
+
+The band $\cA=\{\pn{S\sigma-m\one}\le\epsilon\}$ has Gibbs mass tending to one in probability for each fixed $\epsilon>0$. To see this, for the Gaussian comparison model condition on the fields. The conditional spin concentration of \cite[Theorem 1.1 and Lemma 2.1]{probe} applies to a singleton in two independent systems. There is a deterministic exponential rate for fixed tolerance on a field event of probability tending to one, by the fixed positive quadratic tilt in that lemma, conditional Gaussian concentration of both log sums and Markov's inequality. The vector $S M(H)$ tends to $m\one$ in normalized mean square. Testing $S(\sigma-M(H))$ by a half-net in the left singular subspace of $S$ above $\epsilon/8$ uses $\exp(o(n))$ directions by $\Delta\to0$. Thus with high probability the Gaussian pressure restricted to $\cA^c$ lies strictly below the unrestricted one by a fixed amount, ignoring an empty complement. Concentration implies the same gap up to a fixed factor in expectation. The comparison just proved transfers this gap to the original system, and concentration proves the assertion.
+
+
+Take first a real or imaginary part of
+$\varphi(H_i,\sigma_i)\exp(\iim d G_i+\iim l U_i)$ as in \cite{fields}, with $\varphi$ smooth bounded with bounded derivatives. For any deterministic family $\mathcal N$ of $\exp(o(n))$ vectors $z$ bounded by one, including zero, we claim
+\begin{equation}\label{e:tilt}
+ \limsup_n n^{-1}\E\log
+ \sum_{\sigma\in\cA,\ z\in\mathcal N}
+ \exp\left(\mathcal H(\sigma)+\lambda\sum_i z_i(f_i-A_f)\right)
+ \le P+C(\lambda^2+\epsilon),
+\end{equation}
+where $\mathcal H$ is the physical exponent and $\lambda$ is sufficiently small. The derivatives in a bond affect only the two endpoint tests, so we can compare to the Gaussian system. In this system use the last log-sum bound of \cite[Section 5]{fields} with frequency $d\beta/\gamma$ in the noisy observation $Z_i^p$. Average out its extra noise by Jensen's inequality for the convex log sum of exponentials. This gives the required bound at each fixed $z$, since conditional averaging of the test multiplies the physical mode by
+$\exp(- (d\beta/\gamma)^2(1-\gamma^2s_i)/2)$. Divide the probe weights by this factor and rescale $\lambda$ by a fixed constant. In the centering term the factor can be taken at $s_i=1$ at vanishing averaged cost, giving $A_f$ by \cite{joint}. Each Gaussian normalized log sum is $C/\sqrt n$-Lipschitz, so their expected maximum costs $o(1)$ beyond the maximum of expectations. Summing over the labels costs another $o(1)$. This proves \eqref{e:tilt}.
+
+
+The untilted restricted log sum per site converges to $P$ in probability and mean by the band assertion and the variance estimate. For $\lambda>0$, Jensen under the band measure now bounds the limiting upper expectation of the maximum of $n^{-1}\sum_i z_i(f_i-A_f)$ by $C(\lambda+\epsilon/\lambda)$. Remove the band for this bounded observable, then let $\epsilon$ and $\lambda$ decrease in that order. Use a net for $F$ multiplied by the deterministic signs of $\E F_i(f_i-A_f)$ and then decrease the net radius.
+
+At a uniform site $G_i,H_i$ have bounded second moments, and $U_i$ is tight. Indeed the conditional sign at $i$ has mean $\tanh(H_i+U_i)$, so $\E |U_i|\le\E[\sigma_i U_i]+2\E |H_i|+C$. The site average of $\E[\sigma_i U_i]$ equals $2\beta$ times the derivative in $\beta$ of the expected pressure, bounded by convexity and pressure convergence. Bounded trigonometric approximation on compact sets followed by truncation thus proves the lemma.
+\end{proof}
+
+Several consequences will be useful. First,
+\begin{align}
+ \E\pn{S\sigma-m\one}^2&\to0,\label{e:m}\\
+ \frac1n\sum_i\E |(S((H-h)\sigma))_i-v(1-b)|&\to0,\label{e:h}\\
+ \frac1n\sum_i\E |(S(G\sigma))_i-mc|&\to0 .\label{e:g}
+\end{align}
+Indeed for a bounded centered probe $Y=f-A_f$ one may take $F=S^2Y$ after rescaling, since $S$ has operator norm at most one and $\Delta\to0$. Truncation gives the absolute-error versions. The constants are those of the Gaussian one-site law \cite{joint}. In detail the conditional sign mean given $H$ is $M(H)$ and the one given $H,G$ is
+\[
+ \E_N \Phi_\mu'(a,H+mG+\sqrt{B(a-m^2)}\,N),
+ \qquad a=\min\operatorname{supp}\mu ,
+\]
+where $G\sim N(0,B)$ is independent of $H$ and $N$ is independent standard normal. Gaussian differentiation and $\E M'(H)=1-b$ give the constants.
+
+
+Second, with $b_2=\int t^2\,\mu(\dd t)$,
+\begin{equation}\label{e:edge}
+ n^{-1}\E(X^{12})^\top S X^{12}\to b_2 .
+\end{equation}
+For a centered variable $W$ of variance $D$ and a function $g$ bounded together with two derivatives by a constant,
+\begin{equation}\label{e:ibp}
+ |\E Wg(W)-D\E g'(W)|\le C\left(\E W^2\min(1,|W|)+D\min(1,\sqrt D)\right).
+\end{equation}
+Expand $g$ at zero through its linear term and compare $g'(0)$ to $g'(W)$. Both errors sum to $o(n)$ over our bonds. Applying \eqref{e:ibp} to the single-bond spin mean gives the pressure derivative
+$\beta(1-n^{-1}\E(X^{12})^\top S X^{12})/2+o(1)$.
+It converges by convexity to $\beta(1-b_2)/2$ by the SK derivative formula \cite[Lemma 5.1]{edge}. This proves \eqref{e:edge}.
+
+\section{One Gaussian row}
+
+In experiment $i$ replace only the incident bonds at $i$ by independent centered normals of variances $S_{ij}$. Use superscript $(i)$ on expectations, and subscript $x$ for setting the single field $H_i=x$, or $+$ for pinning $\sigma_i=+1$ in all samples without changing the disorder law. Use $\E_x^i$ without parentheses for the original bonds at imposed field $x$.
+
+
+For any test of finitely many whole replicas bounded by one, its expectation in experiment $i$ differs from the original by vanishing averaged absolute error. Indeed, for a spin test, three derivatives of the normalized Gibbs expectation are uniformly bounded for a fixed number of replicas. The same holds if the test depends smoothly on the incident disorder with uniformly bounded derivatives up to order three in each incident bond. Apply the Taylor estimate of Lemma~\ref{l:transfer} on this row and average in $i$. The bound also holds at any imposed field.
+
+The observables \eqref{e:h} and \eqref{e:g} transfer in experiment $i$ at row $i$. Truncate $H_j,G_j$ smoothly and smooth the absolute value, so the comparison applies. The truncation is uniform since
+\[
+ n^{-1}\sum_{ij} S_{ij}\E^{(i)}(G_j^2+H_j^2)\le
+ n^{-1}\sum_j (B d_j+h^2+v)=O(1).
+\]
+Thus these row averages have bounded second moments for uniform $i$. All three estimates \eqref{e:m}--\eqref{e:g} hold also under the pin in experiment $i$, in averaged absolute error. The density to pin $l$ replicas is bounded by $(1+e^{-2H_i}Y_i)^l$, where $Y_i$ is the ratio of the minus and plus partition sums omitting $H_i$. Its logarithmic ratio $\log Y_i$ is odd and $2\beta$-Lipschitz in the incident standard normals at fixed other inputs. Hence the density has bounded moments of all orders. Use H\"older with a power strictly between one and two for the observable. The same argument, using the column sums and row replacement, gives
+\begin{equation}\label{e:neigh}
+ n^{-1}\sum_{ij}S_{ij}\E^{(i)}_+|(S\sigma)_j-m|\to0 .
+\end{equation}
+
+
+Take deterministic spin tests $F_i$ of $l$ replicas as in \cite[Section 2]{rpc}, satisfying the net condition and negligible change at the tested site. Set $A_i=\one_{\{\sigma_i^1=+1\}}\exp(\iim w U_i^1)$. For fixed real $x,w$ we have, with errors tending to zero in averaged absolute value,
+\begin{align}
+ \E_x^{(i)} F_i&=\E F_i+o(1)=\E_+^{(i)}F_i+o(1),\label{e:law}\\
+ \E_x^{(i)} F_i A_i&=(\E F_i)\E_x^{(i)} A_i+o(1),\qquad
+ \E_x^{(i)} \sigma_i^1=M(x)+o(1).\label{e:atx}
+\end{align}
+For $v>0$ apply Lemma~\ref{l:transfer} to these observables multiplied by smooth bumps of integral one supported near $x$ under the field law. Use row replacement and then shrink the support using uniform Lipschitz dependence of Gibbs expectations on the imposed field. For $v=0$, $m=M(h)\ne0$. Use the multiplier
+$\exp(\theta G_i-\theta^2 B s_i/2)$, $\theta=(x-h)/(Bm)$. First use smooth truncation in Lemma~\ref{l:transfer} and transfer to experiment $i$, then remove the truncation there and in the Gaussian limit. This order does not require exponential moments of the original bonds.
+
+Under the multiplier, $\beta W_{ij}$ is translated by $\theta B S_{ij}$ in experiment $i$. The exponent increases by $\theta B\sigma_i(S\sigma)_i$, replaceable by $(x-h)\sigma_i$ in averaged total variation by \eqref{e:m} and boundedness of both changes. The phase in $A_i$ gains the common factor $\exp(\iim w(x-h))$ up to the same error. The scalar sign mean under the multiplier is $M(x)$ by Gaussian translation in the conditional mean formula above. This proves the assertions at fixed $x$. Sending $x\to+\infty$ after the graph limit gives the pin in \eqref{e:law} since the failure probability is at most $l e^{-2x}\E^{(i)}Y_i$.
+
+By row replacement, $\E_x^i\sigma_i^1=M(x)+o(1)$. Differentiate by fixed finite differences and then decrease the step using uniformly bounded second derivatives. This gives $\E_x^i X_i^{12}=1-M'(x)+o(1)$, since the thermal derivative is one minus the squared thermal mean. Integration therefore yields
+\begin{equation}\label{e:site}
+ n^{-1}\sum_i|\E X_i^{12}-b|\to0 .
+\end{equation}
+
+\section{The two integrations by parts}
+
+Fix $l$ and work at a plus pin in experiment $i$. Here $F_i$ may be any spin-only test of the $l$ replicas bounded by one. Let $g$ be smooth bounded with bounded derivatives on $\R^l$, evaluated at $U=(U_i^a)_{a\le l}$. Use $R=R_i$ and set
+\[
+ T_a=\sum_{b'=1}^l R^{ab'}-lR^{a,l+1}.
+\]
+Integration by parts in the incident Gaussian row gives exactly
+\begin{equation}\label{e:first}
+ \E^{(i)}_+ U_i^a F_i g(U)=B\E^{(i)}_+F_i
+ \left(\sum_{b'=1}^l R^{ab'}\partial_{b'}g(U)+g(U)T_a\right).
+\end{equation}
+
+
+For $v>0$ integrate instead in the fields away from $i$. At fixed spins $U$ is independent of those coordinates, so
+\[
+ B\E^{(i)}_+ F_i g(U)T_a
+ =\E^{(i)}_+ F_i g(U)\frac Bv\sum_j S_{ij}(H_j-h)\sigma_j^a
+ =c\,\E^{(i)}_+ F_i g(U)+o(1)
+\]
+by the pinned version of \eqref{e:h}, in averaged absolute error.
+
+For $v=0$ define $G_j^{-i}=\beta\sum_{k\ne i}W_{jk}$ for $j\ne i$ and $P_i^a=m^{-1}\sum_{j\ne i} S_{ij}G_j^{-i}\sigma_j^a$. By \eqref{e:g} under the pin, $P_i^a$ tends to $c$ in averaged absolute error since deleting the incident terms costs at most $C\sum_j S_{ij}^{3/2}$ at $i$. Use \eqref{e:ibp} on the nonincident bonds in $P_i^a$. All derivatives act on Gibbs weights only. With $\varepsilon_{jk}$ denoting the right side of \eqref{e:ibp} for $W_{jk}$, the error is at most $C\sum_{j,k}S_{ij}\varepsilon_{jk}$, vanishing on average by the column sums. Replacing $C_{jk}$ by $S_{jk}$ in the result likewise costs vanishing averaged error. Put $t_j^{b'}=\sum_{k\ne i} S_{jk}\sigma_k^{b'}$. This yields
+\[
+ \E^{(i)}_+ F_i g(U)P_i^a=
+ \frac Bm\E^{(i)}_+ F_i g(U)\sum_j S_{ij}\sigma_j^a
+ \left(\sum_{b'=1}^l\sigma_j^{b'}t_j^{b'}-
+ l\sigma_j^{l+1}t_j^{l+1}\right)+o(1).
+\]
+By \eqref{e:neigh} and $\Delta\to0$ replace each $t_j^{b'}$ here by $m$. Thus in both cases
+\[
+ \E^{(i)}_+ F_i\left((U_i^a-c)g(U)
+    -B\sum_{b'=1}^l R^{ab'}\partial_{b'}g(U)\right)=o(1)
+\]
+in averaged absolute error, uniformly for bounded spin tests.
+
+
+For $t\in\R^l$ apply this with $g(U)=\exp(\iim s t\cdot U)$, $0\le s\le1$. The upper left $l$ by $l$ submatrix of $R$ is denoted by $R_l$. Multiply the spin test by $\exp(B(s^2-1)t^\top R_l t/2)$. Differentiating the characteristic function with this factor and the phase $\exp(-\iim s c\sum_a t_a)$ gives an error tending to zero uniformly in $s$ in averaged absolute value. Integration gives
+\begin{equation}\label{e:cf}
+ \E^{(i)}_+F_i\left(e^{\iim t\cdot U}
+       -e^{\iim c\sum_a t_a-B t^\top R_l t/2}\right)=o(1).
+\end{equation}
+All exponential moments at fixed arguments are bounded uniformly under the pin by deleting the incident Gaussian row and using Jensen on the denominator as in \cite[Section 5]{fields}. The comparison Gaussians satisfy the same bounds. Thus \eqref{e:cf} permits replacing $U$ by a conditional $N(c\one,BR_l)$ for all continuous tests of at most exponential growth, by truncation and trigonometric approximation.
+
+\section{Completion of the local array argument}
+
+We specify the substitutions into \cite[Sections 3--6]{rpc}. In the pinning argument at site $i$ use experiment $i$ throughout. Expand the imposed-field identity for $F_i A_i$ in $y=e^{-2x}$ at zero, after freezing spins at the tested site in the test itself. The linear term is
+\[
+ \E^{(i)}_+ F_i e^{\iim w U_i^1}
+ \left(\sum_{a=2}^l e^{-2U_i^a}-l e^{-2U_i^{l+1}}\right).
+\]
+The remainder is bounded by $C_l y^2$ by the moments of $Y_i$. Compare to the expansion for $l=1$ times $\E F_i$, using \eqref{e:law}--\eqref{e:atx}, taking the graph limit before decreasing $y$.
+
+By \eqref{e:cf} the common nonzero factor cancels, leaving the marked Ghirlanda--Guerra identities for every $e^{-2\iim w B R^{1a}}$, hence for all continuous functions. They hold under the pin and in the original model by \eqref{e:law}. In particular the typical-site overlap limit is a cascade of some marginal $\nu$ of mean $b$ by \eqref{e:site}.
+
+Section 4 of \cite{rpc} now applies to the pinned experiment. Its conditional law of Gaussian marks follows precisely from \eqref{e:cf} for spin-only tests, with any extra overlap entries included as factors. Unpinning with $1+e^{-2(x+U)}$ is justified there by the same exponential moment bound. By \eqref{e:atx} the scalar slope of $\nu$ is $M(x)$ at every imposed field, including when $v=0$. Thus the scalar solutions at time zero agree, since their constants at positive infinity are determined by $b$.
+
+For the last comparison, take $\nu_i$ to be the law of the nonnegative part of the original $R_i^{12}$, which by \eqref{e:law} has the same subsequential limits as in the pinned calculation at typical sites. Write $q_i=D^{\nu_i}((R_i^{12})_+)$ with the scalar diffusion response in \cite[Section 4]{rpc}. Reconstructing the two signs as in that section gives
+\[
+ n^{-1}\sum_i|\E F_i(X_i^{12}-q_i)|\to0 .
+\]
+Indeed use row replacement for the left spin product at imposed field $x$ in experiment $i$, integrate over $H_i$, and use \eqref{e:law} with products of $F_i$ and continuous functions of $R_i^{12}$ for the other term. The typical-site subsequence argument there uses only countably many field and Fourier tests followed by continuity. All replacements back into the original model are for bounded spin observables. In particular before summing over sites all terms now belong to one common model.
+
+
+Use $F_i=R_i^{12}$ and then $F_i=(S^2(X^{12}-q))_i/2$. With \eqref{e:edge} these give $n^{-1}\E q^\top R^{12}\to b_2$ and $\E\pn{R^{12}-Sq}^2\to0$. The strict scalar comparison of \cite[Section 5]{rpc}, using \cite[Section 3]{pin} for uniform positivity at constant field, therefore forces $\nu_i\to\mu$ in probability over sites and $\E\pn{R^{12}-q}^2\to0$. This proves \eqref{e:rpc} and $\E\pn{R^{12}-SR^{12}}^2\to0$. Expanding the edge differences, iterating the contraction $S$ and using \eqref{e:edge} yields the remaining claims.
+
+\begin{thebibliography}{9}
+\bibitem{rpc} EA project. \texttt{EA\_local\_RPC.tex}.
+\bibitem{pin} EA project. \texttt{EA\_deterministic\_pin.tex}.
+\bibitem{fields} EA project. \texttt{EA\_field\_probes.tex}.
+\bibitem{joint} EA project. \texttt{EA\_joint\_field.tex}.
+\bibitem{one} EA project. \texttt{EA\_one\_pressure\_v2.tex}.
+\bibitem{probe} EA project. \texttt{EA\_conditional\_pair.tex}.
+\bibitem{edge} EA project. \texttt{EA\_bond\_paths\_v3.tex}.
+\end{thebibliography}
+\end{document}

@@ -1,0 +1,219 @@
+\documentclass[11pt]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,booktabs,microtype}
+\usepackage[a4paper,margin=1.08in]{geometry}
+\usepackage[colorlinks=true,allcolors=blue]{hyperref}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{proposition}[theorem]{Proposition}
+\newcommand{\E}{\mathbb E}
+\newcommand{\PP}{\mathbb P}
+\newcommand{\R}{\mathbb R}
+\newcommand{\Var}{\operatorname{Var}}
+\newcommand{\tr}{\operatorname{tr}}
+\newcommand{\op}{\mathrm{op}}
+\newcommand{\HS}{\mathrm{HS}}
+\newcommand{\one}{\mathbf 1}
+\newcommand{\av}[1]{\langle #1\rangle}
+\newcommand{\dd}{\,\mathrm d}
+\numberwithin{equation}{section}
+\setlength{\emergencystretch}{1em}
+
+\newcommand{\pn}[1]{\|#1\|_{2,n}}
+\newcommand{\bY}{\mathbf Y}
+\newcommand{\bA}{\mathbf A}
+\newcommand{\bU}{\mathbf U}
+\newcommand{\cO}{\mathcal O}
+\newcommand{\ind}{\mathbf 1}
+\newcommand{\Law}{\mathcal L}
+\title{Exponential concentration and conditional independence\\for magnetization predictors}
+\author{EA project research draft}
+\date{17 December 2026}
+\begin{document}
+\maketitle
+
+\begin{abstract}
+For a spin glass with partially observed site fields and bonds, we condition on every site observation and control linear probes of the optimal predictor. Both the exceptional site-label probability and the conditional error probability are exponentially small at each fixed tolerance. As a consequence the predictor values at any fixed number of uniformly sampled sites become independent in distribution even after revealing their locations and all site labels. We use the Gaussian product comparison and the finite-variance bond transfer. When the bond observations explain asymptotically all bond variance, the argument additionally uses the common-bond comparison.
+\end{abstract}
+
+\section{Statement}
+
+Use the model and assumptions of \cite[Theorem 1.1]{channel}. We recall them for clarity. For $n$ Ising spins let
+\[
+ H(\sigma)=\beta\sum_{e=\{i,j\}} W_e\sigma_i\sigma_j+
+                   \sum_i U_i\sigma_i,\qquad U_i=h+\sqrt v\,g_i ,
+\]
+where $\beta>0$, $v\ge0$ and $h^2+v>0$. The site pairs $(g_i,Y_i)$ have a fixed common law with $g_i$ standard normal. The edge pairs $(W_e,A_e)$ have centered square-integrable first coordinates. All pairs on sites and edges are independent of one another, and the labels take values in standard Borel spaces. Write $\bY=(Y_i)_i$, $\bA=(A_e)_e$, $\cO=\sigma(\bY,\bA)$ and
+\[
+ m_i=\av{\sigma_i},\qquad \widehat m_i=\E[m_i\mid\cO].
+\]
+The brackets use the Gibbs distribution proportional to $e^H$.
+
+Use symmetric zero-diagonal matrices $C,D$ with entries $C_{ij}=\E W_e^2$, $D_{ij}=\E[(\E[W_e\mid A_e])^2]$ for $e=\{i,j\}$. Assume for some symmetric entrywise nonnegative zero-diagonal $S=S_n$ and fixed $\tau\in[0,1]$,
+\begin{align*}
+&S\one\le\one,\qquad \one^\top S\one=n+o(n),\qquad \tr S^2=o(n),\\
+&\|C-S\|_{\infty\to1}+\|D-\tau S\|_{\infty\to1}=o(n),\qquad
+  \sum_e\E[W_e^2\min(1,|W_e|)]=o(n).
+\end{align*}
+Assume equality of the limiting pressure with the SK Parisi value at $(\beta,h,v)$, in the normalization of \cite[(1.3)]{channel}. For $(U,Y)$ a generic site pair, assume
+\[
+ \tau<1\quad\text{or}\quad\E\Var(U\mid Y)>0 .
+\]
+Set $B=\beta^2$. Let $a>0$ be the least point of the support of the SK Parisi measure and $F=\Phi_x(a,\cdot)$ the derivative of its scalar solution. For independent standard normals $G,N$ independent of $(U,Y)$ use the response
+\[
+ M_c(Y,G)=\E\!\left[F(U+\sqrt{Bc}\,G+\sqrt{B(a-c)}\,N)\mid Y,G\right]
+ \quad(0\le c\le a).
+\]
+Let $r_s$ be the unique solution of $r_s=\E M_{s r_s}(Y,G)^2$ in $[0,a]$ for $0\le s\le1$. The function $s\mapsto r_s$ is continuous by \cite[Section 1]{channel}. Write
+\[
+ \lambda_s(Y)=\Law_G(M_{s r_s}(Y,G)),\qquad
+ b_{s,\psi}(Y)=\int\psi\,\dd\lambda_s(Y).
+\]
+For $\psi$ continuous on $[-1,1]$, define the vector
+\[
+ R^\psi_i=\psi(\widehat m_i)-b_{\tau,\psi}(Y_i).
+\]
+All Euclidean norms with subscript $2,n$ divide by $\sqrt n$.
+
+\begin{theorem}\label{t:conditional}
+For each $\epsilon>0$ and each such $\psi$, there is a $c>0$ such that for all large $n$, outside a set of site labels $\bY$ of probability at most $e^{-cn}$,
+\begin{equation}\label{e:conditional}
+ \sup_{\|y\|_2\le\sqrt n}
+ \PP\big(|y\cdot R^\psi|>\epsilon n\mid\bY\big)
+ \le e^{-cn}.
+\end{equation}
+The probability inside the supremum averages the edge labels. The probe may be selected from all the site labels. For each sequence of contractions $P=P(\bY)$ with $n$ columns and $\tr(P^\top P)\le d_n$ for deterministic $d_n=o(n)$, the same conclusion holds for the event $\pn{P R^\psi}>\epsilon$, with a possibly different constant.
+\end{theorem}
+
+In particular for every fixed bounded measurable $l$,
+\[
+ \frac1n\sum_i l(Y_i)\psi(\widehat m_i)
+ \longrightarrow \E[l(Y)b_{\tau,\psi}(Y)]
+\]
+with exponentially small error probability at each fixed accuracy, hence almost surely under any coupling across sizes. Indeed apply \eqref{e:conditional} after rescaling the probe and use the bounded independent-variable concentration inequality for the remaining sum.
+
+\begin{corollary}\label{c:sites}
+Fix $p\ge1$. For a site tuple $i=(i_1,\dots,i_p)$ put
+\[
+ \nu_{n,i}(\bY)=\Law\big((\widehat m_{i_1},\ldots,\widehat m_{i_p})\mid\bY\big).
+\]
+Almost surely over the site labels,
+\begin{equation}\label{e:sites}
+ \frac1{n^p}\sum_{i\in[n]^p}
+ d_{\rm BL}\!\left(\nu_{n,i}(\bY),
+     \bigotimes_{j=1}^p\lambda_\tau(Y_{i_j})\right)\longrightarrow0,
+\end{equation}
+where $d_{\rm BL}$ is the bounded Lipschitz distance on $[-1,1]^p$. Thus the locations can be revealed for uniformly sampled sites. The same holds for sampling without replacement since the fraction of tuples with a repetition tends to zero.
+\end{corollary}
+
+\section{Imperfect bond observations}
+
+First take $\tau<1$ and a fixed integer $k\ge1$. Given $\cO$, draw $k$ independent arrays of inputs from their conditional law, and then draw independent Gibbs spins at these inputs. Let $\bU$ denote the resulting field tuples and define
+\[
+ X_i=\prod_{\ell=1}^k\sigma_i^\ell,\qquad
+ b_i(\bU)=\E_Z\prod_{\ell=1}^k F(U_i^\ell+Z_\ell),
+\]
+where $Z$ is centered Gaussian of covariance
+$B((a-\tau r_\tau)I+\tau r_\tau\one\one^\top)$. For $k=1$ one may adjoin a second replica throughout and ignore its spin. Conditional on $\bU,\bY$, after averaging the edge labels the arrays of bonds are independent across edges and independent of the fields. Their marginal covariance profile is $C$ and their pair cross profile is $D$. The Lindeberg condition holds for these vectors by comparison with the largest coordinate.
+
+We first obtain a uniform estimate for spin products conditional on the tuples. The reference law has Gaussian edge vectors of covariance $S_{ij}((1-\tau)I+\tau\one\one^\top)$ at edge $\{i,j\}$. Write $\E_J$ for expectation over these bonds alone. For $\|y\|_2\le \sqrt n$ set $T_y=n^{-1}y\cdot (X-b(\bU))$. The input from \cite[(3.3)]{channel} states that for each $\epsilon>0$ almost surely over the site tuples, eventually
+\[
+ \sup_{\|y\|_2\le\sqrt n}\E_J\av{\ind_{\{|T_y|>\epsilon/2\}}}
+ \le e^{-c_* n}
+\]
+for some possibly random $c_*>0$. This includes the extension to site tuples with Gaussian marginals arising from posterior sampling. It is enough here to take the tuples on successive prefixes of one infinite independent sequence.
+
+To make the exponent deterministic while keeping the supremum outside the probability, fix $L>0$ and put
+\[
+ Q_y=\av{\exp\{-n(\epsilon-|T_y|)_+\}},\qquad
+ H_{n,L}(\bU)=\sup_{\|y\|_2\le\sqrt n,\ \|y\|_\infty\le L}\E_J\log Q_y .
+\]
+Then $-n\epsilon\le H_{n,L}\le0$. By Jensen's inequality
+\[
+ H_{n,L}\le\log(e^{-n\epsilon/2}+e^{-c_* n})
+\]
+eventually almost surely. Fatou's lemma applied to $-H_{n,L}/n$ gives $\liminf_n -\E H_{n,L}/n>0$.
+
+When just tuple $i$ changes from $z$ to $z'$, the two log sums in $\log Q_y$ change by at most $2\|z-z'\|_1$ in total from the fields, and by at most $2|y_i|$ from the center. Consequently each Doob difference $\Delta_i$ of $H_{n,L}$ on exposing the tuples satisfies
+\[
+ |\Delta_i|\le2\big(\|\bU_i\|_1+\E\|\bU_i\|_1+L\big).
+\]
+The right side has a uniformly bounded exponential moment by the Gaussian marginal laws. Conditional centering and $|e^x-1-x|\le x^2 e^{|x|}/2$ give $\E[e^{\theta\Delta_i}\mid\bU_1,\ldots,\bU_{i-1}]\le e^{C_L\theta^2}$ for $|\theta|\le1$. Iterating and applying exponential Markov yields $H_{n,L}\le-c_0 n$ outside an event of probability $e^{-c_1 n}$ for positive $c_0,c_1$.
+
+At such tuples $\log Q_y$ is $O(\sqrt n)$-Lipschitz in independent Gaussian variables representing the reference bonds, uniformly over the restricted probes. This follows by differentiating both log sums and using bounded spins and $\sum_{i,j}S_{ij}\le n$. Gaussian concentration for each probe and $Q_y\le1$ give
+\[
+ \sup_{\|y\|_2\le\sqrt n,\ \|y\|_\infty\le L}
+   \E_J\av{\ind_{\{|T_y|>\epsilon\}}}
+ \le \sup_{\|y\|_2\le\sqrt n,\ \|y\|_\infty\le L}\E_J Q_y
+ \le e^{-c_2 n}.
+\]
+There is no union bound over probes. The estimates have the same constants at each probe. Removing coordinates with $|y_i|>L$ changes $T_y$ by at most $2/L$ since $\sum_i y_i^2\le n$. Taking $L\ge2/\epsilon$ and rescaling the tolerance recovers all probes.
+
+Except on an additional exponentially unlikely set, $\sum_{i,\ell}(U_i^\ell)^2\le Cn$ by the Gaussian marginals and independence across sites. This ensures the uniform fixed-field condition in \cite[Proposition 2.1]{paths}. Apply that transfer with the event $\{|T_y|>\epsilon\}$ at the fixed tuples. All constants are uniform since the site field sum on $|I|\le\alpha n$ is at most $\sqrt{kC\alpha}\,n$. We have proved, for the original posterior sampling experiment and a new $c>0$,
+\begin{equation}\label{e:products}
+ \sup_{\|y\|_2\le\sqrt n}\PP\big(|T_y|>\epsilon\mid\bU,\bY\big)
+ \le e^{-cn}
+\end{equation}
+outside a set of tuples of probability at most $e^{-cn}$. All suprema here are measurable. Continuous functions of probes admit countable dense suprema, as do the probabilities of the strict inequalities by lower semicontinuity.
+
+By Markov's inequality the conditional probability of the exceptional tuples given $\bY$ is at most $e^{-cn/2}$ outside a set of site labels of probability at most $e^{-cn/2}$. Thus \eqref{e:products} holds conditional on $\bY$ alone with a possibly smaller exponent. For $\psi(x)=x^k$ we have
+\[
+ \E[T_y\mid\cO]=n^{-1}y\cdot R^\psi
+\]
+for any probe chosen from $\bY$. Indeed the spin product has posterior mean $\widehat m_i^k$, and the covariance of $Z$ splits into a common increment and private increments. Averaging the fields independently given $Y_i$ then gives $b_{\tau,\psi}(Y_i)$. For $|T|\le2$ use
+\begin{equation}\label{e:conditional-markov}
+ \PP\big(|\E[T\mid\cO]|>2\epsilon\mid\bY\big)
+ \le 2\epsilon^{-1}\PP(|T|>\epsilon\mid\bY),
+\end{equation}
+which follows by conditional expectation of $|T|\le\epsilon+2\ind_{\{|T|>\epsilon\}}$. This proves \eqref{e:conditional} for monomials. Uniform polynomial approximation proves it for continuous tests since $\sum_i|y_i|\le n$.
+
+\section{The endpoint and the conditional site laws}
+
+Suppose $\tau=1$ and $\E\Var(U\mid Y)>0$. Independently retain each edge label with probability $u\in(0,1)$, revealing the mask as well. Write $\cO^u$ for the retained observation including $\bY$, and $\widehat m^u$ for its predictor. The new explained variance profile is $uD$, so the preceding proof applies at $u$.
+
+For any fixed $u$ we claim that the three quantities
+\begin{equation}\label{e:three}
+ \pn{\widehat m}^2,\qquad n^{-1}\widehat m\cdot\widehat m^u,\qquad
+ \pn{\widehat m^u}^2
+\end{equation}
+concentrate exponentially at $r_1,r_u,r_u$, respectively. Given the full labels and mask, draw two independent input arrays with conditional laws based on the full or the retained observations as indicated by the two factors of each product. The conditional mean of the spin overlap is the corresponding quantity in \eqref{e:three}. Averaged over labels and mask, the two inputs are independent across edges and across sites. Each marginal bond variance is $C_{ij}$. The cross covariance profile is $D$ in the first pair and $uD$ in each of the other pairs, since on erasure the second bond has conditional mean zero. Their field pairs are independent draws from the same posterior given $Y_i$, and hence
+\[
+ \E(U^1\pm U^2)^2\ge2\E\Var(U\mid Y)>0.
+\]
+All conditions of \cite[Corollary 2.1]{paths} apply to each pair, including the first one. Its root is the stated $r_s$ by the common and private Gaussian construction for $s=1$ or $u$. The spin overlap has exponentially small error probability. Applying \eqref{e:conditional-markov} with the full labels and mask in place of $\cO$ and then averaging proves the claim. By Markov's inequality the same concentration holds conditional on $\bY$ outside an exponentially unlikely set of site labels.
+
+Consequently $\pn{\widehat m-\widehat m^u}^2$ concentrates at $r_1-r_u$, which tends to zero as $u\uparrow1$. The centers $b_{u,\psi}$ converge uniformly in essential supremum to $b_{1,\psi}$. Indeed couple the same $G,N,U$ in the two responses. The Lipschitz bound on $F$ makes the conditional expected absolute change at most a constant times
+\[
+ |\sqrt{u r_u}-\sqrt{r_1}|+
+ |\sqrt{a-u r_u}-\sqrt{a-r_1}|,
+\]
+uniformly in $Y$. First take Lipschitz $\psi$, then use uniform approximation. For such a Lipschitz test and any probe in \eqref{e:conditional}, the change of the normalized probe between the two predictors is at most $\operatorname{Lip}(\psi)\pn{\widehat m-\widehat m^u}$. For a given tolerance choose a fixed $u<1$ sufficiently close to one and apply the preceding estimates together with \eqref{e:conditional} at $u$. The event for the full predictor is independent of the auxiliary mask given the labels, so averaging the mask is legitimate. This proves \eqref{e:conditional} at the endpoint, again extending by uniform approximation.
+
+For the matrix assertion, retain the right singular directions of $P$ with singular value above $\epsilon/(4(1+\|\psi\|_\infty))$. Their number is $o(n)$ and the discarded contribution to $\pn{P R^\psi}$ is at most $\epsilon/2$. A half-net of the retained unit sphere has size $\exp(o(n))$. Conditional on the labels it is enough to apply \eqref{e:conditional} to each net vector multiplied by $\sqrt n$, at tolerance $\epsilon/4$. This proves Theorem~\ref{t:conditional}.
+
+\begin{proof}[Proof of Corollary~\ref{c:sites}]
+Take a countable family of tests consisting of monomials and positive rational tolerances. By Theorem~\ref{t:conditional} and summability, almost surely in $\bY$ all the corresponding estimates hold eventually, with thresholds depending on the test and tolerance. Work at such a label sequence. For each monomial $\psi$, boundedness gives
+\[
+ \sup_{\|y\|_2\le\sqrt n}\E[|y\cdot R^\psi|/n\mid\bY]\longrightarrow0 .
+\]
+Take a second independent array of edge labels conditional on $\bY$ and use primes for the associated predictor and vectors. Taking $y=(R^\psi)'/2$ after conditioning on the second array proves
+\[
+ \E\left[\left|n^{-1}R^\psi\cdot(R^\psi)'\right|\mid\bY\right]\longrightarrow0.
+\]
+For any nonempty collection of $q$ monomials, squaring the conditional moment and averaging over all locations yields the identity
+\[
+ \frac1{n^q}\sum_{i_1,\ldots,i_q}
+ \left|\E\!\left[\prod_{j=1}^q R^{\psi_j}_{i_j}\ \middle|\ \bY\right]\right|^2
+ =
+ \E\!\left[\prod_{j=1}^q
+       \frac{R^{\psi_j}\cdot(R^{\psi_j})'}{n}\ \middle|\ \bY\right].
+\]
+The right side tends to zero by the preceding estimate on one factor and boundedness of the others. Expanding the uncentered monomials into centers and differences, followed by Cauchy--Schwarz, proves that the mean absolute discrepancy between the two laws in \eqref{e:sites} tends to zero against each polynomial. The unit bounded Lipschitz ball on the compact cube admits finite uniform nets. Approximate each net function uniformly by a polynomial, bound the maximum of finitely many absolute discrepancies by their sum and then send the net accuracy to zero. This proves \eqref{e:sites}.
+\end{proof}
+
+\begin{thebibliography}{9}
+\bibitem{channel} EA project. \emph{Predicting magnetizations with partial bond information and quantized fields}. \texttt{EA\_channel\_prediction\_v3.tex}.
+\bibitem{paths} EA project. \emph{Universal overlap tails and a functional central limit theorem for spin glasses with finite-variance bonds}. \texttt{EA\_bond\_paths\_v3.tex}.
+\end{thebibliography}
+\end{document}

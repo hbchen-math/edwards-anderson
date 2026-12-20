@@ -1,0 +1,316 @@
+\documentclass[11pt]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,microtype}
+\usepackage[margin=1.035in]{geometry}
+\usepackage[colorlinks=true,allcolors=blue]{hyperref}
+\newcommand{\E}{\mathbb E}
+\newcommand{\Pp}{\mathbb P}
+\newcommand{\R}{\mathbb R}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\Var}{\operatorname{Var}}
+\newcommand{\Cov}{\operatorname{Cov}}
+\newcommand{\one}{\mathbf 1}
+\newcommand{\dd}{\,\mathrm d}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{proposition}[theorem]{Proposition}
+\title{Boundary comparison for the Hermite coefficients of\\ ground-state spin products}
+\author{}
+\date{}
+\begin{document}
+\maketitle
+\begin{abstract}
+We compare the Gaussian Edwards--Anderson ground state in a square of side $r$ with that in any larger free square containing it. The sum of squared discrepancies of the Hermite coefficients of degree at most $k$, over all pairs in the smaller square and divided by its area, is at most $r^{-1}\log^2(2r)\exp(Ck\log(2k))$. For a perturbation of correlation $1-p$, this implies a common bulk approximation for the scaled squared site overlap, also conditionally on the original disorder, when $p\log r/(\log\log r)^2\to\infty$. The proof differentiates cumulants in the strengths of the bonds crossing the square and uses the gauge symmetry to cancel disconnected terms. We also give a proof for nearest neighbors by moving the distinguished edge in a Hermite coefficient of the maximum score.
+\end{abstract}
+
+\section{The comparison and its range}\label{sec:statements}
+Let $J=(J_e)$ consist of independent standard Gaussians on the nearest-neighbor bonds of $\Z^2$. For any finite square $\Lambda$, maximize $\sum_{e=ij\in E(\Lambda)}J_e\sigma_i\sigma_j$ over spins in $\{-1,1\}^\Lambda$, where $E(\Lambda)$ contains the internal bonds. There are almost surely no ties between distinct bond words, since their score differences are nondegenerate Gaussians. The spin products $f^\Lambda_{xy}(J)=\sigma_x\sigma_y$ are thus well defined. We use the same couplings whenever two squares intersect. Let $P_{\le k}$ be orthogonal projection onto Gaussian polynomials of degree at most $k$, including the constants, and let $\|\cdot\|_2$ denote the disorder $L^2$ norm.
+
+\begin{theorem}\label{thm:pairs}
+For a deterministic square $W\subseteq\Lambda$ of side $r\ge2$ and an integer $k\ge1$,
+\begin{equation}\label{eq:pairs}
+ \frac1{r^2}\sum_{x,y\in W}\left\|P_{\le k}(f^\Lambda_{xy}-f^W_{xy})\right\|_2^2
+ \le \frac{\log^2(2r)}r\exp(Ck\log(2k)).
+\end{equation}
+Here and below $C,c$ are positive absolute constants that may change between occurrences. In particular the bound is independent of the depth of $W$ and of the side of $\Lambda$.
+\end{theorem}
+
+Let $T_\rho$ denote Gaussian averaging, so $T_\rho f(J)=\E[f(\rho J+\sqrt{1-\rho^2}Z)\mid J]$ for an independent copy $Z$ of $J$. For $0<p\le1$ choose ground states $\sigma,\tau$ at $J$ and $(1-p)J+\sqrt{p(2-p)}Z$, respectively, in the same free square $\Lambda$. Put
+\begin{equation}\label{eq:observable}
+ Q=\frac1{r^2}\sum_{x\in W}\sigma_x\tau_x
+ \qquad\text{and}\qquad
+ V_{\Lambda,W}(p)=r^2\E[Q^2\mid J]=\frac1{r^2}\sum_{x,y\in W} f^\Lambda_{xy}T_{1-p} f^\Lambda_{xy}.
+\end{equation}
+We use the displayed Gaussian integral for the conditional expectation simultaneously for all $p$. For finite boxes it is continuous in $p>0$ by total variation continuity of the Gaussian densities.
+
+\begin{theorem}\label{thm:response}
+There are translation-covariant functions $m_{xy}(J)$, with $m_{xx}=1$ and $|m_{xy}|\le1$, such that
+\begin{equation}\label{eq:chi}
+ \chi(p):=\sum_{v\in\Z^2}\left\|T_{\sqrt{1-p}}m_{0v}\right\|_2^2 \le C p^{-2}.
+\end{equation}
+For $r\to\infty$ and $p_0=p_0(r)\in(0,1]$ satisfying
+\begin{equation}\label{eq:range}
+ \frac{p_0\log r}{(\log\log r)^2}\longrightarrow\infty ,
+\end{equation}
+we have, for every fixed $A>0$,
+\begin{equation}\label{eq:response}
+ \sup_{\Lambda,W}\E\sup_{p_0\le p\le1}|V_{\Lambda,W}(p)-\chi(p)|=o((\log r)^{-A}).
+\end{equation}
+The outer supremum is over all squares as in Theorem~\ref{thm:pairs}. The functions $m_{xy}$ are the conditional pair means in the joint law of the disorder and a state obtained by uniformly rooting a growing square.
+\end{theorem}
+
+The quantity $\E V_{\Lambda,W}(p)$ is the uncentered squared overlap multiplied by $r^2$. The term $v=0$ contributes one to $\chi(p)$. Theorem~\ref{thm:response} concerns the regime beyond macroscopic decorrelation. It leaves the half-overlap threshold open. In particular, \eqref{eq:range} requires much more noise than $p$ of order $1/r$.
+
+\section{Gaussian estimates on a convex set}\label{sec:convex}
+We include the estimates used below. Write $|\cdot|$ for the Euclidean norm in a finite-dimensional coordinate space.
+
+\begin{lemma}\label{lem:convex}
+Let $\mu$ be standard Gaussian measure conditioned on a convex set of positive measure. For any polynomial $g$,
+\begin{equation}\label{eq:bl}
+ \Var_\mu g\le \int|\nabla g|^2\dd\mu .
+\end{equation}
+If $\nu_1,\nu_2$ have densities relative to $\mu$ bounded above by $e^b$, they admit a coupling $(U_1,U_2)$ with
+\begin{equation}\label{eq:couple}
+ \E|U_1-U_2|^2\le 8b .
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+For bounded measurable functions $\phi,\psi$ such that $\phi(x)+\psi(y)\le |x-y|^2/4$ on the convex set, we claim
+\begin{equation}\label{eq:pl}
+ \left(\int e^\phi\dd\mu\right)\left(\int e^\psi\dd\mu\right)\le1.
+\end{equation}
+Indeed, writing $w$ for the density of $\mu$ and taking $f=e^\phi w$, $g=e^\psi w$, $h=w$, we have $\sqrt{f(x)g(y)}\le h((x+y)/2)$ by the Gaussian square identity. For completeness, this last pointwise bound implies $\sqrt{\int f\int g}\le\int h$ by successively integrating one coordinate at a time. On a line with nonzero integrals $a=\int f$, $b'=\int g$, take the increasing quantiles $X,Y$ of $f/a,g/b'$ on $(0,1)$. The positive densities on the interiors of their interval supports give $X'=a/f(X)$ and $Y'=b'/g(Y)$ almost everywhere. These formulas also follow by restricting to compact subintervals on which the densities are bounded above and below, as for the Gaussian densities here. For general positive densities on intervals the same formulas follow by differentiating the distribution functions at the sampled points, which have absolutely continuous laws. For the increasing map $M=(X+Y)/2$, we have $\int h\ge\int_0^1 h(M)M'\dd u$, since the pushforward of $M'\dd u$ is bounded by Lebesgue measure, first on intervals and hence on Borel sets. The arithmetic-geometric mean inequality gives $h(M)M'\ge\sqrt{ab'}$. If one integral vanishes there is nothing to prove. Integration preserves the midpoint premise and the interval property of positive sections up to the boundaries of the projected convex sets. This proves \eqref{eq:pl}.
+
+For a smooth compactly supported $g$ let $B$ bound the operator norm of its Hessian. For $2|t|B<1$, Taylor's bound and completion of the square give
+\begin{equation*}
+ t(g(x)-g(y))\le |x-y|^2/4+\frac{t^2|\nabla g(y)|^2}{1-2|t|B}.
+\end{equation*}
+Apply \eqref{eq:pl} with $\phi=tg$ and $\psi=-tg-t^2|\nabla g|^2/(1-2|t|B)$, take logarithms and compare coefficients of $t^2$. This proves \eqref{eq:bl}. Smooth cutoffs equal to one on the ball of radius $R$, vanishing outside the ball of radius $2R$ and with gradient bounded by $C/R$ give the polynomial case by Gaussian integrability.
+
+For \eqref{eq:couple}, first restrict all three laws to a large ball, normalizing each separately. The density bound then has exponent $b+o(1)$ as the radius grows. On this ball, partition into finitely many Borel cells of diameter at most $\delta$. Use as cost between cells the infimum of $|x-y|^2/4$ on their product. The finite transportation linear program has dual variables $\phi,\psi$ constant on cells with the premise of \eqref{eq:pl}. Jensen and the density bounds give $\nu_1\phi+\nu_2\psi\le 2b+o(1)$ for the normalized laws. By finite linear programming duality the optimal cost is at most this number. Sample within cells using the two conditional laws. At fixed radius the discrepancy in the cost tends uniformly to zero as $\delta\downarrow0$. Take a weak limit of couplings as the radius tends to infinity, using tightness of both marginals and lower semicontinuity of the squared distance. This gives \eqref{eq:couple}.
+\end{proof}
+
+\section{Cumulants under changes in the bonds}\label{sec:derivative}
+Let $G$ be a finite connected graph and let $B$ be any set of its edges. Use the positive strengths $t$ on $B$ and one elsewhere. Write $u_{t,e}$ for the maximizing bond products and put $z_e=J_eu_{t,e}$. Denote the law of $z$ by $\mu_t$. A vertex gauge multiplies each edge coordinate $ij$ by $s_i s_j$ for a choice of vertex signs $s$. Such transformations preserve the Gaussian law, act transitively on the spin words modulo reversal and transport each maximizing word to its image. Consequently $\mu_t$ is standard Gaussian measure conditioned on the convex cone where the all-plus word maximizes. The cone has probability $2^{1-|V(G)|}$ at every $t>0$. Also $|z_e|=|J_e|$ at every edge.
+
+Let $K_q(e_1,\ldots,e_q)$ be the order-$q$ derivative tensor at zero of
+\begin{equation}\label{eq:generator}
+ \log \E_{\mu_t} e^{h\cdot z}-|h|^2/2 .
+\end{equation}
+Thus $K_2$ is the ordinary covariance minus the identity. For the other orders $K_q$ is the ordinary joint cumulant tensor. We sum over ordered tuples with repetitions. Write $\dot K=t\partial_t K$.
+
+\begin{lemma}\label{lem:tensor}
+For $q\ge1$ and a fixed edge $e$,
+\begin{align}
+ \sum_{e_2,\ldots,e_q}|K_q(e,e_2,\ldots,e_q)|^2&\le 4((q-1)!)^2,\label{eq:slice}\\
+ \sum_{e_1,\ldots,e_q}|\dot K_q(e_1,\ldots,e_q)|^2&\le C(q!)^2 |B| .\label{eq:tensor}
+\end{align}
+The same estimates hold for ordinary cumulants.
+\end{lemma}
+\begin{proof}
+For the moment let $A_q(z)$ be the derivative tensor of order $q$ at $h=0$ of
+\begin{equation*}
+ \frac{\exp(h\cdot z)}{\E_{\mu_t}\exp(h\cdot z)} .
+\end{equation*}
+We have $A_0=1$, and each $A_q$ for $q\ge1$ has mean zero. Differentiation in $z_e$ removes one occurrence of $e$, summing over all positions with that value. Thus for a deterministic symmetric tensor $a$ of order $q$ the polynomial $g=\langle a,A_q\rangle$ and every derivative of order less than $q$ have zero mean. Its order-$q$ derivative is $q!a$. Iterating \eqref{eq:bl} on these derivatives yields
+\begin{equation}\label{eq:appell}
+ \E_{\mu_t}g^2\le (q!)^2\sum_{e_1,\ldots,e_q}|a(e_1,\ldots,e_q)|^2 .
+\end{equation}
+In particular for every square-integrable $S$ and $q\ge1$,
+\begin{equation}\label{eq:insert}
+ \left\|\E_{\mu_t}[S A_q]\right\|_{\rm HS}\le q!\sqrt{\Var_{\mu_t} S},
+\end{equation}
+by testing against unit tensors, which may first be symmetrized. Here the Hilbert--Schmidt norm is the square root of the sum over all ordered indices. The ordinary cumulant with first coordinate $e$ and $q-1$ other coordinates is $\E_{\mu_t}[z_e A_{q-1}]$ by differentiating the log moment generating function first at that coordinate. Since $\E_{\mu_t}z_e^2=1$, this proves \eqref{eq:slice}, using the triangle inequality for the subtracted identity when $q=2$.
+
+Let $S=\sum_{e\in B}(z_e^2-1)$. The change of variables $y_e=tz_e$ on $B$ and $y_e=z_e$ elsewhere fixes the cone. Its Gaussian density has logarithmic derivative $S$ with respect to $\log t$, evaluated at $z=z(y)$. Thus
+\begin{equation*}
+ t\partial_t\log \E_{\mu_t}e^{h\cdot z}
+ =\frac{\E_{\mu_t}[S e^{h\cdot z}]}{\E_{\mu_t}e^{h\cdot z}}
+ -\sum_{e\in B} h_e\partial_{h_e}\log \E_{\mu_t}e^{h\cdot z}.
+\end{equation*}
+All derivatives here and near $h=0$ are justified on any compact interval of positive $t$ by a polynomial times an integrable Gaussian bound in the $y$ variables. If $K_q^{\rm ord}$ denotes the ordinary cumulant and $m_B$ counts positions in $B$, then
+\begin{equation*}
+ \dot K_q(e_1,\ldots,e_q)
+ =\E_{\mu_t}[S A_q(e_1,\ldots,e_q)]-m_B(e_1,\ldots,e_q)K_q^{\rm ord}(e_1,\ldots,e_q).
+\end{equation*}
+Here $\Var_{\mu_t}S=2|B|$. Apply \eqref{eq:insert} to the first term. For the second use $m_B^2\le q m_B$ and \eqref{eq:slice} with the coordinate at each of the $q$ possible positions fixed in $B$. Its squared norm is bounded by $4q^2((q-1)!)^2|B|$. This proves \eqref{eq:tensor}.
+\end{proof}
+
+\section{The cancellation for one pair}\label{sec:cancellation}
+For an ordered tuple $\mathbf e=(e_1,\ldots,e_j)$ of edges, let $\alpha$ be its multiplicity vector and let $\partial\alpha$ consist of the vertices incident to an odd number of its edges, counting multiplicities. Let $H_\alpha$ be the product of the probabilists' Hermite polynomials normalized in Gaussian $L^2$, and write $\alpha!=\prod_e\alpha_e!$. The gauge character of $H_\alpha$ is $\prod_{v\in\partial\alpha}s_v$. In particular
+\begin{equation}\label{eq:Hermite}
+ \E[f^{G,t}_{xy} H_\alpha(J)]
+ =
+ \begin{cases}
+  \E_{\mu_t}H_\alpha(z),&\partial\alpha=\{x,y\},\\
+  0,&\text{otherwise},
+ \end{cases}
+ \qquad x\ne y ,
+\end{equation}
+where $f^{G,t}_{xy}$ uses the strengths in Section~\ref{sec:derivative}. If $\alpha\ne0$ and $\partial\alpha$ is empty, then $H_\alpha(z)=H_\alpha(J)$, with expectation zero.
+
+Write $M_t(\mathbf e)=\sqrt{\alpha!}\,\E_{\mu_t}H_\alpha(z)$. The Gaussian generating function and \eqref{eq:generator} give
+\begin{equation}\label{eq:partition}
+ M_t(\mathbf e)=\sum_{\pi}\prod_{D\in\pi} K_{|D|}(\mathbf e_D),
+\end{equation}
+where $\pi$ runs over partitions of the positions in the tuple and $\mathbf e_D$ is the corresponding subtuple. Join positions if their edges share an endpoint, allowing identical edges. This partitions the positions into connected components. In the case $\partial\alpha=\{x,y\}$ one component contains both $x$ and $y$, since each component has an even number of odd vertices. All the other components have empty boundary.
+
+\begin{lemma}\label{lem:connected}
+If $\partial\alpha=\{x,y\}$, only partitions connecting all components need be retained in \eqref{eq:partition}. Equivalently the graph on blocks $D\in\pi$, with two blocks adjacent if some of their edges share an endpoint, may be required to be connected.
+\end{lemma}
+\begin{proof}
+Group the partitions by the union of the components connected to the one containing $x,y$, and then by their restriction to this union. The complement can be partitioned freely. If nonempty, its entire moment is zero by the empty-boundary observation after \eqref{eq:Hermite}. These cancellations hold for all positive $t$, so the reduced identity can be differentiated.
+\end{proof}
+
+\begin{proposition}\label{prop:derivative}
+For a graph of maximum degree at most four and $j\ge1$,
+\begin{equation}\label{eq:derivative}
+ \sum_{\mathbf e:\,|\partial\alpha|=2}|t\partial_t M_t(\mathbf e)|^2
+ \le \exp(Cj\log(2j)) |B|.
+\end{equation}
+\end{proposition}
+\begin{proof}
+Differentiate the connected sum of Lemma~\ref{lem:connected}, marking one block for the differentiated factor. There are at most $j^{j+1}$ choices of a partition and a mark. Apply Cauchy--Schwarz to this sum and take absolute squares of the factors. To bound each resulting sum over tuples, retain connectivity by summing over spanning trees on the blocks, rooted at the marked block. For each tree edge specify one position in the parent and one in the child witnessing adjacency. There are at most $(2j)^{4j}$ choices for the tree and witnesses, by listing the parent of each nonroot block and the two positions. We may drop all other restrictions, including parity, after taking squares.
+
+For a leaf block of size $q$ other than the root, the witnessing edge can take at most seven values once the witnessing edge in its parent is fixed. By \eqref{eq:slice} the sum over all edges of that leaf is at most $28((q-1)!)^2$. Remove the leaf and continue up the tree. At a root of size $q$ the full sum is at most $C(q!)^2|B|$ by \eqref{eq:tensor}. The product of the factorials of the block sizes is at most $j!$. Combining the bounds proves \eqref{eq:derivative}.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:pairs}]
+Use $G=\Lambda$ and take $B$ to be the bonds crossing from $W$ to its complement in $\Lambda$, so $|B|\le4r$. Put $t_0=r^{-12}$. For each degree $j$, the same multiplicity vector occurs in $j!/\alpha!$ ordered tuples. Thus
+\begin{equation*}
+ \sum_{|\alpha|=j,\,|\partial\alpha|=2}
+ \big|t\partial_t\E_{\mu_t}H_\alpha\big|^2
+ =\frac1{j!}\sum_{\mathbf e:\,|\partial\alpha|=2}|t\partial_t M_t(\mathbf e)|^2 .
+\end{equation*}
+Every such vector determines one unordered pair. By \eqref{eq:Hermite}, \eqref{eq:derivative} and the triangle inequality in the coefficient space, integrating over $\log t$ from $\log t_0$ to zero gives
+\begin{equation*}
+ \sum_{x,y\in W}\left\|P_{\le k}(f^\Lambda_{xy}-f^{\Lambda,t_0}_{xy})\right\|_2^2
+ \le C r\log^2(2r)\exp(Ck\log(2k)).
+\end{equation*}
+
+If the optimizer in $W$ at $t_0$ differs from the free optimizer there, some interior edge $e$ has changed product. The free score deficit in $W$ of the new restriction is at most $2t_0\sum_{b\in B}|J_b|$, by inserting the free optimizer and leaving the exterior fixed. The best free scores with the two values on $e$ are $\pm J_e+c_\pm$ with $c_\pm$ independent of $J_e$. Their absolute difference is $2|J_e-(c_--c_+)/2|$. Condition on all coordinates except $J_e$ and use the bounded Gaussian density. A union bound over at most $2r^2$ interior edges yields probability at most $C r^3 t_0$ for any such change. The additional squared error in \eqref{eq:pairs} is therefore at most $4r^2\cdot Cr^3t_0$ before applying the squared triangle inequality. This proves the theorem.
+\end{proof}
+
+\section{The conditional second moment}\label{sec:second}
+We first define the functions in Theorem~\ref{thm:response}. In a sequence of free squares with sides tending to infinity, center at a uniform vertex, translating the disorder on the whole lattice and the maximizing spins together. Take a fair global sign and extend spins outside the square by independent fair signs. Subsequences have weak local limits by tightness. Each limit is stationary, has iid disorder, and is supported on states stable under every finite change of spins. The last assertion follows by passing each of the countably many finite score inequalities to the limit, since a fixed set and all its neighbors eventually lie in the square with probability tending to one. Take $m_{xy}$ to be the conditional expectation given the entire disorder of the product of the two limiting spins. Stationarity gives translation covariance, and finite vertex gauges give the pair character. For the pair character one first applies the gauge on the event that its finite support and the two sites are inside the square, then takes the limit and disintegrates. All these identities require only countably many choices.
+
+For every such limit, \eqref{eq:pairs} gives
+\begin{equation}\label{eq:canonical}
+ \frac1{r^2}\sum_{x,y\in W}\|P_{\le k}(m_{xy}-f^W_{xy})\|_2^2
+ \le \frac{\log^2(2r)}{r}\exp(Ck\log(2k)).
+\end{equation}
+Indeed, with $W$ fixed, restrict to roots for which $W$ is inside the translated square. This event has probability tending to one. Average the coefficients over the allowed roots and apply Jensen. Each coefficient converges to that of $m_{xy}$ by the joint weak convergence and uniform integrability of a fixed Hermite polynomial under the Gaussian marginal. Fatou's lemma over the countable set of indices gives \eqref{eq:canonical}. Two candidates for $m_{xy}$ must agree. For a fixed displacement $v$, use \eqref{eq:canonical} for both candidates and retain only the pairs $x,x+v$ in $W$. Their number is asymptotic to $r^2$ and the norms of their projected differences are identical by translation covariance. Send $r$ to infinity at fixed $k$, then $k$ to infinity. This argument needs no assertion about the number of states at fixed disorder.
+
+The Gaussian averaging operator acts on $H_\alpha$ by multiplication by $\rho^{|\alpha|}$, from the generating function of the Hermite polynomials. Every index of a pair product joins the two sites by an odd-edge path by \eqref{eq:Hermite}. In particular the contribution to \eqref{eq:chi} at $v$ is bounded by $(1-p)^{|v|_1}$, proving its convergence and the bound there. The same degree restriction holds for all finite-volume pair products.
+
+For $0\le \rho_0<1$ we claim
+\begin{equation}\label{eq:maximal}
+ \left\|\sup_{0\le\rho\le\rho_0}|T_\rho g|\right\|_2\le 2\|T_{\rho_0}g\|_2 .
+\end{equation}
+It suffices to take the supremum on any countable dense set including the endpoints for the continuous functions used below. To verify the estimate, put $h=T_{\rho_0}g$ and take stationary Gaussian vectors $X_t$ with independent coordinates across edges and correlation $e^{-|t-s|}$ on each edge. On a finite grid of times containing zero, the conditional expectation of $h(X_0)$ given the values at and after $t$ is $T_{e^{-t}}h(X_t)$ by the Gaussian Markov property. These conditional expectations form a reverse martingale. Conditioning again on $X_0$ gives $T_{e^{-2t}}h(X_0)$. Conditional Jensen and the $L^2$ martingale maximal inequality give \eqref{eq:maximal} on finite grids. The endpoint $\rho=0$ follows by $L^2$ convergence as $t\to\infty$, and increasing grids give the claim.
+
+\begin{proof}[Proof of Theorem~\ref{thm:response}]
+Put $\rho_0=1-p_0$, fix $k\ge1$, and write $l=\lfloor r^{1/4}\rfloor$, assuming $l>2k$. In the estimates below the $L^1$ error of a random function of $p$ is the expectation of its absolute supremum over $p_0\le p\le1$.
+
+\smallskip
+\noindent\emph{Step 1. Restriction to shorter distances and lower degrees.}
+The total error in \eqref{eq:observable} from dropping degrees above $k$ in the second factor is at most
+\begin{equation}\label{eq:tail}
+ \frac2{r^2}\sum_{x,y\in W}\exp(-p_0\max(k,|x-y|_1))
+ \le C p_0^{-2}e^{-p_0 k/2}
+\end{equation}
+by \eqref{eq:maximal} and the degree restriction. The same bound applies to the tail of \eqref{eq:chi}, using its coefficient expansion. Thus only pairs at distance at most $k$ need be retained.
+
+Tile $W$ by disjoint $l$-squares, with a remainder of area at most $2rl$. The fraction of sites in the remainder or within distance $k$ of a tile boundary is at most $C(l/r+k/l)$. Discard all pairs not lying in one tile. The additional error is at most $C k^2(l/r+k/l)$ by \eqref{eq:maximal}, as there are at most $Ck^2$ retained partners per site. For each tile $D$, replace the projected second factor $P_{\le k}f^\Lambda_{xy}$ by $P_{\le k}f^D_{xy}$ for $x,y\in D$. The total error is at most
+\begin{equation}\label{eq:replacement}
+ C k \left(\frac{\log^2(2l)}l\exp(C k\log(2k))\right)^{1/2}
+\end{equation}
+by \eqref{eq:maximal}, Cauchy--Schwarz over the retained pairs and Theorem~\ref{thm:pairs}. The resulting expression is
+\begin{equation}\label{eq:tiles}
+ U(p)=\frac1{r^2}\sum_D\sum_{x,y\in D} f^\Lambda_{xy}\, T_{1-p}P_{\le k}f^D_{xy}.
+\end{equation}
+
+\smallskip
+\noindent\emph{Step 2. Concentration of the expression in tiles.}
+Let $P_j$ project onto total degree $j$. For $f=f^D_{xy}$ let $h=P_j f$. By the pair character, $f^\Lambda_{xy}(J)h(J)=h(z)$ with $z$ the disorder gauged by the optimizer in $\Lambda$. Moreover $|\nabla h|^2$ is invariant under vertex gauges, since a gauge is an orthogonal diagonal map multiplying $h$ by a sign. Thus
+\begin{equation*}
+ \E_{\mu_1}|\nabla h|^2=\E|\nabla h(J)|^2=j\|h\|_2^2\le j.
+\end{equation*}
+The derivative identity follows by differentiating the normalized Hermite basis. Write $U(p)=\sum_{j=0}^k (1-p)^j U_j$. Gradients on different tiles have disjoint supports. Each tile contributes at most $C l^2 k^2$ nonzero terms at a given degree, each with gradient of $L^2$ norm at most $\sqrt k$. Hence \eqref{eq:bl} and the triangle inequality on each tile give
+\begin{equation*}
+ \Var U_j\le \frac C{r^4}\frac{r^2}{l^2}(l^2 k^2)^2 k
+ = C\frac{l^2 k^5}{r^2}.
+\end{equation*}
+It follows that $\E\sup_{p_0\le p\le1}|U(p)-\E U(p)|\le C l k^{7/2}/r$.
+
+\smallskip
+\noindent\emph{Step 3. The mean.}
+In the expectation of \eqref{eq:tiles}, orthogonality allows projection of the first factor onto degrees at most $k$. We may replace both projected factors by $P_{\le k}m_{xy}$ with error at most a constant times \eqref{eq:replacement}, by \eqref{eq:canonical}, Theorem~\ref{thm:pairs} and contraction in $L^2$. For each retained pair the resulting mean is $\|T_{\sqrt{1-p}}P_{\le k}m_{xy}\|_2^2$. By translation covariance, including all displacements of length at most $k$ at every starting site restores the degree-truncated sum in \eqref{eq:chi}, at cost at most $Ck^2(l/r+k/l)$. Add the tail bound \eqref{eq:tail}.
+
+Take $k=\lfloor c\log r/\log\log r\rfloor$ with a sufficiently small absolute $c>0$. All terms except the tail are bounded by a negative power of $r$. Under \eqref{eq:range}, $p_0 k/\log\log r\to\infty$ and $p_0^{-1}\le\log r$ eventually. Thus the tail is $o((\log r)^{-A})$ for every fixed $A>0$. This proves \eqref{eq:response}.
+\end{proof}
+
+\section{A second argument for a bond}\label{sec:bond}
+For nearest neighbors the score gradient allows a direct comparison of the positions occupied by a Hermite index. We give an estimate on the part of the spectrum with few occupied bonds even when the degree is larger. Denote by $P_{k,h}$ projection onto indices of total degree at most $k$ with at most $h$ distinct occupied coordinates.
+
+\begin{theorem}\label{thm:bond}
+For squares $\Lambda,\Lambda'$ containing the same side-$r$ square $W$ and $1\le h\le k$,
+\begin{equation}\label{eq:bond}
+ \frac1{r^2}\sum_{e\in E(W)}
+  \|P_{k,h}(f_e^\Lambda-f_e^{\Lambda'})\|_2^2
+ \le C k^2\log(2h)\exp\left(-\frac{c\log r}{h}\right),
+\end{equation}
+where $f_e^\Lambda=f^\Lambda_{xy}$ for $e=xy$. The two ambient squares need not be nested.
+\end{theorem}
+
+For an edge $e$, let $x(e)$ be its lexicographically smaller endpoint. Use the distance $d(e,f)=|x(e)-x(f)|_\infty$ and put $B_l(e)=\{f:d(e,f)\le l\}$. The following estimate controls all the coefficients avoiding an annulus about $e$.
+
+\begin{lemma}\label{lem:annulus}
+For integers $4\le l\le R/16$, $R\le r/16$, let $P^e$ retain indices of degree at most $k$ with support contained in $B_l(e)\cup B_R(e)^c$. Let $W'$ consist of edges with smaller endpoint at distance at least $2R$ from the complement of $W$. Then
+\begin{equation}\label{eq:annulus}
+ \frac1{r^2}\sum_{e\in W'}\|P^e(f_e^\Lambda-f_e^{\Lambda'})\|_2^2\le C k l^2/R .
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+Cover the smaller endpoints in $W'$ by cores of at most $C r^2/R^2$ side-$R$ squares $D\subset W$, the core being the middle half of each square. For instance take translates on a grid of step $\lfloor R/4\rfloor$ and keep those contained in $W$. Assign each edge to one such square. For an assigned edge $B_l(e)\subset E(D)\subset B_R(e)$.
+
+Condition on all raw bonds outside $E(D)$. Under either maximizing rule the conditional law $\nu$ of $z_f=J_f f_f^\Lambda$ on $E(D)$, or its counterpart for $\Lambda'$, has density bounded by $2^{R^2-1}$ relative to product Gaussian. Indeed each outcome is obtained by one of at most this many vertex gauges of the input. It is supported on the convex event that all-plus is optimal among flips strictly inside $D$. This event has Gaussian probability $2^{-(R-2)^2}$ because the optimizer with the rim fixed to plus is uniform on interior spins by the interior gauges. Relative to the Gaussian conditioned on this common event, both densities are therefore bounded by $\exp(CR)$. By \eqref{eq:couple} there exists a coupling $(U,V)$ of the two conditional gauged fields with $\E|U-V|^2\le CR$. In the rest of this proof expectations for this coupling are at the fixed exterior. We will use only a deterministic bound on a sum of conditional quantities, so no measurable choice of the coupling is required.
+
+For each assigned $e$, project the difference of the two products, as functions of the internal Gaussian variables, onto polynomials of degree at most $k$ supported on $B_l(e)$. Nonzero coefficients have the pair character under all interior gauges. Every endpoint of $B_l(e)$ lies strictly inside $D$, so each such polynomial has the same character under all vertex gauges after retaining only coefficients with that character. Let $h_e$ be the normalized projection or zero when it vanishes. Its pairing with the difference is its projected norm, and equals $\E[h_e(U)-h_e(V)]$. For $0\le j\le k$, the squared Hilbert--Schmidt norm of $\nabla^j h_e$ is gauge invariant. Its mean at either endpoint is thus the Gaussian mean, bounded by $k^j$ by differentiation of the normalized Hermite polynomials.
+
+Put $d_e=|(U-V)_{B_l(e)}|$. On $d_e\le k^{-1/2}$, Taylor expansion at $U$ and Cauchy--Schwarz bound the expectation of the absolute difference on this event by
+\begin{equation*}
+ \sum_{j=1}^k \frac{k^{j/2}k^{-(j-1)/2}}{j!}(\E d_e^2)^{1/2}
+ \le C(k\E d_e^2)^{1/2}.
+\end{equation*}
+On its complement the same bound follows from the two endpoint second moments and Markov's inequality. Squaring and summing over assigned edges uses $\sum_e d_e^2\le C l^2|U-V|^2$, giving $C k l^2 R$ per square. Integrate the squares of the projected norms over the raw exterior. The resulting projection allows every dependence on that exterior and hence contains the prescribed $P^e$. Summing over the covering proves \eqref{eq:annulus}.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:bond}]
+Let $F_\Lambda$ be the maximum score and put $F=F_\Lambda-F_{\Lambda'}$ on the union of the two edge sets. Each score is a maximum of finitely many linear functions and is differentiable almost everywhere. For $e\in E(W)$,
+\begin{equation}\label{eq:move}
+ \E[(f_e^\Lambda-f_e^{\Lambda'}) H_\alpha(J)]
+ =\E[(\partial_e F)H_\alpha(J)]
+ =\sqrt{\alpha_e+1}\,\E[F H_{\alpha+\one_e}(J)] .
+\end{equation}
+This is one-dimensional integration by parts for Lipschitz functions. In particular every positive coordinate of $\beta=\alpha+\one_e$ in $W$ can take the role of the differentiated edge.
+
+Take $j_0=\lceil\log_2(h+2)\rceil$ and $R_0=1$. For a parameter $A\ge16$ choose integers
+\begin{equation*}
+ l_i=8R_{i-1}\qquad\text{and}\qquad R_i=\lceil A l_i^2\rceil,\qquad 1\le i\le j_0 .
+\end{equation*}
+For now assume $R_{j_0}\le r/16$. Discard distinguished edges $e$ within $4R_{j_0}$ of the complement of $W$, at cost at most $C R_{j_0}/r$ in \eqref{eq:bond} by Parseval. For any remaining $e$ and any $\beta$ arising in \eqref{eq:move} for $P_{k,h}$, there is a positive coordinate $f$ of $\beta$ within $2R_{j_0}$ of $e$ for which some annulus $B_{R_i}(f)\setminus B_{l_i}(f)$ contains no positive coordinate.
+
+Indeed, in the absence of such an annulus start at $e$ and at stage $i=j_0,j_0-1,\ldots,1$ replace each retained coordinate by itself and a positive coordinate in that annulus. All descendants are at distance at most $\sum_i R_i<2R_{j_0}$ from $e$. Two descendants first separated at step $i$ stay distinct, since their separation at that step exceeds $8R_{i-1}$ and each moves by at most $\sum_{a<i}R_a<2R_{i-1}$ subsequently. There would be $2^{j_0}\ge h+2$ positive coordinates, whereas $\beta$ has at most $h+1$.
+
+For a fixed $\beta$, the contribution of all retained distinguished edges to the numerator in \eqref{eq:bond} is at most $(k+1)|\E[F H_\beta]|^2$. By \eqref{eq:move} at the edge $f$ just found, this is bounded by $k+1$ times the squared coefficient of $f_f^\Lambda-f_f^{\Lambda'}$ at $\beta-\one_f$. That index is retained by the projection in Lemma~\ref{lem:annulus} at scale $i$, and $f$ lies at distance at least $2R_i$ from the complement of $W$. Distinct $\beta$ assigned to the same $f,i$ give distinct indices. Summing \eqref{eq:annulus} over $i$ gives an upper bound
+\begin{equation*}
+ C R_{j_0}/r+C k^2 j_0/A .
+\end{equation*}
+Now $R_i\le 128 A R_{i-1}^2$, so $\log R_{j_0}\le 2^{j_0}\log(128 A)\le 6h\log(128 A)$. If $\log r/h$ is sufficiently large, take $A=\exp(c\log r/h)$ with $c>0$ small enough that $R_{j_0}\le\sqrt r\le r/16$. In the complementary range the right side of \eqref{eq:bond} with enlarged $C$ dominates the trivial bound from Parseval. This proves the assertion.
+\end{proof}
+
+\end{document}

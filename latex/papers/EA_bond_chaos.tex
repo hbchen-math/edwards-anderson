@@ -1,0 +1,448 @@
+\documentclass[11pt]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,booktabs,microtype}
+\usepackage[a4paper,margin=1.08in]{geometry}
+\usepackage[colorlinks=true,allcolors=blue]{hyperref}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{proposition}[theorem]{Proposition}
+\newcommand{\E}{\mathbb E}
+\newcommand{\PP}{\mathbb P}
+\newcommand{\R}{\mathbb R}
+\newcommand{\Var}{\operatorname{Var}}
+\newcommand{\tr}{\operatorname{tr}}
+\newcommand{\op}{\mathrm{op}}
+\newcommand{\HS}{\mathrm{HS}}
+\newcommand{\one}{\mathbf 1}
+\newcommand{\av}[1]{\langle #1\rangle}
+\newcommand{\dd}{\,\mathrm d}
+\numberwithin{equation}{section}
+\setlength{\emergencystretch}{1em}
+\title{Bond chaos and superconcentration on graphs of growing degree}
+\author{Research draft}
+\date{17 December 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+We study the zero-field Gaussian Ising spin glass on a finite simple graph of average degree $D$ and maximum degree at most $2D$. For an explicit $R=(\log D)^{1-o(1)}$, uniformly over temperatures including the ground state, the variance of the total free energy divided by the number of sites is $O(1/R)$ in the normalization with bond variance $1/D$. Under a Gaussian perturbation of correlation deficit $p$, the second moment of the bond overlap is at most $C\exp(-cpR)$. We prove a prediction estimate for the perturbed bond vector against arbitrary low-dimensional subspaces chosen from the original disorder. The first part of the argument controls the low Hermite degrees of the energy by weighting two marked edges of an excursion in an even subgraph. A metric obtained from these weights identifies an effective segment of a cycle. The second uses convexity to compare the covariance of the gradient under Gaussian smoothing with the smoothed Hessian.
+\end{abstract}
+
+\section{Results}
+
+Let $G=(V,E)$ be a finite simple graph with $n$ vertices, $m>0$ edges and average degree $D=2m/n$. Use independent standard Gaussian couplings $J_e$, no field and no pinned spins. Write $\sigma_e=\sigma_x\sigma_y$ for $e=xy$. We use the convex energy convention
+\[
+ H_J(\sigma)=D^{-1/2}\sum_{e\in E}J_e\sigma_e,\qquad
+ F_\beta(J)=\frac1\beta\log\bigg(2^{-n}\sum_{\sigma\in\{-1,1\}^V}
+                     e^{\beta H_J(\sigma)}\bigg).
+\]
+Use its continuous extensions $F_0=0$ and $F_\infty=\max_\sigma H_J(\sigma)$. Given $J,J'= (1-p)J+\sqrt{p(2-p)}Z$ for an independent copy $Z$ and $0<p\le1$, take conditionally independent spins $\sigma,\tau$ with laws proportional to $e^{\beta_1 H_J}$ and $e^{\beta_2 H_{J'}}$, respectively. At infinity take a uniform maximizer. The maximizing bond products are almost surely unique, by the finiteness of the set of distinct bond words. Define
+\[
+ Q_E=m^{-1}\sum_{e\in E}\sigma_e\tau_e,\qquad
+ \ell_1(D)=\log(e+D),\qquad\ell_2(D)=\log(e+\ell_1(D)).
+\]
+
+Our scale is
+\begin{equation}\label{e:longscale}
+ R=\ell_1(D)\exp\{-2\sqrt{\ell_2(D)}\}=(\log D)^{1-o(1)}\qquad(D\to\infty).
+\end{equation}
+
+\begin{theorem}\label{t:main}
+There are universal constants $C,c>0$ such that on every finite simple graph satisfying
+\[
+ D\ge2,\qquad \max_i\deg(i)\le2D,
+\]
+we have
+\begin{align}
+ \sup_{0\le\beta\le\infty}n^{-1}\Var F_\beta &\le C/R,\label{eq:v}\\
+ \sup_{0\le\beta_1,\beta_2\le\infty} \E Q_E^2
+   &\le C\exp(-cpR).\label{eq:abs}
+\end{align}
+In particular $\E |Q_E|\le C\exp(-cpR)$ after adjusting constants. At equal temperatures $\E Q_E\ge0$.
+\end{theorem}
+
+Here and below the outer expectation includes thermal sampling where appropriate. The pressure fluctuation statement for $\log Z$ at finite inverse temperature follows by multiplication of the variance by $\beta^2$.
+
+The estimate extends to predictions chosen before seeing the innovation. Write $Y=(\tau_e)_{e\in E}/\sqrt m$, and let
+\[
+ M_\beta(J)=\E[YY^\top\mid J]
+\]
+when the second sample has inverse temperature $\beta$. Thus this conditional second moment includes both the fresh Gaussian array and the Gibbs draw. It has trace one. Write $\|\cdot\|_{\HS}$ for Hilbert--Schmidt norm.
+
+\begin{theorem}\label{t:prediction}
+Under the same graph assumptions,
+\begin{equation}\label{e:forecast}
+ \sup_{0\le\beta\le\infty}\E\|M_\beta(J)\|_{\HS}^2\le C e^{-cpR}.
+\end{equation}
+For any random orthogonal projection $P$ of rank at most $r$, chosen from $J$ and auxiliary randomness conditionally independent of $Y$ given $J$,
+\[
+ \E\|P Y\|^2\le C\sqrt r\,e^{-cpR},
+\]
+with possibly different absolute constants.
+\end{theorem}
+
+Indeed, conditionally on $J,P$ the expected projected mass is $\tr(PM_\beta(J))\le\sqrt r\|M_\beta(J)\|_{\HS}$. Thus the expected fraction of the squared norm captured by a predicted subspace tends to zero even at rank $\exp(c' pR)$, when $pR\to\infty$ and $c'$ is small enough. The one-dimensional choice spanned by $(\sigma_e)_e$ gives \eqref{eq:abs}.
+
+\paragraph{Relation to earlier results.}
+Chatterjee \cite[Theorems 1.6 and 1.8]{ch} obtained positive lower bounds on the mean bond overlap at positive correlation and on free energy variance for bounded degree, with constants depending on the degree and temperature. The site-overlap estimates on lattices in \cite{site} exploit a path forced by two specified endpoints. A single bond has adjacent endpoints, so the length bound by itself gives no small factor here. For the complete graph the identity $Q_E=(nR_{12}^2-1)/(n-1)$ relates bond overlap to the site average $R_{12}=n^{-1}\sum_i\sigma_i\tau_i$. Disorder chaos, superconcentration and near-maximizers in mean-field models have a substantial literature, including \cite{ch,eld,chl}. We make no sharpness claim for the complete graph.
+
+An earlier project paper \cite[section on the bond overlap at all temperatures]{previous} gives stronger estimates on free lattice boxes $[L]^d$. For example, at equal temperatures it gives $\|Q_E\|_q\le Cq/(1+dp)$ for even $q\ge2$ and variance at most $Cn\log(1+d)/d$ for the ground score with bond variance $1/(2d)$. The change to $1/D$ there amounts to a bounded rescaling since $D=2d(1-1/L)$. That proof exploits the coordinate directions of the box. The results here use no lattice structure. Section~\ref{sec:degreemoment} extends the degree comparison to a moment condition and gives estimates for more general degree tails. They give no bound on the scale of site chaos in fixed dimension.
+
+\begin{corollary}\label{c:valley}
+Consider graphs as in Theorem~\ref{t:main} with $D\to\infty$. Let $0<\eta\le1/2$ and $\eta R\to\infty$. With probability tending to one there are at least $\lfloor e^{c\eta R}\rfloor$ configurations for the same $J$, each within $C n\eta$ of the ground energy, all of whose pairwise absolute bond overlaps are at most $e^{-c\eta R}$.
+\end{corollary}
+\begin{proof}
+As in the free-box construction of \cite{previous}, use independent innovations to form $J^i=\sqrt{1-\eta}\,J+\sqrt\eta\,Z^i$. Any two resulting disorders have correlation $1-\eta$. Apply \eqref{eq:abs}, Markov's inequality and a union bound to the maximizing configurations $\sigma^i$, taking the constant $c$ in the corollary sufficiently small.
+
+For the score comparison write $J=\sqrt{1-\eta}\,J^i+\sqrt\eta\,\widetilde Z^i$, where for each $i$ the standard Gaussian residual is independent of $J^i$. In particular
+\[
+ H_J(\sigma^i)=\sqrt{1-\eta}\,F_\infty(J^i)+\sqrt\eta\,H_{\widetilde Z^i}(\sigma^i).
+\]
+The residual score is conditionally centered Gaussian of variance $n/2$. Both maxima $F_\infty(J),F_\infty(J^i)$ are $\sqrt{n/2}$-Lipschitz with the same mean at most $Cn$ by a Gaussian maximum bound. Gaussian concentration and the residual tail thus give $F_\infty(J)-H_J(\sigma^i)\le C n\eta$ except with probability at most $C e^{-c_0 n\eta^2}$ per trial. This estimate survives a union bound since $n>D$ and $n\eta^2/(\eta R)\to\infty$.
+\end{proof}
+
+\section{A bound for matrix polynomials}\label{sec:poly}
+Let $h\ge2$ be an integer and let $B$ be a rectangular matrix of homogeneous square-free polynomials of degree $l$ in independent standard normals $g_a$. Write
+\[
+ B_{ij}=\sum_{|M|=l} b_{ij,M}\prod_{a\in M}g_a,\qquad
+ T_{ij;a_1,\ldots,a_l}=
+ \begin{cases}
+ b_{ij,\{a_1,\ldots,a_l\}}/\sqrt{l!}&\text{if all distinct},\\
+ 0 &\text{otherwise}.
+ \end{cases}
+\]
+Put $b=\E\|B\|_{\HS}^2=\|T\|_{\HS}^2$. A representation of $T$ has row index $i$ together with any subset of the $l$ other indices, and column index $j$ together with the remaining indices.
+
+\begin{lemma}\label{l:poly}
+Suppose in each representation, possibly using different assignments, every row and column bears at most $s_0$ labels. Each nonzero entry is assigned to one common label of its row and column, and for each label the sum of squares of entries assigned to it is at most $u$. Then
+\[
+ \E\tr((BB^\top)^h)\le [e(2h-1)]^{lh}(s_0^2u)^{h-1} b.
+\]
+\end{lemma}
+\begin{proof}
+Each representation has operator norm at most $s_0\sqrt u$. Indeed for each label test its assigned matrix, of Hilbert--Schmidt norm at most $\sqrt u$, against two unit vectors restricted to the rows and columns bearing the label. Sum the bounds by Cauchy--Schwarz. Thus the $2h$-th Schatten power of every representation is at most $(s_0^2u)^{h-1}b$.
+
+For clarity, if $X=\sum_a g_a A_a$ with deterministic symmetric matrices $A_a$, Gaussian integration by parts gives
+\[
+ \E\tr X^{2h}=
+ \sum_a\sum_{j=0}^{2h-2}\E\tr(A_a X^j A_a X^{2h-2-j})
+ \le(2h-1)\E\tr\Big[\Big(\sum_a A_a^2\Big)|X|^{2h-2}\Big].
+\]
+In the eigenbasis of $X$, the summands have factors
+$|(A_a)_{uv}|^2\lambda_u^j\lambda_v^{2h-2-j}$.
+Use weighted arithmetic-geometric mean on their absolute values and symmetry in $u,v$. Trace and scalar H\"older inequalities give
+\[
+ \E\tr X^{2h}\le(2h-1)^h\tr\Big(\sum_a A_a^2\Big)^h.
+\]
+Applying this to the symmetric dilations with off-diagonal blocks $A_a,A_a^\top$ gives for rectangular matrices the same factor times the average of the $2h$-th Schatten powers of their horizontal and vertical concatenations.
+
+Contract the $l$ indices of $T$ against $l$ independent Gaussian arrays. Conditional application of the rectangular bound one array at a time costs at most $(2h-1)^{lh}$ times the largest $2h$-th Schatten power of a representation. For $l>0$, given the normalized sum $g$ of the arrays, the conditional mean of this contraction is $(\sqrt{l!}/l^{l/2})B(g)$ by independence across distinct coordinates. Conditional Jensen therefore costs at most a further $e^{lh}$. For $l=0$ the result follows directly.
+\end{proof}
+
+\section{Smoothed energy and repeated indices}
+
+Write $F=F_\beta$ at any one temperature and expand in the orthonormal Gaussian Hermite basis
+\[
+ F=\sum_\alpha c_\alpha\mathcal H_\alpha,\qquad
+ \sum_\alpha |\alpha| c_\alpha^2=\E\|\nabla F\|^2\le m/D=n/2 .
+\]
+The usual Gaussian derivative identity follows here by integrating by parts against Hermite polynomials and Parseval. The coordinate derivatives are bounded by $1/\sqrt D$ also at zero temperature almost everywhere. Under sign changes of the bonds at one vertex the energy is invariant. Thus each contributing index has even incidence at each vertex, counting multiplicity. In particular there are no degree-one terms. For $0<s<1$ write $T_s F(J)=\E_Z F(sJ+\sqrt{1-s^2}Z)$. This convex smooth function has coefficients $s^{|\alpha|}c_\alpha$ by the Gaussian generating function.
+
+Fix an integer $K\ge3$, put $s=e^{-1/K}$ and $A=\nabla^2T_s F$. The positive semidefinite matrix $A$ satisfies
+\begin{equation}\label{e:trace}
+ \E\tr A\le Cn,\qquad
+ \E\tr A^2=\sum_\alpha |\alpha|(|\alpha|-1)s^{2|\alpha|}c_\alpha^2\le CKn .
+\end{equation}
+Indeed Gaussian integration by parts gives $\E\tr A=s^2\E J\cdot\nabla F$. Under the Gibbs law $J\cdot\nabla F$ is the thermal mean energy, bounded by the maximum. Each fixed configuration has energy variance $n/2$, so the expected maximum is at most $Cn$.
+
+Call an index repeated if some $\alpha_e\ge2$. We have
+\begin{equation}\label{e:rep}
+ \sum_{\alpha\ \mathrm{repeated},\,|\alpha|\le K}
+ |\alpha|c_\alpha^2\le CK n/\sqrt D .
+\end{equation}
+To prove this let $g=\sqrt D\,\partial_e F$, a nondecreasing function of $J_e$ bounded by one in modulus at fixed other coordinates. For a standard Gaussian $X$ and any such scalar function,
+\[
+ \Var(g(X))\le C\,\E Xg(X).
+\]
+Use independent copies to bound the variance by $\E|g(X)-g(X')|$, equal to $2\int\Phi(t)(1-\Phi(t))\dd g(t)$. Bound the product by $C\phi(t)$, where $\phi,\Phi$ are the normal density and distribution function, and integrate by parts. The conditional variance of $\partial_e F$ summed in expectation over $e$ therefore satisfies
+\[
+ \sum_e\sum_{\alpha:\alpha_e\ge2}\alpha_e c_\alpha^2
+ \le C D^{-1/2}\E J\cdot\nabla F\le Cn/\sqrt D .
+\]
+Multiplying by $K$ suffices for \eqref{e:rep}.
+
+
+\section{Weighted excursions of even edge sets}
+
+We first prove an intermediate estimate with $R_0=\sqrt{\ell_1(D)/\ell_2(D)}$. Section~\ref{sec:metric} strengthens it to the scale $R$ of the theorem by changing the choice of the excursion.
+\begin{proposition}\label{p:low}
+Under the degree hypothesis of Theorem~\ref{t:main}, there exist universal $c,c'>0$ such that for $K=\lfloor cR_0\rfloor$,
+\[
+ \sum_{1\le|\alpha|\le K}|\alpha|c_\alpha^2\le Cn e^{-c'K}.
+\]
+\end{proposition}
+\begin{proof}
+We may take $K$ sufficiently large since bounded $K$ is covered by the Dirichlet bound. By \eqref{e:rep} and the absence of nonempty square-free even sets of size below three, only square-free sets of each size $3\le k\le K$ need to be considered. Their nontrivial components have even vertex degrees. Put $W_{ii}=1$ and for distinct vertices put
+\[
+ W_{iv}=\sum_{|S|=k} c_S^2
+ \one_{\{i,v\text{ belong to the same nontrivial component of }S\}}.
+\]
+The sum runs over square-free even edge sets of size $k$ before any sets are discarded. Since $\sum_{S\ni e}c_S^2\le \E|\partial_e F|^2\le1/D$, we have $W_{iv}\le2$ and $\sum_v W_{iv}\le1+2K$. Discard all sets containing an edge $iv$ with $W_{iv}>D^{-1/2}$. There are at most $C nK\sqrt D$ such edges, so the cost in squared coefficient mass is at most $C nK/\sqrt D$.
+
+For each remaining contributing set $S$ choose deterministically a root $i$ in a nontrivial component and follow an Euler tour in this component from $i$. Let $e$ be the first edge. Write $v_j$ for the vertex after $j$ steps and put
+\[
+ w_j=\max\{D^{-1/2},W_{iv_j}\},\qquad \lambda=D^{1/(3K)}.
+\]
+We have $w_1=D^{-1/2}$, and by the return to $i$ the value is one. Thus there is a first step $j\ge2$ for which $w_j>\lambda \max_{1\le a<j}w_a$, since otherwise the running maximum could increase by at most $\lambda^K=D^{1/3}$. Let $f$ be the edge in that step. In particular $e\ne f$.
+
+For each root $i$ define a diagonal matrix on edges by
+\[
+ L_i(xy)^2=\max\{W_{ix},W_{iy}\},\qquad L_i(xy)\ge0,
+ \qquad A_i=L_i A L_i .
+\]
+For the chosen excursion $L_i(e)=1$ and $L_i(f)^2=w_j>D^{-1/2}$. Also $\sum_i L_i(g)^2\le C K$ and $\max_i L_i(g)^2\le2$ for every edge $g$. Therefore \eqref{e:trace} gives
+\begin{equation}\label{e:weighted}
+ \sum_i\E\tr A_i\le CKn,\qquad
+ \sum_i\E\tr A_i^2\le C K^2 n .
+\end{equation}
+Define a symmetric matrix $B_i$ by adding for each retained $S$ with root $i$ the term
+\[
+ \frac{s^k c_S}{L_i(e)L_i(f)}\prod_{g\in S\setminus\{e,f\}} J_g
+\]
+to both entries $(e,f),(f,e)$. By Hermite orthogonality in each fixed entry,
+\[
+ B_*:=2s^{2k}\sum_{S\ {\rm retained}} c_S^2
+   =\sum_i\E\tr A_i B_i,\qquad
+ \sum_i \E\tr B_i^2\le\sqrt D\, B_* .
+\]
+Here differentiation in two fixed distinct coordinates gives different Hermite indices from different contributing terms.
+
+For any representation in Lemma~\ref{l:poly}, each row and column is labeled by all endpoints of its listed edges, including its distinguished edge. There are at most $2k$ labels. Assign each nonzero entry to a vertex where the selected excursion switches from a listed edge of one side to a listed edge of the other side. Such a vertex exists since $e$ and $f$ are on opposite sides. For a label $v$ receiving any entry we have $W_{iv}>0$ and $W_{iv}\le w_j/\lambda$ for each assigned term. Consequently the total squared mass assigned to $v$ is at most
+\[
+ \frac{2s^{2k}}{\lambda W_{iv}}
+ \sum_{S:\ i,v\text{ in one nontrivial component}} c_S^2
+ \le 2/\lambda .
+\]
+The factor two accounts for the two matrix entries, and all permutations of the other indices are included by the factorial normalization.
+
+Use Lemma~\ref{l:poly} with $h=8K$, $l=k-2$ and $u=2/\lambda$. Apply H\"older in an eigenbasis of the positive semidefinite $A_i$, then also in expectation and summation over $i$, to obtain
+\begin{align*}
+ B_*&\le\Big(\sum_i\E\tr A_i\Big)^{1-1/h}
+       \Big(\sum_i\E\tr A_i^2\Big)^{1/(2h)}
+       \Big(\sum_i\E\tr B_i^{2h}\Big)^{1/(2h)}\\
+ &\le (CKn)^{1-1/h}(C K^2 n)^{1/(2h)}
+      [e(2h-1)]^{(k-2)/2}
+      (8k^2/\lambda)^{(h-1)/(2h)}
+      (\sqrt D\, B_*)^{1/(2h)} .
+\end{align*}
+For the first inequality use the convexity of the $2h$-th power on each diagonal element of $B_i$ in that eigenbasis. The net power of $D$ on the second line is
+$1/(4h)-(h-1)/(6hK)\le-1/(10K)$ for $K\ge2$. Divide by $B_*^{1/(2h)}$ if positive. Since $s^{2k}\ge e^{-2}$, the retained squared mass is at most
+\[
+ n\exp\big(C K\log K-c_0(\log D)/K\big).
+\]
+For $K=\lfloor cR_0\rfloor$ we have $K^2\log K\le C c^2\log D$ at large $D$. Take $c$ small enough that the negative exponent dominates $CK\log K$ by a factor of two. Summing over $k$ with weight $k$, including the discarded sets and \eqref{e:rep}, proves the claim.
+\end{proof}
+
+\section{A longer range of degrees by a cycle argument}\label{sec:metric}
+For the larger scale in \eqref{e:longscale}, we choose the excursion by a metric argument. The following elementary estimate is useful because the co-occurrence weights obey triangle inequalities after deleting a small exceptional family.
+
+\begin{lemma}\label{l:record}
+Let $K\ge3$. Take a simple cycle of at most $K$ edges, with a metric $d$ on its vertices, such that adjacent vertices have distance larger than $H>0$. Put
+\[
+ b=2\left\lceil\sqrt{\log_2 K}\right\rceil+4,\qquad \Delta=2^{-b}H.
+\]
+There is a directed segment of the cycle with initial vertex $i$ and final vertex $x$, possibly equal for the full cycle, of length at least two, such that
+\[
+ d(i,x)\le H,\qquad d(i,v)\ge d(i,x)+\Delta
+ \quad\text{for every interior vertex }v\text{ of the segment}.
+\]
+\end{lemma}
+\begin{proof}
+List the vertices in cyclic order, repeating only the first vertex at the end. For integers $1\le m\le2^b$, let $F(m)$ be the minimum positive length of an interval in this list with endpoint distance at most $(m-1)\Delta$. Each minimum exists by the full cycle and is at least two. Suppose the conclusion fails. In an interval realizing $F(m)$, with endpoints $i,x$ in that order, some interior vertex $v$ has $d(i,v)<d(i,x)+\Delta\le m\Delta$. The triangle inequality gives $d(v,x)\le(2m-1)\Delta$. Thus for $1\le m\le2^{b-1}$ we have
+\[
+ F(m)\ge F(m+1)+F(2m).
+\]
+For $0\le j\le b-2$ sum this inequality from $m=2^j$ through $2^{j+1}-1$. Since $F$ is nonincreasing and $2m\le 2^{j+2}$ over this range,
+\[
+ F(2^j)\ge F(2^{j+1})+\sum_{m=2^j}^{2^{j+1}-1} F(2m)\ge2^j F(2^{j+2}).
+\]
+Use the last inequality for the even indices $j=0,2,\ldots,b-2$. With $t=b/2$ this gives
+\[
+ K\ge F(1)\ge2^{t(t-1)} F(2^b)\ge2^{1+t(t-1)}>K,
+\]
+a contradiction.
+\end{proof}
+
+\begin{proposition}\label{p:better}
+Under the degree hypothesis of Theorem~\ref{t:main}, for $K=\lfloor R\rfloor$ with $R$ as in \eqref{e:longscale},
+\[
+ \sum_{1\le|\alpha|\le K}|\alpha|c_\alpha^2\le Cn e^{-cK}.
+\]
+\end{proposition}
+\begin{proof}
+It suffices to take $D$ sufficiently large, as the Dirichlet bound covers the remaining cases. Retain the notation $W_{iv}$ of the weighted excursion proof at fixed degree $3\le k\le K$, using the full family of square-free sets of size $k$ before any deletion. Again discard the sets containing any edge $uv$ with $W_{uv}>D^{-1/2}$ at cost at most $CnK/\sqrt D$ in squared mass.
+
+Discard also each set with three distinct vertices $i,x,v$ in one nontrivial component satisfying
+\[
+ W_{iv}< e^{-2K} W_{ix} W_{xv}.
+\]
+For a given ordered triple its contribution is at most $W_{iv}$. Thus the total squared mass lost in this step is at most
+\[
+ e^{-2K}\sum_x\Big(\sum_i W_{ix}\Big)^2\le n(1+2K)^2 e^{-2K}.
+\]
+On each nontrivial component of a remaining set of positive coefficient mass, the function
+\[
+ d(i,v)=2K-\log W_{iv}\quad(i\ne v),\qquad d(i,i)=0
+\]
+is now a metric. Indeed all weights in that component are positive, bounded by two, and the retained triple inequalities are exactly the required triangle inequalities for distinct vertices. Every edge of the set has length greater than $H=(\log D)/2$.
+
+Choose a simple cycle in one such component, which exists by even degrees, and use Lemma~\ref{l:record}, fixing all choices deterministically. Take the initial vertex $i$ as root, and the first and last edges of the indicated segment as $e,f$. These are distinct even for the full cycle. All interior vertices $v$ differ from $i$, and
+\[
+ W_{iv}\le e^{2K-\Delta}W_{ix}.
+\]
+The factor $e^{2K}$ accounts for $x=i$, where $W_{ii}=1$. Moreover $W_{ix}\ge D^{-1/2}$. With the same diagonal weights as before, $L_i(e)=1$ and $L_i(f)^2=W_{ix}$ for large $D$.
+
+Apply the weighted excursion proof with $\lambda=\exp(\Delta-2K)$ and $h=8K$. Every switch used in the matrix representation lies strictly inside the selected segment, so the assigned squared mass per label is still at most $2/\lambda$. The identical H\"older bound, after dividing out $B_*^{1/(2h)}$ when positive, gives retained mass at most
+\[
+ n\exp\big(CK\log K+C(\log D)/K-c\Delta\big).
+\]
+Finally $\Delta\ge c_0(\log D)\exp\{-2\sqrt{(\log 2)\log K}\}$ and $2\sqrt{\log 2}<2$. Thus $\Delta/(K\log K)\to\infty$ and $K\Delta/\log D\to\infty$. The retained mass and both deletion costs are bounded by $Cn e^{-cK}$ at each degree. Summing with weights $k$, and including repeated indices by \eqref{e:rep}, proves the proposition.
+\end{proof}
+
+\section{From signed to squared correlations}
+
+A general smoothing estimate gives the passage to absolute overlap. In this section $\preceq$ denotes the order of symmetric matrices by positive semidefiniteness.
+
+\begin{lemma}\label{l:convex}
+Let $f$ be smooth convex with $\|\nabla f\|\le L$ and bounded Hessian on a Euclidean space. For a fixed $a$, $u>0$ and a standard Gaussian vector $X$ in that space,
+\begin{equation}\label{e:coercive}
+ \operatorname{Cov}(\nabla f(a+uX))
+ \ \preceq\ 2\sqrt{2/\pi}\,uL\,\E\nabla^2 f(a+uX).
+\end{equation}
+\end{lemma}
+\begin{proof}
+For $0<s<1$ set
+\[
+ H_s(X)=\E_Z\nabla^2 f(a+u\sqrt s\,X+u\sqrt{1-s}\,Z),
+\]
+where $Z$ is a fresh standard Gaussian. The Gaussian variance identity gives for every fixed vector $v$
+\[
+ \Var(v\cdot\nabla f(a+uX))=u^2\int_0^1\E\|H_s(X)v\|^2\dd s .
+\]
+Indeed, for the scalar function $g(X)=v\cdot\nabla f(a+uX)$ the integrand including $u^2$ is $\E\|T_{\sqrt s}\nabla g\|^2$. An orthonormal Hermite coefficient of $g$ of degree $k\ge1$ contributes its square times $ks^{k-1}$, whose integral removes this factor.
+
+By convexity $H_s$ is positive semidefinite. For each unit $w$, Gaussian integration by parts in $Z$ gives
+\[
+ w^\top H_s(X)w=
+ \frac{\E_Z[(w\cdot Z)\, w\cdot\nabla f(a+u\sqrt s\,X+u\sqrt{1-s}\,Z)]}
+ {u\sqrt{1-s}}\le\frac{\sqrt{2/\pi}\,L}{u\sqrt{1-s}} .
+\]
+Use $H_s^2\preceq\|H_s\|_{\op}H_s$. Since $\E H_s=\E\nabla^2 f(a+uX)$, integration proves the lemma.
+\end{proof}
+
+Here is a consequence independent of graph structure. Let $\mu$ be any probability measure with finite support in the Euclidean ball of radius $L>0$ and put
+\[
+ f(x)=\beta^{-1}\log\int e^{\beta x\cdot v}\dd\mu(v),\qquad 0<\beta\le\infty ,
+\]
+using the maximum over the support at infinity. Let $V_x$ be a random vector drawn with the corresponding Gibbs weights, or a maximizing vector at infinity. Write $J,J_q$ for standard Gaussian vectors with cross covariance $(1-q)I$ and take draws independent given these vectors. Define
+\[
+ A(q)=L^{-2}\E[V_J\cdot V_{J_q}].
+\]
+Individual inner products can have either sign. For $0<p\le1$ let $u=\sqrt{p(2-p)}$ and $\mathcal M(J)=L^{-2}\E[V_{J_p}V_{J_p}^\top\mid J]$.
+
+\begin{proposition}\label{p:convex}
+There is a universal constant $C$ such that, if $\beta Lu\ge1$, then
+\begin{equation}\label{eq:power}
+ \E\|\mathcal M(J)\|_{\HS}^2\le C A(u^2/2)
+ \le \frac{2C}{u^2 L^2}\Var f(J).
+\end{equation}
+Equivalently, at a prescribed deficit $q\in(0,1]$, when $\beta L\sqrt q\ge1$,
+\[
+ L^{-4}\E(V_J\cdot V_{J_q})^2\le C A(q/2).
+\]
+\end{proposition}
+\begin{proof}
+First let $\beta$ be finite. Write $\rho=1-p$, $a(J)=\E[\nabla f(J_p)\mid J]$ and $B(J)=\E[\nabla^2 f(J_p)\mid J]$. The conditional Gibbs mean of $V_{J_p}$ at fixed $J_p$ is $\nabla f(J_p)$, and its conditional covariance is $\beta^{-1}\nabla^2 f(J_p)$. The law of total covariance and Lemma~\ref{l:convex} applied at $\rho J$ yield
+\[
+ 0\preceq L^2\mathcal M(J)\preceq
+ a(J)a(J)^\top+(2\sqrt{2/\pi}\,uL+\beta^{-1})B(J).
+\]
+The Hilbert--Schmidt norm is monotone in this order, for instance by the min--max characterization of eigenvalues. Since $\|a\|\le L$ and $\beta^{-1}\le uL$, we obtain
+\begin{equation}\label{e:hesscost}
+ \E\|\mathcal M(J)\|_{\HS}^2\le
+ C L^{-2}\big(\E\|a\|^2+u^2\E\|B\|_{\HS}^2\big).
+\end{equation}
+Let $b_k$ be the sum of squared orthonormal Hermite coefficients of $f$ at degree $k$. Gaussian orthogonality gives
+\begin{align*}
+ L^2 A(q)&=\sum_{k\ge1} k(1-q)^{k-1}b_k,\\
+ \E\|a\|^2&=\sum_{k\ge1} k\rho^{2(k-1)}b_k,\qquad
+ \E\|B\|_{\HS}^2=\sum_{k\ge2} k(k-1)\rho^{2(k-2)}b_k.
+\end{align*}
+We use $0^0=1$. With $z=u^2$ we have
+\[
+ (1-z)^{k-1}+z(k-1)(1-z)^{k-2}\le C(1-z/2)^{k-1}
+ \qquad(k\ge2)
+\]
+because $((1-z)/(1-z/2))^{k-2}\le e^{-(k-2)z/2}$. Substitution in \eqref{e:hesscost} proves the first bound of \eqref{eq:power}. The second follows from monotonicity and $\int_0^1 A(t)\dd t=\Var f(J)/L^2$. The limit $\beta\to\infty$ follows by dominated convergence, as distinct support vectors almost surely have distinct scores and the log partition functions converge uniformly to the maximum.
+
+Finally draw two independent copies of $J_p$ given $J$, using independent Gibbs samples. Their unconditional correlation is $\rho^2=1-u^2$. The squared inner product of the two sampled vectors divided by $L^4$ has conditional mean $\tr(\mathcal M(J)^2)$. Choosing $u^2=q$ gives the stated interpretation.
+\end{proof}
+
+\section{Application to bond prediction}
+
+\begin{proof}[Proof of Theorems~\ref{t:main} and~\ref{t:prediction}]
+Use the preceding section with the uniform spin law pushed onto $v=(\tau_e/\sqrt D)_{e\in E}$, so $L^2=m/D=n/2$, $Y=v/L$ and $f=F_\beta$. The variance bound follows from Proposition~\ref{p:better} with $K=\lfloor R\rfloor$ and the Dirichlet bound divided by $K+1$ for the tail. In this setting $A(q)$ is the mean bond overlap at equal temperatures. Its Hermite formula gives
+\[
+ 0\le A(q)\le C e^{-c'K}+(1-q)^K\le C e^{-c q R}
+\]
+by the same proposition, which also applies at $\beta=0$ with $A=0$. Bounded $R$ is covered by increasing $C$. As $u^2\ge p$, Proposition~\ref{p:convex} proves \eqref{e:forecast} when $\beta L u\ge1$.
+
+For smaller $\beta$, compare the second sample to the uniform spin law, denoted by $\E_0$. The normalized partition function is at least one by Jensen since the score has uniform mean zero. Simplicity of the graph gives $\E_0 YY^\top=I/m$, since distinct edge products are orthogonal. For any matrix $U$ of Hilbert--Schmidt norm one, $\E_0(Y^\top UY)^2\le\E_0\|UY\|^2=1/m$. Thus, conditionally on $J$, Cauchy--Schwarz yields
+\[
+ |\tr(U M_\beta(J))|^2
+ \le m^{-1}\E[\E_0 e^{2\beta H_{J'}(\tau)}\mid J].
+\]
+Taking the supremum over $U$ before averaging in $J$ and using the variance $n/2$ of a fixed score, we obtain
+\[
+ \E\|M_\beta(J)\|_{\HS}^2\le m^{-1} e^{\beta^2 n}
+ \le m^{-1}e^{2/p}.
+\]
+When $pR\ge 4$ this suffices since $m\ge D^2/2$, $2/p\le R/2$ and $R\le\log(e+D)$. For bounded $pR$ use $\|M_\beta(J)\|_{\HS}\le1$. This proves \eqref{e:forecast}. The projection and mixed temperature conclusions now follow by conditioning as explained after Theorem~\ref{t:prediction}.
+\end{proof}
+
+\section{Degree tails in place of a maximum degree bound}\label{sec:degreemoment}
+For an arbitrary finite simple graph of average degree $D\ge2$, put
+\[
+ a_i=\deg(i)/D,\qquad K=\lfloor R\rfloor,\qquad
+ \theta_D=n^{-1}\sum_{i:a_i>e^K}a_i ,
+\]
+where $R$ is given by \eqref{e:longscale}.
+
+\begin{corollary}\label{c:moment}
+Without a maximum degree assumption the variance and prediction estimates become
+\begin{align*}
+ \sup_{\beta}n^{-1}\Var F_\beta&\le C(R^{-1}+\theta_D),\\
+ \sup_{\beta}\E\|M_\beta(J)\|_{\HS}^2&\le C(e^{-cpR}+\theta_D/p).
+\end{align*}
+If $n^{-1}\sum_i a_i^{1+\delta}\le M$ for some fixed $\delta>0$ and $M<\infty$, the original bounds of Theorems~\ref{t:main} and~\ref{t:prediction} hold, with constants depending on $\delta,M$. If instead the $a_i$ under a uniform vertex are uniformly integrable and $D\to\infty$, then the variance per site vanishes, and for every fixed positive deficit so do the prediction second moment and the expected squared bond overlap. The latter conclusions hold also for $pR\to\infty$ provided $\theta_D=o(p)$.
+\end{corollary}
+
+\begin{proof}
+We may take $D$ large. First remove all square-free terms touching vertices with $a_i>e^K$. Their total \emph{unweighted} squared mass over all degrees is at most
+$\sum_{i:a_i>e^K}\deg(i)/D=n\theta_D$
+by the individual gradient bound. We only remove terms from the estimate. The energy, Hessian and normalization are unchanged.
+
+Use the metric proof on the remaining family at each degree. With $W_{ii}=1$ as before, $W_{iv}\le e^K$, $\sum_v W_{iv}\le1+Ke^K$, and $\sum_{i,v} W_{iv}\le n(1+K)$ by $\sum_i a_i=n$. The first deletion using $W_{iv}>D^{-1/2}$ on an edge still costs at most $CnK/\sqrt D$. Use threshold $e^{-4K}W_{ix}W_{xv}$ for the triple deletion. Its cost is at most $n e^{-4K}(1+Ke^K)^2$. The metric becomes $4K-\log W_{iv}$ off the diagonal. The cycle segment gives $\lambda=\exp(\Delta-4K)$, $L_i(e)=1$ and $L_i(f)^2=W_{ix}\ge D^{-1/2}$ for large $D$. The two trace sums in \eqref{e:weighted} now cost at most $CKne^K$ and $CK^2ne^{2K}$, respectively, since $\sum_i L_i(g)^2\le CKe^K$ and $\max_i L_i(g)^2\le e^K$. The extra factors $\exp(O(K))$ in the H\"older estimate are absorbed by $\Delta\gg K\log K$. Thus all remaining low degrees, including the repeated-index estimate which needs no maximum degree assumption, have degree-weighted squared mass at most $Cn e^{-cK}$.
+
+The unweighted bound on the removed terms gives the claimed variance estimate by the Dirichlet bound on the upper tail. In the signed response $A(q)$ the removed terms contribute at most $2\theta_D/q$, since $j(1-q)^{j-1}\le1/q$ for $j\ge1$. Apply Proposition~\ref{p:convex} at $q=u^2/2\ge p/2$ and retain the same small-temperature-parameter estimate to obtain the second bound. The projection argument gives the mixed-temperature conclusion. Under the moment condition $\theta_D\le Me^{-\delta K}$, so for $pR\ge 1$ the correction $\theta_D/p$ is at most $M R e^{-\delta K}$, absorbed by decreasing the exponential constant. For $pR<1$ use the unit norm bound. Uniform integrability gives $\theta_D\to0$, proving the last claims.
+\end{proof}
+
+\begin{thebibliography}{9}
+\bibitem{ch} S. Chatterjee, \emph{Disorder chaos and multiple valleys in spin glasses}, \href{https://arxiv.org/abs/0907.3381}{arXiv:0907.3381}.
+\bibitem{site} S. Chatterjee, \emph{Spin glass phase at zero temperature in the Edwards--Anderson model}, \href{https://arxiv.org/abs/2301.04112v6}{arXiv:2301.04112v6}.
+\bibitem{chl} W.-K. Chen, M. Handschy and G. Lerman, \emph{On the energy landscape of the mixed even $p$-spin model}, Probab. Theory Related Fields \textbf{171} (2018), 53--95. \href{https://arxiv.org/abs/1609.04368}{arXiv:1609.04368}.
+\bibitem{eld} R. Eldan, \emph{A simple approach to chaos for $p$-spin models}, \href{https://arxiv.org/abs/2004.14885}{arXiv:2004.14885}.
+\bibitem{previous} \emph{High-dimensional limits and disorder perturbations in the Gaussian Edwards--Anderson model}, earlier project paper, 12 December 2026. Source \texttt{EA\_pressure\_and\_chaos.tex}.
+\end{thebibliography}
+
+\end{document}

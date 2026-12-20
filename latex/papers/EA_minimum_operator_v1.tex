@@ -1,0 +1,135 @@
+\documentclass[11pt]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,microtype}
+\usepackage[a4paper,margin=1.04in]{geometry}
+\usepackage[colorlinks=true,allcolors=blue]{hyperref}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\numberwithin{equation}{section}
+\newcommand{\E}{\mathbb E}
+\newcommand{\PP}{\mathbb P}
+\newcommand{\R}{\mathbb R}
+\newcommand{\one}{\mathbf 1}
+\newcommand{\dd}{\,\mathrm d}
+\newcommand{\sgn}{\operatorname{sgn}}
+\newcommand{\osc}{\operatorname{osc}}
+\newcommand{\cH}{\mathcal H}
+\setlength{\emergencystretch}{1em}
+\newcommand{\Var}{\operatorname{Var}}
+\newcommand{\Tr}{\operatorname{tr}}
+\newcommand{\divg}{\operatorname{div}}
+\newcommand{\calP}{\mathcal P}
+\title{An operator bound for series reduction in Gaussian spin glasses\\
+\large Uniformity over all base graphs and all block sizes}
+\author{EA project research note}
+\date{19 December 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+Let $Y$ be the effective coupling of $n$ independent identical two-terminal Gaussian spin glasses in series. The Gaussian noise correlation of every normalized odd function of $Y$ is at most $C e^{-cn\sqrt p}$ at correlation deficit $p$. This holds uniformly over the internal graph. In a network with one such chain per base edge and base probe distance $d$, the mean reciprocal Hermite degree is at most $C/(n^2d)$ without any degree bound. The proof conditions on the minimizing indices in the two copies and estimates an integral operator on the minimum values.
+\end{abstract}
+
+\section{Uniform contraction of all odd observables}
+
+Let $U=U(J)$ be a measurable function of a finite standard Gaussian vector, with continuous absolute-value distribution and an orthogonal involution sending $U$ to $-U$. For $n$ independent copies set
+\begin{equation}\label{eq:Y}
+ Y=\left(\prod_{i=1}^n\sgn U_i\right)\min_i |U_i|.
+\end{equation}
+Use primes for a correlated copy of all inputs given by $J'=(1-p)J+\sqrt{p(2-p)}Z$ in each block, with independent standard Gaussian innovations.
+
+\begin{theorem}\label{thm:operator}
+For $0\le p\le1$ and every odd $g$ with $\E g(Y)^2=1$,
+\begin{equation}\label{eq:main}
+ 0\le\E[g(Y)g(Y')]\le
+ \exp\{-c\min(n^2p,n\sqrt p)\}
+\end{equation}
+for an absolute constant $c>0$.
+\end{theorem}
+
+\subsection{Odd functions on upper level sets}
+
+Write $B(t)=\PP(|U|>t)$ and $X=-\log B(|U|)$. The variable $X$ is standard exponential, with $|U|$ recovered almost surely by a quantile map. The sign $\varepsilon=\sgn U$ is independent of $X$ and uniform by the involution. Put
+\begin{equation*}
+ \kappa(a,b)=\E[\varepsilon\varepsilon'\one_{\{X>a,\ X'>b\}}],\qquad a,b\ge0 .
+\end{equation*}
+
+\begin{lemma}\label{lem:kappa}
+For an absolute constant $c_0>0$,
+\begin{equation}\label{eq:kappa}
+ |\kappa(a,b)|\le\min\{e^{-\max(a,b)},e^{-(a+b)/2-c_0\sqrt p}\}.
+\end{equation}
+\end{lemma}
+\begin{proof}
+The first bound follows from the two marginals. For the second use positivity of the Gaussian noise operator, immediate from the nonnegative Hermite multipliers, to reduce by Cauchy--Schwarz to $a=b$. Write $A=\{\varepsilon=1,X>a\}$ and $u=\PP(A)=e^{-a}/2$. At Gaussian rotation angle $\theta=\arccos(1-p)>0$, the probability of leaving $A$ starting in $A$, counted with its initial probability, is at least $c_0 u\sqrt p$. Indeed split $[0,\pi/2]$ into $m=\lceil\pi/(2\theta)\rceil$ equal steps along $J\cos t+Z\sin t$. The endpoints are independent, so the initial-to-final exit probability is $u(1-u)$. The union bound gives at least $u(1-u)/m$ for one step by stationarity. The exit probability is nondecreasing in angle up to $\pi/2$ by the Hermite expansion of $\one_A$, proving the assertion. Discard the negative opposite-sign terms in $\kappa(a,a)$ and use the involution on both copies. This gives $\kappa(a,a)\le 2u(1-c_0\sqrt p)$ and proves the claim. The case $p=0$ is immediate.
+\end{proof}
+
+\subsection{Two minimum indices}
+
+For an odd $g$ as in the theorem there is a measurable $h$ such that
+\begin{equation*}
+ g(Y)=\left(\prod_i\varepsilon_i\right)h(\min_i X_i),
+ \qquad \int_0^\infty h(a)^2 n e^{-na}\dd a=1.
+\end{equation*}
+Suppose first $n\ge3$. Separate the cases in which the minima in the two copies occur at equal or distinct indices. For a common index, fixing its two values leaves a factor $\kappa(a,b)^{n-1}$ from the other indices. By Lemma~\ref{lem:kappa}, summing the absolute bounds over the $n$ possible choices gives at most
+\begin{align*}
+ n e^{-c_0(n-1)\sqrt p}
+ \E\big[|h(X)h(X')|e^{-(n-1)(X+X')/2}\big]
+ \le e^{-c_0(n-1)\sqrt p}.
+\end{align*}
+The last inequality uses Cauchy--Schwarz and the exponential marginals.
+
+For distinct indices, fix $X_i=a$ and $X'_j=b$ with $i\ne j$. These are independent. The factors from the two distinguished indices, including the requirements $X'_i>b$ and $X_j>a$, have conditional absolute expectations at most one. The remaining indices give $\kappa(a,b)^{n-2}$. Thus the absolute contribution is at most
+\begin{equation*}
+ n(n-1)\int_0^\infty\int_0^\infty
+ |h(a)h(b)|e^{-a-b}|\kappa(a,b)|^{n-2}\dd a\dd b.
+\end{equation*}
+Take the geometric mean of the bounds in \eqref{eq:kappa} and put $H(a)=\sqrt n e^{-na/2}|h(a)|$. This integral with its prefactor is bounded by
+\begin{equation*}
+ (n-1)e^{-c_0(n-2)\sqrt p/2}
+ \int_0^\infty\int_0^\infty
+ H(a) H(b)e^{-(n-2)|a-b|/4}\dd a\dd b.
+\end{equation*}
+Since $\int H^2=1$, using $2H(a)H(b)\le H(a)^2+H(b)^2$ bounds the double integral by $8/(n-2)$. We obtain
+\begin{equation}\label{eq:coarse}
+ \E[g(Y)g(Y')]\le C_1 e^{-c_1 n\sqrt p}.
+\end{equation}
+The calculation applies first to bounded functions and extends by $L^2$ approximation. The same inequality holds for $n=1,2$ by increasing the absolute prefactor.
+
+\begin{proof}[Proof of Theorem~\ref{thm:operator}]
+Choose $K\ge1$ large enough that \eqref{eq:coarse} is at most $e^{-c_1 n\sqrt p/2}$ whenever $n\sqrt p\ge K$. If $n\ge 2K$, set $p_0=K^2/n^2$, $s_0=-\log(1-p_0)\le 2K^2/n^2$. The noise correlation at deficit $1-e^{-s}$ is the Laplace transform of the Hermite degree of $g(Y)$, hence log-convex in $s$ and equal to one at zero. Interpolating up to $s_0$ gives an upper bound $e^{-c_2 n^2p}$ for $p\le p_0$. If $n<2K$, use the mean-zero bound $1-p\le e^{-p}$ and adjust the absolute constant. Nonnegativity follows from the Hermite expansion.
+\end{proof}
+
+\section{Networks of arbitrary degree}
+
+Let $H$ be any finite connected loopless multigraph with distinct vertices $x,y$ at distance $d$. On each edge put a chain of $n$ copies of a finite connected two-terminal graph. The block graph can vary between edges, with no uniform size bound. Copies share only the prescribed junctions. Give all bonds independent standard Gaussian couplings and let $f$ be the ground-state spin product at $x,y$.
+
+\begin{theorem}\label{thm:network}
+Write $N$ for the Hermite degree of $f$ sampled by squared orthonormal coefficients and $C(p)=\E(1-p)^N$. Then
+\begin{equation}\label{eq:network}
+ C(p)\le e^{-cd\min(n^2p,n\sqrt p)},\qquad
+ \E(1/N)\le\frac{C}{dn^2}.
+\end{equation}
+In particular $C(p_q)=q\in(0,1)$ implies $p_q\le C/(qdn^2)$.
+\end{theorem}
+\begin{proof}
+For a block let $U$ be half the difference of the optimal scores at terminal products plus and minus. It is continuous piecewise linear with nonzero gradients almost everywhere, so has an absolutely continuous law. A terminal-reversing gauge is an orthogonal involution negating $U$. The chain coupling is exactly \eqref{eq:Y}, since an incompatible terminal product forces at least one violated block and it suffices to violate a weakest one. Hence $f$ is a function of the independent base couplings $Y_e$.
+
+On each $L^2(Y_e)$ the bilinear form $\E[g(Y_e)h(Y'_e)]$ defines a positive self-adjoint contraction preserving even and odd functions by simultaneous sign symmetry. Its norm on the odd space is bounded by Theorem~\ref{thm:operator}. The operators tensorize by independence, initially on products of functions and then by density. Decompose $f$ orthogonally by the set $S$ of coordinates in which a component is odd. Each nonzero component has $S$ meeting every separating cut an odd number of times, by base gauge symmetry. Thus $S$ contains an $x$ to $y$ path and $|S|\ge d$. On this component the operator norm is at most the product of the odd norms over $S$. Summing the squared norms of the components gives the first inequality in \eqref{eq:network}.
+
+Finally $N\ge1$ by symmetry. Integrating the first bound on $[0,n^{-2}]$ and $[n^{-2},1]$ gives
+\begin{equation*}
+ \E(1/N)\le 2\int_0^1 C(p)\dd p
+ \le \frac{C_2}{dn^2}+\frac{C_3}{d^2n^2}.
+\end{equation*}
+Use $(1-p)^N\le 1/(pN)$ to conclude.
+\end{proof}
+
+This improves the upper bounds in \cite{networks} to arbitrary graph degree and uniform constants. The lower bound there for parallel chains with a fixed block gives the matching scale in that setting. The new argument also applies to any square base graph with long serial subdivisions. For an ordinary square the subdivision length is one, and the bound does not prove a gain over reciprocal distance.
+
+\begin{thebibliography}{9}
+\raggedright
+\bibitem{networks} EA project. \emph{Noise thresholds in Gaussian Ising networks with long chains}, \texttt{EA\_serial\_networks\_v1.tex}, December 2026.
+\end{thebibliography}
+\end{document}

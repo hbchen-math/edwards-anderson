@@ -1,0 +1,211 @@
+\documentclass[11pt]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,booktabs,microtype}
+\usepackage[a4paper,margin=1.08in]{geometry}
+\usepackage[colorlinks=true,allcolors=blue]{hyperref}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}{Lemma}[section]
+\newtheorem{corollary}{Corollary}[section]
+\newtheorem{proposition}{Proposition}[section]
+\newcommand{\E}{\mathbb E}
+\newcommand{\R}{\mathbb R}
+\newcommand{\one}{\mathbf 1}
+\newcommand{\av}[1]{\langle #1\rangle}
+\newcommand{\dd}{\,\mathrm d}
+\newcommand{\tr}{\operatorname{tr}}
+\newcommand{\nn}[1]{\|#1\|_{2,n}}
+\newcommand{\cut}[1]{\|#1\|_{\infty\to1}}
+\newcommand{\au}{\operatorname{aut}}
+\newcommand{\Ty}{\mathcal T}
+\newcommand{\Q}{\mathsf Q}
+\newcommand{\PX}{\mathsf P}
+\numberwithin{equation}{section}
+\setlength{\emergencystretch}{1em}
+
+\newcommand{\PP}{\mathbb P}
+\newcommand{\Var}{\operatorname{Var}}
+\newcommand{\Cov}{\operatorname{Cov}}
+\newcommand{\KL}{\operatorname{KL}}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\cG}{\mathcal G}
+\title{Two derivatives for a disorder-dependent boundary\\
+\large A finite-volume counterexample and an equilibrium boundary on growing cubes}
+\author{EA project research draft}
+\date{17 December 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+When boundary spins are chosen after observing a Gaussian field, varying its amplitude and adding an independent Gaussian perturbation measure different quantities. We give a one-spin example separating these derivatives in the interpolation setting of Itoi and Sakamoto. In diverging dimension a boundary drawn from equilibrium on a surrounding torus can retain a strictly positive difference on growing cubes. Independent perturbations with variance large compared with the reciprocal side length remove this difference. The argument for cubes uses the project local cascade theorem. The fixed-dimensional self-averaging question is left open.
+\end{abstract}
+
+\section{Frozen boundaries}
+
+Use the free energy convention $-(\beta N)^{-1}\log Z$ for $N$ spins on a region $D$ with exponent
+\[
+ \beta\sum_{\{i,j\}\subset D} W_{ij}\sigma_i\sigma_j
+ +\beta\sum_{\substack{i\in D,\ j\notin D}} W_{ij}\sigma_i b_j
+ +\beta\sum_{i\in D} x_i\sigma_i .
+\]
+Sums are over nearest-neighbor bonds. Terms independent of the interior spins can be omitted. The boundary values $b_j\in[-1,1]$ may depend on the disorder, including the original field $h g$, where $h>0$ and the $g_i$ are independent standard normals. They may use extra randomness. Once chosen they remain frozen. With $g'$ independent standard normals independent of all original inputs, put
+\[
+ F_D(s)=-\frac1{\beta N}\E\log Z_D(sg,b),\qquad
+ e_D(t)=-\frac1{\beta N}\E\log Z_D(hg+\sqrt t\,g',b),\quad t\ge0.
+\]
+The first argument of $Z_D$ denotes the vector of fields. Write $m_i(x,b)=\av{\sigma_i}_{x,b}$, and
+\[
+ q_D(t)=\frac1N\sum_i\E\big[m_i(hg+\sqrt t\,g',b)^2\big].
+\]
+Differentiation and Gaussian integration by parts in $g'$ give
+\begin{equation}\label{eq:two}
+ F_D'(h)=-\frac1N\sum_i\E[g_i m_i(hg,b)],\qquad
+ e_D'(t)=\frac\beta2(q_D(t)-1).
+\end{equation}
+The second formula holds at zero by right continuity and integration down to zero. If $b$ and the exchange disorder are independent of $g$, Gaussian rotation gives $2h e_D'(0)=F_D'(h)$.
+
+\section{A test of a finite-volume interpolation}
+
+We discuss the retrievable June text of \cite[Section~4.2]{IS} as indexed in \cite{mirror}. We test a finite-volume identification suggested by the comparison of $d_L(t)$ with $e_L'(0)$ in that text. We have not verified the version history against every revision.
+
+\begin{proposition}\label{p:one}
+Even for a boundary maximizing the mean overlap at every realization of the disorder, one can have $2h e_D'(0)\ne F_D'(h)$. The discrepancy also occurs in the stated $t\downarrow0$ limit of the rotated frozen radial derivative.
+\end{proposition}
+\begin{proof}
+Take the one-site cube in dimension $d\ge1$ with independent symmetric unit-sign bonds $J_j$ to its $2d$ neighbors. At $hg$ the maximizing boundary is $b_j=J_j\operatorname{sgn}(g)$ since this maximizes the magnitude of the total field. Write
+\[
+ m(g)=\tanh\!\left(\beta(hg+2d\operatorname{sgn}g)\right).
+\]
+An exterior field term independent of the interior spin as in \cite{IS} has zero expectation here, because the boundary ignores the exterior Gaussian variables. On the two half-lines $m'(g)=\beta h(1-m(g)^2)$, and the jump at zero is $2\tanh(2d\beta)$. Integrating against the normal density $\phi$ separately on each half-line gives
+\[
+ F_D'(h)=-\E[g m(g)]
+ =2h e_D'(0)-2\phi(0)\tanh(2d\beta).
+\]
+After the orthogonal rotation of \cite{IS} the maximizing boundary uses
+$\operatorname{sgn}(h g-\sqrt t\,g^-)$ in place of $\operatorname{sgn}g$, with $g^-$ independent standard normal. The derivative in the radial parameter $s$ at $s=h$, keeping this boundary frozen as in the concavity comparison, tends to $F_D'(h)$ by dominated convergence. This is different from $2h e_D'(0)$.
+
+Even if $h$ inside this rotated sign is also differentiated, the extra term tends to zero. For fixed $g^-$ the switching threshold in $g$ is $\sqrt t\,g^-/h$, of derivative $-\sqrt t\,g^-/h^2$. Differentiation of the two integrals contributes this derivative times the normal density and the difference of two one-site free energies, whose magnitude is at most $4d$. The expectation tends to zero.
+\end{proof}
+
+Arguments passing to a subsequence of bounded interpolation derivatives attaining the pointwise lower limit under integration also require care. Uniform boundedness alone does not give this property. For example $-\frac\beta4(1+\sin(2\pi n t))$ on $[0,1]$ has lower limit $-\beta/2$ at every irrational $t$, while every integral is $-\beta/4$. Moreover the independent real Gaussian perturbation $\sqrt t\,g'$ has only been defined for $t\ge0$, so a negative-$t$ comparison would require another construction.
+
+There is a direct replacement for the argument at each fixed $t>0$. In a fixed dimension and increasing cubes, changing the boundary alters the expected free energy per site by $O(1/L)$ uniformly over the field vector when $\E|W_{ij}|<\infty$, by summing absolute crossing couplings. Hence $r\mapsto e_D(r^2)$ converges pointwise to $f(\sqrt{h^2+r^2})$ for $r\ge0$, where $f$ is the ordinary limiting free energy at field amplitude $s$. Each such function is concave in $r$ since the boundary is chosen independently of the new field. At each $r>0$ where $f$ is differentiable at $\sqrt{h^2+r^2}$, the two secants give
+\[
+ \lim_D e_D'(r^2)=\frac{f'(\sqrt{h^2+r^2})}{2\sqrt{h^2+r^2}} .
+\]
+At $r=0$ the chain rule would require division by zero. A fixed-dimensional estimate on the heat derivative at that endpoint remains necessary. Proposition~\ref{p:one} rules out the stated finite-volume identification and leaves open the infinite-volume assertion in \cite{IS}.
+
+\section{An equilibrium boundary in diverging dimension}
+
+Take centered independent Gaussian bonds of variance $1/(2d)$ and independent Gaussian site fields $h g_i$ in the above convention, with $\beta,h>0$. On the torus $(\mathbb Z/(L+2)\mathbb Z)^d$ draw one equilibrium spin sample $\sigma$ at these inputs. In the cube $D=[1,L]^d$ use its exterior signs as the frozen boundary $b$. All observations in \eqref{eq:two} refer to this experiment.
+
+Write $\mu$ for the SK Parisi measure at inverse temperature $\beta$ with field variance $\beta^2 h^2$ in the exponent, and
+\[
+ \bar q=\int t\,\mu(\dd t),\qquad u=\max\operatorname{supp}\mu .
+\]
+On the torus, $S$ averages the $2d$ nearest neighbors, $X_i^{ab}=\sigma_i^a\sigma_i^b$ for two Gibbs samples and $R_i^{ab}=(SX^{ab})_i$. Put
+\[
+ \eta_{d,M}=\E(R_0^{12}-R_{e_1}^{12})^2
+\]
+for a torus of side $M$. We use the local cascade law and $\sup_{M\ge3}\eta_{d,M}\to0$ from \cite[Theorem~1.1]{stein}. Uniformity follows by applying the theorem to any sequence of side lengths and using symmetry.
+
+\begin{theorem}\label{t:cube}
+Let $d\to\infty$, $L=L_d\to\infty$ with $L^2\eta_{d,L+2}\to0$. Such sequences exist. Then
+\begin{align}
+ \lim_d F_D'(h)&=\beta h(\bar q-1),\label{e:rad}\\
+ \liminf_d q_D(0)&\ge u,\qquad
+ \liminf_d\big(2h e_D'(0)-F_D'(h)\big)\ge\beta h(u-\bar q),\label{e:gain}\\
+ \lim_d q_D(t_d)&=\bar q \qquad
+       \text{if }t_d\downarrow0\text{ and }L_d t_d\to\infty.\label{e:noise}
+\end{align}
+For each fixed $t>0$, $q_D(t)$ converges to the mean of the SK measure at field variance $\beta^2(h^2+t)$ in the exponent. These means tend to $\bar q$ as $t\downarrow0$. Thus for a nontrivial Parisi measure independent smoothing and the graph limit give different endpoint values, even for an equilibrium boundary.
+\end{theorem}
+
+\begin{proof}[Proof of \eqref{e:rad}--\eqref{e:gain}]
+Given all disorder and all exterior spins, the interior has the displayed Gibbs law with boundary $b$. Thus $\E[g_i m_i(hg,b)]$ equals $\E[g_i\sigma_i]$ in the full torus experiment. By Gaussian differentiation on the full torus this is $\beta h(1-\E X_i^{12})$. The local array law and transitivity imply $\E X_i^{12}\to\bar q$, proving \eqref{e:rad}.
+
+For the lower bound let $m_j^*=\E[\sigma_j\mid\text{disorder and exterior spins}]$ on the whole torus. We can estimate the overlaps of $\sigma$ with independent reference samples near any interior site. In detail, for $i=(i_1,\ldots,i_d)$ let $i^*=(0,i_2,\ldots,i_d)$. Take a fixed number $K$ of further samples $\tau^r$, independent at the same disorder, and set
+\[
+ \widehat R_i^{0r}
+ =\frac1{2d}\sum_{\substack{j\sim i^*\\j\notin D}}\sigma_j\tau_j^r,\qquad
+ R_i^{0r}=(S(\sigma\tau^r))_i .
+\]
+The product inside $S$ is coordinatewise. At most two neighbors are omitted. By following the first coordinate from $i$ to $i^*$ and using the triangle inequality in $L^2$,
+\[
+ \sup_{i\in D}\big(\E|\widehat R_i^{0r}-R_i^{0r}|^2\big)^{1/2}
+ \le d^{-1}+L\sqrt{\eta_{d,L+2}}\to0 .
+\]
+
+Use the predictor of \cite[Lemma~2.1]{global}. Average the reference signs of the $M$ highest estimated overlaps at $i$ to obtain $z_{ij}$ at site $j$. The reference samples add independent randomness given the disorder. Consequently
+\[
+ \sum_j S_{ij}\E (m_j^*)^2
+ \ge\sum_j S_{ij}\E(2\sigma_j z_{ij}-z_{ij}^2)
+ \ge 2\E T_M((R_i^{0r})_{r\le K})-u-1/M-o(1)
+\]
+uniformly in $i\in D$. Here $T_M$ is the mean of the largest $M$ inputs. Indeed the ranking loss vanishes for fixed $K$, and the maximum of the finitely many reference pair overlaps exceeds $u$ by a quantity tending to zero in positive-part expectation. At fixed $M$, the limiting expectation of $T_M$ tends to $u$ as $K\to\infty$ by the cascade identities, as proved in \cite{global}. Summing over $i\in D$, the contribution from exterior $j$ is at most $N/L$, since exactly $2d L^{d-1}$ bonds cross the boundary and each has weight $1/(2d)$. The interior contribution divided by $N$ is at most $q_D(0)$ by the column sums. Sending $d$, then $K$, then $M$ to infinity proves the first inequality of \eqref{e:gain}. The second follows from \eqref{eq:two}.
+\end{proof}
+
+\section{Uniform free energy comparison}
+
+Let $F_D^0(s)$ be the free energy per site for the free cube at Gaussian amplitude $s$. We claim
+\begin{equation}\label{e:uniform}
+ \sup_{t\ge0}|e_D(t)-F_D^0(\sqrt{h^2+t})|
+ \le \frac{C_\beta}{L}.
+\end{equation}
+An estimate by absolute crossing couplings would lose a factor of order $\sqrt d$. We use the small relative entropy of the sampled boundary.
+
+Let $\mathbb P$ denote the joint law of the disorder, new Gaussian variables and the original full sample $\sigma$. Let $\mathbb P_0$ denote this experiment after deleting the crossing bonds only in the sampling rule for $\sigma$, keeping all disorder variables. The log partition function is convex in the crossing bonds, centered at zero in their disorder law. Thus
+\[
+ \KL(\mathbb P\|\mathbb P_0)
+ \le\beta\sum_{\{i,j\}\text{ crossing}}\E[W_{ij}\sigma_i\sigma_j]
+ \le\beta^2 N/L ,
+\]
+where the last step uses Gaussian integration by parts and the total crossing variance $N/L$.
+
+Set $x=hg+\sqrt t\,g'$ on $D$ and
+$Z=\log Z_D(x,b)-\log Z_D(x,0)$. Under $\mathbb P_0$, conditional on the other inputs and $\sigma$, the crossing variables are independent of the boundary and the new interior fields. For either sign,
+\[
+ \E_{\mathbb P_0} e^{\pm Z}\le e^{\beta^2 N/(2L)} .
+\]
+For the positive sign integrate the exponential under the free cube law and the Gaussian variables. For the negative sign use the reciprocal of the mean of an exponential bounded above by the mean of its reciprocal. The entropy inequality gives $|\E_{\mathbb P} Z|\le 3\beta^2 N/(2L)$, proving \eqref{e:uniform}.
+
+\begin{proof}[Proof of \eqref{e:noise} and the fixed-$t$ assertion]
+The free cube has mean row deficit $1/L$ and normalized squared Hilbert--Schmidt norm at most $1/(2d)$. Thus $F_D^0(s)$ tends to the SK free energy $F(s)$ for every $s>0$ by \cite{activation}. It is differentiable with
+\[
+ F'(s)=\beta s\left(\int q\,\mu_s(\dd q)-1\right)
+\]
+where $\mu_s$ is the SK minimizer at variance $\beta^2s^2$. Indeed the trial free energy at the minimizing measure touches the limiting free energy from below. Its derivative is $- \E[g\Phi_x(0,\beta s g)]$, equal to the displayed derivative by Gaussian integration by parts and the scalar support identity $\E\Phi_{xx}(0,\beta s g)=1-\int q\,\mu_s(\dd q)$, as recalled in \cite{stein}. Concavity of the limiting free energy forces equality of the two one-sided derivatives. In particular $F'$ is continuous.
+
+For fixed $r>0$ the concavity argument of Section~2 applies to $r\mapsto e_D(r^2)$ using \eqref{e:uniform}. This proves the claim at $t=r^2$. For moving $r=\sqrt{t_d}\downarrow0$, use the secants between $r$ and $(1\pm\eps)r$ with $0<\eps<1$. Divide by $2r$ to bound $e_D'(r^2)$. Substituting $F_D^0(\sqrt{h^2+r^2})$ at the endpoints costs at most $C_\beta/(\eps Lr^2)$, which vanishes. The corresponding free cube secants in the amplitude tend to $F'(h)$ since the functions are concave and converge pointwise to a function differentiable at $h$. The conversion factors for those secants are
+\[
+ \frac{\sqrt{h^2+(1\pm\eps)^2r^2}-\sqrt{h^2+r^2}}
+      {\pm 2\eps r^2}\longrightarrow\frac{2\pm\eps}{4h}.
+\]
+Sending $\eps\downarrow0$ gives $e_D'(t_d)\to F'(h)/(2h)$, which is \eqref{e:noise} by \eqref{eq:two}.
+\end{proof}
+
+\section{One periodic section and maximizing boundaries}
+
+The same obstruction can occur when even the largest possible boundary energy per site tends to zero in mean. On the torus of side $L+2$ remove the section $\{i_1=0\}$ and take the remaining slab as the interior $D$. It is periodic in the other $d-1$ directions. Let $L\to\infty$ with $L^2\eta_{d,L+2}\to0$ as above. At each disorder realization choose signs on the removed section maximizing $N^{-1}\sum_{i\in D}m_i(hg,b)^2$, and freeze the chosen boundary.
+
+\begin{corollary}
+The conclusions \eqref{e:rad}--\eqref{e:noise} hold for this maximizing boundary, as does the fixed-$t$ assertion. In \eqref{e:noise} the condition on $t_d$ may be weakened to $L\sqrt d\,t_d\to\infty$.
+\end{corollary}
+\begin{proof}
+For the lower bound on $q_D(0)$ first sample the boundary from equilibrium on the full torus. The exterior estimator at $i^*$ used in Section~3 is still available, since the $2d-2$ transverse neighbors remain on the observed section. The path length is at most $L+1$ and the total weight of the crossing bonds divided by $N$ is $1/(d(L+1))$. Thus the same bound holds. Maximization at each disorder can only improve it.
+
+For every assignment the absolute change of the log partition function is bounded by $\beta$ times the sum of the absolute crossing couplings. There are $2N/(L+1)$ such couplings, each with mean absolute value $1/\sqrt{\pi d}$. Thus the free energy comparisons to the free slab hold uniformly with error $O(1/(L\sqrt d))$, both in $s$ and in $t$. The free slab has vanishing mean row deficit and the same diffuseness bound as the cube. The concavity comparison in $s$ proves \eqref{e:rad} and the comparison in $r$ proves the other claims as in Section~4.
+\end{proof}
+
+\paragraph{Consequence of an upper bound on coupled pressure.}
+If the free interior satisfies $\lim_{\lambda\downarrow0}\limsup_d p_D(\lambda)/\lambda\le u$, where $p_D(\lambda)=N^{-1}\E\log\av{\exp(\lambda N Q)}$ uses the site overlap of two free replicas, the lower bound $\liminf q_D(0)\ge u$ sharpens to $q_D(0)\to u$. Indeed consider the mixture over the boundary of the two-replica product law at that boundary, conditional on the disorder. In the equilibrium case its expected relative entropy to the free pair is at most $2\beta^2N/L$. By convexity it suffices to sum the two individual conditional entropies, each bounded in expectation by $\KL(\mathbb P\|\mathbb P_0)$ by the chain rule conditioning on all exterior spins. In the slab case the analogous expected entropy is $O(N/(L\sqrt d))$ by the absolute crossing energy bound. Thus in either case the entropy inequality gives $q_D(0)\le p_D(\lambda)/\lambda+o(1)$ for fixed $\lambda>0$. Sending $\lambda$ to zero gives the assertion.
+
+These results concern an increasing dimension. They do not decide whether the same discrepancy vanishes at any fixed dimension as the side length tends to infinity.
+
+\begin{thebibliography}{9}
+\raggedright
+\bibitem{IS} C.~Itoi and Y.~Sakamoto. \emph{Self-averaging of replica overlaps in the random field Edwards-Anderson model}. \href{https://arxiv.org/abs/2606.18752}{arXiv:2606.18752}, 2026.
+\bibitem{mirror} \href{https://academ.us/article/2606.18752/}{Academus text of arXiv:2606.18752}, June 17, 2026. See Section~4.2, following the introduction of $d_L(t)$.
+\bibitem{global} EA project. \emph{The global overlap on tori of diverging dimension}. \texttt{EA\_global\_overlap\_v2.tex}.
+\bibitem{activation} EA project. \texttt{EA\_activation\_v2.tex}.
+\bibitem{stein} EA project. \emph{The local overlap array under a Lindeberg condition}. \texttt{EA\_universal\_RPC.tex}.
+\end{thebibliography}
+\end{document}

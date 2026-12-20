@@ -1,0 +1,315 @@
+\documentclass[11pt]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,microtype}
+\usepackage[a4paper,margin=1.04in]{geometry}
+\usepackage[colorlinks=true,allcolors=blue]{hyperref}
+\newcommand{\E}{\mathbb E}
+\newcommand{\R}{\mathbb R}
+\newcommand{\PP}{\mathbb P}
+\newcommand{\tr}{\operatorname{tr}}
+\newcommand{\av}[1]{\langle #1\rangle}
+\newcommand{\dd}{\,\mathrm d}
+\newcommand{\pn}[1]{\|#1\|_{2,n}}
+\newcommand{\one}{\mathbf 1}
+\newcommand{\cP}{\mathcal P}
+\newcommand{\cL}{\mathcal L}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\numberwithin{equation}{section}
+\setlength{\emergencystretch}{1.5em}
+\newcommand{\sgn}{\operatorname{sgn}}
+\newcommand{\op}{\mathrm{op}}
+\newcommand{\GG}{\mathsf{GG}}
+\newcommand{\dist}{\operatorname{dist}}
+\newcommand{\Lip}{\operatorname{Lip}}
+\title{Quantitative synchronization of two overlap arrays\\
+\large Simultaneous duplication and the last Fourier scales on product tori}
+\author{EA project research draft}
+\date{17 December 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+We give a finite-error synchronization theorem for equal-marginal Gram arrays. To get error $t$ in mean square it suffices to have Ghirlanda--Guerra tests of polynomial degree in $1/t$ with exponentially many replicas and exponentially small errors in a polynomial of $1/t$. The key is to duplicate an anchor many times at once by counting isolated replicas. A moving logistic threshold implements this count with polynomial probes even for an atomic or singular overlap distribution. On product tori we use the estimate on a sequence of dyadic spectral intervals. We state precisely the finite-volume identities needed for that application. No rate of convergence to the local overlap law is required.
+\end{abstract}
+
+\section{Polynomial identities and synchronization}
+
+Let $Z=(A,B)$ be a jointly replica-exchangeable pair of random symmetric infinite positive semidefinite arrays with diagonal one. Write $Z_{ab}=(A_{ab},B_{ab})$, and $Z^{[l]}$ for the first $l$ labels. Use the maximum norm on the coordinates of this restriction. For $D\ge 2$ say that $\GG(D)$ holds if
+\begin{equation}\label{e:GG}
+ \left|\E F(Z^{[l]})\left(l f(Z_{1,l+1})-\sum_{a=2}^l f(Z_{1a})-\E f(Z_{12})\right)\right|\le e^{-D}
+\end{equation}
+for $2\le l\le e^D$, $|F|\le1$, $\Lip(F)\le e^D$, and each monomial $f(x,y)=x^p y^q$, $p,q\ge0$, $p+q\le D$. We use the scalar version for a single Gram array with $f(x)=x^p$. Tests can always be defined on the full coordinate cube.
+
+\begin{theorem}\label{t:sync}
+There exists an absolute $t_0>0$ with the following property. Suppose $0<t\le t_0$, $A_{12}$ and $B_{12}$ have the same law, and $\GG(t^{-400})$ holds. Then
+\[
+ \E(A_{12}-B_{12})^2\le t .
+\]
+\end{theorem}
+
+We follow the geometric strategy of the ultrametricity and synchronization theorems of Panchenko \cite{ultra,sync}. The main quantitative issue is the number of labels needed for duplication. One-at-a-time iteration can make the logarithm of this number grow exponentially in the number of duplicates. We use three rounds regardless of the desired precision.
+
+\section{Isolation with a moving threshold}
+
+We first prove a scalar bound, writing $R$ for the array. All constants below are numerical. We take $s>0$ sufficiently small below.
+\begin{proposition}\label{p:ultra}
+For all sufficiently small $s>0$, scalar $\GG(s^{-100})$ implies
+\[
+ \PP\{R_{23}<\min(R_{12},R_{13})-s\}\le s .
+\]
+\end{proposition}
+
+Put $D=s^{-100}$, $\delta=s^2/10^4$, $\zeta=\exp(-s^{-28})$. We record the error for logistic tests. Let
+\[
+ h(x)=\frac{a e^{b(x-q)}}{1+a e^{b(x-q)}},\qquad a>0,\quad q\in\R,\quad 0<b\le s^{-57}.
+\]
+For $l\le 2e^{s^{-27}}$, scalar \eqref{e:GG} holds for $h$ with error $\zeta$, under the same restriction on $F$.
+
+Indeed, on $|\operatorname{Im}x|\le 1/(1+b)$ this function is analytic of modulus at most one. Hence $h((z+z^{-1})/2)$ has Laurent coefficients bounded by $e^{-\lambda |k|}$ for $\lambda=1/(2+2b)$, by integration on the circles of radii $e^{\pm\lambda}$. The symmetric Laurent sum through $m=\lceil s^{-87}\rceil$ on the unit circle gives a Chebyshev polynomial approximation with error at most $2e^{-\lambda(m+1)}/(1-e^{-\lambda})$. Its monomial coefficient sum in absolute value is at most $4^{m+2}$ by the Chebyshev recurrence. The two error contributions in \eqref{e:GG}, at most $2l$ times the uniform error and $4^{m+2}e^{-D}$, sum to less than $\zeta$.
+
+\begin{lemma}[Simultaneous duplication]\label{l:dup}
+Let $N=\lceil\delta^{-1}\rceil$, $1\le w\le 2N$. Let $F\in[0,1]$ with $\Lip(F)\le \delta^{-1}$ depend on an anchor and $w$ witnesses. Suppose that $F>0$ requires each overlap between the anchor and a witness to be at most $q$. Assume
+\[
+ \E F\ge p>0,\qquad \PP(R_{12}\le q)\ge\alpha>0,\qquad
+ \alpha\ge s^8.
+\]
+Set
+\[
+ M=\left\lceil (100N/p)^{2/\alpha}\right\rceil
+\]
+and assume $\log M\le s^{-27}$. Then on $w$ witnesses and $N$ new labels, the following event has probability at least $M^{-N-1}$:
+\begin{enumerate}
+ \item each of the $N$ labels in place of the anchor gives $F>0$ with these witnesses,
+ \item their pairwise overlaps are at most $q+\delta$.
+\end{enumerate}
+Here the array satisfies the scalar hypothesis of Proposition~\ref{p:ultra}.
+\end{lemma}
+
+\begin{proof}
+Consider a fixed anchor (label 1), the witnesses and $M-1$ additional labels. Write $L=w+M$, and $l_0=w+1$. We will count anchors that have no overlap above $q+\delta$ with any of the other candidates. To do this by polynomials, use the functions
+\[
+ h_l(x)=\frac{a_l e^{b(x-q)}}{1+a_l e^{b(x-q)}},\quad g_l=1-h_l,\quad
+ a_L=e^{s^{-28}-b\delta},\quad
+ a_l=a_{l+1}\exp(4\log(l)/l),\quad l_0\le l<L .
+\]
+For example choose $b=\delta^{-1}(3s^{-28}+10(1+\log L)^2)$. Then $b\le s^{-57}$ for small $s$. We have $h_l(x)\le\zeta$ if $x\le q$ and $g_L(x)\le\zeta$ if $x\ge q+\delta$.
+
+Let $W_l=\prod_{l_0<j\le l}g_l(R_{1j})$, with $W_{l_0}=1$. Put $\bar W_l=\prod_{l_0<j\le l}g_{l+1}(R_{1j})$ and $u=\sum_{l_0<j\le l} h_{l+1}(R_{1j})$. Apply the logistic identity to $F\bar W_l$, of Lipschitz constant at most $\delta^{-1}+lb$. Since $\E h_{l+1}(R_{12})\le1-\alpha+\zeta$ and the witnesses contribute at most $w\zeta$ on $F>0$, for $p_*=1-\alpha/2$ we obtain
+\begin{equation}\label{e:step}
+ \E FW_{l+1}\ge
+ \E F\bar W_l\left(1-\frac{p_*+u}{l}\right)-\zeta .
+\end{equation}
+
+The shift in the logistic function pays for the $u$ term. Specifically
+\[
+ \log\frac{\bar W_l}{W_l}
+ =\sum_{l_0<j\le l}\log\big[1+(e^{4\log(l)/l}-1)h_{l+1}(R_{1j})\big]
+ \ge u\,\frac{4\log l}{l}
+ \ge -\log\left(1-\frac{u}{l-p_*}\right).
+\]
+The first inequality uses concavity in $h$. For the second, $0\le u\le l-2$. If $l\ge3$, convexity in $u$ bounds the rightmost expression by $u\log(l)/(l-2)$. If $l=2$, $u=0$. Thus the right side of \eqref{e:step} is at least $(1-p_*/l)\E FW_l-\zeta$. Iterating gives
+\[
+ \E FW_L\ge p\,\prod_{l=l_0}^{L-1}(1-p_*/l)-M\zeta
+ \ge p M^{-p_*}-M\zeta .
+\]
+Indeed $\log(1-p_*/l)\ge p_*\log(1-1/l)$, and $(l_0-1)/(L-1)\ge 1/M$.
+
+The probability that the anchor has $F>0$ and is isolated among candidates at threshold $q+\delta$ is at least $\E FW_L-\zeta$. Thus by exchangeability the mean number among all $M$ candidates satisfying these properties exceeds $2N$. With probability at least $1/M$ there are $N$ of them, since there are at most $M$. A union bound over the at most $M^N$ choices and exchangeability prove the result.
+\end{proof}
+
+\section{The geometric argument}
+
+\begin{proof}[Proof of Proposition~\ref{p:ultra}]
+Suppose the failure event has probability greater than $s$. By exchangeability we may restrict it to $R_{12}\ge R_{13}$ with probability greater than $s/2$. Partition $[-1,1]$ into at most $3/\delta$ intervals of length at most $\delta$. For some triple of bins the restricted event has probability at least $\alpha=c_0 s^7$ for an absolute $c_0>0$, by a union bound. Choose values $c=R_{12}$, $b'=R_{13}$, $a=R_{23}$ of one triple in this event and these bins. Thus $c\ge b'>a+s$. Start with one label of each of three types. With probability at least $\alpha$ their three overlaps are within $\delta$ of targets $c,b',a$.
+
+In three rounds replace the unique label of type $r$ by $N$ labels of type $r$, for $r=1,2,3$. At the end of round $r$ we require all cross-type overlaps within $(1+2r)\delta$ of their targets and all within-type overlaps at most $c+(1+2r)\delta$. For the step, take the old type-$r$ label as the anchor and all others as witnesses. Use as $F$ the cutoff equal to one on the previous event of constraints and decreasing linearly to zero at maximum-norm distance $\delta$ from it. Take $q=c+2r\delta$. The cutoff satisfies all witness bounds when positive, and $\PP(R_{12}\le q)\ge\alpha$. Lemma~\ref{l:dup} supplies the new event with the required bounds.
+
+For completeness, set $p_0=\alpha$ and recursively $M_r=\lceil(100N/p_{r-1})^{2/\alpha}\rceil$, $p_r=M_r^{-N-1}$. The logarithms of $M_1,M_2,M_3$ are respectively $O(s^{-8}),O(s^{-17}),O(s^{-26})$ since $N=O(s^{-2})$. Thus all three uses of the lemma are valid for sufficiently small $s$ and the final event has positive probability.
+
+On that event take Gram vectors for the labels, and denote by $v_1,v_2,v_3$ the averages in each type. Each has norm at most one and squared norm at most $c+7\delta+2/N$. Since $\langle v_1,v_2\rangle\ge c-7\delta$,
+\[
+ b'-a\le14\delta+|\langle v_1-v_2,v_3\rangle|
+ \le14\delta+\sqrt{28\delta+4/N}<s .
+\]
+This contradiction proves the proposition.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{t:sync}]
+Let $s=t^3/10^4$. Each of $A,B,C=(A+B)/2$ satisfies scalar $\GG(s^{-100})$ for small $t$. Indeed $(x+y)^k/2^k$ has coefficient sum one. Thus the probability of any failure of the ultrametric inequalities up to tolerance $s$ on the first triple for any of these three arrays is at most $9s$.
+
+Suppose $\E(A_{12}-B_{12})^2>t$. Then $\E|A_{12}-B_{12}|>t/2$. By equality of marginals the two oriented crossing probabilities
+\[
+ \PP(A_{12}>u,\ B_{12}\le u)=
+ \PP(B_{12}>u,\ A_{12}\le u)
+\]
+are equal for each $u$. Their common integral over $[-1,1]$ exceeds $t/4$. Set $\gamma=t/100$. Requiring the larger value to be at least $u+2\gamma$ and the smaller to be at most $u-2\gamma$ loses integrated probability at most $4\gamma$ in each orientation. Hence there exists $u$ where both tightened events have probability at least $t/16$.
+
+Take continuous functions $F_+(x,y),F_-(x,y)=F_+(y,x)$ in $[0,1]$ equal to one on these respective events, vanishing unless the two margins are at least $\gamma$, with Lipschitz constant at most $2/\gamma$. These are obtained by multiplying the two linear cutoff functions. Then
+\begin{equation}\label{e:cross}
+ \E F_+(Z_{12})F_-(Z_{13})\ge
+ \tfrac12(t/16)^2-o(t^2).
+\end{equation}
+Indeed apply \eqref{e:GG} at $l=2$ after approximating $F_-$ by a bivariate Bernstein polynomial on $[-1,1]^2$ of degree $m=\lceil t^{-8}\rceil$ in each variable. The uniform error is $O(\gamma^{-1}m^{-1/2})=O(t^3)$ by the binomial variance estimate. The absolute coefficient sum is at most $4^m$, by expanding the products in $(1\pm x)/2,(1\pm y)/2$. The old-label term for the unapproximated functions is nonnegative, proving \eqref{e:cross}.
+
+On the event of positive product in \eqref{e:cross} one has $A_{12}> A_{13}+s$ and $B_{13}> B_{12}+s$. Unless some ultrametric inequality fails, $A_{23}\le A_{13}+s$ and $B_{23}\le B_{12}+s$. It follows that $C_{23}\le\min(C_{12},C_{13})-\gamma+s$, again a failure. Thus the left side of \eqref{e:cross} is at most $9s$, a contradiction.
+\end{proof}
+
+\section{A long path needs only polynomially many replicas}
+
+For the last length scale, joint observations may be more costly than observations of either marginal. We give a variant in which the full duplication argument uses only the marginal identities. In the joint identities, needed for a distant pair of sites, we will only use a polynomial number of old labels. The price is a truncation near the lower endpoint.
+
+For integer $K\ge 3$ suppose the following hold:
+\begin{enumerate}
+ \item $A,B$ have identical one-pair laws and each satisfies scalar $\GG(K^{4000})$.
+ \item The joint monomial identities \eqref{e:GG} hold for $2\le l\le K$, degrees $p+q\le K^{4000}$ and $\Lip(F)\le e^{K^{4000}}$, with error $e^{-K^{4000}}$.
+\end{enumerate}
+For $0<\eta<1$ let $q_\eta$ be the lower $\eta$-quantile of $A_{12}$, the infimum of the $q$ with $\PP(A_{12}\le q)\ge\eta$. Put $T_\eta(x)=(x-q_\eta)_+$.
+
+\begin{theorem}\label{t:poly}
+Under the last two hypotheses, uniformly for sufficiently large $K$ and all $0<\eta<1$,
+\[
+ \E|T_\eta(A_{12})-T_\eta(B_{12})|\le C K^{-\eta/2}.
+\]
+\end{theorem}
+
+\begin{proof}
+Fix a threshold $u\in[-1,1]$ and write $A_{ij}^*=\one_{\{A_{ij}>u\}}$, $B_{ij}^*=\one_{\{B_{ij}>u\}}$. Put
+\[
+ a=\E A_{12}^*=\E B_{12}^*,\qquad c=\E A_{12}^* B_{12}^*,\qquad b=a-c .
+\]
+We first discard threshold values in a set of small total length. By Fubini
+\[
+ \int_{-1}^1\PP(|A_{12}-u|\le 2K^{-40})\dd u\le 4K^{-40}.
+\]
+Thus outside a set of length $4K^{-20}$ or less the probability inside is at most $K^{-20}$. Work at such a threshold. By Proposition~\ref{p:ultra} with $s=K^{-40}$, the two indicator graphs on $K+1$ labels, with diagonal set to one, are both partitions (their edges describe equivalence) except on an event of probability $O(K^{-18})$. Indeed it suffices to avoid all failures for the triples and all entries close to the threshold.
+
+For $2\le j\le K$ we have the following prediction rules in expectation tested against any bounded function of the two graphs on the old labels. In a row $i\le j$, replace
+\begin{align}
+ A^*_{i,j+1} &\ \leadsto\ \frac{a+\sum_{h\le j:\ h\ne i} A^*_{ih}}{j},\label{e:pred1}\\
+ B^*_{i,j+1} &\ \leadsto\ \frac{a+\sum_{h\le j:\ h\ne i} B^*_{ih}}{j},\nonumber\\
+ A^*_{i,j+1} B^*_{i,j+1}
+ &\ \leadsto\ \frac{c+\sum_{h\le j:\ h\ne i} A^*_{ih} B^*_{ih}}{j}.\label{e:pred2}
+\end{align}
+The errors are $O(K^{-18})$ times the supremum norm of the test. To verify this for a test bounded by one, replace the indicators by linear ramps of width $K^{-40}$ and the test by its multilinear interpolation on the indicator cube. This has Lipschitz constant $O(K^{42})$ as a function of the old overlaps, by telescoping one coordinate at a time. Such replacements cost $O(K^{-18})$ by the threshold exclusion. Approximate the new-label ramp or product of ramps by a Bernstein polynomial of degree $\lceil K^{130}\rceil$ in each variable. Uniform approximation costs $O(K^{-25})$ by the binomial variance estimate and the coefficient sum is at most $4^{\lceil K^{130}\rceil}$. Apply the joint identities and undo the replacements. The rules are exact at $j=1$ for constant tests.
+
+Let $E_j$ be the event that the first $j$ labels form one $A^*$ class, meaning that all their edges are present. Write $D_j$ for the number of $B^*$ classes on these labels, and use $D_j=1$ if the old graph fails to be a partition. Put
+\[
+ P_j=\PP(E_j),\qquad M_j=\E \one_{E_j} D_j,\qquad W_j=M_j-P_j .
+\]
+On $E_j$, consider one representative of each $B^*$ class using the least label of that class. If the class has size $m$, the predicted probability that the new label joins it is $(a+m-1)/j$, while that of joining it and the old $A^*$ class simultaneously is $(c+m-1)/j$. These statements are understood only in the tested sense of \eqref{e:pred1}--\eqref{e:pred2}. The predicted probability of joining the old $A^*$ class is $(a+j-1)/j$.
+
+Two consequences suffice. First, the events of joining a specified $B^*$ class and leaving the old $A^*$ class are pairwise disjoint as the specified class varies. Thus
+\begin{equation}\label{e:bound}
+ b M_j\le (1-a)P_j+O(K^{-15}).
+\end{equation}
+Second, on joining the $A^*$ class, $D_j$ increases by one exactly when no old $B^*$ class is joined. Summing the predictions therefore gives
+\begin{align*}
+ P_{j+1}&=\frac{a+j-1}j P_j+O(K^{-15}),\\
+ M_{j+1}&=\frac{a+j-1}j M_j+
+ \frac{(a-1)P_j+(1-c)M_j}{j}+O(K^{-15}),\\
+ W_{j+1}&=(1+b/j)W_j+(b/j)P_j+O(K^{-15}).
+\end{align*}
+The error bounds allow for summing over at most $j$ possible representatives, a factor of at most $j$ for the count or clearing a denominator, and discarding the event of partition failure. All tests for the representatives use old labels only.
+
+Since $W_2=b$ and $W_j\ge 0$, it follows that $W_K\ge b-O(K^{-14})$. Also $P_K\le K^{a-1}+O(K^{-14})$ by multiplying the factors $1-(1-a)/j$. Using \eqref{e:bound} and $M_K\ge W_K$ gives
+\[
+ b^2\le K^{a-1}+O(K^{-14}).
+\]
+For all retained $u\ge q_\eta$, $a\le1-\eta$. The expectation in the theorem is the integral of $2b$ over $[q_\eta,1]$, so including the excluded set proves the claim.
+\end{proof}
+
+\paragraph{Size of the long-path tests.}
+For the joint identities in Theorem~\ref{t:poly}, it suffices to take $\Lip(F)\le K^{45}$, monomial degree $\le K^{140}$ and error $e^{-K^{140}}$, by the same approximation argument. The strong marginal identities are used solely to estimate the probability of partition failure.
+
+\section{A reduction for bounded-side product tori}
+
+This section is a conditional application. We isolate the monomial test estimates needed from a spin-glass model. The proof does not assume any rate of convergence for local overlaps.
+
+Let $\mathbb T=(\mathbb Z/L\mathbb Z)^d$, $3\le L\le L_0$ and $d\to\infty$. Let $n=L^d$, $S$ be the nearest-neighbor simple random walk and $T=(I+S)/2$. Write $P$ for the Fourier projection to eigenvalues of $T$ at least $3/4$. Take any replica-exchangeable spin sequence with translation-invariant joint law and put
+\[
+ X_i^{ab}=\sigma_i^a\sigma_i^b,\; R^{ab}=S X^{ab},\;
+ Q_{ab}=n^{-1}\sum_i X_i^{ab},\;
+ A^{ab}_{j,i}=(T^j X^{ab})_i,\; Y^{ab}_{j,i}=[(P T^j X^{ab})_i]_{[-1,1]} .
+\]
+The last operation clips to the indicated interval. We use the actual Gram arrays $A_{j,i}$ in the synchronization results. Only the old tests in the following hypothesis use the $Y$'s. Write $(x,y)_n=n^{-1}\sum_i x_i y_i$.
+
+Take scales $J=J_d\to\infty$ a power of two, $1\le k=k_d\le d$ and $K=K_d\to\infty$ an integer such that
+\begin{equation}\label{e:scales}
+ K^{4000}\le\tfrac14\sqrt J,\qquad \log(d/k)=o(\log K).
+\end{equation}
+For $j$, $z\in\mathbb T$ and $m$ sites $x_h$ each within graph distance $j$ of $0$ or $z$, set
+\[
+ U_{ab}=\prod_{h=1}^m X^{ab}_{x_h}.
+\]
+We allow repetitions, equivalently cancelling even multiplicities. The required test estimate is
+\begin{equation}\label{e:hyp}
+ \left|\E F(Y_{j,0}^{[l]},Y_{j,z}^{[l]})
+ \left(l U_{1,l+1}-\sum_{a=2}^l U_{1a}-\E U_{12}\right)\right|\le\epsilon .
+\end{equation}
+Here $|F|\le 1$ with Lipschitz constant at most $H$, always in the maximum norm. We use two ranges:
+\begin{enumerate}
+\item For dyadic $j$ from a sufficiently large fixed constant through $J$, $\dist(0,z)\le j$, take $m\le\sqrt j$, $2\le l\le e^{\sqrt j}$, $H=e^{\sqrt j}$ and $\epsilon=e^{-\sqrt j}$.
+\item At $j=J$, $\dist(0,z)\le k$, take $m\le K^{140}$, $2\le l\le K$, $H=K^{45}$ and $\epsilon=e^{-2 K^{140}}$.
+\end{enumerate}
+
+\begin{theorem}\label{t:tor}
+Assume \eqref{e:scales}, \eqref{e:hyp} in both ranges and
+\begin{equation}\label{e:defect}
+ \E (R^{12},(I-S)R^{12})_n\longrightarrow0 .
+\end{equation}
+Then
+\[
+ \E\pn{R^{12}-Q_{12}\one}^2\longrightarrow0 .
+\]
+Consequently, if the array at a uniform site has a limiting distribution, the global overlap array has that same limiting distribution.
+\end{theorem}
+
+For example $k=\lfloor d/(\log d)^C\rfloor$ for any fixed $C>0$, $K=\lceil\exp((\log\log d)^2)\rceil$ and $J$ the next power of two above $16K^{8000}$ satisfy \eqref{e:scales}. All the short-path scales are then $d^{o(1)}$. One may also work with $K=(\log d)^M$ rounded up, for each fixed arbitrarily large $M$, and $J$ chosen accordingly. Indeed, for fixed $\eta$ the last argument below only needs $(d/k)K^{-\eta/2}\to0$, so $M$ can be chosen after $\eta$.
+
+\begin{proof}
+Averaging \eqref{e:hyp} over independent endpoints with the $j$-step lazy walk laws started from $0$ or $z$ gives exactly a monomial in $(A_{j,0},A_{j,z})$. Translation invariance and the spectral bound give
+\[
+ \E|Y^{ab}_{j,i}-A^{ab}_{j,i}|^2
+ \le \E\pn{(I-P)T^j X^{ab}}^2\le (3/4)^{2j}.
+\]
+Thus replacing both old marks by $A$ costs at most $4l^3 H(3/4)^j$. In the first range the pair of Gram arrays therefore satisfies $\GG(\sqrt j/2)$ for large $j$. In the second range it meets the weaker joint hypotheses following Theorem~\ref{t:poly}. The strong scalar hypotheses for that theorem follow from the first range at $j=J$ and \eqref{e:scales}.
+
+In the remainder abbreviate $X=X^{12}$. By Theorem~\ref{t:sync} in the first range,
+\[
+ \E|A^{12}_{j,0}-A^{12}_{j,z}|^2\le C j^{-1/800},\qquad \dist(0,z)\le j .
+\]
+Average $z$ with law $T^j(0,\cdot)$ to obtain
+\begin{equation}\label{e:shell}
+ \E (X,T^{2j}(I-T^j)X)_n\le C j^{-1/800}.
+\end{equation}
+Let $\nu$ be the expected squared spectral mass of $X$ for $T$, so that $\int f(r)\nu(\dd r)=\E(X,f(T)X)_n$. This is a probability measure on $[0,1]$. The integrand $r^{2j}(1-r^j)$ in \eqref{e:shell} is bounded below by an absolute constant on $1/(2j)\le 1-r\le 1/j$ for $j\ge2$. Thus for each sufficiently large fixed dyadic $j_0$, summation over dyadic $j$ from $j_0$ through $J$ bounds the mass of $1/(2J)\le 1-r\le 1/j_0$ by $C' j_0^{-1/800}$.
+
+On $1-r<1/(2J)$ we have $|(2r-1)-r^J|^2\le C r^{2J}(1-r^J)$, using $1-r\le1-r^J$ and the positive lower bound for $r^{2J}$. On $1-r>1/j_0$ the integral of $(2r-1)^2$ tends to zero by \eqref{e:defect}, and $r^J$ vanishes uniformly. Taking the large dimension limit then $j_0\to\infty$ proves
+\begin{equation}\label{e:approx}
+ \E\pn{S X-T^J X}^2=\int |(2r-1)-r^J|^2\nu(\dd r)\longrightarrow0 .
+\end{equation}
+
+Finally take $0<\eta<1$ fixed and let $D_i=T_\eta(A^{12}_{J,i})$ with the common quantile from Theorem~\ref{t:poly}. Averaging the second range over $z$ of law $T^k(0,\cdot)$, using $|D_i-D_{i'}|\le 2$, gives
+\[
+ \E(D,(I-T^k)D)_n\le C K^{-\eta/2}.
+\]
+Every nonconstant mode has $T$-eigenvalue at most $1-c(L_0)/d$, by the product Fourier formula. Therefore $I-T^k$ has gap at least $c'(L_0) k/d$ for $k\le d$. Writing $\overline D$ for the spatial mean, we get
+\[
+ \E\pn{D-\overline D\one}^2\le C(L_0)(d/k) K^{-\eta/2}\longrightarrow0 .
+\]
+The squared error in replacing $T^J X$ by $D+q_\eta\one$ is at most $4\eta$ in expected normalized norm, since the strict lower tail at the quantile has probability at most $\eta$. The spatial mean of $T^J X$ is $Q_{12}$. Project away the constants, let $\eta\downarrow0$ and apply \eqref{e:approx}. Exchangeability gives the result simultaneously on any finite list of replica pairs.
+\end{proof}
+
+\paragraph{Averaged versions of the hypothesis.}
+It suffices in each range to bound the absolute error after averaging over the endpoints for each monomial. Also, one may include independent auxiliary randomness and take tests averaged over translates whenever translation invariance is recovered after annealing. The centering in \eqref{e:hyp} is by the unconditional mean. A random conditional centering requires separate control.
+
+\paragraph{Cost of the projection.}
+The rank of $P$ is at most $n e^{-c d}$. In fact the eigenvalue of $T$ at a uniformly chosen frequency is $1/2$ plus half the mean of $d$ independent mean-zero cosines in $[-1,1]$, so the bound follows from Hoeffding's inequality. The map $X\mapsto Y$ is a contraction in normalized Euclidean distance. In particular the image of the spin-product cube has a covering of radius $u\le1$ of size at most $(1+2/u)^{\operatorname{rank} P}$, by taking a ball covering before clipping. Projection is useful here because the exponentially small empirical error for old marks can be used first. Only after the monomial identities have been derived does one need to pay the $(3/4)^j$ approximation cost.
+
+\begin{thebibliography}{9}
+\bibitem{ultra} D. Panchenko, The Parisi ultrametricity conjecture, \href{https://arxiv.org/abs/1112.1003}{arXiv:1112.1003}.
+\bibitem{sync} D. Panchenko, The free energy in a multi-species Sherrington--Kirkpatrick model, \href{https://arxiv.org/abs/1310.6679}{arXiv:1310.6679}.
+\end{thebibliography}
+\end{document}

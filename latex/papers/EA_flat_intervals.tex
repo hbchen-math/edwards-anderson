@@ -1,0 +1,76 @@
+\documentclass[11pt]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,booktabs,microtype}
+\usepackage[a4paper,margin=1.08in]{geometry}
+\usepackage[colorlinks=true,allcolors=blue]{hyperref}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{proposition}[theorem]{Proposition}
+\newcommand{\E}{\mathbb E}
+\newcommand{\PP}{\mathbb P}
+\newcommand{\R}{\mathbb R}
+\newcommand{\Var}{\operatorname{Var}}
+\newcommand{\tr}{\operatorname{tr}}
+\newcommand{\op}{\mathrm{op}}
+\newcommand{\HS}{\mathrm{HS}}
+\newcommand{\one}{\mathbf 1}
+\newcommand{\av}[1]{\langle #1\rangle}
+\newcommand{\dd}{\,\mathrm d}
+\numberwithin{equation}{section}
+\setlength{\emergencystretch}{1em}
+\newcommand{\Cov}{\operatorname{Cov}}
+\newcommand{\Lip}{\operatorname{Lip}}
+\title{Flat intervals between regions of small oscillation}
+\author{EA project research notes}
+\date{19 December 2026}
+\begin{document}
+\maketitle
+\noindent The estimate in Section 4 of \texttt{EA\_copy.tex} controls the oscillation of a field on connected regions where its directional differences have sufficient energy. The following scalar example shows a limitation of arguments using just that oscillation, stationarity, reflection symmetry and the short displacement estimate.
+
+Fix $0\le a<1/2$ and let $m=\lfloor d/2\rfloor$, $L=\lceil d^{1+a}\rceil$ and $k=\lfloor d/\log^4 d\rfloor$. On a torus of equal sides $L$ use the first $m$ axes as active. For a scalar field $X$ let
+\[
+ E(x)=\sum_{i=1}^{m}\big(X(x+h_i e_i)-X(x-h_i e_i)\big)^2,
+ \qquad 1\le h_i\le k/8 .
+\]
+Join positions at active graph distance at most $k/4$.
+
+\begin{proposition}
+There are $[0,1]$-valued random fields $X$ invariant in law under translations, active reflections and permutations of the active axes, with all the following properties.
+\begin{enumerate}
+\item For every realization, every active move of length at most $k$ changes $X$ by at most $C d^{-1/2-a}/\log^4d$.
+\item For every choice of the lengths $h_i$, even depending on the vertex, the oscillation on every connected component of $\{E>0\}$ is at most $d^{-1/4}$ for large $d$.
+\item Let $V_j$ be the independent stationary walk taking steps $\pm2\lfloor k/32\rfloor e_i$ uniformly among the $2m$ choices. At $n=\lceil mL^2/k^2\rceil$,
+\[
+ \liminf_{d\to\infty}\E |X(V_n)-X(V_0)|^2>0 .
+\]
+\end{enumerate}
+\end{proposition}
+
+\begin{proof}
+Take independent phases $\theta_i$ uniform on $[0,2\pi]$. Put
+\[
+ F(x)=m^{-1/2}\sum_{i=1}^m\cos(\theta_i+2\pi x_i/L),\quad
+ \ell=d^{-1/4},
+\]
+\[
+ \rho(t)=\int_0^t \one_{\{s/\ell-\lfloor s/\ell\rfloor<1/2\}}\dd s ,
+ \quad
+ X=\tfrac12(1+\tanh\rho(F)).
+\]
+The law has the required symmetries. For the first claim even $F$ has the stated bound by the Lipschitz property of cosine, with bound $b=2\pi k/(L\sqrt m)$. If $E(x)>0$, $F(x)$ lies within $b$ of some $[j\ell,(j+1/2)\ell]$ with integer $j$, because $\rho$ is flat elsewhere. Consecutive vertices of positive energy must use the same interval since $b=o(\ell)$. The second claim follows immediately.
+
+For the walk, each cosine is an eigenfunction with eigenvalue
+\[
+ \lambda=1-\frac{1-\cos(4\pi\lfloor k/32\rfloor/L)}{m}.
+\]
+Each $F(V_j)$ has variance $1/2$ and bounded fourth moment by independence of the phases. Therefore
+\[
+ \E |F(V_n)-F(V_0)|^2=1-\lambda^n
+ \longrightarrow 1-\exp(-8\pi^2/32^2)>0.
+\]
+By Cauchy--Schwarz and the fourth moment bound, restricting both endpoint values to a sufficiently large fixed compact interval retains a positive lower bound. There $t\mapsto(1+\tanh(t/2))/2$ has derivative bounded below, and the scalar map defining $X$ differs from it by $O(\ell)$ since $|\rho(t)-t/2|\le\ell$. This proves the last assertion.
+\end{proof}
+
+The example imposes neither replica predictions nor positive semidefinite constraints on an array. To obtain a sharper spatial estimate from the connected-region result, further information of that type or another model-specific property would be needed.
+\end{document}

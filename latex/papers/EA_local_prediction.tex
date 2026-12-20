@@ -1,0 +1,247 @@
+\documentclass[11pt]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,booktabs,microtype}
+\usepackage[a4paper,margin=1.08in]{geometry}
+\usepackage[colorlinks=true,allcolors=blue]{hyperref}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}{Lemma}[section]
+\newtheorem{corollary}{Corollary}[section]
+\newtheorem{proposition}{Proposition}[section]
+\newcommand{\E}{\mathbb E}
+\newcommand{\R}{\mathbb R}
+\newcommand{\one}{\mathbf 1}
+\newcommand{\av}[1]{\langle #1\rangle}
+\newcommand{\dd}{\,\mathrm d}
+\newcommand{\tr}{\operatorname{tr}}
+\newcommand{\nn}[1]{\|#1\|_{2,n}}
+\newcommand{\cut}[1]{\|#1\|_{\infty\to1}}
+\newcommand{\au}{\operatorname{aut}}
+\newcommand{\Ty}{\mathcal T}
+\newcommand{\Q}{\mathsf Q}
+\newcommand{\PX}{\mathsf P}
+\numberwithin{equation}{section}
+\setlength{\emergencystretch}{1em}
+
+\title{The local law of a magnetization predictor\\with spatially varying observations}
+\author{EA project research draft}
+\date{17 December 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+Independent observations of bonds and fields may have a different channel at every edge and site. Under the hypotheses of the universal tree predictor, we identify the spatial law of its output. The target at each site uses a scalar Gaussian evaluated at a variance determined by a vector fixed point. The approximation holds after any bounded linear projection with sublinear squared Hilbert--Schmidt norm, for arbitrary uniformly bounded Lipschitz functions of the output and measurable site labels. The proof separates single branches at a root, computes their Gaussian moments, and obtains an operator bound for the covariance of polynomial tests by counting connections between two roots.
+\end{abstract}
+
+\section{Statement}
+
+We use the notation and hypotheses of \cite[Theorem~5.1]{trees}. We recall the data. The spins have exponent
+\[
+ \beta\sum_{i<j} W_{ij}\sigma_i\sigma_j+\sum_i H_i\sigma_i,\qquad
+ H_i=h+\sqrt v\,g_i,\quad \beta>0,\quad v\ge0,\quad h^2+v>0 .
+\]
+The pairs $(W_e,O_e)$ and $(g_i,Y_i)$ are independent over all unordered pairs $e$ and sites $i$. The bonds are centered with finite variance, $g_i$ are standard Gaussian, and $O_e,Y_i$ are labels in standard Borel spaces. Put
+\[
+ \widehat m_i=\E[\av{\sigma_i}\mid (O_e)_e,(Y_j)_j],\qquad
+ C_{ij}=\E W_{ij}^2,\qquad D_{ij}=\E(\E[W_{ij}\mid O_{ij}])^2 .
+\]
+Take zero diagonals. Assume a symmetric nonnegative zero-diagonal reference $S$ satisfies
+\begin{gather*}
+ S\one\le\one,\quad \one^\top S\one=n+o(n),\quad \tr S^2=o(n),\\
+ \cut{C-S}=o(n),\qquad
+ \sum_e \E W_e^2\min(1,|W_e|)=o(n).
+\end{gather*}
+We assume one of the following conditions.
+\begin{enumerate}
+ \item $D_{ij}\le\tau C_{ij}$ for some fixed $\tau<1$.
+ \item The site pairs have a common fixed law with $\E\operatorname{Var}(H_i\mid Y_i)>0$.
+ \item The SK Parisi measure $\mu$ at these parameters is a point mass.
+ \item The site pairs have a common fixed law and $\cut{D-\tau S}=o(n)$ for some fixed $\tau<1$.
+\end{enumerate}
+
+Write $B=\beta^2$, $a=\min\operatorname{supp}\mu>0$, $F(x)=\Phi_x(a,x)$ and $L(x)=\Phi_x(0,x)=\E F(x+\sqrt{Ba}\,G)$ for the scalar Parisi solution of \cite{trees}. For independent standard Gaussian $G,N$ independent of all data put
+\begin{align*}
+ M_{i,c}(Y_i,G)&=\E[F(H_i+\sqrt{Bc}\,G+\sqrt{B(a-c)}\,N)\mid Y_i,G],\\
+ \mathcal K_i(c)&=\E[M_{i,c}(Y_i,G)^2],\qquad 0\le c\le a.
+\end{align*}
+Use the posterior bonds and their variances
+\[
+ b_{ij}=\max(1,(C\one)_i,(C\one)_j)^{-1/2},\qquad
+ X_{ij}=b_{ij}\E[W_{ij}\mid O_{ij}],\qquad D^0_{ij}=\E X_{ij}^2.
+\]
+Thus $D^0\one\le\one$. The solution $s\in[0,a]^n$ of
+\begin{equation}\label{eq:fixed}
+ \gamma=D^0s,\qquad s_i=\mathcal K_i(\gamma_i)
+\end{equation}
+exists and is unique by \cite[Section~5]{trees}.
+
+\begin{theorem}\label{th:main}
+Let $\psi_i(y,x)$ be measurable, bounded by one and $1$-Lipschitz in $x\in[-1,1]$. Subject to the hypotheses, labels, functions and distributions may depend on $n$. Define
+\[
+ f_i=\psi_i(Y_i,\widehat m_i),\qquad
+ d_i=\E[\psi_i(Y_i,M_{i,\gamma_i}(Y_i,G))].
+\]
+Then for every deterministic sequence of matrices $P$ with $n$ columns, operator norm at most one and $\tr(P^\top P)=o(n)$,
+\[
+ \lim_n \frac1n\E\|P(f-d)\|_2^2=0 .
+\]
+\end{theorem}
+
+The constant rank-one projection gives the empirical law, with a possibly different target at each site. The theorem also applies to the simultaneous averages on any partition into $o(n)$ blocks, using the orthogonal projection onto block-constant vectors. In the point-mass case it allows exact observations and thus describes the Gibbs magnetization itself.
+
+\section{Trees and truncation}
+
+Write $\ell_{i,j}=\E[L^{(j)}(H_i)\mid Y_i]$. These random variables are bounded by constants depending only on $j$ and the fixed model parameters. For a rooted unordered tree $T$ use $\au(T)$ for the number of root-preserving automorphisms, $o$ for its root, $k(T)$ for its number of edges and $j_u$ for the number of children of a vertex $u$. For a bond array $Z$ set
+\[
+ U_{T,i}(Z)=\frac{\beta^{k(T)}}{\au(T)}
+ \sum_{\substack{\iota:V(T)\hookrightarrow[n]\\\iota(o)=i}}
+ \prod_u\ell_{\iota(u),j_u}\prod_{uw\in E(T)} Z_{\iota(u)\iota(w)} .
+\]
+By \cite[Theorem~5.1]{trees},
+\begin{equation}\label{eq:input}
+ \limsup_n\E\nn{\widehat m-\sum_{k(T)\le K} U_T(X)}^2\le
+ \sum_{k>K} c_k,\qquad
+ c_k=\sum_{k(T)=k}\frac{B^k}{\au(T)}
+ \prod_u \E[L^{(j_u)}(H)^2] ,
+\end{equation}
+where $\sum_k c_k=a$, $\nn z^2=n^{-1}\|z\|_2^2$ and $H\sim N(h,v)$.
+
+We can replace $X$ in \eqref{eq:input} by independent centered $Z$ with $|Z_e|\le\delta_n\downarrow0$. Indeed, for fixed $u>0$, on $|X_e|>u$ one has $|X_e|\le2\E[|W_e|\one_{\{|W_e|>u/2\}}\mid O_e]$. Hence $\sum_e\E X_e^2\one_{\{|X_e|>u\}}=o(n)$. Take $Z_e$ to be $X_e\one_{\{|X_e|\le\delta_n/2\}}$ centered, choosing $\delta_n$ decreasing sufficiently slowly. Then the matrix $A$ of variances of $Z$ satisfies
+\[
+ 0\le A_{ij}\le\E Z_{ij}X_{ij}\le D^0_{ij},
+ \qquad\sum_{ij}(D^0_{ij}-A_{ij})=o(n).
+\]
+
+For a symmetric nonnegative zero-diagonal matrix $R$ with $R\one\le\one$ define
+\[
+ w_{T,i}(R)=\frac{B^{k(T)}}{\au(T)}
+ \sum_{\substack{\iota:V(T)\to[n]\\\iota(o)=i}}
+ \prod_u\E[\ell_{\iota(u),j_u}^2]\prod_{uw\in E(T)}R_{\iota(u)\iota(w)} .
+\]
+This weight allows noninjective maps and includes separate expectation factors even at a repeated index. By leaf removal and Jensen, $\sum_{k(T)=k} w_{T,i}(R)\le c_k$. For each fixed $T$,
+\[
+ \frac1n\sum_i (w_{T,i}(D^0)-w_{T,i}(A))=o(1).
+\]
+Indeed telescope the product over edges and sum branches inward to the chosen difference edge, using the bounded site factors and row sums at most one. The same bound holds for the difference restricted to injective maps. Orthogonality over edge images gives
+\[
+ \E\nn{U_T(X)-U_T(Z)}^2
+ \le\frac1n\sum_i (w_{T,i}(D^0)-w_{T,i}(A)) .
+\]
+To see this, for an injective edge image exactly $\au(T)$ maps coincide at fixed root. The mixed term uses $\E Z_{ij}X_{ij}\ge A_{ij}$ on each edge. This proves the replacement in \eqref{eq:input} for each fixed cutoff.
+
+\section{A Gaussian variable for each branch}
+
+Write $U_{T,j}^{(-i)}(Z)$ for the sum defining $U_{T,j}(Z)$ with the value $i$ forbidden in the image. Define
+\[
+ Z_{T,i}^*=\beta\sum_{j\ne i}Z_{ij}U_{T,j}^{(-i)}(Z),
+ \qquad v_{T,i}=B\sum_j A_{ij} w_{T,j}(A).
+\]
+The branch variable $Z_{T,i}^*$ is independent of $Y_i$. Take independent centered Gaussian variables $G_{T,i}$ of variances $v_{T,i}$ independent of the labels, allowing zero variances.
+
+Define the monic Hermite polynomials of variance $v$ by
+\[
+ e^{tx-vt^2/2}=\sum_{m\ge0}\frac{t^m}{m!}H_m(x;v).
+\]
+For a tree $T$ let $m_U(T)$ be the multiplicity of the branch shape $U$ among its root children. Write
+\[
+ V_{T,i}(z)=\ell_{i,j_o}\prod_{U:m_U(T)>0}
+ \frac{H_{m_U(T)}(z_U;v_{U,i})}{m_U(T)!}.
+\]
+
+\begin{lemma}\label{lem:wick}
+Fix a finite collection of branch shapes. All joint moments of $(Z^*_{U,i})_U$ differ by $o(1)$ from those of $(G_{U,i})_U$ uniformly over $i$. For each fixed tree $T$,
+\[
+ \sup_i \E\left|U_{T,i}(Z)-V_{T,i}(Z^*_{\cdot,i})\right|^2\to0 .
+\]
+\end{lemma}
+\begin{proof}
+At root $i$, $U_{T,i}(Z)$ is the product of the $j_o$ branch sums, with repetitions according to $m_U(T)$, restricted to disjoint images off the root, multiplied by
+$\ell_{i,j_o}/\prod_U m_U(T)!$. This follows by factoring the automorphism number at the root. To compute any fixed joint moment of the branch sums and such restricted products, condition on the root label. Think of the branches in each restricted product as a group. An individual branch sum counts as a singleton group.
+
+Expand and classify the terms by coincidences of vertices between branches. The number of patterns depends only on the fixed moment and tree shapes. Each union graph is connected to the prescribed root. Edges used once give zero. On an edge of multiplicity $r\ge2$ the absolute moment is at most $\delta_n^{r-2}A_{xy}$. Bounded site factors and summing inward along a spanning tree give a uniform bound for each pattern. Any excess edge above a spanning tree costs at most $\max A_{xy}\le\delta_n^2$, and any multiplicity above two costs a factor $\delta_n$. Thus only unions that are trees with every edge used twice contribute at order one.
+
+In such a union, each first edge is traversed by exactly two branches from different groups. All descendants in that component of the union with root removed must belong to these same two branches. Every edge is traversed twice, so their images and shapes coincide. Different pairs have disjoint images off the root. For a paired shape $U$ the two sums give $v_{U,i}$ up to the restriction to disjoint injective images. Indeed there are $\au(U)$ matching maps in the second factor once the first image map is fixed. Removing all injectivity restrictions between and within these paired images costs $O(\delta_n^2)$ by the same spanning-tree argument, since identifying two vertices in the original tree produces a loop, a repeated edge or a cycle. A loop has zero weight and a repeated edge here gives a repeated variance factor.
+
+The surviving rule therefore pairs equal shapes across different groups with weights $v_{U,i}$. This is exactly the joint moment rule for Gaussian products with each group replaced by its Hermite product. Indeed the expectation of the product of the generating exponentials over groups $g$ is
+\[
+ \exp\left(\sum_U v_{U,i}\sum_{g<h}t_{U,g}t_{U,h}\right),
+\]
+whose derivatives count these pairings. The root factors and group factorials are the same in the two expansions. The estimates are uniform in the root label, with bounded moments at each fixed order. This proves the first assertion by taking singleton groups alone. For the second, expand the squared difference. The limiting Gaussian rule replaces each $U_{T,i}(Z)$ by $V_{T,i}(G_{\cdot,i})$ and each branch sum by its Gaussian coordinate, so the corresponding Gaussian difference vanishes identically.
+\end{proof}
+
+\section{The local mean of a test}
+
+Extend the functions $\psi_i(y,x)$ by clipping the real input to $[-1,1]$. Fix $K$ and write
+\[
+ R_i=\sum_{k(T)\le K} U_{T,i}(Z),\qquad
+ Q_i(z)=\sum_{k(T)\le K} V_{T,i}(z).
+\]
+Only shapes $U$ with $k(U)<K$ occur as branch variables in $Q_i$. By Lemma~\ref{lem:wick},
+\begin{equation}\label{eq:local}
+ \sup_i\left|\E\psi_i(Y_i,R_i)-\E\psi_i(Y_i,Q_i(G_{\cdot,i}))\right|\to0 .
+\end{equation}
+Indeed we may first replace $R_i$ by $Q_i(Z^*_{\cdot,i})$ using the Lipschitz property. The branch vectors are independent of $Y_i$. On every sequence of sites one can pass to a subsequence where all variances converge. By the moment lemma and determinacy of the Gaussian moments the branch vector then converges in law to that Gaussian limit. The test functions of the vector after averaging over the root label are uniformly bounded and equicontinuous on compact sets, since all polynomial coefficients are bounded. Tightness and compact approximation prove the assertion for this subsequence and hence uniformly.
+
+For the Gaussian calculation put
+\[
+ s_i^A=\sum_T w_{T,i}(A),\qquad
+ \gamma^A=As^A,\qquad
+ Z_i^\circ=\sum_U G_{U,i}.
+\]
+The expansions by root children in \cite[Section~5]{trees} give $s_i=\sum_T w_{T,i}(D^0)$. Therefore $0\le s_i^A\le s_i$ and
+\[
+ \frac1n\sum_i (s_i-s_i^A)\to0,\qquad
+ \frac1n\sum_i(\gamma_i-\gamma_i^A)\to0
+\]
+by the fixed-tree comparison, $\sum_{k>K}c_k\to0$, the matrix row bounds and the total variance loss. The Gaussian series converges in $L^2$ with variance $\sum_U v_{U,i}=B\gamma_i^A$.
+
+The conditional Hermite expansion gives
+\[
+ \E\left[F(H_i+Z_i^\circ+\sqrt{B(a-\gamma_i^A)}\,N)
+               \mid Y_i,(G_{U,i})_U\right]=\sum_T V_{T,i}(G_{\cdot,i})
+\]
+in $L^2$. To check each coefficient, a multi-index of finite support $(m_U)_U$ specifies the root children of one tree and $j=\sum_U m_U$. Gaussian convolution against the product of generating exponentials shifts the mean by $\sum_U v_{U,i}t_U$, giving the function $\E[L(H_i+\sum_U v_{U,i}t_U)\mid Y_i]$. Its derivative of this multi-order at zero is $\ell_{i,j}\prod_U v_{U,i}^{m_U}$. Dividing by the product of Hermite squared norms gives the claimed coefficient. Coordinates of zero variance can be omitted. Completeness follows by conditioning first on finite sets of coordinates and then taking their increasing union. The summands are orthogonal with squared norms
+\[
+ \E[V_{T,i}(G_{\cdot,i})^2]
+ =\E[\ell_{i,j_o}^2]\prod_U\frac{v_{U,i}^{m_U(T)}}{m_U(T)!}
+ =w_{T,i}(A).
+\]
+Here factors with zero multiplicity are one. Thus $Q_i(G_{\cdot,i})$ differs in mean square by at most $\sum_{k>K}c_k$ from the conditional variable on the left, which has the joint law with $Y_i$ of $M_{i,\gamma_i^A}(Y_i,G)$.
+
+Increasing the observed Gaussian variance from $B\gamma_i^A$ to $B\gamma_i$ can be coupled by adding an independent increment and reducing the variance of the remaining independent noise. The two conditional variables are then successive conditional expectations. The squared difference in expectation is
+$\mathcal K_i(\gamma_i)-\mathcal K_i(\gamma_i^A)\le\gamma_i-\gamma_i^A$ by the scalar derivative bound of \cite{trees}. Averaging, applying \eqref{eq:local} and using \eqref{eq:input} with the truncation proves
+\begin{equation}\label{eq:mean}
+ \lim_n \nn{\E f-d}^2=0 .
+\end{equation}
+Indeed the upper limit of the norm is at most $2(\sum_{k>K}c_k)^{1/2}$ for each fixed $K$.
+
+\section{Spatial fluctuations}
+
+\begin{lemma}\label{lem:poly}
+Fix a finite collection of branch shapes. Let $p_i(y,z)$ be polynomials in the branch variables $z$, with degrees and coefficients uniformly bounded over $i,n,y$. Then the random vector $V_i=p_i(Y_i,Z^*_{\cdot,i})$ has covariance matrix of bounded operator norm uniformly in $n$.
+\end{lemma}
+\begin{proof}
+Expand a covariance between roots $i,j$ as sums of covariances of embedded monomials with their site factors. Disjoint vertex sets use independent inputs and give zero. On intersection the union graph is connected. For both the joint expectation and the product of expectations a nonzero term requires every bond in the union at least twice. The absolute contribution is bounded by a constant times the product of $A_{xy}$ over its distinct edges, by the moment bound in Lemma~\ref{lem:wick}. For the product of expectations a shared edge has two such factors and $A_{xy}\le1$. An isolated common vertex is allowed for constant terms. For fixed $i$, sum the bound over $j$ and all images of any fixed coincidence pattern. Keep a spanning tree, drop remaining edge factors, and sum inward to $i$. This costs at most one by $A\one\le\one$, since $j$ is summed as a vertex of the pattern. There are boundedly many patterns. Thus every absolute row sum of the covariance matrix is bounded.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{th:main}]
+It remains by \eqref{eq:mean} to bound the centered part. For each $\epsilon>0$ we can choose a fixed $K$ and polynomials as in Lemma~\ref{lem:poly} with
+\begin{equation}\label{eq:poly}
+ \limsup_n \E\nn{f-V}^2\le\epsilon .
+\end{equation}
+Indeed the tree approximation and Lemma~\ref{lem:wick} allow replacement by $\psi_i(Y_i,Q_i(Z^*_{\cdot,i}))$ with arbitrarily small limiting squared error on choosing $K$ large. At fixed $K$ and fixed $Y_i=y$ the functions
+$z\mapsto\psi_i(y,Q_i(z))$ lie in a compact family for uniform convergence on compact sets, taking the closure. This follows from equicontinuity on compact sets and boundedness. The possible vectors of Gaussian variances also lie in a compact cube.
+
+For every pair consisting of a function from this family and a variance vector from the cube, approximate the function in the corresponding Gaussian $L^2$ by a polynomial. Such polynomials are dense also for a degenerate Gaussian by dropping its zero coordinates. For each fixed polynomial its squared approximation error varies continuously in the pair, by coupling Gaussian inputs through the same standard normals and using dominated convergence. A finite list of polynomials thus suffices for any fixed positive tolerance, by compactness. Choose the first polynomial in the list attaining the tolerance, a measurable choice since its Gaussian error is a measurable function of $y$. The same bound up to $o(1)$ holds under the branch variables by the subsequence argument of \eqref{eq:local}. For the squared error, polynomial growth is handled by the uniform higher moments in Lemma~\ref{lem:wick}, and the branch variables are independent of $Y_i$. Taking the tolerance sufficiently small yields \eqref{eq:poly}.
+
+For fixed such polynomials Lemma~\ref{lem:poly} gives
+\[
+ \E\nn{P(V-\E V)}^2
+ =\frac1n\tr(P^\top P\operatorname{Cov}(V))
+ \le C_\epsilon\frac{\tr(P^\top P)}n\longrightarrow0 .
+\]
+Centering and multiplication by $P$ are both contractions in the relevant $L^2$ spaces. By \eqref{eq:poly} the upper limit for the centered $f$ is at most $\epsilon$. Sending $\epsilon$ to zero proves the theorem.
+\end{proof}
+
+\begin{thebibliography}{9}
+\bibitem{trees} EA project. \emph{Universal tree coefficients and prediction from nonlinear observations}. \texttt{EA\_tree\_universality\_v2.tex}.
+\end{thebibliography}
+\end{document}

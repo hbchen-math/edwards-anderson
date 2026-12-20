@@ -1,0 +1,143 @@
+\documentclass[11pt]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,booktabs,microtype}
+\usepackage[a4paper,margin=1.08in]{geometry}
+\usepackage[colorlinks=true,allcolors=blue]{hyperref}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{proposition}[theorem]{Proposition}
+\newcommand{\E}{\mathbb E}
+\newcommand{\PP}{\mathbb P}
+\newcommand{\R}{\mathbb R}
+\newcommand{\Var}{\operatorname{Var}}
+\newcommand{\tr}{\operatorname{tr}}
+\newcommand{\op}{\mathrm{op}}
+\newcommand{\HS}{\mathrm{HS}}
+\newcommand{\one}{\mathbf 1}
+\newcommand{\av}[1]{\langle #1\rangle}
+\newcommand{\dd}{\,\mathrm d}
+\numberwithin{equation}{section}
+\setlength{\emergencystretch}{1em}
+\newcommand{\Cov}{\operatorname{Cov}}
+
+\title{A comparison for rare two-replica events\\
+\large Restoring the connectors before the junctions}
+\author{EA project research draft}
+\date{December 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+For two replicas we prove a one-sided comparison with exponentially small additive error between the ordinary Gaussian Edwards--Anderson model and an average of models with a random connected set deleted. This allows a polynomial number of sites on prescribed paths. We attach independent random connectors to random junctions, and restore them in two stages. A signed integration rule controls relative error. A cutoff on the likelihood, made before averaging over alternative connectors, controls the small exceptional probabilities.
+\end{abstract}
+
+\section{Comparison}
+
+On the torus $(\mathbb Z/L\mathbb Z)^d$, $L\ge3$, use the nearest-neighbor Ising exponent
+\[
+ \sum_{ij}w_{ij}\sigma_i\sigma_j+\sum_i H_i\sigma_i,\qquad
+ w_{ij}\sim N(0,\beta^2/(2d)),\qquad H_i\sim N(h,v)
+\]
+with independent inputs, each edge counted once, and fixed $v,\beta>0$ and $h\in\mathbb R$. Use $\E_B$ for the ordinary law on the induced graph with $B$ deleted, with independent thermal replicas and spins extended by plus on deleted sites.
+
+\begin{theorem}\label{t:rare}
+There are $\delta,c>0$ such that the following holds for all sufficiently large $d$. Take an empty or connected initial core $B$ of at most $d/4$ vertices. Take a nonempty collection of paths of lengths $p_i$ with $\sum_i (1+p_i)\le d^\delta$. They start at a common site if $B$ is empty and otherwise each starts in $B$. Designate any sites along these paths outside $B$ as terminals. There is a random set $U$ disjoint from $B$ and the preliminary paths, with $B\cup U$ connected and each terminal adjacent to $U$, such that
+\begin{equation}\label{e:request}
+ \E_{\rm path}\E_{B\cup U} G\le(1+d^{-c})\E_B G+e^{-d^c}
+\end{equation}
+for every $0\le G\le1$ of two replicas that ignores spins on the union of the possible sets $U$. We have $|U|\le6\sum_i(1+p_i)$ and the union has at most $d^4$ sites. The same $c$ works for all sufficiently small $\delta>0$.
+\end{theorem}
+
+
+\section{A single block}
+
+Let $V'$ be any fixed induced subgraph and $U_1,\ldots,U_N$ mutually disjoint nonadjacent sets in $V'$, each of size between one and four, with $\sqrt d\le N\le d$. Write $\mathcal P$ for the disorder on $V'$ and $\mathcal P_j$ for the one off $U_j$. Let $\E$ and $\E_j$ include the two samples. We claim that for some constant $b>0$,
+\begin{equation}\label{e:block}
+ \frac1N\sum_j\E_j G\le (1+d^{-b})\E G+e^{-d^b}
+\end{equation}
+if $0\le G\le1$ ignores every candidate set.
+
+Fix one candidate $U=U_j$. After sampling the disorder off $U$, draw all incident bonds with their ordinary laws, including internal bonds. Put
+\[
+ \xi_i=\sum_{u\in U:u\sim i}w_{ui},\qquad
+ r_i=\Var(\xi_i)\qquad(i\notin U).
+\]
+Replace the original exterior fields $H_i'$ by $H_i=H_i'-\xi_i$. Then, relative to the configuration with all spins on $U$ positive, a negative set $S\subset U$ has multiplier
+\[
+ \left(\prod_{u\in S}x_u\right)
+ \exp\left(-2\sum_{u\in S,\ i\notin U:\ i\sim u}w_{ui}\sigma_i
+          -2\sum_{\substack{u\in S,\ y\in U\setminus S\\u\sim y}}w_{uy}\right),
+ \qquad x_u=e^{-2H_u}.
+\]
+Use independent signed densities $q$ on $U$ as follows. Put $m=\lfloor a\sqrt{\log d}\rfloor$ for a small constant $a>0$. Average the Lagrange rule evaluating at zero on the grid
+\[
+ x_l=u(1+l/m)e^{-C_*m},\quad 0\le l\le m,
+\]
+over $u$ with a smooth probability density supported inside $(1,2)$. This rule integrates $1$ to one and powers $1$ through $m$ to zero. Its field density $q$ has both variation and supremum at most $e^{C m}$ by the Lagrange denominator $l!(m-l)!m^{-m}$. Its support has $|H_u-C_*m/2|\le1$.
+
+
+\paragraph{Relative extrapolation.}
+Fix the original exterior disorder. Write $g$ for the prior thermal mean of $G$ off $U$. For each $S$ let $r_S^*$ denote the exterior average of the exponential in the multiplier, and let $n_{S,T}$ be the two-sample average of $G$ times the two corresponding exponentials. The resulting thermal mean is
+\[
+ f(x)=\frac{\sum_{S,T}n_{S,T}x^S x^T}{(\sum_S r_S^* x^S)^2},
+ \qquad f(0)=g,\quad x^S=\prod_{u\in S}x_u .
+\]
+Suppose $g>0$, since otherwise all these numerators vanish. For $p\ge1$,
+\[
+ \E_{\rm bonds}(r_S^*)^p+\E_{\rm bonds}(n_{S,T}/g)^p\le 2e^{C_\beta p^2}.
+\]
+Indeed Jensen applies to the original exterior law and to its two-sample version weighted by $G/g$, both independent of all inserted bonds. All linear exponents have Gaussian variances bounded by a constant.
+
+Except with probability at most $e^{-c' m^2}$ all these finitely many coefficients after normalization are at most $e^{C_1m}$ for $C_1$ fixed sufficiently large. On this event $f/g$ is holomorphic and bounded by ten in $|x_i|\le e^{-(C_1+2)m}$, by summing the finitely many nonconstant terms. Take $C_*>2(C_1+3)$. After tensor interpolation, each nonconstant term surviving has at least one degree above $m$. Cauchy estimates and a geometric sum bound the normalized error by $e^{-c''m^2}$, including the variation. On the exceptional set use Cauchy--Schwarz and the uniform second moment bound on $\sup_{0\le x_i\le1} f(x)/g$, which follows from the same moment estimate and the denominator being at least one. Thus the signed integral, including the bond average, differs from $g$ by at most $g d^{-b_1}$ for some $b_1>0$.
+
+
+\paragraph{Cutting off the likelihood.}
+Relative to $\mathcal P$ the signed measure has density
+\[
+ Q_j R_j,\quad Q_j=\prod_{u\in U}\frac{q(H_u)}{\phi_v(H_u-h)},\qquad
+ R_j=\exp\left(-\sum_{i\notin U}\frac{2(H_i-h)\xi_i+\xi_i^2}{2v}\right),
+\]
+with $\phi_t$ the centered Gaussian density of variance $t$. Take $a$ so small that $|Q_j|\le d^{1/100}$ eventually. Replace $R_j$ by $\min(R_j,d^{1/100})$, giving a signed density $L_j$ after multiplication by $Q_j$.
+
+The discarded contribution is small \emph{relative to $g$} for typical exterior disorder. To see this, use the inserted variables. Then
+\[
+ \log R_j=-\sum_i (H'_i-h)\xi_i/v+\sum_i\xi_i^2/(2v).
+\]
+We have $\max r_i\le C_\beta/d$ and $\sum_i r_i\le4\beta^2$. Except on an exterior event of probability $O(e^{-c'd})$,
+$\sum_i r_i(H'_i-h)^2\le C_{\beta,v}$. This follows from the Gaussian squared moment generating function with parameter $c'd$. Conditional on such exterior data the first sum has bounded Gaussian variance and the second exceeds a sufficiently large constant with probability $O(e^{-c'd})$ by the same calculation. Thus the cutoff acts with probability at most $e^{-c'(\log d)^2}$ over the inserted bonds. Apply the uniform second moment bound for $f/g$ and the total variation of the signed rule. On exceptional exterior disorders bound $f$ by one. With $\langle G\rangle$ the ordinary thermal mean on $V'$, this gives
+\begin{equation}\label{e:lower}
+ (1-2d^{-b_1})\E_j G\le
+ \E_{\mathcal P} L_j\langle G\rangle+e^{-c'd}
+\end{equation}
+after adjusting constants.
+
+
+\paragraph{Conditional averaging.}
+Now use $\mathcal P$ and condition on all fields outside the union of the candidate blocks. The $L_j$ are independent because the sets are disjoint and nonadjacent, and $|L_j|\le d^{1/50}$. The signed factor $Q_j$ has conditional integral one and is independent of $R_j$. Thus the conditional mean of $L_j$ is at most
+\[
+ \prod_{i\notin U}\frac{\phi_{v+r_i}(H_i-h)}{\phi_v(H_i-h)},
+\]
+with factors of variance increment zero interpreted as one. This identity before truncation is Gaussian convolution in the row shifts. The log has nonpositive mean by Jensen, and its centered part is a sum of multiples of $(H_i-h)^2-v$ with coefficients at most $C r_i$. The sum of squared coefficients is $O(1/d)$. The exponential Markov bound with parameter a small constant times $d^{7/8}$ gives an upper tail of order $e^{-c'd^{3/4}}$ at level $d^{-1/8}$. This holds simultaneously for all candidates by a union bound with a change of constant.
+
+By conditional Hoeffding and $N\ge\sqrt d$, the average of $L_j$ is at most $1+3d^{-1/8}$ except with probability at most $e^{-d^{1/6}}$ for large $d$. Since $\langle G\rangle$ is in $[0,1]$ and is a common function of the full graph, averaging \eqref{e:lower} proves \eqref{e:block}, taking $b$ sufficiently small.
+
+\section{Restoration in two stages}
+
+\begin{proof}[Proof of Theorem~\ref{t:rare}]
+For each connected component of the union of preliminary paths take a spanning tree consisting of preliminary edges. Each component meets the core when it is nonempty. There are at most $d^\delta$ vertices in total. Among at least $d/2$ coordinates unused on the union and the core, allocate a disjoint pool of $\lceil\sqrt d\rceil$ directions to each vertex and each tree edge. This is possible for $\delta<1/4$. Use independent uniform choices from the respective pools. Translate so the unused coordinates start at zero.
+
+
+At each tree vertex $x$ include the junction $x+e_{\alpha_x}$. For each tree edge $xy$ with chosen direction $\gamma$ include the four connector sites
+\[
+ x+e_{\alpha_x}+e_\gamma,\quad x+e_\gamma,\quad
+ y+e_\gamma,\quad y+e_{\alpha_y}+e_\gamma .
+\]
+Let $U$ be this union. The terminals have adjacent junctions. Each connector links the two junctions. The resulting set is disjoint from the preliminary sites and core, and connected together with the core since a junction at a starting point meets it by one edge. In the empty-core case there is a single tree. The size bounds follow by counting at most two free directions at each position.
+
+Restore one connector at a time with the junctions still absent. Given all other choices, the four sites for one choice of $\gamma$ are distinct from all remaining deleted sites, and the alternative blocks are disjoint and nonadjacent since their $\gamma$ coordinates differ in two places. The graph with the other deletions is fixed, so \eqref{e:block} removes this random deletion in expectation. Once all connectors have been restored, do the same for each isolated junction using its private pool. This order ensures that the locations of the remaining deletions never depend on the choice being averaged. The test is unaltered by every extension under consideration. Accumulating the errors over at most $2d^\delta$ operations proves \eqref{e:request}, for instance with $\delta<\min(1/4,b/4)$ and $c=b/3$.
+\end{proof}
+
+\paragraph{Using a projected test.}
+If a coordinate of $X_i=\sigma_i^1\sigma_i^2$ is set to one on every possible deletion site, then each entry of $P T^jX$ changes by at most $2d^2 e^{-\gamma d/2}$ when $T$ is the lazy walk and $P$ a spectral projection of rank at most $n e^{-\gamma d}$, $n=L^d$. Indeed $P$ has constant diagonal and $T$ is a contraction commuting with it. Thus a comparison involving projected entries can be made with a common test and exponentially small slack. At a terminal the raw spin product itself is unchanged.
+
+\end{document}

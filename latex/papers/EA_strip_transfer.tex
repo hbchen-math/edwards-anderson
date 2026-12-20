@@ -1,0 +1,520 @@
+\documentclass[11pt]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,microtype,booktabs}
+\usepackage[a4paper,margin=1.06in]{geometry}
+\usepackage[colorlinks=true,allcolors=blue,pdftitle={Thermal and disorder crossover on a Gaussian spin-glass strip}]{hyperref}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{proposition}[theorem]{Proposition}
+\newcommand{\E}{\mathbb E}
+\newcommand{\PP}{\mathbb P}
+\newcommand{\R}{\mathbb R}
+\newcommand{\N}{\mathbb N}
+\newcommand{\ind}{\mathbf 1}
+\newcommand{\dd}{\,\mathrm d}
+\newcommand{\cH}{\mathcal H}
+\newcommand{\cL}{\mathcal L}
+\newcommand{\cF}{\mathcal F}
+\newcommand{\cA}{\mathcal A}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\sgn}{\operatorname{sign}}
+\numberwithin{equation}{section}
+\setlength{\emergencystretch}{1.75em}
+\title{Thermal and disorder crossover on a Gaussian spin-glass strip}
+\author{}
+\date{}
+\begin{document}
+\maketitle
+\vspace{-2em}
+\begin{abstract}
+For a long free strip we describe the random conditional distribution of the site overlaps of Gibbs samples at several low temperatures and nearby disorders. Spatial positions, energy gaps, interface sizes and normal velocities form the intensity data of a Poisson process. Given these points, each sample chooses its orientation independently at each point by a binary Gibbs rule. The result holds for fixed and slowly growing widths. In identical disorder at a fixed positive scaled temperature the conditional mean squared overlap has a universal nonconstant limiting law and an explicit strictly positive variance. For a fixed response level $0<a<1$, the limiting first temperature threshold has lower tail asymptotic to $C_a b^{\lfloor1/a\rfloor}$ as $b\downarrow0$ and log upper tail asymptotic to $-\sqrt a\, b\log b$ as $b\to\infty$. Beyond the crossover the signed thermal overlap and its conditional second moment have separate Gaussian limits. In mixed disorder and temperature, the averaged overlap curve determines the full distribution of the normalized interface size at fixed width. We use the zero-temperature tube construction of the earlier project notes and give proofs of the ingredients needed here.
+\end{abstract}
+
+\section{Which part of the crossover does temperature see?}\label{s:main}
+
+On the free nearest-neighbor strip $[L]\times[w]$ let $J,Z$ be independent arrays of iid standard Gaussians. Spins take the values $\pm1$. At temperature $T>0$ a sample from input $H$ has weight proportional to
+\[
+ \exp\left(T^{-1}\sum_{e=xy} H_e\sigma_x\sigma_y\right).
+\]
+At $T=0$ maximize the score in the sum, using a fair overall spin sign. The maximizing bond word is almost surely unique by the continuity of finitely many distinct score differences. Observe $n$ consecutive columns, $L\ge n$. For two samples let $Q_{ij}$ denote the site average of $\sigma_x^i\sigma_x^j$ in this window. One may use any deterministic probability weights inside each column and weight $1/n$ for each column. Our results hold for every longitudinal placement and arbitrarily long surrounding strips.
+
+\paragraph{A single-disorder calculation.}
+In a free $M$-column block, fix the first row as reference. At a generic tie of two maximizing bond words $u,v$ put $k=|\{e:u_e\ne v_e\}|$. Count the tie only if it reverses the product of the two endpoint reference spins. Write $\nu_F$ for the standard Gaussian probability of the corresponding open facet $F$ within its supporting hyperplane. Define
+\begin{equation}\label{e:data}
+ A_M(k)=\sum_{F:\,k_F=k}\frac{\nu_F}{\sqrt{2\pi k}},\qquad
+ A_w^\infty(k)=\lim_{M\to\infty}\frac{A_M(k)}{M}.
+\end{equation}
+The width is suppressed in $A_M$. The Gaussian measure in this formula treats the distance to the hyperplane as zero. Each pair is counted once. Section~\ref{s:dictionary} proves the existence and a truncation estimate. Put
+\begin{equation}\label{e:normal}
+ \tau_w=\sum_k A_w^\infty(k),\qquad
+ \kappa_w=\sqrt{2/\pi}\sum_k\sqrt k\,A_w^\infty(k),\qquad
+ \rho_w(k)=\frac{A_w^\infty(k)}{\tau_w},\qquad
+ s_k=\frac{\tau_w\sqrt k}{\kappa_w}.
+\end{equation}
+The two rates are positive. In particular $\E_{\rho_w}s_k=\sqrt{\pi/2}$. The cost here is always a \emph{full} score loss. The angle rate $\kappa_w$ and energy rate $\tau_w$ assign different weights to the same ties.
+
+\paragraph{Scaling and conditional laws.}
+Fix a finite number $a$ of independent samples given the arrays, with real angular parameters $t_j$ and nonnegative thermal parameters $b_j$. Use
+\begin{equation}\label{e:scale}
+ H_j=J\cos\theta_j+Z\sin\theta_j,\qquad
+ \theta_j=\frac{t_j}{n\kappa_w},\qquad T_j=\frac{b_j}{n\tau_w}.
+\end{equation}
+Orient each sample relative to the $J$ ground state by requiring agreement at the first observed reference site. Let $V_j$ be their relative spin field, identified with a function on $[0,1]$ by averaging each column using the stated weights. Use this same orientation when taking pair products. Record also the relative sign of every sample at the last observed reference site. Write $\mathcal K_n$ for the conditional law given $J,Z$ of these $a$ profiles, the $\binom a2$ column profiles of the pair products, and the $a$ final signs. Here the product is taken at the spin level before column averaging. Pair overlaps up to an overall sign are integrals of these profiles. Use the sum of the $L^1$ distances and the absolute distances of the final signs as the ground metric. Write $W_1$ for its Wasserstein distance.
+
+\paragraph{The limiting experiment.}
+Let $\mathcal P_w$ be a Poisson process of points $(y,x,k,g)$ with intensity
+\begin{equation}\label{e:ppp}
+ \dd y\,\dd x\,\rho_w(k)\,\phi(g)\dd g,\qquad
+ 0<y<1,\quad x>0,\quad k\in\N,
+\end{equation}
+with counting measure in $k$ and standard normal density $\phi$. Given the process, at every point take independent standard logistic variables $\ell_j$, also independent across points. They have distribution function $z\mapsto(1+e^{-z})^{-1}$. Define
+\begin{align}
+ D_j&=\ind_{\{2t_j s_k g+b_j\ell_j>x\}},\label{e:logit}\\
+ V_j^*(z)&=(-1)^{\sum_{(y,x,k,g)\in\mathcal P_w:\,y\le z}D_j} .\label{e:sign}
+\end{align}
+Only finitely many points are used almost surely, since $\E_{\rho_w}s_k$ is bounded. Take $\mathcal K_w^*$ to be the conditional law given $\mathcal P_w$ of these profiles, their products and the final values. In particular the logistic draws are averaged in the conditional law, whereas the marks $g$ are held fixed.
+
+\begin{theorem}\label{t:main}
+Write $\log^* w$ for the number of iterated natural logarithms to reach at most one. For some absolute $c>0$, if
+\begin{equation}\label{e:width}
+ w(1+\log^* w)\le c\log n,\qquad n\longrightarrow\infty ,
+\end{equation}
+then the environments $(J,Z)$ and $\mathcal P_w$ can be coupled so that
+\begin{equation}\label{e:compare}
+ \E W_1(\mathcal K_n,\mathcal K_w^*)\longrightarrow0 .
+\end{equation}
+This is uniform for fixed $a$, parameters in bounded sets, observed intervals, weights and $L\ge n$. The right-hand experiment may vary with $w$. No limit of the interface size law is assumed.
+\end{theorem}
+
+The theorem compares random distributions before averaging over disorder. In particular one can multiply thermal expectations at fixed disorder and then average. An ordinary averaged convergence of a single profile would give less information.
+
+\begin{corollary}\label{c:rates}
+For two independent samples at parameters $(t_i,b_i)$ and $(t_j,b_j)$, their relative sign in the averaged comparison experiment switches at rate
+\begin{equation}\label{e:rate}
+ R_{ij}=\tfrac12\E\left|2s_k(t_i-t_j)G+b_i\ell_i-b_j\ell_j\right|,
+\end{equation}
+where $k\sim\rho_w$, $G$ is standard normal and all variables on the right are independent. Thus
+\begin{equation}\label{e:phi}
+ \E Q_{ij}^2=\Phi(R_{ij})+o(1),\qquad
+ \Phi(v)=2\int_0^1(1-u)e^{-2vu}\dd u
+ =\frac{2v-1+e^{-2v}}{2v^2},\qquad\Phi(0)=1 .
+\end{equation}
+The corresponding law of $|Q_{ij}|$ is within $o(1)$ in Wasserstein distance of the absolute integral of this sign. Given $m$ switches its domain lengths are the spacings of $m$ independent uniforms.
+\end{corollary}
+\begin{proof}
+At a point, for $A_j=2s_kt_j G+b_j\ell_j$ the two decisions differ on a set of positive heights $x$ of length $|(A_i)_+-(A_j)_+|$. Central symmetry of their joint law gives the mean \eqref{e:rate}. Poisson thinning gives the switch process and its two-point function $e^{-2R_{ij}|z-z'|}$. Integrate and use \eqref{e:compare}. Diagonal subtraction with the sum of squared site weights changes the normalized annealed response by $O(1/n)$ at most.
+\end{proof}
+
+For zero temperatures, $R_{ij}=|t_i-t_j|$. At identical disorder and common scaled temperature $b$, $R_{ij}=b$ since $\E|\ell_i-\ell_j|=2$. Against a ground state in that same disorder the rate is $b\log2$. These two logistic identities follow by integration of $2F(1-F)$ and $2(1-F)$, on the real line and the positive half-line respectively, for the logistic distribution function $F$.
+
+\paragraph{Relation to earlier work.}
+Huse and Morgenstern \cite{HM} used long strips and transfer matrices to study finite-size correlation lengths, including Gaussian disorder. Kadowaki, Nonomura and Nishimori \cite{KNN} analyzed ground-state energies of discrete-disorder strips. Mattis and Paul \cite{MP} treated a spin-glass ladder. Bray and Moore studied thermal overlap functions for the chain \cite{BMchain} and bond perturbations \cite{BM}. The earlier project manuscript \cite{prior} already gives the zero-temperature Poisson crossover, the width range in \eqref{e:width}, the rates in \eqref{e:normal}, and marked energy-budget comparisons. We use its separator construction and estimates. The questions here are how Gibbs sampling at several temperatures acts on the same points, how much the conditional response varies with the disorder, and what cost information an averaged temperature comparison recovers. The narrow-strip estimates do not resolve the threshold for a growing square.
+
+\section{Two consequences beyond the averaged zero-temperature profile}\label{s:applications}
+
+\subsection{A universal random response}
+
+In identical disorder $J$ take two independent Gibbs samples at $T=b/(n\tau_w)$. Write $X_n(b)=\langle Q_{12}^2\rangle_J$ for the conditional expectation. Let $\mathcal P$ now consist just of $(y,x)$ with intensity $\dd y\dd x$ as in \eqref{e:ppp}. For $I$ the interval between $u,v$ put
+\[
+ P_b(I)=\prod_{(y,x)\in\mathcal P:\,y\in I}\tanh^2(x/(2b)),\qquad
+ X(b)=\int_{[0,1]^2}P_b(I)\dd u\dd v.
+\]
+Use $P_0(I)=1$. The product exists since the integrated mean deficit from one is finite.
+\begin{corollary}\label{c:quenched}
+In the full range of Theorem~\ref{t:main}, $(X_n(b_j))_{j\le a}$ converges in distribution to $(X(b_j))_{j\le a}$ for any fixed finite list of temperatures. In particular $\E X(b)=\Phi(b)$, and for $b>0$,
+\begin{equation}\label{e:variance}
+ \operatorname{Var}X(b)=
+ \int_{[0,1]^4} e^{-2b(|I|+|I'|)}
+       \big(\exp((4b/3)|I\cap I'|)-1\big)\dd u\dd v\dd u'\dd v'>0 .
+\end{equation}
+Here $I'$ joins $u',v'$. Thus even the thermal expectation of the squared overlap fails to concentrate in this regime.
+\end{corollary}
+\begin{proof}
+Apply \eqref{e:compare} using two copies at each temperature. At one mark, a spin orientation factor has conditional mean $\tanh(x/(2b))$. Independence of the two choices squares this mean. Only points between $u$ and $v$ enter a two-point function. Thus $X(b)$ is the conditional second moment in the experiment, independent of the size and velocity labels. Integrals of squared profile averages are bounded Lipschitz tests on this state space. For $h(x)=\tanh^2(x/(2b))$,
+\[
+ \int_0^\infty(1-h(x))\dd x=2b,\qquad
+ \int_0^\infty(1-h(x))^2\dd x=4b/3.
+\]
+The Poisson generating functional gives first the mean of $P_b(I)$ and then the mean product for two intervals. On their intersection use $h^2-1=2(h-1)+(1-h)^2$. This proves \eqref{e:variance} including strict positivity.
+\end{proof}
+
+\subsection{Recovering the wall-size distribution from a mixed curve}
+
+Compare the initial ground state with a sample at $(t,b)$, $b>0$. Its rate is
+\begin{equation}\label{e:inverse}
+ R_w(t,b)=b\,\E\log(2\cosh(t s_k G/b)).
+\end{equation}
+Indeed $\E_\ell|x+b\ell|/2=b\log(2\cosh(x/(2b)))$, by differentiation and evaluation at zero. The inverse result below concerns exact knowledge of the limiting response as a function, without a stability claim for numerical inversion.
+
+\begin{proposition}\label{p:inverse}
+For each fixed $w$ the limiting annealed squared overlap as a function of $t>0$ at one fixed $b>0$ determines the law of $s_k$ under $\rho_w$. In particular, if the two normalizations are known, it determines each $A_w^\infty(k)$.
+\end{proposition}
+\begin{proof}
+The strictly decreasing function $\Phi$ determines $R_w$ from the overlap. Recover $F(v)=R_w(bv,b)/b$ and put $X=s_k|G|$. We have $0<\E X<\infty$. For $v>0$ one has $F''(v)=\E X^2\operatorname{sech}^2(vX)$ by differentiation under the integral on compact subintervals of $(0,\infty)$. For $1<z<2$ Tonelli's theorem gives
+\[
+ \int_0^\infty v^{z-1}F''(v)\dd v
+ =\left(\int_0^\infty u^{z-1}\operatorname{sech}^2(u)\dd u\right)
+ \E|G|^{2-z}\,\E_{\rho_w}s_k^{2-z}.
+\]
+The first two factors are explicit and strictly positive. Hence the moment generating function of $\log s_k$ is known on $(0,1)$. Tilting at $1/2$ gives uniqueness by the ordinary moment generating function criterion near zero. The map $k\mapsto s_k$ is injective.
+\end{proof}
+
+At zero temperature the shape of the angular curve alone loses this information. Both scales interact in \eqref{e:inverse}. For example, $\E_{\rho_w}s_k^2<\infty$ by Section~\ref{s:dictionary}, and $R_w''(0,b)=\E_{\rho_w}s_k^2/b$ with differentiation in $t$. By strict convexity, \eqref{e:inverse} exceeds its value for the constant $s_k=\sqrt{\pi/2}$ whenever the size distribution is nondegenerate and $t\ne0$.
+
+\section{The finite transfer and the rates}\label{s:dictionary}
+
+We supply the details needed from the earlier tube method \cite{prior}. The elementary transfer matrix between columns $i,i+1$ with spins $s,t$ has entries
+\[
+ \exp\{(V_{i+1}(t)+\textstyle\sum_j H_{ij}s_jt_j)/T\},
+\]
+where $V_i$ is the transverse score and $H_{ij}$ the longitudinal coupling at row $j$. The first column carries $V_1$. At zero temperature replace multiplication by addition and summation by maximum in score units. Alternatively, factoring the orientation out of each column and representing each shape by its spin vector with first spin positive, one obtains
+\[
+ F_{i+1}(t)=V_{i+1}(t)+\max_s\left(F_i(s)+\left|\sum_j H_{ij}s_jt_j\right|\right).
+\]
+Consecutive orientation products are independent choices along a path. This is also true under a Gibbs law given the shapes, with the two possible signs weighted by their exponentials. The same recursion with a column fixed up to sign splits a chain into independent pieces for bond words. In detail, give each piece an orientation of that shared column. An arbitrary combination of the resulting piece words can be joined by a unique sequence of global sign choices modulo overall reversal. Transverse terms on the shared column are constant and counted only once. This proves the product rule for both maxima and Gibbs measures. The transfer description computes the sectors in \eqref{e:data} without any asymptotic assumption.
+
+\subsection{Separators that also work at low positive temperature}\label{s:sep}
+
+There is a test involving only $l\le C(1+\log^* w)$ successive columns, using both $J,Z$ on their internal edges. Its success probability $q$ may be taken to satisfy
+\begin{equation}\label{e:sep}
+ \exp(-Cw(1+\log^*w))\le q\le1/2 .
+\end{equation}
+For every $|\theta|\le 1/4$, any configuration with nonconstant middle column can be improved by at least one in score at $J(\theta)$ by changing spins strictly inside the test interval, regardless of the exterior. Here $J(\theta)=J\cos\theta+Z\sin\theta$. Thus the middle column is constant in every maximizing word. Under the Gibbs law the probability of violation, even given the exterior, is at most $2^{wl} e^{-1/T}$. Indeed map offending configurations to improving ones and bound the number of preimages by $2^{wl}$. Take this probability to be zero at $T=0$. For $w=1$ every column is already constant, and one can instead use independent auxiliary coins.
+
+For completeness, we describe the nested partitions used in \cite{prior}, with a symmetric angular interval. Put the whole section in the middle column. At each step outward split each large interval of size $m$ into consecutive children of sizes from $\lceil\log m\rceil$ to $2\lceil\log m\rceil$, going directly to singletons for bounded $m$ and keeping singletons unchanged. After $O(1+\log^* w)$ steps the two outside layers consist of singletons, since two successive steps reduce large $m$ to at most $\log m$. The two partitions at equal depth are identical. Require the following independently on the two arrays except for the specified different ranges.
+\begin{itemize}
+\item On transverse edges within each interval require $J\in[40,41]$ and $|Z|\le1$. On transverse edges between intervals $B,B'$ require both absolute values at most $1/(3\max(|B|,|B'|))$.
+\item For a child $C$ of a parent with $a$ children, require each longitudinal vector restricted to $C$ to be the divergence of a flow bounded by one on the path in $C$, plus a source of absolute value at most $1/a$ at the first site. This means a sum of oriented edge differences with coefficients bounded by one plus the source vector.
+\end{itemize}
+For the last condition the linear map from tree flows and one source has determinant of absolute value one by successive leaf deletion. All vector coordinates are bounded by three, so the cost in negative log probability is at most $C|C|+C\log a$ for the two arrays. Each large parent has $a\log a=O(m)$, and each child is incident to at most two inter-interval edges. The transverse cost per layer is $O(w)$ by charging each inter-interval logarithm to the larger adjacent interval. This gives \eqref{e:sep}, thinning by an independent coin if necessary.
+
+To check the test, simultaneously make every nonconstant interval constant, retaining constant intervals and leaving the two outside layers unchanged. If $h$ transverse internal edges were broken then at most $h$ intervals changed. The transverse gain is at least $60h$. The losses between intervals are at most $4h$. For each flow, summation by parts against the products on corresponding rows bounds its old contribution by $2\sqrt2$ times the number of broken internal edges in the child and corresponding part of its parent. After replacement this contribution is zero. Each such edge is used at most twice, costing at most $4\sqrt2 h$. Source terms lose at most $2\sqrt2/a$ when either endpoint interval changes, at most $6\sqrt2 h$ altogether by summing at parents and children. This proves the required improvement.
+
+\subsection{A local comparison estimate}\label{s:local}
+Partition a strip into deterministic free blocks by cuts between columns. Test consecutive disjoint intervals of length $l$ separately within each block, leaving fewer than $l$ columns at its end untested. For a given cut use the nearest successful middle column in each direction or the free end if there is none. With many cuts we also use the pieces between consecutive successes that contain one or more cuts, including terminal pieces. We need two estimates.
+
+First, in a piece of $m$ bonds with fixed endpoint constraints at the successes, conditioned on all test outcomes, the probability that the maximizing bond word changes somewhere along $[0,\theta]$ is at most $Cm|\theta|/q$. To verify this, consider any finite set of allowed binary words with linear scores. For each nonconstant coordinate $e$, define its threshold $T_e(X_{\ne e})$ between the maximal scores in the two sign sectors at coupling array $X$, omitting the contribution of $X_e$. Thus the sector score difference equals $2(X_e-T_e)$. With $X=J(u)$, $\dot X=J'(u)$ the switch count on the arc is at most
+\begin{equation}\label{e:flux}
+ \liminf_{\epsilon\downarrow0}\sum_e\int_{\rm arc}
+ \frac{\ind_{\{|X_e-T_e(X_{\ne e})|<\epsilon\}}}{2\epsilon}
+ |\dot X_e|\dd u .
+\end{equation}
+At a generic switch only two words tie. The two sector maxima for each differing coordinate stay fixed locally within their sectors. The derivative of the threshold difference has absolute value equal to the absolute half-derivative of the full score difference. The sum of the absolute coordinate velocities on the differing coordinates dominates it. This gives \eqref{e:flux} by one-variable substitution. Nongeneric crossings are null by absolute continuity and finiteness. In each nonnegative integral discard the conditioning on the single test containing $e$ at cost at most $1/q$, leaving the same allowed words. The marked $(X_e,\dot X_e)$ is now an independent standard Gaussian pair. Take expectations using Fatou's lemma. The same proof with no conditioning gives $Cm|\theta|$.
+
+Second, for a fixed $T>0$ the probability of a Gibbs word different from the maximizing word at the \emph{same} input, averaged under this test conditioning, is at most $C m^2 T/q$. For a given input write $g$ for the score gap to the second word. The conditional error is at most $\min(1,2^m e^{-g/T})$. The event $g\le h$ implies $|X_e-T_e|\le h/2$ on at least one differing coordinate. Discarding one test at a time gives $\PP(g\le h)\le Cm h/q$. Integrate the bound at $h=T(m\log 2+z)$ against $e^{-z}\dd z$ for $z\ge0$. This also covers words constrained at their ends. With a single allowed word the error is zero.
+
+\subsection{The estimates for the wall masses}\label{s:rates}
+
+For $R_w=\exp(Cw(1+\log^*w))$, with $C$ sufficiently large, we have
+\begin{align}
+ \sum_k\sqrt{k}\,|A_M(k)-M A_w^\infty(k)|&\le R_w,\label{e:approx}\\
+ \sum_k kA_w^\infty(k)&\le Cw,\qquad
+ A_w^\infty(k)=0\quad(k<w),\qquad
+ A_w^\infty(w)\ge e^{-Cw} .\label{e:bounds}
+\end{align}
+We give the proof to make the dependence on the earlier zero-temperature construction explicit. At a generic facet the normal component of the rotation has one zero modulo $\pi$, uniform in the period. The orthogonal rotation is independent and is standard Gaussian in the hyperplane at that time. Thus the expected number of endpoint switches with mark $k$ per unit angle is $\sqrt{2/\pi}\sqrt k A_M(k)$. For a fixed finite graph, the expected number on arcs of length $\theta$ with at least two switches is $o(\theta)$. Indeed condition on one such normal zero and its position on the facet. Almost surely the facet point has positive gap to all other words, and there is no other switch in a sufficiently small neighborhood. The conditional point and velocity distribution at a normal zero is independent of its angular position by rotation invariance. Dominated convergence applies after summing finitely many possible pairs of words.
+
+Join two free strips by inserting one seam. In each part test the intervals of Section~\ref{s:sep}. Pieces up to the nearest successes around the inserted seam have total expected length $O(l/q)$, including cases with no success in a part. Apply \eqref{e:flux} in the affected pieces in both the joined and separated problems. Their total chance of any switch in the arc is at most $Cwl|\theta|/q^2$. If none occurs, the switches away from those pieces are identical, with the same changed bonds in the two comparisons. Endpoint signs multiply across successive pieces. At the artificial seam both endpoint columns are frozen in their respective pieces up to orientation, and there is no change of any bond there in the joined comparison. Weight each endpoint switch by any function of $k$ bounded in absolute value by one. Discard the events of multiple switches in either problem at cost $o(\theta)$ for the expected counts at fixed lengths. After division by $\theta$ the supremum over weights gives
+\[
+ \sum_k\sqrt k\,|A_{M+N}(k)-A_M(k)-A_N(k)|\le Cwl/q^2.
+\]
+Comparing $A_M/M$ and $A_N/N$ to $A_{MN}/(MN)$ gives the limit in weighted $\ell^1$ and \eqref{e:approx}.
+
+For each edge $e$, project facets changing $e$ along that coordinate. The projection Jacobian is $1/\sqrt k$ since the normal has magnitude $1/\sqrt k$ on all differing bonds. Almost every projection has at most one preimage, by uniqueness of the two sector optima at fixed off-edge inputs. The Gaussian density in the deleted coordinate is bounded by $\phi(0)$. In terms of hyperplane probabilities, $\sum_{F:e\ {\rm changed}}\nu_F/\sqrt{k_F}\le1$. Sum this estimate over all bonds to obtain the first bound in \eqref{e:bounds}. A reversing facet either changes a transverse bond in an end column, or crosses all $w$ straight paths from one end to the other. At each fixed $k$ the first alternative contributes $O_w(1)$ by the same projection estimate. This proves the support bound.
+
+For the last bound in \eqref{e:bounds}, take two neighboring interior columns. Require all their transverse couplings to exceed four. Optimize the two exterior pieces separately, choose representatives and require the $2w$ attachment signs to agree with those representatives. The sign event has conditional probability $2^{-2w}$. On the hyperplane where the sum of the $w$ central crossing couplings vanishes, require this vector to be the divergence of a path flow of absolute value at most one. Its Gaussian hyperplane probability is at least $e^{-Cw}$ by the tree determinant bound. For any pair of column spins, summation by parts shows that the crossing contribution is bounded by twice the total number of broken transverse edges. Making both columns constant permits all attachments and exterior maxima to be attained and the two relative orientations tie. Only these two words maximize. The cost is at most $Cw$ in negative log probability. There are $M-O(1)$ possible sections with distinct masks, proving the claim after division by $M\sqrt{2\pi w}$. For $w=1$ use the elementary tie at zero coupling.
+
+For $w\ge2$, one also has $A_w^\infty(w+1)>0$ at each fixed $w$. Use three columns, taking the left column and the first site of the middle column as one connected set, all remaining sites as the other connected set. The $w+1$ crossing edges consist of $w$ longitudinal bonds and one transverse bond. On their zero-sum hyperplane take the crossing vector in a small ball with total absolute value below one. Require all other internal couplings to exceed four and the exterior attachment signs to agree as above. Each set must be constant, so the resulting tie reverses the ends. Translating this construction proves positivity. In particular the strict convexity test after Proposition~\ref{p:inverse} distinguishes every fixed frustrated width $w\ge2$ from the chain curve.
+
+\paragraph{The chain.}
+For $w=1$ the formulas give $\tau_1=1/\sqrt{2\pi}$ and $\kappa_1=1/\pi$. Indeed a single zero bond suffices for a reversal and the limiting size is one. The appearance of a logistic choice at a small gap is immediate on the chain from the independent thermal bond products. The work on a strip is to show that the same local choice describes the joint law despite frustration.
+
+\section{From conditional Gibbs laws to independent blocks}\label{s:partition}
+
+We prove Theorem~\ref{t:main}. Put $\delta=1/1000$. By choosing $c$ in \eqref{e:width} sufficiently small, throughout the proof the quantities
+\begin{equation}\label{e:small}
+ w,\ l,\ 1/q,\ R_w,\ \tau_w^{-1},\ \kappa_w^{-1},\
+ \tau_w,\ \kappa_w,\ \log n
+\end{equation}
+are each bounded by $n^\delta$ for large $n$. Only a fixed list of such bounds is needed. In particular $\max_j(|\theta_j|+T_j)\le h=C n^{-1+\delta}$, with $C$ depending on the parameter bounds.
+
+Split the observed interval into free blocks of length $M=\lfloor n^{1/10}\rfloor$ with a possible shorter remainder. Cut also at the ends of the observed interval, retaining either exterior piece if present. Join the relative profiles of the independent free blocks by requiring that the relative sign on the reference row does not change at each artificial cut. This convention aligns the signs of the ground states and of the replicas separately at a cut.
+
+\begin{lemma}\label{l:block}
+The true random kernel is within $o(1)$ in expected $W_1$ of the conditional kernel formed by these independent free blocks. The shorter remainder can be assigned constant relative signs entering from the preceding block.
+\end{lemma}
+\begin{proof}
+Use the tests of Section~\ref{s:sep} within each block. On the two exterior pieces use only the success nearest to the observed interval, if any, starting the tests from that end. This restriction is important when $L$ has no upper bound in terms of $n$. Inside the observed interval retain all successes. Condition each Gibbs sample to have constant central column at these selected successes, both for the full problem and for the independent blocks. The ground state always has this property. For all replicas together the cost in total variation is at most $C(n+2)2^{wl}e^{-1/h}=o(1)$ by the deterministic test and the union bound. These estimates are pointwise in the disorders and the tests.
+
+Under the restricted laws, pieces between successive constant columns are independent modulo sign by the transfer rule. Couple the pieces untouched by cuts identically. In the joined and separated problems consider the pieces touching cuts. If in every such piece every replica has its $J$-maximizing word, all the relative signs within that piece are constant. The true and artificial alignments then give exactly the same relative profiles, even if the $J$ ground states of the two problems differ on these pieces. More explicitly, within a shared unchanged piece or an identically coupled piece, each relative spin is propagated from its left end according to the relative word. Through all the pieces at the cuts the propagation factors are one. This proves equality when oriented at the first observed site.
+
+The length of a piece affected at a given cut is bounded by the distances to the first successes on either side in the joined chain, including the end columns. Each of these distances has second moment at most $C(l/q)^2$. To see this, in any interval of length $s$ starting at a cut and contained in the strip there are at least $s/(2l)-C$ complete disjoint tests when $M\ge4l$, even with the short remainder and the two exterior pieces. The absence probability is bounded by $(1-q)^{(s/(2l)-C)_+}$. In the separated problem one stops sooner at the next cut. Count a piece more than once if necessary. The two local bounds of Section~\ref{s:local} therefore give total expected error at most
+\begin{equation}\label{e:piece-error}
+ C(1+n/M)\,w^2(l/q)^2 h/q=o(1).
+\end{equation}
+In using these estimates only the test indicators are conditioned on, with all successful central columns fixed as constraints. The thermal probabilities within each piece are those of its own constrained Gibbs law. The auxiliary test coins can always be sampled in the conditional coupling. They are immaterial in the original kernels. Finally in the short free remainder, the unconditioned local bounds give $O((wM)^2h)=o(1)$ chance of any different word. The state space of profiles and endpoint signs has bounded diameter, proving the lemma.
+\end{proof}
+
+\section{Two words and one thermal decision}\label{s:two}
+
+Let $m\le 2wM$ be the number of bonds of a complete block, identical for all complete blocks. Take $R=10\log n$ and
+\begin{equation}\label{e:cutoff}
+ D=100mRh,\qquad B=n^{1/20},\qquad D_0=B/(n\tau_w).
+\end{equation}
+Here $h=Cn^{-1+\delta}$ is chosen with $C\ge1$. The large cutoff $D$ excludes competing words. We couple only marks below the smaller energy cutoff $D_0<D$, for which the finite-block error in \eqref{e:approx} remains summable. With probability $1-o(1)$ all $J,Z$ entries in the observed interval have magnitude below $R$. On this event every score change from $J$ to any $H_j$ in a block is at most $2mRh$. The contribution to any Gibbs sample of words losing more than $D$ at $J$ is bounded by $2^m e^{-D/(2h)}$. This follows by comparing each with the original maximizer under the new score. It applies equally with zero-temperature error zero. The sum of the bounds over all blocks tends to zero.
+
+\paragraph{Excluding a third word.}
+The chance of three distinct bond words within $D$ of the top score in one block is at most $Cm^2D^2$. In fact three distinct sign vectors cannot be collinear. Choose two coordinates on which the two score differences have independent slopes. Freeze all others. On those two coordinates the three projections are distinct. In each of the three sign sectors take its maximizing extension, which is determined off the two coordinates and is at least as good as the witnessed word. The two affine differences now have Jacobian at least one in absolute value, and both have magnitude at most $D$. Integrate the two Gaussian coordinates and sum over the pairs and the bounded number of sign choices. The sum of these probabilities over all blocks is $o(1)$ since
+\[
+ (n/M)m^2D^2\le C(n/M)m^4 R^2 h^2=o(1).
+\]
+The probability of even two words within $D$ of the top is at most $CmD$ by the one-coordinate argument of Section~\ref{s:local}. The expected fraction of columns in blocks with more than one candidate word is therefore $o(1)$. Replacing the within-block profiles by their signs at block starts, keeping track of the reference sign at the right endpoint of each block, costs $o(1)$ in expected $L^1$. Only a difference in endpoint products can influence later blocks. On a nonreversing pair the two words give the same endpoint product, so their thermal choice can be dropped.
+
+\paragraph{The conditional binary rule.}
+Let $u,v$ be the first and second words at $J$ in descending score order. If the pair reverses the endpoint product, has $k$ differing bonds, and full score loss $0<\Delta=J\cdot(u-v)\le D$, record
+\[
+ x=n\tau_w\Delta,\qquad
+ g=\frac{Z\cdot(v-u)}{2\sqrt k}.
+\]
+Given $J$, $g$ has the standard normal law. Conditional on both arrays, the probability of choosing $v$ in the two-word Gibbs law is the probability of the inequality
+\begin{equation}\label{e:exact}
+ 2 s_k n\kappa_w\sin\theta_j\, g+b_j\ell_j>x\cos\theta_j.
+\end{equation}
+Indeed the full score difference at the perturbed input is
+$\Delta\cos\theta_j-2\sqrt k\,g\sin\theta_j$.
+When $T_j=0$ the rule is deterministic outside a null set. Truncation to the leading words has the stated small expected total variation cost because it is restriction to an event of high probability. In particular the auxiliary logistic variables can be independent conditional on the original data. Each selection of $v$ toggles the reference sign propagated to later blocks.
+
+\subsection{The density at the tie}\label{s:density}
+
+For one free block let $h_M(k,u)\dd u$ denote the measure of a reversing top-two pair with size $k$ and full loss in $\dd u$. We show that for almost every $0<u<D$,
+\begin{equation}\label{e:height}
+ 0\le h_M(k,u)\le A_M(k),\qquad
+ \sum_k(A_M(k)-h_M(k,u))\le C m^2(RD+e^{-R^2/2}).
+\end{equation}
+In particular the error can be summed before the thermal decisions. We give an elementary argument adapted to the full energy loss.
+
+For a reversing face between words $a,b$ let $I$ be the $k$ differing coordinates. The normal is $v=(a-b)/(2\sqrt k)$. A data point with these top two words projects onto the face by moving $u/(2\sqrt k)$ along the inward negative normal of its winner. Indeed at the original point the winner has advantage at least $u$ over every other word. Its difference vector with any competitor projects onto the winner's normal by at most $2\sqrt k$, as follows coordinatewise. Thus the projected pair maximizes, generically alone. Integrating the two normal sides gives the factor $\phi(u/(2\sqrt k))/\sqrt k$ times the hyperplane probability. This proves the upper bound and absolute continuity, as additional restrictions on normal fibers can only remove mass.
+
+For the lower estimate, at every relative interior point of the face each third word differs from the two on some coordinate outside $I$. Otherwise the changed edges from $a$ to that word would give a nonempty proper cut inside $I$. Its complement in $I$ is also a cut, since the cut space is closed under symmetric difference. At a maximizing tie the two half-losses are nonnegative with zero sum, forcing a third maximizer. This contradicts relative interior away from lower-dimensional ties. Here we use the full free set of spin words.
+
+In the tie hyperplane translate points of the face by $2D a\ind_{I^c}$, with componentwise multiplication. The translation preserves the tie and increases the gap to each third word by at least $4D$. Both normal segments for all $u\le D$ now have the two specified words on top. Indeed the relative score of any pair moves by at most $u$ on these segments by the same coordinate bound. For points with all coordinates bounded by $R$ the translation has Gaussian density ratio at least $\exp(-CmRD)$, and the loss from the normal density ratio is $O(D^2)$. To bound the removed tails, each Gaussian coordinate of the hyperplane law has variance at most one. To avoid summing this tail over exponentially many faces use projection off a changed edge: the projected coordinates have their original product density as an upper bound on weighted surface mass, with multiplicity at most one for each deleted edge as in Section~\ref{s:rates}. If the deleted coordinate itself exceeds $R$, its Gaussian density supplies the extra factor $e^{-R^2/2}$. More explicitly, for fixed $e$ the measure $\phi_m\,\dd\mathcal H^{m-1}/\sqrt k$ on faces changing $e$ projects to at most $\phi(0)\dd\gamma_{m-1}$, with $\phi(0)$ replaced by $\phi(R)$ when $|J_e|>R$. Each face enters at least once. Thus the total removed mass for the $A_M$ weights is at most $Cm^2e^{-R^2/2}$. Also $\sum A_M(k)\le Cm$. This proves \eqref{e:height}.
+
+\section{Coupling the marked points}\label{s:couple}
+
+We finish the proof of Theorem~\ref{t:main}. In a complete block the mark measure of $(x,k,g)$ on $0<x\le B$ is
+\[
+ h_M(k,x/(n\tau_w))\,\frac{\dd x}{n\tau_w}\phi(g)\dd g.
+\]
+By \eqref{e:height} and \eqref{e:approx}, the sum over blocks of the total variation errors on replacing these measures by
+\[
+ \frac M n\,\dd x\,\rho_w(k)\phi(g)\dd g
+\]
+is at most
+\[
+ C\frac{n}{M}\big(m^2R D D_0+m^2D_0 e^{-R^2/2}+ D_0 R_w\big)=o(1)
+\]
+using \eqref{e:small} and \eqref{e:cutoff}. Indeed $m=O(n^{0.101})$, $D=O(n^{-0.897})$ and $D_0=O(n^{-0.949})$, so the first and last terms after multiplication are $O(n^{-0.743})$ and $O(n^{-0.048})$ respectively. For a single block the replacement measure has mass $(M/n)B=M\tau_wD_0$. The sum of the squares of these masses is bounded by $nM\tau_w^2D_0^2=o(1)$. Thus one can couple every mark exactly with the Poisson process on the corresponding spatial interval and height range, apart from spatial displacement at most $M/n$, with total failure probability $o(1)$. Indeed, couple the single-mark measures using their common part and bound the additional errors for zero, one, or two or more Poisson points by a constant times the squared mass. Use independent couplings over blocks and uniform spatial locations within the blocks. A block at the right end of the observation interval can place its point precisely at the right endpoint when propagating the sign. The separate final sign then includes this point. The short remainder has omitted Poisson mass at most $(M/n)B=o(1)$.
+
+The coupling of mark lists can be extended to the entire original arrays by conditioning on the recorded marks. In particular this construction does not condition the thermal sampling on any auxiliary information that depends on the sampled spins. To compare conditional laws after the data coupling, use the same logistic variables on matched points. The indicator in \eqref{e:exact} is the decision for
+\[
+ x<2s_k n\kappa_w\tan\theta_j\,g + b_j\ell_j/\cos\theta_j .
+\]
+The expected number of discrepancies with \eqref{e:logit} in the Poisson list is bounded, by integrating in $x$, by
+\[
+ C\left(|n\kappa_w\tan\theta_j-t_j|\,\E_{\rho_w}s_k+
+         b_j|1/\cos\theta_j-1|\right)=o(1).
+\]
+The expected number of used points with $x>B$ is also $o(1)$. Indeed
+\[
+ \E_{\rho_w}s_k^2=
+ \frac{\tau_w}{\kappa_w^2}\sum_k k A_w^\infty(k)
+ \le C n^{4\delta},\qquad
+  B=n^{1/20}
+\]
+by \eqref{e:small}, \eqref{e:cutoff} and \eqref{e:bounds}. Apply $\E(X-B)_+\le\E X^2/B$ to the thresholds for $x$ in the decision rules. For the actual marks with $B<x\le n\tau_wD$, \eqref{e:height} bounds the combined expected intensity by the same formula with the finite measure $\rho_{w,M}(k)=A_M(k)/(M\tau_w)$ in place of $\rho_w$. Its mass is at most $1+R_w/(M\tau_w)$ and $\sum_k s_k^2\rho_{w,M}(k)\le C n^{4\delta}$ by the finite projection bound $\sum_k k A_M(k)\le CwM$. Hence discarding these extra marks also loses only $o(1)$ active decisions in expectation. The total expected number of active points is bounded, so the expected profile error from moving their locations by $M/n$ tends to zero. This also works for all finitely many products and the final signs.
+
+For each pair of coupled environments these constructions couple the conditional distributions, with the true sample having the prescribed Gibbs law and the Poisson sample having independent decisions given its points. Taking expectations and using Lemma~\ref{l:block} proves \eqref{e:compare}.
+
+\section{The random first thermal threshold}\label{s:threshold}
+
+Fix $0<a<1$. Here $a$ is a response level. At identical disorder define scaled first crossings by
+\[
+ B_{n,a}=\inf\{b\ge0:X_n(b)\le a\},\qquad
+ B_a=\inf\{b\ge0:X(b)\le a\}.
+\]
+For all sufficiently large $n$ the former is finite since independent fair spins at infinite temperature have squared overlap expectation at most $1/n$. We do not assume that the finite-volume response is monotone.
+
+\begin{theorem}\label{t:threshold}
+Under \eqref{e:width}, $X_n$ converges in distribution to $X$ locally uniformly on $[0,\infty)$. Almost surely $X$ is continuous, strictly decreasing from one to zero. In particular $B_{n,a}\Rightarrow B_a$, a finite positive random variable with no atoms. The law is independent of the widths and the window positions. With $m=\lfloor1/a\rfloor$,
+\begin{align}
+ \PP(B_a\le b)&\sim C_a b^m &&(b\downarrow0),\label{e:left}\\
+ \frac{-\log\PP(B_a>b)}{b\log b}&\longrightarrow\sqrt a &&(b\to\infty).\label{e:right}
+\end{align}
+Define $h(z)=\tanh^2(z/2)$. For a finite point list $\mathcal A$ in $(0,1)\times(0,\infty)$ put
+\[
+ F(\mathcal A)=\int_{[0,1]^2}
+   \prod_{(y,z)\in\mathcal A:\,y\in I(u,v)}h(z)\dd u\dd v,
+\]
+where $I(u,v)$ joins $u,v$. The positive finite constant in \eqref{e:left} is
+\[
+ C_a=\frac1{m!}\int_{((0,1)\times(0,\infty))^m}
+ \ind_{\{F(\{(y_i,z_i)\}_{i=1}^m)\le a\}}\prod_{i=1}^m\dd y_i\dd z_i .
+\]
+\end{theorem}
+
+For a half-height criterion the small-$b$ exponent is two. A single interior point, even at the best position, gives a response strictly above one half at every positive height. By contrast the averaged response crosses one half at the deterministic scaled temperature $\Phi^{-1}(1/2)$. These are properties of the limits, with no joint large-deviation assertion in $n$ and $b$.
+
+\begin{proof}[Proof of convergence and regularity]
+Fix $b_0<\infty$ and take $t_j=0$. The same environment coupling as in Theorem~\ref{t:main}, with parameter bound $b_0$, gives
+\[
+ \E\sup_{0\le b\le b_0}|X_n(b)-X(b)|\longrightarrow0 .
+\]
+We detail why the supremum can be taken inside the expectation. With the disorders fixed, bound the difference of the two conditional expectations at each $b$ by the coupling errors for that $b$, times a fixed Lipschitz constant. In Lemma~\ref{l:block} the tests and pieces are independent of $b$. The bound for offending configurations, and the bound $\min(1,2^m e^{-g/T})$ at each affected piece with $m$ edges and fixed gap $g$, increase with $T$. Use their values at $b_0$ throughout, also in the remainder. There is no angular error. In Section~\ref{s:two} the exclusion of extra words and the expected fraction of ambiguous columns use the same cutoff and bad events for the whole interval. The upper bound on their Gibbs tails is uniform. In Section~\ref{s:couple} the coupled mark lists again do not depend on $b$, and the binary rules match exactly at matched points. The conditional activation probability $(1+e^{x/b})^{-1}$ is increasing in $b$ for every $x>0$. Hence both the tail and spatial errors admit the bounds at $b_0$. All these upper bounds have expectations tending to zero, proving the assertion. This gives convergence on every compact interval and hence in the topology of local uniform convergence.
+
+Almost surely $\sum_{\mathcal P}(1-\tanh^2(x/(2b_0)))<\infty$ for every positive integer $b_0$. This implies uniform convergence on compacts of the products defining $X$, including at zero. For finite positive $b$ all factors and products are positive. Every nonempty open spatial interval contains a point almost surely, as is seen first on rational intervals. Thus the products strictly decrease on every interval of positive length and tend to zero as $b\to\infty$. Dominated convergence gives the assertions for $X$. First crossings are continuous at such paths in the topology of local uniform convergence, by bracketing the crossing and using the positive margin over all earlier times outside the bracket. This proves the distributional limit. At fixed $b>0$, condition on the point of smallest height except for its height, and on all other points. The remaining height is uniform between zero and the second smallest height. The conditional value $X(b)$ increases strictly with this height, because a positive area of pairs straddles its spatial location and the other product is positive. Thus $X(b)$ has no atoms, and neither does $B_a$.
+\end{proof}
+
+\begin{proof}[Proof of the lower tail \eqref{e:left}]
+Under $z=x/b$ the point process has intensity $b\dd y\dd z$ and $X(b)$ has the law of $F$ applied to this process with the infinite product convention. Split at $z=U$, with $U$ large and fixed. Denote by $\mathcal A$ the points below $U$, by $N$ their count, and set
+\[
+ d(z)=1-h(z),\qquad S=\sum_{z>U}d(z).
+\]
+Then $0\le F(\mathcal A)-X(b)\le S$ and $S$ is independent of $\mathcal A$. Since $d(z)\le4e^{-z}$, for every $0<\alpha\le1$ we have $\E S^\alpha\le C_\alpha b e^{-\alpha U}$ by subadditivity. Also, for any fixed $\eta>0$ and any $p>0$,
+\begin{equation}\label{e:weak}
+ \PP(S\ge\eta)=o(b^p)
+\end{equation}
+when $U$ is sufficiently large depending on $\eta,p$. Indeed take $\lambda=(p+1)\log(1/b)/\eta$ and use
+\[
+ \log\E e^{\lambda S}
+ =b\int_U^\infty(e^{\lambda d(z)}-1)\dd z
+ \le b\lambda e^{\lambda d(U)}\int_U^\infty d(z)\dd z=o(1)
+\]
+if $(p+1)d(U)/\eta<1$.
+
+The $N+1$ spatial spacings $r_i$ give $F(\mathcal A)\ge\sum_i r_i^2\ge 1/(N+1)$. For $N<m$ this leaves a positive margin over $a$, except when $a=1/m$ and $N=m-1$. Hence \eqref{e:weak} settles all cases of a positive margin. In the exceptional case $m\ge2$, write $z_1$ for the height of the leftmost of the $m-1$ points. We have
+\[
+ F(\mathcal A)-1/m\ge c_m\min(1,z_1^2).
+\]
+Indeed if some spacing is less than $1/(2m)$, the sum of squared deviations from $1/m$ already exceeds or equals $1/(4m^2)$. Otherwise the two adjacent spacings separated by the first point contribute at least $h(z_1)/(2m^2)$ in addition to the diagonal sum. Conditionally on $N=m-1$, the height $z_1$ is uniform on $(0,U)$. Apply the moment bound for $S$ with $\alpha=1/4$, and integrate $\min(1,z_1^2)^{-1/4}$ against this uniform law. Its integral is bounded for $U\ge1$. Thus
+\[
+ \PP(N=m-1,\ X(b)\le a)\le C_m b^m U^{m-1}e^{-U/4}
+ \quad\text{if }a=1/m .
+\]
+This controls the reciprocal levels where an arbitrarily small excess over the spacing lower bound matters.
+
+For fixed $U$, $\PP(N>m)=O_U(b^{m+1})$. Given $N=m$, the points are independent uniform in the finite rectangle, and $S\to0$ in probability. The contribution of $N=m$ divided by $b^m$ tends to the integral defining $C_a$ with $z_i\le U$. For this last assertion use $F(\mathcal A)-S\le X(b)\le F(\mathcal A)$ and continuity from above of the distribution function of $F(\mathcal A)$ at $a$. The preceding bounds give a finite upper limit for the full ratio at any sufficiently large fixed $U$. Sending $U$ to infinity proves finiteness of the integral by monotone convergence and gives \eqref{e:left}, since the exceptional error tends to zero. Positivity follows by choosing the $m$ points near equally spaced positions with heights sufficiently small, so $F$ is close to $1/(m+1)<a$.
+\end{proof}
+
+\begin{proof}[Proof of the upper tail \eqref{e:right}]
+For $\sqrt a<r<1$ require no point with $z\le\log b+C$ in a specified interval of length $r$. This costs $\exp(-rb(\log b+C))$. The remaining expected deficit sum within the interval is at most $4r e^{-C}$. Taking $C$ large and using Markov's inequality gives conditional probability at least $1/2$ that the interval contributes more than $a$ to $X(b)$, since its contribution is at least $r^2(1-\sum d(z))$ with the sum restricted to that interval. Let $r\downarrow\sqrt a$ to obtain the upper bound on the logarithmic rate.
+
+Conversely fix $0<\epsilon<1$ and a large integer $K$. Partition $(0,1)$ into $K$ equal cells. Call a cell sparse if it contains fewer than $A b^{1-\epsilon}$ points with $z\le(1-\epsilon)\log b$. A nonsparse cell gives a product at most $e^{-A}$ on any interval containing it, since $d(z)\ge e^{-z}$. Let $r$ be the fraction of sparse cells. The area of pairs whose joining interval contains no full nonsparse cell is at most $r^2+11/K$. Indeed pairs within one cell or neighboring cells occupy at most $3/K$. Every other such pair straddles a nonempty consecutive run of sparse cells between its two endpoint cells. For each maximal sparse run of length $j$ cells the two endpoints must lie within that run enlarged by one cell on either side. The sum over runs of $(j+2)^2/K^2$ is at most $r^2+8/K$. In particular
+\[
+ X(b)\le r^2+11/K+e^{-A}.
+\]
+The counts defining sparsity are independent Poisson variables with mean $(1-\epsilon)b\log b/K$. By summing probabilities below $A b^{1-\epsilon}$, each cell is sparse with probability at most
+\[
+ \exp\big(-(1-\epsilon)b\log b/K+o(b\log b)\big)
+\]
+for fixed $\epsilon,K,A$. A union bound over the at most $2^K$ choices of sparse cells gives the lower bound $(1-\epsilon)\sqrt{a-11/K-e^{-A}}$ on the lower limit of the logarithmic rate when the radicand is positive. Send $K,A$ to infinity and $\epsilon$ to zero.
+\end{proof}
+
+\section{Thermal fluctuations past the crossover}\label{s:normal}
+
+At equal disorder and temperature there are two kinds of fluctuations. One comes from thermal draws in a fixed sample of the disorder. The other comes from sample-to-sample fluctuations of the thermal second moment itself. Both admit Gaussian limits with different normalizations.
+
+\begin{theorem}\label{t:normal}
+Assume \eqref{e:width}. Let $b=b_n\to\infty$ with $b\le n^{1/100}$, and take two Gibbs samples in the same $J$ at $T=b/(n\tau_w)$, using independent fair global signs. Then
+\begin{align}
+ \mathcal L(\sqrt b\,Q_{12}\mid J)&\longrightarrow N(0,1)
+      &&\text{in probability in }W_1,\label{e:qnormal}\\
+ \sqrt b\,(bX_n(b)-1)&\ \Rightarrow\ N(0,1/2).
+      \label{e:xnormal}
+\end{align}
+In \eqref{e:qnormal} the expected conditional Kolmogorov distance to the standard normal is $O(b^{-1/2})$. If $a=a_n\downarrow0$ with $n^{1/100}a_n\to\infty$, then
+\begin{equation}\label{e:bnormal}
+ \sqrt a\,(B_{n,a}-1/a)\ \Rightarrow\ N(0,1/2).
+\end{equation}
+The corresponding assertions hold in the Poisson experiment as $b\to\infty$ and $a\downarrow0$ without the finite-size restrictions.
+\end{theorem}
+
+\begin{proof}
+\textit{Uniform approximation.}
+For each $n$ use the same coupling of data as in the proof of Theorem~\ref{t:threshold}, with $h=C n^{-0.989}$ now covering $0\le b\le n^{1/100}$. Denote the signed overlap in the Poisson experiment by $Q^*(b)$, the integral of the relative sign times an independent fair sign. We have
+\begin{equation}\label{e:uniform}
+ \E\sup_{0\le b\le n^{1/100}}
+ \big[ |X_n(b)-X(b)|+
+ W_1(\mathcal L(Q_{12}\mid J),\mathcal L(Q^*(b)\mid\mathcal P))\big]
+ = O(n^{-0.04}).
+\end{equation}
+Indeed the sign may be coupled identically, and the scalar overlap and its square are Lipschitz functions of the signed pair profile. All estimates used for the compact-temperature supremum apply with the new $h$ and the same $M,B,D_0$. We detail the powers. Now $D=O(n^{-0.887})$. The cut-piece error \eqref{e:piece-error} is $O(n^{-0.082})$, and the remainder bound is $O(n^{-0.787})$. The third-word probability summed over blocks is $O(n^{-0.672})$ and the fraction of ambiguous columns in expectation is $O(n^{-0.786})$. The two polynomial terms in the mark comparison are $O(n^{-0.733})$ and $O(n^{-0.048})$, and the sum of squared Poisson masses is $O(n^{-0.8})$. The omitted final fragment costs at most $(M/n)B$. In both mark measures the total mass over size labels per unit height is bounded by two, by \eqref{e:approx} and \eqref{e:height}. For $x>B$ integrate $e^{-x/n^{1/100}}$ to bound the total activation tail by $O(n^{1/100}e^{-n^{0.04}})$. The spatial error costs $O(n^{1/100}M/n)$. The Gaussian and Gibbs tails are smaller than any negative power. This proves \eqref{e:uniform}.
+
+\medskip\noindent\textit{The second moment process.}
+For fixed $b>0$, rescale the Poisson points by $s=by$, $z=x/b$, and extend them to a Poisson process of intensity $\dd s\dd z$ on $\R\times(0,\infty)$. This change of variables is used at one temperature at a time. With $h(z)=\tanh^2(z/2)$ as in Theorem~\ref{t:threshold}, write
+\[
+ P(s,t)=\prod_{s<y\le t} h(z),\qquad
+ U_t=\int_{-\infty}^t P(s,t)\dd s ,
+\]
+where $(y,z)$ now denote points of the rescaled process. For $j\ge1$ put $\alpha_j=\int_0^\infty(1-h(z)^j)\dd z$. Poisson integration gives
+\[
+ \E P(s,t)^j=e^{-\alpha_j(t-s)},\qquad
+ \alpha_1=2,\qquad\alpha_2=8/3 .
+\]
+The process $U$ is stationary. Integrating these expectations and using independent increments on disjoint intervals gives
+\[
+ \E U_t=\tfrac12,\qquad \E U_t^2=\frac{2}{\alpha_1\alpha_2}=\tfrac38,\qquad
+ \operatorname{Cov}(U_0,U_t)=\tfrac18 e^{-2|t|}.
+\]
+For example in the second moment, ordered starting times $r<s<t$ contribute the factor $e^{-\alpha_1(s-r)-\alpha_2(t-s)}$. For $t>0$ the only dependence on the past before zero is through $P(0,t)U_0$. Moreover
+\[
+ b X(b)=\frac2b\int_0^b U_t\dd t
+       -\frac2b\,U_0\int_0^b P(0,t)\dd t .
+\]
+The subtracted term is $O(b^{-1})$ in first mean.
+
+For completeness the centered integral $b^{-1/2}\int_0^b(U_t-1/2)\dd t$ has a Gaussian limit of variance $\int_{\R}\operatorname{Cov}(U_0,U_t)\dd t=1/8$. To see this, truncate each $U_t$ at starting time $t-A$ for a fixed positive integer $A$. The remainder $D_t=P(t-A,t)U_{t-A}$ has second moment $(3/8)e^{-8A/3}$. For $0\le t<A$ this bounds the absolute covariance of $D_t,D_0$. For $t\ge A$ that covariance equals $e^{-2t}\operatorname{Cov}(U_0,D_0)$ by independence of the Poisson process after zero. Hence the normalized centered integral of the remainder tends to zero in second mean uniformly in $b$ as $A\to\infty$, by integrating the absolute covariance.
+
+The truncated stationary process is bounded by $A$ and independent across intervals separated by more than $A$. Its normalized centered integral has limiting variance given by its covariance integral, by integration over two times. To check the normal limit, take blocks of length $b^{1/4}$ separated by gaps of length $A+1$. The gaps and final remainder have total length $o(b)$, so their normalized centered contribution tends to zero in second mean by the finite covariance range. The independent centered block contributions are uniformly $O_A(b^{-1/4})$ after normalization. The triangular array central limit theorem applies when the limiting variance is positive, and variance convergence suffices otherwise. Removing the truncation by the uniform second-mean bound proves the claim. Consequently
+$\sqrt b\,(bX(b)-1)\Rightarrow N(0,1/2)$.
+
+\medskip\noindent\textit{The thermal distribution.}
+Conditionally on the rescaled Poisson points, the mean multiplier for the pair sign at mark $z$ is $h(z)$. Equivalently, at that mark replace the current sign by a fresh independent fair sign with probability $1-h(z)$, retaining the previous sign otherwise. Indeed the conditional flip probability is $(1-h(z))/2$, as required, and the initial sign is fair. Use independent replacement indicators. Only finitely many replacements occur since their unconditional positions form a Poisson process of rate $\alpha_1=2$.
+
+Given the points and the replacement indicators, let $l_i$ be the consecutive spacings of the replacements and the endpoints of $[0,b]$. Then $\sqrt b\,Q^*(b)$ is a sum of independent fair signs with coefficients $l_i/\sqrt b$ and variance $V=b^{-1}\sum_i l_i^2$. In the averaged experiment,
+\[
+ \E V=\frac2b\int_{0<s<t<b}e^{-2(t-s)}\dd s\dd t=1+O(b^{-1}),
+ \qquad \operatorname{Var}V=O(b^{-1}).
+\]
+Indeed $V$ is $2/b$ times the integral over $s<t$ of the indicator of no replacement between the endpoints. Disjoint intervals have independent indicators. For lengths $l,l'$ the volume of pairs of starting points with overlapping intervals is at most $2b(l+l')$, and the joint no-replacement probability is at most $e^{-(l+l')}$, proving the variance bound. Also
+\[
+ \E\sum_i l_i^3=6\int_{0<s<t<b}(t-s)e^{-2(t-s)}\dd s\dd t=O(b).
+\]
+This follows by integrating $6(t-s)$ inside each spacing.
+
+On $V\ge1/2$ the Berry--Esseen inequality for independent centered summands bounds the conditional Kolmogorov distance to $N(0,V)$ by $Cb^{-3/2}\sum_i l_i^3$. The distance from $N(0,V)$ to $N(0,1)$ is at most $C|V-1|$ there by differentiating the distribution function in $V$. The complementary event has probability $O(1/b)$. Averaging first over the indicators given the points and then over the points proves the claimed expected conditional Kolmogorov bound in the Poisson experiment. The conditional second moment $bX(b)$ tends to one in probability. Thus convergence also holds in probability in $W_1$, by taking an almost surely convergent further subsequence of both quantities along each subsequence and using uniform integrability of first moments.
+
+\medskip\noindent\textit{Transfer and first crossings.}
+The two finite-volume limits \eqref{e:qnormal} and \eqref{e:xnormal} now follow from \eqref{e:uniform}, since even $b^{3/2}n^{-0.04}\to0$. For the conditional Kolmogorov bound compare distribution functions at arguments shifted by $b^{-1/2}$ in either direction. The standard normal density is bounded. The expected coupling cost divided by this shift is $O(b n^{-0.04})$ by \eqref{e:uniform} after scaling, which is $o(b^{-1/2})$.
+
+For $r\in\R$ fixed put $b=a^{-1}(1+r\sqrt a)$. Then $\sqrt b\,(ba-1)\to r$. In the Poisson experiment $B_a\le b$ is equivalent to $X(b)\le a$. For the finite problem the uniform error on $[0,b]$ is $o_{\PP}(a^{3/2})$. On the event it is at most $\epsilon a^{3/2}$, monotonicity of $X$ alone implies
+\[
+ \{X(b)\le a-\epsilon a^{3/2}\}
+ \ \subseteq\ \{B_{n,a}\le b\}
+ \ \subseteq\ \{X(b)\le a+\epsilon a^{3/2}\}.
+\]
+Apply the second moment limit at this $b$, then send $\epsilon\downarrow0$. This proves \eqref{e:bnormal}.
+\end{proof}
+
+\paragraph{Scope.}
+The two-temperature comparison recovers a nondegenerate size distribution from observables and quantifies the fluctuations of a thermal expectation. Neither the comparison nor the finite transfer recursion supplies a uniform bound on how that size distribution scales when $w$ is comparable to $n$. In particular the logarithmic width assumption enters before the two-word approximation, through the distance to a usable separator. Extending the strip result to square windows would require a different control of boundary memory.
+
+\begin{thebibliography}{9}
+\bibitem{HM} D. A. Huse and I. Morgenstern, \emph{Finite-size scaling study of the two-dimensional Ising spin glass}, Phys. Rev. B \textbf{32} (1985), 3032. \href{https://doi.org/10.1103/PhysRevB.32.3032}{DOI}.
+\bibitem{KNN} T. Kadowaki, Y. Nonomura and H. Nishimori, \emph{Exact ground-state energy of the Ising spin glass on strips}, \href{https://arxiv.org/abs/cond-mat/9601033}{arXiv:cond-mat/9601033}.
+\bibitem{MP} D. C. Mattis and P. Paul, \emph{Statistical transfer matrix of a spin-glass ladder}, Phys. Rev. Lett. \textbf{83} (1999), 3733. \href{https://doi.org/10.1103/PhysRevLett.83.3733}{DOI}.
+\bibitem{BMchain} A. J. Bray and M. A. Moore, \emph{Finite size effects in spin glass overlap functions}, J. Phys. A \textbf{18} (1985), L683. \href{https://doi.org/10.1088/0305-4470/18/11/010}{DOI}.
+\bibitem{BM} A. J. Bray and M. A. Moore, \emph{Chaotic nature of the spin-glass phase}, Phys. Rev. Lett. \textbf{58} (1987), 57. \href{https://doi.org/10.1103/PhysRevLett.58.57}{DOI}.
+\bibitem{prior} \emph{Site overlap and the first excitations in the Gaussian Edwards--Anderson model}. Prior project manuscript, \texttt{EA\_dimension\_v14.tex}, sections on the crossover on growing tubes, several noise directions and the cost of a macroscopic change, especially the marked size estimates.
+\end{thebibliography}
+\end{document}

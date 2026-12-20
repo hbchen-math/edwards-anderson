@@ -1,0 +1,210 @@
+\documentclass[11pt]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,booktabs,microtype}
+\usepackage[a4paper,margin=1.08in]{geometry}
+\usepackage[colorlinks=true,allcolors=blue]{hyperref}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{proposition}[theorem]{Proposition}
+\newcommand{\E}{\mathbb E}
+\newcommand{\PP}{\mathbb P}
+\newcommand{\R}{\mathbb R}
+\newcommand{\Var}{\operatorname{Var}}
+\newcommand{\tr}{\operatorname{tr}}
+\newcommand{\op}{\mathrm{op}}
+\newcommand{\HS}{\mathrm{HS}}
+\newcommand{\one}{\mathbf 1}
+\newcommand{\av}[1]{\langle #1\rangle}
+\newcommand{\dd}{\,\mathrm d}
+\numberwithin{equation}{section}
+\setlength{\emergencystretch}{1em}
+\newcommand{\Cov}{\operatorname{Cov}}
+\newcommand{\Lo}{\mathsf L}
+\newcommand{\Hi}{\mathsf H}
+\newcommand{\Df}{\mathsf D}
+\newcommand{\Er}{\mathsf E}
+\newcommand{\T}{\mathsf T}
+\title{Relative comparison for a lifted path in a coordinate slice}
+\author{EA project research notes}
+\date{December 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+We give a high-moment variant of the restarted deletion comparison for a path restricted to a small fraction of the coordinates. At each potential path vertex we separate the incoming bonds along the unused directions. Their external neighborhoods are disjoint. Conditioning on typical exterior fields and clipping a compensated likelihood on just these directions lets us take polynomially large moments. This yields a relative error smaller than any prescribed inverse polynomial with a stretched exponential additive error for tests ignoring the potential path sites.
+\end{abstract}
+
+\section{Statement}
+
+Take any induced subgraph of a product of $d$ cycles of lengths at least three. Use independent Gaussian edge couplings of variance $\beta^2/(2d)$ and mean zero and independent site fields of law $N(h,v)$ with fixed $\beta,v>0$, $h\in\R$. Use $\E_D$ for expectation in the ordinary induced model off $D$ with two independent thermal samples in common disorder, extended by plus on $D$. We write $\E_0$ when there is no additional deletion.
+
+Fix exponents $\gamma,\theta$ with
+\begin{equation}\label{eq:parameters}
+ 0<\gamma<\theta<1-\gamma .
+\end{equation}
+Let $S$ be a coordinate slice obtained by fixing all except at most $C d^\theta$ coordinates. Fix a geodesic in the ambient product, lying in $S$, of length $0\le k\le d$. Suppose at least $c d^\theta$ free axes of $S$ are unused by the geodesic. On a pool of these axes take the width-$W$ lift of \cite[Section 1]{restart}. We recall the definition. Split the pool as equally as possible into $W+1$ parts. Independently for $i=1,\ldots,k+W$ choose $\alpha_i$ uniformly in the part indexed by $i\bmod(W+1)$. With $[l,r]=\sum_{i=l}^r e_{\alpha_i}$ and geodesic $v_0,\ldots,v_k$, the list $B$ starts at $v_0+[1,W]$ and continues with three vertices in each layer $1\le j\le k$, namely
+\begin{equation*}
+ v_j+[j,j+W-1],\qquad v_j+[j,j+W],\qquad v_j+[j+1,j+W].
+\end{equation*}
+We assume the induced graph contains all possible list vertices. It may omit other vertices arbitrarily.
+
+\begin{theorem}\label{thm:relative}
+For any fixed $\lambda>0$ choose $W$ sufficiently large depending only on the fixed data. Uniformly in the allowed geodesic and graph, for all sufficiently large $d$ and every test $0\le G\le1$ of the two thermal samples ignoring all possible list sites,
+\begin{equation}\label{eq:relative}
+ \left|\E_{\rm lift}\E_B G-\E_0G\right|
+ \le d^{-\lambda}\E_0G+\exp(-c' d^\gamma).
+\end{equation}
+\end{theorem}
+The starting measure is the ordinary disorder on the induced graph. Neither a spatial average nor invariance of the graph is required.
+
+\section{Clipping only the transverse rows}\label{sec:clip}
+
+For a possible list vertex $u$ write $I_u$ for its neighbors outside $S$ that are present in the graph. These sets are disjoint because a vertex outside $S$ has at most one neighbor in $S$. Call the bonds to $I_u$ transverse. At an insertion, every $i\in I_u$ carries an ordinary field $H'_i$ which is not changed by any other insertion.
+
+For a fixed list condition the initial disorder off the list on
+\begin{equation*}
+ \sum_{i\in I_u}(H'_i-h)^2\le C_1d
+\end{equation*}
+at every list site $u$. These conditions are independent. Each costs exceptional probability at most $e^{-c_1d}$ for a sufficiently large $C_1$ by the Gaussian square moment formula. Thus conditioning changes the expectation of any test in $[0,1]$ by at most $O(d)e^{-c_1d}$ uniformly in the list.
+
+We use ordered compensated insertion as in \cite[Section 2]{restart}. At $u$ insert the ordinary bonds to present neighbors, subtract each such bond from the field of its earlier endpoint and draw the new field with a specified signed measure. The only modification restricts the transverse bond draw. Given the preceding fields, draw the transverse bonds $w_i=w_{ui}$ from their ordinary law conditional on
+\begin{equation}\label{eq:row}
+ -\sum_{i\in I_u}(H'_i-h)w_i/v+\sum_{i\in I_u}w_i^2/(2v)\le\eta\log d ,
+\end{equation}
+where $\eta>0$ will be small. The accepted probability is at least $1-O(e^{-c_\eta\log^2d})$ uniformly on the conditioned fields. The first sum is Gaussian of bounded variance and the second has an exponentially small upper tail above a fixed sufficiently large level. Thus any conditional moment estimate for a nonnegative function of one row in the ordinary draw holds with an additional factor at most two. At zero fugacity the inserted spin is positive. Compensation and normalization of the row draw ensure the exact identity with absence when the remaining test ignores the site.
+
+With respect to ordinary disorder, the contribution of all transverse variables at an inserted $u$ has a likelihood $R_u$ satisfying
+\begin{equation}\label{eq:transverse}
+ 0\le R_u\le 4d^\eta\qquad\text{and}\qquad \E R_u=1 .
+\end{equation}
+Indeed the shift $H_i=H'_i-w_i$ gives likelihood $\exp(-\sum_{i\in I_u}((H_i-h)w_i+w_i^2/2)/v)$ before the two conditionings. Its logarithm in the initial coordinates is the left side of \eqref{eq:row}. Each conditioning costs at most a factor two. The likelihood includes the normalizations and both indicators. It involves only the fields on $I_u$ and their bonds to $u$, and is independent of the field letter chosen at $u$. For an omitted site only the first conditioning remains, with likelihood at most two. Conditionings at later sites can be kept as passive factors until their respective insertions since their variables are disjoint from all preceding operations.
+
+\section{A high-moment estimate for an averaged prefix}\label{sec:prefix}
+
+Use the low and high interpolation letters of \cite[Section 2]{restart}, denoted by $\Lo$ and $\Hi$, with orders $\lfloor a\sqrt{\log d}\rfloor$ and $\lfloor A\sqrt{\log d}\rfloor$. Here $a>0$ is chosen small and $A>a$ large. They are signed field densities of mass one, supported in $|H|\le C_*(a\sqrt{\log d}+1)$ and $|H|\le C_*(A\sqrt{\log d}+1)$, respectively. Their supremum norms and variations are $d^{o(1)}$. Put $\Df=\Hi-\Lo$. We use words in $\Lo,\Df$. For an integer $R$ the number of differences in any $W$ successive layers, including shorter end intervals, is at most $R$.
+
+A part starts either at $s=0$ with layer zero or at $s\ge1$ with the second site of that layer. In the two cases set $e=0$ and $e=s+W-1$, respectively, and fix all axes through index $e$. A prefix either ends with the list, with $c=k+W$, or ends at the second site of a layer $c\ge s+2W$. In the latter case fix all axes of indices greater than $c$. The remaining free indices are $e+1,\ldots,c$. If $s>0$, exclude differences in the first $20W$ layers. At a proper cut exclude differences in the last $20W$ layers. These are the prefix conditions of \cite[Section 3]{restart}.
+
+Fix the remaining holes as in that paper, so the suffix and any preceding omitted sites are absent. Average the inserted density of a prefix over the free axes and sum over any subfamily of words satisfying the preceding restrictions, determined by positions alone. Denote the result by $\Lambda$, taken with respect to ordinary disorder after prefix insertion. Include the transverse conditionings at the inserted sites as in \eqref{eq:transverse}, leaving the passive conditionings at uninserted sites out of $\Lambda$. Put $p=2\lfloor d^\gamma/2\rfloor$.
+\begin{lemma}\label{lem:prefix}
+For sufficiently small $\eta,a>0$, then any fixed $A>a$, $R$ and $K>0$, one can choose a fixed $W$ sufficiently large so that
+\begin{equation}\label{eq:prefix}
+ \|\Lambda\|_p\le d^{o(1)} .
+\end{equation}
+For a full prefix starting at zero, if the family contains the word of only low letters, then
+\begin{equation}\label{eq:full}
+ \|\Lambda-1\|_p\le d^{-K}.
+\end{equation}
+All estimates are uniform in the prefix conditions and graph.
+\end{lemma}
+
+\begin{proof}
+\emph{Step 1. Integration on several copies.}
+Use up to $p$ independent lists with the indicated common fixed axes, each with a specified word. Call an occurrence of a vertex a contact if its distance from a site on another list is at most two. Let $C$ count such occurrences, $M$ count occurrences at vertices belonging to at least two lists, and $n_\mathrm{D}$ count difference letters. The integral of the product of likelihoods vanishes unless every difference is a contact. Otherwise it is bounded in absolute value by
+\begin{equation}\label{eq:product}
+ d^{o(1) C+\eta_0 M+B_0n_\mathrm{D}} ,
+\end{equation}
+where $\eta_0>0$ can be taken arbitrarily small by choosing $a,\eta$ sufficiently small, and $B_0$ depends on $A$ and the model, independently of $W$.
+
+Here are the details of this bound. The transverse contribution by independence and \eqref{eq:transverse} is at most $(4d^\eta)^M$. For the remaining fields, at a graph site $i$ in $S$ let $\xi_{il}$ be the sum of its incoming shifts from later insertions in copy $l$. There are at most nine terms in a shift by projection onto the geodesic. Given all bonds, the factor at $i$ from copy $l$ is
+\begin{equation*}
+ \frac{f_{il}(H_i+\xi_{il})}{\phi_v(H_i-h)} ,
+\end{equation*}
+where $\phi_v$ is the centered normal density of variance $v$ and $f_{il}$ is its letter density at an insertion and $\phi_v(\cdot-h)$ otherwise. This is the usual triangular change of fields. If $i$ belongs to just one list and is not a contact, all other shifts there vanish, so integration gives the mass of its letter. This proves the cancellation.
+
+At an inserted contact site let $m_i$ count the copies inserting it and let $n_i$ of them use differences. Keep the integral of one letter in absolute variation, choosing a low letter if possible. Bound the other letter densities by their supremum norms. On the support of the kept letter with shift $\xi_{il_*}$,
+\begin{equation*}
+ |H_i-h|\le C(a\sqrt{\log d}+1)+|\xi_{il_*}|
+\end{equation*}
+if it is low, with $A$ in place of $a$ otherwise. Thus the $m_i-1$ reciprocal Gaussian factors cost at most
+\begin{equation*}
+ d^{C_2a^2(m_i-1)+C_2A^2 n_i+o(1)m_i}
+ \exp\big(C_2p\,\xi_{il_*}^2\big).
+\end{equation*}
+For noninserting copies at the same site the remaining positive exponential in the absolute bound is controlled using
+\begin{equation*}
+ C_A(1+\sqrt{\log d})|\xi_{il}|
+ \le p^{-1}+C'_A p\log d\,\xi_{il}^2
+\end{equation*}
+and $2|\xi_{il_*}\xi_{il}|\le\xi_{il_*}^2+\xi_{il}^2$. This costs at most $\exp(C_3+C_3p\log d\sum_l\xi_{il}^2)$ with constants depending on $A$ and the model.
+
+At a site outside all lists the field integral is $\exp(\sum_{l<l'}\xi_{il}\xi_{il'}/v)$. It is one if at most one shift has any terms, and otherwise bounded by $\exp(C_4p\sum_l\xi_{il}^2)$. At all sites contributing quadratic terms, each bond in a shift has an inserted endpoint that is a contact, with the following possible exception. At a site inserted by just one copy, the shift of that copy can use a later neighbor in the same list. We also include these later neighbors in the count. Each contact has at most nine such neighbors in its own list.
+
+Consequently the remaining quadratic exponential is bounded by
+\begin{equation*}
+ \exp\left(C_5 p\log d\sum_e n_e w_e^2\right),
+ \qquad n_e\le C_6p,\qquad \sum_e n_e\le C_7 C d^\theta ,
+\end{equation*}
+where only bonds in $S$ are used. Indeed a shift square is at most nine times the sum of its bond squares, each copy uses an edge in at most one shift, and each charged occurrence has at most $2C_8d^\theta$ neighbors in $S$. The Gaussian integral has logarithm at most $C_9 C p\,d^{\theta-1}\log d=o(C)$ because $p^2\log d=o(d)$ and $p\,d^\theta\log d=o(d)$. The constants on the field supports are independent of $W$. This proves \eqref{eq:product}.
+
+\emph{Step 2. Counting contacts.}
+A free index in one list is a hit if its axis occurs at an index within $W+3$ of it on another list. The indices fixed in common are included among possible targets. For $u$ specified distinct free indices the probability all are hits is bounded by
+\begin{equation}\label{eq:hit}
+ (C_W p\,d^{-\theta})^{u/2}.
+\end{equation}
+Indeed choose one witness for each hit and draw a directed edge to that witness. All specified indices have one outgoing edge, no loops occur, and other vertices have no outgoing edge. Remove one edge from each directed cycle. Each cycle has at least two edges, so the resulting oriented forest has at least $u/2$ edges, all starting at specified indices. Truncate it to precisely $\lceil u/2\rceil$ edges. There are at most $2^u$ choices of starting indices, and each has at most $C_Wp$ possible targets. For a fixed forest, reveal the roots first, then expose the other draws from the roots outwards. Each edge forces an independent free draw to equal a specified value, at cost at most $C_Wd^{-\theta}$. This works also when a root is fixed by the common conditioning. Summing and changing $C_W$ gives \eqref{eq:hit}. Thus the right side is at most $d^{-\tau u}$ for any fixed $0<\tau<(\theta-\gamma)/2$ for large $d$.
+
+Use the first $3W$ layers as a boundary only at a restart, and the last $3W$ layers only at a proper cut. Every shared boundary occurrence can be charged to a hit on its own list with multiplicity at most six, using the endpoint assignment of \cite[Section 3]{restart}. Indeed each site has support interval $[l,r']$ with $l\le c$ and $r'>e$. Assign $l$ if $l>e$, and $r'$ otherwise, which is free since $r'\le e+W\le c$ at a proper cut. Each possible left or right endpoint occurs at most three times. Let $S_*$ count hits among these boundary indices across the lists. There are at most $C_Wp$ candidate indices.
+
+Partition the free indices in each copy into consecutive blocks of length $W$, allowing shorter final blocks. Let $N_*$ count blocks having at least $W/3$ hits. An interior contact in a layer $j$ has all its displacement indices free. At least $W-2$ of them are hits, since the other displacement differs in at most two coordinates, and the layer numbers differ by at most two. There are at most two blocks meeting $[j,j+W]$, hence at least one counted block. It can account for at most $3W$ successive layers on its own list, and there are at most three sites per layer. We obtain the bounds
+\begin{equation*}
+ C\le C_Wp+12W N_*,\qquad M\le6S_*+12W N_*
+ \quad\text{and}\quad n_\mathrm{D}\le 5R N_* ,
+\end{equation*}
+where the last bound uses the absence of differences on boundary layers and the restriction to $R$ in $W$ successive layers. For a full list starting at zero there is no boundary, so $S_*=0$ and $C\le12W N_*$, and each list with any contact contributes at least one counted block. For $x\ge1$, expanding the products of hit indicators and using \eqref{eq:hit} gives
+\begin{equation}\label{eq:mgf}
+ \E x^{S_*}\le(1+xd^{-\tau})^{C_Wp}
+ \quad\text{and}\quad
+ \E x^{N_*}\le (1+2^W x d^{-\tau W/3})^{p(k+W)} .
+\end{equation}
+
+\emph{Step 3. Taking the moment.}
+There are at most $2^C$ choices of difference positions with nonzero contribution. Thus \eqref{eq:product} and the counting bounds give
+\begin{equation*}
+ \E|\Lambda|^p\le d^{o(1)p}
+    \E\left[d^{6\eta_0 S_*+(12W\eta_0+5B_0R+o(1))N_*}\right].
+\end{equation*}
+Use Cauchy--Schwarz and \eqref{eq:mgf}, choosing $12\eta_0<\tau/4$ and then $W$ large enough that
+\begin{equation*}
+ \tau W/3>24W\eta_0+10B_0R+2K+10 .
+\end{equation*}
+This proves \eqref{eq:prefix}. For a full list at the initial start, the sum of the word densities at fixed axes has integral one since all words other than the all-low word have a difference. In the centered $p$th moment the integral for prescribed lists vanishes if any list has no contact with another. Its input coordinates would then be disjoint from all the others, with centered factor of mean zero. For the remaining lists expand each centered factor. Dropping some lists in this expansion can only decrease the available contact counts for \eqref{eq:product}. Thus
+\begin{equation*}
+ \E|\Lambda-1|^p
+ \le 2^p\E\left[\one_{\{N_*\ge p\}}
+                   d^{(12W\eta_0+5B_0R+o(1))N_*}\right].
+\end{equation*}
+Use $\one_{\{N_*\ge p\}}\le d^{(K+1)(N_*-p)}$ and \eqref{eq:mgf}. This proves \eqref{eq:full}.
+\end{proof}
+
+\section{Finishing the comparison}
+
+\begin{proof}[Proof of Theorem~\ref{thm:relative}]
+Use the expansion of \cite[Sections 2 and 4]{restart} with the modified transverse law in Section~\ref{sec:clip}. We spell out the estimates needed at the stopping and restarting steps.
+
+Let $\T$ denote absence and $\Er=\T-\Hi$. At the last insertion $\T$ is evaluation at fugacity zero. The relative estimate of \cite[Lemma 2.1]{restart} applies on any bounded segment with fixed preceding disorder on the conditioned support of its pending rows. The only change to the proof is that each new transverse draw is conditioned on \eqref{eq:row}, of probability at least $1/2$ given the preceding fields. No transverse neighbor belongs to any other insertion or its transverse set. Thus all new rows still have independent draws given the initial disorder of the segment, with internal bonds ordinary. Their exponential moments and the moment of the normalized thermal numerator used in that proof cost an additional factor at most two per row. The conditional Gaussian estimates on each remaining row hold with this same factor. The reference law with the unresolved spins positive remains independent of their rows by compensation. Consequently for some $b>0$, a final $\Er$ costs $d^{-bA^2}$, a final $\T-\Lo$ costs $d^{-ba^2}$, and $R$ differences in a bounded segment cost $d^{-ba^2 R}$. These estimates multiply the preceding thermal mean of $G$ by at most an additional constant depending on segment length. The absolute assignment sum there costs a factor $4$ per site since $G$ ignores all the list vertices.
+
+Take $K>\lambda+5$ in Lemma~\ref{lem:prefix}. After choosing the low interpolation constant take $A,R$ so $bA^2,ba^2R>K+3$. Enlarge $W$ as in that lemma, and take $N=40W(R+1)$. As in \cite[Section 4]{restart}, use $\T=\Lo+\Df+\Er$ until a final error or $R$ differences within the latest $N$ layers. Only on the first $20W$ layers of a restart use $\T=\Lo+(\T-\Lo)$ and stop on the second letter. These last stops are called boundary stops. When there is a stop at layer $t$, the segment up to the stop has bounded length after cutting off a prefix. Indeed for $t-s<2N+2W$ use the empty prefix. Otherwise choose a clean block of $20W$ layers among the $R$ disjoint blocks preceding the final $N$ layers, where there are fewer than $R$ differences. Cut after the second vertex of its last layer. The resulting prefix has no differences at its cut end, and the segment includes all triggering letters. There are boundedly many choices of cut and segment letters for each possible stopping position, with corresponding prefix subfamilies specified by positions.
+
+Average and sum the prefix before applying the relative segment estimate, conditioning on all still needed axes. The segment is a function of the disorder after the prefix insertions, independently of the free axes of the prefix. The transverse conditioning factors of still absent sites are passive and fixed once the suffix is fixed. After the segment bound use the absolute value of the summed prefix density. Leave the segment permanently absent through the first vertex of layer $t+W+4$ or the end, whichever occurs first, and restart at the next vertex if present. In particular all input neighborhoods of earlier absolute prefix densities are disjoint from the new insertion sites and their neighborhoods by projection onto the geodesic. The previously averaged axes are never used in the new part. These are exactly the cuts and omitted intervals of \cite[Section 4]{restart}. The extra transverse factors use only incident bonds and fields at neighboring sites, so the same locality assertion applies. Conditionings for each permanently omitted site are bounded by two and can now be discarded at this cost.
+
+We record why the comparison at the last holes preserves the high moment. For a fixed set of $m$ omitted sites and ordinary disorder off this set, let $Z$ denote the ratio of partition sums after and before inserting the missing disorder and spins, divided by $2^m$. For every exterior spin configuration the average over the missing signs of the exponential of all new terms is at least one by Jensen's inequality. Also $\E_{\rm fresh}Z^2\le e^{C m}$ by the Gaussian moment formula since the number of bonds meeting these sites is at most $2dm$. If $G$ ignores the holes, the thermal mean in the full system at fixed fresh disorder is at least the old thermal mean divided by $Z^2$. Integrating and using $\E_{\rm fresh} Z^{-2}\ge1/\E_{\rm fresh} Z^2$ gives the reverse comparison with factor $e^{C m}$. It remains valid after multiplication by any nonnegative factor depending on the disorder off the holes. Thus for the product $V$ of the absolute prefix densities, the contribution apart from stop costs is at most
+\begin{equation*}
+ e^{C m}\|V\|_p (\E_0G)^{1-1/p}.
+\end{equation*}
+The norms of the densities multiply by their disjoint input sets. They cost $d^{o(1)}$ per part by \eqref{eq:prefix}, and $m$ is at most a fixed constant times the number of stops.
+
+The initial full contribution with no stop differs from $\E_0G$ by at most $d^{-K}(\E_0G)^{1-1/p}$ by \eqref{eq:full}. There are $O_W(d)$ nonboundary stop groups at each start, and only restarts have the $O_W(1)$ possible boundary stops. With the fixed factors from the omissions included, the sum for terms having at least one stop is at most
+\begin{equation*}
+ d^{-K-1+o(1)}
+ \sum_{r\ge1}\left(d^{-K-1+o(1)}+d^{-ba^2+o(1)}\right)^{r-1}
+ (\E_0G)^{1-1/p}.
+\end{equation*}
+All constants here may depend on the fixed parameters. The initial change of conditioning adds $O(d)e^{-c_1d}$. When $\E_0G\ge e^{-p}$ the exponent $1-1/p$ costs at most a factor $e$ on the mean. For smaller means the displayed bounds are $O(e^{-p})$. Since $p\sim d^\gamma$, this proves \eqref{eq:relative}.
+\end{proof}
+
+\begin{thebibliography}{9}
+\raggedright
+\bibitem{restart} EA project. A second moment comparison for long random deletions. \texttt{EA\_restarted\_lift\_v3.tex}.
+\end{thebibliography}
+\end{document}

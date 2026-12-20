@@ -1,0 +1,337 @@
+\documentclass[11pt]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,microtype}
+\usepackage[a4paper,margin=1.04in]{geometry}
+\usepackage[colorlinks=true,allcolors=blue]{hyperref}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{proposition}[theorem]{Proposition}
+\newcommand{\E}{\mathbb E}
+\newcommand{\PP}{\mathbb P}
+\newcommand{\R}{\mathbb R}
+\newcommand{\C}{\mathbb C}
+\newcommand{\one}{\mathbf 1}
+\newcommand{\av}[1]{\langle #1\rangle}
+\newcommand{\dd}{\,\mathrm d}
+\newcommand{\op}{\mathrm{op}}
+\newcommand{\HS}{\mathrm{HS}}
+\newcommand{\tr}{\operatorname{tr}}
+\newcommand{\dist}{\operatorname{dist}}
+\newcommand{\Lip}{\operatorname{Lip}}
+\newcommand{\GG}{\mathsf{GG}}
+\newcommand{\pn}[1]{\|#1\|_{2,n}}
+\newcommand{\sgn}{\operatorname{sgn}}
+\numberwithin{equation}{section}
+\setlength{\emergencystretch}{1em}
+\title{A sparse description of ordinary Gibbs samples throughout the volume\\
+\large Local classes, product mixtures and a criterion for global synchronization}
+\author{EA project research draft}
+\date{19 December 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+We give a representation for joint limits of local overlaps and spins at finitely many arbitrarily separated regions of a zero-field Gaussian Edwards--Anderson system. A joint probability on oriented top classes couples the local hierarchies. Conditional on these classes and the environment, prescribed spins have independent responses depending only on the local class. This permits a sparse encoding of an ordinary Gibbs sample throughout the volume. A mixture of product measures with subextensive logarithmic cardinality approximates every fixed spin marginal and predicts the actual volume overlap in mean square under a coupling. Its means also approximate the conditional magnetizations given a deterministic sparse set of observations. Global synchronization is equivalent to matching the ranked hierarchies and their labels up to one reversal at two uniform regions. The matching condition is left open.
+\end{abstract}
+
+\section{Setting and inputs}
+Use the zero-field Gaussian Edwards--Anderson model with $\beta>1$ on a product $V$ of $d$ cycles of arbitrary lengths at least two. Write $n=|V|$ and $m\in[d,2d]$ for the degree. The coefficients $w_{ij}$ on nearest-neighbor edges in the exponent are independent centered Gaussian variables of variance $\beta^2/m$. Write $G_w$ for the Gibbs probability at fixed disorder, and use angle brackets for expectations under independent samples given this disorder. Put
+\begin{equation*}
+ R_x^{ab}=m^{-1}\sum_{j\sim x}\sigma_j^a\sigma_j^b,\qquad
+ Q^{ab}=n^{-1}\sum_{x\in V}\sigma_x^a\sigma_x^b,\qquad
+ C_{ij}=\av{\sigma_i\sigma_j}.
+\end{equation*}
+The following are project inputs to our results.
+\begin{enumerate}
+ \item At any center the array $R_x$ has the ordinary signed SK cascade limit of \cite{local} after disorder averaging. Write $\mu$ for its one-pair magnitude distribution and $q_*$ for its upper endpoint. We use the positive mass at $q_*$ and absence of an atom at zero from \cite[Theorem B.1]{lop}. As in \cite[Section 3]{rec}, the classes at absolute overlap $q_*$ have positive distinct ranked frequencies summing to one, and mutual magnitudes strictly between zero and $q_*$.
+ \item We use the bare deletion estimate of \cite{window} for a fixed set of sites, and agreement of signed local overlaps at distance $d^{o(1)}$ from \cite{power}. These inputs enter the ordinary cavity argument of \cite[Section 4]{one}.
+ \item We use the reconstruction theorem and exhaustion of selected classes in \cite{rec}. Its two-spin selection input follows from either \cite{pins} or \cite[Section 4]{profiles}.
+ \item For the assertions on conditioning on all sparse observations, we also use the upper endpoint result of \cite[Theorem 1.1]{weighted}. In particular any pair law with expected relative entropy $o(n)$ relative to $G_w^{\otimes2}$ has expected global overlap at most $q_*+o(1)$.
+\end{enumerate}
+
+\section{Joint limits at arbitrary separations}
+Fix $g$ deterministic centers $x_1,\ldots,x_g$ and $h$ distinct deterministic test sites $u_1,\ldots,u_h$. Each $u_j$ is assigned to a region $s(j)\in\{1,\ldots,g\}$ with $\dist(u_j,x_{s(j)})\le d^{o(1)}$. The centers may be arbitrarily separated. Sites in one region need not be close to any other region.
+
+\begin{theorem}\label{t:joint}
+Every subsequential limit of the $g$ ordinary local arrays and the $h$ spin columns on countably many labels admits the following representation. There is a random environment consisting of
+\begin{enumerate}
+ \item for each $s$, a ranked sequence $(p_i^s)_{i\ge1}$ of absolute top class masses with mutual magnitudes $q_{ik}^s$ as in input one, with $q_{ii}^s=q_*$,
+ \item a random probability $\pi$ on $(\mathbb N\times\{-1,1\})^g$ invariant under simultaneous reversal of all signs and with $s$th marginal assigning mass $p_i^s/2$ to $(i,\pm1)$ for each sign,
+ \item real numbers $m_{ji}\in[-1,1]$ for $j\le h$, $i\ge1$.
+\end{enumerate}
+
+Given the environment sample independent vectors $(I_s^a,\xi_s^a)_{s\le g}$ with law $\pi$ for each label $a$. The limiting arrays at distinct labels are
+\begin{equation}\label{e:arrays}
+ T_s^{ab}=\xi_s^a\xi_s^b q^s_{I_s^a I_s^b}.
+\end{equation}
+Given the environment and the vectors, the spins at all tested sites and labels are independent, with conditional means
+\begin{equation}\label{e:spins}
+ \xi_{s(j)}^a m_{j,I_{s(j)}^a}.
+\end{equation}
+In particular each spin response depends on its own region's index and sign. No independence between regions of the vector sampled from $\pi$ is asserted.
+\end{theorem}
+
+\begin{proof}
+First consider just the ordinary limiting arrays. For each region form the ranked classes using the absolute entries. The sign coherence within a region and strict positivity of all off-diagonal magnitudes let us assign signs by fixing label one to an independent fair sign for each region and using its incident signs for every other label. The ambiguity is exactly one simultaneous reversal in each region. The sampled indices and signs are jointly exchangeable in the labels since after relabeling the independent orientation choices are still uniform. They are also invariant in law under reversing all regions of any one label, by ordinary independent spin reversals of samples and the same orientation randomization.
+
+The frequencies of vectors on the countable product of $g$ signed index spaces exist by exchangeability. Conditional on their joint empirical probability and the ranked magnitude data, labels are independent with that probability. Indeed the magnitude data are permutation invariant and averaging over finite permutations gives sampling without replacement from the empirical measure, converging to independent sampling. Equivalently this is the usual exchangeability representation with invariant marks. The empirical probability is symmetric under simultaneous sign reversal in all regions since a single label can be reversed without changing the empirical limits, so its conditional distribution must be symmetric. It has the stated marginals and the arrays satisfy \eqref{e:arrays}.
+
+For the spin marks, remove all $h$ tested sites. The argument of \cite[Section 4]{one} up to reintroducing the deleted sites works verbatim for this list. In detail the bare comparison at the fixed deleted set transfers all the tested projected overlaps to the exterior model, including those at the deleted sites. The raw overlap errors vanish in the ordinary system by the spectral cutoff there and in the exterior system by the lower bound $e^{-rh\beta^2/2}$ on the averaged exterior density for $r$ labels, as proved there. Thus the exterior arrays have the same joint limit as the ordinary arrays. The overlap at $u_j$ agrees with the one at $x_{s(j)}$ by the spatial input. The internal bonds of the $h$ deleted vertices give an $o(1)$ error since their total expected absolute value is $O_h(m^{-1/2})$.
+
+Conditional on the exterior samples, the new fields at the $h$ sites use independent crossing bonds, and each row has covariance $\beta^2$ times its own exterior overlap matrix, with diagonal tending to one. Therefore the cavity formula of \cite{one} holds with the $j$th row using covariance $\beta^2 T_{s(j)}$. Explicitly, writing $Z_j^a$ for these Gaussian rows and $L_a=\prod_j\cosh Z_j^a$, the weight on $r$ labels is
+\begin{equation*}
+ \mathcal D^{-r}\prod_{a=1}^r L_a,\qquad
+ \mathcal D=\lim_{M\to\infty}M^{-1}\sum_{a=1}^M L_a,
+\end{equation*}
+and conditional spins before integrating the fields have means $\tanh Z_j^a$. To pass to this limit, replace the denominator before taking powers by the average on $M$ additional samples. Its mean-square error is $O_h(1/M)$ by conditional independence and the Gaussian moment bound. The denominators are at least one, so Cauchy--Schwarz gives an $O_{r,h}(M^{-1/2})$ error on bounded tests of norm one. For fixed $M$ the finite covariance convergence and uniform integrability suffice. Thus no agreement of the covariances between distant regions is required.
+
+Apply the first part of the proof to the exterior limit, adding a superscript $0$ to its data. For each $j$ independently given that data take a Gaussian family $(Y_{ji})_i$ of covariance $\beta^2 q^{s(j),0}$. These matrices are positive semidefinite by ultrametricity, or by integration of the Gram matrices of the nested partitions. We may realize
+\begin{equation*}
+ Z_j^a=\xi_{s(j)}^a
+ \big(Y_{j,I_{s(j)}^a}+\beta\sqrt{1-q_*}\,g_j^a\big)
+\end{equation*}
+with independent standard normals $g_j^a$. Conditional on the environment and $Y$ the labels and their residual Gaussian variables are independent. Hence
+\begin{equation*}
+ \mathcal D=e^{h\beta^2(1-q_*)/2}
+ \sum_{\mathbf i,\boldsymbol\varepsilon}\pi^0(\mathbf i,\boldsymbol\varepsilon)
+             \prod_j\cosh Y_{j,i_{s(j)}} .
+\end{equation*}
+This is finite almost surely by its finite expectation. Integrating the residual normals in the cavity formula replaces the vector law by
+\begin{equation*}
+ \pi(\mathbf i,\boldsymbol\varepsilon)=
+ \frac{\pi^0(\mathbf i,\boldsymbol\varepsilon)\prod_j\cosh Y_{j,i_{s(j)}}}
+      {\sum_{\mathbf k,\boldsymbol\eta}\pi^0(\mathbf k,\boldsymbol\eta)\prod_j\cosh Y_{j,k_{s(j)}}}
+\end{equation*}
+and gives independent spins with means as in \eqref{e:spins}, $m_{ji}=\tanh Y_{ji}$. Indeed multiplication by $\cosh Z$ turns the single-spin probability into $e^{\sigma Z}/2$. The vector law is still reversal symmetric. The resulting arrays have the ordinary law by the cavity formula, so each region's new absolute masses are distinct and have the stated marginal law. Rerank each region using these masses and transform the other parameters accordingly. This proves the theorem.
+\end{proof}
+
+\section{Reading a region from finitely many neighboring spins}
+We specify the rule of \cite{rec} at each center $x$. Let $\mathcal N_x=\{x+e_i:1\le i\le d\}$. For an unordered pair $e=\{z,z'\}$ of distinct elements put
+\begin{align*}
+ P_e&=\{\sigma_z=\sigma_{z'}=+1\},&
+ a_e&=(1+C_{zz'})/4,\\
+ M_e(u)&=(C_{zu}+C_{z'u})/(1+C_{zz'}),&
+ B_{ef}&=m^{-1}\sum_{v\sim x}M_e(v)M_f(v).
+\end{align*}
+Then $a_e=G_w(P_e)$ and $M_e(u)=G_w(\sigma_u\mid P_e)$ by reversal. With parameters $K,\epsilon,\delta$ maximize $\sum_e 2a_e$ over lists of at most $K$ pairs satisfying
+\begin{equation*}
+ B_{ee}\ge q_*-\epsilon,\qquad
+ |B_{ef}|\le q_*-\delta\quad(e\ne f).
+\end{equation*}
+Order by decreasing $a_e$, using deterministic tie rules. Write $e_i$ for the chosen pairs and $B_{ik}=B_{e_i e_k}$. For an ordinary sample define the code $L_x(\sigma)$ as $(i,s)$ at the first agreeing pair, where $s$ is the common spin. Use the null symbol $0$ if no chosen pair agrees. Put
+\begin{equation*}
+ W_x((i,s),(k,t))=st B_{ik},\qquad
+ m_{x,u}((i,s))=sM_{e_i}(u)
+\end{equation*}
+with either function zero when a null symbol occurs. These are functions of the measured symbol and ordinary two-point data.
+
+For bounded errors $a$ write
+\begin{equation*}
+ \mathfrak l\, a =
+ \limsup_{K\to\infty}\limsup_{\delta\downarrow0}
+ \limsup_{\epsilon\downarrow0}\limsup_{d\to\infty} a .
+\end{equation*}
+All statements below with deterministic sites are uniform over their choices subject to a common prescribed bound $r_d=d^{o(1)}$ on the within-region distances. This follows by applying sequential statements to a purported violating sequence.
+
+\begin{theorem}\label{t:recover}
+Use the $g$ centers and $h$ test sites of Theorem~\ref{t:joint}. At fixed disorder let $\pi_d$ be the joint probability of the $g$ codes on one ordinary sample.
+\begin{enumerate}
+ \item The ordinary joint probability of the codes and the $h$ spins has expected total variation distance tending to zero in the sense of $\mathfrak l$ from the law sampling the codes $(L_s)_s$ from $\pi_d$ and then independent spins of means $m_{x_{s(j)},u_j}(L_{s(j)})$.
+ \item For each region the expected squared error of the sample predictor
+ \begin{equation*}
+ R_{x_s}^{12}\ \simeq\
+ W_{x_s}\big(L_{x_s}(\sigma^1),L_{x_s}(\sigma^2)\big)
+ \end{equation*}
+ vanishes in the same limits. Thus the joint quenched law of spins and overlaps on any fixed number of independent samples can be reconstructed to vanishing expected weak distance by this procedure.
+ \item Ordinary spin correlations of orders at most $2g$ suffice to compute an approximation to $\pi_d$ with vanishing expected total variation error in these limits. In particular the test spins may be arbitrarily numerous at fixed $g$, with their number fixed as $d$ grows.
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+Take the successive joint limits in \cite[Sections 4--6]{rec} as $d\to\infty$ and then $\epsilon\downarrow0$ with $K,\delta$ fixed, at the finitely many centers simultaneously. Include the ordinary sampled arrays, test spins, indicators of each selected $P_e$ and its reversal $-P_e$, the numerical data and the probabilities of their finite patterns. At each first limit include the true masses and interclass values read from the ordinary limiting arrays. Their joint law together with the arrays has the stated identification in the successive limit. Indeed at each region the marginal of this tuple is fixed, and the masses and values there are determined by that region's array. Also, the representation of Theorem~\ref{t:joint} is available in these successive limits. For example, the marginal on ordinary arrays and test spins is itself a subsequential limit along a diagonal sequence from the ordinary model, independent of the optimization parameters.
+
+In this joint limit consider
+\begin{equation*}
+ H_\delta=\{q_{ik}^s<q_*-\delta:
+              1\le i<k\le K,\ 1\le s\le g\}.
+\end{equation*}
+Its complement has probability bounded by $g$ times the one-region failure probability, tending to zero as $\delta\downarrow0$ with $K$ fixed. The saturation and exhaustion result of \cite{rec} holds at each of the centers. On $H_\delta$ all slots are used, and there are signs $b_{si}$ such that the plus mark of pair $i$ at region $s$ equals the event $(I_s^a,\xi_s^a)=(i,b_{si})$ on all ordinary labels $a$. The minus mark is the opposite part of this same class. The signs for the representation of Theorem~\ref{t:joint} are well defined up to simultaneous reversal in each region. We use conditional sampling to adjoin that representation to the joint limit.
+
+At fixed $K$ all finite pattern probabilities are identified by their empirical frequencies on infinitely many ordinary labels. Indeed the conditional variance of the empirical proportion on $N$ labels is at most $1/N$, and the bound passes through both limits, with almost sure convergence on dyadic sizes. For the numerical means use $a_eM_e(u)=\av{\one_{P_e}\sigma_u}$ and divide by $p_i^s/2>0$ on $H_\delta$. The law of large numbers in Theorem~\ref{t:joint} thus gives
+\begin{equation*}
+ M_{e_i}(u_j)=b_{si}m_{ji}\qquad(s=s(j))
+\end{equation*}
+in the limit. These empirical identities hold simultaneously for every finite choice of the signs $b_{si}$, so they do not require independence of the chosen signs and the data.
+
+In the limiting empirical frequencies, on the event all indices are at most $K$, the codes determine each $(I_s^a,\xi_s^a)$ by the just-described change of orientation. Hence by \eqref{e:spins} their joint law with the test spins agrees there with the proposed product construction. The remaining code mass is at most $\sum_s\sum_{i>K}p_i^s$ on $H_\delta$. The total variation error is bounded by one everywhere. Taking the successive limits and then $\delta\downarrow0$ and $K\to\infty$ proves the first assertion by dominated convergence. The second is the actual-sample estimate of \cite{rec}. To combine them, first replace the overlaps by the predictors on the same samples, and then use the product approximation independently for each sample. This gives the assertion for bounded Lipschitz tests, uniformly over such tests of norm at most one.
+
+For the third, assign to a list of nonzero codes $((i_s,t_s))_s$ the ordinary probability that the two spins in the selected pair at each center equal $t_s$. Use zero for unused slots. These nonnegative numbers are computed from correlations of order at most $2g$ by expanding the indicators. Normalize by the sum, using a point mass at the all-null vector if the sum is zero.
+
+At fixed $K$ the sum of the absolute differences of the unnormalized probabilities from the actual code probabilities on nonzero lists tends to zero on $H_\delta$ in the successive representation. Indeed there are finitely many lists and the agreeing pairs there have disjoint marks within each region by exhaustion. The expected missing mass is bounded on $H_\delta$ by the expected sum of the tails above. The total variation error after normalization is bounded by twice these two errors combined, or by one everywhere. This proves the assertion.
+\end{proof}
+
+\section{One mixture for the entire volume}
+Choose an integer $k_d=d^{o(1)}$ with $k_d/\log d\to\infty$, for example $\lfloor\exp(\sqrt{\log d})\rfloor$. On the first $k_d$ coordinates partition every cycle into consecutive intervals of lengths two and three, possible for all lengths at least two. Keep each remaining coordinate fixed. This partitions $V$ into blocks $B$ with
+\begin{equation*}
+ 2^{k_d}\le|B|\le3^{k_d},\qquad
+ \operatorname{diam}(B)\le 2k_d .
+\end{equation*}
+Select deterministic centers $x_B\in B$. Let $B(u)$ denote the block of $u$. The code of a sample is $L=(L_{x_B})_B$. Write $M_u(L)=m_{x_{B(u)},u}(L_{x_{B(u)}})$. At fixed disorder let $\widetilde G_w$ be the product mixture obtained by sampling $L$ under $G_w$, followed by independent spins of means $M_u(L)$ for all $u$.
+
+\begin{theorem}\label{t:global}
+There are deterministic choices $K_d\uparrow\infty$, $\delta_d,\epsilon_d\downarrow0$ in the reconstruction rule for which all the following assertions hold. We may require $K_d\le\log d$ for large $d$.
+\begin{enumerate}
+ \item The number of product measures in the mixture is at most $(2K_d+1)^{n/2^{k_d}}$. The code is a function of the two-point data and at most $2K_d n/2^{k_d}$ spins. It is also a function of the data and the spins on the deterministic set
+ \begin{equation*}
+ T_d=\bigcup_B\mathcal N_{x_B},\qquad |T_d|\le dn/2^{k_d}.
+ \end{equation*}
+
+ \item For every fixed $h$,
+ \begin{equation}\label{e:localTV}
+ \sup_{|U|\le h}\E\,\|\widetilde G_w|_U-G_w|_U\|_{\rm TV}\ \longrightarrow\ 0 .
+ \end{equation}
+ The supremum is over deterministic subsets of the whole volume. The law of each such marginal is approximated jointly with the codes at the tested blocks.
+ \item For two independent samples with their codes, writing $\lambda_B=|B|/n$ and $L_B^a=L_{x_B}(\sigma^a)$,
+ \begin{align}
+ \E\left\langle\left|Q^{12}-
+      \sum_B\lambda_B W_{x_B}(L_B^1,L_B^2)\right|^2\right\rangle&\longrightarrow0 ,
+       \label{e:block}\\
+ \E\left\langle\left|Q^{12}-
+      \frac1n\sum_u M_u(L^1)M_u(L^2)\right|^2\right\rangle&\longrightarrow0 .
+       \label{e:mean}
+ \end{align}
+ The second assertion also holds with any common deterministic probability weights on sites whose maximum tends to zero, in both sums defining the comparison. In particular the ordinary and product-mixture quenched laws of the volume overlap arrays approach each other in expected weak distance.
+ \item Let $\mathcal F$ be an observation given the disorder, including the code and with expected conditional entropy $o(n)$. It may consist just of the code or of the spins on $T_d$. Write $v_u=G_w(\sigma_u\mid\mathcal F)$ for the conditional mean. Then
+ \begin{align}
+ \frac1n\sum_u \E\av{|v_u-M_u(L)|^2}&\longrightarrow0 ,\label{e:post}\\
+ \E\left\langle\left|\frac1n\sum_u M_u(L)^2-q_*\right|\right\rangle&\longrightarrow0 .
+ \label{e:sphere}
+ \end{align}
+ Here observations are discrete functions of the sample and disorder. In \eqref{e:post} we use input four.
+\end{enumerate}
+\end{theorem}
+
+\begin{lemma}\label{l:block}
+Uniformly in the deterministic blocks,
+\begin{equation}\label{e:blocklocal}
+ \E\left\langle\left|
+  \frac1{|B|}\sum_{u\in B}\sigma_u^1\sigma_u^2-R_{x_B}^{12}
+ \right|^2\right\rangle\longrightarrow0 .
+\end{equation}
+\end{lemma}
+\begin{proof}
+For any two distinct deterministic sites within distance $2k_d+1$ of $x_B$, the expectation of the product of their two spin overlaps has the same limit independent of the choices. Indeed this follows from the finite-site cavity formula of \cite[Section 4]{one}, since the local overlaps used for both rows agree asymptotically with the center. Equivalently use \cite[Lemma 2.1]{profiles}. Uniformity follows by taking any violating sequence. Expand the square in \eqref{e:blocklocal}. The block and neighbor weights are both diffuse, so the terms with coinciding sites have total absolute weight tending to zero, and all other limiting contributions cancel.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{t:global}]
+Work first in the successive limits of $\mathfrak l$. The first assertion is counting. The second follows immediately from Theorem~\ref{t:recover} applied to the distinct blocks represented by $U$, before dropping their code marks. The estimates are uniform over the indicated deterministic lists, with repetitions of block indices handled by assigning the same center. For \eqref{e:block} average Lemma~\ref{l:block} over the blocks and apply the second assertion of Theorem~\ref{t:recover}, using Jensen's inequality.
+
+For \eqref{e:mean} put $D_u=\sigma_u^1\sigma_u^2-M_u(L^1)M_u(L^2)$. For distinct $u,v$, the expected product $\E\av{D_uD_v}$ tends to zero uniformly in the successive limits. Indeed, apply the joint approximation with codes to these two sites on two independent samples. With the approximate law the product has mean zero by conditional centering and independence given the codes. For diagonal pairs the trivial bound four suffices. Expanding the square of a weighted average gives the desired result since the sum of squared weights tends to zero. Under the product-mixture sampling the corresponding mean-square error for a volume average is at most $1/n$ by conditional independence. Use the same codes to couple the two laws and sum the resulting bounds on any fixed number of label pairs. This proves the weak approximation of overlap arrays.
+
+To prove \eqref{e:sphere}, fix one block. For a selected pair there we have the exact identity
+\begin{equation*}
+ a_e^2\left(\frac1{|B|}\sum_{u\in B}M_e(u)^2-B_{ee}\right)
+ =
+ \left\langle \one_{P_e}(\sigma^1)\one_{P_e}(\sigma^2)
+ \left(\frac1{|B|}\sum_{u\in B}\sigma_u^1\sigma_u^2-R_{x_B}^{12}\right)\right\rangle .
+\end{equation*}
+The right side tends to zero in mean uniformly over the chosen pairs by Lemma~\ref{l:block}. In the successive limits at fixed $K,\delta$ on the one-region event $H_\delta$, each selected $a_e$ tends in the joint representation to a positive mass and $B_{ee}$ to $q_*$. Thus all selected block averages of squared means equal $q_*$ in that limit. On $H_\delta$ the limiting probability of the null code is $\sum_{i>K}p_i$ by exhaustion. All errors are bounded by one, so averaging over blocks gives \eqref{e:sphere} in the successive limits.
+
+In addition, the first assertion of Theorem~\ref{t:recover} at one test site gives
+\begin{equation*}
+ \frac1n\sum_u\E\av{\sigma_u M_u(L)-M_u(L)^2}\longrightarrow0 ,
+\end{equation*}
+since this difference has conditional mean zero in the product approximation. Choose deterministic parameters by diagonalization to obtain all estimates so far simultaneously for each fixed list size. This includes the uniform off-diagonal bound for $D_uD_v$, hence all diffuse weights. Delaying the increases of $K$ gives the stated upper bound on $K_d$.
+
+Now draw the observation $\mathcal F$ from one ordinary sample and take two independent samples conditionally on it. The pair law given $w$ has relative entropy $H(\mathcal F\mid w)$ against the ordinary product, since on pairs with common observation $a$ the density is $1/G_w\{\mathcal F=a\}$ and elsewhere it is zero. By input four its expected overlap, $n^{-1}\sum_u\E\av{v_u^2}$, has upper limit at most $q_*$. Since $M_u(L)$ is measurable given the observation and disorder,
+\begin{equation*}
+ \frac1n\sum_u\E\av{(v_u-M_u(L))^2}
+ =
+ \frac1n\sum_u\E\av{v_u^2-2\sigma_u M_u(L)+M_u(L)^2}.
+\end{equation*}
+The last two terms combine to a limit $-q_*$ by the preceding estimates. Nonnegativity finishes the proof.
+\end{proof}
+
+These assertions concern finite-dimensional marginal laws and overlap arrays. They do not claim convergence in total variation for the complete $n$-spin law. In particular the product mixture retains only the information carried by the specified means and joint code probabilities.
+
+\section{A criterion at two uniform regions}
+Take two independent uniform centers $x,y$ in the whole volume, independent of all other randomness. Alternatively take two block centers independently with weights $\lambda_B$ from Section 4. The two versions below are equivalent because in mean square the weighted block average of the local overlaps equals the volume overlap up to a vanishing error by Lemma~\ref{l:block}.
+
+For the selected lists at $x,y$ use
+\begin{equation*}
+ f_{x,i}(\sigma)=\frac{\sigma_z+\sigma_{z'}}2
+ \qquad(e_i=\{z,z'\}\text{ at }x),\qquad
+ D_i=\av{f_{x,i} f_{y,i}},
+\end{equation*}
+with zeros for unused entries. The variable $f_{x,i}$ is the difference of the plus and minus event marks. Thus the $D_i$ use only ordinary two-point data, even across distant regions. Write $B_{ij}^x,B_{ij}^y$ for the two regional matrices and set $d_i=\sgn D_i$, with any sign for zero. Define the bounded nonnegative score
+\begin{align}
+ \mathcal E_{xy}&=
+ \left(1-\sum_{i\le K}|D_i|\right)_+
+ +\min\left(1,\sum_{i,j\le K}|D_iD_j|
+              (B_{ij}^x-d_i d_j B_{ij}^y)^2\right).
+ \label{e:criterion}
+\end{align}
+For two fixed regions this compares the agreement of the ranked labels and the agreement of their internal overlap matrices after adjusting the signs of the selected classes.
+
+\begin{theorem}\label{t:criterion}
+The following statements are equivalent.
+\begin{enumerate}
+ \item After disorder averaging the global overlap array converges in finite-dimensional distributions to the ordinary signed SK cascade.
+ \item The volume second moment satisfies
+ \begin{equation*}
+ n^{-2}\sum_{u,v}\E C_{uv}^2\ \longrightarrow\ \int t^2\,\mu(\dd t).
+ \end{equation*}
+ \item In every joint subsequential representation of Theorem~\ref{t:joint} for the two random centers, the ranked masses and mutual magnitudes agree and, almost surely in the environment, the vector law $\pi$ is supported on
+ \begin{equation*}
+ I_1=I_2,\qquad \xi_1=b\,\xi_2
+ \end{equation*}
+ for one common sign $b$ depending only on the environment.
+ \item $\mathfrak l\,\E\mathcal E_{xy}=0$.
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+The left side of statement two is the ordinary expected $(Q^{12})^2$. For uniform sites $n^{-1}\sum_x R_x^{12}=Q^{12}$. Hence
+\begin{equation*}
+ \frac12\E\av{(R_x^{12}-R_y^{12})^2}
+ =\E\av{(R_x^{12})^2}-\E\av{(Q^{12})^2}
+ =\E\av{(R_x^{12}-Q^{12})^2}.
+\end{equation*}
+For block centers the same holds up to $o(1)$ by Lemma~\ref{l:block}. In both cases the first term in the middle has limit $\int t^2\mu(\dd t)$. This proves equivalence of the first two statements and their equivalence to agreement of the two sampled local arrays in every joint limit, since one can add errors on finitely many label pairs. The conditional representation applies also to the random centers by the same proof, or by adjoining the independent center choices as data in the finite system. All estimates used there are uniform in the deterministic positions.
+
+When the arrays agree, their absolute equivalence classes at $q_*$ are identical as subsets of the labels. Thus the distinct ranked masses and mutual values match and all label indices agree. The signs agree up to one simultaneous reversal since every mutual magnitude is positive. Conditional independent sampling of the labels therefore forces $\pi$ to be supported as stated, since if signs of the quotients took two values with positive probabilities, two samples would exhibit different quotients with positive probability. Conversely that support and the matrix agreement give identical arrays. This proves equivalence with statement three.
+
+In such a joint representation put
+\begin{equation*}
+ c_i=\E_\pi[\xi_1\xi_2\one_{\{I_1=I_2=i\}}].
+\end{equation*}
+Define $\mathcal E_\infty$ by replacing $D_i$ by $c_i$, the two signed matrices by $q^1,q^2$ and the sums in \eqref{e:criterion} by infinite sums, using the corresponding signs. This quantity is well defined since $\sum_i|c_i|\le1$.
+
+It vanishes precisely under statement three. Indeed equality in $\sum_i |c_i|\le1$ requires matching ranks almost surely and a constant sign quotient within each rank. The second term being zero then forces all quotients identical and all mutual values equal, by strict positivity. The converse is immediate. One can compute $\mathcal E_\infty$ measurably from the two simultaneously sampled countable arrays by class frequencies and empirical signs, since the choices of reversal in each region do not change it.
+
+In any of the successive limits used in Theorem~\ref{t:recover}, on $H_\delta$ we have
+\begin{equation*}
+ D_i=b_{1i}b_{2i}c_i,\qquad
+ B_{ij}^x=b_{1i}b_{1j}q^1_{ij},\qquad
+ B_{ij}^y=b_{2i}b_{2j}q^2_{ij}
+ \quad(i,j\le K).
+\end{equation*}
+The first identity follows by the empirical law since the selected marks exhaust the relevant oriented classes, and the other two are the matrix identification of \cite{rec}. Therefore the finite score equals the truncation of $\mathcal E_\infty$ to $K$ terms on $H_\delta$. There is no continuity issue at $D_i=0$ since each term using its sign is multiplied by $|D_i|$. The truncation error is bounded by $9\sum_{i>K}p_i^1$ since the matrix differences are bounded by two. Off $H_\delta$ use the trivial score bound two.
+
+If statement three holds, this shows statement four in the iterated limits. Conversely if some joint ordinary-array limit has positive expected $\mathcal E_\infty$, restrict the first $d$ limits to a subsequence giving this ordinary-array limit. Its expected infinite score stays the same in the successive limits since its ordinary-array law is fixed and the infinite score is determined by that array. The lower bound by this expectation less $9\E\sum_{i>K}p_i^1+2\PP(H_\delta^c)$ contradicts statement four on letting $\delta$ decrease and then $K$ increase.
+\end{proof}
+
+The criterion separates two requirements for global synchronization. The ranked classes must describe the same samples, and the mutual overlap matrices must agree after their orientations are adjusted. Neither requirement at two uniform centers follows from the local results proved here.
+
+\begin{thebibliography}{9}\small
+\bibitem{local} EA project. \texttt{EA\_zero\_RPC.tex}.
+\bibitem{lop} P.~Lopatto. \emph{Parisi measure of the Sherrington--Kirkpatrick model with external field}. \href{https://arxiv.org/abs/2610.00127}{arXiv:2610.00127}, Appendix B.
+\bibitem{window} EA project. \texttt{EA\_zero\_windows.tex}.
+\bibitem{power} EA project. \texttt{EA\_zero\_power\_windows.tex}.
+\bibitem{one} EA project. \texttt{EA\_zero\_one\_spin.tex}.
+\bibitem{rec} EA project. \texttt{EA\_zero\_reconstruction.tex}.
+\bibitem{pins} EA project. \texttt{EA\_zero\_two\_pins.tex}.
+\bibitem{profiles} EA project. \texttt{EA\_zero\_spin\_profiles.tex}.
+\bibitem{weighted} EA project. \texttt{EA\_weighted\_endpoint.tex}.
+\end{thebibliography}
+\end{document}

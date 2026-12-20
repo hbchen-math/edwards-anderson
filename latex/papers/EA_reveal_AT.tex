@@ -1,0 +1,183 @@
+\documentclass[11pt]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,microtype}
+\usepackage[margin=1in]{geometry}
+\usepackage[colorlinks=true,allcolors=blue]{hyperref}
+\newcommand{\E}{\mathbb E}
+\newcommand{\tr}{\operatorname{tr}}
+\newcommand{\Var}{\operatorname{Var}}
+\newcommand{\Cov}{\operatorname{Cov}}
+\newcommand{\av}[1]{\langle #1\rangle}
+\newcommand{\dd}{\,\mathrm d}
+\newcommand{\one}{\mathbf 1}
+\newcommand{\sech}{\operatorname{sech}}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\title{Spin reveals and a necessary de Almeida--Thouless condition\\on graphs of increasing degree}
+\author{Research draft}
+\date{}
+\begin{document}
+\maketitle
+
+\begin{abstract}
+For an Ising spin glass in a Gaussian field, we assume that the squared connected correlations within a random neighborhood vanish on average. Under this assumption we determine the gain in prediction from revealing a fixed positive fraction of one sample. As the reveal density tends to zero after the degree limit, the gain has a positive limit exactly when the scalar de Almeida--Thouless factor exceeds one. Conversely, continuity of prediction at zero reveal density already implies the correlation assumption. We give a proof from the Gaussian cavity estimate of a companion note. The condition concerns the order of limits in a prediction problem.
+\end{abstract}
+
+\section{Setting}
+Let $P_{ij}=D^{-1}\one_{\{ij\in E\}}$ on simple finite graphs of maximum degree at most $D$, where $D\to\infty$ and $n^{-1}\sum_i(1-\sum_j P_{ij})\to0$. Use independent standard Gaussian coefficients and spin exponent
+\[
+ \frac{\beta}{\sqrt D}\sum_{ij\in E}J_{ij}\sigma_i\sigma_j+
+ \sqrt v\sum_i g_i\sigma_i
+\]
+at fixed $\beta\ge0,\ v>0$. Write $m_i=\av{\sigma_i}$ and $C_{jk}=\av{\sigma_j\sigma_k}-m_jm_k$ for the prior means and covariances with disorder fixed. At density $p$ independently reveal each spin of one Gibbs sample and write $b_i$ for the posterior means. Square brackets denote expectation including a uniform vertex $i$ and all randomness in the expression. Put
+\begin{equation}\label{eq:mass}
+ \mathcal C_D=\left[\sum_{j,k}P_{ij}P_{ik} C_{jk}^2\right],
+ \qquad L_D(p)=[(b_i-m_i)^2].
+\end{equation}
+Use independent standard Gaussians $G_0,G_1$ and put
+\[
+ q=\E\tanh^2 Z,\qquad Z=\sqrt{\beta^2 q+v}\,G_0,\qquad
+ \mathcal A=\beta^2\E\sech^4 Z .
+\]
+The equation for $q$ has a unique solution in $[0,1]$ because its right hand side is increasing and concave in $q$, positive at zero and below one at one. Indeed the derivative of $\tanh^2\sqrt x$ is $(\tanh\sqrt x/\sqrt x)\sech^2\sqrt x$, decreasing on $x>0$.
+
+\begin{theorem}\label{th:main}
+If $\mathcal C_D\to0$ then $P(m^2)_i\to q$ in second mean and the one-step overlap $P(\sigma^1\sigma^2)_i$ of independent prior samples tends to $q$ in second mean. For each fixed $p\in(0,1)$,
+\[
+ P((b-m)^2)_i\longrightarrow y_p\quad\text{in second mean},
+ \qquad L_D(p)\longrightarrow y_p,
+\]
+where $y_p$ is the unique positive solution of
+\begin{align}
+ y_p&=p(1-q)+(1-p)g(\beta^2 y_p),\label{eq:fixed}\\
+ g(a)&=1-q-e^{-a/2}\E\{\sech Z\,\sech(Z+\sqrt a G_1)\}.\nonumber
+\end{align}
+Consequently
+\begin{equation}\label{eq:equiv}
+ \lim_{p\downarrow0}\limsup_{D\to\infty} L_D(p)=0
+ \quad\Longleftrightarrow\quad
+ \mathcal C_D\to0\ \text{and}\ \mathcal A\le1 .
+\end{equation}
+The implication from left to right has no correlation hypothesis.
+\end{theorem}
+
+The assumption $\mathcal C_D\to0$ is equivalent to concentration of the one-step overlap at a deterministic number. Indeed the theorem gives one direction. Conversely, its conditional variance given disorder and root is
+\[
+ \sum_{j,k} P_{ij}P_{ik} C_{jk}^2+
+    2\sum_{j,k}P_{ij}P_{ik}m_j m_k C_{jk}.
+\]
+The second term is nonnegative by positivity of $C$. Hence concentration implies $\mathcal C_D\to0$. In particular the assumption follows in the fixed-temperature contraction region of \cite[Section 6]{tilt}.
+
+\section{Deletion of a star}
+Use a superscript $c$ for the model obtained at the root $i$ by deleting incident bonds and its field. The deleted reveal always omits $i$. All averages using it keep the original matrix $P$. Write $W=P$ or $P^2$, and set $w_j=W_{ij}$. Under $\mathcal C_D\to0$,
+\begin{equation}\label{eq:del}
+ \left[\sum_{j,k} w_j w_k(C_{jk}^c)^2\right]=o(1),\qquad
+ \left[\sum_j w_j|m_j^c-m_j|\right]=o(1).
+\end{equation}
+Here both prior means use their own spin laws at the same Gaussian inputs.
+\begin{proof}
+For the original covariance the claim on squares is the hypothesis for $P$. For $P^2$ use Jensen on the rows in the positive quadratic form $C\circ C$, which is positive semidefinite by the Schur product theorem. Average over $i$ and use substochasticity of $P$.
+
+For four independent full spins define
+\[
+ R_w=\sum_j w_j(\sigma_j^1-\sigma_j^2)(\sigma_j^3-\sigma_j^4).
+\]
+Its conditional second moment is four times the indicated sum for $C$. The ratio of the deleted spin law to the full law on a configuration is $G e^{-\sigma_i L}$, with
+\[
+ L=\frac\beta{\sqrt D}\sum_{j\sim i}J_{ij}\sigma_j+\sqrt v\,g_i,\qquad
+ G=\av{\cosh L}_c.
+\]
+The product ratio for four replicas has bounded second moment averaged over disorder. Indeed the conditional second moment for one equals $G\av{e^{-\sigma_i L}}_c=G^2$, and $G$ has all fixed moments by Gaussian integration at the deleted star. Transfer the bounded $R_w^2$ by Cauchy--Schwarz to establish the first assertion in \eqref{eq:del}.
+
+To compare means choose $a_j\in[-1,1]$ at fixed disorder so that $\sum_j w_j|m_j^c-m_j|$ is the difference of the two means of $X=\sum_j w_j a_j\sigma_j$. This difference is the full covariance of $X$ with the density ratio. The full conditional variance of $X$ is bounded by $\sum_{jk}w_jw_k|C_{jk}|$, tending to zero on average by Cauchy--Schwarz. The bounded ratio second moment proves the second assertion.
+\end{proof}
+
+For the remainder first replace the prescribed reveal probability $p\in(0,1)$ by a uniform random probability $p'$ on an interval of length $D^{-1/2}$ adjacent to $p$. All binary regression errors below tend to zero with this choice. More precisely, \cite[Section 2]{tilt} gives
+\[
+ \sum_j \E\Cov(X,\sigma_j\mid o)^2\le D^{1/2}\E X^2
+\]
+for any fixed target independent of the reveal pattern. This holds also with the root omitted. Therefore the proof of the tilted cavity estimate there applies on the unrevealed event after retaining its probability $1-p'$ and with vanishing error. The only use of the small reveal density in that estimate was to discard the event of a reveal at the root. We keep both events.
+
+
+For clarity the transfer of tests has the following form. Write $\E_c$ for the deleted reveal experiment, $\E_\star$ for integration over the independent star, and $[\cdot]_c$ for the average with deleted data and an independent Gaussian star at the uniform root. A test $F$ may be any bounded Lipschitz function of a fixed list of walk averages of bounded Lipschitz functions of $m,b$, with kernels $P,P^2$. We allow nested averages such as $P\varphi(P((b-m)^2))$ with Lipschitz $\varphi$. Its change at the same exterior data is bounded by a constant times sums of the $W$-weighted absolute changes. By \eqref{eq:del}, prior changes have vanishing cost. For posterior means, without a reveal at the root the change at $j\ne i$ is $\Cov_c(\sigma_j,\cosh L\mid o)/\av{\cosh L\mid o}_c$. Thus its weighted absolute average tends to zero in second mean under deletion by the regression bound and $\max w_j\le D^{-1}$. The density of the exterior data is $\av{\cosh L\mid o}_c/G$, with bounded moments. If the root is subsequently revealed, the conditional mean absolute change in another mean is the absolute posterior covariance with $\sigma_i$ before the reveal, by binary regression. This change also has negligible weighted average in the full law. The omitted root has weight at most $D^{-1}$. In a product of $F$ with a bounded function of the central means, this step replaces only $F$ by its deleted version. The central factor retains its full-law value until Section 3.
+
+\section{The Gaussian channel at the root}
+At fixed deleted disorder off the star and deleted data put
+\[
+ X=\sqrt v\,g_i+\frac\beta{\sqrt D}\sum_{j\sim i}J_{ij}m_j^c,\qquad
+ U=\frac\beta{\sqrt D}\sum_{j\sim i}J_{ij}(b_j^c-m_j^c).
+\]
+Write $Q_i=P(m^2)_i$, $B_i=P((b-m)^2)_i$, with the same definitions in deletion. Under $\E_\star$ the pair $(X,U)$ is centered Gaussian with variances $a_0=v+\beta^2 Q_i^c$, $a_1=\beta^2 B_i^c$. Its covariance tends to zero in second mean. Indeed, conditional on the deleted disorder and $p'$, the covariance matrix of $b^c-m^c$ is bounded above by $C^c$ in the positive semidefinite order. Thus the squared covariance $\beta^4(P(m^c(b^c-m^c)))_i^2$ in expectation over the data is bounded by $\beta^4\sum_{jk}P_{ij}P_{ik}|C^c_{jk}|$, which tends to zero on average by \eqref{eq:del}.
+
+By the exponential estimate in \cite[proof of Proposition 2.1]{tilt}, with the indicated reveal interval, the full posterior root mean in the absence of a root reveal is $\tanh(X+U)+o(1)$ in averaged first norm. For the prior mean the same computation gives $m_i=\tanh X+o(1)$. To check the latter without a reveal, in the proof there the squared error is bounded by a constant times $\tr K^2$ for $K$ the covariance of $(\sigma_j/\sqrt D)_{j\sim i}$ under the deleted spin law. Its expectation tends to zero by \eqref{eq:del}. All exponentials have bounded fixed moments by the star integral, so the errors transfer with the likelihood by H\"older. In particular the exterior data density can be replaced in first norm by
+\begin{equation}\label{eq:tilt}
+ R=e^{-a_1/2}\frac{\cosh(X+U)}{\cosh X}.
+\end{equation}
+The covariance between $X,U$ omitted from the exponent costs $o(1)$ by the preceding bound. In all ensuing conditional Gaussian integrals one may replace $X,U$ by independent Gaussians with their original variances at cost $o(1)$ after averaging. Indeed the covariance parameters range in a compact set, and Gaussian integrals of continuous functions of at most fixed exponential growth vary continuously there, including at degenerate covariance. In particular the integral of $R$ tends to one in averaged first norm, since under independence $\E_U R=1$ for every $X$. Hence every exterior test satisfies $[F]=[F^c]_c+o(1)$ by the preceding transfer.
+
+We record a consequence for prior means. With $f(x)=\E\tanh^2(\sqrt{\beta^2 x+v}\,G_0)$,
+\[
+ [F m_i^2]=[F f(Q_i)]+o(1).
+\]
+Indeed integrate $\tanh^2 X$ against \eqref{eq:tilt} and transfer back, or use \eqref{eq:del} directly for tests involving only the prior means. Here $f$ is Lipschitz on $[0,1]$. Test with $F=P(Q-q)$ to obtain
+\[
+ [(Q-q)^2]=[(P(Q-q))(f(Q)-q)]+o(1)
+ \le [(Q-q)(f(Q)-q)]+o(1).
+\]
+The equality uses symmetry and the mean degree deficit. For the inequality use that $x\mapsto x-q$ and $f(x)-q$ are increasing. The difference of the two brackets is a sum of nonnegative edge terms from their increments, plus a vanishing row-deficit error. Now $(x-q)(x-f(x))$ is strictly positive away from $q$ on $[0,1]$, so $Q_i\to q$ in second mean. The same holds for $Q_i^c$ by \eqref{eq:del}. The conditional variance formula after Theorem~\ref{th:main} and Cauchy--Schwarz give the claimed concentration of the one-step overlap.
+
+
+\section{The scalar prediction equation}
+If the root is unobserved, compute the expected squared prediction change by conditioning on the deleted data. For independent $X,U$ as above,
+\begin{align*}
+ \E_U R\,\tanh(X+U)&=\tanh X,\\
+ \E_U R(\tanh(X+U)-\tanh X)^2&=
+ \sech^2 X-e^{-a_1/2}\sech X\,\E_U\sech(X+U).
+\end{align*}
+These follow by integrating $\sinh$ and $\cosh$ against a centered Gaussian and using $\tanh^2 x=1-\sech^2 x$. If the root is observed the posterior mean is its actual sign. Given the previous data, its squared change from the prior mean, averaged over the root sign, is $1-2m_i b_i^{\rm old}+m_i^2$. Here $b_i^{\rm old}$ denotes the mean before the root reveal. Under \eqref{eq:tilt} integration in $U$ this gives $1-\tanh^2 X$. The effect of the observation on $F$ is negligible by Section 2. Now $a_0\to v+\beta^2 q$ and $p'\to p$, so Gaussian integration in $X$ gives
+\begin{equation}\label{eq:pred}
+ [F(b_i-m_i)^2]=[F\,\Psi_p(B_i)]+o(1),\qquad
+ \Psi_p(y)=p(1-q)+(1-p)g(\beta^2 y).
+\end{equation}
+We have used the transfer for exterior tests, with $\Psi_p$ Lipschitz as seen below.
+
+The function $g$ is strictly increasing and strictly concave on $[0,\infty)$, with $g(0)=0$ and $g'(0)=\E\sech^4 Z$. To see the shape directly, write
+\[
+ \sech x=\int_{\mathbb R} e^{iux}\,\frac{\dd u}{2\cosh(\pi u/2)}.
+\]
+This formula follows by $t=e^{\pi u}$ and Euler's integral $\int_0^\infty t^{a-1}/(1+t)\dd t=\pi/\sin(\pi a)$ for $0<\Re a<1$. Thus $1-q-g(a)$ equals the integral against two copies of this positive measure of
+\[
+ \exp\{-\tfrac12(\beta^2 q+v)(u+w)^2\}
+ \exp\{-\tfrac12 a(1+w^2)\}.
+\]
+This proves the strict shape and bounded derivatives. At zero differentiate the original Gaussian convolution using $(\sech x)''=\sech x-2\sech^3 x$ to get the derivative asserted above. The map $\Psi_p$ is nondecreasing and concave, strictly positive at zero and bounded above by $1-q<1$. It has exactly one fixed point $y_p$ in $[0,4]$ and $x-\Psi_p(x)$ has the sign of $x-y_p$. Use $F=P(B-y_p)$ in \eqref{eq:pred} and the same edge comparison as for $Q$ to obtain
+\[
+ [(B-y_p)(B-\Psi_p(B))]\le o(1).
+\]
+This proves convergence in second mean of $B$ and, by the degree deficit, convergence of $L_D$ averaged over the reveal interval.
+
+To return to the exact density $p$, couple the masks by common independent uniform variables at the vertices. The expected squared prediction is nondecreasing with the set of observations, so $L_D(p)$ lies between the averages for the two adjacent intervals. Both tend to $y_p$. Under the same coupling the averaged squared difference of the means at two nested masks equals the difference of their expected squared predictions by conditional orthogonality. Thus replacing the randomized density by $p$ costs $o(1)$ in averaged second mean of the predictions, and hence also of $B$ by boundedness and contraction.
+
+As $p\downarrow0$, $y_p$ decreases to the largest fixed point of $y\mapsto g(\beta^2 y)$. Indeed $\Psi_p$ increases with $p$ and dominates $\Psi_0$. Strict concavity for $\beta>0$ shows that this limit is positive exactly for $\mathcal A>1$, and the case $\beta=0$ is immediate. When $\mathcal A<1$, Taylor expansion gives
+\[
+ y_p\sim\frac{p(1-q)}{1-\mathcal A}.
+\]
+At $\mathcal A=1$ it gives
+\[
+ y_p\sim \sqrt{\frac{2p(1-q)}{-\beta^4g''(0)}} .
+\]
+Finally suppose $\lim_{p\downarrow0}\limsup_D L_D(p)=0$ without assuming $\mathcal C_D\to0$. Decompose the prior covariance into the mean posterior covariance and the covariance of the posterior means. With a random reveal density on $[p,2p]$, \eqref{eq:mass} is bounded by
+\[
+ \mathcal C_D\le 2/(Dp)+2L_D(2p).
+\]
+For the first term use Jensen and the integrated regression identity with $X=\sigma_j$. For the second use Cauchy--Schwarz on the covariance of the means, each conditional variance bounded by one, then average with the substochastic weights. This proves $\mathcal C_D\to0$ and completes the proof of Theorem~\ref{th:main}.
+
+\paragraph{Scope.}
+The factor $\mathcal A$ is the replica-symmetric de Almeida--Thouless expression for a Gaussian field. For the thermodynamic criterion in the Sherrington--Kirkpatrick model see Chen \cite{AT}. The equivalence concerns nested limits of prediction gain. It leaves open whether $\mathcal A\le1$ by itself forces the local covariance condition throughout the lattice regime, and gives no fixed-dimensional conclusion.
+
+\begin{thebibliography}{9}
+\bibitem{AT} W.-K. Chen, \emph{On the Almeida--Thouless transition line in the Sherrington--Kirkpatrick model with centered Gaussian external field}, \href{https://arxiv.org/abs/2103.04802}{arXiv:2103.04802}.
+\bibitem{tilt} Companion research draft, \emph{A tilted Gaussian cavity law and mean-field response on graphs of large degree}, \texttt{EA\_tilted\_cavity.tex}.
+\end{thebibliography}
+\end{document}

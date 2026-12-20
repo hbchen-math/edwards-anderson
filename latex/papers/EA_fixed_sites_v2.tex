@@ -1,0 +1,260 @@
+\documentclass[11pt]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,microtype}
+\usepackage[a4paper,margin=1.04in]{geometry}
+\usepackage[colorlinks=true,allcolors=blue]{hyperref}
+\newcommand{\E}{\mathbb E}
+\newcommand{\R}{\mathbb R}
+\newcommand{\PP}{\mathbb P}
+\newcommand{\tr}{\operatorname{tr}}
+
+\newcommand{\op}{\mathrm{op}}
+\newcommand{\av}[1]{\langle #1\rangle}
+\newcommand{\dd}{\,\mathrm d}
+\newcommand{\pn}[1]{\|#1\|_{2,n}}
+\newcommand{\one}{\mathbf 1}
+\newcommand{\cP}{\mathcal P}
+\newcommand{\cL}{\mathcal L}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\numberwithin{equation}{section}
+\setlength{\emergencystretch}{1.5em}
+\title{Prescribed sites in a high-dimensional torus\\
+\large The joint Gibbs distribution at identical disorder}
+\author{EA project research draft}
+\date{17 December 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+We identify the limiting random Gibbs probability table on any fixed number of prescribed distinct sites at bounded separation on homogeneous tori. The sites may even lie on the same coordinate line. We first show that changing their external fields simultaneously does not change the limiting neighborhood overlap array. We then fix all the prescribed spins to plus and use the Gaussian posterior on their incident edges to recover the full spin law. The limit is the same as for a fixed set of sites in the SK model. At arbitrary distances we characterize two limiting regimes by one moment of a ratio of two-site Gibbs probabilities.
+\end{abstract}
+
+\section{The result}
+
+On a torus $(\mathbb Z/L\mathbb Z)^d$ with $L\ge3$ and $d\to\infty$, write $S$ for the simple random walk matrix. Take the exponent
+\[
+ \beta\sum_{i<j}\sqrt{S_{ij}}J_{ij}\sigma_i\sigma_j+
+ \sum_i H_i\sigma_i,\qquad H_i=h+\sqrt v\,g_i,\qquad
+ \beta>0,\ v\ge0,\ h^2+v>0
+\]
+with all standard normal inputs independent. Set $B=\beta^2$. Write $\E$ for expectations including any thermal samples. For independent replicas at the same disorder use
+\[
+ X_i^{ab}=\sigma_i^a\sigma_i^b,\quad R_i^{ab}=(SX^{ab})_i,
+ \qquad U_i^a=\beta\sum_j\sqrt{S_{ij}}J_{ij}\sigma_j^a .
+\]
+Use the scalar SK minimizer $\mu$, scalar solution $\Phi_\mu$ and cascade overlap array $\mathcal R_\mu$ of \cite{rpc}. Put $b=\int t\,\mu(\dd t)$, $c=B(1-b)$ and
+$\eta_{d,L}=\E(R_0^{12}-R_{e_1}^{12})^2$. By \cite{rpc,pin}, $\sup_{L\ge3}\eta_{d,L}\to0$.
+
+\begin{theorem}\label{t:main}
+Choose any fixed number $k$ of distinct prescribed sites $i_1,\ldots,i_k$ of diameter $D$ in graph distance. Assume $D^2\eta_{d,L}\to0$, in particular allowing any uniformly bounded diameter. For every fixed $l$, jointly with the convergence of $(R_{i_1}^{ab})_{a,b\le l}$ to $Q=\mathcal R_\mu^{[l]}$, the lists
+\[
+ \big(H_{i_r}, (U_{i_r}^a,\sigma_{i_r}^a)_{a\le l}\big),\qquad 1\le r\le k,
+\]
+converge to conditionally independent draws given $Q$ from the following kernel.
+\begin{enumerate}
+\item Sample $H\sim N(h,v)$ independently of $Q$. Draw Brownian motions with covariance $\E W_s^a W_t^b=\min(s,t,Q^{ab})$ and solve
+\[
+ Y_t^a=H+\beta W_t^a+B\int_0^t\mu([0,u])\Phi_\mu'(u,Y_u^a)\dd u .
+\]
+\item Output $H$ and the list $(Y_1^a-H,\xi^a)$, where given the paths the signs are independent with means $\tanh Y_1^a$.
+\end{enumerate}
+The same conclusions hold for arbitrary prescribed distinct sites of the complete graph with $S_{ij}=1/(n-1)$ off the diagonal.
+\end{theorem}
+
+Thus the random Gibbs probability table on the $k$ prescribed sites has the same distributional limit in these models. Indeed products of its entries are obtained by specifying the patterns at the $l$ replicas and then taking expectation. Their limiting probabilities determine the law of the table by compact moment determinacy. The convergence of empirical frequencies in \cite{arrays} gives a related statement at independent sampled sites in a growing set. It does not by itself give all the joint probabilities at a specified tuple.
+
+In both cases the graph has transitive symmetry, degree tending to infinity and size $n$. The complete graph has $\max_{i,j}|R_i^{ab}-R_j^{ab}|\le2/(n-1)$. On the torus the triangle inequality along shortest paths and symmetry give
+\begin{equation}\label{e:common}
+ \E|R_{i_s}^{ab}-R_{i_r}^{ab}|^2\le D^2\eta_{d,L}\to0
+\end{equation}
+for $a\ne b$. In both cases the overlap at the base point converges in distribution to the cascade by transitivity and \cite{rpc,pin}.
+
+\section{Simultaneously changing the fields}
+
+Write $\E_z$ when imposing the $k$ external fields at values $z=(z_1,\ldots,z_k)$, and $\E_+$ when the $k$ selected spins are pinned to plus in every sample, leaving all disorder marginals unchanged.
+
+\begin{lemma}\label{l:fixed}
+For every bounded continuous function $f$ of $l$ replicas' overlap array, putting $F=f(R_{i_1}^{[l]})$, one has for every fixed $z$
+\[
+ \E_z F-\E F\to0,\qquad \E_+F-\E F\to0 .
+\]
+\end{lemma}
+\begin{proof}
+Use the translation group of the torus or cyclic translations for the complete graph. Write $F_x=f(R_{x+i_1}^{[l]})$ for simultaneous translation by $x$. The vector $(F_x)_x$ has a deterministic range with nets of size $\exp(o(n))$ at every fixed radius in normalized Euclidean distance. This is the singular-value argument in \cite[Section~2]{rpc}, using $\tr S^2=o(n)$ and uniform continuity.
+
+We will use a vector of independent Gaussian labels $\mathcal Z$ and a label-measurable target $M$ such that for each fixed $\epsilon>0$,
+\begin{equation}\label{e:conditional}
+ \sup_{|y|\le\sqrt n}\PP\left\{\left|y^\top(\sigma^a-M)\right|>\epsilon n
+             \ \middle|\ \mathcal Z\right\}\le e^{-c_\epsilon n}
+\end{equation}
+on label sets of probability tending to one, for a fixed $c_\epsilon>0$. When $v>0$ take $\mathcal Z=H$, $M_j=\Phi_\mu'(0,H_j)$. This is \cite[Theorem~1.1 and Lemma~2.1]{probe}, with independent layers and a singleton spin. For $v=0$ put $m=\Phi_\mu'(0,h)\ne0$. Use the first observation in \cite[proof of Lemma~2.1, (2.3)]{tree}, with $s=1/2$ and $y^1\equiv1$. It gives \eqref{e:conditional} with independent standard normal labels $Z=\mathcal Z$ at the sites and representation
+\[
+ J_{jk}=\widehat J_{jk}+\lambda\sqrt{S_{jk}}(Z_j+Z_k),
+ \qquad \operatorname{Cov}(\widehat J)=I-\lambda^2 A A^\top ,
+ \qquad (Aw)_{jk}=\sqrt{S_{jk}}(w_j+w_k).
+\]
+Here $\lambda>0$ is sufficiently small and the residual is an independent Gaussian vector. The target is $M_j=\Phi_\mu'(u/B,h+\beta\lambda m Z_j)$ for $u=B\lambda^2m^2$ below the first support variance. We use only that the same target works for every replica.
+
+Take any bounded measurable $a$ of the labels at the selected $k$ sites, with translates $a_x$. Put $B_j^l=\sum_{b'=1}^l\sigma_j^{b'}-l\sigma_j^{l+1}$. By conditional union bounds over the net multiplied by the bounded coefficients $a_x$ and translated to the target site, \eqref{e:conditional} gives
+\[
+ \E\left|\frac1n\sum_x a_x F_x B_{x+i_r}^l\right|\to0
+ \qquad(1\le r\le k).
+\]
+Indeed the target terms cancel exactly. The probe vectors may depend on the labels as the supremum in \eqref{e:conditional} is outside the conditional probability. The fixed net radius is sent to zero after the size limit. Translation invariance now gives $\E a_0 F B_{i_r}^l\to0$.
+
+When $v>0$ take $a_0$ to be normalized bumps of the selected fields at $z$. The imposed expectation $\E_z F B_{i_r}^l$ is uniformly Lipschitz in $z$ since it involves only bounded functions of finitely many replicas. Thus it tends to zero at every $z$. When $v=0$ take instead
+\[
+ a_0=\exp\left(\sum_{r=1}^k
+              (t_r Z_{i_r}-t_r^2/2)\right),\qquad
+ t_r=\frac{z_r-h}{\beta\lambda m}.
+\]
+This is allowed by truncation and uniform integrability. Shifting the indicated labels adds to the exponent exactly
+\[
+ \sum_{r=1}^k(z_r-h)\sigma_{i_r}(S\sigma)_{i_r}/m .
+\]
+The replacement of all $(S\sigma)_{i_r}$ by $m$ costs vanishing error in the normalized expectations. Both tilts are bounded, and $\E|(S\sigma)_{i_r}-m|\to0$ at each site by the singleton probe and transitivity. Thus $\E_z F B_{i_r}^l\to0$ in this case as well.
+
+But $\partial_{z_r}\E_z F=\E_z F B_{i_r}^l$. Integrating along line segments gives the same limit at every fixed $z$, and averaging over the original fields recovers $\E F$. Finally at $z_r=x$ for all $r$ the probability of any minus among the $kl$ prescribed signs is at most $Ckl e^{-2x}$ after disorder averaging. For each coordinate separately the half log ratio of its two constrained sums, omitting its own field, is odd and $\beta$-Lipschitz in its incident standard normals, even with other prescribed fields. Its exponential moments are uniformly bounded. Conditioning all the prescribed signs to be plus at fixed disorder therefore gives the last claim by sending $x$ to positive infinity.
+\end{proof}
+
+\section{Fields at the fixed signs}
+
+Let $I=\{i_1,\ldots,i_k\}$. Interactions between two sites of $I$ may be set to zero. Under the pin these terms are constant. After unpinning they cost vanishing total variation error, since the expected sum of their absolute values is $O_k(\max_{ij}\sqrt{S_{ij}})=o(1)$. Their direct contributions to the corresponding physical fields vanish in probability. Use $\widetilde U_r^a=\beta\sum_{j\notin I}\sqrt{S_{i_rj}}J_{i_rj}\sigma_j^a$.
+
+\begin{lemma}\label{l:gauss}
+In the pinned law the joint limit of the overlap array at $i_1$ and all fields $(\widetilde U_r^a)_{r\le k,a\le l}$ is given by $Q=\mathcal R_\mu^{[l]}$ and $k$ conditionally independent Gaussian vectors with mean $c\one$ and covariance $B Q$.
+\end{lemma}
+\begin{proof}
+We give the two integration by parts argument for this finite list. For a single replica and any site $j$ one has
+\begin{align*}
+ &\E|(S\sigma)_j-m|\to0,\qquad m=\E_H\Phi_\mu'(0,H),\\
+ &\E|(S((H-h)\sigma))_j-v(1-b)|\to0
+             &&(v>0),\\
+ &\E|(S(G\sigma))_j-m c|\to0
+             &&(v=0),\qquad G_p=\beta\sum_q\sqrt{S_{pq}}J_{pq}.
+\end{align*}
+These estimates follow from \cite[(1.4) and Section~1]{rpc} and \cite[Section~1]{pin} by transitivity. More directly, the first two use the conditional single-spin probe with the matrices $S$ and $S\operatorname{diag}(H-h)$ after truncating the multiplier and using the scalar support identity. The last uses the score in \cite[Section~3]{edge}. They remain true in the pinned experiment, uniformly in $j$. Indeed the density for pinning all the replicas is bounded in every fixed moment by pinning one sign at a time. Each reciprocal single-sign probability is $1+e^{-2H_{i_r}}Y_r$, with $Y_r$ a ratio of constrained sums at the other already pinned signs omitting the field at $i_r$. The odd Lipschitz observation above holds also in this case, since fixing other spins preserves the simultaneous reversal of the incident couplings that exchanges these two sums. Apply H\"older to the finite product and use the uniform moment bounds on the observables. This argument also transfers \eqref{e:common} to the pinned law. Removing from $S\sigma$ and from either of the other two site averages the terms indexed by $I$ costs $o(1)$ uniformly by $\max S_{ij}\to0$.
+
+For a spin-only test $F$ of $l$ replicas bounded by one take $g$ smooth bounded with bounded derivatives of all $kl$ fields. Put
+\[
+ T_{r,a}=\sum_{b'=1}^l R_{i_r}^{ab'}-l R_{i_r}^{a,l+1}.
+\]
+Integration by parts in the incident bonds from $i_r$ to sites outside $I$ gives
+\[
+ \E_+ \widetilde U_r^a Fg
+ = B\E_+ F\left(\sum_{b'=1}^l R_{i_r}^{ab'}\partial_{r,b'}g+g T_{r,a}\right)+o(1).
+\]
+No other star is differentiated. Omitting from each row the entries on $I$ costs $o(1)$.
+
+If $v>0$ integrate instead in $H_j$ for $j\notin I$. This gives
+\[
+ B\E_+ F g T_{r,a}
+ = (B/v)\E_+ Fg\sum_{j\notin I}S_{i_rj}(H_j-h)\sigma_j^a+o(1)
+ = c\,\E_+ Fg+o(1).
+\]
+If $v=0$, put $G_j^\circ=\beta\sum_{p\notin I}\sqrt{S_{jp}}J_{jp}$, $t_j^b=\sum_{p\notin I}S_{jp}\sigma_p^b$. Removing the $k$ terms of $G_j$ costs $o(1)$ in first moment uniformly in $j$. Integrating only in the bonds off $I$ gives
+\begin{align*}
+ mc\,\E_+ Fg
+ &=\E_+ Fg\sum_{j\notin I}S_{i_rj}\sigma_j^a G_j^\circ+o(1)\\
+ &=B\E_+ Fg\sum_{j\notin I}S_{i_rj}\sigma_j^a
+   \left(\sum_{b'=1}^l \sigma_j^{b'}t_j^{b'}
+       -l\sigma_j^{l+1}t_j^{l+1}\right)+o(1)\\
+ &=Bm\,\E_+ Fg T_{r,a}+o(1).
+\end{align*}
+The last step replaces all $t_j^b$ by $m$. Divide by $m\ne0$ in this case.
+
+All $\widetilde U_r^a$ have bounded exponential moments at each fixed order. Indeed delete the $k$ stars, then restore them at the pinned signs. The density of the $l$ samples relative to the deleted experiment has numerator $\exp(\sum_{r,a}\widetilde U_r^a)$ and denominator the $l$th power of the one-sample normalizer. Jensen bounds the latter below by the exponential of a centered Gaussian linear form conditional on the deleted inputs. For fixed samples all fields are also centered Gaussian linear forms in these new variables, with uniformly bounded variances. This proves the moment claim.
+
+Now take $F$ continuous in the first $l$ overlaps at $i_1$ and take any subsequential limit. The previous calculations, \eqref{e:common} under the pin and Lemma~\ref{l:fixed} imply, conditionally on $Q$, the Gaussian integration by parts equations
+\[
+ \E[(U_r^a-c)g(U)\mid Q]=
+    B\sum_{b'=1}^l Q^{ab'}\E[\partial_{r,b'}g(U)\mid Q].
+\]
+Here $U$ denotes the limit of the indicated fields. Applying this to the complex Fourier modes first at rational frequencies and then by continuity at every frequency determines the conditional characteristic function. Indeed along each ray it gives a scalar linear differential equation starting at one. This proves the lemma including singular covariance matrices.
+\end{proof}
+
+\section{Restoring the prescribed spins}
+
+\begin{proof}[Proof of Theorem~\ref{t:main}]
+Keep fields at the prescribed sites fixed at $z$. In the absence of their direct interactions the exact density for the remaining spins relative to their pinned sample law is
+\[
+ \frac{\prod_{a=1}^l w_z(\widetilde U^a)}
+      {\av{w_z(\widetilde U)}_+^l},\qquad
+ w_z(u)=\prod_{r=1}^k (1+e^{-2(z_r+u_r)}).
+\]
+Given these spins and the disorder the restored signs are independent with means $\tanh(z_r+\widetilde U_r^a)$. Entries of $R_{i_1}$ change by $o(1)$ if signs at $I$ are modified. Replace the normalizer before its $l$th power by an empirical average from $N$ further pinned samples. The mean square error is at most $C_z/N$ by the moment bounds in Lemma~\ref{l:gauss}. Since $w_z\ge1$, the resulting expectation error for bounded tests is at most $C_{z,l}/\sqrt N$ by Cauchy--Schwarz. Thus the limiting calculation follows from that lemma applied with $l+N$, followed by $N\to\infty$.
+
+For clarity, the limiting calculation is the marked Poisson argument of \cite[Lemma~4.1]{rpc} on a single common cascade. On equally weighted step quantiles of a measure $\nu$, start with $k$ independent centered Gaussian displacements along the same tree, with covariance $B Q$ in each coordinate including the last independent sample increments. Weigh the conditional sampling measure first by $\exp(\sum_r u_r)$, writing $u_r$ for the corresponding endpoint displacement. The marked Poisson mapping leaves the cascade overlaps unchanged. It shifts each coordinate's mean by $B(1-\int t\,\nu(\dd t))$ with unchanged covariance. This is the pinned experiment of Lemma~\ref{l:gauss} in the limit $\nu\to\mu$. Its further tilt by $w_z$ makes the combined density proportional to
+\[
+ \prod_{r=1}^k 2\cosh(z_r+u_r).
+\]
+The terminal weight factors over the $k$ coordinates. At each level the tilted Gaussian transition therefore factors as well, because taking a fixed power and integrating over independent child marks preserves products. Given the genealogy, each coordinate follows its own branching Parisi diffusion starting at $z_r$ and the coordinates are independent. Repetitions of quantiles have no effect since the corresponding time intervals have length zero. For general $\mu$ take the step quantile limit, using continuity of the scalar diffusions, convergence of the overlap arrays and the empirical denominator bound as in \cite[Section~4]{rpc}. This proves the prescribed-field formula at every $z$. Integrate the $k$ independent original field values to obtain the assertion.
+\end{proof}
+
+\section{A test using only the two-site Gibbs probabilities}
+
+Take any two distinct prescribed sites $i,j$ on the torus. No bound on their distance is assumed in this section. Write $p_{st}$ for their simultaneous conditional Gibbs probabilities, $s,t\in\{-1,1\}$. Define
+\[
+ A=\exp(-4h+8v+4Bb),\quad
+ M_n=A^{-2}\E\left(\frac{p_{--}}{p_{++}}\right)^2,\quad
+ C_n=\operatorname{Cov}(R_i^{12},R_j^{12}),\quad V=\operatorname{Var}_\mu(t).
+\]
+Let $p^{\rm SK}$ be the joint distributional limit for two prescribed sites on the complete graph in Theorem~\ref{t:main}. Let $p^{\rm ind}$ be the random product table from two independent draws of the one-site limiting random Gibbs law.
+
+\begin{theorem}\label{t:ratio}
+The following equivalences hold:
+\begin{align}
+ C_n\to0
+ &\ \Longleftrightarrow\ M_n\to\left(\int e^{4Bt}\mu(\dd t)\right)^2
+ \ \Longleftrightarrow\ p\Rightarrow p^{\rm ind},\label{e:ind}\\
+ C_n\to V
+ &\ \Longleftrightarrow\ M_n\to\int e^{8Bt}\mu(\dd t)
+ \ \Longleftrightarrow\ p\Rightarrow p^{\rm SK}.\label{e:sk}
+\end{align}
+The limits of the normalized ratio moment lie between the two displayed endpoints. More precisely, for $m_*=(\int e^{4Bt}\mu(\dd t))^2$ one has
+\[
+ (4B)^2 C_n-o(1)\le M_n-m_*
+       \le (4B)^2 e^{8B} C_n+o(1).
+\]
+\end{theorem}
+
+\begin{proof}
+Consider any converging subsequence of the joint local overlap arrays under the ordinary law, writing their limits as $Q_1,Q_2$. Each marginal has law $\mathcal R_\mu$. Lemma~\ref{l:fixed} applies unchanged to a continuous function of the two local arrays jointly. Indeed its translated vector still has the required nets, and all conditional probes and field shifts apply verbatim. The lemma did not require \eqref{e:common}. Thus the pair has the same limit under the simultaneous pin. The proof of Lemma~\ref{l:gauss}, retaining each site's own array in its integration by parts identity, gives conditionally independent Gaussian fields with respective covariances $B Q_1,B Q_2$ and means $c\one$. This calculation also needs no distance assumption.
+
+At fixed disorder the direct coupling between $i$ and $j$ contributes equally to $++$ and $--$. At the simultaneous plus pin, the remaining spin law does not use either of the fields $H_i,H_j$. Consequently
+\begin{equation}\label{e:ratio}
+ \left(\frac{p_{--}}{p_{++}}\right)^2=
+ e^{-4(H_i+H_j)}
+ \av{\exp\left(-2\sum_{r=1}^2(\widetilde U_r^1+\widetilde U_r^2)\right)}_+ .
+\end{equation}
+All positive moments of the ratio are bounded uniformly by the pinned Gaussian row estimates in Lemma~\ref{l:gauss} and the independent field moments. Set $Q_1^{12}=X$, $Q_2^{12}=Y$. Integrating the two Gaussian vectors in \eqref{e:ratio}, the first contributes $\exp(-4c+4B(1+X))$ and the second the same expression with $Y$. Thus
+\[
+ \lim M_n=\E e^{4B(X+Y)} .
+\]
+Here and below the limits in the proof refer to the chosen subsequence.
+
+By translation invariance the pair of roots has the same joint law after a common uniform translation. Thus the two-site theorem of \cite{spatial} gives
+$\operatorname{Cov}(\one_{\{X>s\}},\one_{\{Y>t\}})\ge0$ at every pair of thresholds. Integrate on $[0,1]^2$, first without weights and then with weights $(4B)^2 e^{4B(s+t)}$. The results are $\operatorname{Cov}(X,Y)$ and $\operatorname{Cov}(e^{4BX},e^{4BY})$. Bounding these weights proves the two-sided estimate. At the upper endpoint the identity
+\[
+ \int e^{8Bt}\mu(\dd t)-\lim M_n
+       =\tfrac12\E(e^{4BX}-e^{4BY})^2
+\]
+shows equality precisely for $X=Y$ almost surely, equivalently $\operatorname{Cov}(X,Y)=V$.
+
+If $C_n\to0$, the same two-site theorem gives independence of the entire arrays $Q_1,Q_2$. Thus the limiting pinned fields at the two sites are independent as entire sequences. The reweighting in the proof of Theorem~\ref{t:main} then factors into two one-site tilts in the limit. To see the normalization explicitly, condition on the two independent sequences' directing measures. Each sequence is exchangeable, and the empirical mean of $w_z$ over the auxiliary replicas converges to the product of the corresponding one-site means. The same uniform empirical bound justifies the limit from finite systems. The resulting lists of restored signs are independent with the one-site limiting laws. Taking every replica moment proves convergence to $p^{\rm ind}$. If $C_n\to V$, the two arrays coincide almost surely in the limit by exchangeability and $X=Y$. The common cascade reconstruction of Theorem~\ref{t:main} gives $p^{\rm SK}$.
+
+Conversely, either table convergence gives convergence of the ratio moment. Both limiting tables have strictly positive $++$ entry almost surely by the reciprocal moment bound from simultaneous pinning in Lemma~\ref{l:gauss}, applied on the complete graph or at two independent one-site experiments. Uniform integrability follows from \eqref{e:ratio}. The complete graph ratio moment is the upper endpoint by the common array calculation. For a single site the same computation gives the limiting squared ratio moment $A\int e^{4Bt}\mu(\dd t)$, giving the lower endpoint for independent sites. This proves \eqref{e:ind} and \eqref{e:sk} by subsequences.
+\end{proof}
+
+\begin{thebibliography}{9}\raggedright
+\bibitem{rpc} EA project. The local overlap array at identical disorder. \texttt{EA\_local\_RPC.tex}.
+\bibitem{pin} EA project. A Gaussian pin in a deterministic external field. \texttt{EA\_deterministic\_pin.tex}.
+\bibitem{arrays} EA project. The spin and physical-field arrays inside a neighborhood. \texttt{EA\_spin\_arrays\_v2.tex}.
+\bibitem{probe} EA project. Products of finitely many spin systems at correlated disorder and the law of the magnetization after bond noise. \texttt{EA\_conditional\_pair.tex}.
+\bibitem{tree} EA project. The finite bond degrees of the magnetization. \texttt{EA\_tree\_coefficients.tex}.
+\bibitem{spatial} EA project. A two-point criterion for the global cascade. \texttt{EA\_spatial\_criteria.tex}.
+\bibitem{edge} EA project. The susceptibility on an edge at identical disorder. \texttt{EA\_edge\_kernel.tex}.
+\end{thebibliography}
+\end{document}

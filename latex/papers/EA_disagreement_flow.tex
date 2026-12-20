@@ -1,0 +1,152 @@
+\documentclass[11pt]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,microtype}
+\usepackage[a4paper,margin=1.02in]{geometry}
+\usepackage[colorlinks=true,allcolors=blue]{hyperref}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{proposition}[theorem]{Proposition}
+\numberwithin{equation}{section}
+\newcommand{\E}{\mathbb E}
+\newcommand{\PP}{\mathbb P}
+\newcommand{\R}{\mathbb R}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\one}{\mathbf 1}
+\newcommand{\eps}{\varepsilon}
+\setlength{\emergencystretch}{1.5em}
+\title{How many disagreement paths can cross a thick neighborhood?\\
+\large A vanishing flow bound with arbitrary boundary conditions}
+\author{EA project research note}
+\date{December 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+Take a fixed number of ground states for the same planar Gaussian disorder, allowing arbitrary boundary spins chosen after seeing the couplings. In the union of their pairwise discrepancies the largest number of edge-disjoint paths crossing the thick neighborhood of a prescribed network is sublinear in the length of the network. This holds uniformly over the choices of states, as the thickness tends to infinity up to the scale of the network. We deduce a single-wall property at a network root for deterministic distant prescriptions and Gaussian perturbations tending locally to zero. The three-state bound at a network root then extends to perturbations and prescriptions of expected score cost sublinear in the observation length. The argument uses the stationary full-plane theorem in the project, circulation along directed paths, and a random choice of the observation boundary by a minimum cut.
+\end{abstract}
+
+\section{Flow between two neighborhoods}
+
+Use the square lattice, and identify its dual lattice with $\Z^2$ by a fixed translation. Write $A$ for the set of bases of a deterministic list $x_1,\ldots,x_n$ of dual vertices with consecutive sup norm distances at most a fixed $L$. We may also take $A$ to be the vertex set of any connected network of at most $n$ edges, by following a doubled tree walk. For integers $h\ge1$ put
+\[
+        A_h=\{x:\operatorname{dist}_\infty(x,A)\le h\}.
+\]
+Take iid standard Gaussian couplings $J_e$ on the primal bonds. A spin configuration has bond products $u_{ij}=\sigma_i\sigma_j$. The local ground-state inequality for a finite spin set $F$ is
+\[
+                         \sum_{e\in\partial F}J_e u_e\ge0 .
+\]
+We match primal bonds to their crossing dual edges.
+
+\begin{theorem}\label{t:flow}
+Fix $m<\infty$. Consider $m$ spin configurations each satisfying all ground-state inequalities for flips of sites in the $5h$ neighborhood of $A$, using the usual embedding of sites and dual vertices. Let $D$ be the union of all pairwise disagreement edges on the dual lattice. Let $K$ be the largest number of edge-disjoint paths in $D$ from $A_h$ to the complement of $A_{2h}$. As $h\to\infty$ with $n\ge h$,
+\begin{equation}\label{e:flow}
+                       \E\max K=o(n),
+\end{equation}
+uniformly over the lists. The maximum ranges over the entire $m$-tuple of configurations.
+\end{theorem}
+
+The restrictions of configurations to the relevant finite neighborhood suffice, so the maximum is measurable. A prescribed rim outside the neighborhood can be chosen arbitrarily and separately for every configuration, even after seeing the disorder. As a special case, in an interior square annulus of side and width comparable to $r$, any fixed number of such states have $o(r)$ edge-disjoint discrepancy crossings in mean. To treat a concentric square annulus directly one takes the inner square as the source and the outer rim as the target. The proof below uses only the order $r^2$ bound on the containing area and order $r$ separation of the two sets, with room around the annulus for finite flips.
+
+The estimate does not bound the number of paths in the union over an unbounded family of states. Nor does it bound the number of disagreement edges met by a specified geometric boundary. The boundary furnished by the minimum cut can depend on the configurations.
+
+\section{A stationary flow has zero mean}
+
+We use \cite[Appendices A and B]{transfer}. The stationary joint law of iid Gaussian couplings and a full-plane ground-state bond field has a unique conditional kernel, supported on at most three atoms. For almost every disorder, all pairwise discrepancies between the atoms are empty or single simple double rays. Indeed this is stated for independent draws from the kernel and each atom has positive weight. In the case of three distinct atoms the union of their discrepancies is exhausted by nested finite sets with at most three outgoing variable edges. This follows from the three-exit sets in \cite[Appendix B]{transfer}. If one works in the graph with degree-two chains suppressed, one may put all chains joining vertices of a finite set back into the set, cutting the three exiting chains once each. The exhaustion property also follows in the two-atom case by taking growing segments of the unique wall.
+
+In particular the union cannot contain two edge-disjoint double rays. Here a double ray may be a two-sided infinite trail without repeated edges. Indeed if two trails exist, choose a finite set of the exhaustion containing an edge from each. Each trail must exit in both directions at distinct edges by local finiteness. This would require at least four outgoing edges.
+
+\begin{lemma}\label{l:flux}
+Under a jointly stationary law of the iid disorder and finitely many full-plane ground states, mark an arbitrary subset of their disagreement edges with orientations, jointly stationarily. Use at most one orientation per undirected edge. If incoming and outgoing counts agree at every vertex almost surely, then
+\begin{equation}\label{e:flux}
+           \E\sum_{y:\,0\to y\ \mathrm{marked}} y=0 .
+\end{equation}
+\end{lemma}
+\begin{proof}
+Each marginal field given the disorder belongs to the common finite support. Hence there cannot be two edge-disjoint infinite trails as above. At each vertex match the ordered incoming edges with the ordered outgoing edges, using any fixed direction order. This defines a bijection on the oriented edges, commuting with translations. Its orbits are directed cycles or two-sided infinite trails.
+
+If the expected number of marked edges with tail at zero is positive, use the probability measure defined by summing over these edges as distinguished edges, taking expectation and normalizing by this expected count. Following the distinguished edge to its successor and recentering at the new tail preserves this law. Indeed by translation invariance the expected sum of a test at successors sent from the origin equals the expected sum received at the origin. Every edge has one predecessor. This is the usual mass-transport identity, here with only neighboring sites involved.
+
+Apply the two-sided ergodic theorem for this invertible measure-preserving map to the displacement of the distinguished edge. The forward and backward time averages have the same limit $v$, with expectation equal to the mean displacement. Finite cycles have $v=0$. On an infinite trail let $z_k$ be its successive tails for $k\in\Z$. The limits give $(z_k-z_0)/k\to v$ in both directions. These assertions hold almost surely for every marked edge simultaneously under the original stationary law, by translation and countability.
+
+If $v\ne0$ then the trail contributes only $O_\omega(R)$ tails to the square $[-R,R]^2$. There is at most one infinite trail. Thus the proportion per site of tails with nonzero limiting velocity tends to zero almost surely. This proportion is bounded by four. Taking expectations and using stationarity shows the expected number of such tails at zero is zero. Hence $v=0$ almost surely for the law of the distinguished edge. Taking expectations proves \eqref{e:flux}. The case of no edges in mean is immediate.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{t:flow}]
+Assume along a sequence that $\E\max K\ge c n$. Choose a maximizing tuple and paths by deterministic tie breaking on the finite restriction. Truncate paths at their first exit from $A_{2h}$, and take simple paths, oriented from source to target. Every displacement has $\ell^1$ norm at least $h$. Among the four signed coordinate functionals, some deterministic one, denoted by $l$, has
+\[
+               \E\sum_{\pi} [l(\mathrm{end}(\pi)-\mathrm{start}(\pi))]_+
+                        \ge cnh/4.
+\]
+After subselection use the same $l$ throughout. Retain the paths with positive contribution and mark their oriented edges. The oriented sum telescopes on each retained path.
+
+Partition the plane into squares of $h$ by $h$ dual vertices. Use the deterministic union $U$ of those squares meeting $A_{2h+1}$. It has size $O_L(nh)$. Indeed the list lies in $O_L(1+n/h)$ balls of radius $O_L(h)$ by grouping consecutive indices into intervals of length at most $h$, and each enlarged ball meets a bounded number of the grid squares. Every point of $U$ lies in $A_{3h+1}$. The number of retained paths is at most $4|U|/h$ by edge disjointness and minimum path length.
+
+Root uniformly in $U$ independently of the fields. Along subsequences the couplings, bond words and orientation marks have joint local limits. These are stationary since for each fixed translation the symmetric difference ratio of $U$ and its translate is $O(1/h)$. The couplings remain iid and all the fields are full-plane ground states by the flip inequalities with the extra margin. All marked edges are disagreement edges. At the root the probability of an endpoint tends to zero by the path count. Thus the limiting marks are divergence free at every vertex. On the other hand the expectation of $l$ applied to the outgoing displacement sum at the root is bounded below by $cnh/(4|U|)$, which stays positive. This bounded local test passes to the limit and contradicts Lemma~\ref{l:flux}.
+\end{proof}
+
+\section{Observation from a prescribed network}
+
+Now let $x_1,\ldots,x_n$ be deterministic bases of distinct bonds, of bounded step $L$ and with multiplicity of each base bounded by two. Use the lexicographically first endpoint as base and identify the dual lattice by a fixed translation as above. Assume $n\to\infty$ and all bases have distance tending to infinity from the outer rim of their finite square. The root is an independent uniform index. Different copies are allowed. Each is formed from common standard iid Gaussian disorder $G$ by
+\[
+ J^a_e=\rho^a_e G_e+\sqrt{1-(\rho^a_e)^2}\,Z^a_e,
+           \qquad 0\le\rho^a_e\le1,\qquad 1\le a\le m,
+\]
+with deterministic coefficients, iid standard normal entries within each innovation array, and the whole innovation tuple independent of $G$. Cross-copy dependence of the innovations is unrestricted. The optimizer $u^a$ maximizes $J^a\cdot u$ subject to a deterministic prescription of any number of spins, possibly different in each copy. Suppose that in every fixed neighborhood of the root, the probability of any prescribed site tends to zero and the maximum of the local $1-\rho^a_e$ tends to zero in probability.
+
+\begin{theorem}\label{t:local}
+In any joint local limit, for every pair of copies their disagreement is either empty or one simple doubly infinite path. This part requires no bound on score losses. If in addition
+\begin{equation}\label{e:loss}
+           \E\left[\max_{u}G\cdot u-G\cdot u^a\right]=o(n)
+                         \quad\text{for every }a,
+\end{equation}
+where the maximum is unrestricted, at most three distinct entire bond fields occur among the $m$ copies almost surely. In particular the second conclusion holds if each copy has $o(n)$ prescribed sites and $\sum_e(1-\rho_e^a)=o(n)$.
+\end{theorem}
+
+For the final sufficient condition, each missing prescription can be repaired by flipping the designated site at cost at most twice the sum of incident magnitudes. Gaussian regression conditional on $J^a$ then bounds the additional expected loss when measured at $G$ by $\sqrt{2/\pi}\sum_e(1-\rho_e^a)$. These hypotheses also imply local absence of the pins and local convergence of the coefficients by bounded multiplicity.
+
+\begin{proof}
+Include the list recentered at the root, recording the relative bases at every fixed integer index offset. The limiting list is two-sided with the same step and multiplicity bounds. All copies see a common iid Gaussian disorder, independent of the list, and are full-plane ground states. The latter follows because any fixed finite flip is permitted with probability tending to one. The joint law is invariant under increasing the rooted index by one and recentering at its new base, by the independent uniform choice in finite volume.
+
+\paragraph{Enclosing the list.}
+Use $D$ for the union of discrepancies in the limiting sample. Take the next $N$ bases of the limiting list, denoted collectively by $A$. Conditional on these bases the disorder is still iid. Thus Theorem~\ref{t:flow} applies, including its maximum over configurations. As $H\to\infty$, $N\ge H$, there are finite random vertex sets $V$ satisfying
+\begin{equation}\label{e:ports}
+           A_H\subseteq V\subseteq A_{2H},\qquad
+           \E b(V)=o(N),\qquad
+           b(V)=\#\{e\in D:e\text{ leaves }V\}.
+\end{equation}
+Indeed give each discrepancy edge unit capacity and every other edge zero capacity. The minimum cut from $A_H$ to the complement of $A_{2H}$ has precisely the maximum number of edge-disjoint discrepancy paths by integral maximum flow, using only the finite graph up to the first exit. Choose a minimizing vertex set with any fixed tie rule.
+
+\paragraph{A single wall.}
+We spell out how \eqref{e:ports} gives the recurrence needed by the Newman--Stein argument in \cite[Section 3]{line}. For a pair let $W$ denote its disagreement. Every degree is even. A finite cycle in $W$ would give strictly positive but opposite signed sums in the two ground states, since a finite dual cycle is a finite spin cut and all its possible signed sums are nonzero almost surely. Thus $W$ is a forest. In $V$ with exiting edges treated as half-edges, at most $b(V)$ vertices have degree four. For any fixed offset from the rooted base, test that offset at all $N$ bases. All those vertices are in $V$ for large $H$, and each is tested at most twice. Invariance under shifts of the rooted index and \eqref{e:ports} exclude a branch point at this offset. By countability all nontrivial components are disjoint simple double rays, called walls.
+
+A mark on a wall, specified covariantly under recentering, recurs in both directions along the wall whenever present. Otherwise an extreme mark occurs, with at most two such marks per wall. At most $b(V)$ walls meet $V$, giving the same contradiction at every fixed offset. A rung is a finite simple path between different walls, avoiding the walls in its interior and using no wall edge. For a covariant property of rungs the endpoints of the qualifying rungs for a given wall pair also recur in both directions, if present. To exclude extreme endpoints, first count only those having a witness rung of length at most a fixed $R$. There are at most four extreme endpoints per unordered wall pair. Of the rungs witnessing the tested endpoints, a fixed fraction depending on $R$ can be retained vertex-disjoint with at most one per pair, by bounded lattice degree and multiplicity. Each retained rung is in $V$ once $H$ is large. Contract a finite segment of each wall containing all its chosen endpoints, allowing the segment to leave $V$. This gives a simple planar graph on at most $b(V)$ vertices. The number retained is at most $3b(V)$. Apply the same expectation bound, then let $R$ grow.
+
+For precision, the remaining rung argument needs positive flexibilities and a legal local perturbation. Keep in the convergence the half losses for reversing each fixed bond separately in each copy. They are locally tight by a single unpinned endpoint flip. At a variable bond the half loss equals $|J^a_e-T^a_e|$ with threshold independent of $J^a_e$. Hence the limiting losses are strictly positive. Ignore the exceptional event of a pinned neighborhood, whose probability goes to zero, and use arbitrary placeholders for any forced signs there. Every finite even dual graph containing the bond has signed cost at least its limiting half loss in the corresponding copy.
+
+If two walls admit rungs, let $I$ be the infimum of their rung energies, summing $J_eu_e^a$ on the rung in the common limiting disorder. Both states have the same energy there. Two disjoint rungs joined by the wall segments give a finite even graph. Adding the two inequalities cancels the wall costs. By recurrence of rungs with a fixed length bound and energy below a rational threshold, negative rungs are impossible. If $I=0$, arbitrarily cheap disjoint rungs can be chosen bracketing any fixed wall edge, contradicting its positive flexibility. Thus $I>0$.
+
+On one wall choose a positive rational flexibility bound achieved in both states at some edge, hence recurrent in both directions. Take a rung $R$ near enough to $I$ to choose a rational $s$ larger than its excess above $I$ and smaller than that bound. Bracket the rung endpoint on the wall by two such flexible edges, and use the segment of wall vertices between these edges. Apart from these two edges and the first rung edge $c$, all other edges leaving the segment are agreement edges. Strengthen them in the common preferred direction by $2s$ and weaken $c$ by $s$. This is done by a shift of $G$, with coefficients in both copies tending to one at the finitely many specified locations. The two optimizers are unchanged in the converging finite samples eventually. Indeed any rival reversing $c$ must by even parity use a further edge leaving the segment. At either bracketing edge its original half loss exceeds $s$, and at a strengthened edge it pays more than $s$ additionally. Competitors keeping $c$ cannot gain.
+
+If this construction occurs with positive probability, fix all its finite locations, signs and rational amounts on a positive subevent. The parent shift relative to the independent root has Gaussian density ratio with uniformly bounded second moment, since the innovation tuple is independent of $G$. Include shifted fields jointly along a further subsequence. Their marginal limiting law is absolutely continuous with respect to the corresponding unshifted law by the density bound on bounded continuous tests. In an almost surely convergent realization on the subevent, the two limiting walls are unchanged. Yet the designated rung has energy strictly below $I$, whereas every rung avoiding $c$ still has energy at least $I$. A rational threshold between the two energies and a length bound at least $|R|$ violate recurrence, since only finitely many such bounded-length rungs can touch $c$. This contradiction is valid simultaneously for the countable choices of the tests. Multiple walls would admit a rung by taking a shortest connection among walls. This proves the first assertion.
+
+\paragraph{Three states under \eqref{e:loss}.}
+We apply the finite tree argument of \cite[Sections 4--6]{line} in the list form of \cite[Lemma 2.1]{network}. We detail the two changes to its hypotheses.
+
+First, in the finite parent disorder take the unrestricted minimum $T$-join dual with laminar nonnegative odd-cut weights $y_U$ and loads $\ell_e=\sum_{U:e\in\partial U}y_U\le |G_e|$. For every copy the unsatisfied edges $B_a=\{e:G_e u^a_e<0\}$ form a feasible $T$-join for that same parent, regardless of its prescribed spins. Half the score loss equals
+\[
+    \sum_{e\in B_a}(|G_e|-\ell_e)+
+    \sum_U y_U\big(|\partial U\cap B_a|-1\big).
+\]
+Both terms are nonnegative. Charge each multiply crossed cut's weight to every used crossing edge. This costs at most twice the second term. Thus the expected slack and multiple-crossing charge in each fixed neighborhood of the independent list root are $o(n)/n=o(1)$, with constants depending on neighborhood radius. This is exactly what the tree representation in \cite[Lemma 4.1]{line} uses. In particular a bounded global loss was not needed. It yields simultaneously on every finite connected graph of variable edges a tree realizing the capacities as leaf distances, with disjoint unsatisfied labels on the edges crossing each positive split.
+
+Second, use the random set $V$ from \eqref{e:ports} in the deterministic witness count. The argument requires the single-wall property, that all considered boxes are internal, and that the number of marked exits has expectation $o(N)$. No independence of $V$ from the disorder enters. Indeed all fixed-radius boxes around the $N$ bases fit inside $A_H$ for large $H$. Each internal segment of a pair discrepancy in $V$ still has two marked ends, so the finite tree counting lemmas apply component by component. For the recurrence-of-witnesses step, if four distinct fields occur then with positive probability a fixed-radius box around the root contains a finite connected graph of variable edges distinguishing the four labels. This follows by joining the pair discrepancies, as in \cite[Section 6]{line}. The expected number of disjoint such witnesses along the $N$ bases is then at least $cN$ by bounded multiplicity. In blocks of any fixed number $k$ of indices, all candidate boxes fit in a deterministic larger radius about the first base. By the single-wall property one can choose still larger fixed inner and outer radii for the required joining paths with failure probability at most $\varepsilon$ per block. These choices are made before retaining witnesses and the resulting boxes lie in $A_H$ for large $H$. Bounded multiplicity permits a finite coloring into disjoint outer boxes. The count in \cite[Proposition 5.1]{line}, applied to each color as in \cite[Section 2]{network}, bounds the limiting expected proportion of selected witnesses by $2\varepsilon+C/k$ whenever the trees used there have $o(N)$ expected total terminal count and at most one selected witness in each branch off the trees. Apply it first with the marked-leaf skeletons, using one witness per occupied branch. The terminal count is bounded by $b(V)$. Then extend the skeletons along the chains of four-exit splits of the occupied branches as in \cite[Section 6]{line}, increasing the expected number of terminals by $o(N)$. Now the estimate applies to all retained witnesses. Sending $k$ to infinity and $\varepsilon$ to zero contradicts the positive expected proportion. This proves the second assertion for four copies and hence for any fixed $m$.
+\end{proof}
+
+The flow bound is sublinear. It leaves open a diverging number of mutually separated passages at low density. The network-root result concerns fixed neighborhoods at a typical observed location. It does not control relative spins at two points whose separation tends to infinity, so neither theorem settles the ordinary half-overlap threshold.
+
+\begin{thebibliography}{9}\raggedright
+\bibitem{transfer} EA project, \emph{Transfer matrices with few admissible rows in the planar Gaussian spin glass}, \texttt{EA\_transfer\_entropy.tex}.
+\bibitem{line} EA project, \emph{At most three local states under bounded total Gaussian noise}, \texttt{EA\_line\_support.tex}.
+\bibitem{network} EA project, \emph{Noise stability on prescribed connected sets in the planar spin glass}, \texttt{EA\_network\_stability.tex}.
+\end{thebibliography}
+\end{document}

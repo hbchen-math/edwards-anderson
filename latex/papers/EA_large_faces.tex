@@ -1,0 +1,226 @@
+\documentclass[11pt]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,booktabs,microtype}
+\usepackage[a4paper,margin=1.08in]{geometry}
+\usepackage[colorlinks=true,allcolors=blue]{hyperref}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{proposition}[theorem]{Proposition}
+\newcommand{\E}{\mathbb E}
+\newcommand{\PP}{\mathbb P}
+\newcommand{\R}{\mathbb R}
+\newcommand{\Var}{\operatorname{Var}}
+\newcommand{\tr}{\operatorname{tr}}
+\newcommand{\op}{\mathrm{op}}
+\newcommand{\HS}{\mathrm{HS}}
+\newcommand{\one}{\mathbf 1}
+\newcommand{\av}[1]{\langle #1\rangle}
+\newcommand{\dd}{\,\mathrm d}
+\numberwithin{equation}{section}
+\setlength{\emergencystretch}{1em}
+\newcommand{\Cov}{\operatorname{Cov}}
+\title{Noise sensitivity on plane graphs with large faces\\
+\large Dual percolation and Gaussian ground-state spins}
+\author{EA project research notes}
+\date{December 2026}
+\begin{document}
+\maketitle
+
+\begin{abstract}
+Consider the relative spin of two sites at graph distance $d$ in a free Gaussian Ising ground state. Suppose each bounded face of a plane graph shares at least $g$ edges with other faces and two distinct bounded faces share at most $g/12$ edges. We prove that the noise correlation at deficit $p$ is at most $\exp(-c d\min\{\sqrt p,gp\})$. In particular every fixed-level threshold is at most $C_q(d^{-2}+(gd)^{-1})$. The proof explores the dual percolation off a geodesic, starting simultaneously from a prescribed set of faces. A joint bound for faces missing the exterior gives exponential decay at deletion density of order $1/g$. Log convexity transfers this estimate to smaller Gaussian deficits. We also allow arbitrary graphs at the vertices and a fixed finite collection of two-terminal graphs at the edges.
+\end{abstract}
+
+\section{The bound}
+
+Let $G=(V,E)$ be a finite connected loopless plane graph. Its unbounded face is denoted by $o$. For a face $F$ write $\ell(F)$ for its number of boundary edges incident also to a different face, including the unbounded face when $F$ is bounded. Thus bridges do not contribute to $\ell(F)$. For distinct vertices $x,y$, denote their graph distance by $d$. Let $J=(J_e)_{e\in E}$ and $Z=(Z_e)_{e\in E}$ be independent vectors of independent standard Gaussian variables. Choose $\sigma\in\{-1,1\}^V$ maximizing
+\begin{equation*}
+ \sum_{e=ij\in E} J_e \sigma_i\sigma_j .
+\end{equation*}
+The maximizing edge products are almost surely unique since any two different edge words have different scores outside a null hyperplane. By connectivity the relative spin $f(J)=\sigma_x\sigma_y$ is well defined. For $p\in[0,1]$ put
+\begin{equation*}
+ J^p=(1-p)J+\sqrt{p(2-p)}Z
+ \quad\text{and}\quad C_{xy}(p)=\E[f(J)f(J^p)] .
+\end{equation*}
+A vertex gauge $\eta\in\{-1,1\}^V$ acts by $J_e\mapsto\eta_i\eta_jJ_e$ for $e=ij$, and multiplies $f$ by $\eta_x\eta_y$. In particular $\E f=0$. If $N$ is the degree of a Hermite multi-index sampled with probability equal to the square of its coefficient in the orthonormal Gaussian expansion of $f$, then
+\begin{equation}\label{e:hermite}
+ C_{xy}(p)=\E(1-p)^N .
+\end{equation}
+Indeed the coefficients have squared sum one and the pairing of two normalized Hermite polynomials of degrees $j,k$ on a standard Gaussian pair of correlation $\rho$ equals $\one_{\{j=k\}}\rho^k$, by the generating function. Thus $N\ge1$, and for $0<q<1$ the equation $C_{xy}(p_q)=q$ has a unique solution.
+
+\begin{theorem}\label{t:main}
+Suppose that $g\ge1$, that $\ell(F)\ge g$ for every bounded face $F$, and that any two distinct bounded faces have at most $g/12$ edges in common. There is an absolute $c>0$ such that
+\begin{equation}\label{e:main}
+ C_{xy}(p)\le\exp\big(-c d\min\{\sqrt p,gp\}\big)
+ \qquad (0\le p\le1).
+\end{equation}
+In particular, for an absolute $C$ and every $q\in(0,1)$,
+\begin{equation}\label{e:scales}
+ \E\frac1N\le C\left(\frac1{d^2}+\frac1{gd}\right)
+ \quad\text{and}\quad p_q\le\frac Cq\left(\frac1{d^2}+\frac1{gd}\right).
+\end{equation}
+\end{theorem}
+
+There is no restriction on the degrees or the number of vertices, or on the distances of the probes from the unbounded face. For any sequence with $\lim d=\lim g=\infty$ and each fixed $a>0$, the upper bound at $p=a/d$ tends to zero since its exponent is $-c\min\{\sqrt{ad},ag\}$. The conclusion also holds after averaging over probe pairs and graphs whenever $d$ and $g$ tend to infinity in probability, with the probes and graphs chosen independently of the Gaussian inputs and the deficit evaluated at their distance. For a fixed $g$ the estimate gives no improvement in order over the reciprocal of the distance.
+
+Theorem~\ref{t:main} holds more generally for every measurable $f$ taking values in $\{-1,1\}$ with the same gauge transformation rule. Section~\ref{s:blocks} gives a further extension for ground states. We first prove a percolation estimate.
+
+\section{A dual exploration}
+
+Fix a geodesic $\gamma$ from $x$ to $y$. Each primal edge $e$ gives a dual edge $e^*$ between its incident faces, possibly a loop. Write $\gamma^*=\{e^*:e\in\gamma\}$. For a bounded face $F$ let $w_F$ be the number of nonbridge edges of $\gamma$ incident to $F$. For a set $A$ of bounded faces put $w(A)=\sum_{F\in A}w_F$, and let $\partial^* A$ be the dual edges with exactly one endpoint in $A$. We will use the condition
+\begin{equation}\label{e:expansion}
+ 8|\partial^* A\setminus\gamma^*|\ge g|A|+w(A)
+ \qquad\text{for every set $A$ of bounded faces}.
+\end{equation}
+This condition can also be applied directly when the hypotheses on faces in Theorem~\ref{t:main} fail.
+
+\begin{lemma}\label{l:geometry}
+If the hypotheses of Theorem~\ref{t:main} hold, then \eqref{e:expansion} holds.
+\end{lemma}
+\begin{proof}
+After dropping dual loops and merging parallel edges the graph induced by $A$ in the dual is simple and planar, so it has at most $3|A|$ edges by Euler's formula. Restoring multiplicities gives at most $g|A|/4$ internal nonloop edges. Hence
+\begin{equation*}
+ |\partial^* A|\ge\sum_{F\in A}\ell(F)-g|A|/2\ge\frac12\sum_{F\in A}\ell(F).
+\end{equation*}
+The primal edges corresponding to $\partial^* A$ form an even subgraph, since around each primal vertex the number of transitions between faces in $A$ and faces outside $A$ is even. For every even subgraph $D$, the symmetric difference $\gamma\mathbin{\triangle}D$ has odd vertices $x,y$, hence contains an $x$--$y$ path. Its cardinality is at least $d$, which gives $|\gamma\cap D|\le |D|/2$. Thus
+\begin{equation*}
+ |\partial^* A\setminus\gamma^*|\ge\frac14\sum_{F\in A}\ell(F)
+ \ge\frac18(g|A|+w(A)).
+\end{equation*}
+\end{proof}
+
+Delete each primal edge independently with probability $t$, and call the corresponding dual edge open exactly when this deletion occurs. Let $\mathcal C$ be the component of $o$ using open dual edges outside $\gamma^*$. Write $\mathcal B$ for the set of bounded faces outside $\mathcal C$. The following estimate keeps the joint event for a whole set of faces.
+\begin{lemma}\label{l:joint}
+Suppose \eqref{e:expansion} holds and $tg\ge32$. For every deterministic set $S$ of bounded faces,
+\begin{equation}\label{e:joint}
+ \PP(S\subseteq\mathcal B)\le \exp\left(-\frac{t}{32}(g|S|+w(S))\right).
+\end{equation}
+\end{lemma}
+\begin{proof}
+Start with all faces of $S$ discovered. Test one unexamined edge outside $\gamma^*$ joining the discovered set to its complement, using a fixed ordering to make choices. If it is open, add its other endpoint. Stop when $o$ is discovered or when no such edge remains. Let $L$ be the number of tests and $R$ the number of open edges found. At every test the next indicator $I$ is conditionally Bernoulli with mean $t$, so
+\begin{equation*}
+ \E[\exp(t/2-I)\mid\text{past}]=e^{t/2}(1-t(1-e^{-1}))\le1 .
+\end{equation*}
+Multiplying the factors, with factor one after stopping, and iterating conditional expectations up to $|E|$ gives $\E\exp(tL/2-R)\le1$.
+
+On $S\subseteq\mathcal B$ the final discovered set $A$ consists of bounded faces. All edges of $\partial^* A\setminus\gamma^*$ have been tested. Also $R=|A|-|S|$. Thus
+\begin{equation*}
+ tL/2-R\stackrel{\eqref{e:expansion}}{\ge}(tg/16-1)|A|+tw(A)/16
+ \ge t(g|S|+w(S))/32 .
+\end{equation*}
+The exponential moment bound proves \eqref{e:joint}.
+\end{proof}
+
+\begin{proposition}\label{p:percolation}
+Under \eqref{e:expansion}, for $tg\ge64$,
+\begin{equation}\label{e:percolation}
+ \PP(x\text{ is connected to }y\text{ by undeleted primal edges})\le e^{-td/64}.
+\end{equation}
+\end{proposition}
+\begin{proof}
+If a bridge of $\gamma$ is deleted, primal connection is impossible. Suppose a nonbridge $e\in\gamma$ has both incident faces in $\mathcal C$ and $e^*$ is open. Joining $e^*$ to a dual path in $\mathcal C$ between its endpoints gives a closed dual walk crossing $\gamma$ once. The primal edges used an odd number of times by this walk intersect every primal simple cycle evenly, since a closed walk in the dual must cross from the inside of the cycle to the outside an even number of times in total, counting both directions. Every even primal subgraph decomposes into simple cycles. Taking the symmetric difference of $\gamma$ with any other simple $x$--$y$ path now shows that every such path uses an odd number of those edges. They are all deleted.
+
+Given the dual states off $\gamma^*$, at least $d-w(\mathcal B)$ edges of $\gamma$ are bridges or have both incident faces in $\mathcal C$. Their deletion indicators are independent of this conditioning. Thus, with $\lambda=t/32$, the conditional probability of primal connection is at most $\exp(-\lambda d+\lambda w(\mathcal B))$, including when $w(\mathcal B)>d$. Expanding the product over bounded faces and applying \eqref{e:joint} to every subset gives
+\begin{align*}
+ \E e^{\lambda w(\mathcal B)}
+ &=\E\prod_{F\ne o}\big(1+(e^{\lambda w_F}-1)\one_{\{F\in\mathcal B\}}\big)\\
+ &\le\prod_{F\ne o}\big(1+e^{-\lambda g}(1-e^{-\lambda w_F})\big)
+ \le\exp(2\lambda d e^{-\lambda g}).
+\end{align*}
+Here $\sum_{F\ne o}w_F\le2d$. Since $\lambda g\ge2$, the last bound is at most $\exp(\lambda d/2)$. Averaging proves \eqref{e:percolation}.
+\end{proof}
+
+\section{Gaussian signs and interpolation}
+
+\begin{lemma}\label{l:coupling}
+For any measurable sign $f$ with the gauge transformation rule of $f_{xy}=\sigma_x\sigma_y$, its noise correlation is bounded above by the probability of primal connection in Proposition~\ref{p:percolation} with deletion probability
+\begin{equation}\label{e:t}
+ t=\frac2\pi\arccos(1-p)\ge\frac{2\sqrt{2}}{\pi}\sqrt p .
+\end{equation}
+The comparison to connection holds without a geometric hypothesis.
+\end{lemma}
+\begin{proof}
+We use the sign coupling of \cite[Sections 1 and 2]{sign} directly on the pair $(J,J^p)$. For $p>0$ put $\rho=1-p$. Conditional on the two magnitudes $a,b$ of one coordinate, the probability of signs $(\epsilon,\epsilon')$ is proportional to $\exp(\rho ab\epsilon\epsilon'/(1-\rho^2))$. Thus one can use a common fair sign with probability $\tanh(\rho ab/(1-\rho^2))$ and independent fair signs otherwise. Use independent choices on each edge and declare the latter edges deleted. The unconditional deletion probability equals one minus the expected sign product. This gives the equality in \eqref{e:t}, since in the isotropic plane of $(J_e,Z_e)$ the two linear forms disagree on sectors of total angle $2\arccos\rho$. The inequality follows from $1-\cos u\le u^2/2$.
+
+Condition on the magnitudes, deletion set, all signs of $J^p$ and the common signs. If $x,y$ are disconnected, apply a gauge reversal to the component of $x$ in the undeleted graph, in the first input alone. This preserves the conditional law, since all signs it reverses are independent and fair. It negates the product of the two outputs. Thus the conditional expectation vanishes in that case, and it is at most one otherwise. The case $p=0$ holds by connectivity.
+\end{proof}
+
+\begin{lemma}\label{l:transfer}
+Suppose $C(p)=\E(1-p)^N$ with $N\ge d$ almost surely. Suppose that for some $\kappa\in(0,1]$ and all $p\in(0,1]$ with $\kappa g\sqrt p\ge64$, one has
+\begin{equation}\label{e:high}
+ C(p)\le\exp(-\kappa d\sqrt p/64).
+\end{equation}
+Then \eqref{e:main} and \eqref{e:scales} hold with constants depending only on $\kappa$.
+\end{lemma}
+\begin{proof}
+If $g\le128/\kappa$, use $C(p)\le e^{-dp}$ and $\min\{\sqrt p,gp\}\le128p/\kappa$. Otherwise take $p_0=(64/(\kappa g))^2<1/4$. For $p\ge p_0$ use \eqref{e:high}. For $0<p<p_0$, put $\theta=\log(1-p)/\log(1-p_0)$. Since $\theta\ge p/(2p_0)$ and $\theta<1$, concavity gives
+\begin{equation*}
+ C(p)=\E[((1-p_0)^N)^\theta]\le C(p_0)^\theta
+ \stackrel{\eqref{e:high}}{\le}\exp(-\kappa d p/(128\sqrt{p_0}))
+ =\exp(-\kappa^2 d g p/8192).
+\end{equation*}
+This proves \eqref{e:main}, including the trivial endpoint $p=0$. By Tonelli's theorem,
+\begin{equation*}
+ \E\frac1N\le2\E\frac1{N+1}=2\int_0^1 C(p)\dd p
+ \le2\int_0^\infty(e^{-cd\sqrt p}+e^{-cgd p})\dd p
+ =\frac4{c^2d^2}+\frac2{cgd}.
+\end{equation*}
+Since $(1-p)^N\le 1/(pN)$ for $p>0$, this proves \eqref{e:scales}.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{t:main}]
+Any Hermite multi-index with nonzero coefficient must have odd powers on a subgraph with odd vertices exactly $x,y$. Indeed applying the gauge at one vertex multiplies the basis element by the parity sign of its total degree on incident edges, which must agree with the sign acquired by $f$. Such a subgraph contains an $x$--$y$ path, so $N\ge d$. Lemma~\ref{l:geometry} gives \eqref{e:expansion}. Lemma~\ref{l:coupling} and Proposition~\ref{p:percolation} give \eqref{e:high} with $\kappa=2\sqrt{2}/\pi$. Apply Lemma~\ref{l:transfer}.
+\end{proof}
+
+\section{Small faces in vertex and edge replacements}\label{s:blocks}
+
+Take $G$ as a base graph. Replace each vertex $v$ by an arbitrary finite connected graph $H_v$, with these vertex sets disjoint. For each base edge $e=uv$ join a chosen vertex of $H_u$ to a chosen vertex of $H_v$ by a finite connected two-terminal graph $B_e$ whose two distinct terminals are identified with those vertices. All interior vertices and all edges of the $B_e$ are private to their respective graphs. Take independent standard Gaussian couplings throughout the resulting graph $\widetilde G$.
+
+\begin{theorem}\label{t:blocks}
+Suppose $G$ satisfies \eqref{e:expansion} for a geodesic of length $d$ from $x$ to $y$ and a number $g\ge1$. Suppose the graphs $B_e$ are drawn from a fixed finite collection $\mathcal D$ of two-terminal graphs. For any ground-state probes $\tilde x\in H_x$ and $\tilde y\in H_y$, the estimates \eqref{e:main} and \eqref{e:scales} hold with constants depending only on $\mathcal D$. The distance in these estimates is the base distance $d$.
+\end{theorem}
+
+If all $H_v$ have diameter at most $D$, the distance $\tilde d$ in $\widetilde G$ satisfies
+\begin{equation*}
+ d\le\tilde d\le(d+1)D+d\max_{B\in\mathcal D}\operatorname{diam}(B).
+\end{equation*}
+Indeed projecting any path to the base graph requires at least $d$ crossings, and a base geodesic gives the second bound. Thus the conclusions hold with $\tilde d$ and constants depending also on $D$. For example one may place a triangle at each vertex and a triangle with two designated terminals at each edge. This produces small faces throughout the graph.
+
+\begin{proof}
+For a single block $B$ let $M_\pm$ be the best scores with terminal product $\pm1$, and put $U=(M_+-M_-)/2$. Given the two terminal spins, the best score is a constant independent of these spins plus $U$ times their product, by global spin reversal. Thus we may optimize in the vertex graphs with interactions $U_e$ between the specified vertices of the neighboring graphs.
+
+We claim that for all $0<p\le1$ the joint distribution of the effective couplings $(U(J),U(J^p))$ of a block has a mixture component of mass $\kappa_B\sqrt p$ consisting of two independent, symmetric real variables, for some $\kappa_B>0$ independent of $p$. We give the argument since the two effective magnitudes may contain information about the agreement of the signs.
+
+Use the linear neighborhood from \cite[Section 2]{serial}, constructed as follows. Take a spanning tree of $B$, remove one edge on the path between its terminals, put coupling one on each remaining tree edge and zero elsewhere. Each constrained optimum is constant on the two resulting components, with their relative sign determined by the constraint. Each sector therefore has a unique optimal edge word, and their scores agree. Finiteness preserves the words in a neighborhood. Their difference is nonzero, so for a unit vector $v$, some $b,r>0$ and a nonempty bounded relatively open ball $O\subset v^\perp$,
+\begin{equation*}
+ U(P+zv)=bz\qquad(P\in O,\ |z|<r).
+\end{equation*}
+Indeed the center of the neighborhood is orthogonal to the difference of the words, and $v$ is its normalized direction.
+
+For the Gaussian pair, the two orthogonal projections and the two scalar coordinates form independent pairs. The projections both lie in $O$ with probability bounded below uniformly over $p\in[0,1]$. This probability is positive at each $p$, including zero, and continuous by the Gaussian coupling and the null boundary of the ball. In dimension zero the probability is one. For $|z|,|z'|\le r\sqrt p/2$, the joint density of the scalars is
+\begin{equation*}
+ \frac{1}{2\pi\sqrt{p(2-p)}}\exp\left(-\frac{z^2+(z')^2-2(1-p)zz'}{2p(2-p)}\right)
+ \ge\frac{e^{-r^2/2}}{2\pi\sqrt{2p}} .
+\end{equation*}
+Applying the formula for $U$ on this event shows that the joint law dominates a constant times $p^{-1/2}$ times Lebesgue measure on the square $[-br\sqrt p/2,br\sqrt p/2]^2$. Normalizing the restriction of Lebesgue measure proves the claim.
+
+Choose $0<\kappa\le\min\{1,\min_{B\in\mathcal D}\kappa_B\}$. Use the independent symmetric component with probability $\kappa\sqrt p$ on each base edge, independently across edges, using the residual distribution otherwise. Declare these selected edges deleted. Condition on the selection, the inputs within all vertex graphs, the full second effective input and the first effective couplings on undeleted edges. If $x,y$ are disconnected on the undeleted base graph, reverse all first-input spins of the vertex graphs in the component of $x$ and change the signs of the first effective couplings crossing this component. This is a gauge transformation of the reduced optimization problem. The sign changes preserve the conditional distribution and negate the relative spin. Hence primal connection bounds the correlation as in Lemma~\ref{l:coupling}.
+
+Proposition~\ref{p:percolation} now gives \eqref{e:high}. Gauge parity on the original graph $\widetilde G$ gives $N\ge\tilde d\ge d$, so Lemma~\ref{l:transfer} concludes the proof.
+\end{proof}
+
+\section{Interior probes and exponentially many paths}\label{s:example}
+
+For every integer $g\ge12$ we describe finite plane graphs with all bounded faces $g$-gons, every interior vertex of degree three, and two probes at distance between $n$ and $2n$, each at distance at least $n$ from the boundary. They have at least $2^{\lfloor n/2\rfloor}$ simple paths between the probes.
+
+Start with a $g$-cycle, called layer zero. At each step join every degree-two vertex of the outer cycle by a new edge to its own new vertex outside the cycle. Join consecutive new vertices in cyclic order by paths of length $g-2-r$, where $r$ is the length of the old boundary arc between the corresponding degree-two vertices. Use new distinct internal vertices on the paths, drawing them outside the preceding graph. This forms the next layer. Initially $r=1$ and subsequently $r\in\{1,2\}$, because the degree-three vertices of a new outer cycle are separated by paths of length at least $g-4$. The new bounded faces have length $g$, and two such faces share at most one edge. A new face shares at most one edge with any older face. Indeed if $r=2$ the intermediate vertex is the head of a joining edge from the preceding layer, and the two old boundary edges are incident to different old faces. This verifies the face condition in Theorem~\ref{t:main} at every step.
+
+Construct $2n$ layers after layer zero. Choose $x_0$ on the first cycle. From a degree-two vertex $x_i$ at the time layer $i$ is formed, take the joining edge to layer $i+1$ and one edge forward around its outer cycle to $x_{i+1}$, using consistent cyclic order. Then $x_{i+1}$ has degree two at that stage. The probes $x_0,x_n$ have distance at most $2n$, and every edge changes the layer by at most one. This proves the other distance assertions. At every odd step index $i$ with $0\le i<n$, one may replace the two edges from $x_i$ to $x_{i+1}$ by the complementary arc of the face lying forward of the joining edge. It starts along layer $i$ in the forward direction, away from the preceding step, and reaches $x_{i+1}$ along layer $i+1$. The next step, if present, leaves layer $i+1$ immediately. Different replacements use disjoint pairs of layers, giving the asserted number of simple paths.
+
+Letting $g$ tend to infinity at any rate as $n$ tends to infinity proves $\lim_{n\to\infty} C_{x_0x_n}(a/d)=0$ for every fixed $a>0$. The estimates do not identify a matching lower bound.
+
+\begin{thebibliography}{9}
+\bibitem{sign} EA project. \emph{Revealing a bond percolation in a Gaussian perturbation. A comparison for prediction of ground-state spins}. Research draft, December 2026.
+\bibitem{serial} EA project. \emph{Noise thresholds in Gaussian Ising networks with long chains. A weighted path bound and uniform control of parallel branches}. Research draft, December 2026.
+\end{thebibliography}
+\end{document}

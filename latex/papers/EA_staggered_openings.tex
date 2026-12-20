@@ -1,0 +1,203 @@
+\documentclass[11pt]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,booktabs,microtype}
+\usepackage[a4paper,margin=1.08in]{geometry}
+\usepackage[colorlinks=true,allcolors=blue]{hyperref}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{proposition}[theorem]{Proposition}
+\newcommand{\E}{\mathbb E}
+\newcommand{\PP}{\mathbb P}
+\newcommand{\R}{\mathbb R}
+\newcommand{\Var}{\operatorname{Var}}
+\newcommand{\tr}{\operatorname{tr}}
+\newcommand{\op}{\mathrm{op}}
+\newcommand{\HS}{\mathrm{HS}}
+\newcommand{\one}{\mathbf 1}
+\newcommand{\av}[1]{\langle #1\rangle}
+\newcommand{\dd}{\,\mathrm d}
+\numberwithin{equation}{section}
+\setlength{\emergencystretch}{1em}
+\newcommand{\Cov}{\operatorname{Cov}}
+\title{Staggered openings in the square lattice\\
+\large Quadratic noise bounds in every window and sparse periodic examples}
+\author{EA project research notes}
+\date{December 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+A wall two columns wide has openings on alternate sides. A crossing must travel the distance between openings inside the wall. We use a two-edge cut estimate, in a form uniform over all functions of the boundary energies in a prescribed parity sector. One fixed spanning subgraph of the square lattice has relative-spin threshold $O_q(r^{-2})$ averaged over any side-$r$ window, with no restriction on the size of the connected surrounding box. Its deleted bonds form a matching of arbitrarily small upper density. For a sequence of $N$ by $N$ boxes one can instead delete $O(Ng(N))$ edges and obtain the bound $O_q(g(N)^3/N^2)$, for arbitrarily slowly divergent $g$. The latter construction changes every graph distance by $o(N)$ at most. A two-direction version gives the same bound for all macroscopically separated pairs, with a small number of vertices losing two edges.
+\end{abstract}
+
+\section{The question and the results}
+
+We use finite connected subgraphs of the square lattice with every vertex of the indicated rectangle present. The couplings $J_e$ are independent standard Gaussians on the remaining edges. Maximize $\sum_{e=ij}J_e\sigma_i\sigma_j$ over all signs with no boundary restrictions. Write $f_{xy}(J)=\sigma_x\sigma_y$ for the product of the two optimizing spins, determined almost surely by uniqueness of the bond word. Define
+\[
+ C_{xy}(p)=\E f_{xy}(J)f_{xy}((1-p)J+\sqrt{p(2-p)}Z)
+\]
+with independent standard Gaussian $Z$. Let $p_q(x,y)$ be the correlation deficit giving level $q\in(0,1)$. For a square window $W$ of $r$ rows and columns let $\bar p_q(W)$ refer to the curve averaged over ordered distinct pairs in $W$. We always optimize on the entire ambient rectangle. The curves decrease continuously and strictly from one to zero by gauge symmetry and the Hermite expansion.
+
+\begin{theorem}\label{t:all}
+For every $\epsilon>0$ there is a fixed spanning subgraph of $\mathbb Z^2$ with the following properties.
+\begin{enumerate}
+\item The deleted edges form a matching and account for at most an $\epsilon$ fraction of the edges in every sufficiently large square. Every centered square $[-N,N]^2$ is connected.
+\item In every connected free rectangular restriction and for every $x,y$ in it, with $d=|x_1-y_1|\ge1$,
+\[
+ C_{xy}(p)\le\exp\{-c_\epsilon\min(d^2p,d\sqrt p)\}.
+\]
+Consequently $\bar p_q(W)\le C_{\epsilon,q}/r^2$ uniformly in every window and ambient rectangle.
+\item There is a stationary ergodic version, with the same density and noise bounds on connected rectangular restrictions almost surely.
+\end{enumerate}
+\end{theorem}
+
+The separation in the pair bound is horizontal. The graph is anisotropic. We also give a different construction in which the density of deletions goes to zero.
+
+\begin{theorem}\label{t:near}
+For $s\to\infty$ take integers $h=h(s)\to\infty$ with $h^2=o(s)$. There are periodic spanning subgraphs with a matching of deletions, with at most $C r^2 h/s$ deleted edges in every side-$r$ square, $r\ge s$. For every fixed $q$ and all sufficiently large $s$,
+\begin{equation}\label{eq:allscales}
+      \bar p_q(W)\le C_q h^3/(rs)
+\end{equation}
+in all such windows in connected free rectangles. In the side-$s$ square the graph is connected, and every distance differs from the lattice distance by at most $C s/h$. In particular $O(sh)$ deletions suffice for $\bar p_q\le C_q h^3/s^2$ and $s\bar p_q\to0$ if $h^3=o(s)$.
+\end{theorem}
+
+Here the periodic graph may depend on $s$. The last conclusion allows $h$ to tend to infinity as slowly as desired. Section~\ref{s:both} treats prescribed pairs in both directions.
+
+\section{How a two-column passage enters a larger graph}
+
+We use the following consequence of the analytic estimate in \cite{two}. A passage is a two-column ladder of length $L$ steps, including both rails and all rungs, with end rows as terminals. No nonterminal has any incident edge outside the ladder. In collections of passages we allow terminal vertices to coincide, but internal edge sets must be disjoint. One can omit the two end rungs from each passage and assign them to the exterior. Use free ground-state probes outside all interiors.
+
+Write $R$ for the list of optimal internal scores for all terminal sign assignments, modulo an additive constant common to the list. If all bonds between a pair of consecutive rows change sign, $R$ transforms by reversing both signs at the lower end. Indeed flip all spins below this gap. Denote this involution on records by $\iota$. The transformation is the same at every gap.
+
+\begin{lemma}\label{l:passage}
+For an odd function $H$ of the record, meaning $H(\iota R)=-H(R)$, one has
+\[
+ \E[H(R(J))H(R(J'))]\le
+    \exp[-c\min(L^2p,L\sqrt p)]\,\E H(R(J))^2 .
+\]
+Here $J'$ denotes the Gaussian copy of correlation $1-p$ and $H$ is square integrable.
+\end{lemma}
+\begin{proof}
+Apply the block estimate in \cite[Proposition~4.1]{two} with the $L$ two-edge gaps in their natural order. We detail the reduction for several end spins. In a consecutive run of $m+4$ gaps the first and last delimit a block with at most four boundary spins. Conditional on everything outside, the record of the full passage is a function of the block score differences, since the common optimum cancels. This property survives Gaussian averaging on preceding disjoint runs. Reversal at any of the middle $m$ gaps negates $H$ and commutes with those averages. Thus the conditional squared-norm bound of that proposition, followed by log convexity in the noise time $-\tfrac12\log(1-p)$, gives a factor $\exp[-c\min(1,m^2p)]$ per run. For $L\ge40$ and $0<p<1$ take $m=\min(\lfloor L/8\rfloor,\lceil p^{-1/2}\rceil)$ and at least $cL/m$ runs. The squared norm after averaging all inputs at this half time equals the desired correlation. For smaller $L$, oddness on every gap forces Hermite degree at least $L$, which suffices upon decreasing $c$. The endpoints follow by continuity.
+\end{proof}
+
+\begin{lemma}\label{l:charge}
+Suppose there are $n$ disjoint families of passages of lengths at least $B$. For each family, reversing the couplings at one gap in every passage in that family is a gauge change reversing $f_{xy}$. Then
+\[
+ C_{xy}(p)\le \exp[-cn\min(B^2p,B\sqrt p)].
+\]
+\end{lemma}
+\begin{proof}
+Keep the exterior fixed in the two disorders. Removing noise there increases the correlation by the Hermite expansion. Conditional on the exterior, the spin product is a function of the independent records since one first maximizes over the interiors. Decompose into parity sectors for the individual $\iota$ actions. They are orthogonal by sign symmetry, also in the noise pairing by simultaneous reversal in both copies. Every nonzero sector is odd in at least one passage of each family, by the assumed gauge transformations. The compressed Gaussian operator on each record is positive semidefinite. Its odd norm is bounded by Lemma~\ref{l:passage} and its even norm by one. These norms multiply on tensor products, so Parseval and $f_{xy}^2=1$ give the result.
+\end{proof}
+
+\section{The staggered walls}
+A wall occupies columns $a,a+1$. Keep all vertical edges and all horizontal edges between those two columns. Keep the bonds from $a-1$ to $a$ only at rows $y\equiv0\pmod{2B}$ and from $a+1$ to $a+2$ only at $y\equiv B\pmod{2B}$. All other bonds outside the walls are retained. The integer $B\ge1$ can vary by wall. Space the starting columns at least five apart. The deleted edges form a matching.
+
+If both probes strictly straddle the wall, every pair of consecutive opening rows in the rectangle defines a passage of length $B$. Put the rungs at openings in the exterior. At least two openings are present if the rectangle is connected and the probes straddle the wall. Flip all spins to the left of the wall, and inside it flip precisely the spins beside left openings, extending this choice constantly up to a chosen gap between consecutive openings and then switching it. At either truncated end extend the nearest choice. This reverses the probe product and the only edges changing sign are the two rail bonds at the chosen gap of each passage. Consequently Lemma~\ref{l:charge} applies with one family per intervening wall, with no loss in the height of the rectangle.
+
+\begin{proof}[Proof of Theorem~\ref{t:all}]
+Choose a sufficiently large integer $D\ge 10$. At each $a=Di$ for $i\ne0$ put a wall with $B=2^{v_2(i)}$, where $v_2(i)$ is the largest $j$ for which $2^j$ divides $i$. There are at most $r/D+2$ relevant walls in a side-$r$ square and each costs at most $2r$ edges. This gives the density assertion. In $[-N,N]^2$ each retained vertical line is complete. Every boundary between consecutive columns has some crossing bond, since any relevant wall has $B\le |i|\le(N+2)/D$ and the required rows $0$ and $B$ are present whenever needed. This also handles a wall truncated along its columns.
+
+For $d\ge 32D$ take $j=\lfloor\log_2(d/(8D))\rfloor$. The starts of walls with $v_2(i)=j$ are spaced $2^{j+1}D\le d/4$ apart. One such wall is strictly between the probes, with $B>d/(16D)$. Apply Lemma~\ref{l:charge}. For $d<32D$ the degree bound $C_{xy}(p)\le(1-p)^d$ follows from oddness under negating all bonds crossing any one of the vertical lines between successive columns separating the probes. This gives the result with a smaller $c_\epsilon$. The fraction of ordered distinct pairs with $d<\eta r$ is at most $C(\eta+1/r)$, so choosing $\eta$ small and then taking $p=C_{\epsilon,q}/r^2$ proves the averaged result for large $r$. Enlarge the constant to cover the remaining $r$.
+
+For the stationary version it is convenient to choose $D$ a power of two. Randomly translate all starting-column patterns by one common dyadic integer, and all opening-row patterns by an independent common dyadic integer. These are compatible uniform residues modulo all powers of two, obtained by independent fair binary digits. Almost surely no integer column is exceptional at every level. The estimates above for separation and density depend only on the periods. The infinite graph is connected because every column is intact vertically and every wall has openings on both sides. The law is invariant and ergodic under the two coordinate translations. Indeed the conditional expectations of an invariant event given the two residues at any finite level are constant by transitivity, and converge to the indicator of the event. This version makes assertions only on connected rectangular restrictions. A very tall wall can disconnect a smaller free box.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{t:near}]
+Use one wall per $P=\lfloor s/h\rfloor$ columns with $B=\lfloor s/h^2\rfloor$. Then $B=o(P)$ and a side-$r$ square loses at most $2r(r/P+2)$ bonds. Every side-$s$ square is connected for large $s$, since each cut between adjacent columns has openings within any interval of $2B$ rows. A Manhattan path can be corrected at each missing crossing bond by moving to an opening and back, a detour of at most $4B$. There are at most $2(s/P+2)$ affected column gaps along the horizontal part, which proves the distance assertion.
+
+For any fixed $\eta>0$, pairs with horizontal separation at least $\eta r$ straddle at least $c_\eta rh/s$ complete walls for all sufficiently large $s$, uniformly in $r\ge s$. At $p=Lh^3/(rs)$ one has $B^2p\le L/h<1$ for fixed $L$ and all sufficiently large $s$. Lemma~\ref{l:charge} bounds the correlation by $\exp(-c_\eta L)$. Choose $\eta$ small depending on $q$ and then $L$ large and average as before.
+\end{proof}
+
+
+\begin{corollary}\label{c:half}
+For the half level alone, two walls suffice. On the $s$ by $s$ grid one may delete a matching of at most $4s$ bonds and have
+\[
+ \bar p_{1/2}\le C/B^2,\qquad
+ 0\le d_G(x,y)-\|x-y\|_1\le 16 B
+\]
+for every pair in the distance assertion, where $B$ is any integer with $1\le B\le s/4$ and $s$ is sufficiently large. For instance $B=\lfloor s/\log s\rfloor$ gives $\bar p_{1/2}=O(\log^2 s/s^2)$ and sublinear additive distortion.
+\end{corollary}
+\begin{proof}
+Put two vertical walls near columns $s/3$ and $2s/3$, leaving three sets of ordinary columns whose sizes differ by at most a constant. Use opening spacing $B$ in both walls. The fraction of ordered pairs that strictly straddle at least one wall is at least $2/3-O(1/s)$ by counting pairs in distinct sets of ordinary columns. At $p=L/B^2$ with $L$ sufficiently large the correlation of each such pair is at most $1/8$ by Lemma~\ref{l:charge}. If $L/B^2>1$ the claimed bound is immediate. Bounding the other correlations by one gives an average at most $1/3+1/12+O(1/s)<1/2$. The distance estimate follows by correcting a horizontal path at the four affected gaps as before. The same argument with more walls depending on $q$ gives $O_q(B^{-2})$ at a prescribed fixed $q$. The two-wall argument alone gives no vanishing bound for the contribution from pairs in the same set of columns.
+\end{proof}
+
+
+\section{Every direction with very few deletions}\label{s:both}
+
+\begin{theorem}\label{t:both}
+Under the size assumptions of Theorem~\ref{t:near}, there is a connected spanning subgraph of the $s$ by $s$ square with at most $Csh$ missing bonds and
+\[
+ 0\le d_G(x,y)-\|x-y\|_1\le C s/h
+\]
+for every pair. At most $4h^2$ vertices lose two bonds. Every other vertex loses at most one. For every fixed $\eta>0$, all sufficiently large $s$ and all $\|x-y\|_\infty\ge\eta s$,
+\[
+ C_{xy}(p)\le \exp[-c_\eta h\min(B^2p,B\sqrt p)],
+ \qquad B=\lfloor s/h^2\rfloor .
+\]
+Consequently $p_q(x,y)\le C_{\eta,q} h^3/s^2$. The averaged level has the same bound with a constant depending only on $q$.
+\end{theorem}
+
+\begin{proof}
+On each axis divide the $s$ coordinates into $h$ core intervals, with $h-1$ separating intervals of length two. Take the core lengths as equal as possible, thus between $P/2$ and $2P$ for $P=s/h$ and large $s$. Products of core intervals give rooms. Products of two separating intervals give junctions. All other products are two-wide corridors. Keep all edges inside these pieces and all edges joining corridors to junctions.
+
+Along a corridor of length $l$ rows, number the rows $1,\ldots,l$ starting at the lower end, or the left end for a horizontal corridor. Keep the bonds to the rooms on the two sides only at indices
+\[
+           B,2B,\ldots,(\lfloor l/B\rfloor-1)B ,
+\]
+alternating between the two sides. Thus each index has an opening on just one side. There are many openings of each kind since $P/B\to\infty$. The missing bonds lie on room boundaries, and only room corners can lose two. This proves the deletion claims. The graph is connected since each corridor joins both adjacent rooms, the room array is connected by these adjacencies, and all junctions attach to corridors.
+
+In one fixed row of rooms one can travel horizontally through a prescribed row coordinate by moving to the nearest opening into each intervening corridor, taking the next or previous opening out to the opposite side, and returning to the prescribed row. This costs at most $C B$ extra per corridor since the first and last openings are within $2B$ of the ends and the gaps are $B$. The analogous statement holds for vertical travel through a column of rooms. Every point can reach a room with a cost of at most $CB+C$ by moving along its corridor, entering one first if at a junction. Between room points use horizontal travel in the first room row followed by vertical travel in the last room column. This gives the stated additive error, since $hB\le P$.
+
+We justify the required number of odd factors, including for probes in the corridors. Use passages between consecutive openings of a corridor and from the first and last openings to the nearest end rows of the corridor. Keep the end rungs out of all passage interiors. All passage lengths are at least $B-1$. If either probe is internal to a passage put that entire passage in the exterior instead. At most two such passages are removed from the list. The remaining passages satisfy the conditions of Lemma~\ref{l:passage}.
+
+For each of these passages choose a gap and remove its two rail bonds temporarily. Before allowing the at most two probe exceptions, each resulting component consists of a room with attached corridor segments, a junction with its attached ends, or a single corridor end segment at the free boundary. Indeed each corridor piece contains just one opening or just one end, with no piece joining two openings or an opening to an end. Each component has coordinate diameter at most $CP$. Putting back the gaps in at most two exceptional passages merges at most three such components at a time, so the bound still holds with a numerical constant. Contract components and use one quotient edge per removed gap, as the two vertices on each side of that gap are joined by a rung. Any path of $m$ edges in the quotient can span coordinate distance at most $C(m+1)P$ in the square. Thus the two probe components are at distance at least $c_\eta h$ for the indicated pairs.
+
+In every nonzero parity sector in the passage expansion, the odd passages form a set of quotient edges with odd-degree boundary exactly the two probe components. To see this, flip spins on each component in turn. This reverses precisely the incident nonloop gap pairs, of which each acts by its record involution. The product changes sign exactly at a component containing one probe. Hence at least $c_\eta h$ passages enter oddly. Applying the tensor product estimate as in Lemma~\ref{l:charge} proves the correlation bound. Substituting $p=Lh^3/s^2$, and choosing $L$ sufficiently large, gives the pair bound. The fraction of pairs of sup distance below $\eta s$ is at most $C(\eta+1/s)^2$, giving the averaged assertion.
+\end{proof}
+
+For example, take $h=\lceil\log\log s\rceil$ for large $s$. Only $O(s\log\log s)$ deletions are needed, every fixed-radius neighborhood of a uniform point is intact with probability tending to one, and the additive distortion divided by $s$ tends to zero. Yet the level bound for macroscopic pairs is $O_{\eta,q}((\log\log s)^3/s^2)$. In the intact lattice paths can leave a passage at any row, and its record would require additional terminals all along its sides.
+
+
+\section{Restoring the deleted edges with small variances}
+
+The following estimate is useful for distinguishing a change of graph from a continuous change of disorder. It allows different scales on all the restored edges.
+
+\begin{proposition}\label{p:weak}
+Let $G$ be any connected finite graph with independent standard Gaussian bonds. Add edges $a\in A$ with independent couplings $\lambda_a Z_a$, where the $Z_a$ are independent standard normals, independent of the original disorder. Let $l_a$ be the distance in $G$ between the ends of $a$. Couple the old and new systems using the same original bonds. If $d=d_G(x,y)$, then
+\begin{equation}\label{eq:restore}
+ \PP(f_{xy}^{\,\rm new}\ne f_{xy}^{\,\rm old})
+ \le C d\left(\sqrt{\sum_{a\in A}\lambda_a^2}
+                     +\sum_{a\in A}l_a\lambda_a^2\right).
+\end{equation}
+The absolute change in the correlation at any $p$ is bounded by four times the right hand side.
+\end{proposition}
+
+\begin{proof}
+Fix an original edge $e$ on a shortest probe path. In each of the two sectors prescribing its spin product, remove its score and write $M^\lambda_\pm$ for the best remaining scores. The threshold
+$\Theta^\lambda=(M^\lambda_- - M^\lambda_+)/2$
+is independent of $J_e$. The product on $e$ can change only if $J_e$ lies between $\Theta^0$ and $\Theta^\lambda$. It suffices to bound $\E|\Theta^\lambda-\Theta^0|$ uniformly in $e$, by the bounded Gaussian density and a union bound on the path.
+
+Condition on the original couplings off $e$. The centered fluctuation of $\Theta^\lambda$ in the added Gaussians has mean absolute value at most $\|\lambda\|_2$ by Gaussian Poincar\'e, since the absolute partial derivatives are at most $|\lambda_a|$. Also $\E_Z M^\lambda_\pm-M^0_\pm\ge0$ by convexity. We bound the expectation of each of these two biases by adding bonds successively.
+
+Just before adding $a$, let $D$ be half the difference of the best scores with its two possible products, within the fixed $e$ sector. If only one product is possible, the mean gain is zero. Otherwise
+\[
+            \PP(|D|\le t)\le C l_a t .
+\]
+Indeed take a fixed original path of length $l_a$ joining the ends of $a$. The two constrained optima differ on at least one path edge $b\ne e$. Conditional on all but $J_b$, either optimal score is the maximum of at most two lines of slopes $\pm1$. Where their slopes differ, $D$ has absolute slope one on at most a bounded number of intervals. Thus the probability of $|D|\le t$ and disagreement at $b$ is at most $Ct$. Summing over $b$ proves the estimate. This also covers the case where one of the lines is unavailable because of a constraint.
+
+The increase in optimum is $|D+\lambda_a Z_a|-|D|$. Subtract the centered term $\operatorname{sgn}(D)\lambda_a Z_a$, leaving at most $2|\lambda_a Z_a|\one_{\{|D|\le|\lambda_a Z_a|\}}$. Independence and the preceding estimate bound its expectation by $Cl_a\lambda_a^2$. Summing proves the required bias estimate, hence \eqref{eq:restore}. The two-copy comparison follows by applying the single-copy estimate to both marginals.
+\end{proof}
+
+In Theorem~\ref{t:both} every $l_a\le C s/h$ by the distance estimate, $d\le Cs$ and $|A|\le Csh$. For a common restored standard deviation $\lambda$, the error in the entire correlation curve is at most
+\[
+              C\big(s^{3/2}\sqrt h\,|\lambda|+s^3\lambda^2\big).
+\]
+Thus the same fixed-level upper bounds hold on a full square with these bonds restored if $\lambda=o(s^{-3/2}h^{-1/2})$, by applying the deleted-edge estimate at level $q/2$. This is a sufficient condition only. In particular it gives no bound at $\lambda=1$.
+
+
+\begin{thebibliography}{1}
+\bibitem{two} EA project research notes. \emph{A quadratic noise bound across two-edge cuts}. December 2026. Included in this collection.
+\end{thebibliography}
+\end{document}

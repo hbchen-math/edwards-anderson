@@ -1,0 +1,262 @@
+\documentclass[11pt]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,booktabs,microtype}
+\usepackage[a4paper,margin=1.08in]{geometry}
+\usepackage[colorlinks=true,allcolors=blue]{hyperref}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{proposition}[theorem]{Proposition}
+\newcommand{\E}{\mathbb E}
+\newcommand{\PP}{\mathbb P}
+\newcommand{\R}{\mathbb R}
+\newcommand{\Var}{\operatorname{Var}}
+\newcommand{\tr}{\operatorname{tr}}
+\newcommand{\op}{\mathrm{op}}
+\newcommand{\HS}{\mathrm{HS}}
+\newcommand{\one}{\mathbf 1}
+\newcommand{\av}[1]{\langle #1\rangle}
+\newcommand{\dd}{\,\mathrm d}
+\numberwithin{equation}{section}
+\setlength{\emergencystretch}{1em}
+\newcommand{\Cov}{\operatorname{Cov}}
+\title{Matching rays across a spin-glass interface\\
+\large Gaussian reversals and finite-square transfer-matrix tests}
+\author{EA project research notes}
+\date{December 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+A straight reflection can fail because a competitor wins before the chosen spin configurations tie. We match points on the two sides by subtracting separate entry thresholds. The resulting map is an involution with absolute Jacobian one. A second construction maximizes transported Gaussian mass on each pair of rays. We give a finite enumeration algorithm for the first map, compare it with normal and oblique reflections, and measure the response to Gaussian noise directly. The experiments concern finite squares. The asymptotic lower bound for transported mass remains open.
+\end{abstract}
+
+\section{Reversals on a finite graph}
+Fix distinct probes on a finite connected graph with independent standard Gaussian edge couplings. Maximize $\sum_e J_e \sigma_{e^-}\sigma_{e^+}$, and gauge the winning bond word to all plus. The resulting $X$ has Gaussian law conditioned to the cone
+\[
+ K=\{X:X(F)\ge0\text{ for every cut }F\},\qquad X(F)=\sum_{e\in F} X_e .
+\]
+Indeed, the winning chambers tile the space up to null boundaries and are carried onto one another by sign changes on cuts. Write $G_D$ for negation on a cut $D$. When $D$ separates the probes, a move from $X\in K$ to $G_D X'$ for $X'\in K$ reverses their ground-state product, off ties. The cost in disorder space is $\|X-G_D X'\|$.
+
+Choose such a $D$ and a nonempty $B\subseteq D$ independently of $X$. Set $b=|B|$, $h=\one_B/b$, $g=X(D)$ and $Y=X-gh$. Thus $Y(D)=0$. The two rays we compare are
+\[
+ Y+sh,\qquad G_DY+th,\qquad s,t\ge0 .
+\]
+Each ray intersects $K$ in a closed tail, possibly empty, since all cut inequalities have nonnegative slopes. Denote the two entry thresholds by $\alpha,\gamma$, using $+\infty$ for an empty intersection. With $k_F=|F\cap B|$ these are
+\begin{equation}\label{e:alpha}
+ \alpha=\sup_F \frac{(-bY(F))_+}{k_F},\qquad
+ \gamma=\sup_F \frac{(-bY(F))_+}{b-k_F}.
+\end{equation}
+Here $0/0=0$ and $x/0=+\infty$ for $x>0$. Test cut $F$ for the first formula and $F\triangle D$ for the second, using $Y(D)=0$. Only cuts with $X(F)<g k_F/b\le g$ can increase either threshold.
+
+\begin{theorem}[Translation on two rays]\label{t:move}
+If $\gamma<\infty$, put
+\begin{equation}\label{e:T}
+ g'=g-\alpha+\gamma,\qquad
+ T X=G_DY+g'h=G_D\big(X-(g+g')h\big).
+\end{equation}
+This gives an involution on the domain of finite thresholds in $K$, preserving Lebesgue measure. Its displacement in the original disorder is $(g+g')/\sqrt b$. A reversible move under the conditioned Gaussian has weight
+\begin{equation}\label{e:q}
+ q(X)=\min\left\{1,\exp\left(\frac{g+g'}{b}
+                         \left(X(B)-\frac{g+g'}{2}\right)\right)\right\}.
+\end{equation}
+Restrictions $g,g'\le G$ and $(g+g')/\sqrt b\le a$ may be imposed simultaneously.
+\end{theorem}
+\begin{proof}
+The map exchanges transverse data $Y$ and $G_DY$ and preserves excess height $g-\alpha=g'-\gamma$. In particular the target is feasible. Relative to surface measure on $Y(D)=0$ and Lebesgue measure on $g$, the volume element has constant factor $|D|^{-1/2}$, the absolute normal component of $h$. The transverse map is orthogonal on this hyperplane. The translation in height preserves length even when the translation varies with $Y$, by Fubini. This proves volume preservation. The squared norm change is $-2(g+g')X(B)/b+(g+g')^2/b$. Taking the smaller of the two Gaussian densities proves detailed balance. Both cutoffs are symmetric.
+\end{proof}
+
+For $Y\in K$ the two thresholds are zero. The rule then reduces to the oblique reflection $G_D(X-2gh)$. Taking $B=D$ in this special case gives normal reflection with unit weight. The translation also works when the midpoint $Y$ is outside the cone. An improvement of total initial edge mass at fixed priors need not imply improvement after normalizing the edges.
+
+\subsection{Exact maximum on a transverse fiber}
+Fix $Y$, restrict both rays to $[0,G]$ in their respective coordinates, and let $\lambda_+,\lambda_-$ have densities
+\[
+ \one_{\{\alpha\le s\le G\}}e^{-\|Y+sh\|^2/2},
+ \qquad
+ \one_{\{\gamma\le t\le G\}}e^{-\|G_DY+th\|^2/2}.
+\]
+The common Gaussian and volume constants are suppressed. For $u\ge0$ let $F_\pm(u)=\lambda_\pm([0,u])$.
+\begin{proposition}\label{p:max}
+For $A=a\sqrt b$, the greatest mass of a joint measure with marginals dominated by $\lambda_+,\lambda_-$ and support on $s+t\le A$ is
+\begin{equation}\label{e:max}
+ m(Y)=\min_{0\le u\le A}\big(F_+(u)+F_-(A-u)\big).
+\end{equation}
+An optimizer restricts both height measures to their lowest $m(Y)$ units of mass and pairs these in reverse quantile order. Thus the initial marginal on each ray has density zero or one relative to its full measure.
+\end{proposition}
+\begin{proof}
+Every allowed pair satisfies $s\le u$ or $t\le A-u$, proving the upper bound. Write $Q_\pm$ for the generalized inverses. For $0<v<m(Y)$ put $s=Q_+(v)$ and $t=Q_-(m(Y)-v)$. Then $s\le A$ and $F_+(s)=v$ by continuity. Hence $F_-(A-s)\ge m(Y)-v$, so $t\le A-s$. Push forward Lebesgue measure on $(0,m(Y))$ by this pairing. Symmetry under $Y\mapsto G_DY$ and $v\mapsto m(Y)-v$ gives a symmetric measure on integrating in $Y$. Measurability follows by taking infima and inverse tests over dense countable sets, using continuity.
+\end{proof}
+
+\begin{corollary}\label{c:end}
+The fiber value vanishes for $A\le\alpha+\gamma$. Otherwise
+\begin{equation}\label{e:end}
+ m(Y)=\min\{F_+(A-\gamma),F_-(A-\alpha)\}.
+\end{equation}
+\end{corollary}
+\begin{proof}
+For finite thresholds with $A>\alpha+\gamma$, on the common active interval the log ratio of the densities at $u$ and $A-u$ is
+\[
+ \frac{A}{b}\big(A/2-Y(B)-u\big).
+\]
+The derivative of the minimized expression therefore changes sign there only from positive to negative. We can ignore the upper caps in locating a smaller minimum. Indeed if $u>G$ then the first term alone dominates $F_+(A-\gamma)$, and similarly if $A-u>G$. For $u<\alpha$ or $A-u<\gamma$, the monotonicity of the other term bounds the sum below by one of the two stated candidates. Hence the minimum is attained at $u=\alpha$ or $u=A-\gamma$. The zero case follows immediately.
+\end{proof}
+Thus the new test only needs two one-dimensional truncated normal integrals and one inverse evaluation for the selected move. It dominates the translated mass on every fiber since that mass is admissible. The comparison does not imply monotonicity of the first harmonic iterate.
+\section{Finite computation}
+
+We draw ordered distinct probes uniformly in a square of side $w$ inside a free $R\times R$ square. We use either the whole square or a centered window, rounding its lower coordinate down when necessary. The radius is $a=c/\sqrt w$. A cutoff $G$ on both heights permits enumeration. No bound on the fraction missed by this cutoff is assumed.
+
+\subsection{Listing low-cost cuts}
+Every cut is an edge-disjoint union of inclusion-minimal nonempty cuts. Remove a minimal subcut by symmetric difference and continue. On the plane square grid these minimal cuts are exactly the simple cycles of the dual, including possible two-edge cycles through the exterior vertex. A cut meets any primal face boundary evenly and so is an even dual subgraph. Conversely an even dual subgraph meets every face boundary evenly, hence every primal cycle evenly by summing faces inside. The parity of intersection with a path from a root gives a well-defined vertex marking whose boundary is the original edge set. The minimal even subgraphs are cycles.
+
+Compute the maximal continuation score from every spin frontier by a backward transfer matrix. Processing sites row by row, only the last $R$ spins are needed. A new spin $t$ contributes $t(J_{\rm left}\sigma_{\rm left}+J_{\rm up}\sigma_{\rm up})$, with missing terms zero. At a fixed frontier take the larger of the two continuation scores with this contribution added. Pin one root for the ground state, then gauge and rerun. Prune a prefix if its score plus its maximal continuation is less than the ground score minus $2G$. Thus all cuts of cost at most $G$ are retained. To enumerate only minimal cuts one may prune partial dual degrees larger than two, and after closing a cycle retain it only if no other component remains and all its edges are consistent with the assigned prefix. Future edges are then forced absent. Sorting the full low-cost list and deleting cuts containing smaller ones gives an independent check.
+
+Candidate $D$ range over separating minimal cuts of cost at most $G$. This choice is symmetric since minimality is a graph property and we cap both heights. The computation of $\alpha$ only requires this low-cost list of minimal cuts, including the nonseparating ones, by additivity of $Y(F)$ and $k_F$. Testing $Y\in K$ uses the same list when $g\le G$. Computing $\gamma$ can require unions. For $0\le t\le G$ a violation occurs exactly when
+\[
+ \sum_i\big((g+t)k_{F_i}-b X(F_i)\big)>bt
+\]
+for some disjoint family of minimal cuts. Drop nonpositive summands. The remaining union still violates, so its cost is strictly below $g$ because its total number of hits is at most $b$. Thus it suffices to scan disjoint families of total cost below $g$ with $(g+G)k_{F_i}> b X(F_i)$ for each member. This recovers $\gamma$ up to $G$ or detects $\gamma>G$, which gives zero admissible mass. This argument also treats a union with all $b$ hits.
+
+\subsection{Sampling the initial edge measures}
+On a separating dual cycle of length $k$ use prior weight one on $B=D$. In the enlarged families give weight $1/k$ to each singleton and to each cyclic arc of each distinct length in
+\[
+ \{\lceil k/4\rceil,\lceil k/2\rceil,\lceil 3k/4\rceil,k-1\}
+ \cap [2,k-1].
+\]
+Also give weight $1/2$ to each nonempty parity class of a fixed cyclic traversal and to each nonempty class of horizontal or vertical edges. Repeated subsets from different rules keep their multiplicities. The traversal depends on the graph and the cut only.
+
+We use four families. The normal family uses $B=D$ and requires $\alpha=\gamma=0$. The oblique family tests this same condition with all the subsets. The translation uses Theorem~\ref{t:move}, and the quantile family uses Proposition~\ref{p:max}. Write $Q_i(X)$ for the prior times the applicable reversible weight, zero when the move is unavailable, and write $T_i$ for that move. Put $M(X)=\sum_i Q_i(X)$. Our principal statistic is
+\[
+ H=\E\sum_{i:Q_i(X)>0}\frac{2Q_i(X)}{M(X)+M(T_iX)}.
+\]
+It is a lower bound for the quadratic covering value on these allowed edges, by \cite{harmonic}. For normal moves we calculate the summand at every available edge. For larger families, at $M>0$ draw one move with probabilities $Q_i/M$ using independent exponential clocks and compute $M'=M(T_iX)$. Report $4MM'/(M+M')^2$, or zero at $M=0$. Detailed balance gives equal expectations for both estimators on the same edge measure. The latter estimate lies in $[0,1]$. If the lower limit of $H$ were at least $1/2$ for every fixed $c>0$ on a sequence of growing windows, then $w p_{1/2}\to0$ there. The converse need not hold for a restricted family.
+
+Separately we pin the probes to have product $+1$ or $-1$ and find both sector winners. In the winning gauge let $D$ be their difference and $g$ half the score gap. On moving by $-t g\one_D/|D|$ with $t\ge0$, the opposite winner remains optimal in its sector since its gain is maximal. At $t=2$ we record whether the old winner remains optimal in its own sector. On this event the reflection is reversible with the same sector words and reverses the pair. At $t=1$ the test is whether the midpoint belongs to $K$. These tests do not use the cap $G$.
+
+\subsection{Measuring the original response}
+A different experiment draws independent standard Gaussian vectors $J,Z$ and recovers full spin words at $J$ and at $J_p=(1-p)J+\sqrt{p(2-p)}Z$ for $p=2^j/R$, $-6\le j\le1$. With $n=w^2$ sites, a single observation is
+\[
+ U_p=\frac{\big(\sum_{x\in W}\sigma_x(J)\sigma_x(J_p)\big)^2-n}{n(n-1)}.
+\]
+Averaging over ordered distinct probes gives this expression exactly. Thus $C(p)=\E U_p$ and $U_p\in[-1/(n-1),1]$. The common noise, windows and probe pairs within a trial are counted as one observation. For $N$ independent trials at each fixed side, Hoeffding's inequality and a union bound over at most 128 choices of side, window and noise give simultaneous $95\%$ half-widths
+\[
+ \frac{n}{n-1}\sqrt{\frac{\log(256/0.05)}{2N}} .
+\]
+Monotonicity of $C$ follows from its Hermite expansion. Use only levels whose entire bands are above or below $1/2$ to bracket $wp_{1/2}$. Logarithmic interpolation between adjacent point estimates is descriptive. We give no uncertainty guarantee for the interpolation.
+
+The bounds quantify sampling fluctuation under ideal independent sampling. The programs use floating-point arithmetic, a pseudorandom generator and tolerances in score and tie comparisons. Consequently the tables are numerical evidence. For small squares we check against all spin words, and for sides through 16 we compare the two enumeration methods on common seeds. In addition the programs check reversal at the selected edges.
+
+% begin tables
+\section{Finite squares}
+
+\subsection{Two sector optima}
+Gap is the median half-gap $g$. Scale is the median of $2g\sqrt{w/|D|}$. Flip records a change of the winning probe sign, Midpoint the test at $t=1$, and Both the retention of both sector words at $t=2$. Short intersects Both with $2g\sqrt{w/|D|}\le1/2$.
+\begin{center}\small
+\begin{tabular}{rrrrrrrrr}\toprule
+$R$ & $w$ & Trials & Gap & Scale & Flip & Midpoint & Both & Short\\\midrule
+4 & 4 & 100,000 & 0.484 & 0.949 & 0.927 & 0.661 & 0.445 & 0.219\\
+6 & 3 & 50,000 & 0.602 & 0.756 & 0.870 & 0.496 & 0.295 & 0.203\\
+6 & 6 & 100,000 & 0.407 & 0.788 & 0.912 & 0.629 & 0.412 & 0.236\\
+8 & 4 & 50,000 & 0.536 & 0.664 & 0.855 & 0.489 & 0.291 & 0.206\\
+8 & 8 & 100,000 & 0.357 & 0.686 & 0.904 & 0.611 & 0.398 & 0.248\\
+10 & 5 & 50,000 & 0.485 & 0.603 & 0.847 & 0.483 & 0.291 & 0.210\\
+10 & 10 & 100,000 & 0.326 & 0.620 & 0.901 & 0.603 & 0.394 & 0.258\\
+12 & 6 & 50,000 & 0.446 & 0.551 & 0.842 & 0.485 & 0.294 & 0.216\\
+12 & 12 & 60,000 & 0.302 & 0.571 & 0.900 & 0.593 & 0.389 & 0.263\\
+14 & 7 & 30,000 & 0.415 & 0.511 & 0.845 & 0.486 & 0.297 & 0.221\\
+14 & 14 & 35,000 & 0.284 & 0.533 & 0.896 & 0.594 & 0.388 & 0.270\\
+16 & 8 & 22,000 & 0.392 & 0.488 & 0.846 & 0.494 & 0.302 & 0.221\\
+16 & 16 & 28,000 & 0.267 & 0.500 & 0.895 & 0.585 & 0.385 & 0.273\\
+18 & 18 & 6,000 & 0.261 & 0.483 & 0.901 & 0.579 & 0.374 & 0.271\\
+\bottomrule\end{tabular}\end{center}
+
+\subsection{The first harmonic mass}
+We use $G=0.8$. Shift uses excess height, Quantile uses the optimal mass in \eqref{e:end}. Each row gives the smallest trial count and largest estimated standard error among the four estimates. We require at least 500 completed samples for each column and include only even ambient sides. Some runs use a time budget with completed batches. These standard errors are descriptive. The data archive reports all completed settings separately.
+\begin{center}\small
+\begin{tabular}{rrrrrrrrr}\toprule
+$R$ & $w$ & $c$ & Normal & Oblique & Shift & Quantile & $N_{\min}$ & SE$_{\max}$\\\midrule
+4 & 4 & 0.25 & 0.137 & 0.131 & 0.140 & 0.226 & 1,500 & 0.010\\
+4 & 4 & 0.5 & 0.246 & 0.240 & 0.255 & 0.392 & 1,500 & 0.011\\
+4 & 4 & 1.0 & 0.394 & 0.399 & 0.454 & 0.556 & 1,500 & 0.011\\
+6 & 3 & 0.25 & 0.148 & 0.153 & 0.166 & 0.250 & 6,000 & 0.005\\
+6 & 3 & 0.5 & 0.243 & 0.259 & 0.291 & 0.395 & 6,000 & 0.005\\
+6 & 3 & 1.0 & 0.349 & 0.385 & 0.447 & 0.452 & 6,000 & 0.005\\
+6 & 6 & 0.25 & 0.158 & 0.163 & 0.179 & 0.268 & 6,000 & 0.005\\
+6 & 6 & 0.5 & 0.274 & 0.281 & 0.315 & 0.444 & 6,000 & 0.006\\
+6 & 6 & 1.0 & 0.417 & 0.440 & 0.501 & 0.599 & 6,000 & 0.005\\
+8 & 4 & 0.25 & 0.169 & 0.165 & 0.182 & 0.279 & 6,000 & 0.005\\
+8 & 4 & 0.5 & 0.265 & 0.272 & 0.322 & 0.422 & 6,000 & 0.005\\
+8 & 4 & 1.0 & 0.362 & 0.393 & 0.466 & 0.479 & 6,000 & 0.005\\
+8 & 8 & 0.25 & 0.182 & 0.177 & 0.197 & 0.298 & 6,000 & 0.005\\
+8 & 8 & 0.5 & 0.301 & 0.302 & 0.340 & 0.478 & 6,000 & 0.005\\
+8 & 8 & 1.0 & 0.442 & 0.457 & 0.533 & 0.619 & 6,000 & 0.005\\
+10 & 5 & 0.25 & 0.174 & 0.184 & 0.196 & 0.301 & 4,000 & 0.006\\
+10 & 5 & 0.5 & 0.269 & 0.291 & 0.345 & 0.451 & 4,000 & 0.006\\
+10 & 5 & 1.0 & 0.365 & 0.405 & 0.481 & 0.504 & 4,000 & 0.006\\
+10 & 10 & 0.25 & 0.192 & 0.202 & 0.210 & 0.327 & 4,000 & 0.007\\
+10 & 10 & 0.5 & 0.315 & 0.328 & 0.365 & 0.507 & 4,000 & 0.007\\
+10 & 10 & 1.0 & 0.450 & 0.480 & 0.561 & 0.639 & 4,000 & 0.006\\
+12 & 6 & 0.25 & 0.189 & 0.193 & 0.217 & 0.326 & 1,500 & 0.011\\
+12 & 6 & 0.5 & 0.286 & 0.302 & 0.369 & 0.463 & 1,500 & 0.011\\
+12 & 6 & 1.0 & 0.375 & 0.419 & 0.490 & 0.521 & 1,500 & 0.010\\
+12 & 12 & 0.25 & 0.205 & 0.211 & 0.228 & 0.325 & 1,500 & 0.011\\
+12 & 12 & 0.5 & 0.328 & 0.342 & 0.396 & 0.519 & 1,500 & 0.011\\
+12 & 12 & 1.0 & 0.459 & 0.495 & 0.579 & 0.642 & 1,500 & 0.009\\
+14 & 7 & 0.25 & 0.199 & 0.203 & 0.245 & 0.356 & 700 & 0.016\\
+14 & 7 & 0.5 & 0.295 & 0.311 & 0.379 & 0.472 & 700 & 0.015\\
+14 & 7 & 1.0 & 0.381 & 0.427 & 0.495 & 0.528 & 700 & 0.015\\
+14 & 14 & 0.25 & 0.214 & 0.220 & 0.240 & 0.327 & 700 & 0.016\\
+14 & 14 & 0.5 & 0.337 & 0.348 & 0.422 & 0.526 & 700 & 0.015\\
+14 & 14 & 1.0 & 0.469 & 0.500 & 0.584 & 0.646 & 700 & 0.014\\
+\bottomrule\end{tabular}\end{center}
+
+\subsection{Can reweighting the ordinary reflections suffice?}
+
+For a full square take $c=3/4$. Define $V_{\rm mid}$ by the quadratic covering problem in \cite{harmonic} restricted to all separating normal reflections whose midpoint belongs to $K$. There is no height cap on this family. Write $U$ for the indicator of at least one such move of cost at most $c/\sqrt R$. The covering function $U$ is feasible since each used edge is reversible, so
+\[
+ V_{\rm mid}\le\E U .
+\]
+It suffices to enumerate minimal cuts. Indeed a nonminimal cut decomposes into nonempty disjoint cuts. If its midpoint belongs to $K$, the sum on each component vanishes there, an extra linear constraint on the original continuous input. A minimal cut is a simple cycle of the planar dual, allowing two-edge cycles. It has at most $(R-1)^2+1$ edges, including the possibility of visiting the exterior vertex. Thus a complete search needs only half-gaps
+\[
+ g\le \frac38\sqrt{((R-1)^2+1)/R}.
+\]
+
+On the same independent disorders and probe pairs we estimate the first harmonic mass of the quantile family at $G=0.8$, including its oblique choices. This is a lower bound for the covering value on that family. Each observation in each column lies in $[0,1]$. The two one-sided confidence bounds use $\sqrt{\log(8/0.05)/(2N)}$ and outward rounding. They have a joint sampling guarantee of at least $95\%$ over four prespecified sizes $6,8,10,12$ in this experiment. We report only completed batches. A row with Upper below $1/2$ and Lower above $1/2$ separates the two tests even after optimizing the midpoint weights. This describes one finite radius. The last columns do not bound the original response at that radius.
+
+\begin{center}\small
+\begin{tabular}{rrrrrr}\toprule
+$R$ & Trials & Normal support & Upper & Quantile & Lower\\\midrule
+6 & 12,000 & 0.386 & 0.401 & 0.546 & 0.531\\
+8 & 12,000 & 0.406 & 0.421 & 0.571 & 0.556\\
+10 & 8,000 & 0.439 & 0.457 & 0.600 & 0.582\\
+12 & 4,500 & 0.453 & 0.477 & 0.619 & 0.595\\
+\bottomrule\end{tabular}\end{center}
+
+\subsection{Direct Gaussian perturbation}
+The three central columns estimate $C(p)$ at the displayed values of $wp$. The last columns give the interpolated value and a simultaneous bracket for $wp_{1/2}$. We use completed, fixed-size runs only.
+\begin{center}\small
+\begin{tabular}{rrrrrrrc}\toprule
+$R$ & $w$ & Trials & $1/32$ & $1/16$ & $1/8$ & Interp. & Joint bracket\\\midrule
+4 & 4 & 25,000 & 0.779 & 0.702 & 0.602 & 0.227 & $[0.125, 0.25]$\\
+4 & 2 & 25,000 & 0.788 & 0.711 & 0.617 & 0.246 & $[0.125, 0.5]$\\
+6 & 6 & 20,000 & 0.737 & 0.651 & 0.543 & 0.161 & $[0.125, 0.25]$\\
+6 & 3 & 20,000 & 0.747 & 0.662 & 0.562 & 0.180 & $[0.125, 0.25]$\\
+8 & 8 & 14,000 & 0.704 & 0.615 & 0.507 & 0.130 & $[0.0625, 0.25]$\\
+8 & 4 & 14,000 & 0.718 & 0.632 & 0.527 & 0.147 & $[0.125, 0.25]$\\
+10 & 10 & 10,000 & 0.683 & 0.586 & 0.470 & 0.104 & $[0.0625, 0.125]$\\
+10 & 5 & 10,000 & 0.694 & 0.599 & 0.494 & 0.121 & $[0.0625, 0.25]$\\
+12 & 12 & 6,000 & 0.658 & 0.561 & 0.442 & 0.089 & $[0.0625, 0.125]$\\
+12 & 6 & 6,000 & 0.671 & 0.573 & 0.461 & 0.098 & $[0.0625, 0.125]$\\
+14 & 14 & 4,000 & 0.641 & 0.531 & 0.417 & 0.075 & $[0.03125, 0.125]$\\
+14 & 7 & 4,000 & 0.649 & 0.560 & 0.454 & 0.092 & $[0.0625, 0.125]$\\
+16 & 16 & 2,000 & 0.620 & 0.519 & 0.406 & 0.070 & $[0.03125, 0.125]$\\
+16 & 8 & 2,000 & 0.639 & 0.550 & 0.433 & 0.084 & $[0.0625, 0.125]$\\
+18 & 18 & 650 & 0.588 & 0.468 & 0.373 & 0.052 & $[0.03125, 0.125]$\\
+18 & 9 & 650 & 0.607 & 0.520 & 0.415 & 0.071 & $[0.03125, 0.125]$\\
+\bottomrule\end{tabular}\end{center}
+
+\paragraph{Interpretation.}
+The unrestricted sign flip and the retention of both sector optimizers have very different probabilities. Reversibility is a real restriction in the two-sector test. Full squares and their interior windows also differ. In particular the ambient side must be recorded in addition to the probe scale. The decreasing interpolated values in the small squares motivate the displacement scale, but the double limit in the transport criterion is not tested by taking a few values of $c$ on bounded squares. No limiting exponent is fitted.
+
+\begin{thebibliography}{9}
+\bibitem{harmonic} EA project. \texttt{EA\_harmonic.tex}, Section~3 and the criterion of Section~2.
+\end{thebibliography}
+\end{document}

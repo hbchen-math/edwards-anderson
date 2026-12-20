@@ -1,0 +1,697 @@
+\documentclass[11pt]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,booktabs,microtype}
+\usepackage[a4paper,margin=1.08in]{geometry}
+\usepackage[colorlinks=true,allcolors=blue]{hyperref}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{proposition}[theorem]{Proposition}
+\newcommand{\E}{\mathbb E}
+\newcommand{\PP}{\mathbb P}
+\newcommand{\R}{\mathbb R}
+\newcommand{\Var}{\operatorname{Var}}
+\newcommand{\tr}{\operatorname{tr}}
+\newcommand{\op}{\mathrm{op}}
+\newcommand{\HS}{\mathrm{HS}}
+\newcommand{\one}{\mathbf 1}
+\newcommand{\av}[1]{\langle #1\rangle}
+\newcommand{\dd}{\,\mathrm d}
+\numberwithin{equation}{section}
+\setlength{\emergencystretch}{1em}
+\newcommand{\Cov}{\operatorname{Cov}}
+\newcommand{\D}{\mathcal D}
+\newcommand{\cA}{\mathcal A}
+\newcommand{\sgn}{\operatorname{sgn}}
+\title{A stability test on the free Gaussian square\\from interactions between two bonds}
+\author{EA project research draft}
+\date{17 December 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+Fix two couplings and average the optimal score times their product
+over just those couplings. The absolute value of this conditional
+Hermite coefficient gives the intensity of optimal cuts containing both
+bonds. Its sign gives the orientation of the pair at a switch. We use
+the squared coefficients, before and after independent Gaussian noise
+on the remaining bonds, to control the site overlap threshold in the
+full free square. The sum of their noise integrals over all ordered
+pairs is bounded by the number of bonds. A long cut contributes to
+every smaller annulus, so a threshold close to the inverse cube
+of the side requires poor prediction of orientation on most of
+these annuli. The prediction bound also applies when every magnitude is known
+and signs are queried in an adaptive order. A separate estimate
+uses the mean number of bonds with identical optimal competitors.
+For a selected site pair, a constant positive prediction advantage
+after erasing a fraction $1/r$ of the signs would imply a lower
+bound of order $r^{-9/4}$ on the half-overlap threshold.
+We have not proved the prediction hypothesis for the Gaussian
+square.
+\end{abstract}
+
+\section{Two measurements involving only bond observables}
+
+In the free nearest-neighbor square $V=\{1,\ldots,r\}^2$ with $r\ge2$,
+write $m=2r(r-1)$ for the size of the bond set $E$. Let
+\[
+ F(J)=\max_{\sigma\in\{-1,1\}^V}
+           \sum_{e=xy\in E} J_e\sigma_x\sigma_y,
+ \qquad u_e(J)=\sigma_x(J)\sigma_y(J),
+\]
+where the $J_e$ are independent standard normal variables. We take
+any maximizing spin assignment. Its bond word $u$ is almost surely
+unique. Put $f_{xy}=\sigma_x\sigma_y$ also for nonneighbors, and set
+\[
+ C(p)=\frac{1}{|V|(|V|-1)}\sum_{x\ne y}
+      \E f_{xy}(J)f_{xy}((1-p)J+\sqrt{2p-p^2}Z),
+ \qquad C(p_a)=a,\qquad 0<a<1,
+\]
+using an independent copy $Z$. This averages over ordered pairs of
+sites. Each $f_{xy}$ with $x\ne y$ has mean zero by the vertex sign
+symmetry. Its Hermite expansion gives a convergent sum of nonnegative
+multiples of $(1-p)^j$ for its covariance, with $j\ge1$, and the
+weights sum to one. Thus $p_a$ exists and is unique.
+
+\paragraph{The interaction.}
+For distinct bonds $e,f$, write $X=J_{E\setminus\{e,f\}}$ and set
+\begin{equation}\label{eq:def}
+ h_{ef}(X)=\E[J_e J_f F(J)\mid X].
+\end{equation}
+Computing $h_{ef}$ requires four constrained optimal scores and a
+one-dimensional normal integral, given in Section~\ref{sec:identity}.
+Let $z_e$ be the midpoint of $e$ and use the distance
+$\ell(e,f)=\|z_e-z_f\|_\infty$. Throughout the note an annulus is
+the set of ordered pairs
+\[
+ \cA_s=\{(e,f):s\le\ell(e,f)<2s\},\qquad
+ s\in\D=\{1,2,4,8,\ldots\}\cap[1,r/16].
+\]
+Define
+\begin{equation}\label{eq:B}
+ B_s=\frac{1}{ms}\sum_{\cA_s}\E |h_{ef}|,\qquad
+ R_s=\frac{1}{ms^2}\sum_{\cA_s}\PP(h_{ef}\ne0).
+\end{equation}
+The normalization of $R_s$ makes it at most a universal constant
+by counting bonds. We use $B_s$ to measure the number of incidences
+per unit radial distance.
+
+\paragraph{Measurement without noise.}
+For each $e$, optimize separately with $u_e=1$ and $u_e=-1$. Denote
+by $I_e(J)$ the set of bonds on which the resulting words differ.
+This is independent of $J_e$. Equivalently $I_e$ is the bond cut of
+the best competitor reversing $u_e$ relative to the ordinary optimizer.
+Set
+\[
+ \Xi=\frac1m\sum_e\E |\{f:I_e=I_f\}|.
+\]
+Thus $\Xi\ge1$ includes the mark itself. This counts the bonds
+that select the same competitor. It can be much smaller than the
+mean size of $I_e$.
+
+\paragraph{Measurement using noise on the other bonds.}
+For $0\le\rho\le1$ let $P_\rho$ denote the operator of conditional
+expectation given a noisy copy of $X$ at correlation $\rho$.
+In particular
+$P_\rho h(x)=\E h(\rho x+\sqrt{1-\rho^2}X')$
+with $X'$ an independent standard Gaussian vector. Put
+\begin{equation}\label{eq:I}
+ I(s)=\frac{1}{m B_s^2}
+       \sum_{\cA_s}\int_0^1 \E (P_\rho h_{ef})^2\,2\rho\dd\rho.
+\end{equation}
+Here $I(s)$ is scalar, distinct from the set $I_e$. If $B_s=0$ put
+$I(s)=+\infty$. Reciprocals of zero and infinity have their usual
+extended meanings below. In a product of $B_s^2$ and an infinite
+weight for this case we take the product to be zero.
+
+\begin{theorem}\label{th:main}
+Both sums below admit uniform estimates.
+\begin{equation}\label{eq:sum}
+ \sum_{s\in\D}B_s^2 I(s)\le 1,\qquad
+ \sum_{s\in\D}\frac{B_s^2}{R_s}\le
+        \frac2\pi(\Xi-1).
+\end{equation}
+For $s\in\D$ put
+\[
+ W_s=\sum_{v\in\D:\,v\le s}
+       \left(I(v)+\frac{1}{\Xi R_v}\right),\qquad
+ L_r=1+\sum_{s\in\D}\frac{s^{3/2}}{\sqrt{1+W_s}}.
+\]
+There are absolute constants $c,C_0>0$ such that
+\begin{equation}\label{eq:main}
+ 1-C(p)\le C_0\sqrt p\,L_r,\qquad
+ p_a\ge c(1-a)^2/L_r^2.
+\end{equation}
+\end{theorem}
+
+A smaller lower bound on any of the weights can be used in $W_s$,
+including zero for a measurement that is unavailable. In particular
+one can use either measurement alone. The qualitative stability
+statement $r^3p_a\to\infty$ is recorded separately in S13 of
+\cite{record}. The finite estimates here do not use that result
+or a stationary-state hypothesis.
+
+\begin{corollary}\label{co:power}
+There are absolute constants in
+\begin{equation}\label{eq:log}
+ r^3p_a\ge c(1-a)^2
+       \max\left\{1,\frac{\log(2r)}{\Xi}\right\}.
+\end{equation}
+Suppose that for some $0<\alpha<3$, $W_s\ge c_1s^\alpha$
+for all $s\in\D$ in a sequence of squares. Then
+\begin{equation}\label{eq:poly}
+ p_a\ge c_{\alpha,c_1}(1-a)^2 r^{-3+\alpha}.
+\end{equation}
+In particular, if $R_s\le C_1s^{-\alpha}$ throughout and
+$\Xi\le C_2 r^\gamma$, then
+$p_a\ge c_{\alpha,C_1,C_2}(1-a)^2r^{-3+\alpha-\gamma}$.
+\end{corollary}
+\begin{proof}
+For \eqref{eq:log} the counting bound gives
+$W_s\ge c\log(2s)/\Xi$. Split the sum at $\sqrt r$ and sum the
+geometric series on each side to get
+$L_r\le C r^{3/2}/\sqrt{1+\log(2r)/\Xi}$.
+For \eqref{eq:poly} the summands are at most a constant times
+$s^{(3-\alpha)/2}$. In the last case the same calculation incurs
+the extra factor $r^{\gamma/2}$ in $L_r$.
+\end{proof}
+
+\section{The conditional interaction and the same competitor}\label{sec:identity}
+
+Let $\phi$ denote the standard normal density. Choose $e$ uniformly
+and independently, and compare the optimizer at $J$ and at the input
+obtained by reversing $J_e$. Write $D$ for the changed bonds, possibly
+empty. For the unnormalized expectation in this experiment use
+\[
+ \int g\dd\nu=\E[|J_e|\one_{\{D\ne\varnothing\}}g].
+\]
+In particular $\nu(1)\le\sqrt{2/\pi}$. In this experiment only, the
+expectation includes the random mark unless it is fixed explicitly.
+
+\begin{lemma}\label{lem:two}
+For each fixed $e\ne f$,
+\begin{align}
+ h_{ef}(X)&=\E[|J_e|\one_{\{f\in D\}}u_e(J)u_f(J)\mid X,e],
+        \label{eq:signed}\\
+ |h_{ef}(X)|&=\E[|J_e|\one_{\{f\in D\}}\mid X,e],
+        \label{eq:abs}\\
+ h_{ef}^2(X)&\le \tfrac2\pi\,\PP(I_e=I_f\mid X).
+        \label{eq:core}
+\end{align}
+In particular
+\begin{equation}\label{eq:ann}
+ B_s=\int\frac{1}{s}\#\{f\in D:(e,f)\in\cA_s\}\dd\nu.
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+The two marked signs can take all four values because two distinct
+edges of the square form a forest. Conditional on $X$, maximize the
+off-mark score with both signs prescribed. Its four values have the
+form $d+a\epsilon+b\eta+c\epsilon\eta$ for
+$\epsilon=u_e$, $\eta=u_f$. With $A=J_e+a$ and $B=J_f+b$,
+\[
+ F=d+\max_{\epsilon,\eta}(A\epsilon+B\eta+c\epsilon\eta).
+\]
+For fixed $\epsilon$ the second sign is $\sgn(B+c\epsilon)$.
+Thus $f\in I_e$ precisely when $|B|<|c|$, up to null sets.
+On this event $u_e u_f=\sgn c$, and the switching value of
+$J_e$ equals $-a-(\sgn c)B$. Denote by $t_e$ its switching value
+more generally. Reversal succeeds exactly for $|J_e|>|t_e|$, so
+its conditional weighted mass is $2\phi(t_e)$.
+
+Gaussian integration by parts in $J_f$ gives
+$h_{ef}=\E[J_e u_f\mid X]$ since the maximum is Lipschitz.
+As a function of $J_e$, $u_f$ is constant when $|B|>|c|$ and
+is $(\sgn c)\sgn(J_e-t_e)$ otherwise. Consequently
+\begin{equation}\label{eq:quad}
+ h_{ef}=2(\sgn c)\int_{-|c|}^{|c|}
+            \phi(x-b)\phi(a+(\sgn c)x)\dd x .
+\end{equation}
+This proves \eqref{eq:signed} and \eqref{eq:abs}. For $c=0$ these
+quantities are zero. Also $I_e=I_f$ implies both $f\in I_e$ and
+$e\in I_f$. Conversely, if both incidences hold, the optimal
+competitors for $e$ and $f$ are feasible for both constrained
+maximizations. Almost sure uniqueness then identifies them.
+Thus $I_e=I_f$ precisely when $|A|,|B|<|c|$. In \eqref{eq:quad}
+apply Cauchy--Schwarz and bound the square of each density by
+$\phi(0)$ times that density. The result is
+$4\phi(0)^2\PP(|A|,|B|<|c|\mid X)$, as required.
+Summation of \eqref{eq:abs} gives \eqref{eq:ann}.
+\end{proof}
+
+Before and after a successful reversal changing $f$, the product
+in \eqref{eq:signed} is the same.
+The lack of cancellation in \eqref{eq:abs} depends on optimizing
+both signs. A generic sign rule need not satisfy it.
+
+\section{The squared interaction estimates}
+
+Write $F=\sum_\beta \widehat F(\beta)H_\beta$ in the orthonormal
+product Hermites and put $n=|\beta|$ and
+$N_1(\beta)=\#\{e:\beta_e=1\}$. The Gaussian Sobolev identity
+gives
+\begin{equation}\label{eq:dir}
+ \sum_\beta n\widehat F(\beta)^2
+      =\E\|\nabla F\|^2=m
+\end{equation}
+since the gradient is almost surely a sign word. One can obtain the
+identity directly by integrating each weak derivative against Hermites
+and applying Parseval. Projection on degree one at each of two
+specified coordinates gives $h_{ef}$ on the remaining coordinates.
+Since a term of degree $n-2$ picks up the factor $\rho^{n-2}$,
+\begin{align}
+ \frac{1}{m}\sum_{e\ne f}\int_0^1\E(P_\rho h_{ef})^2\,2\rho\dd\rho
+ &=\frac1m\sum_{\beta:\,n\ge2}
+     \frac{N_1(\beta)(N_1(\beta)-1)}{n-1}\widehat F(\beta)^2
+ \le1.\label{eq:spectral}
+\end{align}
+The inequality follows from $N_1\le n$. The annuli are disjoint,
+so this proves the first inequality in \eqref{eq:sum}.
+
+Without noise the same projection gives
+\begin{equation}\label{eq:static}
+ \Lambda:=\frac1m\sum_{e\ne f}\E h_{ef}^2
+    =\frac1m\sum_\beta N_1(\beta)(N_1(\beta)-1)
+                \widehat F(\beta)^2
+    \le \frac2\pi(\Xi-1)
+\end{equation}
+by \eqref{eq:core}. On each annulus Cauchy--Schwarz gives
+$B_s^2\le R_s m^{-1}\sum_{\cA_s}\E h_{ef}^2$.
+Summing proves the second inequality in \eqref{eq:sum}.
+In the definition of $W_s$, $\Xi$ can therefore also be replaced
+by $1+\Lambda$, with an absolute change of constants.
+
+\section{From a sequence of annuli to a site overlap}
+
+For nonempty $D$ in the reversal experiment let $k=|D|$ and
+let $b_D$ be the fraction of ordered distinct site pairs whose
+products change. Denote the diameter of its midpoints by $d_D$ in
+the distance $\ell$.
+
+\begin{lemma}\label{lem:geo}
+In the free square almost surely,
+\begin{equation}
+ k\ge 1+d_D,\qquad
+ b_D\le C_1 (1+d_D)^2/r^2,\qquad
+ B_s\ge \nu\{d_D\ge 6s\}.
+ \label{eq:geo}
+\end{equation}
+\end{lemma}
+\begin{proof}
+At the switching value of the marked coupling the two sector
+optimizers are the only maximizing words, almost surely, since
+each sector optimization off the mark is unique. Their difference
+$D$ is an inclusion-minimal nonempty cut. Indeed, if $D$ contains
+a proper nonempty cut, its complement in $D$ is also a nonempty cut.
+Their costs relative to one winner are nonnegative and sum to zero,
+giving another winner.
+
+Connect two changed bonds if they share a unit square face.
+This makes $D$ connected. Otherwise, each connected component would
+separately have even intersection with the edges of each unit face.
+Such a component is itself a cut since the unit face boundaries
+generate the cycle space of the square. Equivalently one can assign
+vertex bits by integrating the component indicator modulo two from
+a fixed site, with path independence by that evenness. The resulting
+cut would contradict minimality. Consecutive midpoints in the
+connected set are at distance at most one. This proves the first
+bound. It also gives a path from the mark to distance at least
+$d_D/2$. When $d_D\ge 6s$ the path meets each of the $s$ unit-width
+bands of distances $[s+j,s+j+1)$ for $0\le j<s$. Use \eqref{eq:ann}
+to get the last bound.
+
+The endpoints of all changed bonds fit in a coordinate rectangle
+with at most $(d_D+2)^2$ sites. If its side lengths in sites are
+both smaller than $r$, the sites outside are connected. In fact
+a full row and column avoid the rectangle and every outside site
+connects to one of these along its row or column. The relative
+spins are therefore constant outside, giving the asserted estimate
+on the fraction of pairs. If a side has $r$ sites then $d_D+2\ge r$
+and the estimate follows from $b_D\le1$.
+\end{proof}
+
+The next calculation recalls the sign-reversal representation of the
+finite angular estimate in \cite{budget}. We include the argument
+to fix its normalization.
+
+\begin{lemma}\label{lem:arc}
+For $\theta=\arccos(1-p)$,
+\begin{equation}\label{eq:arc}
+ 1-C(p)\le \sqrt{2/\pi}\,\theta m\int\frac{b_D}{\sqrt k}\dd\nu
+            \le C_2\sqrt p\int(1+d_D)^{3/2}\dd\nu .
+\end{equation}
+\end{lemma}
+\begin{proof}
+On each relatively open maximizing facet $G$ with two optimal
+words let $D_G$ be their differing bonds, $k_G=|D_G|$, and
+\[
+ w_G=k_G^{-1/2}\int_G\phi_m(x)\dd S(x)
+\]
+for standard Gaussian density $\phi_m$ and surface measure $S$.
+The normal has absolute component $1/\sqrt{k_G}$ at every changed
+bond. Projecting off any such mark gives the integral of the
+conditional threshold density $\phi(t_e)$ over its off-mark
+inputs. Thus $G$ has mass $2k_G w_G/m$ in $\nu$ by the reversal
+calculation of Lemma~\ref{lem:two}.
+
+On the arc $J\cos t+Z\sin t$, $0\le t\le\theta$, the projection
+on the unit normal has uniform phase, so the chance of a zero is
+$\theta/\pi$. At this zero the tangential coordinates have their
+usual Gaussian law in the facet hyperplane by independence. The chance
+of hitting $G$ is $(\theta/\pi)\sqrt{2\pi k_G}\,w_G$.
+Higher ties have probability zero since three distinct sign words
+are affinely independent. The loss for a pair is at most twice its
+number of separating crossings. Sum the resulting bound to obtain
+the first estimate. The second follows from Lemma~\ref{lem:geo},
+$m\le2r^2$, and $\theta\le (\pi/2)\sqrt p$.
+\end{proof}
+
+\begin{proof}[Completion of Theorem~\ref{th:main}]
+Write $q_s=\nu\{d_D\ge 6s\}$. Since $q_s\le B_v$ at each
+$v\in\D$ with $v\le s$, the two estimates \eqref{eq:sum} imply
+\[
+ q_s\le C(1+W_s)^{-1/2}.
+\]
+Here we used also $\nu(1)\le1$. If any summand in $W_s$ is
+infinite then $q_s=0$ by Lemma~\ref{lem:geo}. For $s$ strictly
+below the largest scale in $\D$, integrate $(1+d_D)^{3/2}$ over
+$6s\le d_D<12s$ at cost at most $C s^{3/2}q_s$. For the largest
+scale the same estimate holds over $d_D\ge6s$ because $r<32s$.
+Small diameters, and all squares with $r<16$, cost an absolute
+constant. Summing proves \eqref{eq:main} by Lemma~\ref{lem:arc}.
+\end{proof}
+
+\section{A test using a noisy observation and a sign guess}
+
+Each annulus with $B_s>0$ defines an experiment with probability
+measure as follows. Draw the weighted reversal, and count each
+$f\in D$ on the annulus once. Normalize by $sB_s$.
+Reveal the two marks $e,f$ and the observation
+$Y=\rho X+\sqrt{1-\rho^2}X'$ of all scores except those marks.
+The target sign is $u_eu_f$ before reversal. In particular this is a
+question about two bond products. It uses no distant site products.
+
+For a measurable prediction $g(e,f,Y)\in[-1,1]$ set
+\[
+ A_s(\rho,g)=\E_{\rm experiment}[u_eu_f\,g(e,f,Y)],\qquad
+ U_s(g)=\frac1{ms^2}\sum_{\cA_s}\E_{\rm Gauss}g(e,f,Y)^2.
+\]
+The second expectation uses an ordinary independent Gaussian input
+on the unmarked bonds, prior to any reversal or selection. A guess
+of zero can be used to abstain. For deterministic signs or abstentions,
+$U_s(g)$ is comparable to the probability of making a guess under
+the ordinary law and uniform choice on the annulus. For this comparison
+$|\cA_s|\asymp ms^2$ by counting bonds, with the lower bound already
+obtained from marks in the middle half of the square.
+
+\begin{proposition}\label{pr:test}
+One has
+\begin{equation}\label{eq:test}
+ I(s)=\int_0^1 \sup_{g:\,U_s(g)>0}
+      \frac{A_s(\rho,g)^2}{U_s(g)}\,2\rho\dd\rho .
+\end{equation}
+Write $a_s(\rho)=\sup_g A_s(\rho,g)$. This is twice the best
+success probability of a sign prediction minus one. For any
+$0\le\rho_0<1$,
+\begin{equation}\label{eq:good}
+ I(s)\ge c(1-\rho_0^2)a_s(\rho_0)^2.
+\end{equation}
+More generally, if at correlation $\rho_0$ a test has
+$A_s(\rho_0,g)\ge b$ and $U_s(g)\le v$ with $b,v>0$, then
+$I(s)\ge(1-\rho_0^2)b^2/v$.
+\end{proposition}
+\begin{proof}
+By \eqref{eq:signed} and conditioning on $Y$,
+\[
+ A_s(\rho,g)=\frac1{msB_s}\sum_{\cA_s}
+          \E_{\rm Gauss}\big[(P_\rho h_{ef})(Y)g(e,f,Y)\big].
+\]
+Thus Cauchy--Schwarz is sharp in \eqref{eq:test} by taking $g=P_\rho h_{ef}$
+since $|h_{ef}|\le\sqrt{2/\pi}$. The optimal sign guess takes its
+sign, with ties resolved arbitrarily. Its $U_s$ is bounded by an
+absolute constant. The supremum of the quotient is nondecreasing
+in $\rho$ by the nonnegative Hermite expansion of $\E(P_\rho h_{ef})^2$.
+Integrating on $[\rho_0,1]$ proves both lower bounds.
+\end{proof}
+
+For example, a constant positive advantage on every annulus at a
+fixed $\rho_0<1$ gives $p_a\ge c(1-a)^2\log(2r)/r^3$. More
+strongly, suppose the advantage is bounded below at correlations
+$\rho_s$ with $1-\rho_s^2\ge c s^{-\beta}$, using tests with
+$U_s(g)\le C s^{-\eta}$. If $0<\eta-\beta<3$, then
+\eqref{eq:poly} holds with $\alpha=\eta-\beta$. In this case one
+needs a test that selects a small set of pairs under ordinary scores
+and predicts their signs in the selected reversal experiment.
+
+There is also an unconditional implication at an actual threshold.
+It quantifies the cancellation of the signed interactions that would
+be necessary for a small value of $r^3p_a$.
+\begin{corollary}\label{co:necessary}
+Put $T=r^3p_a/(1-a)^2$. For every $s\in\D$ with
+$s\le c r T^{-1/3}$,
+\begin{equation}\label{eq:thresh}
+ B_s\ge c'/\sqrt T,\qquad W_s\le C T,\qquad
+ \sum_{v\in\D:\,v\le s}a_v(\rho_0)^2
+          \le \frac{C T}{1-\rho_0^2}\qquad (0\le\rho_0<1).
+\end{equation}
+In particular if $T=o(\log r)$, even with $\rho_0$ increasing
+to one subject to $T=o((1-\rho_0^2)\log r)$, the optimal sign
+advantage tends to zero on all but a vanishing fraction of
+dyadic annuli up to $\sqrt r$. Also $\Xi\to\infty$ in this case.
+\end{corollary}
+\begin{proof}
+At $p=p_a$ split the last integral in \eqref{eq:arc} at $6s$. This gives
+\[
+ 1/\sqrt T\le C_3\left((s/r)^{3/2}+q_s\right).
+\]
+With $c$ small the first term can be absorbed. Use $B_s\ge q_s$,
+$q_s\le C(1+W_s)^{-1/2}$, and \eqref{eq:good}.
+The final assertions follow by counting annuli and by \eqref{eq:log}.
+\end{proof}
+
+\section{An adaptive test with exact observations}
+
+The noisy measurement can be supplemented by exact signs in a
+chosen order. This version uses a martingale of a single ground-state
+bond. It does not require computing any conditional Hermite coefficients.
+
+For each target $f$ start with all magnitudes of $J$ and an independent
+random seed. Query the signs $\epsilon_e=\sgn J_e$ one by one without
+repetition until all are known. The next query may be chosen using the
+information already obtained. Different targets may use different
+orders. Just before querying $e\ne f$ a prediction
+$g_{ef}\in[-1,1]$ is issued. The query order must operate under
+the ordinary input law. In particular it cannot use advance knowledge
+of which query will count in a selected reversal.
+
+Write $D_e$ for the change under reversal of $J_e$ and set
+\[
+ A_s^*=\frac{1}{ms B_s}\sum_{\cA_s}
+     \E\big[|J_e|\one_{\{f\in D_e\}}u_e u_f g_{ef}\big],
+ \qquad
+ U_s^*=\frac1{ms^2}\sum_{\cA_s}\E[J_e^2 g_{ef}^2].
+\]
+Then $A_s^*$ is the prediction advantage of this procedure in the
+selected experiment of Section 5, at the instant just before the
+selected mark is queried. Here a number in $[-1,1]$ is the mean
+of a randomized sign. In $U_s^*$ only the mark's density receives
+the additional weight $J_e^2$, of mean one. Null quotients in
+this section are assigned value zero.
+
+\begin{theorem}\label{th:adaptive}
+For every family of query orders and predictions,
+\begin{equation}\label{eq:adaptive}
+ \sum_{s\in\D} B_s^2\frac{(A_s^*)^2}{U_s^*}\le 1.
+\end{equation}
+One can add $(A_v^*)^2/U_v^*$ inside the sum defining $W_s$
+throughout Theorem~\ref{th:main}, Corollary~\ref{co:power} and
+Corollary~\ref{co:necessary}, with changes only in absolute
+constants. The orders are common to all the annuli for a given
+target.
+\end{theorem}
+
+\begin{proof}
+Fix $f$ and let $M_i$ be the conditional expectation of $u_f$ after
+the first $i$ queries, with the magnitudes and seed already given.
+At the step querying $e$, the martingale increment is
+$\epsilon_e d_{ef}$, where $d_{ef}$ is the conditional expectation of
+$\epsilon_e u_f$ just before the query. Indeed the unqueried signs
+are independent fair signs given this history. Thus orthogonality
+gives
+\[
+ \sum_{e\in E}\E d_{ef}^2\le \E u_f^2=1.
+\]
+Conditional on every sign other than $\epsilon_e$, and on the
+magnitudes, the average of $\epsilon_e u_f$ over the two values of
+$\epsilon_e$ is exactly $\one_{\{f\in D_e\}}u_eu_f$. If $u_f$ changes,
+the marked bond changes too and its sign is $\epsilon_e$ at both
+inputs by the threshold rule. If $u_f$ stays fixed the average is
+zero. Both $g_{ef}$ and the history before querying $e$ are determined
+without using $\epsilon_e$. Therefore
+\[
+ ms B_s A_s^*=\sum_{\cA_s}\E [|J_e|d_{ef}g_{ef}].
+\]
+Cauchy--Schwarz bounds $B_s^2(A_s^*)^2/U_s^*$ by
+$m^{-1}\sum_{\cA_s}\E d_{ef}^2$. Sum and use orthogonality.
+The proof of Theorem~\ref{th:main} now has one more absolute
+constant on the right of the bound for $q_s^2 W_s$.
+\end{proof}
+
+For a concrete example, query signs in order of increasing distance
+from $f$, breaking ties by a deterministic rule. When predicting
+at the pair $(e,f)$, the procedure knows every magnitude in the
+entire square and the exact scores at all bonds strictly closer
+to $f$ than $e$ is. For a different example, fix $0<\lambda<1$,
+give each bond an independent uniform priority in
+$[0,1]$ and query in increasing priority. Guess only when the
+selected priority is in $[1-\lambda,1]$. By discarding any observations
+above priority $1-\lambda$ a predictor can use all magnitudes and
+the exact signs from an independent retention of the other bonds
+with probability $1-\lambda$.
+
+More precisely let $a_s^{\rm sign}(\lambda)$ be the best sign advantage
+in the selected experiment when given the marks, all magnitudes, and
+this independent retention of the signs other than $\epsilon_e$.
+The last query order gives
+$A_s^*=\lambda a_s^{\rm sign}(\lambda)$ and $U_s^*\le C\lambda$
+simultaneously. This uses independence of priorities from the selection
+of the pair. Consequently
+\[
+ \sum_{s\in\D} B_s^2\lambda a_s^{\rm sign}(\lambda)^2\le C.
+\]
+For example, the poor-prediction conclusion of
+Corollary~\ref{co:necessary} applies even with all magnitudes and
+exact retained signs if $T=o(\lambda\log r)$. It also applies to
+the optimal guesses in any one family of adaptive orders, using
+$T=o(\log r)$ and the bound $U_s^*\le C$.
+
+The same argument gives an estimate integrated over deletion
+probabilities,
+\[
+ \sum_{s\in\D} B_s^2
+     \int_0^1 a_s^{\rm sign}(\lambda)^2\dd\lambda\le C.
+\]
+Indeed issue an optimal guess for the current priority $1-\lambda$
+at every query and multiply it by $a_s^{\rm sign}(\lambda)$
+on the annulus $s$. Conditional on that priority, the previous
+signs have exactly the indicated retention law. The resulting
+$A_s^*$ is the integral of the squared advantage, and $U_s^*$
+is at most an absolute constant times that integral. The optimal
+guess can be chosen measurably by averaging over the finitely many
+possible hidden signs and breaking ties deterministically.
+
+These assertions are specific to the reversal experiment. The
+current target is the orientation on a selected pair. A procedure
+that can identify a cut without its orientation need not achieve
+a positive advantage.
+
+\section{A power test from a query with a site target}
+
+We next change the target in the adaptive procedure to a uniformly
+sampled ordered pair $i=(x,y)$ of distinct sites. The queried inputs
+are still the bond signs. Sample a uniform mark $e$ and reverse
+$J_e$ as before, independently of the pair. Let $P_{ei}$ be the
+indicator that $f_i(J)=\sigma_x(J)\sigma_y(J)$ changes. Put
+\[
+ B=\E_{i,e,J}|J_e|P_{ei}=\int b_D\dd\nu.
+\]
+The selected probability law now has density $|J_e|P_{ei}/B$
+relative to the ordinary one. Here $B>0$ since the reversal
+experiment has positive mass and every nonempty cut changes
+some pairs.
+
+The prediction target under this law is $\epsilon_e f_i(J)$.
+It has the same value before and after reversal. For each $i$
+choose an adaptive order as in Section 6. The order cannot use
+the selected mark in advance. At every step issue a prediction
+$g_{ei}\in[-1,1]$ for the next queried bond $e$. Define
+\[
+ A=\E_{i,e,J}[|J_e|P_{ei}\epsilon_e f_i g_{ei}]/B,\qquad
+ U=\E_{i,e,J} J_e^2g_{ei}^2,
+\]
+where the means also include the seed. Thus $A$ is the advantage
+under the selected law, whereas $U\le1$ is computed before selection.
+
+\begin{theorem}\label{th:site}
+For every such procedure,
+\begin{equation}\label{eq:site}
+ m B^2 A^2\le U,\qquad
+ p_a\ge c(1-a)^2 r^{-3/2}\left(\frac{A^2}{U}\right)^{3/4}
+ \quad(U>0).
+\end{equation}
+Let $a^{\rm site}(\lambda)$ be the optimal advantage given $i,e$,
+every magnitude, and an independently retained set of signs of
+all the other bonds with retention probability $1-\lambda$.
+Then
+\begin{equation}\label{eq:siteerase}
+ p_a\ge c(1-a)^2 r^{-3/2}
+   \left(\int_0^1 a^{\rm site}(\lambda)^2\dd\lambda\right)^{3/4}
+ \ge c(1-a)^2 r^{-3/2}
+       \left(\lambda_0 a^{\rm site}(\lambda_0)^2\right)^{3/4}
+\end{equation}
+for any $0\le\lambda_0\le1$.
+\end{theorem}
+
+\begin{proof}
+Repeat the martingale argument with the terminal random variable
+$f_i$ in place of $u_f$. Averaging $\epsilon_e f_i$ over
+$\epsilon_e$ with all other inputs fixed gives
+$P_{ei}\epsilon_e f_i$. Consequently the predictors $g_{ei}$
+pair with the conditional coefficients $d_{ei}$ of the martingale
+increments and $\E_{i,e,J}d_{ei}^2\le 1/m$. This proves the first
+inequality of \eqref{eq:site} by Cauchy--Schwarz.
+
+For an order given by independent uniform priorities, condition on
+priority $1-\lambda$ at a specified $e$. The preceding signs are then
+an independent retention of all other signs at probability
+$1-\lambda$. In this experiment $d_{ei}$ is the conditional
+expectation of $P_{ei}\epsilon_e f_i$ under the ordinary law given the
+available information. The priorities supply no further information
+about the hidden signs. Since $|J_e|$ is observed, the best sign
+guess under the selected law has advantage
+$B^{-1}\E_{i,e,J}[|J_e||d_{ei}|\mid\text{priority of }e=1-\lambda]$.
+The conditional expectation notation here includes the uniform
+choice of the queried index and the other priorities. By
+Cauchy--Schwarz and integration in $\lambda$ we obtain
+\[
+ B^2\int_0^1 a^{\rm site}(\lambda)^2\dd\lambda\le 1/m.
+\]
+
+Finally Lemma~\ref{lem:geo} gives $b_D\le C k^2/r^2$.
+Thus $b_D/\sqrt k\le C r^{-1/2} b_D^{3/4}$. Applying
+H{\"o}lder's inequality in the first estimate of \eqref{eq:arc} yields
+\[
+ 1-C(p)\le C_4\sqrt p\,r^{3/2} B^{3/4}.
+\]
+At $p=p_a$ substitute either of the preceding bounds on $B$ and
+use $m\asymp r^2$. The optimal advantage is nonincreasing in
+$\lambda$ by further independent thinning. This proves both claims.
+\end{proof}
+
+In particular, constant advantage with $1/r$ of the unmarked signs
+erased would suffice for $p_{1/2}\ge c r^{-9/4}$. Conversely with
+$T=r^3p_a/(1-a)^2$ the bound
+\[
+ a^{\rm site}(\lambda)\le C\frac{T^{2/3}}{r\sqrt\lambda}
+\]
+holds unconditionally. The advantage therefore vanishes whenever
+$r^2\lambda/T^{4/3}\to\infty$.
+
+\section{Scope}
+The scalar $I(s)$ records both the sign information and the extent
+to which observations identify selected pairs. The static
+measurements $R_s,\Xi$ avoid the noisy experiment altogether.
+Neither an upper bound on $\Xi$ of smaller order than $\log r$ nor a
+lower bound of positive power order on $W_s$ has been established
+here. Consequently the order of $p_{1/2}$ in the full free square
+remains open.
+
+\begin{thebibliography}{9}
+\bibitem{budget} EA project, \emph{A simultaneous lower bound for the
+site-overlap thresholds from the size of one critical cut},
+\texttt{EA\_critical\_size\_budget.tex}, Section 2. Internal draft.
+\bibitem{record} EA project, \emph{Notes on planar ground states},
+recorded 2 December 2026, especially S13, E29, E48, E62 and E83,
+\texttt{PLANAR\_NOTES.md}.
+\end{thebibliography}
+\end{document}

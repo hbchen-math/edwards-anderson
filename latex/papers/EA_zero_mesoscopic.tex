@@ -1,0 +1,158 @@
+\documentclass[11pt]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,microtype}
+\usepackage[a4paper,margin=1.04in]{geometry}
+\usepackage[colorlinks=true,allcolors=blue]{hyperref}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{proposition}[theorem]{Proposition}
+\newcommand{\E}{\mathbb E}
+\newcommand{\PP}{\mathbb P}
+\newcommand{\R}{\mathbb R}
+\newcommand{\C}{\mathbb C}
+\newcommand{\one}{\mathbf 1}
+\newcommand{\av}[1]{\langle #1\rangle}
+\newcommand{\dd}{\,\mathrm d}
+\newcommand{\op}{\mathrm{op}}
+\newcommand{\HS}{\mathrm{HS}}
+\newcommand{\tr}{\operatorname{tr}}
+\newcommand{\dist}{\operatorname{dist}}
+\newcommand{\Lip}{\operatorname{Lip}}
+\newcommand{\GG}{\mathsf{GG}}
+\newcommand{\pn}[1]{\|#1\|_{2,n}}
+\newcommand{\sgn}{\operatorname{sgn}}
+\numberwithin{equation}{section}
+\setlength{\emergencystretch}{1em}
+\title{Growing signed arrays in the zero-field Gaussian model\\
+\large Quantitative cascade comparison by adding a leaf to a tree}
+\author{EA project research draft}
+\date{19 December 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+A binned ultrametric tree predicts the last cluster reached by a fresh sample from one-dimensional predictions at two consecutive levels. Using marks adapted to the old tree, the total variation bound for the new row requires only a sum over old labels and levels. This permits comparison of signed local overlap arrays with a growing number of samples to the cascade at the finite-dimensional one-pair law. For example one can take a small constant times $\log d/\log\log d$ samples and obtain any prescribed inverse logarithmic accuracy above a fixed positive clipping level.
+\end{abstract}
+
+\section{Result and inputs}
+Consider products of $d$ cycles of lengths at least two and degree $m\in[d,2d]$, with one bond per undirected nearest-neighbor edge. Bond coefficients in the Gibbs exponent are independent centered Gaussians of variance $\beta^2/m$ at fixed $\beta>0$. There are no site fields. Take conditionally independent replicas and write
+\begin{equation*}
+ R_x^{ab}=m^{-1}\sum_{j\sim x}\sigma_j^a\sigma_j^b,\quad
+ Q_x^{ab}=(|R_x^{ab}|-e)_+,\quad
+ V_x^{ab}=\sgn(R_x^{ab})Q_x^{ab},
+\end{equation*}
+for a fixed clipping level $e\in(0,1)$. Probabilities include disorder.
+
+\begin{theorem}\label{t:main}
+Assume the results and estimates of \cite{tri,um,sign,win}. There are $b,c>0$ such that, for large $d$ and
+\begin{equation}\label{e:range}
+ 2\le r\le c\log d/\log\log d,\qquad M=d^{b/r},
+\end{equation}
+the following holds uniformly in the side lengths. Fix a site $x$ and a deterministic list $\mathcal L$ of at most $M$ sites at distance at most $M$ from $x$. Take a nonnegative Ruelle probability cascade array $A$ with off-diagonal law $\nu_d=\mathcal L\mathrm{aw}(Q_x^{12})$ and independent fair signs $\eta_a$, independent also of $A$. There is a coupling with the EA law satisfying
+\begin{equation}\label{e:bound}
+ \PP\left(\max_{z\in\mathcal L\cup\{x\},\,1\le a<a'\le r}
+  |V_z^{aa'}-\eta_a\eta_{a'} A_{aa'}|>M^{-1}\right)\le M^{-1}.
+\end{equation}
+\end{theorem}
+For example, given $D>0$, one can choose $r=\lfloor c_D\log d/\log\log d\rfloor$ with $c_D>0$ sufficiently small so that $M\ge(\log d)^D$. The comparison uses the current one-pair magnitude law. No rate of convergence of that law to the SK limit is claimed. We use the comparison cascade only through its exact ultrametricity and prediction identities. Equivalently, as $\nu_d$ has finite support, one may define its sampled tree by the prediction rule in Section~\ref{s:tree}.
+
+The first input is the following extension of the label range in \cite{tri}. For $Q=Q_x$ put
+\begin{equation*}
+ D_k(F,f)=\E F\left(k f(Q^{1,k+1})-\sum_{j=2}^k f(Q^{1j})-\nu_d f\right)
+\end{equation*}
+where $F$ depends on the entries of $Q$ on the first $k$ labels.
+
+\begin{lemma}\label{l:range}
+There are $a,c_0>0$ such that with $2\le k\le r\le c_0\log d/\log\log d$ and $N=d^{a/r}$ one has
+\begin{equation}\label{e:gg}
+ |D_k(F,f)|\le N^{-1}
+\end{equation}
+for $F,f$ of supremum norms at most one and Lipschitz constants at most $N$ for the maximum norm.
+\end{lemma}
+\begin{proof}
+Here are the details of the change of scales in \cite[Sections 2--5]{tri}. We use only $t=0$ in that paper. Its initial comparison allows polynomially many labels. For the continuation of the weight $A(u)(w-g(u))$ in Section 3 there, the bound on each disk is at most $(C/\operatorname{Im} w)^{k+4}$ including one extra label and a derivative, with a constant change of scale in the imaginary part understood. This follows directly by bounding the numerator by $C$ per factor and the denominator below by $\operatorname{Im} w$ on bounded sets, as in that section. On the initial disk one similarly has $C^{k+4}$. Thus the logarithm of the upper bound is $O((\log d)^2)$ over the whole chain down to height $d^{-\tau}$ for the same small $\tau>0$. It remains negligible compared with the retained power of $d$ in the logarithmic saving throughout that proof. Bounds on the size and Lipschitz constant of the initial marks hold since there are at most $r^2$ arguments. Consequently the projected Cauchy score discrepancy of Section 4 there remains bounded by
+\begin{equation*}
+ (C/\eta)^{k+8}d^{-1/3}+\exp(-d^{\gamma})
+\end{equation*}
+for some $\gamma>0$ and $d^{-\tau}\le\eta\le1$.
+
+Use $\eta=d^{-\kappa/r}$ with $0<\kappa<\min(\tau,1/200)$. The last bound is at most $d^{-1/5}$ since $k+8\le5r$ and $C^{k+8}=d^{o(1)}$. The Poisson inversion and three-dimensional Fourier smoothing there with $\delta=\eta^{1/8}$ have total error at most
+\begin{equation*}
+ C_e\big(rN\eta^{1/8}+d^{-1/5}\eta^{-3/8}
+      +r\eta^{1/2}(1+|\log\eta|)\big).
+\end{equation*}
+Here the absolute-overlap recovery in the cited corollary uses the fixed level $e$. The exceptional event and the projected-to-raw replacement together cost at most $C_e(r+1)^4N^2d^{-1/3}$ by the same estimates, summing the one-entry errors over the $k^2$ arguments. Choose $a<\kappa/100$ and then $c_0<a/100$. As $N\ge(\log d)^{100}$, all these bounds are $o(N^{-1})$. This proves the assertion.
+\end{proof}
+
+Decrease $a$ and then $c_0$ if necessary. The other inputs give the following for the same $N$.
+\begin{enumerate}
+\item For a specified triple at $x$, the probability of a violation of ultrametricity by more than $d^{-a}$ is bounded by $d^{-a}$ for both clippings $e,e/4$ by \cite{um}.
+\item At $x$ the probability that all three magnitudes exceed $e/2$ and their signs multiply to $-1$ is at most $d^{-a}$ by \cite{sign}.
+\item For a specified pair of labels and $z$ at distance at most $d^a$ from $x$, the probability of $|V_z^{12}-V_x^{12}|>d^{-a}$ is at most $d^{-a}$ by \cite{win} and the Lipschitz property of the signed clipping.
+\end{enumerate}
+
+\section{Adding one leaf}\label{s:tree}
+
+Use an ordered finite set of bins indexed by $0,\ldots,J$. Write $B$ for an array of bin indices, with diagonal $J$. Call it a tree if symmetric and ultrametric. On $k$ labels, for a tree $B$ let $\mathcal C_m$ be the partition defined by $B_{ij}\ge m$, with the additional convention $\mathcal C_{J+1}=\varnothing$. In particular $\mathcal C_0$ consists of all labels in one class. Fix a law $\lambda$ of the one-pair bin index and let $p_m=\lambda([m,J])$.
+
+Given a tree on $k$ labels, specify the highest level $m$ at which a new label has an old companion, and its class $C\in\mathcal C_m$ there. Its entries to labels $j\le k$ are then
+\begin{equation}\label{e:newrow}
+ B_{j,k+1}=\min(m,B_{ij})\qquad(i\in C).
+\end{equation}
+Indeed to every label of $C$ the entry equals $m$ by maximality, and to every label outside $C$ ultrametricity forces the stated strictly smaller value. Conversely the formula gives a valid tree. The probability of reaching class $C$ at level $m$ in the cascade prediction is
+\begin{equation*}
+ w(C,m)=\frac{|C|-1+p_m}{k}
+\end{equation*}
+by applying scalar prediction to a representative $i\in C$. Thus the probability of each new row is
+\begin{equation}\label{e:rowprob}
+ w(C,m)-\sum_{\substack{D\in\mathcal C_{m+1}\\D\subset C}} w(D,m+1).
+\end{equation}
+The events in this subtraction are disjoint. The differences are nonnegative also algebraically. For $m<J$ with $s$ children the numerator is $(s-1)(1-p_{m+1})+p_m-p_{m+1}$. Summing all the differences gives one. Let $K$ denote this transition on trees, extended arbitrarily as a probability transition to arrays that are not trees.
+
+\begin{lemma}\label{l:tv}
+Consider a symmetric random binned array $B'$ on $k+1$ labels with old array $B$, and let $\epsilon$ be the probability that $B'$ is not a tree. Suppose that for each $1\le i\le k$, $0\le m\le J$, and each mark $F$ of $B$ bounded by one,
+\begin{equation}\label{e:oldmark}
+ \left|\E F(B)\left(\one_{\{B'_{i,k+1}\ge m\}}
+ -\frac{p_m+\sum_{j\ne i,\,j\le k}\one_{\{B_{ij}\ge m\}}}{k}\right)\right|
+ \le \omega.
+\end{equation}
+Then the total variation distance from the law obtained by applying $K$ to $B$ to the law of $B'$ is at most $4k(J+1)(\omega+\epsilon)$.
+\end{lemma}
+\begin{proof}
+Test the full array by an arbitrary $H$ with values in $[0,1]$. For an old tree write $H(C,m)$ for the value of $H$ on the extension \eqref{e:newrow}. For $m>0$ subtract its value for the parent of $C$ at level $m-1$, and for $m=0$ subtract zero. Denote the resulting differences by $h(C,m)$, so $|h(C,m)|\le1$. For each $m,i$, use as $F_{im}(B)$ the value of $h(C,m)$ when $B$ is a tree and $i$ is the least member of $C\in\mathcal C_m$, taking zero in all other cases. Then on the event that $B'$ is a tree, telescoping along its new branch gives
+\begin{equation*}
+ H(B')=\sum_{m=0}^J\sum_{i=1}^k F_{im}(B)\one_{\{B'_{i,k+1}\ge m\}}.
+\end{equation*}
+
+The same sum with the predicted probabilities from \eqref{e:oldmark} equals $K H(B)$ whenever $B$ is a tree, by \eqref{e:rowprob}. Each equality costs at most $(1+k(J+1))\epsilon$ in expectation outside its stated event. Apply \eqref{e:oldmark} to every summand and combine. This proves the lemma with the convention that total variation is the supremum over $[0,1]$-valued tests.
+\end{proof}
+
+\section{Proof of Theorem~\ref{t:main}}
+With $N$ as in Lemma~\ref{l:range}, take grid spacing $\ell=N^{-1/10}$ and boundary width $\rho=N^{-1/2}$. Choose a common grid offset uniformly in $[0,\ell)$, intersect its intervals with $[0,1]$, and retain only nonempty bins. By averaging there is a deterministic choice for which the $\nu_d$ mass within $2\rho$ of a grid boundary is at most $4\rho/\ell$. Here artificial endpoints of $[0,1]$ are not grid boundaries. We may avoid offsets placing a boundary at either endpoint, since $\nu_d$ is finitely supported. Take $\lambda$ to be the bin law. We have $J+1\le3/\ell$.
+
+Use the grid on $Q_x$. For a full array of at most $r$ labels the probability of being outside the tree event after binning is at most
+\begin{equation*}
+ \epsilon_*=C(r^3 d^{-a}+r^2\rho/\ell).
+\end{equation*}
+In fact on the complement of the exceptional triples and boundary strips, if one bin were strictly below both others, the corresponding gap in entries would be larger than $d^{-a}$ since $d^{-a}<\rho$. We use the same bound $\epsilon_*$ for any smaller number of labels.
+
+For each $k<r$ with $k\ge2$, condition \eqref{e:oldmark} holds with $\omega=N^{-1}+C r^2\rho/\ell$. Indeed on the set of old entries outside all boundary strips, any two old arrays in different bin patterns have maximum distance at least $4\rho$. The composition of a bounded bin mark with binning is thus Lipschitz there with constant at most $\rho^{-1}$ and admits an extension to the full cube with this bound and values in $[-1,1]$, for example by taking the infimum of the Lipschitz upper cones and clipping. Extend the threshold test on a single entry in the same way. Apply Lemma~\ref{l:range} with anchor $i$ and divide the prediction by $k$. Removing the extensions costs at most $C r^2\rho/\ell$ by the one-pair marginal and union bounds, including for the independent term. This step does not sum over patterns of the old array.
+
+The two-label law agrees with the cascade. Since total variation contracts under $K$, summing Lemma~\ref{l:tv} over successive label counts bounds the distance between the two full binned laws by
+\begin{equation*}
+ C r^2 \ell^{-1}(N^{-1}+r^3d^{-a}+r^2\rho/\ell)
+ \le N^{-1/5}
+\end{equation*}
+for large $d$, since $N\ge(\log d)^{100}$. Match common mass of the binned laws and conditionally sample the remaining variables on each side. With probability at least $1-N^{-1/5}$ this couples all magnitudes at $x$ to within $\ell$.
+
+As in \cite{sign}, draw an edge between two labels if their magnitude exceeds $e$ before clipping. With probability at least $1-Cr^3d^{-a}$, all magnitudes in any connected component exceed $e/2$ by iterating the ultrametric lower bound with clipping $e/4$ along paths of length at most $r-1$, since $r d^{-a}<e/2$. On the same event after adjusting $C$, every triangle in a component has coherent signs. Fixing one representative per component gives signs $s_i$ with product $s_i s_j$ equal to the observed sign on every edge. Choose them arbitrarily on failure. Now reverse each EA replica by a fresh independent fair sign $\xi_i$ and use $\eta_i=s_i\xi_i$ on the cascade side. This preserves the EA law and gives fair independent signs independent of the cascade. Every clipped nonzero entry has matching sign whenever the comparison magnitude is nonzero, and a zero entry costs at most $\ell$ on the successful coupling event.
+
+Finally take $b=a/40$ and $c=c_0$, so $M=N^{1/40}$. By the spatial input and a union bound, extending to the list costs an additional $r^2 M d^{-a}$ in probability and $d^{-a}$ in accuracy. Both the total failure bound and $\ell+d^{-a}$ are at most $M^{-1}$ for large $d$. This proves \eqref{e:bound}.
+
+\begin{thebibliography}{9}\small
+\bibitem{tri} EA project. \texttt{EA\_zero\_triangle.tex}.
+\bibitem{um} EA project. \texttt{EA\_zero\_power\_UM.tex}.
+\bibitem{sign} EA project. \texttt{EA\_zero\_power\_cascade.tex}.
+\bibitem{win} EA project. \texttt{EA\_zero\_power\_windows.tex}.
+\end{thebibliography}
+\end{document}

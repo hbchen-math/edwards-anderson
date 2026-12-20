@@ -1,0 +1,225 @@
+\documentclass[11pt]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,microtype}
+\usepackage[a4paper,margin=1.02in]{geometry}
+\usepackage[colorlinks=true,allcolors=blue]{hyperref}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\numberwithin{equation}{section}
+\newcommand{\E}{\mathbb E}
+\newcommand{\PP}{\mathbb P}
+\newcommand{\R}{\mathbb R}
+\newcommand{\one}{\mathbf 1}
+\newcommand{\dd}{\,\mathrm d}
+\newcommand{\cD}{\mathcal D}
+\newcommand{\sgn}{\operatorname{sgn}}
+\setlength{\emergencystretch}{1.5em}
+\title{Locating a plaquette defect at fixed linear noise\\
+\large Parallel tests and a Gaussian small ball lemma}
+\author{EA project research note}
+\date{December 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+The stationary crossing theorem of the project implies a two-record test for failure of linear Hermite mass in the planar Gaussian Edwards--Anderson ground state. We extend the test from noise $o(1/m)$ to any fixed multiple of $1/m$ on the $m$ by $m$ face grid. The observation consists only of optimized boundary cost differences. A Gaussian lemma rules out vanishing conditional signal on a set of positive probability, uniformly in the dimension of the input and the Hilbert space of the output. Parallel translates of a single test then reduce the sign error to zero. The resulting criterion still requires a lower bound on ambiguity in the matching problem.
+\end{abstract}
+
+\section{The experiment and the result}
+
+On the $m$ by $m$ grid $G_m$ of unit faces of $Q_m=\{0,\ldots,m\}^2$, use the costs $a_e=|X_e|$ on edges, for independent standard normals $X_e$. These edges are dual to the bonds of $Q_m$ off the perimeter. Write $V_m$ for its vertices, $R_m$ for its outermost vertices, and $W_a(D)$ for the minimum cost of an edge set with odd-degree set $D$, for $D$ even. Write $\oplus$ for symmetric difference, identifying points with singletons. Sample $T$ uniformly from even subsets of $V_m$, independently of the costs. Set
+\[
+ L(a,T)=\big(W_a(T\oplus C)-W_a(T)\big)_{C\subset R_m,\ |C|\ {\rm even}}.
+\]
+For fresh independent standard normals $Z_e$ set
+\[
+ b_e=(1-p)a_e+\sqrt{2p-p^2}\,Z_e,\qquad a'_e=|b_e|,\qquad N=\{e:b_e<0\}.
+\]
+For each even $B\subset V_m$, let $\mathsf P_B$ denote the law of the observations
+\begin{equation}\label{e:data}
+ L(a,T),\qquad L(a',T\oplus B\oplus D_N),
+\end{equation}
+with either $D_N=\varnothing$ or $D_N=\partial N$ the odd-degree set. The choice of experiment is known. The cost vectors, $T,N$ and $B$ are hidden.
+
+On a free square $[L]^2$ with independent standard normal couplings $J_e$, let $f=\sigma_x\sigma_y$ in the ground state maximizing $\sum_{e=uv}J_e\sigma_u\sigma_v$. Write $d=|x-y|_1$ and $H_\alpha$ for the orthonormal product Hermite polynomials. Consider the hypothesis that for some $C,\xi>0$ along a sequence with $d\to\infty$ and $\operatorname{dist}(x,\partial[L]^2)\ge\xi d$,
+\begin{equation}\label{e:hyp}
+ \limsup\sum_{|\alpha|\le Cd}(\E fH_\alpha)^2>0 .
+\end{equation}
+
+\begin{theorem}\label{t:main}
+Assume \eqref{e:hyp} and use the stationary crossing theorem \cite[Theorem 1.1]{st}. For every finite $A$ and either experiment the following hold uniformly in $0\le p\le\min(1,A/m)$ and $s_0\in V_m$.
+\begin{enumerate}
+\item For $B=s_0\oplus S$, where $S$ has any prior independent of the disorder, let $S'$ be a conditionally independent posterior copy given \eqref{e:data}. Uniformly over the prior,
+\[
+                  m^{-1}\E |S-S'|_2\longrightarrow0.
+\]
+\item Writing total variation with maximum one,
+\[
+ \sup_{u,v\in V_m}\frac{|u-v|_2}{m}
+ \Big(1-\|\mathsf P_{s_0\oplus u}-\mathsf P_{s_0\oplus v}\|_{\rm TV}\Big)
+        \longrightarrow 0.
+\]
+\end{enumerate}
+\end{theorem}
+
+The pairing argument of \cite{def} gave a bound containing $pm$. Here averaging a family of tests removes this term for every bounded $pm$. There is also a deterministic $A_m\uparrow\infty$ sufficiently slow for both assertions, by diagonal selection. The proof gives no useful rate for $A_m$.
+
+\begin{corollary}\label{c:criterion}
+A positive limsup in either test for \emph{one} bounded sequence $mp_m$, possibly along a subsequence of sizes, implies $r p_q\to0$ for every $q\in(0,1)$ uniformly in side-$r$ square windows in arbitrary larger free squares. Here $p_q$ is the Gaussian noise deficit at which the mean distinct-pair ground-state response in the window reaches $q$.
+\end{corollary}
+\begin{proof}
+By contraposition \eqref{e:hyp} is excluded for every $C,\xi$. For noise $z/r$ with fixed $z>0$ discard pairs at distance below $\delta r$ or with first probe less than $\delta r$ from the window rim. This costs $O(\delta+r^{-1})$. For other pairs the sum below $Cd$ tends uniformly to zero by the sequential criterion. By the Hermite expansion the contribution above $Cd$ is at most $e^{-zC\delta}$. Send $C\to\infty$ then $\delta\downarrow0$. Monotonicity gives the result.
+\end{proof}
+
+\section{Conditional signal after Gaussian noise}
+
+Let $X$ be a finite vector of independent standard normals and $K$ any independent auxiliary variable. Write $P_t F(X,K)$ for the Ornstein--Uhlenbeck average in $X$ only, at correlation $e^{-t}$. The gradient is also only in $X$. All dimensions, auxiliary variables and functions may vary with $m$.
+
+\begin{lemma}\label{l:ball}
+Suppose $F=F_m(X,K)$ is valued in a separable real Hilbert space with
+\[
+ \|F\|\le1,\qquad \E\|F\|^2\longrightarrow 1,\qquad
+ \sum_e \E\|\partial_e F\|^2\le C m .
+\]
+Then for every bounded sequence $t_m\ge0$,
+\begin{equation}\label{e:ball}
+ \lim_{\delta\downarrow0}\limsup_{m\to\infty}
+        \PP\big(\|P_{t_m/m}F(X,K)\|\le\delta\big)=0 .
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+Otherwise pass to a sequence with $t_m\to t$ and events $A_m$ of probability bounded below where the indicated norms are at most $\delta_m\downarrow0$. Choose $A_m$ to be these small norm events, measurable in $X,K$. By the Hermite expansion,
+\begin{equation}\label{e:cont}
+  \E\|P_{v/m}F-F\|^2\le Cv,\qquad v\ge0.
+\end{equation}
+This excludes $t=0$. We assume $t_m\ge t/2>0$.
+
+Let $Y$ be an independent copy of $X$ independent also of $K$. For real $u$ set
+\[
+ X(u)=X\cos(u/\sqrt m)+Y\sin(u/\sqrt m),\qquad
+ H_m(u)=\|(P_{t_m/m}F)(X(u),K)\|^2 .
+\]
+The nonnegative scalar process $H_m$ is stationary in $u$. We first show its laws are tight in the space of holomorphic functions on the strip $|\Im z|<\sqrt{t}/2$ with compact uniform convergence.
+
+Indeed, expand $F=\sum_\alpha c_\alpha(K) H_\alpha(X)$ before smoothing. For complex $z$ the polynomials $H_\alpha(X(z))$ are mutually orthogonal under complex $L^2$ inner product with squared norms $\cosh(2\Im z/\sqrt m)^{|\alpha|}$. This follows by comparing coefficients of the Hermite generating functions, since the bilinear variance of each input equals one and the covariance with its conjugate equals this hyperbolic cosine. Thus the series with factors $e^{-t_m|\alpha|/m}$ converges, and its expected squared Hilbert norm in the complexification is bounded by
+\[
+ \sum_\alpha \E\|c_\alpha(K)\|^2
+ \exp\!\left(\frac{2((\Im z)^2-t_m)|\alpha|}{m}\right)\le1 .
+\]
+The same estimate on tails and the disk mean value bound on compact subsets give an analytic version of the series there. Extend $H_m$ by the complex bilinear square of this series. Then $\E |H_m(z)|\le1$ throughout the strip. For each compact set, the disk mean value inequality bounds the expected supremum by a fixed constant using a slightly larger compact set. Tightness follows by exhaustion, Markov's inequality and the normal family theorem.
+
+Every subsequential limit $H$ is stationary on the real axis. Almost surely either $H$ vanishes identically or its real zeros have Lebesgue measure zero. By stationarity and Fubini,
+\[
+ \PP(H(0)=0,\ H\not\equiv0)=0 .
+\]
+It follows for every $u_m\to u\in\R$ that $\E\one_{A_m}H_m(u_m)\to0$. Indeed $0\le H_m\le1$ on real inputs, and on $A_m$ we have $H_m(0)\le\delta_m^2$. For any subsequential limit apply the closed-set bound to $H_m(0)\le\eta$, $H_m(u_m)\ge\eta'$ and then send $\eta\downarrow0$ at fixed $\eta'>0$.
+
+Fix $v>0$ and use $u_m=\sqrt m\arccos(e^{-v/m})\to\sqrt{2v}$. Averaging over $Y$ and using Jensen gives
+\begin{equation}\label{e:later}
+ \E\one_{A_m}\|P_{(t_m+v)/m}F(X,K)\|^2\longrightarrow0 .
+\end{equation}
+It remains to propagate this statement backwards in the time variable. The functions
+\[
+ B_m(z)=\E\one_{A_m}\langle P_{z/m}F,P_{z/m}F\rangle_{\rm bilinear}
+\]
+are holomorphic on $\Re z>0$ and bounded there by one, by the same Hermite expansion at fixed input in $L^2$. By \eqref{e:later} every compact uniform subsequential limit is zero on $(t,\infty)$, hence identically zero. Thus $B_m(v)\to0$ for every $v>0$. But
+\[
+ \E\one_{A_m}\|F\|^2\le 2B_m(v)+2Cv
+\]
+by \eqref{e:cont}. The left side is bounded away from zero, a contradiction for small $v$.
+\end{proof}
+
+\section{Using parallel translates}
+
+\paragraph{Rectangle input.}
+The stationary crossing theorem \cite{st} under \eqref{e:hyp} supplies constants $M,H$ and a slope $\lambda$ with $|\lambda|\le H-5$. Choose $w=km$ for a fixed sufficiently large integer $k$. The rectangle has columns $0,\ldots,2w$, rows $-Hw,\ldots,Hw$ and lacks vertical bonds at the end columns. Let $\ell(x)=\lambda(x-w)$. There are numbers $\epsilon_m\downarrow0$ and Hilbert-valued functions $g=g_m$ of the optimized rectangle scores over all rim spin assignments after subtracting their common all-plus score, with
+\begin{equation}\label{e:energy}
+ \|g\|\le1,\quad \E\|g\|^2\ge1-\epsilon_m,\quad
+ \cD(g)\le Mw,\quad \cD_{\rm off}(g)\le\epsilon_m w.
+\end{equation}
+Here $\cD$ is the sum of expected squared Gaussian derivatives, and the subscript $\mathrm{off}$ restricts to midpoints $(x,y)$ with $|y-\ell(x)|>\epsilon_m w$. The gauge reversing all incident couplings at any vertex outside the two end windows of vertical radius $\epsilon_mw$ about the line leaves $g$ unchanged. Applying all the gauges in one window negates $g$. We have used a diagonal choice of $\epsilon_m$.
+
+\paragraph{Embedding and sign control.}
+Place $Q_m$ in the rectangle after either the identity or a quarter turn with equal probabilities. In the rotated square write $(i_s+1/2,j_s+1/2)$ for the face centers relative to its lower left corner. Place this corner at
+\[
+       (h,\operatorname{round}(\ell(h+1/2))+l)
+\]
+with independent uniform integers $w/2\le h\le w$ and $-Dm\le l\le Dm$, where the fixed integer $D>4(1+|\lambda|)$ and $k>10D$. Define
+\[
+ H_s=\operatorname{round}(\ell(h+1/2))+l+j_s+1/2-\ell(h+i_s+1/2),
+ \qquad \zeta_s=\sgn H_s ,
+\]
+taking $\sgn 0=1$. A fixed face has $\PP(|H_s|\le b)\le C(b+1)/m$. For fixed $u,v$,
+\begin{equation}\label{e:separate}
+           \PP(\zeta_u\ne\zeta_v)\ge c\,|u-v|_2/m-C/m .
+\end{equation}
+In the two orientations the separations of the thresholds in $l$ are $|y-\lambda x|$ and $|x+\lambda y|$ for displacement $(x,y)$. Both thresholds lie inside the sampling interval, which proves \eqref{e:separate}.
+
+Denote the inner square bonds off its perimeter by $I$. For a fixed sign configuration of these bonds with dual negative-edge boundary $T$, the best score on $I$ for prescribed perimeter spins is
+\[
+                    \sum_{e\in I}a_e-2W_a(T\oplus C),
+\]
+where $C$ lists faces incident to an odd number of disagreeing perimeter spin pairs. Indeed the unsatisfied dual set must have this boundary, and every such join gives consistent spin products about every face. Consequently given $L(a,T)$ and arbitrary exterior couplings the observer can compute $g$, since the additive constant cancels. This is the matching representation of \cite{def}.
+
+For fixed $s$ let $D_s$ be any dual path from $s_0$ to $s$ in $G_m$, empty for $s=s_0$. For iid Gaussian rectangle couplings $J$, let $J^{D_s}$ indicate sign reversal on the corresponding primal bonds. The following estimate holds also if $l$ is shifted by any deterministic integer of magnitude $o(m)$, with heights computed for the shifted placement:
+\begin{equation}\label{e:sign}
+ \E\one_{\{\min(|H_s|,|H_{s_0}|)>\epsilon_m w+2\}}
+      \|g(J^{D_s})-\zeta_{s_0}\zeta_sg(J)\|^2
+             \le C\epsilon_m .
+\end{equation}
+Draw the two vertical dual rays from the two faces up or down according to their height signs until they exit the rectangle. Their symmetric difference $F$ is off the strip on the indicated event. Flipping $D_s\oplus F$ is a gauge transformation since it has even parity about every face. Its end signs are constant at each end, with opposite signs precisely for one upper exit. This gives $g(J^{D_s\oplus F})=\zeta_{s_0}\zeta_sg(J)$. A sign reversal on $F$ costs at most $4\cD_F(g)$ in mean squared distance by Hermite parity. Each bond has probability at most $C/w$ to lie on the rays by the independent uniform $h$. This gives \eqref{e:sign} using \eqref{e:energy}.
+
+\paragraph{Many tests on one pair of records.}
+Choose $n=n_m\to\infty$ so slowly that $n(\epsilon_m w+1)=o(m)$. Use the same rotation and $h,l$ for all tests and translate vertically by $j\lceil 4\epsilon_m w+4\rceil$ for $1\le j\le n$. The sets $I_j$ of interior bonds in the respective strips, pulled back to the same face grid, are disjoint. Except on an event of probability $o(1)$ uniformly in a fixed $s$, the signs at $s_0,s$ agree with the original signs for every translate and their heights are safe for \eqref{e:sign}. For each test independently generate fresh Gaussian exterior bonds and keep these the same for the two records in that test.
+
+Fix $s$. We use the following representation for the analysis. There are two Gaussian inputs $X^1,X^2$ on the common grid of dual edges, each standard with coordinatewise correlation $1-p$. In the genuine sign-change experiment use $X^a$ directly for the interior bonds in copy $a=1,2$. In the fixed-sign experiment use $\eta |X^a|$ with a common vector $\eta$ of independent fair signs. In both cases further flip $D_s$ in copy 2. The resulting pair of records has law $\mathsf P_{s_0\oplus s}$. For the first input the boundary of the negative-edge set is uniform even by connectedness of the grid. For the second, conditioning on the first signs and magnitudes gives the required folded transition, with the additional $\partial N$ in the genuine experiment.
+
+Let $K$ collect the placements, exterior bonds and any common signs $\eta$. Write $F_j(X,K)$ for $g$ in translate $j$ \emph{without} the flip, using the corresponding interior convention. Uniformly in $j$,
+\begin{align}
+ \|F_j\|&\le1,\qquad \E\|F_j\|^2\ge1-\epsilon_m,\nonumber\\
+ \cD_X(F_j)&\le Mw,\qquad
+       \cD_{X,I_j^c}(F_j)\le\epsilon_m w .\label{e:tile}
+\end{align}
+The last restriction is taken conditionally on placement and then averaged. For folded inputs the gradient bounds follow by restriction to orthants and even reflection, averaged over the independent signs. Equivalently approximate $g$ in Gaussian $H^1$ by smooth functions and use the chain rule for absolute values before taking the limit. Each rectangular input has iid Gaussian law conditional on the placement, after averaging the exterior variables and signs.
+
+The computable statistic $V$ is the mean over the $n$ tests of the inner products of the two observed vectors. Write $\theta=\zeta_{s_0}\zeta_s$ in the original placement. By \eqref{e:sign} and boundedness,
+\begin{equation}\label{e:approx}
+ \theta V=\frac1n\sum_{j=1}^n
+       \langle F_j(X^1,K),F_j(X^2,K)\rangle+o_{L^1}(1)
+\end{equation}
+uniformly in $s$. Only the marginal iid laws were needed here.
+
+\paragraph{Conditioning on an intermediate field.}
+Let $X,Y^1,Y^2$ be independent standard Gaussian vectors independent of $K$. Put $\rho=\sqrt{1-p}$ and
+\[
+                 X^a=\rho X+\sqrt{1-\rho^2}\,Y^a.
+\]
+In test $j$ replace the coordinates of $X^a$ outside $I_j$ by those of $X$, calling the resulting vector $X_j^a$. The error in each $F_j$ in expected squared norm is at most
+\[
+               2(1-\rho)\epsilon_m w=o(1)
+\]
+by \eqref{e:tile} and the Hermite expansion on the outside coordinates. Thus this replacement changes \eqref{e:approx} by $o_{L^1}(1)$. Conditional on $(X,K)$ the new inner products are independent across $j$ by disjointness of the $I_j$. Their mean differs in $L^2$ by at most $n^{-1/2}$ from its conditional expectation. For each $j$ the two vectors within its product are conditionally independent and identically distributed. Hence the conditional expectation is
+\[
+       \frac1n\sum_j\|\E[F_j(X_j^1,K)\mid X,K]\|^2 .
+\]
+Undoing the replacement inside each conditional expectation costs $o(1)$ in $L^1$ by the very same bound. We have proved
+\begin{equation}\label{e:signal}
+         \theta V=\frac1n\sum_j \|P_{t_m/m}F_j(X,K)\|^2+o_{L^1}(1),
+             \qquad t_m=-m\log\rho=O_A(1).
+\end{equation}
+
+Apply Lemma~\ref{l:ball} to a uniformly sampled test index included in the auxiliary variable. If the average on the right of \eqref{e:signal} is at most $\delta^2/2$, then at least half the indices have norm at most $\delta$. The probability of this event therefore goes to zero in the iterated limit of \eqref{e:ball}. It follows that $\zeta_{s_0}\sgn V$ predicts $\zeta_s$ with probability of error tending to zero. The convergence is uniform in the known reference and target, and in $p$ with bounded $mp$, by applying the argument along arbitrary sequences.
+
+\paragraph{Posterior loss and testing.}
+Use the same randomized predictor for $S$ and $S'$ given the observations. Their marginal errors agree, so $\PP(\zeta_S\ne\zeta_{S'})=o(1)$. The pair is independent of the auxiliary placements. Integrating \eqref{e:separate} gives the first assertion of Theorem~\ref{t:main}. For fixed $u,v$, whenever the placement separates them the two errors sum to at least $1-\|\mathsf P_{s_0\oplus u}-\mathsf P_{s_0\oplus v}\|_{\rm TV}$ by binary testing. Averaging and applying \eqref{e:separate} proves the second assertion.
+
+\section{What remains}
+
+The result is conditional on the stationary crossing theorem and uses the same full optimized records as the earlier two-sample criterion. A positive limiting ambiguity at one fixed multiple of $1/m$ would now suffice to exclude linear Hermite mass. Neither such an ambiguity nor the target overlap bound is proved here. The averaging argument requires vanishing off-strip energy divided by $m$. It gives no prescribed power improvement in the allowed noise.
+
+\begin{thebibliography}{9}
+\bibitem{st} EA project, \emph{A stationary crossing process for the odd Hermite support}, research draft \texttt{EA\_stationary\_corridors.tex}.
+\bibitem{def} EA project, \emph{Locating a single plaquette defect from optimized boundary scores}, research draft \texttt{EA\_defect\_locations.tex}.
+\end{thebibliography}
+\end{document}

@@ -1,0 +1,354 @@
+\documentclass[11pt]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,booktabs,microtype}
+\usepackage[a4paper,margin=1.08in]{geometry}
+\usepackage[colorlinks=true,allcolors=blue]{hyperref}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{proposition}[theorem]{Proposition}
+\newcommand{\E}{\mathbb E}
+\newcommand{\PP}{\mathbb P}
+\newcommand{\R}{\mathbb R}
+\newcommand{\Var}{\operatorname{Var}}
+\newcommand{\tr}{\operatorname{tr}}
+\newcommand{\op}{\mathrm{op}}
+\newcommand{\HS}{\mathrm{HS}}
+\newcommand{\one}{\mathbf 1}
+\newcommand{\av}[1]{\langle #1\rangle}
+\newcommand{\dd}{\,\mathrm d}
+\numberwithin{equation}{section}
+\setlength{\emergencystretch}{1em}
+\newcommand{\Cov}{\operatorname{Cov}}
+\newcommand{\eps}{\varepsilon}
+\title{Gaussian perturbations of Ruelle cascades\\
+\large Sharp decay rates and crossing of inverse-volume overlap profiles}
+\author{EA project research draft}
+\date{December 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+We bound overlap retention after a Gaussian tilt of a Ruelle cascade using orthogonal projections onto successive depths of the Poisson tree. With the scalar endpoint regularity in Lopatto's preprint, the squared-overlap profile in the broken symmetry regime decays to its limit at order $t^{-1/2}$ in zero field and $t^{-2}$ in a fixed nonzero field, with $t$ the variance parameter. When the lowest overlap has an atom we compute the integral of the centered profile. We also construct two cascades which share their lower levels and satisfy the Ghirlanda--Guerra identities marked by each other. The profile of their average crosses the scalar profile despite the integral comparison. This is a counterexample at the level of arrays. Realization by independent bonds is open.
+\end{abstract}
+
+\section{Results}
+
+Let $\theta$ be a probability on $[0,1]$ with lower support point $d$. Write $A$ for the Ruelle cascade overlap array with off-diagonal law $\theta$ and diagonal one. Set
+\[
+ m(x)=\theta([0,x]),\qquad m_*=m(d),\qquad
+ H(p)=\int_d^p m(x)^2\dd x\quad(p\ge d).
+\]
+In the application to bond noise, $\theta$ is the image of the SK Parisi law under squaring. Then $d$ is the square of its first support point. Use time $t=\beta^2 c$, corresponding to changing the bond correlation from $1$ to $1-c/n$.
+
+For an exchangeable positive semidefinite array $K$ with diagonal one, define the profile
+\begin{equation}\label{e:profile}
+ F_K(t)=\lim_{M\to\infty}
+ \E\frac{\sum_{j=1}^M K_{0j}\exp(\sqrt t\,Z_j)}
+          {\sum_{j=1}^M\exp(\sqrt t\,Z_j)},\qquad Z\mid K\sim N(0,K).
+\end{equation}
+Use $F_{Y\mid K}(t)$ when the factor $K_{0j}$ is replaced by a bounded jointly exchangeable mark $Y_{0j}$, with the Gaussian conditional on all arrays. Write $\PP_{K,t}$ for the resulting law of the marked pair. These definitions include finite-step cascades. A justification of the limits is given below.
+
+\begin{theorem}\label{t:tail}
+For $d<p\le r\le1$, put $m_-=m(p-)$ and $P_p(t)=\PP_{A,t}(A_{01}\ge p)$. Then
+\begin{equation}\label{e:ret}
+ \left(1-\frac{m_-}{m(r)}\right)e^{-t m(r)^2(r-d)/2}
+ \ \le\ P_p(t)\ \le\
+ (1-m_-)e^{-tH(p)/8}.
+\end{equation}
+In particular $F_A(t)\to d$ as $t\to\infty$. When $m_*>0$ one also has
+\begin{align}
+ F_A(t)-d&\le \frac1{m_*}\int_{(d,1]}(x-d)e^{-tH(x)/8}\theta(\dd x),\label{e:atom}\\
+ \int_0^\infty(F_A(t)-d)\dd t&=\frac{\pi^2}3(m_*^{-2}-1).\label{e:exact}
+\end{align}
+\end{theorem}
+
+\begin{corollary}\label{c:power}
+If $\theta((d,d+x])\asymp x^\gamma$ as $x\downarrow0$ with $\gamma>0$, then
+\[
+ F_A(t)-d\asymp
+ \begin{cases}
+ t^{-1/(1+2\gamma)},&m_*=0,\\
+ t^{-(1+\gamma)},&m_*>0
+ \end{cases}
+ \qquad (t\to\infty).
+\]
+Under the scalar regularity theorem in \cite[Theorems~1.1, B.1]{lop}, the squared SK cascade therefore has
+\begin{align*}
+ F_A(t)&\asymp t^{-1/2}
+   &&\text{in zero field at }\beta>1,\\
+ F_A(t)-d&\asymp t^{-2}
+   &&\text{in a constant nonzero field in the broken symmetry regime}.
+\end{align*}
+Here $\asymp$ means two positive finite comparison constants. These estimates concern a limiting profile, with the thermodynamic limit first.
+\end{corollary}
+
+\begin{theorem}\label{t:join}
+Choose $p>d$ with $b=\theta([p,1])>0$ and $\Var_\theta(x\mid x\ge p)>0$. There exist two jointly exchangeable arrays $A,B$, each with the above cascade law, satisfying
+\begin{equation}\label{e:gg}
+ k\E f\,g(A_{1,k+1})=\E f \int g\,\dd\theta+
+ \sum_{j=2}^k\E f\,g(A_{1j})
+\end{equation}
+for every bounded test $f$ of \emph{both} old arrays on $k$ labels, and likewise with the roles exchanged. At entries below $p$ the arrays agree. For $D=(A+B)/2$ the integrated gap satisfies
+\begin{align}
+ 0\le J(t)&=\int_0^t(F_D(s)-F_A(s))\dd s
+ \le\tfrac12 t e^{-t H(p)/8},\label{e:j}\\
+ J(t)&=\frac{t^2}{48}\E(A_{12}-B_{12})^2+O(t^3),\qquad
+ \E(A_{12}-B_{12})^2=2b\Var_\theta(x\mid x\ge p)>0 .
+ \label{e:small}
+\end{align}
+Thus $F_D(t)>F_A(t)$ at small positive times and $F_D(t)<F_A(t)$ at some later time.
+\end{theorem}
+
+These hypotheses allow continuous support with any nontrivial upper interval. An empirical law assigning mass $1/2$ to each of $A,B$ has barycenter $D$. Independent sampling from this empirical law produces any finite list of roots satisfying the separate marked identities. The example remains at the level of arrays. A criterion applying directly to the graphs of \cite{profile,critical} is given in Section~\ref{s:graph}.
+
+\section{Finite cascades and a reversible perturbation}
+
+We give details of the finite constructions. Take overlaps $q_0<\cdots<q_k$ of positive masses and set $m_j=\theta([0,q_{j-1}])$ for $1\le j\le k$, $m_0=0$. At every vertex at depth $j-1$ attach an independent Poisson process of positive child weights of intensity $m_j x^{-1-m_j}\dd x$. Take products down the paths, then normalize by their sum. The overlap between two leaves is $q_j$ at common prefix length $j$. Here the overlap of a leaf with itself is $q_k$. The extra diagonal $1-q_k$ on \emph{replica} labels in \eqref{e:profile} adds independent Gaussian factors with identical means to the candidate weights. This common factor cancels in the large sample limit. The case of a single support point uses just a constant overlap.
+
+For the joining, choose $L$ first with $q_L\ge p$, $1\le L<k$. Keep the common tree to depth $L$. At each vertex there use two independent copies of the remaining subtree and take all pairs of descendant leaves, with weights given by the common path product times the two separate descendant products. Normalize once by the total sum. Overlaps $A,B$ use their respective paths.
+
+Here are the needed sampling properties. If the remaining mass of each child is an independent mark $Z$ with $\E Z^{m_j}<\infty$, multiplying its Poisson point by $Z$ gives intensity multiplied by $\E Z^{m_j}$, and independent marks biased by $Z^{m_j}$. The total mass at that vertex is a positive stable variable of index $m_j$, up to scale, by the Poisson Laplace formula. It has finite moments of orders less than $m_j$, including every negative order, by integration of the Laplace transform. Induction makes all constructions finite, since the $m_j$ strictly increase and the two independent descendant sums at the split have finite product moment of order $m_L$.
+
+Under sampling, the normalized subtree at depth $j-1$ has the law biased by the power $m_{j-1}$ of its original mass. This follows recursively by the independent biased marks just described. More precisely its child frequencies come from a stable process of index $m_j$ with total biased by power $m_{j-1}$, independently of the next subtree marks. At the split the two marks remain independent because the bias factors over the two subtrees. Given $N$ previous visits to a vertex at depth $j-1$, a new visit chooses a particular occupied child with $n'$ visits with probability
+\[
+ \frac{n'-m_j}{N-m_{j-1}}\qquad(N\ge1).
+\]
+Indeed for Poisson points $x_i$ of intensity $c m x^{-1-m}\dd x$, total $T$ biased by $T^a$, $0\le a<m$, the probability of a specified partition into $l$ blocks of sizes $n_i$ is
+\[
+ \frac{\E \sum_{i_1,\ldots,i_l\ {\rm distinct}}
+     x_{i_1}^{n_1}\cdots x_{i_l}^{n_l}T^{-(N-a)}}{\E T^a}
+ =C_{m,a,c,l}\frac{\prod_j\Gamma(n_j-m)}{\Gamma(N-a)} .
+\]
+Insert the gamma integral for $T^{-(N-a)}$ and use the Poisson factorial moment formula. The remaining integral is proportional to $\int_0^\infty z^{lm-a-1} e^{-c\Gamma(1-m)z^m}\dd z$, independent of $N$. The ratio gives the rule.
+
+Consequently, conditional on all old partitions of both trees, the probability of sharing the first label's path down to level $j$ is $(n_j-m_j)/N$ where $n_j$ counts the labels at that prefix and $N$ now counts all labels. The factors telescope down the path. This is \eqref{e:gg} at every threshold, hence for every test. Conditional on two labels sharing their depth-$L$ prefix, their two overlaps are independent with the law $\theta$ restricted and normalized on $[p,1]$. This proves the discrepancy formula in \eqref{e:small}.
+
+In calculations with the normalized random measure $G$ on the countable leaves we can use its Gaussian tilt $G'$ directly in place of \eqref{e:profile}. Indeed a sample of candidates from $G$ with Gaussian factors yields the ratio of empirical averages in that display. After centering out any common Gaussian, all second moments of the individual weights and inverse second moments of their mean are bounded on compact time intervals, by Jensen and the bounded variances. The numerator and denominator averages have mean square errors $O(1/M)$ conditional on the environment and fresh field and then averaged over those inputs. Since the empirical ratio is bounded, division of the errors by the true denominator gives an unconditional $L^1$ ratio error $O(M^{-1/2})$. For general exchangeable arrays the same conclusion follows by conditioning on the directing law of the exchangeable sequence $(H_{0j},Z_j)_{j\ge1}$. Thus finite-dimensional limits transfer the tilted expectations of bounded continuous marks. Threshold indicators can also be included as separate marks.
+
+
+Consider nonnegative perturbation variances on the levels of the tree, separately on the two branches after a split. A Gaussian field with such covariance increments is the sum of independent centered Gaussian increments on the traversed edges. Multiplication by its exponential and normalization implements the tilt. Constant common Gaussian terms can be dropped. For increment variance $v$ on a level with index $m$, displace each log Poisson point by an independent
+\[
+ N(-mv/2,v).
+\]
+The added deterministic drift is the same in every leaf weight and cancels. On the log scale the intensity of pairs of old and new points is
+\[
+ m e^{-mx}\dd x\,\frac{\exp(-(y-x+mv/2)^2/(2v))}{\sqrt{2\pi v}}\dd y
+\]
+when $v>0$. This measure is symmetric in $x,y$, and a zero variance leaves points fixed. By independent Poisson marking at each vertex the pair of entire trees, with points matched through the displacement, is reversible. The matching retains the subtree attached to each point, with its own displacements, so the statement follows also by induction on depth. It gives stationarity and reversal of $(G,G')$ for all observables invariant under common relabelling, including overlaps between the two systems. Successive independent displacements add variances. In particular the two endpoint measures may be generated by independent half displacements from one stationary middle tree. Indeed reverse the first half of the two-step stationary path, using the symmetric intensity at each vertex.
+
+
+\section{Orthogonal projections onto the successive depths}
+
+Work first with a finite scalar tree. Choose a threshold $p>d=q_0$ with some overlap at least $p$. Write $L$ for the first index with $q_L\ge p$, and $h$ for the last index with $q_h\le r$. Set $m_{k+1}=1$. Color every node at depth $L$ by an independent fair sign, keeping its sign under displacements. Let $f$ be the average color of a leaf under the normalized weights, and $U_t$ the conditional expectation operator for the displacement with variances $t(q_j-q_{j-1})$. The common Gaussian of variance $tq_0$ does not affect normalized weights. Averaging the colors gives
+\[
+ P_p(t)=\langle f,U_t f\rangle_{L^2}.
+\]
+The operators $U_t$ form a self-adjoint semigroup by reversal and addition, hence are positive semidefinite. Let $\Pi_j$ project by conditional expectation onto the first $j$ levels, including the colors once they appear. These projections commute with $U_t$, since the displaced first levels use only their original levels and independent randomness, and $U_t$ is self-adjoint.
+
+\begin{lemma}\label{l:decay}
+If $g=\Pi_jg$ and $\Pi_{j-1}g=0$, then
+\[
+ \|U_tg\|_2\le
+ \exp\!\left(-\frac t8\sum_{i=1}^j m_i^2(q_i-q_{i-1})\right)\|g\|_2 .
+\]
+\end{lemma}
+\begin{proof}
+For a single point of intensity $m e^{-mx}\dd x$ the shift of variance $v$ has $L^2$ operator norm at most $e^{-m^2v/8}$. Indeed conjugation by multiplication with $e^{-mx/2}$ converts it into centered Gaussian convolution times this factor. Independent color marks remain fixed and contribute norm one.
+
+We recall directly the passage from one point to a Poisson process with intensity $\lambda$ on a marked space. For bounded $a$ supported on a set of finite intensity, use
+\[
+ \mathcal E_a=\exp(-\textstyle\int a\,\dd\lambda)\prod_{z\in\mathcal N}(1+a(z)).
+\]
+The Poisson generating formula gives $\E\mathcal E_a\mathcal E_b=\exp(\int ab\dd\lambda)$. Thus $\mathcal E_a$ corresponds isometrically to the vector with components $a^{\otimes l}/\sqrt{l!}$ in the orthogonal sum of symmetric tensor powers of $L^2(\lambda)$, including constants at $l=0$. Both spans are dense. For the Poisson space use step functions on disjoint finite-intensity sets and uniqueness of the generating series for their counts. On the tensor side extract coefficients in scalar multiples of $a$ and polarize. Under independent point transitions with stationary intensity and operator $T$, the corresponding mixed generating formula is $\exp(\int a\,Tb\,\dd\lambda)$. Hence the induced operator acts on the $l$th space as $T^{\otimes l}$. Keeping a projection of each independent mark and redrawing the rest conditionally has the identical description with the one-mark conditional projection in place of $T$.
+
+Apply this representation at the root with each point marked by its independent subtree to depth $j$ and any color at the point itself. For $j=1$ centered functions have only tensor orders $l\ge1$, and the one-point norm proves the claim. For $j>1$, conditioning away the last level acts in each tensor factor by retaining the root coordinate and projecting the subtree through its penultimate level. In the orthogonal complement at least one factor is centered over the final subtree level. More precisely the tensor space splits by the subset of factors in this complement, and each summand is preserved by the transitions because the truncated projections commute with displacement. On each nonempty subset a centered factor contributes the induction bound from levels $2,\ldots,j$, in addition to its root factor from level one. The other factors are contractions. Restriction to symmetric tensors preserves the bound. This proves the lemma.
+\end{proof}
+
+We also have the exact formula
+\begin{equation}\label{e:proj}
+ \|\Pi_j f\|_2^2=
+ \begin{cases}
+ 0,&j<L,\\
+ 1-m_L/m_{j+1},&L\le j\le k.
+ \end{cases}
+\end{equation}
+For $j\ge L$, write $u_\alpha$ for path products through level $j$. Integration over the independent remaining subtree masses replaces the normalized weights at level $j$ by
+\[
+ \pi_\alpha=\frac{u_\alpha^{m_{j+1}}}{\sum_{\alpha'}u_{\alpha'}^{m_{j+1}}}.
+\]
+Indeed, for independent positive stable variables $Z_\alpha$ of common index $m=m_{j+1}<1$ and scale, the expected ratio $u_\alpha Z_\alpha/\sum u_{\alpha'}Z_{\alpha'}$ equals this expression by inserting the Laplace integral for the reciprocal and differentiating the stable transform. The sum of the powered weights is finite by the finite-tree construction with parameters $m_i/m$ for $i\le j$, since taking the $m$th power of every point changes the Poisson index to $m_i/m$. The case $j=k$ needs no integration. Thus $\Pi_j f$ is the average color under the powered cascade. Averaging its square gives the two-sample match probability at level $L$ in that cascade, proving \eqref{e:proj}.
+
+Decompose $f$ into $\Pi_j f-\Pi_{j-1}f$ for $j\ge L$. The components remain orthogonal under displacement. By the lemma and \eqref{e:proj},
+\begin{equation}\label{e:sum}
+ P_p(t)\le
+ \sum_{j=L}^k \frac{m_L(m_{j+1}-m_j)}{m_jm_{j+1}} e^{-t H(q_j)/8}.
+\end{equation}
+The coefficients sum to $1-m_L$ and $m_L=m(p-)$, giving the upper bound in \eqref{e:ret}. When $m_*>0$, the coefficient is at most $\theta(\{q_j\})/m_*$, so integration in $p>d$ gives \eqref{e:atom}.
+
+For the lower bound keep the projection through level $h$ only, using positivity of $U_t$. If $h<L$ the lower bound is zero. Otherwise $\Pi_h f$ uses the powered weights with power $m=m(r)$. Under displacement these are tilted by Gaussian log weights $Y_\alpha$ of variance $tm^2(q_h-d)$, dropping a common deterministic shift. At fixed original tree Jensen gives
+\[
+ \E\frac{\pi_\alpha e^{Y_\alpha}}{\sum_{\alpha'}\pi_{\alpha'}e^{Y_{\alpha'}}}
+ \ \ge\ \pi_\alpha
+ \exp\!\left(-\E\log\sum_{\alpha'}\pi_{\alpha'}e^{Y_{\alpha'}}\right)
+ \ \ge\ \pi_\alpha e^{-tm^2(r-d)/2}.
+\]
+After averaging the colors, all matching coefficients are nonnegative. Thus $\langle\Pi_h f,U_t\Pi_h f\rangle\ge e^{-tm^2(r-d)/2}\|\Pi_h f\|_2^2$, as required.
+
+For general $\theta$ apply nondecreasing finite quantizations tending uniformly to the identity on the support, preserving the events $x\le r$ and $x\ge p$, and keeping the lower support point $d$ with positive mass. If the bottom has an atom, preserve its mass exactly. Such coarsenings produce the corresponding finite cascade laws. Indeed the threshold prediction rule in Section~2 determines the conditional law of the entire new column since each compatible intersection of matches at specified thresholds is the strongest such match. The rule survives coarsening. The empirical Gaussian formula passes at fixed sample size jointly with the threshold indicators by continuity of the Gaussian covariance map and boundedness of the ratios. The uniform approximation then proves convergence of the retention probabilities. The integrated functions $H$ converge uniformly by dominated convergence of the distribution functions almost everywhere. This proves \eqref{e:ret} and \eqref{e:atom}, and implies $F_A(t)\to d$ by integrating in $p$.
+
+\begin{proof}[Proof of Corollary~\ref{c:power}]
+Integration of the lower bound in \eqref{e:ret} up to $r=d+x$ gives
+\[
+ F_A(t)-d\ge
+ \frac{e^{-t m(r)^2 x/2}}{m(r)}\int_{(d,d+x]}(y-d)\theta(\dd y).
+\]
+The integral is comparable to $x^{1+\gamma}$ by restricting to $y-d\in[\eps x,x]$ with $\eps>0$ sufficiently small. Choose $x=t^{-1/(1+2\gamma)}$ if $m_*=0$ and $x=t^{-1}$ otherwise. For the first upper bound integrate \eqref{e:ret}, using $H(d+x)\ge c_0 x^{1+2\gamma}$ for small $x$. For the second use \eqref{e:atom} with $H(d+x)\ge m_*^2 x$ and sum over $j/t<x\le(j+1)/t$, $j\ge0$. The resulting bound is at most a constant times
+$t^{-1-\gamma}\sum_{j\ge0}(j+1)^{1+\gamma}e^{-m_*^2j/8}$.
+
+In the SK application \cite[Theorem~B.1]{lop} gives a positive continuous density at the origin with no lower atom at zero field for $\beta>1$. Squaring gives $\gamma=1/2$. In a constant nonzero field \cite[Theorem~1.1]{lop} gives a positive lower atom at a strictly positive point and a positive continuous density immediately above it in the broken symmetry regime. Squaring preserves $\gamma=1$. Reflection covers negative fields.
+\end{proof}
+
+\section{The integral with a lower atom}
+
+We finish Theorem~\ref{t:tail}. For a finite tree of positive depth let $Z_0,Z_t$ be the two total \emph{unnormalized} masses under stationary displacement by variances $t(q_j-q_{j-1})$. Set $K(t)=\Cov(\log Z_0,\log Z_t)$. Then
+\begin{equation}\label{e:dir}
+ -2K'(t)=F_A(t)-d.
+\end{equation}
+Indeed add common displacements of time $s$ to both matched systems. The joint law does not change since the displacements commute and the starting tree is stationary. In differentiating the product of the log masses at $s=0$, each separate single-system term gives $K'(t)$ by reversal. The cross term from the first variations is
+\[
+ \sum_{j=1}^k(q_j-q_{j-1})\E\sum_{|\alpha|=j}\pi_\alpha^0\pi_\alpha^t
+ = F_A(t)-d ,
+\]
+where $\pi_\alpha^s$ is the normalized mass descending from node $\alpha$ at time $s$. This is because the derivative of the log total in one log point is precisely its descendant probability. The compensating drifts contribute only to the separate terms. For justification condition on both current trees. Each log mass increment at time $s$ is a deterministic drift plus a log average of exponentials of centered Gaussian marks with variances bounded by $s$. The drift is $-s\sum_jm_j(q_j-q_{j-1})/2$. The log average has uniformly bounded second moments on compact time intervals by Jensen applied to both signs of its exponential. Differentiate first with finitely many normalized leaves and pass to countable leaves by dominated convergence in the integrated derivative identity. The derivatives after Gaussian integration by parts involve bounded overlaps and at most one undifferentiated log mass, integrable by the stable moments. Equivalently one can truncate the normalized averages defining the increments while keeping their initial log masses fixed. Continuity then gives \eqref{e:dir}.
+
+Lemma~\ref{l:decay} applied level by level to the centered log total gives $K(t)\to0$, since every nonconstant component sees at least the first positive increment. The total has the law of a constant times a positive stable variable $T$ with $\E e^{-sT}=e^{-s^{m_*}}$. Its log variance is read off from
+\[
+ \E T^z=\frac{\Gamma(1-z/m_*)}{\Gamma(1-z)},\qquad z<m_*,
+\]
+by taking two derivatives of the logarithm at zero. Thus $2K(0)=\pi^2(m_*^{-2}-1)/3$. Integration of \eqref{e:dir} proves \eqref{e:exact}.
+
+For the general case approximate as before, preserving the mass of $d$ exactly. Uniform integrability in time follows from \eqref{e:atom}. For an approximating law $\theta_n$ the integral over times above $T$ is bounded by
+\[
+ 8m_*^{-3}\int_{(d,1]}e^{-T m_*^2(x-d)/8}\theta_n(\dd x).
+\]
+These bounds tend to zero on first taking the upper limit in $n$ and then sending $T$ to infinity, since the atom at $d$ is unchanged. The point mass case gives zero on both sides directly.
+\section{Concavity and crossing}
+
+For the finite joining, perturb by a Gaussian field of covariance $s_1 A+s_2 B$ with $s_i\ge0$. Use leaf kernels here, with constant diagonal $q_k$. Write $A_1=A,A_2=B$ and $f_i(s_1,s_2)$ for the expected $A_i$ between an original and a perturbed draw. Each kernel is an inner product of vectors $v_i$ built from weighted path indicators. Let $m_i(G)=Gv_i$ and $C_{ij}(G)$ be the cross covariance operator of $v_i,v_j$ under $G$. Thus
+\[
+ f_i(s_1,s_2)=\E\langle m_i(G),m_i(G')\rangle.
+\]
+We claim that
+\begin{equation}\label{e:hess}
+ \partial_{s_j} f_i=-\tfrac12\E
+   \langle C_{ij}(G), C_{ij}(G')\rangle_{\HS} .
+\end{equation}
+Differentiate by adding a Gaussian field with covariance $A_j$ to $G'$ only. The infinitesimal drift of the vector $m_i(G')$ is $-C_{ij}(G')m_j(G')$, since the diagonal of $A_j$ is constant. Its first variation along a field direction $z$ is $C_{ij}(G')z$. These identities follow by differentiating the normalized exponential weights once and twice and taking half the trace in the second derivative. For countable leaves one may truncate first. All differentiated pair expectations through any fixed order are finite sums of averages of products of bounded kernels on a fixed number of replicas, by Gaussian differentiation. They are uniformly bounded and converge to the corresponding countable expressions by normalized summation, justifying differentiation also at the boundary by right limits.
+
+Next add the same independent small $A_j$ perturbation to both $G$ and $G'$. The joint law is unchanged since tilts commute and the starting tree is stationary. The derivative of $f_i$ is zero. Its two separate drift terms are equal by reversal, each equal to $\partial_{s_j} f_i$, and the quadratic cross term is the expected Hilbert--Schmidt product in \eqref{e:hess}. This proves the identity.
+
+The derivative matrix is symmetric negative semidefinite. Indeed let $C(G)$ be the full block covariance and $D_z$ be block diagonal with scalar entries $z_1,z_2$ on the two vector spaces. The negative of twice the quadratic form at $z$ equals
+\[
+ \E\tr\big(D_z C(G) D_z C(G')\big)\ge0
+\]
+by positivity of both factors. Thus $f$ is the gradient of a concave function $P$, taken zero at the origin, for instance $P(s)=\int_0^1 s\cdot f(xs)\dd x$. Symmetry of the joining gives
+\[
+ P(t,0)=P(0,t)=\int_0^t F_A(x)\dd x,\qquad
+ P(t/2,t/2)=\int_0^t F_D(x)\dd x .
+\]
+Concavity gives the lower bound in \eqref{e:j}. The supporting plane at $(t,0)$ gives
+\[
+ J(t)\le \tfrac12 t\big(f_2(t,0)-f_1(t,0)\big)
+ \le \tfrac12 t\,\PP_{A,t}(A_{01}\ge p).
+\]
+The second inequality holds because all discrepancies occur inside depth-$L$ clusters. Theorem~\ref{t:tail} gives the stated decay.
+
+To compute the initial derivative for $K=A$ or $D$, expand \eqref{e:hess} at zero in replicas. This gives
+\[
+ F'_K(0+)=-\tfrac12\E K_{12}(K_{12}-2K_{13}+K_{34})
+         =-\tfrac16\Var(K_{12}).
+\]
+The last equality uses \eqref{e:gg} linearly for $K$, first for $K_{13}$ with old test $K_{12}$, then for $K_{34}$ with the same test. Since $\Var(A_{12})-\Var(D_{12})=\E(A_{12}-B_{12})^2/4$, this gives \eqref{e:small}. The remainder is uniform in the finite approximation by boundedness of the differentiated kernel expressions.
+
+For general $\theta$ use the same quantizations as in Theorem~\ref{t:tail} and take a joint subsequential limit of the two arrays. The marked identities pass by continuous tests and bounded measurable extension. The common-prefix property holds on entries strictly below $p$ by convergence, and the second moment discrepancy converges by the threshold-preserving construction. The empirical formula passes the profile limits on each finite interval and the uniform remainder proves \eqref{e:small}. In particular $F_D(t)-F_A(t)=t\E(A_{12}-B_{12})^2/24+O(t^2)$. If the difference were everywhere nonnegative, $J$ could not tend back to zero. This proves Theorem~\ref{t:join}.
+
+\section{A conditional criterion for actual graphs}\label{s:graph}
+
+We give a test on the ordinary array which would force crossing in a graph sequence. Assume the inputs and setting of \cite{critical}, with independent centered bonds of variances $C_{jk}$ satisfying the averaged Lindeberg condition and mean absolute row defect tending to zero. Set $S_{jk}=C_{jk}/\max(1,\sum_l C_{jl},\sum_l C_{kl})$. For a pair of ordinary samples let $X_j$ be the spin product at $j$. Take a joint subsequential limit of the arrays of
+\[
+ n^{-1}X^\top S X,\qquad ((SX)_I)^2,\qquad ((SX)_J)^2,
+\]
+denoted by $D,A,B$ respectively, where $I,J$ are independent uniform sites. Both $A,B$ have the scalar cascade law. The label $B$ in this section denotes a second uniform root. The tilt in \eqref{e:profile} continues to use time $t=\beta^2 c$.
+
+\begin{proposition}\label{p:graph}
+For every such joint limit,
+\begin{equation}\label{e:tangent}
+ 0\le\int_0^t(F_D(s)-F_A(s))\dd s
+ \le t\big(F_{B\mid A}(t)-F_A(t)\big).
+\end{equation}
+If $A_{12}=B_{12}$ almost surely on $\{A_{12}<p\}$ for some $p>d$ and $\PP(A_{12}\ne B_{12})>0$, then the profiles cross. In particular a pointwise lower bound $F_D\ge F_A$ for every such graph would require disagreement arbitrarily close to $d$ whenever there is any disagreement.
+\end{proposition}
+
+\begin{proof}
+We use the weighted replacement result and orthogonal decomposition from \cite[Sections~3 and 5]{critical}. We spell out the extra step for the upper bound. For $e=\{j,k\}$ put
+\[
+ w^i_e=S_{jk}(S_{ij}+S_{ik})/(2C_e),\qquad
+ \bar w=n^{-1}\sum_i w^i ,
+\]
+with zero on zero-variance bonds. Let $v_H$ be the expected squared coefficient norm of the term supported on the bond subset $H$ in the orthogonal product decomposition of the log partition sum conditional on fields. Define
+\[
+ P_c(w)=\sum_H v_H\left(1-\exp\left(-c\sum_{e\in H}w_e\right)\right).
+\]
+Concavity gives
+\[
+ 0\le P_c(\bar w)-\E_I P_c(w^I)
+ \le \E_{I,J}\partial_{w^J-w^I}P_c(w^I),
+\]
+where $\partial_z$ denotes directional differentiation with respect to $w$. By the integral calculation in \cite{critical} the middle expression converges to half the integral in \eqref{e:tangent}.
+
+For a nonnegative direction $z=w^I$ or $w^J$ and $c>0$, $c^{-1}\partial_zP_c(w^I)$ is
+\[
+ \sum_e z_e e^{-cw_e^I}\E\Cov_{x\sim\pi_e}
+   \big(f(W_{\ne e},x),f(W'_{\ne e},x)\big),
+\]
+at fixed roots, with $f$ the log partition sum, $\pi_e$ the original bond law, and $W'$ obtained by independent refresh at rates $1-e^{-cw_e^I}$. In the covariance the same $x$ fills the indicated edge in the two systems. This identity follows by retaining only terms containing $e$ in the orthogonal decomposition. The one-coordinate Taylor bound in \cite[Section~5]{critical} replaces the covariance in expectation by $\beta^2 C_e$ times the mean thermal bond product between the two systems, with error bounded by a constant times
+\[
+ b_e=\E W_e^2\min(1,|W_e|)+C_e\min(1,\sqrt{C_e}).
+\]
+The total expected error tends to zero since $\E z_e=\bar w_e\le1/n$ and $\sum_e b_e=o(n)$. Dropping the attenuation $e^{-cw_e^I}$ costs $O(\E\sum_e C_e z_e w_e^I)=o(1)$ by Cauchy--Schwarz and $\E\sum_e C_e(w_e^I)^2=o(1)$.
+
+The marked overlap with weights $2C_ez_e$ converges on ordinary replicas to $A$ for $z=w^I$ and $B$ for $z=w^J$, since the rooted kernel is $(S(X\cdot SX))_i$ with pointwise product and the spatial edge estimate replaces it by $((SX)_i)^2$. The weighted tilt limit of \cite[Section~3]{critical} thus gives $F_A(t)$ and $F_{B\mid A}(t)$, respectively, for the two marked overlaps after the perturbation. The directional derivatives include the factor $c\beta^2/2=t/2$. This proves \eqref{e:tangent}.
+
+Under the additional hypothesis the last difference is bounded by $\PP_{A,t}(A_{01}\ge p)$, since \eqref{e:profile} only reweights candidates and preserves the specified almost sure agreement. The integral therefore tends to zero by Theorem~\ref{t:tail}. On the other hand
+\[
+ \Var(A_{12})-\Var(D_{12})=\tfrac12\E(A_{12}-B_{12})^2>0,
+\]
+by the conditional independence of uniform sites at finite volume and the mean-square approximation of $n^{-1}X^\top SX$ by $n^{-1}\sum_i((SX)_i)^2$ in \cite{critical}. The slope formula of that paper, with the complete graph for the scalar profile, gives strict positivity of $F_D-F_A$ at small positive times. This forces a later negative difference.
+\end{proof}
+
+No assertion that the last hypothesis holds on a particular independent-bond graph is used or made here. For disjoint macroscopic complete graphs one gets the opposite pointwise behavior, since the component profiles are the decreasing scalar profile at times scaled by the component fractions \cite{critical}.
+
+
+\begin{corollary}\label{c:var}
+For any such graph sequence at zero field and $\beta>1$, under the inputs of \cite{critical} and \cite[Theorem~B.1]{lop}, the variance of the log partition sum diverges. More precisely, use $W'$ obtained by independent replacement at probability $t/(\beta^2 n)$. Then
+\[
+ \liminf_{n\to\infty}\E(f(W)-f(W'))^2\ge
+ \int_0^t F_A(s)\dd s\ \asymp\sqrt t \quad(t\to\infty)
+\]
+where $f$ denotes the log partition sum. On graphs where $D$ has the law of $A$ along the full sequence, the limit exists and equals the integral. This includes the complete graph.
+\end{corollary}
+\begin{proof}
+In the same orthogonal decomposition, with $c=t/\beta^2$, one has
+\[
+ \E(f(W)-f(W'))^2=2\sum_H v_H\big(1-(1-c/n)^{|H|}\big)\le2\Var(f).
+\]
+Using $w_e=1/n$ this sum equals $2P_{-n\log(1-c/n)}(w)$. By \cite[Section~5]{critical} it converges along each ordinary array subsequence to $\int_0^t F_D(s)\dd s$. In fact the weighted derivative bound there is uniform on compact intervals and this weight satisfies the same hypotheses as $\bar w$, with total variance-weighted discrepancy $o(1)$. Use \eqref{e:tangent} and Corollary~\ref{c:power}. The result takes $n\to\infty$ at fixed $t$ before $t\to\infty$ and gives no specified growth rate in $n$.
+\end{proof}
+
+\begin{thebibliography}{9}
+\raggedright
+\bibitem{lop} P.~Lopatto. Parisi measure of the Sherrington--Kirkpatrick model with external field. \href{https://arxiv.org/abs/2610.00127}{arXiv:2610.00127}, 2026.
+\bibitem{profile} EA project. The scalar profile at inverse volume Gaussian noise. \texttt{EA\_profile.tex}.
+\bibitem{critical} EA project. The noise profile at inverse volume. \texttt{EA\_critical\_profile.tex}.
+\end{thebibliography}
+\end{document}

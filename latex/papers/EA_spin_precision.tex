@@ -1,0 +1,371 @@
+\documentclass[11pt]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,microtype}
+\usepackage[margin=1in]{geometry}
+\usepackage[colorlinks=true,allcolors=blue]{hyperref}
+\newcommand{\E}{\mathbb E}
+\newcommand{\tr}{\operatorname{tr}}
+\newcommand{\diag}{\operatorname{diag}}
+\newcommand{\Cov}{\operatorname{Cov}}
+\newcommand{\Var}{\operatorname{Var}}
+\newcommand{\av}[1]{\langle #1\rangle}
+\newcommand{\ind}[1]{\mathbf 1_{\{#1\}}}
+\newcommand{\N}[1]{\left\Vert #1\right\Vert}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\op}{\mathrm{op}}
+\newcommand{\HS}{\mathrm{HS}}
+\newcommand{\dd}{\,\mathrm d}
+\newcommand{\rr}{\mathcal R}
+\newcommand{\MT}{\mathcal T}
+\newcommand{\M}{\mathcal M}
+\newcommand{\sinhh}{\operatorname{sech}}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\title{The precision matrix of a Gaussian Ising spin glass\\through the mean-field critical point}
+\author{Research draft}
+\date{}
+\begin{document}
+\maketitle
+\begin{abstract}
+Consider independent Gaussian couplings with vanishing maximal variance and sums of variances at each vertex at most $1+o(1)$. In zero field the inverse spin correlation matrix is approximated, in every fixed normalized Schatten norm, by the diagonal matrix of one plus these sums minus the coupling matrix. We obtain a deterministic approximation to the spectral measures at the sites in averaged Wasserstein distance. When the row sums tend to one the law of the spin correlation matrix is asymptotically that of $(2-S)^{-1}$ for a standard semicircular variable $S$. This includes high-dimensional Edwards--Anderson free boxes on either side of the shifted critical windows. The proof uses a sparse observation of the spins to estimate the projection of a nonlinear cavity residual onto all linear spin observables.
+\end{abstract}
+
+\section{Results}
+Let $W$ be real symmetric with independent centered Gaussian entries above the diagonal and zero diagonal. Put $s_{ij}=\E W_{ij}^2$,
+$v_i=\sum_j s_{ij}$, $v_*=\max_i v_i$ and $a=\max_{ij}s_{ij}$. We assume
+\begin{equation}\label{regime}
+ a\longrightarrow0,\qquad \Delta=(v_*-1)_+\longrightarrow0.
+\end{equation}
+The spin law on $\{-1,1\}^n$ is proportional to $\exp(\sum_{i<j}W_{ij}\sigma_i\sigma_j)$. Denote its expectation by $\av{\cdot}$ and set
+\[
+ C_{ij}=\av{\sigma_i\sigma_j},\qquad
+ T=I+\diag(v_i)-W,\qquad
+ \eps=\max\{a^{1/10},\Delta\}.
+\]
+The spin means vanish and $C$ is positive definite. For a matrix $A$ put $|A|=(A^\top A)^{1/2}$.
+
+\begin{theorem}[Precision]\label{thm:prec}
+Under \eqref{regime}, for every $\xi>0$,
+\begin{align}
+ \frac1n\E\tr\big((TC-I)(C+I)^{-1}(CT-I)\big)&=O(\eps),\label{reg}\\
+ \frac1n\E\tr(C^{-1}-T)^2&=O_\xi(\eps^{1-\xi}).\label{hs}
+\end{align}
+In particular $n^{-1}\E\tr|TC-I|=O(\sqrt\eps)$. For every fixed $1\le p<\infty$,
+$n^{-1}\E\tr|C^{-1}-T|^p\to0$.
+\end{theorem}
+
+For a real symmetric $A$, let $\mu_{A,i}$ be its spectral measure in the $i$th coordinate. Thus $\int f\,\dd\mu_{A,i}=(f(A))_{ii}$. Its average over sites is the empirical eigenvalue distribution. For $\beta\in[0,1]$ let $S$ have density $(2\pi)^{-1}\sqrt{4-x^2}$ on $[-2,2]$ and define
+\[
+ \mathcal L_\beta=\operatorname{Law}((1+\beta^2-\beta S)^{-1}).
+\]
+
+\begin{theorem}[Spectrum and determinant]\label{thm:law}
+Under \eqref{regime},
+\begin{equation}\label{eq:det}
+ \E\left|\frac1n\log\det C+\frac1{2n}\sum_i v_i\right|\longrightarrow0.
+\end{equation}
+If also $n^{-1}\sum_i|v_i-\beta^2|\to0$ for some $\beta\in[0,1]$, then
+\begin{equation}\label{eq:semicircle}
+ \frac1n\sum_i \E W_1(\mu_{C,i},\mathcal L_\beta)\longrightarrow0.
+\end{equation}
+For arbitrary profiles satisfying \eqref{regime}, Theorem~\ref{thm:tree} gives the corresponding site-dependent law.
+\end{theorem}
+
+For a nearest-neighbor free box $[L]^d$ with bond variance $\beta_d^2/(2d)$, take $d,L\to\infty$ at any relative speed and $\beta_d\to\beta\le1$. The mean deficit from $\beta_d^2$ is $\beta_d^2/L$. Thus \eqref{eq:semicircle} applies, including $\beta_d^2=1+O(1/d)$. At $\beta=1$ the law is supported on $[1/4,\infty)$ and has density $\sqrt{4x-1}/(2\pi x^3)$ there. Its mean is one and its second moment is infinite. These are statements about the full random spin matrix at fixed disorder. The deterministic average of its entrywise square is a separate susceptibility matrix.
+
+\paragraph{Context.}
+In the complete-graph SK model the inverse of the matrix in the TAP linear response formula gives an operator norm approximation for fixed $\beta<1$ by Brennecke, Schertzer, Xu and Yau \cite{bsxy}. See also El Alaoui and Gaitonde \cite{eg} on covariance bounds and Chatterjee \cite{chat} on local fields. Here normalized norms allow the variance profiles in \eqref{regime}, including sequences approaching the critical value from above. The local spectral approximation below concerns a fixed spectral scale. It gives no bound on a largest eigenvalue, and it does not determine spin-glass order at fixed dimension. We prove the estimates from the model definition using the tilted Gaussian calculation of the companion project draft \cite{tilt}. We include the argument for nonuniform bond variances and the sharper accounting of observations that we need.
+
+\section{Sparse observations and a third-moment estimate}
+Suppose $\eps>0$ is sufficiently small. The case $a=0$ is immediate. Write
+\[
+ P_{ij}=s_{ij}/(1+\Delta),\qquad
+ \pi=\eps^2,\qquad \gamma=\sqrt{a/\pi}\le\eps^4 .
+\]
+The matrix $P$ is symmetric, nonnegative and has row sums at most one. Draw $p$ uniformly in $[\pi,2\pi]$. Given $p$ and a Gibbs sample, reveal its spins independently with probability $p$. Let $o$ include the coupling matrix, $p$, the reveal indicators and the observed signs. Use $b_j=\E[\sigma_j\mid o]$ and $Y_i=(P b^2)_i$, with pointwise squares. A superscript $c$ at root $i$ means the analogous experiment with its incident bonds deleted and with $i$ omitted from the reveal. We use the \emph{original} weights in $Y_i^c$.
+
+For a target $X$ defined from the disorder and the spin sample, with finite second moment and independent of the reveal mechanism conditional on them, binary regression gives at fixed $p$
+\begin{equation}\label{pin}
+ \frac{\dd}{\dd p}\E_p\E[X\mid o]^2=
+ \frac{1}{1-p}\sum_j\E_p
+ \frac{\Cov(X,\sigma_j\mid o)^2}{1-b_j^2}.
+\end{equation}
+Use zero for a determined sign, and omit any site excluded from the reveal. Indeed differentiation sums the gains in squared prediction on observing each spin, with the other indicators sampled as usual. The gain is the variance explained by a binary variable, exactly the square of the conditional covariance divided by its variance. Integration bounds the sum of the expected squared conditional covariances under the averaged reveal by $\pi^{-1}\E X^2$. We may condition throughout on additional independent Gaussians.
+
+\begin{lemma}\label{moment}
+Uniformly in the variance profiles,
+\[
+ \frac1n\sum_i\E Y_i^k+\frac1n\sum_i\E (Y_i^c)^k
+ \le C_k\eps^k,\qquad k=1,2,3 .
+\]
+The second sum uses the separate deleted experiment at each $i$.
+\end{lemma}
+\begin{proof}
+Fix a root $i$. Use the deleted law for its exterior data, and independent Gaussian star variables $W_{ij}$. Put
+\[
+ H=\sum_j W_{ij}\sigma_j,\quad Z=\sum_j W_{ij} b_j^c,\quad
+ A=\sum_j s_{ij}(b_j^c)^2,
+\]
+\[
+ F=e^{-v_i/2}\E_c[\cosh H\mid o],\quad
+ G=e^{-v_i/2}\E_c[\sinh H\mid o].
+\]
+In the last two expectations also hold the star fixed. Write
+\[
+ R=e^{-A/2}\cosh Z,\qquad S_1=e^{-A/2}\sinh Z.
+\]
+Let $F_0,R_0$ average $F,R$ over the deleted sample and data at fixed disorder including the star and fixed $p$. Denote Gaussian integration of the star alone by $\E_\star$. We use $\E_c$ also for the entire deleted experiment including the independent star when no conditioning appears. On the event that $i$ is unrevealed the likelihood of its exterior data relative to deletion is $F/F_0$, by summing the sign at $i$. Its spin mean is $G/F$. All of $F,F_0,R,R_0$ have positive constant lower bounds and bounded fixed star moments by Jensen since $A\le v_i\le2$.
+
+We first verify
+\begin{equation}\label{fg}
+ \E_c\{(F-R)^2+(G-S_1)^2\}\le C\gamma^2 .
+\end{equation}
+In the deleted posterior set $u_j=\sqrt{s_{ij}} b_j^c$, $\zeta_j=\sqrt{s_{ij}}(\sigma_j-b_j^c)$ and $K=\E[\zeta\zeta^\top\mid o]$. By \eqref{pin} with target $\sigma_j$ and the maximal weight bound, $\E_c\tr K^2\le 2a/\pi$. Use an independent copy $\zeta'$ given the exterior data. The squared star norm of the difference between the posterior average of $e^{H-v_i/2}$ and $e^{Z-A/2}$ is
+\[
+ e^A\left\{\E_{\zeta,\zeta'}e^{B+B'+U}-2\E_\zeta e^B+1\right\},
+ \quad B=u^\top\zeta,\quad B'=u^\top\zeta',\quad U=\zeta^\top\zeta'.
+\]
+All three exponents are bounded. Expanding in $U$, the constant term in braces is $(\E e^B-1)^2\le C(\E B^2)^2\le C\tr K^2$. The linear term is $\|\E\zeta(e^B-1)\|^2\le C\|K\|_{\op}\E B^2\le C\tr K^2$ by testing against unit vectors. The remainder costs at most $C\E U^2=C\tr K^2$. Repeat with reversed star sign to obtain \eqref{fg}. Jensen also bounds the squared difference of $F_0,R_0$.
+
+We detail how the exterior tests change. For $j\ne i$, restoring the star at fixed exterior data changes $b_j^c$ by
+$\Cov_c(\sigma_j,e^{-v_i/2}\cosh H\mid o)/F$.
+By \eqref{pin} the expectation under deletion of a weighted sum of squared changes is $O(\gamma^2)$ whenever the deterministic nonnegative weights have mass at most one and largest entry at most $a$. The target has bounded second moment by Gaussian integration. For $j=i$ the omitted weight costs $O(a)$. Thus a test whose change is bounded by a constant times such an average of absolute changes can be transferred in first norm with cost $O(\gamma)$ even with density $F/F_0$, by Cauchy--Schwarz. This includes $Y_i^k$ and
+\[
+ L_i=(P Y^{k-1})_i,\qquad k=1,2,3,
+\]
+since $(P^2)_{ij}\le a$ and we use $Y^0=\mathbf 1$. By \eqref{fg} we can also replace $F/F_0$ by $R/R_0$ and $G/F$ by $\tanh Z$ in these bounded Lipschitz tests at cost $O(\gamma)$, using the lower bounds and bounded second moments.
+
+Conditional on the deleted data, $Z$ is Gaussian with variance $A$. The function $\E_\star[R_0^{-1}\mid Z=z]$ is even and log-concave. Indeed $R_0$ is a positive mixture of exponentials of linear functions of the star. Integrate its reciprocal against the orthogonal Gaussian coordinates and apply Pr\'ekopa's theorem \cite[Theorem 3.3]{sw}, multiplying first by $e^{-\alpha z^2}$ and taking $\alpha\downarrow0$ if needed. Thus the function decreases in $|z|$. By the opposite monotonicity of $\tanh^2 z$ and scalar covariance under the probability density $R$ relative to the Gaussian,
+\[
+ \E_\star \frac{R}{R_0}\tanh^2 Z
+ \le \E_\star\frac R{R_0}\ \E_\star R\tanh^2 Z
+ \le \E_\star\frac R{R_0}\ (1-e^{-A}).
+\]
+The last step follows from $\E_\star R\tanh^2 Z=1-e^{-A/2}\E_\star\sinhh Z$ and Jensen applied to the reciprocal of $\cosh Z$. If $A=0$ the assertion is immediate. Since $A=(1+\Delta)Y_i^c$,
+\[
+ 1-e^{-A}\le A-cA^2\le (1-\eps)Y_i^c+C\eps^2 .
+\]
+Consequently on the unrevealed event the tested second moment of $b_i$ is bounded by the tested right side with full means, up to $O(\gamma)$, using the likelihood comparisons in both directions. Here the probability factor $1-p$ is retained throughout.
+
+We need the cost of revealing $i$ with the test $L_i$ present. In the full graph first force $i$ unrevealed, then reveal it. By binary regression the conditional expected absolute change of $b_j$ is $|\Cov(\sigma_j,\sigma_i\mid o)|$ before the new observation. The integrated bound in \eqref{pin} still applies up to a factor two on forcing absence of $i$, since $1-p\ge1/2$. As the weights in $P^2$ have maximal entry at most $a$, the expected change of $L_i$ is $O(\gamma)$. Thus
+$\E[\ind{i\ {\rm revealed}}L_i]\le 2\pi \E L_i+C\gamma$.
+Together the bounds prove
+\[
+ \E L_i b_i^2\le(1-\eps)\E L_i Y_i+C\eps^2\E L_i+C\gamma .
+\]
+Write $M_k=n^{-1}\sum_i\E Y_i^k$. By symmetry the left side averaged over $i$ is $M_k$. The first product on the right averages to at most $M_k$ by H\"older and contraction, also for $k=1$ by row sums. We obtain
+$\eps M_k\le C\eps^2 M_{k-1}+C\gamma$.
+Induct from $M_0=1$. For the deleted estimate transfer $(Y_i^c)^k$ back using the exact likelihood on the unrevealed event and the uniform lower bound
+$\E_\star(F/F_0)\ge c$, which follows from $F\ge c$ and $\E_\star F_0=1$. This proves the lemma.
+\end{proof}
+
+\section{Projecting a nonlinear star function onto the spin span}
+
+Keep root $i$ fixed and write $\av{\cdot}_c$ for the deleted spin expectation with all disorder fixed, including the independent incident bonds used in $H$. For the two functions
+\[
+ f_i(x)=(1+v_i)\sinh x-x\cosh x,\qquad
+ g_i(x)=x\sinh x-v_i\cosh x
+\]
+let $X_i=f_i(H)$ in this law. Define
+\[
+ m_i(p)=\E_c\big(\E_c[X_i\mid o,W]\big)^2
+\]
+at a fixed $p$, with $i$ omitted from the mask. The exterior spin law is independent of the star before forming $X_i$.
+
+\begin{lemma}\label{reveal}
+One has
+\[
+ \frac1n\sum_i m_i(\pi)\le C\eps^3,\qquad
+ \frac1n\sum_i\E\av{g_i(H)}_c^2\le C\eps^2 .
+\]
+\end{lemma}
+\begin{proof}
+For two fixed exterior configurations let $H,H'$ denote their incident linear forms and $c=\sum_j s_{ij}\sigma_j\sigma'_j$. Joint Gaussian integration yields
+\begin{align*}
+ \E_\star f_i(H)f_i(H')&=e^{v_i}\{(1+c^2)\sinh c-c\cosh c\},\\
+ \E_\star g_i(H)g_i(H')&=e^{v_i}\{c\sinh c+c^2\cosh c\}.
+\end{align*}
+For example apply $1+v_i-t\partial_t$ and $1+v_i-u\partial_u$ to
+$e^{v_i(t^2+u^2)/2}\sinh(ctu)$ at $t=u=1$ for the first line. Its absolute value is at most $C|c|^3$, since the linear coefficient vanishes. The second is at most $Cc^2$.
+
+Take two independent deleted posterior spins given the same data. The conditional mean of $c$ is $A$. Its mean squared deviation from $A$ under the averaged reveal is at most $C\gamma$. In fact each covariance between products at $j,k$ is bounded by twice the absolute posterior covariance between individual spins at $j,k$. Sum with weights $s_{ij}s_{ik}$ and apply Cauchy--Schwarz with \eqref{pin}, using $s_{ii}=0$. Since $|c|\le2$, Lemma~\ref{moment} gives root-averaged second and third absolute moments of orders $\eps^2$ and $\eps^3$ respectively. Integrating the two Gaussian identities gives the bounds for the squared posterior predictions averaged over $[\pi,2\pi]$. By \eqref{pin} these squared predictions in expectation increase with $p$. Use the lower endpoint for $f_i$ and $p=0$ for $g_i$.
+\end{proof}
+
+\begin{lemma}\label{project}
+With the supremum inside the disorder expectation,
+\begin{equation}\label{sup}
+ \frac1n\sum_i\E\sup_{w\ne0,\ w_i=0}
+ \frac{|\av{X_i(w^\top\sigma)}_c|^2}
+      {\av{(w^\top\sigma)^2}_c+\|w\|^2}\le C\eps .
+\end{equation}
+An empty supremum is taken as zero.
+\end{lemma}
+\begin{proof}
+Fix the disorder including the star. Use a second mask experiment, with $p$ uniform on $[0,\pi]$, excluding $i$. Denote its prediction of $X_i$ by $b_X$, and the vector of conditional covariances with the exterior spins by $d$. Let $\E_o$ include the random $p$, mask and observed sample at this fixed disorder. Decomposing the correlation into its prediction and covariance parts gives, for every such $w$,
+\[
+ |\av{X_i(w^\top\sigma)}_c|
+ \le (\E_o b_X^2)^{1/2}\av{(w^\top\sigma)^2}_c^{1/2}
+       +(\E_o\|d\|^2)^{1/2}\|w\| .
+\]
+Hence the supremum is at most $\E_o(b_X^2+\|d\|^2)$. After averaging disorder the prediction term is at most $m_i(\pi)$ and the covariance term at most $m_i(\pi)/\pi$ by \eqref{pin}. Apply Lemma~\ref{reveal} and $\pi=\eps^2$.
+\end{proof}
+
+\begin{proof}[Proof of \eqref{reg}]
+Put $B=TC-I$. Summing the central sign, for any vector $u$ and $w=u-u_i e_i$ one gets the exact expression
+\[
+ (Bu)_i=\frac{\av{f_i(H)(w^\top\sigma)}_c-u_i\av{g_i(H)}_c}
+                   {\av{\cosh H}_c}.
+\]
+The denominator is at least one and
+\[
+ \av{(w^\top\sigma)^2}_c
+ \le\av{\cosh H}_c\av{(w^\top\sigma)^2}
+ \le 2\av{\cosh H}_c\{\av{(u^\top\sigma)^2}+u_i^2\}.
+\]
+Dividing the square by $u^\top(C+I)u$ and maximizing over $u$ gives the $i$th diagonal of $B(C+I)^{-1}B^\top$. It is bounded by a constant times the supremum in \eqref{sup} plus $2\av{g_i(H)}_c^2$. This proves \eqref{reg}. Also
+\[
+ \tr |B|\le\|B(C+I)^{-1/2}\|_{\HS}\sqrt{\tr(C+I)}
+         =\sqrt{2n}\|B(C+I)^{-1/2}\|_{\HS},
+\]
+giving the trace norm assertion.
+\end{proof}
+
+\section{Removing the regularization}
+\begin{lemma}\label{inverse}
+For each fixed finite $p\ge1$, uniformly for $v_*\le 2$,
+\[
+ \frac1n\E\tr C^{-p}+\frac1n\E\tr |W|^p\le C_p .
+\]
+\end{lemma}
+\begin{proof}
+Let $H_i=\sum_jW_{ij}\sigma_j$, $d_i=\sinhh^2 H_i$, $q_i=\av{d_i}$ and $\zeta_i=\sigma_i-\tanh H_i$. Conditional on all spins off $i$, the last quantity has expectation zero and variance $d_i$. Hence $\av{\zeta\sigma^\top}=\diag(q_i)=Q$. Taking the covariance of $\zeta-Q C^{-1}\sigma$ gives
+\[
+ C^{-1}\preceq Q^{-1}\av{\zeta\zeta^\top}Q^{-1}.
+\]
+For every fixed $p\ge1$, Jensen and summation over the sign at $i$ show
+\[
+ q_i^{-p}\le\av{\cosh^{2p} H_i}
+ \le \av{\cosh^{2p+1} H_i}_c .
+\]
+The expectation of the right side is bounded by a constant depending only on $p$.
+
+For $i\ne j$,
+$\av{\zeta_i\zeta_j}=-\av{\zeta_i\tanh H_j}$.
+Write $H_j^\circ=H_j-W_{ij}\sigma_i$. Conditioning off $i$ yields
+\[
+ \av{\zeta_i\tanh H_j}
+ =\av{d_i\frac{\tanh(H_j^\circ+W_{ij})-\tanh(H_j^\circ-W_{ij})}{2}}
+ =W_{ij}\av{d_i d_j}+O(W_{ij}^2)
+\]
+with a deterministic constant by the bounded second derivative. Thus with $D_\sigma=\diag(d_i)$,
+\[
+ \av{\zeta\zeta^\top}=Q-\av{D_\sigma W D_\sigma}+E,\qquad
+ |E_{ij}|\le C W_{ij}^2 .
+\]
+The middle term has Schatten $p$ norm at most that of $W$, by contraction and convexity at fixed disorder.
+
+Here are the elementary moment bounds. For even $p$ expand $\tr W^p$ over closed walks. Each distinct unordered edge must occur at least twice with even multiplicity to contribute. The expectation in absolute value is at most a fixed constant times the product of $s_{ij}$ over the distinct edges, since $s_{ij}\le2$. Retain a spanning tree of the walk graph and sum from its leaves using row sums at most two, giving $O_p(n)$ after summing the finitely many equality patterns of the walk. For $\tr E^p$ the same bound follows by absolute values, since each appearing edge now already carries $W_{ij}^2$. Interpolation gives the remaining orders. Finally use eigenvalue monotonicity for positive matrices and Schatten H\"older on the three factors in the upper bound for $C^{-1}$, followed by ordinary H\"older over disorder. This proves the lemma.
+\end{proof}
+
+\begin{proof}[Completion of Theorem~\ref{thm:prec}]
+Let $A=C^{-1}-T$ and $Q_M=\ind{C^{-1}\le M}$ for $M\ge1$. Since $A=-B C^{-1}$,
+\[
+ \|A Q_M\|_{\HS}^2\le(M^2+M)\|B(C+I)^{-1/2}\|_{\HS}^2 .
+\]
+The complementary squared norm divided by $n$ has expectation at most $C_k M^{-k}$ for every fixed $k$. Indeed use Cauchy--Schwarz with the normalized fourth moment of $A$ and the normalized rank of $I-Q_M$, which is at most $M^{-2k}\tr C^{-2k}/n$. Lemma~\ref{inverse} bounds the required moments. Take $M=\eps^{-\xi/2}$ and $k$ sufficiently large for \eqref{hs}. All finite powers follow by interpolation with the bounded moments.
+\end{proof}
+
+\section{A deterministic law for every variance profile}
+Use the substochastic matrix $P$ above and let $p_i=\sum_j P_{ij}$. For each $i$ form a rooted tree of finite words starting with $i$. A word ending at $x$ has one child with last letter $y$ for each $P_{xy}>0$, with edge weight $\sqrt{P_{xy}}$. All earlier letters are allowed again. The root is the word of length one. Let $L$ map the unit vector at each word to the weighted sum of the unit vectors at its children. Its columns are orthogonal with squared norms $p_x\le1$, so
+\[
+ \MT_i=(I-L)^*(I-L)
+\]
+has spectrum in $[0,4]$, diagonal $1+p_x$ and off-diagonal entries minus the edge weights. Write $\nu_i$ for its spectral measure at the root and $\check\nu_i$ for the image of $\nu_i$ by $x\mapsto1/x$. Below we verify that the latter is a probability with mean one.
+
+\begin{theorem}[Site spectral measures]\label{thm:tree}
+Under \eqref{regime},
+\[
+ \frac1n\sum_i\E\left\{W_1(\mu_{C^{-1},i},\nu_i)+W_1(\mu_{C,i},\check\nu_i)\right\}\longrightarrow0.
+\]
+In addition, with $f_\eta(x)=1/\max(x,\eta)$,
+\begin{equation}\label{functional}
+ \lim_{\eta\downarrow0}\limsup_{n\to\infty}
+ \frac1n\E\tr|C-f_\eta(T)|=0 .
+\end{equation}
+\end{theorem}
+
+\begin{proof}
+We first compare positive moments. Replace $T$ by
+$T'=I+\diag(p_i)-W/\sqrt{1+\Delta}$.
+The expected normalized Schatten powers of the difference tend to zero by Lemma~\ref{inverse}. For each fixed $k\ge1$,
+\begin{equation}\label{momtree}
+ \sup_i\E\left|((T')^k)_{ii}-\int x^k\dd\nu_i(x)\right|^2\le C_k a .
+\end{equation}
+We give the walk count. In the expansion for the mean, a diagonal step contributes the bounded deterministic factor $1+p_x$. A contributing off-diagonal edge must be used an even number of times. For any fixed equality pattern of visited vertices retain the product of the variances $P_{xy}$ along a spanning tree rooted at $i$. Summing labels successively at the leaves costs at most one. If the graph of distinct off-diagonal edges has a cycle, or any edge appears at least four times, at least one extra factor at most $a$ remains. Gaussian moments of fixed order change only the constant.
+
+In the remaining terms the walk traverses a tree, each edge once in each direction, with any diagonal steps inserted. This is exactly the expansion at the root of $\MT_i$ in which each step away from the root appends a previously unused letter in the whole walk. The omitted terms of that expansion have total weight at most $C_k a$. Indeed every outward step can be assigned its weight $P_{xy}$ by matching the inward return along the same edge. Conditional on all earlier outward choices the total weight of choosing any previously used letter is at most $(k+1)a$, and all unrestricted outward choices have weight sum at most one. There are only finitely many step patterns. Finally in the variance expansion two closed walks based at $i$ must share a random edge to contribute. Their union is connected. If the union is a tree each walk uses the shared edge at least twice, and otherwise there is a cycle. In either case the previous spanning tree estimate gains a factor $a$, also for the product of their separate expectations. This proves \eqref{momtree}.
+
+By Theorem~\ref{thm:prec}, telescoping powers and Schatten H\"older, $n^{-1}\E\tr |(C^{-1})^k-(T')^k|\to0$. The sum of absolute diagonal entries is at most the trace norm. Thus for a uniform independent site all moments of $\mu_{C^{-1},i}$ differ from those of $\nu_i$ by quantities tending to zero in first norm. This implies the first $W_1$ assertion. For detail, on any subsequence choose a further subsequence with almost sure convergence of all moment differences, coupling the indices on a common probability space. Pathwise, every limit point of the measures on $[0,4]$ is moment determinate. The second sequence is tight and has matching moments at all limit points by the higher moments. Hence the $W_1$ distances tend to zero almost surely. Their second moments are bounded by the expected second moments of the measures, giving convergence in first norm.
+
+To control the origin put $g_i(z)=\int(x+z)^{-1}\dd\nu_i(x)$ for $z>0$. The Schur complement at the root gives the real version of a vector Dyson equation,
+\begin{equation}\label{dyson}
+ g_i(z)=\left(1+p_i+z-\sum_j P_{ij}g_j(z)\right)^{-1}.
+\end{equation}
+This recursion follows since each subtree rooted at a child of type $j$ is a copy of the tree for $j$. For context on matrix Dyson equations see \cite{aek}. On trees cut at finite depth, keeping the same diagonal on the leaves, $0<g_i(z)\le1$ by induction. Passage to the infinite tree follows from convergence of all root moments and the common compact support. Setting $e=\max_i(1-g_i(z))$ in \eqref{dyson} gives $e\le(z+e)/(1+z+e)$, hence $e\le\sqrt z$. In particular
+\[
+ \int x^{-1}\dd\nu_i(x)=1,\qquad
+ \int_{[0,z]}x^{-1}\dd\nu_i(x)\le2(1-g_i(z))\le2\sqrt z .
+\]
+The moment of $x^{-1}$ under $\mu_{C^{-1},i}$ is also exactly one, since $C_{ii}=1$. For fixed $\eta>0$, $f_\eta$ is $\eta^{-2}$-Lipschitz. The mean cost of replacing $1/x$ by $f_\eta$ under either measure is one minus its integral of $f_\eta$. These costs differ by at most $\eta^{-2}W_1(\mu_{C^{-1},i},\nu_i)$. For $\nu_i$ the cost is at most $2\sqrt\eta$. This proves the second assertion by taking limits.
+
+For \eqref{functional} the trace distance from $C$ to $f_\eta(C^{-1})$ has the same normalized cost just bounded. For self-adjoint matrices $H,K$ and Lipschitz $f$,
+$\|f(H)-f(K)\|_{\HS}\le\operatorname{Lip}(f)\|H-K\|_{\HS}$,
+by using the eigenbasis of $H$ for rows and that of $K$ for columns. Apply \eqref{hs} and then Cauchy--Schwarz to control the normalized trace distance between $f_\eta(C^{-1})$ and $f_\eta(T)$. This proves \eqref{functional}.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:law}]
+For \eqref{eq:det} integrate \eqref{dyson}. Specifically,
+\[
+ \frac1n\sum_i\int\log(x+z)\dd\nu_i(x)
+ =-\frac1n\sum_i\log g_i(z)+\frac1{2n}\sum_{i,j}P_{ij}g_i(z)g_j(z).
+\]
+Both derivatives equal $n^{-1}\sum_i g_i(z)$ by differentiating \eqref{dyson} and using symmetry. The difference tends to zero at infinity. Sending $z$ to zero gives $n^{-1}\sum_i p_i/2$. We may transfer the logarithmic integral to $\mu_{C^{-1},i}$ by Theorem~\ref{thm:tree}. Near zero the error from replacing $\log x$ by $\log\max(x,\eta)$ is at most $\eta/x$ in absolute value, with integral at most $\eta$ under either measure. The truncated logarithm is Lipschitz. Since $|p_i-v_i|\le2\Delta$, \eqref{eq:det} follows.
+
+If $n^{-1}\sum_i|v_i-\beta^2|\to0$, the same holds with $p_i$ in place of $v_i$. The fixed moments of $\nu_i$ converge, in mean absolute deviation over sites, to those of $1+\beta^2-\beta S$. Indeed each tree walk pattern can be summed from its leaves. Every diagonal factor tends to $1+\beta^2$ in this averaged sense. Every outward step followed by its return applies the kernel $P$ to the contribution of the subwalk from the child. It sends constants $c$ to $c p_i$, approaching $c\beta^2$, and contracts averaged first norms. Multiplication preserves the approximation because the factors are bounded. For constant row sum the return patterns with $2k$ off-diagonal steps are the Catalan paths of length $2k$, yielding precisely the semicircle moments with scale $\beta$ and shift $1+\beta^2$. This identifies the compactly supported law. The preceding inverse truncation, including at $\beta=1$, now gives \eqref{eq:semicircle}.
+\end{proof}
+
+\section{Entropy}
+A consequence concerns the Gaussian entropy formula for a discrete spin law. Use natural logarithms and let $\mathcal H$ denote its Shannon entropy at fixed disorder.
+
+\begin{corollary}
+Under \eqref{regime},
+\[
+ \frac1n\E\left|\mathcal H-n\log 2-\tfrac12\log\det C\right|\longrightarrow0 .
+\]
+\end{corollary}
+\begin{proof}
+Since $C_{ii}=1$, the trace norm estimate in Theorem~\ref{thm:prec} gives
+$n^{-1}\tr(WC)=n^{-1}\sum_i v_i+o_{L^1}(1)$.
+This remains uniform if all variances are multiplied by any $t\in[0,1]$. For the Gaussian matrix $\sqrt t W$ and its spin matrix $C_t$, Gaussian integration by parts gives
+\[
+ \E\tr(\sqrt t W C_t)=t\sum_{ij}s_{ij}\{1-\E(C_t)_{ij}^2\}.
+\]
+The derivative of $n^{-1}\E\log Z_t$ in $t$ is $(4n)^{-1}\sum_{ij}s_{ij}\{1-\E(C_t)_{ij}^2\}$. The nonnegative correction to the constant leading term tends to zero for each fixed $t>0$ and is bounded uniformly. Integrating gives $n^{-1}\E\log Z_1=\log 2+(4n)^{-1}\sum_i v_i+o(1)$. Gaussian Poincar\'e gives $\Var(\log Z_1)\le\sum_{i<j}s_{ij}\le n$. Combine $\mathcal H=\log Z_1-\tr(WC)/2$ with \eqref{eq:det}.
+\end{proof}
+
+\begin{thebibliography}{9}
+\bibitem{bsxy} C. Brennecke, A. Schertzer, C. Xu and H.-T. Yau.
+The two point function of the SK model without external field at high temperature.
+\href{https://arxiv.org/abs/2212.14476}{arXiv:2212.14476}.
+\bibitem{eg} A. El Alaoui and J. Gaitonde.
+Bounds on the covariance matrix of the Sherrington--Kirkpatrick model.
+\href{https://arxiv.org/abs/2212.02445}{arXiv:2212.02445}.
+\bibitem{chat} S. Chatterjee. Spin glasses and Stein's method.
+\emph{Probab. Theory Relat. Fields} \textbf{148} (2010), 567--600.
+\href{https://doi.org/10.1007/s00440-009-0240-8}{doi:10.1007/s00440-009-0240-8}.
+\bibitem{aek} O. Ajanki, L. Erd\H os and T. Kr\"uger. Stability of the matrix Dyson equation and random matrices with correlations. \href{https://arxiv.org/abs/1604.08188}{arXiv:1604.08188}.
+\bibitem{sw} A. Saumard and J. A. Wellner. Log-concavity and strong log-concavity, a review. \href{https://pmc.ncbi.nlm.nih.gov/articles/PMC4847755/}{Statistical Surveys \textbf{8} (2014)}, 45--114.
+\bibitem{tilt} Companion project draft. A tilted Gaussian cavity law and mean-field response on graphs of large degree. \texttt{EA\_tilted\_cavity.tex}.
+\end{thebibliography}
+\end{document}

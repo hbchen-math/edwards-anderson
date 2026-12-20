@@ -1,0 +1,364 @@
+\documentclass[11pt]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,microtype}
+\usepackage[a4paper,margin=1.04in]{geometry}
+\usepackage[colorlinks=true,allcolors=blue]{hyperref}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\numberwithin{equation}{section}
+\newcommand{\E}{\mathbb E}
+\newcommand{\PP}{\mathbb P}
+\newcommand{\R}{\mathbb R}
+\newcommand{\one}{\mathbf 1}
+\newcommand{\dd}{\,\mathrm d}
+\newcommand{\cH}{\mathcal H}
+\newcommand{\sgn}{\operatorname{sgn}}
+\newcommand{\Var}{\operatorname{Var}}
+\setlength{\emergencystretch}{1em}
+\title{Coupling opposite spin products by Gaussian flows\\
+\large Tests with four and nine ground states on separated shells}
+\author{EA project research note}
+\date{19 December 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+We construct couplings of opposite ground-state spin products by solving a Gaussian continuity equation. For $n$ disjoint separating shells let $\Delta$ be the mean probability that replacing two shells independently gives four spin products with negative product. For every fixed level $q\in(0,1)$ the noise threshold is at most $C_q(n^{-2}+n^{-1}\sqrt\Delta)$. The dependence on $\Delta$ is sharp for general functions odd on each shell. A second test uses three shell inputs and three independent inputs on other shells. If the resulting sign matrix is typically singular in groups of growing size, we obtain couplings with asymptotically unbiased marginals and displacement $o(n^{-1/2})$. This permits two independent response profiles on a shell. We give planar conditions in terms of disagreement paths and boundary spin assignments. Their verification on growing Gaussian squares remains open.
+\end{abstract}
+
+\section{Two finite tests}\label{sec:tests}
+
+Let $J$ be a standard Gaussian bond vector in a finite free square. Maximize $\sum_{e=uv}J_e\sigma_u\sigma_v$ over Ising spins. For fixed distinct probes $x,y$ write $f(J):=\sigma_x\sigma_y$. The maximizing bond word is unique almost surely. Take $n$ disjoint sets of bonds $S_1,\dots,S_n$ such that reversing the signs on any one of them reverses $f$. One may use the $n=|x-y|_1$ edge boundaries of graph balls centered at $x$ of radii $0,\dots,n-1$. We call the sets shells. The analytic results hold for any sign function odd in each shell separately.
+
+For a standard Gaussian $Z$ independent of $J$, set
+\begin{equation*}
+ C(p):=\E[f(J)f((1-p)J+\sqrt{p(2-p)}Z)]\qquad\text{and}\qquad C(p_q)=q,\quad 0<q<1.
+\end{equation*}
+The Hermite expansion gives $C(1-e^{-s})=\E e^{-sD}$, where $D$ is the total degree under the squared coefficients in the orthonormal Hermite basis. Every contributing index has odd degree in every shell, so $D\ge n$. Thus $p_q$ exists uniquely. The notation also applies to a random probe pair, independent of the disorder and held fixed in all changes, by first averaging the squared coefficient laws over the pair. We refer to $\lim_{n\to\infty}\PP(D\le Kn)=0$ for every fixed $K$ as degree escape. This is equivalent to $n p_q\to0$ for every fixed $q$, by the Laplace transform formula.
+
+\subsection{Four optimizations}
+
+Let $J^i,J^j$ replace the two indicated shells by independent fresh Gaussian inputs. Use both same replacements for $J^{ij}$. Define
+\begin{equation}\label{eq:four}
+ d_{ij}:=\PP\{f(J)f(J^i)f(J^j)f(J^{ij})=-1\}
+ \quad\text{and}\quad
+ \Delta:=\frac{1}{n^2}\sum_{i\ne j}d_{ij}.
+\end{equation}
+The probability averages all the Gaussian inputs. For random probes it is computed at the fixed pair.
+
+\begin{theorem}\label{thm:four}
+For an absolute constant $C$ one has
+\begin{equation}\label{eq:threshold}
+ p_q\le \frac{C}{q^2}\left(\frac1{n^2}+\frac{\sqrt\Delta}{n}\right).
+\end{equation}
+For uniform ordered distinct probes in any side-$r$ window, using the graph-ball shells for each pair, one has
+\begin{equation}\label{eq:window}
+ p_q\le \frac{C}{q^2}\left(\frac1{r^2}+\frac{\sqrt{\E_{x,y}\Delta}}{r}\right).
+\end{equation}
+If $\Delta$ tends to zero in \eqref{eq:threshold}, or its average tends to zero in \eqref{eq:window}, there exist couplings of two disorders at the same probes and with opposite pair products. Their common marginal density relative to the original joint law converges to one in $L^2$, and their distance is almost surely at most a deterministic $o(n^{-1/2})$ or $o(r^{-1/2})$, respectively.
+\end{theorem}
+
+\subsection{Nine optimizations}
+
+Partition the indices into deterministic groups of size at least $B$. For each index $i$, condition on all bonds outside the union of its group's shells. Write $X$ for the input on $S_i$ and $Y$ for the input on the other shells of its group. With the conditioning understood, write $F(X,Y)$ for $f$. Generate independent standard Gaussian inputs $X_1,X_2,X_3$ and $Y_1,Y_2,Y_3$ of the respective dimensions. Define
+\begin{equation}\label{eq:nine}
+ \Delta_3:=\frac1n\sum_{i=1}^n\PP\{\det(F(X_a,Y_b))_{a,b=1}^3\ne0\},
+\end{equation}
+where we also average the outside bonds. For a group of one, $Y$ is the empty input. The groups need not be contiguous.
+
+\begin{theorem}\label{thm:nine}
+If $B$ tends to infinity and $\Delta_3$ tends to zero along a sequence, then degree escape holds. The couplings in Theorem~\ref{thm:four} exist with the stated marginal and distance bounds.
+\end{theorem}
+
+One can check this criterion by first choosing a large fixed group size, testing the nine optimizations and then increasing the group size. It suffices that for each integer $B\ge2$ the upper limit of the smallest $\Delta_3$ over groups of size at least $B$ be zero. Indeed choose $B$ increasing sufficiently slowly by diagonal selection. On the ball shells one may in particular take residue classes modulo $\lfloor n/B\rfloor$ for $n\ge2B$, so distinct shells in a group are separated in radius by at least $n/(2B)$.
+
+Theorem~\ref{thm:four} will use one explicit Gaussian vector field per shell. For Theorem~\ref{thm:nine} we choose a density using only one shell and the frozen exterior of its group. This preserves conditional independence within the group. The distinction between two and three response directions enters through an odd map from a sphere to the plane.
+
+\section{From a vector field to a coupling}\label{sec:flow}
+
+Write $\gamma$ for the standard Gaussian law and $P_s$ for the Ornstein--Uhlenbeck operator at time $s$, with correlation $e^{-s}$. A Gaussian divergence in this note is the adjoint of the gradient. Thus we seek a nonnegative weight $w$ of mean one and a square-integrable vector field $V$ satisfying
+\begin{equation}\label{eq:adjoint}
+ \E[fw h]=\E[V\cdot\nabla h]
+\end{equation}
+for every polynomial $h$. For random probes this identity is required conditionally on the probes, with $\E[w\mid x,y]=1$. Below the weights and fields are bounded for each fixed finite problem.
+
+\begin{proposition}\label{prop:flow}
+Suppose \eqref{eq:adjoint} holds with bounded $w,V$. Put $v:=\E(w-1)^2$ and $b:=\E|V|^2$. Then for $s>0$,
+\begin{equation}\label{eq:resolvent}
+ C(1-e^{-s})\le 1-\frac{1}{1+v+b/s}.
+\end{equation}
+There is a symmetric coupling of two disorders $J_0,J_1$ with the same probes, common marginal density $w$ relative to the original joint law and opposite products $f(J_0)=-f(J_1)$ almost surely, such that
+\begin{equation}\label{eq:W1}
+ \E|J_0-J_1|\le 2\E |V|\le2\sqrt b.
+\end{equation}
+\end{proposition}
+
+\begin{proof}
+For every $\lambda\in\R$ use \eqref{eq:adjoint} and Cauchy--Schwarz to bound
+\begin{equation*}
+ |\E[f h]|^2\le
+ \left(\E(1-\lambda w)^2+\lambda^2 b/s\right)
+ \left(\E h^2+s\E|\nabla h|^2\right).
+\end{equation*}
+The supremum of the left side divided by the second factor over nonzero polynomials is $\E(1+sD)^{-1}$ by Hermite expansion and truncation, allowing coefficients to depend on the probes. This dominates $\E e^{-sD}$. Minimizing over $\lambda$ proves \eqref{eq:resolvent}.
+
+For the coupling, fix the probes and put $g:=fw$. It has zero mean by testing with one. The two probability densities $w+g$ and $w-g$ have disjoint supports up to null sets and give the two signs of $f$. For $\eta,\delta>0$ and $t\in[0,1]$ interpolate between regularized versions of these densities using
+\begin{equation*}
+ \rho_t:=\frac{\eta+P_\delta(w+(1-2t)g)}{1+\eta}
+ \quad\text{and}\quad
+ v_t:=-\frac{2e^{-\delta}P_\delta V}{(1+\eta)\rho_t}.
+\end{equation*}
+The operators act on each component of $V$. For smooth compactly supported $h$,
+\begin{equation*}
+ \frac{\mathrm d}{\mathrm dt}\E[\rho_t h]=-2(1+\eta)^{-1}\E[gP_\delta h]
+ =\E[\rho_t v_t\cdot\nabla h].
+\end{equation*}
+Here \eqref{eq:adjoint} extends by Hermite truncation in Gaussian $H^1$, and $\nabla P_\delta h=e^{-\delta}P_\delta\nabla h$. This is the continuity equation for the Lebesgue densities $\rho_t\,\mathrm d\gamma/\mathrm dx$. The fields $v_t$ are smooth, bounded and globally Lipschitz uniformly in $t$ for fixed regularizers. Indeed $\rho_t$ has a positive lower bound, and the differentiated Gaussian kernels have finite $L^1$ norm. Start with density $\rho_0$ relative to $\gamma$ and solve $\dot J_t=v_t(J_t)$. The Jacobian of the flow multiplied by the Lebesgue density at the moving point is constant by the continuity equation, proving that the time-$t$ density is $\rho_t$. Therefore
+\begin{equation*}
+ \E|J_1-J_0|\le\int_0^1\E[\rho_t|v_t|]\dd t
+ \le 2\E |V|.
+\end{equation*}
+As $\eta,\delta$ decrease to zero the endpoint densities converge in $L^1$ to $w\pm g$, by strong continuity in $L^2$. The endpoint laws are tight, hence so are the couplings. Pass to a weak limit and use lower semicontinuity of distance, or first truncate distance at a fixed bound and then increase the bound. This gives the two required endpoint laws. Exchange the endpoints with independent probability one half and finally average over the probes.
+\end{proof}
+
+If $v=o(1)$ and $b=o(1/n)$, take $a_n=o(n^{-1/2})$ slowly enough that $\sqrt b/a_n\to0$. Condition the coupling on distance at most $a_n$, an event of probability $1-o(1)$ by \eqref{eq:W1}. The new common marginal density has mean one and is bounded by $w/(1-o(1))$, so converges to one in $L^2$. The same construction works with $r$ in place of $n$. In the ground-state setting, folding each input into its winning gauge gives cone couplings of the kind considered in \cite[Section 4]{cover}. Conditional Jensen decreases the density second moment. The relative gauge is separating and recovers the original distance when applied to one folded input.
+
+\section{A normalized current on each shell}\label{sec:four}
+
+Let $P_t^i$ act only on the bonds in $S_i$, with $0<t\le1$. Use $\E_i$ for Gaussian integration in those bonds alone. Set
+\begin{equation*}
+ h_i:=1-fP_t^i f,\qquad m_i:=\E_i h_i,
+ \qquad w_i:=h_i/m_i
+ \quad\text{and}\quad V_i:=m_i^{-1}\int_0^t\nabla_i P_u^i f\dd u .
+\end{equation*}
+The field is extended by zero off $S_i$. All quantities are defined up to null sets. At fixed exterior inputs $m_i$ is twice the conditional probability that this partial perturbation reverses $f$. It has an absolute lower bound
+\begin{equation}\label{eq:lower}
+ m_i\ge c\sqrt t.
+\end{equation}
+To see this, first rotate the shell from its input to its negative along a Gaussian circle in $k$ equal steps, where $k:=\lceil\pi/\arccos(e^{-t})\rceil$. Consecutive inputs have correlation $\cos(\pi/k)\ge e^{-t}$, so their disagreement probability is at most $m_i/2$ by Hermite positivity. At least one step must give a disagreement by oddness. Thus $m_i\ge 2/k$, proving \eqref{eq:lower}.
+
+An expansion in orthonormal Hermite polynomials on $S_i$ gives
+\begin{equation}\label{eq:shell}
+ \E_i[f w_i h]=\E_i[V_i\cdot\nabla_i h]
+ \quad\text{and}\quad
+ \E_i|V_i|^2=\frac{1}{m_i^2}\sum_{|\alpha|>0}
+ \frac{(1-e^{-t|\alpha|})^2}{|\alpha|}|\widehat f_i(\alpha)|^2
+ \le\frac{t}{m_i},
+\end{equation}
+where $\widehat f_i$ is the expansion at fixed exterior inputs. The last step uses $1-e^{-v}\le v$ and $m_i=\sum_\alpha (1-e^{-t|\alpha|})|\widehat f_i(\alpha)|^2$. The integral defining $V_i$ is bounded since for a bounded scalar $F$, differentiation in any unit direction gives $|\nabla_i P_u^i F|\le\|F\|_\infty/\sqrt{e^{2u}-1}$. With
+\begin{equation*}
+ w:=\frac1n\sum_i w_i\quad\text{and}\quad V:=\frac1n\sum_i V_i
+\end{equation*}
+we have \eqref{eq:adjoint} and $b\le C\sqrt t/n$ by disjointness. We estimate the density variance by a second replacement.
+
+\begin{lemma}\label{lem:cov}
+For each distinct $i,j$, let $d_{i,t;j}$ be the probability in \eqref{eq:four} when shell $i$ receives a Gaussian update of correlation $e^{-t}$ and shell $j$ an independent full replacement. At the fixed probes,
+\begin{equation}\label{eq:cov}
+ |\E[(w_i-1)(w_j-1)]|\le C t^{-1}\sqrt{d_{i,t;j}d_{j,t;i}}\le C t^{-1} d_{ij}.
+\end{equation}
+\end{lemma}
+\begin{proof}
+The projections $\E_i,\E_j$ commute and $\E_i w_i=\E_j w_j=1$. Thus the covariance equals $\E[((1-\E_j)w_i)((1-\E_i)w_j)]$. Use primes for the quantities after fully replacing $j$. By integrating over $i$ and using $|m_i-m_i'|\le\E_i|h_i-h_i'|$,
+\begin{equation*}
+ \E_i|w_i-w_i'|\le\frac{2}{m_i}\E_i|h_i-h_i'|.
+\end{equation*}
+Couple both evaluations of $P_t^i$ with the same Gaussian noise. The two sign products differ precisely on the event defining $d_{i,t;j}$, so $\E|h_i-h_i'|\le2d_{i,t;j}$. Since both normalized variables are in $[0,2/(c\sqrt t)]$, we obtain
+\begin{equation*}
+ \E|(1-\E_j)w_i|^2=\tfrac12\E|w_i-w_i'|^2\le C t^{-1}d_{i,t;j}.
+\end{equation*}
+Interchanging $i,j$ and using Cauchy--Schwarz gives the first inequality. For the second fix all coordinates outside $i$ and the replacement at $j$. Then $f(J)f(J^j)$ is a sign function of the $i$ input, whose disagreement probability under $P_t^i$ is at most that under an independent replacement by Hermite positivity. Integrate to finish.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:four}]
+At fixed probes $\E w_i^2\le C/\sqrt t$ by boundedness and normalization. Thus
+\begin{equation}\label{eq:action4}
+ v\le C\left(\frac{1}{n\sqrt t}+\frac{\Delta}{t}\right)
+ \qquad\text{and}\qquad b\le C\frac{\sqrt t}{n}.
+\end{equation}
+For windows the number of sites at distance $d$ from one probe is at most $4d$, so $\E_{x,y}(1/n)\le C/r$. The same estimates hold with $r$ in place of $n$ and the averaged defect in place of $\Delta$.
+
+Write $N$ for $n$ or $r$ and $D_0$ for the corresponding defect. If $y:=C_1(q^{-1}N^{-1}+q^{-1/2}\sqrt{D_0})\le1$, take $\sqrt t=y$ and $s=C_2 y/(qN)$ with large enough absolute constants. Then \eqref{eq:action4} gives $v+b/s\le q$ and \eqref{eq:resolvent} gives $C(1-e^{-s})<q$. If $y>1$, use $C(1-e^{-s})\le \E e^{-sn}\le C/(sN)$ from $n\ge1$ and the inverse moment estimate. This gives $p_q\le C/(qN)\le C y/(qN)$. These bounds imply \eqref{eq:threshold} and \eqref{eq:window}. For $D_0\to0$ take $\sqrt t=N^{-1/2}+D_0^{1/4}$ for all sufficiently large indices, obtaining $v=o(1)$ and $b=o(1/N)$. Apply the construction following Proposition~\ref{prop:flow}.
+\end{proof}
+
+The estimate also works for nonnegative deterministic shell weights $\lambda_i$ summing to one. In \eqref{eq:action4} replace $1/n$ by $\sum_i\lambda_i^2$ and $\Delta$ by $\sum_{i\ne j}\lambda_i\lambda_j d_{ij}$. This follows from \eqref{eq:shell} and \eqref{eq:cov} with the indicated weights. Only disjointness and oddness were used. Disjoint enlargements of the shells containing the original cuts are allowed in this argument if one uses the original cut reversal inside each enlarged shell for the sign symmetry. In that case \eqref{eq:lower} follows by rotating only the cut in the $k$ steps and invoking monotonicity of the disagreement probability in all noise times to bound each step by $m_i/2$, conditionally on the exterior of the enlarged shell.
+
+\section{A common density for two response directions}\label{sec:nine}
+
+The following consequence of oddness uses the obstruction to an odd unit-vector map from a two-sphere to the circle in Gaussian Sobolev theory. It is also implied by the two-variation result of the project \cite[Theorem 1.1]{two}, applied after truncating a map radially at small norm. We include the qualitative proof.
+
+\begin{lemma}\label{lem:small}
+For each $a>0$ there is $\delta(a)>0$ such that every odd map $g:\R^m\to\R^2$ in Gaussian $H^1$ with $\E\|Dg\|_{\rm HS}^2\le1$ satisfies
+\begin{equation*}
+ \PP\{|g|\le a\}\ge\delta(a).
+\end{equation*}
+The bound is uniform in $m$.
+\end{lemma}
+\begin{proof}
+If it failed, approximation by odd Hermite polynomials, with $a$ replaced by $a/2$, would give a sequence of smooth maps with uniformly bounded energy and probabilities tending to zero. The $L^2$ norms are uniformly bounded by the Gaussian Poincar\'e inequality. For each such map take a standard Gaussian $m$ by $3$ matrix $Z$ and restrict to $h(u):=g(Zu)$ on $S^2$. At fixed $u$, the image of $u$ and those of an orthonormal tangent basis are independent standard Gaussian vectors. Thus the expected spherical energy is twice the Gaussian energy, and the expectations of the spherical squared norm and the small-value fraction equal the corresponding Gaussian quantities. By Markov's inequality choose realizations with bounded $H^1$ norms and small-value fractions tending to zero.
+
+On the fixed sphere a subsequence converges in $L^2$ and weakly in $H^1$. Indeed the squared coefficients in spherical harmonics above index $l$ have total at most the energy divided by $(l+1)(l+2)$. The limit is odd and has norm at least $a/2$ almost everywhere. Normalizing it gives an odd $H^1$ map $k:S^2\to S^1$, by composing with the Lipschitz map $v\mapsto v/\max(|v|,a/2)$.
+
+To see the contradiction, approximate $k$ strongly in $H^1$ by smooth odd maps into the plane. By taking a subsequence, on almost every great circle the restrictions converge in $H^1$ of the circle, hence uniformly. In fact the average of the squared restriction errors in this norm is bounded by the squared spherical errors, by rotation invariance, so a subsequence with summable errors suffices. On such a circle the limit is continuous, unit and odd. Its winding is odd, since a continuous argument increases by the same odd multiple of $\pi$ over each half-turn. The integral of $k_1\dd k_2-k_2\dd k_1$ along the circle is therefore a nonzero multiple of $2\pi$. Stokes' theorem for the smooth approximations gives instead the limit $2\int_H \mathrm d k_1\wedge\mathrm d k_2$ on a hemisphere $H$. Products of derivatives converge in $L^1$ by Cauchy--Schwarz, and the boundary integrals converge by the restriction convergence. This limit is zero because $|k|=1$ almost everywhere forces the differential to have rank at most one.
+\end{proof}
+
+For a centered square-integrable function $U$ of a standard Gaussian vector $X$, possibly taking values in a separable real Hilbert space $\cH$, set
+\begin{equation*}
+ \|U\|_{-1,X}^2:=\sum_{\alpha\ne0}\frac{\|\widehat U(\alpha)\|_{\cH}^2}{|\alpha|}.
+\end{equation*}
+The dual norm is the square root of the Gaussian Dirichlet integral on centered maps, by Cauchy--Schwarz in the coefficients.
+
+\begin{lemma}\label{lem:minimax}
+Let $U:\R^m\to\cH$ be odd with $\|U\|_{\cH}\le1$. Denote by $\tau$ the infimum of $\E\|U-PU\|_{\cH}^2$ over orthogonal projections $P$ of rank at most two on the target. For each $a>0$ there exists a finite $M=M(a)$, independent of both spaces, such that
+\begin{equation}\label{eq:minimax}
+ \inf_{0\le h\le M,\ h\ {\rm even},\ \E h=1}\|hU\|_{-1,X}^2
+ \le a^2+M^2\tau .
+\end{equation}
+\end{lemma}
+\begin{proof}
+Take $M\ge1/\delta(a)$ in Lemma~\ref{lem:small}. Fix a projection $P$ as in the lemma and identify its range with a subspace of $\R^2$. In the Hilbert space of odd Hermite coefficients with the indicated negative norm, take the closed convex hull of the maps $h PU$ under the constraints in \eqref{eq:minimax}. The set before closure is already convex. If its distance to zero exceeded $a$, the direction of its nearest point and the dual norm formula would give an odd planar $g$ of Dirichlet integral at most one with
+\begin{equation*}
+ \E[h\langle PU,g\rangle]>a
+\end{equation*}
+for every such $h$. But the normalized indicator of $\{|g|\le a\}$ is admissible by Lemma~\ref{lem:small}, a contradiction. Orthogonality between the two target subspaces gives
+\begin{equation*}
+ \|hU\|_{-1,X}^2=\|hPU\|_{-1,X}^2+\|h(I-P)U\|_{-1,X}^2
+ \le\|hPU\|_{-1,X}^2+M^2\E\|(I-P)U\|^2.
+\end{equation*}
+Taking the infima proves \eqref{eq:minimax}.
+\end{proof}
+
+We apply this to $U(X):=F(X,\cdot)$ in the $L^2$ space of the other shells in a group, with the frozen exterior held fixed. Thus $\tau$ is the sum of squares of the singular values beyond the first two, by the spectral decomposition of the covariance operator $\E_X[U\otimes U]$. The following elementary argument estimates it from \eqref{eq:nine} without computing any singular vectors.
+
+\begin{lemma}\label{lem:gram}
+At fixed exterior input,
+\begin{equation}\label{eq:gram}
+ \PP\{\det(F(X_a,Y_b))_{a,b=1}^3\ne0\mid\text{exterior}\}\ge\frac38 \tau^2 .
+\end{equation}
+\end{lemma}
+\begin{proof}
+For three fixed rows $U_a=U(X_a)$ form the Gram matrix $G=(\langle U_a,U_b\rangle)_{a,b=1}^3$. Expanding the squared determinant and integrating the three independent columns gives $3!\det G$, since the integral in each column is the corresponding inner product. A three by three sign matrix has determinant zero or $\pm4$, by subtracting its first row from the others and using the row norm bound $3^{3/2}<8$. The Gram determinant equals the product of the squared distances of successive rows from the span of earlier rows. The first is one. Each subsequent squared distance has conditional expectation at least $\tau$, because the previous span has dimension at most two. The result follows by successive conditioning.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:nine}]
+For each index choose an even density $w_i$ as in Lemma~\ref{lem:minimax}, depending only on $S_i$ and the frozen exterior of its group and with error at most $a^2$ above the infimum. The choice can be made measurably. In each shell dimension take even finite partitions increasing to generate the Borel sets modulo $X\mapsto-X$. Conditional averages approximate every bounded even density in $L^2$. In the finite-dimensional polytope of densities on each partition with mean one and values in $[0,M]$ take a countable dense family. The resulting countable infimum agrees with the required one by continuity in $L^2$, and the first admissible near-minimizer is measurable in the frozen exterior. In particular this choice does not require a measurable selection of singular vectors.
+
+Define the shell field and its average by
+\begin{equation*}
+ V_i:=\int_0^\infty \nabla_i P_u^i(f w_i)\dd u,\qquad
+ V:=n^{-1}\sum_i V_i
+ \quad\text{and}\quad w:=n^{-1}\sum_i w_i.
+\end{equation*}
+These fields are bounded by the integrable gradient estimate following \eqref{eq:shell}, with $M$ in the numerator. Since $f w_i$ is odd in the shell, its shell mean vanishes. The Hermite calculation of \eqref{eq:shell} now gives \eqref{eq:adjoint} and
+\begin{equation*}
+ \E[|V_i|^2\mid\text{frozen exterior}]=\|w_i U\|_{-1,X}^2.
+\end{equation*}
+The norm on the right integrates the other group inputs in the target Hilbert space. By disjointness, Lemmas~\ref{lem:minimax} and~\ref{lem:gram} and Jensen's inequality,
+\begin{equation}\label{eq:rankbounds}
+ b\le n^{-1}\big(2a^2+M^2\sqrt{8\Delta_3/3}\big)
+ \qquad\text{and}\qquad v\le M/B.
+\end{equation}
+For the variance, conditional on the exterior of a group, its weights are independent with mean one and second moment at most $M$. Thus the variance of its average is at most $M/B$. Apply convexity of the square to the group averages with weights their relative sizes, without any independence between groups.
+
+Choose $a$ decreasing to zero sufficiently slowly that $M(a)^2\sqrt{\Delta_3}$ and $M(a)/B$ both tend to zero. Then $b=o(1/n)$ and $v=o(1)$. Proposition~\ref{prop:flow} gives the couplings and \eqref{eq:resolvent} gives $C(1-e^{-z/n})\to0$ for every fixed $z>0$.
+\end{proof}
+
+\begin{corollary}\label{cor:window9}
+For uniform distinct probes in the window assume that for each fixed $\epsilon>0$ and all pairs with $n=|x-y|_1\ge\epsilon r$ one can choose groups with minimum size tending uniformly to infinity and with $\E_{x,y}[\one_{\{n\ge\epsilon r\}}\Delta_3]\to0$. Then the couplings of Theorem~\ref{thm:four} exist at window scale and $r p_q\to0$ for every fixed $q$.
+\end{corollary}
+\begin{proof}
+On the indicated pairs use \eqref{eq:rankbounds} with $a$ tending to zero slowly at fixed $\epsilon$, then average by Jensen. On the other pairs take $w=1$ and $V=\int_0^\infty\nabla P_u f\dd u$. This gives the adjoint identity and squared field norm at most $1/n$ in expectation by the degree lower bound. Its contribution to $r b$ is at most $C\epsilon$, by counting at most $4d$ sites at each distance $d$. Let $\epsilon$ tend to zero sufficiently slowly and use Proposition~\ref{prop:flow}.
+\end{proof}
+
+\section{What the tests require on the square}\label{sec:physical}
+
+We give geometric restrictions on a failure of either test. All comparisons are between exact optimizers.
+
+\subsection{Two changes meeting at a bond}
+
+For the experiment of \eqref{eq:four}, let $u_e(J)$ denote the winning bond sign. Define, at fixed probes,
+\begin{equation*}
+ a_i(e,J):=\PP\{u_e(J^i)\ne u_e(J)\mid J\}.
+\end{equation*}
+The following upper bound allows a path to detour around bonds with high simultaneous response. Write $\mathcal F_{ij}$ for the couplings off $S_i\cup S_j$.
+
+\begin{proposition}\label{prop:path}
+For any two distinct shells,
+\begin{equation}\label{eq:path}
+ d_{ij}\le4\E\min_{P:x\to y}\sum_{e\in P}
+ \E[a_i(e,J)a_j(e,J)\mid\mathcal F_{ij}].
+\end{equation}
+If a four-product defect occurs, each primal path from $x$ to $y$ contains a bond which, at one of the four inputs, changes under both of the individual replacements. From this bond there are disagreement paths to the two changed shells for those two separate comparisons. In the dual graph each path can be taken on a simple cycle of its own comparison, using the ordinary single exterior face of the planar dual.
+\end{proposition}
+\begin{proof}
+A defect forces an odd number of bonds on the path to have negative product of their four signs. At any such bond precisely one of the four signs differs from the other three. At that corner both individual changes reverse its sign. Conditional on $\mathcal F_{ij}$ the four corners are exchangeable under interchanging the two draws in either shell. At the original corner the two individual changes are conditionally independent given $J$, with simultaneous probability $a_i(e,J)a_j(e,J)$. Sum over corners and then over a path chosen from $\mathcal F_{ij}$. Minimizing gives \eqref{eq:path}.
+
+For a single replacement the disagreement bonds form a primal cut and therefore decompose into edge-disjoint dual cycles. Each simple cycle corresponds to a primal cut by planar duality, or by integrating the bond signs around elementary faces. If a cycle misses all changed bonds, flipping that cut at the two optimizers has opposite score increments because the inputs agree and the words disagree there. Both increments must be strictly negative, a contradiction. Taking the cycle containing the identified bond in each comparison proves the claim.
+\end{proof}
+
+For separated shells at least one of the two paths must traverse at least half their dual separation. More precisely, if $rp_q\ge z>0$ on a sequence of windows, Theorem~\ref{thm:four} implies $\E_{x,y}\Delta\ge c(q,z)>0$ for all sufficiently large $r$. For the graph-ball shells a positive fraction of the averaged probability must come from pairs with $n\ge c' r$ and shell indices differing by at least $c' r$. Indeed the excluded fractions are bounded by $C(c')^2$ for small $n$ and by $C c' r\,\E_{x,y}(1/n)$ for near indices. If the probes are deep enough to use nested shells internal to the square, a dual path connecting radii differing by order $r$ has length of order at least $r$ before reaching the rim or the other shell. Near a free boundary the exterior dual vertex can shorten the dual distance. Formula \eqref{eq:path} holds without a depth condition.
+
+\subsection{A test using two spin traces}
+
+In the experiment of \eqref{eq:nine}, consider two disjoint ordered vertex separators between $x$ and $y$ dividing the graph into three pieces. The end pieces contain one probe each and the middle piece touches both separators. The pieces meet only at their shared separators and have disjoint bond sets. Assume all varying bonds of $S_i$ are in the middle piece and all varied bonds of the other group shells are in the end pieces. For separated graph-ball shells one can take two intermediate distance layers, keeping the groups ordered by radius. Work with an interior group index so that both separating layers exist. A trace is the spin assignment on a separator modulo a common sign, equivalently its signs relative to one chosen reference vertex.
+
+\begin{proposition}\label{prop:trace}
+If two rows of the three by three experiment have identical pairs of traces on these separators throughout their six optimizations, the determinant vanishes. In particular the determinant vanishes if in each row the pair of traces is constant across columns and at most two distinct pairs occur among the three rows.
+\end{proposition}
+\begin{proof}
+Fix the two traces in question. Each end optimization with its separator trace fixed determines the relative spin of its probe to the corresponding reference vertex. Each depends only on that column's inputs and the fixed data. The middle optimization with the two traces fixed determines the product between the two reference spins, depending only on the row and the fixed data. The relative orientation is free in this middle optimization, since either end configuration may be reversed as a whole. All statements follow by maximizing the sum of the three scores under the prescribed traces. Nonuniqueness of a required relative spin would produce a second full optimizer, which occurs with probability zero. The product of the two end factors and the middle factor gives the probe product. The two indicated rows are therefore equal up to a single sign.
+\end{proof}
+
+For example, a possible way to verify Corollary~\ref{cor:window9} is to use widely spaced groups and show that, with probability tending to one, two rows share traces in this sense, allowing the separator locations to depend on all nine configurations. The argument is deterministic once the configurations are fixed. On the other hand, a nonsingular sign matrix forces, for each of its three row pairs, two columns giving a negative four-product. Otherwise the ratio of the entries of those two rows would be constant. Proposition~\ref{prop:path} therefore applies to three different row comparisons in the same nine samples, with the entire complement of the selected shell in its group acting as the second replacement.
+
+\section{Sharpness and the distinction between the tests}\label{sec:examples}
+
+The examples here are sign rules on independent Gaussian blocks, odd in each block. We do not identify them with ground states on the square.
+
+\subsection{A positive four-product probability compatible with escape}
+
+Encode two independent fair Gaussian signs in a block as $L,T$ using $L$ equal to the first sign and $(-1)^T$ equal to their product. Thus $T\in\{0,1\}$ and only $L$ changes when the block is negated. On $n$ independent blocks set
+\begin{equation*}
+ f:=\prod_{i=1}^n L_i\,(-1)^{\sum_{i<j}T_i T_j},
+\end{equation*}
+where the exponential factor multiplies the whole product of the $L_i$. With all but one block regarded as column variables there are at most two different rows up to sign. Thus $\Delta_3=0$ even in a single group containing all blocks. On the other hand the four-product is negative exactly when both bits $T_i,T_j$ change in their replacements, so $d_{ij}=1/4$.
+
+A continuous phase gives a different example. Let $Z_i$ be independent complex standard Gaussian inputs, with real and imaginary parts independent standard normals, and set $f:=\sgn\Re\prod_i Z_i$. Fixing all phases except two gives the sign of the cosine of their sum plus a constant. Two rows at angular separation $u\in[0,\pi]$ differ on a fraction $u/\pi$ of columns. The separation is uniform on $[0,\pi]$, giving
+\begin{equation*}
+ d_{ij}=\frac12\int_0^\pi\big(1-(1-2u/\pi)^2\big)\frac{\dd u}{\pi}=\frac13 .
+\end{equation*}
+This rule also exhibits degree escape. Expand the square wave $\sgn\cos\theta$ in circle harmonics. Its constant term vanishes, and each harmonic lifts to the product of the same angular harmonic on all $n$ blocks. Distinct angular frequencies are orthogonal at every homogeneous Hermite degree, since projection onto that degree commutes with planar rotations of the first block. For a nonzero frequency $k$, the block function $e^{\mathrm i k\arg Z}$ has infinite Gaussian Dirichlet integral, since its squared gradient away from zero is $k^2/|Z|^2$. Its squared Hermite coefficients therefore give a probability law of infinite mean degree. The lifted product has the degree law of a sum of $n$ independent copies, so its degree divided by $n$ diverges in probability by truncation and the law of large numbers. The fixed mixture over harmonics has the same property by dominated convergence.
+
+\subsection{The square root of the four-product probability}
+
+We give a family with arbitrarily small fixed $\Delta$ and persistence at the linear scale. It also shows that the power of $\Delta$ in \eqref{eq:threshold} cannot be increased for general odd rules.
+
+Let $0<\epsilon\le1$. From a standard Gaussian input $(X_0,X')$ in $\R\times\R^3$ form a unit quaternion $Q$ with scalar and vector parts
+\begin{equation*}
+ Q:=\left(\sin h(X_0),\cos h(X_0)\frac{X'}{|X'|}\right)
+ \quad\text{and}\quad h(x):=\frac{\pi}{2}\max(-1,\min(1,x/\epsilon)).
+\end{equation*}
+The null set $X'=0$ may be ignored. The map is odd and equals a scalar sign off $|X_0|<\epsilon$. Quaternion multiplication is bilinear and the Euclidean norm is multiplicative. Thus left and right multiplication by a unit quaternion are orthogonal maps on $\R^4$. Let $U$ be independent and uniform on the unit three-sphere, obtained by normalizing another standard Gaussian in $\R^4$ outside the $n$ blocks. With independent copies $Q_i$ define
+\begin{equation*}
+ g:=\Re(UQ_1\cdots Q_n)\qquad\text{and}\qquad f:=\sgn g .
+\end{equation*}
+If both inputs on one of the two replaced blocks give scalar signs, its replacement can only multiply the output by a fixed sign independent of the other block. For a four-product defect, each block must therefore have at least one input in its exceptional slab. Independence gives $d_{ij}\le C\epsilon^2$.
+
+The quaternion product is uniform on the sphere by conditioning on all $Q_i$. Its first coordinate has density $(2/\pi)\sqrt{1-x^2}$ on $[-1,1]$, so $\E g^2=1/4$ and $\E[fg]=4/(3\pi)$. Each block has mean squared Hilbert--Schmidt differential bounded by
+\begin{equation*}
+ \E|h'(X_0)|^2+2\E|X'|^{-2}\le C/\epsilon.
+\end{equation*}
+The normalized Gaussian giving $U$ has finite energy by the same calculation in dimension four. The derivative formulas give weak derivatives as well, by integrating away from a ball around the origin and letting its radius decrease to zero, since the maps are bounded and the surface areas vanish. Orthogonality of the remaining quaternion factors gives $\E|\nabla g|^2\le C n/\epsilon$. Consequently
+\begin{equation*}
+ \sqrt{C(1-e^{-s})}\,\|g\|_2
+ \ge \E[fP_{s/2}g]\ge \frac4{3\pi}-\sqrt{C s n/\epsilon},
+\end{equation*}
+using $\|g-P_{s/2}g\|_2^2\le(s/2)\E|\nabla g|^2$. Since $4/(3\pi)>1/(2\sqrt2)$ this proves $p_{1/2}\ge c\epsilon/n$ for absolute $c>0$. In particular no fixed small positive bound on $\Delta$ alone can force escape under shell oddness. The term $n^{-2}$ in \eqref{eq:threshold} is also necessary. For a product of $n$ independent scalar signs the four-product defect is zero, and the correlation is $(1-2\arccos(1-p)/\pi)^n$ by the elementary Gaussian angle formula.
+
+These examples explain why a proof for the ordinary square needs information about the optimization problem. We have not shown that either \eqref{eq:four} or \eqref{eq:nine} becomes small there.
+
+\begin{thebibliography}{9}
+\bibitem{cover} EA project. \emph{A common set of disorder samples under persistence}, \texttt{EA\_obstruction.tex}, December 2026.
+\bibitem{two} EA project. \emph{Two independent variations of the boundary scores}, \texttt{EA\_two\_variations.tex}, December 2026.
+\end{thebibliography}
+\end{document}

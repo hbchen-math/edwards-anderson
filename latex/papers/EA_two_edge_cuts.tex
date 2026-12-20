@@ -1,0 +1,206 @@
+\documentclass[11pt]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,booktabs,microtype}
+\usepackage[a4paper,margin=1.08in]{geometry}
+\usepackage[colorlinks=true,allcolors=blue]{hyperref}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{proposition}[theorem]{Proposition}
+\newcommand{\E}{\mathbb E}
+\newcommand{\PP}{\mathbb P}
+\newcommand{\R}{\mathbb R}
+\newcommand{\Var}{\operatorname{Var}}
+\newcommand{\tr}{\operatorname{tr}}
+\newcommand{\op}{\mathrm{op}}
+\newcommand{\HS}{\mathrm{HS}}
+\newcommand{\one}{\mathbf 1}
+\newcommand{\av}[1]{\langle #1\rangle}
+\newcommand{\dd}{\,\mathrm d}
+\numberwithin{equation}{section}
+\setlength{\emergencystretch}{1em}
+\newcommand{\Cov}{\operatorname{Cov}}
+\newcommand{\sgn}{\operatorname{sgn}}
+\title{A quadratic noise bound across two-edge cuts\\
+\large Arbitrary intervening graphs and odd functions of the effective coupling}
+\author{EA project research notes}
+\date{December 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+In a finite Gaussian Ising spin glass, suppose $k$ disjoint edge sets separate two probes and have average size at most two. At correlation deficit $p$ the noise correlation of their ground-state spin product is at most $\exp[-c\min(k^2p,k\sqrt p)]$. This bound holds for the largest correlation of odd functions of the effective coupling, allowing insertion in arbitrary networks. There are no assumptions on transverse links, degrees, volume or planarity. The proof uses a geometric restriction on where two constrained optima can disagree. To use this restriction for functions of unbounded amplitude we estimate two weighted moments of a count of near ties.
+\end{abstract}
+
+\section{The estimate}
+Let $G$ be a finite connected loopless multigraph with distinct probes $x,y$. Give every edge an independent standard normal coupling $J_e$. Let $M_\pm$ be the maximum of $\sum_{e=ij}J_e\sigma_i\sigma_j$ over $\{-1,1\}$ spins with $\sigma_x\sigma_y=\pm1$, respectively. Put
+\[
+ U=(M_+-M_-)/2,\qquad f=\sgn U .
+\]
+All unconstrained spins are free. Distinct bond words have distinct scores almost surely, so $f$ is the ground-state relative spin. With an independent copy $Z$ write $J'=(1-p)J+\sqrt{p(2-p)}Z$ and $U'=U(J')$.
+
+\begin{theorem}\label{th:main}
+Suppose $k\ge1$ pairwise edge-disjoint sets each disconnect $x$ from $y$ upon deletion and their total cardinality is at most $2k$. For all $0\le p\le1$ and odd real functions $h_1,h_2$,
+\[
+ |\E h_1(U)h_2(U')|
+ \le \exp[-c\min(k^2p,k\sqrt p)]\,
+        \|h_1(U)\|_2\|h_2(U)\|_2
+\]
+whenever the two norms are finite. The constant $c>0$ is numerical.
+\end{theorem}
+
+Thus every fixed correlation level $q\in(0,1)$ for $f$ is reached by $p\le C_q/k^2$. The order is best possible as a uniform upper bound. On a path of length $k$ the product is the product of the coupling signs, hence
+\begin{equation}\label{eq:path}
+ \E f(J)f(J')=(1-2\arccos(1-p)/\pi)^k .
+\end{equation}
+In particular its level $q$ satisfies $k^2p_q\to\pi^2\log^2(1/q)/8$.
+
+The intervening parts of $G$ may have arbitrarily large width. Even when a separating pair has endpoints far apart on both sides, the conclusion has a numerical constant. This will follow by counting the separating pairs that a single disagreement can touch.
+
+\section{Ordered cuts and constrained optima}
+For each separating set take the edge boundary of the $x$ component after deletion, a subset of that set. Give each vertex the height equal to the number of these components that exclude it. Then $x,y$ have heights $0,k$. Adjacent heights differ by at most one and the edges between distinct heights belong to the original sets, by disjointness. The edges from height $i-1$ to $i$ form a nonempty separating cut $D_i$, called a seam. At least $k/2$ of these seams have at most two edges, since their total size is at most $2k$. Select all such seams.
+
+Use a consecutive run of $m+4$ selected seams with first and last indices $a,b$. The block is the graph induced by heights $a,\ldots,b-1$. Its terminals are all endpoints inside it of $D_a$ and $D_b$, at most four vertices. Reserve one more selected seam just inside each end. Let $S$ be the union of the middle $m$ seams. No edge of $S$ meets a terminal. Neither $x$ nor $y$ is in the block.
+
+For any sign assignment $\tau$ on the terminals, write $F_\tau$ for the maximum score on block edges under that assignment. Hold all couplings in the block off $S$ fixed at generic values and vary $X=J_S$. Conditional on the entire exterior, $U$ depends on the block only through the differences $F_\tau-F_{\tau_0}$ for a fixed reference $\tau_0$. Indeed each of $M_+,M_-$ is obtained by maximizing the sum of a terminal score and an exterior score, and the common additive constant cancels.
+
+For a coordinate $e\in S$ and fixed other inputs, both products at $e$ are feasible, so
+\begin{equation}\label{eq:vee}
+ F_\tau(t)=c_\tau+|t-T_e^\tau|,\qquad t=X_e .
+\end{equation}
+The threshold $T_e^\tau$ is a continuous piecewise affine function of $X_{\ne e}$, half the difference of two constrained optimal scores in the appropriate order. Define
+\[
+ I_e(X_{\ne e})=[L_e,R_e]=[\min_\tau T_e^\tau,\max_\tau T_e^\tau] .
+\]
+All differences of terminal scores are constant in $t$ on each of the two rays complementary to $I_e$. This includes the case of a singleton interval.
+
+\begin{lemma}\label{l:geometry}
+There is a numerical constant $B$ such that almost everywhere
+\[
+ \sum_{e\in S}\one_{\{X_e\in I_e\}}\le B,\qquad
+ \sum_{g\in S}\big(|\partial_g L_e|+|\partial_g R_e|\big)\le B
+ \quad(e\in S).
+\]
+\end{lemma}
+\begin{proof}
+Compare two optimal spin configurations with prescribed terminal values, possibly different. For the gradient assertion each of the two configurations also has a prescribed product at the same edge, which we can enforce by fixing its two endpoints to the values in that configuration. Mark the terminals and, in this second comparison, the two endpoints. Remove every edge of disagreement of the bond words. In each remaining connected component the ratio of the two spins is constant. Every component incident to a removed edge contains a mark. Otherwise flipping the component would preserve all constraints and the changes of score in the two configurations would be negatives of each other. Optimality forces a tie of distinct bond words, excluded almost surely.
+
+If a removed edge crosses a selected seam, the two incident components cannot both have vertices on both sides of this seam. That would require two retained edges there in addition to the removed one. Consequently the highest level of one component is immediately below the seam, or the lowest level of the other is immediately above it. Thus the number of selected seams touched is at most twice the number of marks. At most two edges per seam are removed.
+
+At a point of differentiability the derivative of $T_e^\tau$ in another edge has absolute value one on the disagreement of the two constrained words and zero elsewhere. Taking maximum and minimum preserves the resulting row bound. Also, when $L_e<X_e<R_e$, some two terminal assignments have opposite optimal products on $e$. There are at most $16$ assignments, and the preceding count applies to each pair. Endpoints have probability zero by conditioning off $e$. All genericity statements for fixed off-$S$ inputs follow by Fubini.
+\end{proof}
+
+\section{A weighted count near the intervals}
+
+We isolate the analytic point since an unweighted estimate of the probability of a near tie would be insufficient for arbitrary square-integrable observables. Write $\phi$ for the standard normal density and $w(t)=(1+|t|)^{-1}$. Suppose $X$ is a standard Gaussian vector indexed by $S$, $m\le |S|\le 2m$, with intervals as in Lemma~\ref{l:geometry}. Suppose $H(X)$ has norm one in $L^2$ and is constant in $X_e$ separately on the two rays complementary to $I_e$ for almost every choice of the other variables. Let
+\[
+ \delta=m^{-1},\qquad Y=\rho X+\sqrt{1-\rho^2}Z,\qquad
+ 1/2\le\rho\le1,\quad \sqrt{1-\rho^2}\le\delta ,
+\]
+where $Z$ is an independent standard Gaussian vector. For $a\ge1$ write
+\[
+ N_a(Y)=\sum_{e\in S} w(Y_e)\,
+       \one_{\{\operatorname{dist}(Y_e,I_e(Y_{\ne e}))\le a\delta\}}.
+\]
+\begin{lemma}\label{l:count}
+For fixed $a$ there is a constant depending only on $a,B$ such that
+\[
+              \E H(X)^2 N_a(Y)^2\le C_{a,B}.
+\]
+\end{lemma}
+\begin{proof}
+Fix $Z=z$, put $M=1+\delta\max_e |z_e|$ and write $Y=Y(X)$. On any half-line $A$ and for bounded nonnegative Lipschitz $V$, one has
+\begin{equation}\label{eq:trace}
+ \sup_{t\in A}w(t)\phi(t)V(t)
+ \le C\int_A(V+|V'|)\phi\,\dd t .
+\end{equation}
+Integrate the derivative of $w\phi V$ from the infinite endpoint, using $|(w\phi)'|\le 2\phi$ almost everywhere.
+
+Denote a summand of $N_a$ by $n_{e,a}$. Write $E_X$ for expectation over $X$ alone. In bounding $E_X H^2 n_{e,a}(Y)V(X)$, keep the part $X_e\in I_e(X_{\ne e})$ unchanged and use \eqref{eq:trace} on each complementary ray. There $H^2$ is constant. On the ray, exclude for the moment the case $Y_e\in I_e(Y_{\ne e})$. The remaining part where $n_{e,a}>0$ is contained in two intervals of total length at most $4a\delta$ in $X_e$, since $Y_{\ne e}$ is fixed and $\rho\ge1/2$. Also $w(Y_e)\le 2M w(X_e)$. Summing, and using Lemma~\ref{l:geometry} separately at $X$ and $Y$ for the two excluded parts, gives
+\begin{equation}\label{eq:moment}
+ E_X H^2 N_a(Y)V
+ \le 2B E_X H^2 V+
+ C_a\delta M E_X H^2\left(|S|V+\sum_{e\in S}|\partial_e V|\right).
+\end{equation}
+The exceptional sets remain null for fixed $z$ since $\rho>0$. First take $V=1$ to get $E_XH^2 N_a(Y)\le C_{a,B}M$ for each fixed $a$.
+
+Next let $V$ be the sum defining $N_a(Y)$ with the indicator replaced by a Lipschitz cutoff in distance, equal to one up to $a\delta$, decreasing linearly to zero at $(a+1)\delta$. Then
+\[
+ N_a(Y)\le V\le N_{a+1}(Y),\qquad
+ \sum_e |\partial_e V|\le C_B\delta^{-1}N_{a+1}(Y).
+\]
+This uses the row bound in Lemma~\ref{l:geometry} and $|w'|\le w$. Inserting into \eqref{eq:moment} and using the first moment at $a+1$ gives $E_XH^2 N_a(Y)^2\le C_{a,B} M^2$. Finally $\E M^2\le 2+2\delta^2|S|$.
+\end{proof}
+
+\section{Contraction within a block}
+Let $H$ be as in Lemma~\ref{l:count} and odd under simultaneous negation of the inputs in each one of the $m$ internal seams forming $S$. Write $P_s$ for Gaussian averaging at correlation $e^{-s}$ on $S$.
+
+\begin{proposition}\label{p:local}
+For $s_0=1/(4m^2)$ one has $\|P_{s_0}H\|_2^2\le1-c$ with a numerical $c>0$.
+\end{proposition}
+\begin{proof}
+Write $u=P_{s_0}H$, $L=1-\E u^2$. Hermite expansion on $S$ gives
+\begin{equation}\label{eq:herm}
+ \|u-H\|_2^2\le L,\qquad \E|\nabla u|^2\le L/(2s_0)
+\end{equation}
+by $2s_0 n e^{-2s_0 n}\le1-e^{-2s_0 n}$. Lemma~\ref{l:count}, Jensen and the exchangeability of the Gaussian pair, with $\rho=e^{-s_0}$ or $\rho=1$, give
+\begin{equation}\label{eq:norm}
+ \E (u^2+H^2) N_1(X)^2\le C .
+\end{equation}
+
+Put $A=u|u|$, $A_0=H|H|$. For $e\in S$ let $Q_e$ be averaging over coordinate $e$. Oddness is preserved by $P_{s_0}$, so averaging $A$ over any whole seam gives zero. Telescoping the commuting averages in a seam and summing over seams gives
+\begin{equation}\label{eq:poin}
+ m\E u^2\le\sum_e\|A-Q_e A\|_1 .
+\end{equation}
+For each norm take the bounded test $b_e=\sgn(A-Q_e A)$, setting the sign at zero to zero. At fixed other inputs solve
+\[
+ -(\phi v_e)'=\phi(b_e-Q_e b_e)
+\]
+by integration from $-\infty$. The total integral is zero. Bounding the smaller Gaussian tail by $C w(t)\phi(t)$ gives $|v_e(t)|\le C w(t)$. Thus the norm is $\E v_e\partial_e A$. The identity follows by integration by parts with truncation since $A$ and its first derivatives are integrable.
+
+Take $\chi_e=(1-\operatorname{dist}(X_e,I_e)/\delta)_+$. By Cauchy--Schwarz, \eqref{eq:herm} and \eqref{eq:norm},
+\[
+ \sum_e \E|\chi_e v_e\partial_e A|
+ \le C(\E|\nabla u|^2)^{1/2}
+       (\E u^2 N_1^2)^{1/2}\le C m\sqrt L .
+\]
+On the remaining part integrate by parts separately on the two complementary rays. The boundary term at either finite endpoint is zero since $1-\chi_e$ vanishes there. One may subtract $A_0$ from $A$ in this integration, since $A_0$ is constant on each ray. This gives
+\begin{align*}
+ \sum_e\left|\E(1-\chi_e)v_e\partial_e A\right|
+ &\le C\E |A-A_0|\big(|S|+\delta^{-1}N_1\big)\\
+ &\le C m\sqrt L.
+\end{align*}
+Here the derivative of $\phi v_e$ is bounded by $2\phi$ and $|\partial_e\chi_e|\le \delta^{-1}$ on its support. For the last step use $|A-A_0|\le |u-H|(|u|+|H|)$ and \eqref{eq:norm}. Inequality \eqref{eq:poin} now gives $1-L\le C\sqrt L$, proving the proposition.
+\end{proof}
+
+\section{Iteration and insertion in a network}
+
+\begin{proof}[Proof of Theorem~\ref{th:main}]
+Assume $0<p<1$, $s=-\tfrac12\log(1-p)$. For each $H$ in the proposition the squared norm at time $s$ is at most
+\[
+               \exp[-c\min(1,m^2p)] .
+\]
+Indeed for $s\le s_0$ interpolate the log-convex squared norm between $0$ and $s_0$, using $s\ge p/2$. Above $s_0$ use monotonicity.
+
+Start with $h(U)$ of norm one for odd $h$. Partition the selected seams in order into runs of $m+4$ as above, dropping the final incomplete run. Apply $P_s$ on $S$ for each run in succession. For any given run, all prior averaging acts outside the block, so the current function still depends on its interior only through the differences of terminal scores. Thus, conditional on everything outside its $S$, it is constant on each required ray. It is also odd on each internal seam. Indeed negating that seam corresponds to flipping all spins below its level, which interchanges the two prescribed probe products. Earlier averages commute with this negation. We may therefore apply the conditional squared norm bound after normalization, treating the zero function separately. Each run costs the indicated factor. Additional smoothing of all remaining edges can only decrease the norm.
+
+If $k\ge 40$ take $m=\min(\lfloor k/8\rfloor,\lceil p^{-1/2}\rceil)$. There are at least $c k/m$ runs, and
+\[
+ (k/m)\min(1,m^2p)\ge c\min(k^2p,k\sqrt p).
+\]
+For smaller $k$, oddness on all $k$ disjoint seams forces Hermite degree at least $k$, yielding $(1-p)^k$ and the result after reducing $c$. The squared norm after full smoothing equals $\E h(U)h(U')$. The two-function bound follows by Cauchy--Schwarz after half-time smoothing. The endpoints follow directly from independence and symmetry or continuity.
+\end{proof}
+
+\begin{corollary}\label{c:net}
+Replace each edge $a$ of an arbitrary finite connected base graph by a two-terminal graph satisfying Theorem~\ref{th:main} with parameter $k_a$, using independent inputs and disjoint new interiors. For base vertices $x,y$ the correlation of the ground-state relative spin satisfies
+\[
+  C_{xy}(p)\le \exp\left[-c\min_{\pi:x\to y}
+         \sum_{a\in\pi}\min(k_a^2p,k_a\sqrt p)\right].
+\]
+In particular $p_q\le C_q/\min_{\pi:x\to y}\sum_{a\in\pi} k_a^2$.
+\end{corollary}
+\begin{proof}
+Optimizing each interior gives an additive constant and an effective coupling. The spin product is a function of these independent couplings. Decompose the function into orthogonal sectors according to which arguments enter oddly. Joint sign symmetry of each pair makes the noise form diagonal between sectors. Flipping the couplings incident to a base vertex negates the spin product precisely at $x,y$. Thus the set of odd arguments in every nonzero sector has odd-degree vertices exactly $x,y$, so contains an $x$ to $y$ path. On the odd factors apply the theorem, and on the others use norm at most one. The norms multiply on independent tensor factors, giving the first claim. For the last claim use $\sum_i\min(a_i,\sqrt{a_i})\ge\min(\sum_i a_i,\sqrt{\sum_i a_i})$ for $a_i\ge0$, by concavity.
+\end{proof}
+
+The proof uses the number two where a disagreement edge and two distinct retained crossings cannot fit on a single seam. On a three-edge seam this obstruction already disappears. The bound is therefore compatible with a much harder problem on boxes of comparable side lengths.
+\end{document}

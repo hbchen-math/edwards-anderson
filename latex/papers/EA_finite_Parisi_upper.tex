@@ -1,0 +1,620 @@
+\documentclass[11pt]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,microtype,amsthm}
+\usepackage[a4paper,margin=1.05in]{geometry}
+\usepackage[colorlinks=true,allcolors=blue]{hyperref}
+\newcommand{\E}{\mathbb E}
+\newcommand{\Cov}{\operatorname{Cov}}
+\newcommand{\Var}{\operatorname{Var}}
+\newcommand{\av}[1]{\langle #1\rangle}
+\newcommand{\dd}{\,\mathrm d}
+\newcommand{\one}{\mathbf 1}
+\newcommand{\sech}{\operatorname{sech}}
+\newcommand{\pn}[1]{\|#1\|_{2,n}}
+\newcommand{\bn}[1]{\|#1\|_{1,n}}
+\newcommand{\R}{\mathbb R}
+\newcommand{\HH}{\mathcal H}
+\newcommand{\FF}{\mathcal F}
+\newcommand{\LL}{\mathcal L}
+\newcommand{\CC}{\mathcal C}
+\newcommand{\PP}{\mathbb P}
+\newcommand{\tr}{\operatorname{tr}}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\numberwithin{equation}{section}
+\setlength{\emergencystretch}{1em}
+\title{A quantitative Parisi upper bound by Gaussian differentiation\\on diffuse variance profiles}
+\author{EA project research draft}
+\date{}
+\begin{document}
+\maketitle
+
+\begin{abstract}
+We prove a finite-size upper bound on the pressure of an Ising spin glass in a shifted Gaussian field. For a symmetric substochastic variance matrix $S$ with zero diagonal and $a=\operatorname{tr}(S^2)/n>0$, the error above the scalar Parisi formula is at most a constant times $a^{1/6}$. We also obtain an upper bound with error $O(a^{1/12})$ for the expected maximum per spin. A finite recursion of logarithmic Gaussian averages suffices. At a comparison point its Hessian controls the covariance of the field derivatives at each level. Conditional Fisher information and a tilted Gaussian divergence then control the susceptibility. Inverting a triangular system gives the edge overlap estimate. We prove the scalar square-root convexity inequality by log-convexity and heat flow. The proof uses neither a synchronization theorem nor a bound from below on the spectrum.
+\end{abstract}
+
+\section{Result and outline}
+
+Let $S$ be a symmetric nonnegative $n\times n$ matrix with zero diagonal. Assume $S\one\le\one$ and let $a=n^{-1}\operatorname{tr}(S^2)\in[0,1]$. With independent standard normal variables $J_{ij},g_i$, $\beta,v\ge0$, $h\in\R$ and $B=\beta^2$, write
+\begin{equation*}
+ p_S=\frac1n\E\log\sum_{\sigma\in\{-1,1\}^n}
+ \exp\left(\beta\sum_{i<j}\sqrt{S_{ij}}J_{ij}\sigma_i\sigma_j+
+                   \sum_i(h+\sqrt v\,g_i)\sigma_i\right).
+\end{equation*}
+For a probability measure $\mu$ on $[0,1]$ set
+\begin{equation}\label{e:parisi}
+ \mathcal P(\mu)=\E\Phi_\mu(0,h+\sqrt v\,G)-\frac B2\int_0^1 t\mu([0,t])\dd t,
+\end{equation}
+where $G$ is standard normal. We use $\Phi_\mu(1,x)=\log(2\cosh x)$ and
+\begin{equation*}
+ \partial_t\Phi_\mu=-B(\partial_{xx}\Phi_\mu+\mu([0,t])(\partial_x\Phi_\mu)^2)/2 .
+\end{equation*}
+Equivalently use the finite recursion and continuous extension in Section~\ref{s:end}.
+
+\begin{theorem}\label{t:main}
+There is a universal finite constant $C$ such that for every $S,\beta,h,v$ as above,
+\begin{equation}\label{e:main}
+ p_S\le\inf_\mu\mathcal P(\mu)+C(1+\beta^2+v)\,a^{1/6},
+\end{equation}
+where the error is interpreted as zero at $a=0$. In particular a simple $D$-regular graph with $S$ equal to its adjacency matrix divided by $D$ has error at most $C(1+\beta^2+v)D^{-1/6}$, uniformly in the number of vertices.
+\end{theorem}
+
+The enriched comparison of Aronow and Lopatto \cite[Sections~3--4]{al} is the starting point for this argument. We use their square-root average and the same type of scalar convexity inequality. The proof of that inequality below uses two log-convexity inequalities preserved by the operations of the recursion, with an elementary Gaussian convolution argument. For a centered field, the stronger ordinary convexity was proved by Chen, Issa and Mourrat \cite[Proposition~2.2]{cim}. The field comparison for a single replica symmetric trial in \cite{rs} suggested the Gaussian divergence calculation. We give the proof here without assuming any results of these sources.
+
+The main issue is to compare the overlap on edges with the product of the corresponding site quantities even if $S$ has large negative eigenvalues. Sections~\ref{s:paths}--\ref{s:div} use the conditional laws of the Gaussian recursion to make this comparison. Sections~\ref{s:heat}--\ref{s:convex} prove the scalar inequality. Section~\ref{s:min} combines them at a single minimum. Section~\ref{s:zero} deduces bounds at zero temperature and for non-Gaussian bonds.
+
+It suffices to prove \eqref{e:main} for stochastic matrices with zero diagonal. For general $S$ use $N\ge2$ disjoint copies and join copies of each vertex $i$ in distinct components with variance $(1-\sum_j S_{ij})/(N-1)$. This creates a stochastic matrix with zero diagonal and normalized trace of the square at most $a+1/(N-1)$. The disjoint copies have the original expected pressure per spin, and adding independent Gaussian interactions can only increase it by Jensen's inequality. Sending $N\to\infty$ gives the claim by continuity.
+
+Henceforth $S$ is stochastic. In place of the unscaled interaction take the centered Gaussian process $H$ of covariance
+\begin{equation*}
+ \E H(\sigma)H(\tau)=\frac12(\sigma\tau)^\top S(\sigma\tau)
+\end{equation*}
+with coordinatewise products. The matrix $S$ has operator norm one.
+
+\section{Finite Gaussian recursion}\label{s:paths}
+
+Take an integer $K\ge1$, $w=1/(K+1)$ and $\nu_j=jw$ for $0\le j\le K+1$. Set $0=y_{i0}\le y_{i1}\le\cdots\le y_{iK}$ for every site $i$ and $a_{ij}=y_{ij}-y_{i,j-1}$. Initially suppose $a_{ij}>0$. At level $j$ take independent standard normal variables $g_{ij}$ at all sites. Attach $H$ to level one. All inputs are independent across levels. Set $0\le t\le1$ and define
+\begin{align}
+ X_K&=\log\sum_\sigma
+ \exp\left(\sqrt{Bt}\,H(\sigma)+\sum_i\left(h+\sum_{j=1}^K\sqrt{a_{ij}}g_{ij}\right)\sigma_i\right),
+ \label{e:x}\\
+ X_{j-1}&=\nu_j^{-1}\log \E_j\exp(\nu_j X_j)
+ \qquad(1\le j\le K),\label{e:back}\\
+ F(t,y)&=\frac{Bt}4+\frac1{2n}\sum_i y_{iK}-\frac1n X_0 .\label{e:F}
+\end{align}
+Here $\E_j$ integrates the original level $j$ variables at fixed previous levels. The quantity $X_0$ is deterministic. Use $\mathbb Q$ for the law obtained by tilting the conditional law at each level $j$ by $e^{\nu_j(X_j-X_{j-1})}$. Write $\mathcal E$ for its expectation, $\FF_j$ for the first $j$ levels and $\mathcal E_j$ for conditional expectation given $\FF_j$. In particular $\mathcal E_0=\mathcal E$. Let $\av{\cdot}$ denote the terminal Gibbs expectation given all levels. Put
+\begin{align*}
+ m_i^j&=\mathcal E_j\av{\sigma_i},\qquad
+ P_{il}^j=\mathcal E_j\av{\sigma_i\sigma_l},\qquad
+ C_{il}^j=P_{il}^j-m_i^jm_l^j,\\
+ p_{ij}&=\mathcal E (m_i^j)^2
+ \quad\text{and}\quad
+ L_j=\frac1n\sum_{i,l}S_{il}\mathcal E(P_{il}^j)^2 .
+\end{align*}
+Here and below $\mathcal E U^2$ means the expectation of the square, including when its argument is parenthesized. The entries $p_{ij}$ are nondecreasing in $j$ by the martingale property.
+
+The derivative of $X_j$ in a site field at $i$ already present by level $j$ equals $m_i^j$. Denote the Hessian in those fields by $A^j$. Differentiating \eqref{e:back} gives
+\begin{equation}\label{e:A}
+ A^j=\nu_{j+1}C^j+\sum_{k>j} w\mathcal E_j C^k
+ \qquad(1\le j\le K).
+\end{equation}
+Indeed $A^K=C^K$ and
+$A^j=\mathcal E_j A^{j+1}+\nu_{j+1}(C^j-\mathcal E_j C^{j+1})$.
+The formula holds also for the second derivative along any fixed spin observable $O$ in place of a sign, using its conditional variance in place of $C^j_{ii}$. This follows by adding the parameter $xO$ to the exponent. In particular the entries of $A^j$ and $C^j$ have absolute value at most one. All differentiations at fixed $n,K$ follow by finite Gaussian exponential moments, since the spin observables are bounded and the logarithms grow at most linearly in the Gaussian inputs.
+
+Define $\chi_i^j=g_{ij} m_i^j/\sqrt{a_{ij}}$. For the positive increments and $t>0$,
+\begin{align}
+ \mathcal E\chi_i^j&=2\partial_{a_{ij}}X_0
+ =1-\sum_{k\ge j}w p_{ik},\label{e:score}\\
+ \partial_{y_{ij}} F&=\frac w{2n}p_{ij}
+ \quad\text{and}\quad
+ \partial_t F=\frac B4\sum_{j=1}^K w L_j .\label{e:flow}
+\end{align}
+For \eqref{e:score}, differentiating first gives the mean of $\chi_i^j$. Integration by parts conditionally on $\FF_{j-1}$ includes the tilt $e^{\nu_j X_j}$ and gives $\mathcal E(A^j_{ii}+\nu_j(m_i^j)^2)$, yielding the formula by \eqref{e:A}. In the field derivative of $F$ subtract the formula at level $j+1$ for $j<K$. For the time derivative apply the same calculation to each level-one interaction normal with observable $\sigma_i\sigma_l$, and use $\sum_{il} S_{il}=n$. The formulas extend by continuous one-sided derivatives to zero variances in admissible directions, by continuity of the tilted Gaussian expectations.
+
+For later reference we also have
+\begin{equation}\label{e:jensen}
+ F(1,y)\le B/4+v/2-p_S
+ \quad\text{when}\quad y_{ij}=v\quad(1\le j\le K).
+\end{equation}
+In this case only level one has random inputs to $X_K$ and $\nu_1^{-1}\log\E_1 e^{\nu_1 X_K}\ge\E_1 X_K$.
+
+
+\section{A Hessian bound at a comparison point}\label{s:contact}
+
+The comparison below uses the amplitudes $s_{ij}=\sqrt{a_{ij}}$ as independent variables. The cumulative variances are $y_{ij}=\sum_{k\le j}s_{ik}^2$. Set $\ell=w^2$. Fix $t$ and suppose that the amplitudes give a local minimum, over nonnegative amplitudes, of
+\begin{equation}\label{e:contact}
+ F(t,y)-V(t,y)+R(y),\qquad
+ R(y)=\frac wn\sum_i y_{iK}+\frac1n\sum_{i,j}\ell e^{-a_{ij}/\ell},
+\end{equation}
+where $V$ is convex in the amplitudes, nondecreasing in each increment and differentiable for positive increments. We will construct such a point in Section~\ref{s:min}. Every increment is strictly positive there. Indeed at a zero increment the right derivative of $n(F+R)$ in that increment is at most $(1-w)/2+w-1<0$, and $V$ is nondecreasing. By \eqref{e:flow} and stationarity in the increments,
+\begin{equation}\label{e:low}
+ e^{-a_{ij}/\ell}=w+\frac12\sum_{k\ge j} w p_{ik}-n\partial_{a_{ij}} V
+ \le (1+w)/2\le3/4 .
+\end{equation}
+In particular $a_{ij}\ge\ell\log(4/3)$. Below $C$ denotes a universal finite constant that can change between occurrences. All matrix inequalities $\preceq$ refer to positive semidefinite order.
+
+For an integrable random vector $Z$ put $\Delta_l Z=\mathcal E_l Z-\mathcal E_{l-1}Z$. We use the following bounds on the entire random slope and its last few martingale differences.
+\begin{lemma}\label{l:score}
+At the point of \eqref{e:contact}, for $z_i^j=\chi_i^j-\mathcal E\chi_i^j$,
+\begin{equation}\label{e:scorebound}
+ \mathcal E\,z^j(z^j)^\top\preceq\frac C{w\ell}I
+ \quad\text{and}\quad
+ \mathcal E\,(\Delta_l z^j)(\Delta_l z^j)^\top\preceq\frac C{\nu_l\ell}I
+ \qquad(1\le l\le j\le K).
+\end{equation}
+\end{lemma}
+\begin{proof}
+Fix a vector $b\in\R^n$. Vary only the amplitudes at level $j$ on the line
+\begin{equation*}
+ s_{ij}(\theta)=s_{ij}+\theta\, b_i/(2s_{ij}).
+\end{equation*}
+Dots denote derivatives at zero with the original Gaussian variables fixed. We have $\dot X_j=\frac12\sum_i b_i\chi_i^j$ and $\ddot X_j\ge0$ by convexity in the accumulated field. Differentiating the preceding logarithmic averages along the same line gives, for $1\le l\le j$,
+\begin{align*}
+ \dot X_{l-1}&=\mathcal E_{l-1}\dot X_l,\\
+ \ddot X_{l-1}&=\mathcal E_{l-1}\ddot X_l+
+           \nu_l\mathcal E_{l-1}(\dot X_l-\dot X_{l-1})^2 .
+\end{align*}
+Since the first derivatives form a martingale,
+\begin{equation*}
+ \ddot X_0\ge \frac14\sum_{l=1}^j\nu_l\mathcal E(b\cdot\Delta_l z^j)^2
+ \ge\frac w4\mathcal E(b\cdot z^j)^2.
+\end{equation*}
+In the other direction, the local minimum and convexity of $V$ imply
+\begin{align*}
+ \ddot X_0&\le \left.\frac{\mathrm d^2}{\mathrm d\theta^2}
+ \left(\frac12\sum_i y_{iK}+nR(y)\right)\right|_{\theta=0}\\
+ &\le\sum_i b_i^2\left(\frac{1+2w}{4a_{ij}}+\frac1{\ell}\right)
+ \le C\ell^{-1}|b|^2 .
+\end{align*}
+Here $a_{ij}(\theta)$ has first and second derivatives $b_i$ and $b_i^2/(2a_{ij})$ at zero. The first inequality follows by symmetric second differences if $V$ is only convex along the line. The final step is \eqref{e:low}. The lower bounds on $\ddot X_0$ now give both assertions.
+\end{proof}
+
+\section{Gaussian divergence and conditional Fisher information}\label{s:div}
+
+\begin{proposition}\label{p:link}
+At the points satisfying Section~\ref{s:contact},
+\begin{equation}\label{e:link}
+ \sum_{j=1}^K w L_j
+ \ge\frac1n\sum_{i,l} S_{il}\sum_{j=1}^K w p_{ij}p_{lj}
+   -C\big(w+\sqrt a\,w^{-2}\big).
+\end{equation}
+\end{proposition}
+
+\begin{proof}
+For random vectors and matrices use the notation
+\begin{equation*}
+ (u,b)_S=\frac1n\sum_{i,l}S_{il}\mathcal E u_i b_l
+ \quad\text{and}\quad
+ [A]_S=\frac1n\sum_{i,l}S_{il}\mathcal E A_{il}.
+\end{equation*}
+The first form may have either sign. Put $x_i^j=(m_i^j)^2-p_{ij}$.
+
+\paragraph{Divergences and conditioning.}
+Fix $j$ and define the differential operator $\partial_i=a_{ij}^{-1/2}\partial/\partial g_{ij}$ at this level. Its conditional adjoint on functions of the first $j$ levels is
+\begin{equation*}
+ \partial_i^* f=(g_{ij}/\sqrt{a_{ij}}-\nu_j m_i^j) f-\partial_i f
+\end{equation*}
+by the tilted Gaussian density given $\FF_{j-1}$. Define $D_i^j=\partial_i^*m_i^j$. By \eqref{e:A} and \eqref{e:score},
+\begin{equation}\label{e:D}
+ D^j=z^j+\sum_{k\ge j} w\mathcal E_j x^k
+ \quad\text{and}\quad \mathcal E_{j-1}D^j=0.
+\end{equation}
+Indeed $D_i^j=\chi_i^j-\nu_j(m_i^j)^2-A^j_{ii}$ and $C^k_{ii}=1-(m_i^k)^2$. Subtracting the conditional expectation given $\FF_j$ of the next level's identity from \eqref{e:D} gives exactly
+\begin{equation}\label{e:tel}
+ D^j=w x^j+z^j-\mathcal E_j z^{j+1},
+\end{equation}
+where $z^{K+1}=0$.
+\paragraph{Martingale differences.}
+Let $b^j=\Delta_j x^j$, $u^j=\Delta_j z^j-\Delta_j z^{j+1}$. By \eqref{e:tel} and $\mathcal E_{j-1}D^j=0$,
+\begin{equation}\label{e:u}
+ D^j=w b^j+u^j
+ \quad\text{and}\quad
+ \mathcal E u^j(u^j)^\top\preceq \frac C{w^2\nu_j}I .
+\end{equation}
+The latter follows from \eqref{e:scorebound} applied to both scores at martingale level $j$. Thus
+\begin{equation}\label{e:weak}
+ \frac1n\mathcal E |S u^j|^2\le \frac{C a}{w^2\nu_j}
+ \quad\text{and}\quad
+ \frac1n\mathcal E |S z^j|^2\le \frac{C a}{w^3}
+\end{equation}
+by taking traces against $S^2/n$.
+
+Use $x^0=0$ in what follows. Then
+\begin{equation}\label{e:qvar}
+ \sum_{j=1}^K d_j\le \sum_{j=1}^K\mathcal E\pn{x^j-x^{j-1}}^2\le5,
+ \qquad d_j=\mathcal E\pn{b^j}^2 .
+\end{equation}
+The first inequality is the projection bound for the conditional expectation. The term at $j=1$ is bounded by one. For $j\ge2$ the centered difference of squared means has second moment at most four times that of the difference of the means, and summing the latter uses orthogonality of martingale differences and $|m_i^K|\le1$. In particular \eqref{e:u}--\eqref{e:weak} give
+\begin{equation}\label{e:dxbound}
+ |(D^j,x^j)_S|=|(D^j,b^j)_S|\le w d_j+C\sqrt{a}/(w\sqrt{\nu_j}).
+\end{equation}
+Here the equality follows by conditioning on $\FF_{j-1}$ and the bound uses $d_j\le1$ by conditional variance. Summation by parts in \eqref{e:tel} gives
+\begin{equation*}
+ \sum_{j=1}^K w(x^j,x^j)_S
+ =\sum_{j=1}^K (D^j,x^j)_S+\sum_{j=1}^K(z^j,x^{j-1}-x^j)_S .
+\end{equation*}
+The absolute value of the first sum is at most $5w+C\sqrt a/w^2$ by \eqref{e:dxbound} and $\sum_j\nu_j^{-1/2}\le2/w$. The second is at most $C(Ka/w^3)^{1/2}\le C\sqrt a/w^2$ by \eqref{e:weak}, \eqref{e:qvar} and Cauchy--Schwarz. Hence
+\begin{equation}\label{e:centered}
+ \left|\sum_{j=1}^K w(x^j,x^j)_S\right|\le C(w+\sqrt a/w^2).
+\end{equation}
+
+\paragraph{Conditional Fisher information.}
+Let $M_j=\operatorname{diag}(m_i^j)_{1\le i\le n}$. The derivative $\partial_i m_l^j$ equals $A_{il}^j$. By the adjoint formula,
+\begin{equation}\label{e:dx}
+ \mathcal E D_i^j x_l^j=2\mathcal E m_i^j m_l^j A_{il}^j
+ \quad\text{and hence}\quad
+ [M_j A^j M_j]_S=\tfrac12(D^j,x^j)_S.
+\end{equation}
+For products with magnetizations at previous levels we use the score of the Gaussian density with its tilt. Set $Z_i=\partial_i^*1=g_{ij}/\sqrt{a_{ij}}-\nu_j m_i^j$. Then
+\begin{equation*}
+ \mathcal E_{j-1} Z_i Z_l
+ =\mathcal E_{j-1}\partial_i Z_l
+ =\one_{\{i=l\}}/a_{ij}-\nu_j\mathcal E_{j-1} A^j_{il}.
+\end{equation*}
+The matrix on the left is positive semidefinite. Using \eqref{e:low} and $A^j\succeq0$, we obtain
+\begin{equation}\label{e:fisher}
+ 0\preceq\mathcal E_{j-1} A^j\preceq \frac C{w^2\nu_j}I .
+\end{equation}
+For $k<j$, $M_k$ is $\FF_{j-1}$-measurable. Consequently $Q=\mathcal E M_k A^j M_k$ is positive semidefinite with operator norm at most $C/(w^2\nu_j)$ and trace at most $n$ by the diagonal bound on $A^j$. Thus
+\begin{equation}\label{e:cross}
+ |[M_k A^j M_k]_S|=\frac1n|\operatorname{tr}(S Q)|
+ \le \sqrt{a\,\operatorname{tr}(Q^2)/n}\le\frac{C\sqrt a}{w\sqrt{\nu_j}} .
+\end{equation}
+
+\paragraph{Recovering the covariances.}
+The triangular identity \eqref{e:A} has inverse
+\begin{equation}\label{e:inverse}
+ C^j=\frac{A^j}{\nu_{j+1}}-\sum_{k>j}\frac{w}{\nu_k\nu_{k+1}}\mathcal E_j A^k.
+\end{equation}
+Indeed substitution of \eqref{e:A} gives a telescoping sum since $w/(\nu_k\nu_{k+1})=1/\nu_k-1/\nu_{k+1}$. Use \eqref{e:dx} for the first term and \eqref{e:cross} for the later terms. Interchanging the two sums, and using $\sum_{j<k} w=(k-1)w\le\nu_k$, gives
+\begin{align*}
+ \sum_{j=1}^K w|[M_j C^j M_j]_S|
+ &\le\sum_{j=1}^K\frac w{\nu_{j+1}}
+  \left(\tfrac12|(D^j,x^j)_S|+\frac{C\sqrt a}{w\sqrt{\nu_j}}\right)\\
+ &\le C\left(w\sum_{j=1}^K d_j+\sqrt a\sum_{j=1}^K \nu_j^{-3/2}\right)
+ \le C\big(w+\sqrt a\, w^{-3/2}\big).
+\end{align*}
+Here we used \eqref{e:dxbound} and $\nu_j=jw$. Finally expand $P_{il}^j=C_{il}^j+m_i^jm_l^j$. Dropping only the square of the covariance gives
+\begin{equation*}
+ L_j\ge\frac1n\sum_{i,l}S_{il}p_{ij}p_{lj}+(x^j,x^j)_S+2[M_j C^j M_j]_S .
+\end{equation*}
+Combining the last two bounds with \eqref{e:centered} proves \eqref{e:link}.
+\end{proof}
+
+\section{Log-convexity and Gaussian convolution}\label{s:heat}
+
+This section prepares an independent proof of the scalar convexity estimate of \cite[Proposition~3.8]{al}. Say that an even function $f(x^2)$ on the line belongs to $\LL$ if both $f$ and $-f'$ are nonnegative, nonincreasing and log-convex on $[0,\infty)$. The zero function is allowed. All the functions considered below are smooth, with right derivatives at zero. Write $\mathsf P_b$ for convolution on the line with the centered Gaussian of variance $b$.
+
+\begin{lemma}\label{l:heat}
+The class $\LL$ is closed under products, positive sums and $\mathsf P_b$ for $b\ge0$. The heat flow also preserves each of the following weaker properties of $f$ alone.
+\begin{enumerate}
+ \item $f$ is nonnegative and nonincreasing.
+ \item $f$ is nonnegative, nonincreasing and log-convex.
+\end{enumerate}
+The same closure under products and positive sums holds for these two classes.
+\end{lemma}
+
+\begin{proof}
+Positive sums and integrals of log-convex functions are log-convex by H\"older's inequality. The product rule handles the derivatives of products. We use positive integrals in $\LL$ when differentiation is justified or when obtained as pointwise limits with differentiable limit. In the latter case the derivatives converge at positive arguments by the secant bounds for convex functions. Continuity gives the assertions at zero.
+
+For $b>0$ put $z=x^2/(2b)$, let $U$ have the gamma law of shape $1/2$ and rate one, and let $E_1,E_2,\ldots$ be independent mean-one exponentials independent of $U$. Write $T_k=U+\sum_{l=1}^k E_l$. Then
+\begin{equation}\label{e:poisson}
+ \E f((x+\sqrt b\,G)^2)=e^{-z}\sum_{k\ge0}\frac{z^k}{k!}a_k,
+ \qquad a_k=\E f(2b T_k).
+\end{equation}
+This follows directly by expanding the hyperbolic cosine in the symmetrized shifted Gaussian density and using the gamma densities of shapes $k+1/2$. The sequence $a_k$ is nonnegative and nonincreasing. If $f$ is also log-convex then $a_k a_{k+2}\ge a_{k+1}^2$. In fact for $F(x)=f(2b x)$ we have $F(x+s+t)F(x)\ge F(x+s)F(x+t)$ for nonnegative arguments. Taking conditional expectation given $T_k$ over two independent exponential increments and applying Cauchy--Schwarz gives
+\begin{equation*}
+ a_{k+1}=\E\{\E[F(T_{k+1})\mid T_k]\}
+ \le \E\sqrt{F(T_k)\E[F(T_{k+2})\mid T_k]}
+ \le\sqrt{a_ka_{k+2}} .
+\end{equation*}
+The right side of \eqref{e:poisson} is thus decreasing and log-convex. For the latter claim the factor $e^{-z}$ does not affect log-convexity, and Cauchy--Schwarz with the weights $z^k/k!$ bounds the square of the series derivative by the product of the series and its second derivative.
+
+The negative derivative of \eqref{e:poisson} in $x^2$ is the same Poisson mixture with coefficients
+\begin{equation*}
+ \frac{a_k-a_{k+1}}{2b}
+ =\E\int_0^{E_{k+1}}(-f')(2b(T_k+t))\dd t .
+\end{equation*}
+For each fixed $t$ apply the argument to the translated function $(-f')(2b(\cdot+t))$ and then integrate with weight $e^{-t}\dd t$. This proves the claim.
+\end{proof}
+
+\section{Scalar response estimates}\label{s:scalar}
+
+Consider variances $0\le v_0\le\cdots\le v_K$. In this section the letter $v_j$ denotes the scalar path, distinct from the fixed field variance $v$. Define
+\begin{align}
+ \phi_K(x)&=\log(2\cosh x),\qquad
+ \phi_{j-1}(x)=\nu_j^{-1}\log\mathsf P_{v_j-v_{j-1}}(e^{\nu_j\phi_j})(x),
+ \label{e:phi}\\
+ \Psi_h(v_0,\ldots,v_K)&=v_K/2-\mathsf P_{v_0}\phi_0(h).\label{e:Psi}
+\end{align}
+Let $u_j=\phi'_j$. In the scalar recursion start from $X_0=h+\sqrt{v_0}G$ with no tilt, and at level $j$ move from $x$ to $y=x+\sqrt{v_j-v_{j-1}}G$ tilted by $e^{\nu_j(\phi_j(y)-\phi_{j-1}(x))}$. Here $X_j$ denotes the state of this scalar chain. For $k\le i$ let
+\begin{equation*}
+ \Lambda_{k,i}(x)=\mathcal E[u_i(X_i)^2\mid X_k=x]
+ \quad\text{and}\quad T_i(h)=\mathsf P_{v_0}\Lambda_{0,i}(h).
+\end{equation*}
+The scalar analogues of \eqref{e:A}--\eqref{e:flow} are
+\begin{align}
+ \phi_k''&=\nu_{k+1}(1-u_k^2)+\sum_{i>k} w(1-\Lambda_{k,i}),\label{e:scalarA}\\
+ \partial_{v_i}\Psi_h&= w T_i(h)/2\qquad(0\le i\le K).\label{e:scalarP}
+\end{align}
+For the initial coordinate $v_0$ subtract the effect of shortening the next interval from that of Gaussian heat flow applied to $\phi_0$. Formula \eqref{e:scalarA} gives \eqref{e:scalarP} also there. The vector $T_i$ is nondecreasing in $i$ by the martingale property of $u_i(X_i)$. All functions are smooth for strict variances, with continuous derivatives to the boundary in increment coordinates. Indeed each exponential in the recursion has growth at most $C e^{|x|}$ on bounded variance sets and the logarithmic spatial derivatives through any fixed order are bounded. These assertions follow by induction from the terminal function by differentiating the tilted integral. For variance derivatives use $\partial_b\mathsf P_b f=\frac12\mathsf P_b f''$, including at $b=0$ by a right derivative. In particular the first two variance derivatives are bounded on compact variance sets.
+
+\begin{lemma}\label{l:prop}
+For each $k\le i$ and $0\le c\le\nu_{k+1}$ we have
+\begin{equation}\label{e:class}
+ e^{c\phi_k}(1-\Lambda_{k,i})\in\LL.
+\end{equation}
+Also $e^{-c\phi_k}\in\LL$ for every $c\ge0$.
+\end{lemma}
+\begin{proof}
+We work backwards in $k$. At the terminal level the required functions are positive constants times $(\cosh x)^{-a}$ with $a\ge0$. They are decreasing and log-convex in $x^2$ since
+\begin{equation*}
+ \frac{\mathrm d}{\mathrm d(x^2)}\log\cosh x=\frac{\tanh x}{2x}
+  =\frac12\int_0^1\sech^2(tx)\dd t
+\end{equation*}
+is nonnegative and decreasing. The right side is itself decreasing and log-convex in $x^2$ by the first assertion applied to $(\cosh x)^{-2}$. Thus the negative derivatives also have the required properties.
+
+Suppose \eqref{e:class} holds at level $k$ and put $m=\nu_k$ for the step to $k-1$. For duration $b$ set
+\begin{align*}
+ D_b&=\mathsf P_b e^{m\phi_k},\qquad
+ \phi_b^*=m^{-1}\log D_b,\qquad u_b^*=(\phi_b^*)',\\
+ R_i(b)&=\mathsf P_b(e^{m\phi_k}(1-\Lambda_{k,i}))\quad(i\ge k),
+ \qquad Q_b=D_b(1-(u_b^*)^2).
+\end{align*}
+The star here marks functions of the intermediate duration. We have $R_i(b)\in\LL$ by Lemma~\ref{l:heat}. Differentiating the logarithm of the heat integral and using \eqref{e:scalarA} gives
+\begin{equation}\label{e:id}
+ D_b(\phi_b^*)''=m Q_b+\sum_{i\ge k} w R_i(b).
+\end{equation}
+Indeed $(\phi_b^*)''$ is the tilted mean of $\phi_k''$ plus $m$ times the tilted variance of $u_k$. The coefficients of $1-u_k^2$ in the former and of $u_k^2$ in the variance differ by $\nu_{k+1}-\nu_k=w$. Consequently
+\begin{equation}\label{e:picard}
+ Q_b=\mathsf P_b Q_0+\int_0^b \mathsf P_{b-t}
+ \left\{D_t^{-1}\left(m Q_t+\sum_{i\ge k}wR_i(t)\right)^2\right\}\dd t .
+\end{equation}
+To check this, $D_b$ and $D_b u_b^*=\partial_x D_b/m$ solve the heat equation, so $(\partial_b-\frac12\partial_{xx})Q_b=D_b((\phi_b^*)'')^2$. Integrating gives \eqref{e:picard}. The heat kernel manipulations are justified by the exponential growth bounds.
+
+Starting from zero and substituting the preceding iterate for $Q_t$ on the right yields increasing nonnegative functions bounded by the true $Q_b$. Here $|u_b^*|\le1$ by the tilted representation. The iterates converge to $Q$ on every bounded time interval, since $0\le Q_t,R_i(t)\le D_t$ and $m+\sum_{i\ge k}w=1$. More explicitly, the difference of the squared terms after multiplication by $D_t^{-1}$ is bounded by twice the difference of the two trial functions between $0$ and $Q_t$. Since $\mathsf P_{b-t}D_t=D_b$, the error after $l$ iterations is at most $(2b)^l D_b/l!$.
+
+We apply this same iteration in three steps.
+\begin{enumerate}
+ \item $D_b^{-1}$ is nonnegative and decreasing in $x^2$, since $e^{m\phi_k}$ is increasing in $|x|$ and $|x+\sqrt bG|$ increases stochastically in $|x|$. Thus $Q_b$ is decreasing in $x^2$ by \eqref{e:picard} and Lemma~\ref{l:heat}, and so is $(\phi_b^*)''$ by \eqref{e:id}.
+ \item Therefore $u_b^*(x)/x=\int_0^1(\phi_b^*)''(tx)\dd t$ is nonnegative and decreasing in $x^2$. This proves log-convexity of $D_b^{-1}=e^{-m\phi_b^*}$ in $x^2$. Iteration in the second class of Lemma~\ref{l:heat} now shows that $Q_b$ is log-convex there too. By \eqref{e:id}, $(\phi_b^*)''$ is log-convex in $x^2$.
+ \item The same integral representation now makes $u_b^*(x)/x$ log-convex in $x^2$. Hence $e^{-c\phi_b^*}\in\LL$ for every $c\ge0$, by taking its negative derivative in $x^2$. Apply the iteration once more in the full class $\LL$ to obtain $Q_b\in\LL$.
+\end{enumerate}
+Each iteration starts with $Q_0=e^{m\phi_k}(1-\Lambda_{k,k})\in\LL$ as its initial condition. Passage to the limit uses the closure argument in Lemma~\ref{l:heat}, since the exact solution is smooth. At $b=v_k-v_{k-1}$ the new weighted complements with exponent $m$ are $Q_b$ for the new level and $R_i(b)$ for the later ones. Multiplying by $e^{-(m-c)\phi_b^*}$ gives the assertion for all $0\le c\le m$.
+\end{proof}
+
+\begin{lemma}\label{l:curvature}
+For every $0\le i\le K$,
+\begin{equation}\label{e:curv}
+ v_i T_i''(0)\le 2T_i(0)
+ \quad\text{and}\quad T_i(h)+v_i T_i''(h)\ge0\qquad(h\in\R).
+\end{equation}
+\end{lemma}
+\begin{proof}
+First evaluate the propagation of the response $u_i^2$ at the spatial origin. At the start of a step from level $k$ to $k-1$ with $1\le k\le i$, put $D=e^{m\phi_k}$ with $m=\nu_k$. If the elapsed time in this step is $b$, the new response at zero is
+\begin{equation*}
+ g(b)=1-\frac{N(b)}{Z(b)},\qquad
+ N(b)=\mathsf P_b(D(1-\Lambda_{k,i}))(0)
+ \quad\text{and}\quad Z(b)=\mathsf P_b D(0).
+\end{equation*}
+The numerator is log-convex in $b$ by Lemma~\ref{l:prop}, since it is the integral of a function of $bG^2$ which is log-convex. The denominator is log-concave in $b$. In fact the heat equation and \eqref{e:scalarA} give
+\begin{equation*}
+ \frac{Z'(b)}{Z(b)}
+ =\frac m2\left(m+\sum_{l\ge k}w
+ \frac{\mathsf P_b(D(1-\Lambda_{k,l}))(0)}{\mathsf P_bD(0)}\right).
+\end{equation*}
+The tilt by the same positive $D$ preserves the monotone likelihood ratio ordering of $|\sqrt bG|$ in $b$, since $D$ cancels in the ratio of the two densities up to a constant. As $1-\Lambda_{k,l}$ is decreasing in $|x|$ by Lemma~\ref{l:prop}, every ratio on the right is nonincreasing in $b$. This also covers the endpoint by continuity. Thus $N/Z$ is log-convex and $g$ is concave. For the final untilted Gaussian average of duration $v_0$ the same argument takes $D=1$ and $Z=1$.
+
+At every step $g'(b)$ is half the second spatial derivative of the current response at zero. Indeed the response as a function of position is the ratio of two heat flows and its time derivative is half its second spatial derivative plus the first spatial derivative times the logarithmic spatial derivative of the denominator. The extra term vanishes at zero by symmetry. The values and first time derivatives therefore match at junctions. The total time from level $i$ through the outer Gaussian average is $v_i$ and the initial response is $u_i(0)^2=0$. Concavity then gives the first inequality of \eqref{e:curv}.
+
+By Lemmas~\ref{l:heat} and~\ref{l:prop}, $1-T_i(h)$ belongs to $\LL$. Write $T_i(h)=f(h^2)$ and $\rho=f'$. Thus $\rho$ is nonnegative, decreasing and log-convex. If $\rho(0)=0$ the second inequality is immediate. Otherwise, wherever $\rho(z)>0$ and $z>0$, convexity of $\log\rho$ gives
+\begin{equation*}
+ z\rho'(z)\ge \rho(z)\log(\rho(z)/\rho(0)).
+\end{equation*}
+Consequently, putting $a=\rho(h^2)/\rho(0)$ and using $0\log0=0$,
+\begin{equation*}
+ T_i''(h)=2\rho(h^2)+4h^2\rho'(h^2)
+ \ge\rho(0)(2a+4a\log a)\ge-4e^{-3/2}\rho(0).
+\end{equation*}
+At zeros the bound follows by smoothness and nonnegativity. Since $T_i(h)\ge T_i(0)\ge v_i\rho(0)$ and $4e^{-3/2}<1$, the result follows.
+\end{proof}
+
+\section{Convexity in the square roots}\label{s:convex}
+
+\begin{proposition}\label{p:convex}
+For every $h\in\R$, the function
+\begin{equation*}
+ (s_0,\ldots,s_K)\longmapsto\Psi_h(s_0^2,\ldots,s_K^2)
+\end{equation*}
+is convex on $0\le s_0\le\cdots\le s_K$.
+\end{proposition}
+\begin{proof}
+Work first with $0<s_0<\cdots<s_K$, setting $v_i=s_i^2$ and $J_{ij}=\partial_{v_j} T_i(h)$. We show $J_{ij}\le0$ for $i<j$. Differentiation of the recursion starting at a fixed point $x$ of level $k<j$ gives
+\begin{equation*}
+ \partial_{v_j}\phi_k(x)=\tfrac12\one_{\{j=K\}}-\tfrac w2\Lambda_{k,j}(x).
+\end{equation*}
+This is the same differentiation as \eqref{e:scalarP}, propagated backwards by the tilted conditional expectation from level $j-1$ to $k$. The Gaussian increments up to $i$ are unchanged by varying $v_j$. Differentiating both the response $u_i^2$ and the preceding tilt densities thus gives
+\begin{align*}
+ J_{ij}={}&-w\,\mathcal E\{u_i(X_i)\Lambda'_{i,j}(X_i)\}\\
+ &-\frac w2\sum_{l=1}^i \nu_l\,
+ \mathcal E\big\{u_i(X_i)^2(\Lambda_{l,j}(X_l)-\Lambda_{l-1,j}(X_{l-1}))\big\}.
+\end{align*}
+The first product is nonnegative since $u_i$ is odd increasing and $\Lambda_{i,j}$ is even increasing in $|x|$ by Lemma~\ref{l:prop}. In each summand, conditioning first on $X_l$ and then on $X_{l-1}$ identifies the expectation with the expected conditional covariance of $\Lambda_{l,i}(X_l)$ and $\Lambda_{l,j}(X_l)$ given $X_{l-1}$. This is nonnegative because both are nondecreasing in $|X_l|$. Symmetry of the Hessian in \eqref{e:scalarP} gives $J_{ij}=J_{ji}$.
+
+Adding the same amount to all $v_j$ affects only the first Gaussian average. Thus $\sum_j J_{ij}=T_i''(h)/2$ by the heat equation. The Hessian $M$ in the square roots has entries $M_{ij}=w(\one_{\{i=j\}}T_i+2s_i s_j J_{ij})$. For $r_i=1/s_i$, Lemma~\ref{l:curvature} gives
+\begin{equation*}
+ (Mr)_i=\frac w{s_i}\big(T_i(h)+v_iT_i''(h)\big)\ge0 .
+\end{equation*}
+As the off-diagonal entries of $M$ are nonpositive, writing $x_i=r_i b_i$ gives
+\begin{equation*}
+ x^\top M x=\sum_{i<j}(-M_{ij})r_ir_j(b_i-b_j)^2+\sum_i r_i(Mr)_i b_i^2\ge0.
+\end{equation*}
+This proves convexity in the interior and continuity extends it to the closed cone.
+\end{proof}
+
+\subsection{A comparison of monotone vectors}
+
+Write $\CC=\{b\in\R^K:0\le b_1\le\cdots\le b_K\}$ and $(a,b)_w=w\sum_{j=1}^K a_j b_j$. Write $a\succeq b$ if $(a-b,c)_w\ge0$ for all $c\in\CC$, equivalently if the sums over final intervals of $a$ dominate those of $b$.
+
+\begin{lemma}\label{l:order}
+Let $d\in\CC$, $r_{ij}>0$, $M_j=n^{-1}\sum_i r_{ij}$, $b_{ij}=d_j M_j/r_{ij}$. If $p_i\in\CC$ and $p_i\succeq b_i$ for every $i$, then
+\begin{equation*}
+ \frac1n\sum_{i,l}S_{il}(p_i,p_l)_w\ge (d,d)_w.
+\end{equation*}
+\end{lemma}
+\begin{proof}
+Discard the initial coordinates on which $d_j=0$, since the desired products are nonnegative and the remaining final interval inequalities are unchanged. For each $i$ take the least concave majorant of the polygonal line of cumulative sums of $b_i$ from the last coordinate backwards, starting at zero. Let $A_i$ be its successive slopes, listed in the original coordinate order. The majorant consists of chords between contact points, so the slopes are positive block averages and $A_i\in\CC$. Since the cumulative sums of $p_i$ are concave in this same reversed order and dominate the original polygon, $p_i\succeq A_i$. Applying this first against $p_l$ and then against $A_i$ gives $(p_i,p_l)_w\ge(A_i,A_l)_w$.
+
+Within each block of constant slope, the average of $b_i$ on a terminal part of the block is at most that slope. Jensen's inequality for $\log$ gives the corresponding bound for the average of $\log b_i$ by the logarithm of the slope. Thus $\log A_i\succeq\log b_i$. In particular
+\begin{equation*}
+ \sum_j w d_j^2\left(\frac1n\sum_i\log A_{ij}-\log d_j\right)\ge0,
+\end{equation*}
+because $d^2\in\CC$ and $n^{-1}\sum_i\log b_{ij}\ge\log d_j$ by the definition of $M_j$. Apply $e^x\ge1+x$ to $x=\log A_{ij}+\log A_{lj}-2\log d_j$, multiply by $d_j^2$ and average with weights $w S_{il}/n$. Both vertex marginals are uniform, giving the assertion.
+\end{proof}
+
+\section{Comparison at a global minimum}\label{s:min}
+
+Fix $0=q_0\le q_1\le\cdots\le q_K\le1$. For $1\le j\le K$ let
+\begin{equation*}
+ r_{ij}=\sqrt{y_{ij}},\qquad M_j=\frac1n\sum_i r_{ij}
+ \quad\text{and}\quad u_j=M_j^2+Btq_j .
+\end{equation*}
+Our trial function and its derivatives are
+\begin{align}
+ V(t,y)&=\Psi_h(0,u_1,\ldots,u_K)-\frac{Bt}4(q,q)_w,\label{e:trial}\\
+ \partial_t V&=\frac B4\big(2(d,q)_w-(q,q)_w\big)\le\frac B4(d,d)_w,
+ \qquad \partial_{y_{ij}}V=\frac w{2n}d_j M_j/r_{ij},\label{e:trialder}
+\end{align}
+where $d_j=T_j(h)$ at the scalar path $(0,u_1,\ldots,u_K)$. Here $d\in\CC$ and $d_j\le1$. The function $V$ is nondecreasing in each increment and convex in the amplitudes. In fact $r_{ij}$ is the Euclidean norm of $(s_{i1},\ldots,s_{ij})$, so $M_j$ is convex in the amplitudes. The map $u\mapsto\sqrt{u^2+Btq_j}$ is convex increasing on $[0,\infty)$. Thus each square root $\sqrt{u_j}$ is convex. All such vectors are nondecreasing in $j$. Apply the coordinatewise monotonicity \eqref{e:scalarP} followed by Proposition~\ref{p:convex} to their convex combinations. At time zero the sites factorize under the successive logarithmic averages. By Proposition~\ref{p:convex} and the derivative bound in \eqref{e:scalarP},
+\begin{equation}\label{e:initial}
+  V(0,y)\le\frac1n\sum_i\Psi_h(0,y_{i1},\ldots,y_{iK})=F(0,y).
+\end{equation}
+
+For $\varepsilon>0$ set
+\begin{equation*}
+ e_K=C_0\big(w+\sqrt a\,w^{-2}\big)
+ \quad\text{and}\quad
+ \tau=\frac B4(e_K+8w)+\varepsilon.
+\end{equation*}
+Here $C_0$ is chosen as in Proposition~\ref{p:link}. Minimize
+\begin{equation}\label{e:min}
+ F(t,y)-V(t,y)+R(y)+\tau t
+\end{equation}
+over $0\le t\le1$ and $a_{ij}\ge0$, with $R$ as in \eqref{e:contact}. A minimum exists by \eqref{e:initial}, bounded time derivatives and the bound $R(y)\ge w\sum_i y_{iK}/n$. By the argument in Section~\ref{s:contact} all increments are positive there.
+
+At this minimum \eqref{e:low} gives, for each $i,j$,
+\begin{equation*}
+ \sum_{k\ge j}w(p_{ik}-d_k M_k/r_{ik})\ge-2w .
+\end{equation*}
+Thus $p_i+2e^{(K)}\succeq(d_j M_j/r_{ij})_{1\le j\le K}$, where $e^{(K)}$ denotes the last coordinate vector. The vector on the left is in $\CC$. Correcting only this last coordinate, and using $p_{iK}\le1$, Lemma~\ref{l:order} gives
+\begin{equation*}
+ \frac1n\sum_{i,l}S_{il}(p_i,p_l)_w\ge(d,d)_w-8w.
+\end{equation*}
+If $t>0$, Proposition~\ref{p:link}, \eqref{e:flow} and \eqref{e:trialder} therefore imply
+\begin{equation*}
+ \partial_t F-\partial_t V+\tau
+ \ge \frac B4\big((d,d)_w-8w-e_K\big)-\frac B4(d,d)_w+\tau=\varepsilon>0.
+\end{equation*}
+This contradicts the left derivative condition at a minimum. Hence $t=0$ and \eqref{e:initial} bounds the minimum below by zero.
+
+Evaluate \eqref{e:min} at $t=1$, $y_{ij}=v$, and send $\varepsilon\downarrow0$. At this point $R(y)\le wv+K\ell\le w(v+1)$. Thus \eqref{e:jensen} gives
+\begin{align}
+ p_S&\le \frac B4+\frac v2-\Psi_h(0,v+Bq_1,\ldots,v+Bq_K)
+                  +\frac B4(q,q)_w+\mathcal R_K,\label{e:finite}\\
+ \mathcal R_K&=\frac B4(e_K+8w)+w(v+1).\nonumber
+\end{align}
+
+\section{Identifying the trial value}\label{s:end}
+
+For $\mu_q=w\sum_{j=0}^K\delta_{q_j}$ the scalar identity is
+\begin{equation}\label{e:scalarid}
+ \Psi_h(v,v+Bq_1,\ldots,v+Bq_K)-\frac B4(q,q)_w
+ =\frac v2+\frac B4-\mathcal P(\mu_q).
+\end{equation}
+Indeed on $[q_K,1]$ the backwards solution in \eqref{e:parisi} is $\log(2\cosh x)+B(1-t)/2$. On $[q_{j-1},q_j)$ the mass is $\nu_j$ when the interval has positive length, giving the logarithmic Gaussian averaging of \eqref{e:phi} with variance $B(q_j-q_{j-1})$. The outer average then has variance $v$. Using $2\int_0^1 t\mu_q([0,t])\dd t=1-(q,q)_w$ proves \eqref{e:scalarid}. The change in the first variance from zero in \eqref{e:finite} to $v$ in \eqref{e:scalarid} costs at most $wv/2$ by \eqref{e:scalarP}. Consequently
+\begin{equation*}
+ p_S\le\mathcal P(\mu_q)+wv/2+\mathcal R_K .
+\end{equation*}
+
+For completeness, the finite recursion gives a continuous extension of $\mathcal P$ to arbitrary measures. Let $a(t)=\mu([0,t])$ be a step function and let $W$ be Brownian motion independent of $Y=h+\sqrt vG$. For progressively measurable controls $|b_t|\le1$ using $Y$ and the Brownian path up to time $t$, put
+\begin{equation*}
+ Z_t=Y+\sqrt B W_t+B\int_0^t a(s)b_s\dd s .
+\end{equation*}
+By It\^o's formula the difference between $\mathcal P(\mu)$ and
+\begin{equation*}
+ \E\log(2\cosh Z_1)-\frac B2\int_0^1 a(t)(\E b_t^2+t)\dd t
+\end{equation*}
+is $\frac B2\int_0^1 a(t)\E(b_t-\partial_x\Phi_\mu(t,Z_t))^2\dd t$. Equality is attained by using this spatial derivative as the feedback, which is bounded by one and Lipschitz in space at fixed mesh by the scalar recursion. Hence $\mathcal P(\mu)$ is the supremum over these controls. The expression for a fixed control changes by at most $2B\|a-a'\|_{L^1}$ when changing the distribution function. This proves the stated continuity and defines the extension.
+
+For any measure $\mu$ take the quantile points at $jw$, $1\le j\le K$, and $q_0=0$. Then $\mu_q([0,t])$ differs from $\mu([0,t])$ by at most $w$ at every $t\in[0,1]$. We obtain
+\begin{equation*}
+ p_S\le\inf_\mu\mathcal P(\mu)+wv/2+\mathcal R_K+2Bw.
+\end{equation*}
+For $a>0$ choose $K+1=\max(2,\lceil a^{-1/6}\rceil)$. Then $a^{1/6}/2\le w\le a^{1/6}$, so $\sqrt a/w^2\le4a^{1/6}$. Substitution yields \eqref{e:main}, completing the proof of Theorem~\ref{t:main}.
+
+\section{Ground states and bond distributions}\label{s:zero}
+
+Let
+\begin{equation*}
+ E_S=\frac1n\E\max_{\sigma}
+ \left\{\sum_{i<j}\sqrt{S_{ij}}J_{ij}\sigma_i\sigma_j+
+ \sum_i(h+\sqrt v\,g_i)\sigma_i\right\}.
+\end{equation*}
+For a bounded nonnegative nondecreasing step function $c$ on $[0,1)$, use the backwards scalar recursion $\Phi_c^\infty$ with terminal function $|x|$, Brownian variance rate one and logarithmic averaging coefficient $c(t)$. On a constant interval $[t,t')$ of value $m>0$, this means applying
+\begin{equation*}
+ f\mapsto \frac1m\log\E\exp\left(m f(x+\sqrt{t'-t}\,G)\right).
+\end{equation*}
+At $m=0$ use ordinary expectation. Put
+\begin{equation*}
+ P_\infty=\inf_c\left\{\E\Phi_c^\infty(0,h+\sqrt v G)-\frac12\int_0^1 t c(t)\dd t\right\}.
+\end{equation*}
+One may equivalently use integrable nonnegative nondecreasing functions by step approximation in $L^1$. Indeed the control argument of Section~\ref{s:end} with unit variance rate gives Lipschitz continuity in $c$ for a smooth terminal function with first derivative bounded by one and bounded second derivative. Approximate $|x|$ uniformly by $b^{-1}\log(2\cosh(bx))$ as $b\to\infty$. The recursion preserves uniform errors.
+
+\begin{corollary}\label{c:ground}
+For the Gaussian model of Theorem~\ref{t:main},
+\begin{equation}\label{e:ground}
+ E_S\le P_\infty+C(1+\sqrt v)\,a^{1/12}.
+\end{equation}
+The same inequality holds with a constant also depending on the uniform third absolute moment bound for independent centered bonds of variance one with such a bound.
+\end{corollary}
+
+\begin{proof}
+For $b>0$, apply \eqref{e:parisi} with $\beta=b$ and fields $bh,b^2v$ in place of $h,v$. Denote its infimum divided by $b$ by $P_b$. Upon rescaling the spatial coordinate by $b$ and dividing the scalar recursion by $b$, the terminal value becomes $f_b(x)=b^{-1}\log(2\cosh(bx))$ and the coefficient becomes $c(t)=b\mu([0,t])$. Every step function with $0\le c\le b$ is obtained this way up to endpoint conventions by assigning leftover mass at one. We claim
+\begin{equation}\label{e:zeroclip}
+ P_\infty\le P_b\le P_\infty+\frac{\log2}{b}.
+\end{equation}
+The first inequality follows from $f_b(x)\ge |x|$. For the second take any trial $c$ for $P_\infty$ and replace it by $\min(c,b)$. The change occurs on a terminal interval $[s,1)$, possibly empty. Propagating $f_b$ there with constant coefficient $b$ gives $f_b(x)+b(1-s)/2$ by Gaussian integration. On the same interval propagation of $|x|$ with the original $c$ gives at least $|x|+\frac12\int_s^1 c(t)\dd t$, by testing separately the two affine terminal functions $x$ and $-x$. The earlier steps are identical for both coefficients, preserve order and commute with addition of constants. Thus the clipped finite-temperature trial exceeds the original zero-temperature trial by at most
+\begin{equation*}
+ \frac{\log2}{b}+\frac12\int_s^1(1-t)(b-c(t))\dd t\le\frac{\log2}{b}.
+\end{equation*}
+This proves \eqref{e:zeroclip}.
+
+The maximum is bounded above by the log partition sum divided by $b$ at these parameters. Theorem~\ref{t:main} and \eqref{e:zeroclip} give
+\begin{equation*}
+ E_S\le P_\infty+\frac{\log2}{b}
+   +C\big(b^{-1}+b(1+v)\big)a^{1/6}.
+\end{equation*}
+Choose $b=a^{-1/12}/\sqrt{1+v}$ for $a>0$ and send $b\to\infty$ for $a=0$.
+
+For independent non-Gaussian bonds with a uniform third absolute moment bound, replace the standardized coefficients one at a time by independent standard Gaussians. The third derivative of the normalized log partition sum in $J_{ij}$ is bounded by $C b^3 S_{ij}^{3/2}/n$, since the third cumulant of a sign is bounded. A second order Taylor expansion and matching first two moments give a total comparison cost in the pressure at most
+\begin{equation*}
+ \frac{C b^3}n\sum_{i<j} S_{ij}^{3/2}\le C b^3\sqrt a
+\end{equation*}
+by Cauchy--Schwarz and the row sums. After division by $b$ and the same choice above this is at most $C a^{1/3}$, proving \eqref{e:ground}.
+\end{proof}
+
+For centered unit variance bonds with uniformly integrable squares the same argument gives an $o(1)$ replacement error at fixed $b$ as $a\to0$. Indeed one uses the smaller of the second and third order Taylor remainder bounds, giving the total error
+\begin{equation*}
+ \frac{C b^2}n\sum_{i<j} S_{ij}\sup_U\E\{U^2\min(1,b\sqrt{S_{ij}}|U|)\},
+\end{equation*}
+where $U$ ranges over the bonds and the standard normal. Split the sum at $S_{ij}=\delta$. The larger entries cost $O_b(a/\delta)$ and the supremum on smaller entries tends to zero as $\delta\downarrow0$. In particular the asymptotic upper bound $\limsup E_S\le P_\infty$ follows by sending the size to infinity before $b$.
+
+\begin{thebibliography}{9}
+\bibitem{al} P.~M. Aronow and P. Lopatto. \emph{The Parisi formula for the Edwards--Anderson model in the high-dimensional limit}. \href{https://hexagonmath.org/pdf/2610.00155v1}{Hexagon 2610.00155v1}.
+\bibitem{cim} H.-B. Chen, V. Issa and J.-C. Mourrat. \emph{Free energy of non-convex multi-species spin glasses with centered Ising spins}. \href{https://perso.ens-lyon.fr/jean-christophe.mourrat/centered.pdf}{Author manuscript}, Proposition~2.2.
+\bibitem{rs} EA project. \emph{A direct replica symmetric upper bound for diffuse Gaussian spin glasses}. Companion note, \texttt{EA\_RS\_upper.tex}.
+\end{thebibliography}
+\end{document}

@@ -1,0 +1,274 @@
+\documentclass[11pt]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,booktabs,microtype}
+\usepackage[a4paper,margin=1.08in]{geometry}
+\usepackage[colorlinks=true,allcolors=blue]{hyperref}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{proposition}[theorem]{Proposition}
+\newcommand{\E}{\mathbb E}
+\newcommand{\PP}{\mathbb P}
+\newcommand{\R}{\mathbb R}
+\newcommand{\Var}{\operatorname{Var}}
+\newcommand{\tr}{\operatorname{tr}}
+\newcommand{\op}{\mathrm{op}}
+\newcommand{\HS}{\mathrm{HS}}
+\newcommand{\one}{\mathbf 1}
+\newcommand{\av}[1]{\langle #1\rangle}
+\newcommand{\dd}{\,\mathrm d}
+\numberwithin{equation}{section}
+\setlength{\emergencystretch}{1em}
+\newcommand{\Cov}{\operatorname{Cov}}
+\newcommand{\pn}[1]{\|#1\|_{2,n}}
+\newcommand{\KL}{\operatorname{KL}}
+\newcommand{\cG}{\mathcal G}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\cB}{\mathcal B}
+\newcommand{\sqr}{\mathcal Q}
+\title{The lower Parisi endpoint at identical disorder\\
+\large A positive semidefinite reduction of the cross covariance}
+\author{EA project research draft}
+\date{December 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+We give a proposed proof that below the first point of the SK Parisi support the site overlap is exponentially unlikely on a diffuse variance graph, including the case of a deterministic nonzero external field. The estimate also holds for the spatial density of local violations and is stable under changes of law of sublinear relative entropy. We use the small-correlation comparison from the earlier project paper on common bonds. At identical disorder the two scalar responses coincide, so the skew-symmetric perturbation used there vanishes on the typical configurations. Subtracting a positive semidefinite operator instead gives the cross covariance change needed for the lower tail. The auxiliary covariance stays strictly inside the contraction ball until a final monotone comparison.
+\end{abstract}
+
+\section{Statements}
+
+Let $C$ be the symmetric zero-diagonal variance matrix of independent centered bonds $W_{ij}$ on unordered pairs $i<j$ in $[n]$. Assume
+\begin{equation}\label{e:input}
+ d_i=\sum_j C_{ij},\qquad
+ \frac1n\sum_i|d_i-1|\to0,\qquad
+ \frac1n\sum_{i<j}\E W_{ij}^2\one_{\{|W_{ij}|>\delta\}}\to0
+ \quad(\delta>0).
+\end{equation}
+For independent $H_i\sim\mathcal N(h,v)$ independent of the bonds, $v\ge0$, $h^2+v>0$, use the Gibbs law $\cG$ with exponent
+\[
+ \mathcal H(\sigma)=\beta\sum_{i<j}W_{ij}\sigma_i\sigma_j+H\cdot\sigma,
+ \qquad \sigma\in\{-1,1\}^n,\quad B=\beta^2,\quad 0<\beta<\infty .
+\]
+Write $\mu$ for the scalar SK Parisi minimizer at these parameters, with covariance function $Bq^2/2$, and put
+\[
+ a=\min\operatorname{supp}\mu,\qquad u=\max\operatorname{supp}\mu,\qquad
+ S_{ij}=\frac{C_{ij}}{\max(1,d_i,d_j)}.
+\]
+For two copies $\sigma,\tau$ at the same disorder, write $X_i=\sigma_i\tau_i$, $R=SX$, $Q=n^{-1}\sum_i X_i$, and use brackets for $\cG^{\otimes 2}$. Denote $\pn x^2=n^{-1}\sum_i x_i^2$ and $s_+=\max(s,0)$.
+
+\begin{theorem}\label{t:main}
+For each $\eps>0$ there exists $c_\eps>0$ such that for all sufficiently large $n$,
+\begin{align}
+ \sup_{\substack{y_i\ge0\\ \pn y\le1}}\E\av{\one_{\{y\cdot(a\one-X)>n\eps\}}}
+ &\le e^{-c_\eps n},\label{e:probe}\\
+ \E\av{\one_{\{n^{-1}\sum_i(a-R_i)_+>\eps\}}}
+ &\le e^{-c_\eps n}.\label{e:spatial}
+\end{align}
+In \eqref{e:spatial} one may replace $S$ by $C$, or use the normalized rows of $C$ with zero on empty rows. Both conclusions, with probabilities tending to zero, hold for any conditional pair law $\nu$ with $\E\KL(\nu\|\cG^{\otimes2})=o(n)$.
+\end{theorem}
+
+\begin{corollary}\label{c:branch}
+Let $p_n(\lambda)=n^{-1}\E\log\av{e^{n\lambda Q}}$. Every locally uniform subsequential limit $p$ satisfies
+\[
+ p'_-(0)=a,\qquad
+ \liminf_{n\to\infty}p_n'(\lambda_n)\ge a
+ \quad\text{for every real sequence }\lambda_n\to0 .
+\]
+On nearest-neighbor tori of growing dimension with sides $L_d\ge3$ and independent bonds from a fixed centered variance-one law scaled by $1/\sqrt{2d}$, the set of $q\in[-1,1]$ with
+\[
+ \lim_{d\to\infty}-\frac1n\E\log\av{\one_{\{|Q-q|<\eps\}}}=0
+ \quad\text{for every }\eps>0
+\]
+is exactly $[a,u]$, using the upper endpoint and interior results of \cite{upper,global}.
+\end{corollary}
+
+The first assertion identifies a derivative after the graph limit. We give no rate of approach to the lower endpoint for a moving negative coupling. The ingredients for the proof of \eqref{e:probe} are the pressure theorem \cite{act}, the Gaussian comparison of \cite[Section~3]{common}, and the transfer of exponential probabilities in \cite[Section~2]{paths}. In particular the endpoint exclusion in the main theorem of \cite{common} is not an input.
+
+\section{Scalar fixed point and the comparison input}
+
+By \eqref{e:input} we have $S\one\le\one$, $\sum_{ij}(C_{ij}-S_{ij})\le2\sum_i(d_i-1)_+=o(n)$, and $\Delta=\tr S^2/n\to0$. Indeed, $S_{ij}\le1$ and at $C_{ij}>2\delta^2$ at least half of that variance comes from $|W_{ij}|>\delta$. Set $S_0=S+\operatorname{diag}(\one-S\one)$. This is symmetric stochastic and the diagonal correction has trace $o(n)$. Through Section~5 use the Gaussian reference $W_{ij}=\sqrt{S_{ij}}J_{ij}$ with independent standard normal $J_{ij}$. The normalized expected log partition sum converges to $P_{\rm SK}$ by \cite{act}.
+
+Use the Parisi equation
+\[
+ \Phi_s=-\tfrac B2(\Phi_{xx}+\mu([0,s])\Phi_x^2),\qquad
+ \Phi(1,x)=\log(2\cosh x).
+\]
+Put $F=\Phi_x(a,\cdot)$, $f=\Phi_x(0,\cdot)$, and
+\[
+ K(c)=\E F(H+Z_1)F(H+Z_2)\qquad(-Ba\le c\le Ba),
+\]
+with $H\sim\mathcal N(h,v)$ independent of the centered Gaussian pair of variances $Ba$ and covariance $c$. By the scalar support conditions in \cite[Section~1]{common}, $a>0$, $K(Ba)=a$ and $B\E F'(H+Z_1)^2\le1$. Heat flow before $a$ gives
+\begin{equation}\label{e:m}
+ m:=K(0)=\E f(H)^2>0 .
+\end{equation}
+Here $f$ and $F$ are strictly increasing odd functions. By differentiation and strict Cauchy--Schwarz, $0\le BK'(c)<1$ in the interior, since $F'$ is nonconstant and the Gaussian pair has full support given $H$. Thus $x=K(Bx)$ has exactly one solution on $[0,a]$, namely $a$. The function $K$ is holomorphic for $|c|<Ba$, by the absolutely convergent Hermite series in $c/(Ba)$ obtained by conditioning on $H$ and averaging the squared coefficients, whose sum is $a$.
+
+Here is the form of the Gaussian comparison we use. Condition on the site fields and consider two centered Gaussian bond Hamiltonians with the standard reference marginal covariance, adding the same $H\cdot\sigma$ in each layer. Restrict each spin to a nonempty set fixed given the fields. Assume that for every pair in this product restriction the cross covariance of the two Hamiltonians is within $n e_n$ of
+\begin{equation}\label{e:cross}
+ \tfrac{Bp}2 X^\top S_0 X+b\cdot X
+\end{equation}
+for deterministic $p,b$ with $|p|,\|b\|_\infty$ sufficiently small. Let $z$ be the solution of
+\begin{equation}\label{e:vector}
+ z_i=K\big(Bp(S_0 z)_i+b_i\big).
+\end{equation}
+For any fixed deterministic sequence $\pn y\le1$, the expected restricted log partition sum of the two layers with extra potential $\lambda(y\cdot(X-z))^2/n$ is at most
+\begin{equation}\label{e:press}
+ n(2P_{\rm SK}+C_* e_n+o(1))
+\end{equation}
+conditional on almost every sequence of site fields. The constants $\lambda>0,C_*<\infty$ are uniform for small parameters and over the restrictions. This is Lemma~3.1 of \cite{common}, equation (3.5), dropping its additional nonnegative quadratic term. Take the initial Gaussian revelation parameter $\delta=0$, both fields the same, and both inverse temperatures equal. The proof of that lemma uses only the scalar comparison and positivity of $a$ in this case, with no need for strict separation of two responses. In its notation $c_1=c_2=0$, $H_\ell^*=H$, and the added initial variance is $\max_i|Bp(S_0z)_i+b_i|$. Its equation (3.2) is precisely \eqref{e:vector}. The application at $\delta=0$ also appears in the proof of Corollary~6.2 there.
+
+We recall also the one-system band assertion. For $\psi_i=f(H_i)$ and each fixed $\zeta>0$, put
+\[
+ \cB(\zeta)=\{\sigma:\pn{S(\psi\sigma)-m\one}\le\zeta\}.
+\]
+For almost every sequence of fields the expectation over the bonds of the Gibbs probability of its complement is exponentially small, and the normalized conditional expected restricted log sum converges to $P_{\rm SK}$. This is the first band in \cite[Section~4]{common}. In detail, the one-system comparison there bounds the conditional normalized expected log moment of $l\cdot(\sigma-\psi)$ by $C\pn l^2+o(1)$ for $\pn l\le1$, uniformly in $l$ given the fields. The conditional unperturbed pressure tends to $P_{\rm SK}$ almost surely by Gaussian concentration of the conditional expectation in the site fields. Each normalized log moment concentrates with Gaussian tails of variance proxy $O(1/n)$ in the bonds. Test a fixed small multiple of a unit direction in normalized norm to get exponential tails for every fixed normalized deviation. Apply this with a half-net on the right singular subspace of $S\operatorname{diag}(\psi)$ above a small fixed threshold. This requires $\exp(o(n))$ directions since the sum of squared singular values is at most $n\Delta$. The discarded singular values cost at most twice the threshold in normalized norm. Also $\pn{S(\psi^2)-m\one}\to0$ almost surely by the same net estimate with independent bounded entries and the mean row deficit. This proves the band assertion. To pass from probability to restricted pressure use the bounded second moment of the maximal absolute energy divided by $n$ given a typical sequence of fields, by the Gaussian union bound over $2^n$ configurations. Countable fixed tolerances tending to zero suffice below.
+
+\section{The covariance change}
+
+Fix a deterministic sequence $y\in[0,1]^n$. For a site vector $x$, define the site-to-edge map $D$ and the edge coefficients $A$ by
+\[
+ (Dx)_{ij}=\sqrt{S_{ij}}(\psi_j x_i+\psi_i x_j),\qquad
+ A(\sigma)_{ij}=\sqrt{S_{ij}}\sigma_i\sigma_j \qquad(i<j).
+\]
+Then $\|D\|_{\op}\le\sqrt2$, $|A(\sigma)|^2\le n/2$, and $D^\top A(\sigma)=\sigma S(\psi\sigma)$. In particular, writing $T=D\operatorname{diag}(y)D^\top$,
+\begin{equation}\label{e:rank}
+ 0\preceq T\preceq2 I,\qquad
+ \left|A(\sigma)^\top T A(\tau)-m^2 y\cdot X\right|\le 2n\zeta
+ \quad(\sigma,\tau\in\cB(\zeta)).
+\end{equation}
+Indeed each factor $S(\psi\sigma)$ is bounded by one and each replacement by $m\one$ costs at most $n\zeta$ by Cauchy--Schwarz.
+
+Choose $\gamma>0$ small, $w=\sqrt{\gamma}$, and put
+\begin{equation}\label{e:M}
+ M=(1-\gamma)I-wT.
+\end{equation}
+For $2w<1-\gamma$ this is positive semidefinite of norm at most $1-\gamma$ regardless of the fields. Give the two standard Gaussian bond arrays conditional cross covariance $tM$, $0\le t\le1$. This is possible since the block covariance with identity diagonal blocks is positive definite. Each marginal is unchanged. On the product band the cross covariance of the spin Hamiltonians thus has the form \eqref{e:cross} with
+\begin{equation}\label{e:params}
+ p=t(1-\gamma),\qquad b_i=-Btw m^2 y_i,\qquad
+ e_n\le 2Btw\zeta+o(1).
+\end{equation}
+In fact $A(\sigma)^\top A(\tau)=X^\top S X/2$ and replacing $S$ by $S_0$ here costs $o(n)$. Importantly, $M$ depends on the site fields, but the approximate coefficients $p,b$ are deterministic.
+
+\begin{lemma}\label{l:branch}
+For sufficiently small fixed $\gamma>0$, the equation
+\[
+ z_i(t)=K\left(Bt(1-\gamma)(S_0 z(t))_i-Btw m^2y_i\right)
+\]
+has a unique solution in $[0,a]^n$ for each $t\in[0,1]$. It extends holomorphically to a common complex neighborhood of this interval with uniformly bounded supremum norm, for fixed $\gamma$. Moreover
+\[
+ \lim_{\gamma\downarrow0}\sup_{n,\,0\le y\le\one}
+          \|z(1)-a\one\|_\infty=0 .
+\]
+\end{lemma}
+\begin{proof}
+Take $wm^2<a/2$ so small that $K(-Bwm^2)>0$. For $z\in[0,a]^n$ the covariance arguments lie in $[-Bwm^2,B(1-\gamma)a]$, a compact subset of $(-Ba,Ba)$. Thus the map sends this cube into itself by monotonicity of $K$, with contraction constant at most $1-\gamma$ in the supremum norm. For fixed $\gamma$ the derivative bound on a sufficiently small complex neighborhood of the argument interval and $\|S_0\|_{\infty\to\infty}=1$ give a contraction of constant at most $1-\gamma/2$ on a small complex ball around each real solution, for complex times sufficiently close to that real time. The displacement of the ball center can be made less than $\gamma/2$ times the radius, uniformly in $n,y$ and the real time. Iteration gives the asserted holomorphic extension. Local solutions agree on overlaps by uniqueness on real intervals and the identity theorem.
+
+For the endpoint limit compare the iteration starting at zero with the one for $y=\one$. Nonnegativity of $S_0$ and monotonicity of $K$ show the latter is a lower bound. Its limit is constant with value $x_\gamma=K(B(1-\gamma)x_\gamma-Bwm^2)$. Every limit point on sending $\gamma$ to zero solves $x=K(Bx)$ in $[0,a]$, and so equals $a$. The upper bound $z(1)\le a\one$ completes the proof.
+\end{proof}
+
+\section{Exponential concentration inside the covariance ball}
+
+Use $\E_t$ for expectation over the two Gaussian bond arrays given the site fields at cross covariance $tM$, and brackets for independent samples of their respective Gibbs measures given all disorder.
+
+\begin{proposition}\label{p:inner}
+For every sufficiently small fixed $\gamma>0$, deterministic probe sequence $0\le y\le\one$, and $\eps>0$, almost surely in the sequence of site fields there is $c>0$ such that eventually
+\[
+ \E_1\av{\one_{\{|y\cdot(X-z(1))|>n\eps\}}}\le e^{-cn}.
+\]
+\end{proposition}
+\begin{proof}
+For every sufficiently small fixed $t>0$ the parameters in \eqref{e:params} satisfy the comparison hypotheses. On the product band, subtract the two restricted expected log sums from \eqref{e:press}. This bounds the normalized conditional expected log moment of $\lambda(y\cdot(X-z(t)))^2/n$ by $C\zeta+o(1)$. For fixed $\eps>0$ choose $\zeta$ with $C\zeta<\lambda\eps^2/4$. That normalized log moment has Lipschitz constant $O(1/\sqrt n)$ in independent Gaussian coordinates since the covariance operator has norm at most two and the Hamiltonian gradients have norm $O(\sqrt n)$. Gaussian concentration and exponential Markov give the stated exponential tail with subscript $t$ and $z(t)$ in place of $1$ and $z(1)$. Removing the bands costs only their marginal missing probabilities. By Fubini, almost every sequence of fields gives this estimate for almost every $t$ in a fixed initial interval and all positive rational accuracies. The conclusion is measurable by the finite-volume probability formulas.
+
+We detail the continuation of \cite[Proposition~5.2]{common} to emphasize why it suffices to keep $\gamma$ fixed. Fix one such sequence of fields and take even integers $k_n\to\infty$ with $k_n=o(n)$. Define
+\[
+ V_n(t)=\E_t\av{(y\cdot(X-z(t))/n)^{k_n}}.
+\]
+The conditional expectation of any monomial in $X$ is the Gaussian expectation of a function of the first bond array times a function of the second, each bounded by one. They are independent of the parameter $t$ as functions of their own inputs. Diagonalize $M$ by a common orthogonal change of coordinates and expand the functions in normalized multivariate Hermite polynomials. Each same-index pairing contributes the product of its coefficients times $\prod_j(t\lambda_j)^{\alpha_j}$, where $\lambda_j$ are the eigenvalues of $M$ and $\alpha$ the Hermite index. The unequal indices do not contribute, by the generating function of the Gaussian pair. Cauchy--Schwarz and Parseval give an absolutely convergent holomorphic series bounded by one on $|t|(1-\gamma)<1$. Expansion of the power and Lemma~\ref{l:branch} now bound $|V_n|^{1/k_n}$ uniformly on a common neighborhood of $[0,1]$.
+
+For almost every real $t$ in the initial interval, the exponential tails just proved imply $|V_n(t)|^{1/k_n}\to0$. Here are details of propagation. Choose a closed disk of radius $r>0$ centered on the real axis inside the common domain with real diameter in that interval, and a uniform bound $C_0$ for the roots on the disk. On the central real segment of radius $r/8$, the set where $|V_n|^{1/k_n}\le b_0$ has length at least $r/8$ eventually, for each fixed $b_0>0$. Select $j+1$ nodes in it with consecutive spacing at least $r/(32j)$, for $j=\lceil L k_n\rceil$. Such a set exists by successively excluding intervals of length at most $2r/(32j)$ about previous choices. On the disk of radius $r/4$, the interpolation polynomial has magnitude at most $b_0^{k_n} C_1^j$ with an absolute $C_1$. Indeed the denominator at the $l$-th ordered node is at least $(r/(32j))^j l!(j-l)!$ for $0\le l\le j$, and the numerator at most $(3r/8)^j$. The contour interpolation remainder on the outer circle is at most $2C_0^{k_n}(3/7)^{j+1}$. Taking $L$ large and then $b_0$ small proves uniform vanishing of the roots on the smaller disk. The three-circles theorem propagates this along a finite chain of disks to $t=1$.
+
+If the asserted exponential estimate failed, there would be a subsequence of probabilities at least $e^{-b_n}$ with $b_n=o(n)$. On this subsequence choose $k_n$ even of order $\sqrt{n(1+b_n)}$. Then $V_n(1)^{1/k_n}\ge\eps e^{-b_n/k_n}$, a contradiction.
+\end{proof}
+
+\section{Monotone comparison to identical bonds}
+
+At fixed fields interpolate the cross covariance from $M$ to $I$, as $M+l(I-M)$, $0\le l\le1$. Use $\mathbb E_l^*$ for the conditional Gaussian expectation on this segment. Its spin Hamiltonian cross covariance derivative is
+\[
+ D_*(\sigma,\tau)=B\,A(\sigma)^\top(\gamma I+wT)A(\tau).
+\]
+For any $\theta>0$,
+\begin{equation}\label{e:mon}
+ l\longmapsto \mathbb E_l^*\log\av{\exp(-\theta D_*)}
+ \quad\text{is nonincreasing}.
+\end{equation}
+To verify this, let $\pi$ be the product Gibbs law at the current disorder and $\pi^*$ its tilt by $\exp(-\theta D_*)$, with marginals $\pi_1^*,\pi_2^*$. The derivative is
+\[
+ \mathbb E_l^*\left(\E_{\pi^*} D_*-\E_{\pi_1^*\otimes\pi_2^*}D_*\right)
+\]
+by Gaussian differentiation. Only the mixed covariance changes, and the mixed log-sum Hessian is the covariance of the two gradients. The untilted marginal log sums have constant expectation. The product of the tilted marginals costs no more entropy relative to $\pi$ than $\pi^*$ by the entropy chain rule. The optimality of $\pi^*$ for $-\theta\E D_*-\KL(\cdot\|\pi)$ implies the sign, as in \cite[Lemma~6.1]{common}. The endpoint may be singular, and follows by continuity of the expected finite Gaussian log sums.
+
+Put $D_0=D_* /(Bw m^2)$. It is uniformly bounded by $C n$ for small $\gamma$ at all spin pairs, and \eqref{e:rank} gives
+\begin{equation}\label{e:approx}
+ n^{-1}|D_0-y\cdot X|
+ \le\frac{\gamma}{2w m^2}+\frac{2\zeta}{m^2}
+ \quad(\sigma,\tau\in\cB(\zeta)).
+\end{equation}
+Fix an accuracy $\eps>0$. Choose $\gamma>0$ sufficiently small that $\|z(1)-a\one\|_\infty<\eps/16$ and $\gamma/(2wm^2)<\eps/16$, then choose $\zeta$ so the second term in \eqref{e:approx} is less than $\eps/16$. All choices are fixed before sending $n$ to infinity. For $G=a\,y\cdot\one-D_0$, Proposition~\ref{p:inner} at accuracy $\eps/8$ and the band estimate imply
+\[
+ \mathbb E_0^*\av{\one_{\{G>n\eps/3\}}}\le e^{-cn}
+\]
+eventually, for almost every sequence of fields and a possibly sequence-dependent $c>0$. Thus for sufficiently small fixed $\lambda>0$ given that sequence,
+\[
+ \frac1n\mathbb E_1^*\log\av{e^{\lambda G}}
+ \le \frac1n\mathbb E_0^*\log\av{e^{\lambda G}}
+ \le\frac1n\log\big(e^{n\lambda\eps/3}+e^{n((1+C)\lambda-c)}\big)
+ \le\lambda\eps/3+o(1).
+\]
+The first inequality uses \eqref{e:mon} with $\theta=\lambda/(Bw m^2)$, and the second uses Jensen. At $l=1$ the normalized log moment is $O(n^{-1/2})$-Lipschitz in the common bonds since $G$ is deterministic given fields and spins. Gaussian concentration and exponential Markov bound the conditional probability of $G>n\eps/2$ exponentially. Now \eqref{e:approx} and the marginal band estimate give the exponential lower-tail assertion for the deterministic event
+\[
+ E_n=\{y\cdot(a\one-X)>n\eps\}
+\]
+at identical Gaussian disorder, conditionally for almost every sequence of fields.
+
+To obtain a deterministic exponential rate, along any subsequence where $E_n$ is nonempty let $P_n$ be its Gibbs probability. Jensen in the bonds and Fatou in the fields give
+\[
+ \liminf_n-\frac1n\E\log P_n
+ \ge \E\left[\liminf_n-\frac1n\log \mathbb E_1^* P_n\right]>0 .
+\]
+The Gaussian marginal law of the common bonds is independent of the fields. The normalized log probability is $O(n^{-1/2})$-Lipschitz in all standard normals, including those generating the site fields, since $E_n$ is a deterministic spin event. Gaussian concentration gives $\E P_n\le e^{-c'n}$ eventually for some $c'>0$. Empty events are harmless. The bound is uniform over $y\in[0,1]^n$ by applying the sequence argument to any violating subsequence. If $y_i\ge0$ and $\pn y\le1$, discard entries above $8/\eps$, costing at most $n\eps/4$ in $y\cdot(a\one-X)$ since $\sum_{y_i>M} y_i\le n/M$. Rescale the remaining vector to the unit cube. This proves \eqref{e:probe} in the Gaussian reference.
+
+\section{Spatial consequence, transfer and the left derivative}
+
+\begin{proof}[Completion of Theorem~\ref{t:main}]
+The spatial statistic equals
+\[
+ \frac1n\sup_{0\le y\le\one}y\cdot(a\one-SX)
+ \le \frac1n\sup_{0\le y\le\one}(Sy)\cdot(a\one-X)
+       +\frac an\sum_i(1-(S\one)_i).
+\]
+The deficit term vanishes. The image $S[0,1]^n$ lies in $[0,1]^n$ and has internal nets of size $\exp(o(n))$ at each fixed positive radius in $\pn{\cdot}$. Indeed cutting the singular values below a fixed threshold leaves dimension $o(n)$ by $\Delta\to0$. Use a volume net and recenter in the image. A sufficiently fine fixed net and \eqref{e:probe} prove \eqref{e:spatial} in the Gaussian reference.
+
+For the original bonds use \cite[Proposition~2.1]{paths} on the two systems with both correlation matrices identically one. Each bond vector is $(W_{ij},W_{ij})$, so the vector Lindeberg bound follows from \eqref{e:input}. The covariance discrepancy in the norm from $\ell^\infty$ to $\ell^1$ is at most $\sum_{ij}(C_{ij}-S_{ij})=o(n)$ for each block. The proposition transfers the Gaussian annealed exponential estimates uniformly over deterministic spin events, giving both assertions. The total absolute difference of either alternative profile in \eqref{e:spatial} from $S$ is $o(n)$ by \eqref{e:input}, so the normalized statistic changes by $o(1)$. For the last assertion the binary entropy inequality under the joint law of disorder and spins gives $\E\nu(E_n)\le(\E\KL(\nu\|\cG^{\otimes2})+\log2)/(c_\eps n)$ for any event with the displayed exponential estimate.
+\end{proof}
+
+\begin{proof}[Proof of Corollary~\ref{c:branch}]
+The coupled law at $\lambda_n$ costs at most $2n|\lambda_n|$ in conditional relative entropy, so \eqref{e:probe} with $y=\one$ gives the derivative lower bound by boundedness. For fixed small $\lambda<0$ and $\eps>0$, use \eqref{e:probe} to bound
+\[
+ p_n(\lambda)\le n^{-1}\log\big(e^{n\lambda(a-\eps)}+e^{n(|\lambda|-c_\eps)}\big)
+\]
+by Jensen. For $\lambda$ sufficiently close to zero this yields $p(\lambda)\le\lambda(a-\eps)$, hence $p'_-(0)\ge a$ after $\eps\downarrow0$.
+
+For the converse, resample the bonds independently with retention probability $t<1$, using independent draws from each original law and keeping the fields. Draw a second thermal sample in the resampled system and average over the replacements given the disorder. The expected overlap with an independent first sample from $\cG$ tends to $r(t)$, defined by $r(t)=K(Bt r(t))$, by \cite[Theorem~1.1]{paths} on the trimmed profile. Indeed the covariance discrepancies are again $o(n)$ in total absolute value and the marginal pressure inputs follow from \cite{act} and \cite[Lemma~2.1]{paths}. The unique fixed point belongs to $[0,a]$ by iteration and $r(t)\to a$ by scalar uniqueness. As in \cite[Section~3]{global}, the expected relative entropy of this pair law divided by $n$ is at most $\beta^2(1-t)\sum_{i<j}C_{ij}/n$. This follows by canceling the expected log normalizers, regressing a bond on its resampled copy with coefficient $t$, and using that the thermal bond product is $\beta$-Lipschitz in its bond. Thus the variational inequality gives $p(\lambda)\ge\lambda a$ by first passing to the graph limit at fixed $t$ and then sending $t$ to one. This yields $p'_-(0)\le a$.
+
+In the torus case \eqref{e:probe} excludes every sufficiently small window at $q<a$ by Jensen's inequality. The analogous upper exclusion and the interior assertion are \cite{upper,global}.
+\end{proof}
+
+\begin{thebibliography}{9}
+\bibitem{act} EA project. \emph{A cavity lower bound by random activation of sites}. \texttt{EA\_activation\_v2.tex}.
+\bibitem{common} EA project. \emph{Temperature and field chaos with common Gaussian bonds on diffuse graphs}. \texttt{EA\_common\_bonds\_v2.tex}.
+\bibitem{paths} EA project. \emph{Universal overlap tails and a functional central limit theorem for spin glasses with finite-variance bonds}. \texttt{EA\_bond\_paths\_v3.tex}.
+\bibitem{upper} EA project. \emph{Selection of the upper Parisi endpoint by an infinitesimal coupling of two physical replicas}. \texttt{EA\_upper\_endpoint.tex}.
+\bibitem{global} EA project. \emph{The global overlap on tori of diverging dimension}. \texttt{EA\_global\_overlap\_v2.tex}.
+\end{thebibliography}
+\end{document}

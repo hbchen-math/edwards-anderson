@@ -1,0 +1,146 @@
+\documentclass[11pt]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,microtype}
+\usepackage[a4paper,margin=1.05in]{geometry}
+\usepackage[colorlinks=true,allcolors=blue]{hyperref}
+\newcommand{\E}{\mathbb E}
+\newcommand{\PP}{\mathbb P}
+\newcommand{\R}{\mathbb R}
+\newcommand{\dd}{\,\mathrm d}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\numberwithin{equation}{section}
+\setlength{\emergencystretch}{1.5em}
+\title{Projected tests of local disorder and two replicas\\
+\large The connected deletion identity with split Gaussian fields}
+\author{EA project research draft}
+\date{19 December 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+We extend the projected deletion identity to bounded local functions of the disorder and two replicas. These functions can depend on ungauged disorder and on separate Gaussian components of the site field. For concentration we retain the first-replica signs until after applying a deterministic net. For interpolation we erase all local inputs whose supports meet a modified variable before projecting. These changes preserve the repeated-test identity at exponential accuracy.
+\end{abstract}
+
+\section{Statement}
+
+On a product $V$ of $d$ cycles of lengths at least three, let $n=|V|$. Take independent standard Gaussian bonds $J_{ij}$ on nearest-neighbor edges and independent site fields $H_i\sim N(h,v)$, independent of the bonds. The Gibbs exponent is
+\[
+ \sum_{i\sim j}\frac{\beta}{\sqrt{2d}}J_{ij}\sigma_i\sigma_j
+        +\sum_i H_i\sigma_i ,
+\]
+counting each edge once. Fix $\beta,v>0$ and take the field range of the gauged concentration estimates in \cite{transport,coercive}, including $|h|\le4\sqrt v/3$. We allow the disorder to include the components of a fixed finite split $H_i=\sum_{a=0}^C H_i^a$ into independent Gaussian variables with means summing to $h$ and variances summing to $v$. For example, one may use $H_i^0\sim N(h,v/2)$ and $H_i^a\sim N(0,v/(2C))$ for $1\le a\le C$.
+
+At common disorder take independent thermal replicas. For each pair $b,b'$ use a translation-equivariant field $Z^{bb'}$ computed at each site from the two spins, bonds and separate site fields on a translated list of at most $d^{C_1}$ variables, with fixed $C_1$. All measurable rules with $|Z_i^{bb'}|\le K_d$ are allowed, for $K_d\ge1$, $\log K_d=o(d)$. This includes functions of a ball of fixed radius with bound $d^\eta$ for fixed $\eta>0$. Write
+\[
+ \mathcal P Z=K_d h_{Z/K_d},
+\]
+where one may take the clipped projection of \cite[Theorem 1.1]{path}. More generally, let $P$ be any translation-invariant orthogonal projector on $V$ of rank at most $ne^{-\gamma d}$, with any fixed $\gamma>0$. We allow every translation-equivariant map $f\mapsto h_f$ from the unit cube to itself satisfying
+\begin{equation}\label{e:map}
+ \|h_f-h_{f'}\|_2\le e^{\gamma d/10}\|P(f-f')\|_2 .
+\end{equation}
+Both norms can use the same arbitrary normalization. In particular the projection can act on a fixed active set of axes, independently on each slice of the remaining axes, if its slice rank as a fraction of the slice size is at most $e^{-\gamma d}$.
+
+A projected mark uses at a specified root the coordinates of translation-invariant linear contractions in $\ell^2(V)$ acting on $\mathcal P Z^{bb'}$, with at most $d^{10}$ coordinates per pair. One may use polynomially many local rules with the same bounds. In particular, for any deterministic sequence $u=(u_j)_{j<m}$ provided to the mark, one may take translates of
+\[
+ (B_u\mathcal P Z)(x)=\frac1{2m}\sum_{j<m}
+ \left((\mathcal P Z)(x+u_j)+(\mathcal P Z)(x-u_j)\right).
+\]
+
+For a connected deletion $D$ let $\E_D$ denote expectation on the induced model with ordinary split disorder, missing spins set to plus and missing disorder set to zero. Write $\E_0$ for the full model. For a subset $A$ of the exterior vertex boundary of $D$ put $X_A^{bb'}=\prod_{i\in A}\sigma_i^b\sigma_i^{b'}$. Take $2\le r\le l$. For $r=l$ use any projected mark $F$ on these $r$ labels bounded in absolute value by one. For $r<l$ use the repeated form
+\begin{equation}\label{e:repeat}
+ F=F_0\prod_{j=r+1}^l(1-G_{1j}),\qquad |F_0|\le1,\qquad 0\le G_{1j}\le1,
+\end{equation}
+where $F_0$ uses only the first $r$ labels and the identical repeated factors use only the indicated pair and common disorder. Let $M\ge1$ bound the factor Lipschitz constants as functions of the projected coordinates in maximum norm.
+
+\begin{theorem}\label{t:main}
+Under the same budgets as for projected spin products,
+\begin{equation}\label{e:budget}
+ |D|\log^2(dr)+|A|\log d=o(d),\qquad
+ \log l+\log M+\log K_d=o(d),
+\end{equation}
+there exists $c>0$ such that for all sufficiently large $d$,
+\[
+ |\E_D F-\E_0 F|\le e^{-cd},
+\]
+\[
+ \left|l\E_D F X_A^{1,l+1}-\sum_{j=2}^l\E_D F X_A^{1j}
+                         -\E_D F\,\E_D X_A^{12}\right|\le e^{-cd}.
+\]
+\end{theorem}
+
+The terminal products in the second assertion are the original spin products. Disorder dependence is permitted in the projected old marks. By a Walsh expansion one may replace each terminal product by the same bounded function of the products on an exterior list $A$ satisfying \eqref{e:budget}. The coefficient sum is at most $2^{|A|}$ for a function bounded by one, so only a decrease of $c$ is needed.
+
+\section{Concentration with the signs retained}
+
+We give the modification of the concentration step of \cite{bridge,shift}. With $e_i=\sigma_i^1$, put $y_{ij}=J_{ij}e_i e_j$ and $z_i=H_i e_i/\sqrt v$. The marginal law of $(y,z)$ is the one in \cite{transport,coercive}. Conditionally on $(y,z)$, the variables $e_i$ are independent signs with means $\tanh(hz_i/\sqrt v)$. This follows by the gauge change in the disorder density and the Gibbs weight of the first sample. Extra replicas do not change this marginal. The split variables can be generated by Gaussian regression
+\[
+ H_i^a=h_a+\frac{v_a}{v}(H_i-h)+\xi_i^a,
+\]
+where $h_a,v_a$ are the component means and variances and the centered Gaussian residual vectors $\xi_i$ are independent across sites and independent of the total fields, bonds and replicas. Their coordinates can be dependent within a site. The local probes in the deletion argument use total fields only, since the Gibbs weights use only these totals.
+
+\begin{lemma}\label{l:net}
+Let $G_i$ be translates of a real test of polynomially many coordinates of $(y,z,e)$, bounded by $e^{\lambda d}$ and of Euclidean Lipschitz constant at most $e^{\lambda d}$ in $(y,z)$ for each fixed sign assignment. For a sufficiently small fixed $\lambda>0$, the translated marks $F_i$ of Theorem~\ref{t:main} satisfy
+\[
+ \left|\frac1n\sum_i\E_0 F_i(G_i-\E_0G_i)\right|\le e^{-3\lambda d}.
+\]
+\end{lemma}
+\begin{proof}
+Use any deterministic vector $a$ with $|a_i|\le1$. Conditionally on $(y,z)$ changing one sign changes $n^{-1}\sum_i a_iG_i$ by at most $d^{C_2} e^{\lambda d}/n$, for a fixed $C_2$, by the multiplicity of the translated lists. Bounded differences gives, at tolerance $e^{-4\lambda d}$, a conditional error probability at most
+\[
+ 2\exp(-n e^{-10\lambda d-o(d)}).
+\]
+This estimate concerns only the signs under their conditional marginal law. In particular it does not condition on any projected statistic.
+
+The conditional mean $\overline G_i(y,z)$ has the same supremum bound and Lipschitz constant at most $d^{C_3}e^{\lambda d}$. First vary the continuous arguments with signs fixed. Then couple the two sign vectors coordinatewise, using the bounded derivative of the sign probabilities and a union bound over the local list. The concentration estimate of \cite{transport} applied to $n^{-1}\sum_i a_i\overline G_i$ gives the same tail bound up to polynomial factors in the exponent, since its Lipschitz constant is at most $d^{C_4}e^{\lambda d}/\sqrt n$.
+
+In the additional range of \cite{coercive} use its estimate for translated local tests instead. More explicitly, smooth the local functions in the transformed coordinates with Gaussian width $e^{-6\lambda d}$. The uniform error per term is at most $e^{-5\lambda d+o(d)}$. For $U=\sum_i a_i\overline G_i$ with these smoothed terms, the gradient squared is at most $n e^{2\lambda d+o(d)}$, each field derivative is at most $e^{\lambda d+o(d)}$ and the Hessian operator norm is at most $e^{7\lambda d+o(d)}$. The polynomial multiplicity gives these bounds by summing restrictions to each list. The tilted gap estimate there applies at $|t|\le e^{-10\lambda d}$, yielding $(\log\E e^{tU})''\le Cn e^{2\lambda d+o(d)}$. Exponential Markov at the two endpoints gives a tail bounded by $2\exp(-c n e^{-14\lambda d})$ at the required tolerance, decreasing $c$ for the smoothing error.
+
+For the net use the projector $P$ in \eqref{e:map}, of rank at most $ne^{-\gamma d}$. Each $P(Z/K_d)$ lies in the unit ball of this range in normalized Euclidean norm. The map to $h_{Z/K_d}$ has Lipschitz constant at most $e^{\gamma d/10}$ in the projected input norm. Contractions have norm at most one. The product structure in \eqref{e:repeat} costs at most $(l+1)M$ in the Lipschitz constant. Therefore the possible vectors of translated marks admit a deterministic $e^{-6\lambda d}$ net with log cardinality at most $ne^{-\gamma d+o(d)}$. Indeed one may net the projected balls at resolution
+\[
+ \frac{e^{-6\lambda d-\gamma d/10}}{2K_d(l+1)M l^2 d^{C_5}}
+\]
+with $C_5$ large enough for the number of coordinates and local rules, and take representatives of realizable tuples in each nonempty cell. The logarithm of the cost per Fourier coordinate is $O(d)$.
+
+Choose $20\lambda<\min(\gamma,1)$. The preceding concentration bounds hold simultaneously on the deterministic net by a union bound. Approximation costs at most $2e^{-5\lambda d}$ in the average, by Cauchy--Schwarz. The exceptional probability times the supremum bound is negligible because $n\ge3^d$. This proves the lemma even when the realized marks depend on the ungauged disorder and on the signs. Translation invariance identifies the average with the single-root expectation.
+\end{proof}
+
+\section{Removing the modified input lists}
+
+\begin{proof}[Proof of Theorem~\ref{t:main}]
+We verify the operations needed to apply the mixed-grid proof \cite[Theorem 1.1]{mixed}. The local change of density, the sparse coefficient extraction and the spanning tree are those of \cite[Sections 3--5]{bridge}. For nonzero mean use the compensation of \cite[Section 3]{shift}.
+
+First consider the local likelihood probe in the ordinary system. It is a function of polynomially many input coordinates and first-replica signs, including the indicator that the first replica is positive on $D$. After the cutoffs of \cite{mixed}, it satisfies the bounds of Lemma~\ref{l:net} with any sufficiently small fixed $\lambda$ on taking the small-level budget sufficiently small. Indeed for each sign assignment the original disorder is obtained by sign changes and fixed rescaling of $(y,z)$ on the relevant lists. The probe uses no Gaussian residuals of the split. Thus the centering estimate is unchanged. Averaging the signs inside the product of a mark and a probe would in general be unjustified here. Lemma~\ref{l:net} estimates the realized marks after simultaneous concentration on a deterministic net.
+
+For the interpolation step erase the following entries of each $Z$ field before applying $\mathcal P$. Set $Z_x$ to zero whenever its defining list uses a spin or field in $D$, a bond incident to $D$, or a field component at a neighbor of $D$. This is a fixed mask depending only on the geometry of the lists and $D$. There are at most polynomially many erased entries because each changed variable belongs to polynomially many translates. The replacement bound holds uniformly for arbitrary values of the inputs. Indeed in unnormalized Euclidean norm each column of $P$ has norm at most $e^{-\gamma d/2}$ by translation invariance and the rank bound. Consequently changing $b$ sites of $Z$ changes each coordinate of a contracted $\mathcal P Z$ by at most
+\[
+ 2K_d b e^{-\gamma d/2+\gamma d/10}.
+\]
+This estimate follows by the triangle inequality on the columns and the projection Lipschitz bound, which is identical in the normalized and unnormalized norms. Thus the full mark changes by at most $e^{-c_0 d}$ even after multiplication by $(l+1)M$. We apply the concentration estimate to the original translation-equivariant mark, introducing the mask only after that estimate. The small-level likelihood bounds in \cite{mixed} absorb the replacement cost by choosing their constants sufficiently small.
+
+In the change of density and all subsequent conditional calculations one may keep the independent residual vectors of the split unchanged. The compensating shifts of exterior total fields change their component values only on neighbors of $D$. The masked marks therefore depend on neither the internal inputs nor the crossing rows nor the extrapolated fields at fixed exterior spins. Conditional on untouched exterior disorder, residual vectors and the exterior spins of replica one, a repeated factor in \eqref{e:repeat} remains a fixed nonnegative function of a single further exterior sample, bounded by one. The weighted partition polynomial used for this factor in \cite{mixed} is still an average against a reference probability independent of the unresolved rows. The conditional row-moment tests, the estimates for minimal failing sets and the tensor bounds of that proof apply unchanged. All Taylor expansions are taken in variables absent from the masked mark, so the local functions themselves require no differentiability.
+
+At zero fugacities the exterior Gibbs law is the ordinary deleted law. The spanning-tree coefficient for all first powers has exactly the two types of surviving terms of \cite[Section 5]{bridge}. The negative set $D$ is assigned either to one of the other old replicas, with coefficient one each, or to the additional sample in the denominator term, with coefficient $-l$. Integration of the selected crossing bonds gives the same terminal products because the masked mark is independent of these bonds at fixed exterior samples. The centering term is the ordinary full-law mean of the original mark, up to the uniform replacement error. The constant coefficient gives the asserted comparison of means, which permits replacement of this centering by the deleted-law mean. Finally undo the fixed mask under the deleted law at cost $e^{-c_0 d}$ in each term. Multiplication by $O(l)$ preserves exponential accuracy by \eqref{e:budget}, completing the proof.
+\end{proof}
+
+\begin{corollary}
+For the specific map and independent lazy walk template $U$ of length $m\le d$ in \cite[Theorem 1.1]{path}, the ordinary model satisfies
+\[
+ \PP_{0,U}\{|B_U(Z-\mathcal P Z)(x)|>u\}
+     \le C\exp(-c m u^2/K_d^2),\qquad 0<u\le 2K_d.
+\]
+\end{corollary}
+\begin{proof}
+Condition on the entire $Z$ field and start the walk at a uniform site in \cite[Theorem 1.1]{path}. Translation invariance of the ordinary input then permits fixing the site. The scale change gives the formula.
+\end{proof}
+
+\begin{thebibliography}{9}
+\raggedright
+\bibitem{path} EA project. \texttt{EA\_path\_projection.tex}.
+\bibitem{mixed} EA project. \texttt{EA\_mixed\_grid\_v1.tex}.
+\bibitem{bridge} EA project. \texttt{EA\_bridge.tex}.
+\bibitem{shift} EA project. \texttt{EA\_shifted\_bridge.tex}.
+\bibitem{transport} EA project. \texttt{EA\_field\_transport.tex}.
+\bibitem{coercive} EA project. \texttt{EA\_field\_coercivity.tex}.
+\end{thebibliography}
+\end{document}

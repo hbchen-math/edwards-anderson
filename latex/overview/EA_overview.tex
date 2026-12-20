@@ -1,0 +1,454 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,microtype,booktabs,xcolor,graphicx}
+\usepackage[margin=27mm,top=28mm,bottom=27mm,headheight=14pt]{geometry}
+\usepackage{fancyhdr}
+\definecolor{ink}{RGB}{26,69,111}
+\usepackage[colorlinks=true,allcolors=ink,pdftitle={The Edwards--Anderson spin glass: selected results and proof locations}]{hyperref}
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\small\textsc{The Edwards--Anderson spin glass}}
+\fancyhead[R]{\small Selected results}
+\fancyfoot[C]{\small\thepage}
+\renewcommand{\headrulewidth}{.3pt}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{4.5pt}
+\setlength{\emergencystretch}{1em}
+\raggedbottom
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{corollary}[theorem]{Corollary}
+\newcommand{\E}{\mathbb E}
+\newcommand{\R}{\mathbb R}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\dd}{\,\mathrm d}
+\newcommand{\av}[1]{\langle #1\rangle}
+\newcommand{\cR}{\mathcal R}
+\newcommand{\SK}{\mathrm{SK}}
+\newcommand{\norm}[1]{\lVert #1\rVert}
+\newcommand{\one}{\mathbf 1}
+\newcommand{\Var}{\operatorname{Var}}
+\newcommand{\sech}{\operatorname{sech}}
+\newcommand{\src}[3]{\mbox{\pdfstartlink attr{/Border[0 0 0]} user{/Subtype/Link /A << /S/GoToR /F (EA_#1.pdf) /D [\number\numexpr#2-1\relax\space /Fit] >>}\textcolor{ink}{#3, p.~#2}\pdfendlink}}
+\newcommand{\where}[1]{\par{\small #1\par}}
+
+\begin{document}
+\thispagestyle{plain}
+\begin{center}
+{\LARGE\bfseries The Edwards--Anderson spin glass\par}
+\vspace{3pt}
+{\large Selected results and proof locations\par}
+\vspace{3pt}
+{\small Research drafts \enspace $\cdot$ \enspace December 2026}
+\end{center}
+
+When do overlaps measured far apart agree? Theorem~\ref{thm:global} gives a first range, extended in Section~\ref{sec:range}. Section~\ref{sec:pins} treats zero field. Sections~\ref{sec:square}--\ref{sec:weak} and~\ref{sec:network}--\ref{sec:graphs} concern ground states in squares, strips and other graphs.
+
+\section{The overlap array on a torus}\label{sec:torus}
+On $V=(\Z/L\Z)^d$ with $n=L^d$ and $L\ge3$, give $\sigma\in\{-1,1\}^V$ weight proportional to
+\begin{equation*}
+ \exp\left(\frac{\beta}{\sqrt{2d}}\sum_{\{i,j\}\in E}J_{ij}\sigma_i\sigma_j
+       +\sum_{i\in V}(h+\sqrt v\,g_i)\sigma_i\right).
+\end{equation*}
+Each nearest-neighbor edge occurs once. All the $J_{ij}$ and $g_i$ are independent standard Gaussians. Fix $0<\beta<\infty$. For independent Gibbs replicas at common disorder, let $S$ be the simple random walk transition matrix and set
+\begin{equation*}
+ X_i^{ab}=\sigma_i^a\sigma_i^b,\qquad R^{ab}=SX^{ab}\qquad\text{and}\qquad
+ Q_{ab}=\frac1n\sum_{i\in V}X_i^{ab}.
+\end{equation*}
+Write $\mu$ for the Sherrington--Kirkpatrick (SK) Parisi minimizer with covariance $\beta^2q^2/2$ and the same field distribution. Let $\cR_\mu$ be its Ruelle probability cascade overlap array with diagonal one. Expectations include disorder and Gibbs sampling. Array convergence concerns all finite restrictions.
+
+\begin{theorem}\label{thm:global}
+Suppose $v>0$ and $h^2\le v$. There exists $\kappa>0$ depending on the fixed parameters such that, as $d\to\infty$ with $3\le L\le d^\kappa$,
+\begin{equation*}
+ \frac1n\sum_i\E(R_i^{12}-Q_{12})^2\longrightarrow0
+ \qquad\text{and}\qquad (Q_{ab})_{a,b\ge1}\Longrightarrow\cR_\mu .
+\end{equation*}
+For arbitrary $L\ge3$, the same array limit holds for $\sum_i\nu_i X_i^{ab}$ if the deterministic probability weights are supported in a graph ball of radius $d^{1+\kappa}$ and $\max_i\nu_i\to0$.
+\end{theorem}
+\where{See \src{torus_overlaps}{3}{I.1, Theorem~1.1}. For the hypercube, use variance $\beta^2/d$ for the coefficients of the edge products. See \src{torus_overlaps}{4}{I.1}.}
+
+\textit{Reading convention.} I.1 means Volume I, Paper 1. Blue references open the indicated volume page when the PDFs are kept together in a compatible viewer. The papers were developed with extensive AI assistance. Their proofs and cited inputs require independent review.
+
+\newpage
+\section{From local agreement to the response to noise}\label{sec:response}
+
+For a fixed side length the spectral gap of $I-S$ is of order $1/d$. Thus even a vanishing average squared difference of neighborhood overlaps across edges leaves a quantitative problem in Theorem~\ref{thm:global}.
+
+The proof first tests products of overlaps on the boundary of a deleted connected set. It then restores the missing vertices in two regimes. For a short path it needs a comparison that still applies to events of very small probability. For a path of length $\lfloor d/\log^4d\rfloor$ a polynomial error suffices. A comparison of two threshold partitions of the replica labels then bounds the variation of a truncated overlap along the path.
+
+\where{The quantitative statement is in \src{torus_overlaps}{8}{I.2}. The connected-set identity is in \src{torus_overlaps}{16}{I.3}. For the two comparisons see \src{torus_overlaps}{22}{I.4} and \src{torus_overlaps}{26}{I.5}. For synchronization see \src{torus_overlaps}{39}{I.8} and \src{torus_overlaps}{46}{I.9}. The local input is in \src{torus_overlaps}{57}{I.11}. The final section of I.2 treats the endpoint $h^2=v$.}
+
+\subsection*{Changing the bonds}
+Stay in the global regime of Theorem~\ref{thm:global}. Keep the site fields fixed. Independently replace each bond by a fresh copy with probability $s=t/(\beta^2 n)$, or use Gaussian bonds of correlation $1-s$ with their originals. Let $Q(t)$ be the site overlap between one Gibbs sample from each system. Write
+\begin{equation*}
+ a=\min\operatorname{supp}\mu,\qquad b=\mu(\{a\})>0
+ \qquad\text{and}\qquad b_2=\int q^2\mu(\mathrm d q).
+\end{equation*}
+
+\begin{theorem}\label{thm:response}
+For both perturbations $\E Q(t)^2$ converges locally uniformly to the same function $F(t)$. It satisfies
+\begin{align*}
+ F(0)&=b_2,\qquad F'(0+)=-\tfrac16\Var_\mu(q^2)
+ \qquad\text{and}\qquad \lim_{t\to\infty}F(t)=a^2,\\
+ \int_0^\infty\big(F(t)-a^2\big)\dd t&=\frac{\pi^2}3(b^{-2}-1).
+\end{align*}
+For $a^2<y<b_2$, the first correlation deficit $s_n(y)$ at which the second moment reaches $y$ satisfies $\beta^2 n s_n(y)\to F^{-1}(y)$.
+\end{theorem}
+\where{See \src{torus_overlaps}{6}{I.1, Corollary~3.1}, \src{cascade_response}{3}{II.1, Theorem~1.1} and \src{cascade_response}{10}{II.2, Theorem~1.1}. The time variable $c$ of II.1 equals $t/\beta^2$. The integral is taken after the volume limit.}
+
+The link overlap $n^{-1}(X^{ab})^\top S X^{ab}$ differs from $Q_{ab}^2$ by a term tending to zero in mean square. This identifies the covariance in the Gaussian reweighting of II.1 and explains why the squared cascade array occurs in II.2.
+
+\newpage
+\section{A test for the SK pressure}\label{sec:pressure}
+Let $S$ be a symmetric matrix with nonnegative entries and zero diagonal. Write $s_i=\sum_j S_{ij}$ and $\bar s=n^{-1}\sum_i s_i$. With all Gaussian variables independent and standard, define
+\begin{equation*}
+ p_S(\beta,h,v)=\frac1n\E\log\sum_{\sigma\in\{-1,1\}^n}
+ \exp\left(\beta\sum_{i<j}\sqrt{S_{ij}}J_{ij}\sigma_i\sigma_j+
+ \sum_i(h+\sqrt v\,g_i)\sigma_i\right).
+\end{equation*}
+The SK pressure $P_{\SK}$ uses the same counting measure and is the limit for $S_{ij}=1/n$ off the diagonal. The choice $S_{ij}=1/D$ on the edges of a simple $D$-regular graph and zero elsewhere includes the torus of Section~\ref{sec:torus}.
+
+\begin{theorem}\label{thm:test}
+Suppose $\bar s\to1$. Fix one pair $0<\beta_0\le1/10$ and $0<|h_0|\le1/20$. The following are equivalent.
+\begin{enumerate}
+ \item $\liminf_n p_S(\beta_0,h_0,0)\ge P_{\SK}(\beta_0,h_0,0)$.
+ \item $\displaystyle\frac1n\sum_{i,j}S_{ij}\min(1,S_{ij})+\frac1n\sum_i|s_i-1|\to0$.
+ \item $p_S\to P_{\SK}$ locally uniformly in $(\beta,h,v)\in[0,\infty)\times\R\times[0,\infty)$.
+\end{enumerate}
+At the test point, on simple $D$-regular graphs with the normalization above, the pressure deficit is between $c/D$ and $C/D$ for constants depending only on the test point.
+\end{theorem}
+\where{See \src{local_cascade}{2}{IV.1, Theorem~1.1} and \src{local_cascade}{3}{IV.1, Corollary~1.2}. The implication from the variance condition to the full pressure curve uses \src{activation_pressure}{7}{VI.2, Theorem~1.1}. The earlier test in VI.1 used two measurements.}
+
+\subsection*{A uniform estimate}
+\begin{theorem}\label{thm:rate}
+If $s_i\le1$ for every $i$, then for $\Delta=n^{-1}\operatorname{tr}(S^2)$,
+\begin{equation*}
+ -\frac{\beta^2}4(1-\bar s)-C\Delta^{1/5}\le p_S-P_{\SK}\le C\Delta^{1/5},
+\end{equation*}
+where $C$ is uniform on bounded parameter sets. In particular, the error is at most $CD^{-1/5}$ for simple $D$-regular graphs.
+\end{theorem}
+\where{See \src{signed_arrays}{54}{V.8, Theorem~1.1}. The argument refines the activation estimates in \src{activation_pressure}{23}{VI.4} and the upper comparisons in \src{activation_pressure}{35}{VI.6} and \src{activation_pressure}{49}{VI.7}.}
+
+The upper comparisons build on the work of Aronow and Lopatto cited in VI.2. The lower comparison varies the density of active sites while preserving the expected incident variance. This route avoids the support hypothesis used by an earlier lower comparison. The signed overlap law in Section~\ref{sec:local} has a separate dependence on the SK support.
+
+\newpage
+\section{Neighborhood overlaps and the local transition}\label{sec:local}
+Let $W_{ij}$, $i<j$, be independent centered bonds of variances $C_{ij}$, extended symmetrically with zero diagonal. The coefficient of $\sigma_i\sigma_j$ is $\beta W_{ij}$ and the independent site fields have law $N(h,v)$. Put $d_i=\sum_j C_{ij}$. Assume that for every $\delta>0$,
+\begin{equation*}
+ \frac1n\sum_i|d_i-1|\longrightarrow0\qquad\text{and}\qquad
+ \frac1n\sum_{i<j}\E W_{ij}^2\one_{\{|W_{ij}|>\delta\}}\longrightarrow0.
+\end{equation*}
+Define $S_{ij}=C_{ij}/\max(1,d_i,d_j)$ and $R^{ab}=SX^{ab}$ as in Section~\ref{sec:torus}.
+
+\begin{theorem}\label{thm:local}
+At an independent uniform site $I$, the array $R_I$ converges in law to $\cR_\mu$ for $h^2+v>0$. At zero field the limit is
+\begin{equation*}
+ (\epsilon_a\epsilon_b\cR_\mu^{ab})_{a,b\ge1},
+\end{equation*}
+where the signs are independent and fair, one per replica, and independent of $\cR_\mu$. In both cases $n^{-1}\sum_{i,j}S_{ij}\E(R_i^{12}-R_j^{12})^2\to0$.
+\end{theorem}
+\where{See \src{local_cascade}{9}{IV.2, Theorem~1.1}, \src{signed_arrays}{2}{V.1, Theorem~1.1} and \src{signed_arrays}{12}{V.2, Theorem~1.1}. V.1 invokes the scalar support description in Theorem B.1 of the preprint by Lopatto cited there. For $\beta>1$ this input includes interval support and absence of an atom at zero.}
+
+\subsection*{The de Almeida--Thouless condition}
+Now take Gaussian bonds with $d_i\le1$, $n^{-1}\sum_i d_i\to1$ and $n^{-1}\operatorname{tr}(C^2)\to0$, so $S=C$. Suppose $h^2+v>0$. Let $G$ be a standard Gaussian and let $q$ solve $q=\E\tanh^2 Y$, where $Y=h+\sqrt{v+\beta^2q}\,G$.
+
+\begin{theorem}\label{thm:AT}
+The inequality $\beta^2\E\sech^4 Y\le1$ is equivalent to each of the following limits.
+\begin{align*}
+ \frac1n\sum_i\E(R_i^{12}-q)^2&\longrightarrow0,\\
+ p_S(\beta,h,v)&\longrightarrow\E\log(2\cosh Y)+\frac{\beta^2}4(1-q)^2.
+\end{align*}
+\end{theorem}
+\where{See \src{local_AT_transition}{4}{VII.1, Theorem~2.1}. This includes a deterministic nonzero field. The comparison of edge and neighborhood covariances is \src{local_AT_transition}{2}{VII.1, Theorem~1.1}.}
+
+At zero field with $\beta>1$ on general graphs, agreement of squared neighborhood overlaps can coexist with $Q_{12}\to0$ in mean square. The connected examples of \src{variance_and_signs}{13}{III.3, Theorem~1.1} use specially chosen bonds. The ordinary low-temperature global law on homogeneous tori at zero field remains open here.
+
+\newpage
+\section{Fluctuations and the susceptibility window}\label{sec:fluctuations}
+
+Consider the Gaussian model of Section~\ref{sec:pressure} with $s_i\le1$, $\bar s\to1$ and $\Delta\to0$. Couple a fixed finite number of systems on the same variance graph. At each bond use a centered Gaussian vector with unit variances and correlation matrix $\rho$. At each site use one with correlation matrix $\eta$. Distinct input coordinates are independent. Take system parameters $\beta_i>0$, $h_i\in\R$ and $v_i>0$.
+
+\begin{theorem}\label{thm:clt}
+The vector $\big(n^{-1/2}(\log Z_i-\E\log Z_i)\big)_i$ converges to a centered Gaussian vector, including when the systems share the disorder. Its covariance converges to the matrix
+\begin{equation*}
+ V_{ij}=\int_0^1\left(\sqrt{v_iv_j}\,\eta_{ij}r_t+
+ \tfrac12\beta_i\beta_j\rho_{ij}r_t^2\right)\dd t ,
+\end{equation*}
+where $r_t$ is the deterministic overlap for correlations $(t\rho_{ij},t\eta_{ij})$ at $0\le t<1$.
+\end{theorem}
+\where{The fixed point defining $r_t$ is equation (1.1) in \src{overlap_and_fluctuations}{2}{XI.1}. See \src{overlap_and_fluctuations}{3}{XI.1, Theorems~1.1--1.2} for concentration in the interior and the joint limit. The pressure input follows from Theorem~\ref{thm:rate}. The integral requires no value of the overlap at $t=1$.}
+
+\subsection*{The second-order shift on the lattice}
+Take the free box $[L]^d$ with $D=2d$, zero field, Gaussian edge coefficients of variance $\beta^2/D$ and $\beta^2=1+3/D+t/D^2$. Let
+\begin{equation*}
+ \chi=\frac1{L^d}\sum_{x,y\in[L]^d}\E\av{\sigma_x\sigma_y}^2 .
+\end{equation*}
+Here $\av{\cdot}$ denotes Gibbs expectation at fixed disorder. Extend $X^{12}$ by zero off the box and let $P$ denote simple random walk on $\Z^d$.
+
+\begin{theorem}\label{thm:window}
+Let $d\to\infty$ with fixed $t$. If $t<43/3$ and $L/D^{3/2}\to\infty$, then
+$D^{-2}\chi\to(43/3-t)^{-1}$.
+If $t>43/3$ and $L\ge D^5$, then
+\begin{equation*}
+ \liminf_{d\to\infty}\frac{\log\chi}{d\log D}\ge\frac{11}{8}
+ \qquad\text{and}\qquad
+ D^2\big|(P^m X^{12})_I\big|\longrightarrow\frac{t-43/3}{2}\quad\text{in }L^2
+\end{equation*}
+for a uniform site $I$ and a sufficiently large fixed even $m$.
+\end{theorem}
+\where{See \src{high_dimension}{9}{XIV.1, Theorem~6.1} and \src{high_dimension}{76}{XIV.5, Theorems~1.1--1.2}. For the finite expansion and identification of its linear coefficient, see \src{high_dimension}{47}{XIV.3} and \src{high_dimension}{69}{XIV.4}. These limits leave the susceptibility transition at a fixed dimension open.}
+
+\begin{corollary}\label{cor:side}
+Let $T=t-43/3>0$ be fixed. The first side $L_*(D)$ for which $\chi\ge D^2$ satisfies $L_*(D)/D\to\pi/\sqrt{2T}$.
+\end{corollary}
+\where{See \src{high_dimension}{115}{XIV.8, Corollary~1.2}. The comparison uses separate estimates on either side of this ratio and requires no monotonicity in $L$.}
+
+\newpage
+\section{Perturbing a planar ground state}\label{sec:square}
+Now fix dimension two. In a free square $[L]^2$ let $\sigma$ maximize $\sum_{e=xy}J_e\sigma_x\sigma_y$ and let $\tau$ maximize the analogous score with $K=(1-p)J+\sqrt{2p-p^2}Z$, where $J$ and $Z$ are independent standard Gaussian bond arrays. Every spin product $f_{xy}(J)=\sigma_x\sigma_y$ is almost surely independent of the choice of ground state. In a square window $W$ of side $r\ge2$ define
+\begin{equation*}
+ Q_W=\frac1{r^2}\sum_{x\in W}\sigma_x\tau_x,\qquad
+ C_W(p)=\frac{\E Q_W^2-r^{-2}}{1-r^{-2}}\qquad\text{and}\qquad
+ C_W(p_a)=a,\quad 0<a<1 .
+\end{equation*}
+The subtraction removes identical pairs. If $\pi_{xy}(\alpha)=\widehat f_{xy}(\alpha)^2$ in the orthonormal Gaussian Hermite basis and $N=\sum_e\alpha_e$, then $C_W(p)$ is the average of $\E_{\pi_{xy}}(1-p)^N$ over ordered distinct pairs in $W$. Gauge symmetry forces the edges of odd multiplicity to join $x$ to $y$. In particular, $N\ge\ell$ for $\ell=\norm{x-y}_1$.
+
+\begin{theorem}[Computer-assisted estimate]\label{thm:degree}
+There are absolute constants $B,c>0$ such that
+\begin{equation*}
+ \pi_{xy}(N\le1.066\,\ell)\le B e^{-c\ell}
+ \qquad\text{and}\qquad
+ \limsup_{r\to\infty}\sup_{L\ge r,\,W\subseteq[L]^2}r p_{1/2}(W)<0.5635 .
+\end{equation*}
+The supremum is over all placements of a side-$r$ square.
+\end{theorem}
+\where{See \src{square_paths}{9}{XVI.2, Theorem~1.1}. Sections 3 and 4 there specify the finite inequalities. The program \texttt{verify\_diagonal\_stars.py} in the verification directory evaluates them.}
+
+\subsection*{Stationary states}
+\begin{theorem}\label{thm:stationary}
+For independent standard Gaussian bonds on $\Z^2$, all translation-invariant joint laws of the disorder and a ground-state bond field $(\sigma_x\sigma_y)_{xy\in E}$ have the same conditional kernel given the disorder. Almost surely this kernel is supported on at most three bond fields.
+\end{theorem}
+\where{See \src{square_and_strips}{12}{XVII.2, Theorem~A.1}. The argument constructs a periodic metastate with this kernel to apply the single-wall theorem cited there. The bound concerns stationary sampling. It leaves uniqueness of a ground-state pair open.}
+
+\subsection*{Fluctuations at larger noise}
+\begin{theorem}\label{thm:normal}
+Let $rp^{7/2}/(1+\log r)^4\to\infty$. For two independent Gibbs samples conditional on $J,K$ at any common inverse temperature in $[0,\infty]$, a positive statistic $V$ computed from the products $\sigma_x\tau_x$ in $W$ satisfies
+\begin{equation*}
+ \E\sup_{u\in\R}\left|\mathbb P\left(rQ_W/\sqrt V\le u\mid J,\sigma\right)-\Phi(u)\right|\longrightarrow0 ,
+\end{equation*}
+where $\Phi$ is the standard normal distribution function. At zero temperature the global signs are chosen independently and uniformly.
+\end{theorem}
+\where{For $V$ and its dyadic scales see \src{planar_studies}{3}{XXII.1, equations (1.1)--(1.2) and Theorem~1.1}.}
+
+\textit{The open scale.} Theorem~\ref{thm:degree} excludes degrees below a particular multiple of distance. Escape from every fixed multiple would imply $r p_a\to0$ for every fixed level. Even $r p_{1/2}\to0$ for ordinary Gaussian bonds remains open in these papers.
+
+\newpage
+\section{Weak bonds and changes of the coupling law}\label{sec:weak}
+
+For the ordinary Gaussian square of Section~\ref{sec:square}, draw an ordered distinct pair $(x,y)$ uniformly in $W$. Let $N_j$ count bonds of magnitude at most $2^{-j/2}$ whose individual sign reversal changes $f_{xy}(J)$. For an integer $k\ge1$ put
+\begin{equation*}
+ Y_{W,k}=\frac1k\sum_{j=0}^{k-1}
+ \frac{N_j(J;x,y)}{\E_J N_j(J;x,y)}.
+\end{equation*}
+Each denominator is computed for the sampled pair. All reversals start from the same environment.
+
+\begin{theorem}\label{thm:shortfall}
+For every $s>0$,
+\begin{equation*}
+ C_W(1-e^{-s})\le2\E(1-Y_{W,k})_+ +\frac{256}{srk}.
+\end{equation*}
+Thus if $k=k(r)\to\infty$ and $\limsup_{r\to\infty}\E(1-Y_{W,k})_+<1/4$, then $p_{1/2}=O(1/(rk))$.
+\end{theorem}
+\where{See \src{planar_couplings}{18}{XV.2, Corollary~4.3}. The hypothesis on the shortfall remains unproved. The logarithmic gain in an expectation in Section 1 of that paper leaves this issue unresolved.}
+
+\subsection*{Two families with faster decay}
+Keep the perturbation of the underlying Gaussian inputs $J$ and $K$. In the first model use the same independent scale labels for both systems. In the second model apply the same transformation to each Gaussian input. Define $C_W$ using the resulting ground states, with the average over all random inputs.
+
+\begin{theorem}\label{thm:changes}
+For every fixed $0<a<1$ one has $r p_a\to0$ uniformly over placements as $r\to\infty$ in each of the following regimes.
+\begin{enumerate}
+ \item A bond equals $J_e$ with probability $q$ and $\varepsilon J_e$ otherwise, independently across edges, with $q\to1/2$ and $0<\varepsilon\to0$.
+ \item A bond equals $\operatorname{sgn}(J_e)w(|J_e|)$, where $w>0$ is measurable and $\log w(|J_e|)$ has a density bounded by $1/\lambda$, with $\lambda\to\infty$.
+\end{enumerate}
+\end{theorem}
+\where{See \src{planar_couplings}{43}{XV.5, Corollary~1.2} and \src{planar_couplings}{49}{XV.6, Corollary~1.2}. Both regimes vary the bond law with the observation scale.}
+
+For finite samples with ordinary bonds, the \src{window_experiment}{1}{experiment report} describes the matching algorithm, the noise grid and simultaneous statistical bounds. Each Gaussian pair supplies several measurements. The data analysis keeps these measurements together. It gives no asymptotic exponent.
+
+\newpage
+\section{The spatial range of the SK law}\label{sec:range}
+Replace the torus of Section~\ref{sec:torus} by a product of cycles of lengths $L_i\ge3$. Keep the same normalization and independent $N(h,v)$ fields. For $x,z$ let $\rho(x,z)$ be the largest of their circular coordinate distances. In this section $\beta,v>0$ and $|h|\le 4\sqrt v/3$ are fixed.
+
+\begin{theorem}\label{thm:spatial}
+For each fixed $\epsilon>0$, uniformly in the side lengths,
+\begin{equation*}
+ \sup_{\rho(x,z)\le d^{3/2-\epsilon}}\E |R_x^{12}-R_z^{12}|^2\longrightarrow0 .
+\end{equation*}
+Let $\pi$ be deterministic probability weights with $\sum_x\pi_x^2=o(1)$ supported in a window of $\rho$-diameter at most $d^{3/2-\epsilon}$. Then
+\begin{equation*}
+ \left(\sum_x\pi_x X_x^{ab}\right)_{a,b\ge1}\Longrightarrow\cR_\mu .
+\end{equation*}
+In particular, the full overlap array has this limit when $\max_i L_i=O(d^{3/2-\epsilon})$. For equal sides the window may instead have Euclidean diameter at most $d^{2-\epsilon}$ in circular coordinates.
+\end{theorem}
+\where{See \src{spatial_gradients}{3}{XXIII.1, Theorem~2.1} and \src{spatial_gradients}{5}{Corollary~3.1}. The proof uses the local, projection and gradient estimates cited there. The joint comparison includes spins, site fields and incident interaction fields at finitely many prescribed distinct sites in the window. See \src{spatial_estimates}{2}{XXV.1} for insertion and \src{spatial_estimates}{67}{XXV.11} for the field comparison.}
+
+\subsection*{Why a first moment matters}
+For a bounded stationary field $f$ invariant in law under separate reflections, put $D_{i,s}f(x)=f(x+s e_i)-f(x-s e_i)$. For even steps $s_i$ and $u=\sum_i n_i s_i e_i$ the displacement estimate reads
+\begin{equation*}
+ \E |f(x+u)-f(x)|^2
+ \le C\sum_i\E |D_{i,s_i/2}f(x)|^2
+      + C\E\left(\sum_i n_i^2|D_{i,s_i}f(x)|^2\right)^{1/2}.
+\end{equation*}
+Apply this to a smooth truncation of a projected overlap. At suitable steps of order $d/\log^4d$ the first term tends to zero. In the second, removing $\max_i|n_i|$ leaves an expected gradient length bounded by $d^{-1/2+\delta}$ for arbitrarily small fixed $\delta>0$. This permits nearly $\sqrt d$ steps. The proof treats shorter remainders and then removes the truncation.
+\where{Start with \src{spatial_gradients}{2}{XXIII.1, Lemma~1.1}. The first moment estimate is in \src{spatial_gradients}{8}{XXIII.2}. It uses the count of rare profiles in \src{spatial_gradients}{12}{XXIII.3} and the order of two profiles sharing a replica in \src{spatial_gradients}{22}{XXIII.4}. See also \src{marked_arrays}{2}{XXVI.1} for the prediction estimates.}
+
+\subsection*{A different limit on long products}
+Let $L$ be one side, $m$ the number of sites in a cross section, $s=\beta^2m/(2d)$ and $a_*=\min\operatorname{supp}\mu$. Under the marked local and prescribed-site inputs,
+\begin{equation*}
+ \liminf_{d\to\infty}\frac{\log L}{s}>2(1-a_*)^2
+ \quad\Longrightarrow\quad
+ Q_{12}\longrightarrow\int q\,\mu(\dd q)\quad\text{in }L^2 .
+\end{equation*}
+\where{See \src{mean_field}{77}{XXIV.13, Theorem~1.1} and \src{mean_field}{72}{XXIV.12}. Thus a nonconstant local overlap law can coexist with concentration of the volume overlap. The critical scale for equal sides remains open.}
+
+\newpage
+\section{Signed overlaps and conditioning at zero field}\label{sec:pins}
+Set $h=v=0$. Allow sides of length two, counting each undirected edge once. Write $m$ for the degree, $n$ for the number of sites and $w$ for the symmetric matrix of edge coefficients, independent $N(0,\beta^2/m)$ above the diagonal on edges and zero elsewhere. The neighborhood overlap $R_x^{ab}$ now averages over $m$ neighbors.
+
+\begin{theorem}\label{thm:signed-window}
+Fix $\beta>0$. Under the local law and ultrametricity estimates of Volume XXVII, for each $0<\epsilon<1$ there is $b=b(\beta,\epsilon)>0$ such that for all large $d$,
+\begin{equation*}
+ \sup_{\operatorname{dist}(x,y)\le d^b}
+ \mathbb P\left(\max(|R_x^{12}|,|R_y^{12}|)\ge\epsilon,\
+ |R_x^{12}-R_y^{12}|>d^{-b}\right)\le d^{-b}.
+\end{equation*}
+In particular the signed overlaps agree in mean square over distances $d^{o(1)}$.
+\end{theorem}
+\where{See \src{zero_field}{2}{XXVII.1, Theorem~1.1}. For a growing number of replicas \src{zero_field}{5}{XXVII.2} uses the current one-pair law. The estimate gives no power rate for convergence of that law to $\mu$.}
+
+\subsection*{One pin and a local sign}
+Choose a neighbor $z$ of $x$ maximizing $m^{-1}\sum_{j\sim x}\av{\sigma_z\sigma_j}^2$ at the given disorder. Condition each replica on $\sigma_z=+1$. Under the local sign and selection inputs, the resulting neighborhood array at $x$ converges after disorder averaging to the nonnegative SK cascade. The choice uses only two-spin correlations at the given disorder.
+\where{See \src{pinning}{2}{XXVIII.1, Theorem~1.1}. For local reconstruction see \src{pinning}{25}{XXVIII.4, Theorem~2.1}. The criterion in \src{pinning}{39}{XXVIII.6} leaves agreement between arbitrary distant regions open.}
+
+\subsection*{Predicting a sample from a sparse set of spins}
+Take $\beta>1$ and $u=\max\operatorname{supp}\mu$. Observe $\sigma_T$ in one Gibbs sample and put $v_i=\E[\sigma_i\mid w,\sigma_T]$. Write $y_i=\operatorname{arctanh}v_i$ off $T$ and $y_i=0$ on $T$. Let $H(t)$ be the entropy of a sign with mean $t$, in natural units.
+
+\begin{theorem}\label{thm:tap}
+Under the inputs in XXVIII.7 there are deterministic sets $T$ of size at most $ne^{-c_0d}$, with $c_0>0$, such that $n^{-1}\sum_i\E v_i^2\to u$ and
+\begin{align*}
+ n^{-1}\sum_i \E\left|(wv)_i-y_i-\beta^2(1-u)v_i\right|^2&\longrightarrow0,\\
+ n^{-1}\left(\log Z_w-\tfrac12 v^\top wv-\sum_i H(v_i)\right)
+ &\longrightarrow\tfrac14\beta^2(1-u)^2\quad\text{in }L^1 .
+\end{align*}
+With uniformly bounded sides one may take $|T|=n^{o(1)}$.
+\end{theorem}
+\where{See \src{pinning}{49}{XXVIII.7, Theorem~1.1}. The limiting squared error $1-u$ is optimal among observations of conditional mutual information $o(n)$ given $w$. Yet any disorder-dependent mixture of $\exp(o(n))$ product measures has expected total variation distance tending to one from the Gibbs law. See \src{pinning}{58}{XXVIII.8, Theorem~2.2} and \src{pinning}{60}{Theorem~4.1}.}
+
+\newpage
+\section{Short displacements and prescribed networks}\label{sec:network}
+Return to the ordinary free Gaussian square of Section~\ref{sec:square}. If a perturbation reverses the relative spin at two sites, it must change a bond product on every path joining them. We first ask how many changes can be seen on a given network.
+
+\begin{theorem}\label{thm:network}
+Let $A$ be a prescribed connected network of $n$ edges. For a configuration $\eta$ let $L(\eta)$ be half its loss in score from the optimum and $S(\eta)$ the set of bonds whose spin products differ from the optimizing ones. For fixed $b\ge0$,
+\begin{equation*}
+ \E\max_{\eta:\,L(\eta)\le b}\frac{|S(\eta)\cap A|}{n}\longrightarrow0
+ \qquad(n\to\infty),
+\end{equation*}
+uniformly over such networks and containing squares.
+\end{theorem}
+The maximum allows a competitor chosen after seeing the bonds. The network is fixed in advance. This leaves room for changes dispersed over paths selected using the disorder.
+\where{See \src{network_stability}{10}{XXX.2, Corollary~1.2}. The proof uses stability under perturbations of bounded total correlation deficit in \src{network_stability}{2}{XXX.1}.}
+
+\subsection*{Reversing a prescribed spin product}
+Let $x,y$ be at distance $d=\norm{x-y}_1$. There is a Gaussian measure preserving involution $T$ with $f_{xy}(TJ)=-f_{xy}(J)$ almost surely. Its displacement $\Delta=TJ-J$ satisfies
+\begin{equation*}
+ \E\norm{\Delta}^2\le\frac{\pi^2+o(1)}d,
+ \qquad
+ \norm{\E\Delta\Delta^{\mathsf T}}_{\mathrm{op}}=o(d^{-2}).
+\end{equation*}
+Thus any fixed projection of rank $O(d)$ sees $o(1/d)$ expected squared displacement. A bound of this order for the full displacement would go further.
+\where{See \src{network_stability}{20}{XXX.4, Theorem~1.1}.}
+
+\subsection*{How short must a coupling be?}
+Change signs at vertices so the maximizing spins are all positive. Write $\nu$ for the resulting Gaussian law conditioned on nonnegative cut sums, together with the sampled probes in the window. For two points with the same probes, let $d_-(X,Y)$ be the minimum of $\norm{X-G_DY}$ over cuts $D$ separating the probes, where $G_D$ changes the signs of the bonds across $D$.
+
+\begin{theorem}\label{thm:coupling}
+Fix $0<q<1$. Along a sequence of windows, $rp_q\to0$ if and only if there are symmetric couplings of two such points with common probes, both marginals of density $w_r$ relative to $\nu$, satisfying
+\begin{equation*}
+ d_-(X,Y)\le a_r\ \text{almost surely},\qquad
+ a_r=o(r^{-1/2}),\qquad
+ \limsup_{r\to\infty}\int w_r^2\dd\nu\le(1-q)^{-1}.
+\end{equation*}
+\end{theorem}
+\where{See \src{planar_transport}{24}{XXIX.5, Theorem~4.1}. The marginal can bias the probes and the bonds. At the half level the second moment bound is two. Existence of these couplings remains open. For a different reduction using boundary information see \src{planar_information}{45}{XXXII.8, Corollary~1.2}.}
+
+\newpage
+\section{The correlation curve on a Gaussian strip}\label{sec:strips}
+On the free $N$ by $w$ rectangle, let $C_{xy}(p)=\E f_{xy}(J)f_{xy}(K)$ with Gaussian bonds as in Section~\ref{sec:square}. Write $p_q(x,y)$ for the correlation deficit at level $q$ and $\bar p_q$ for the level of the correlation averaged over uniform ordered distinct sites. We average the correlations before solving for the level.
+
+\begin{theorem}\label{thm:strip}
+For each $0<q<1$, whenever $1\le w\le N$ and $Nw\ge2$,
+\begin{equation*}
+ \frac{c_q}{N^2w}\le \bar p_q\le \frac{C_q e^{Cw}}{N^2}.
+\end{equation*}
+For probes separated by $\ell\ge1$ columns, $p_q(x,y)\le C_q e^{Cw}/\ell^2$. In particular $N\bar p_q\to0$ if $w\le c\log N$ for a sufficiently small numerical $c>0$.
+\end{theorem}
+\where{See \src{planar_interfaces}{8}{XXXI.2, Theorem~1.1}. The dependence on width prevents passage to a square.}
+
+\subsection*{From a rotation to the noise scale}
+Set $K=J\cos\theta+Z\sin\theta$ and $p=1-\cos\theta$. At fixed width a rotation of order $1/\ell$ changes the spin product with probability of order one. The following limit gives the constant and allows the width to grow.
+
+\begin{theorem}\label{thm:curve}
+There are constants $e^{-Cw}\le\lambda_w\le C\sqrt w$ depending only on $w$ such that, as $\ell\to\infty$ with $w\log(w+1)\le c\log\ell$ for sufficiently small $c>0$,
+\begin{equation*}
+ C_{xy}\left(1-\cos\frac{t}{\lambda_w\ell}\right)\longrightarrow e^{-t},
+ \qquad
+ \lambda_w^2\ell^2 p_q(x,y)\longrightarrow \tfrac12\log^2(1/q).
+\end{equation*}
+For $w\log(w+1)\le(c/2)\log N$ the corresponding averaged curve satisfies
+\begin{equation*}
+ \overline C\left(1-\cos\frac{t}{\lambda_w N}\right)
+ \longrightarrow 2\int_0^1(1-u)e^{-tu}\dd u .
+\end{equation*}
+Both convergences of curves are uniform on bounded intervals of $t\ge0$.
+\end{theorem}
+\where{See \src{planar_interfaces}{2}{XXXI.1, Theorem~1.1} and \src{planar_interfaces}{3}{Corollary~1.2}.}
+
+Columns with rigid internal spin products localize the effect of a change of optimizer. The proof bounds the probability of two nearby switches and obtains a Poisson limit for separated switches. The factor $2(1-u)$ in the averaged curve is the limiting density of the longitudinal separation divided by $N$.
+
+\subsection*{What the finite squares measure}
+On full squares of sides $6,8,10,12$, a paired experiment compares two families of moves at radius $3/(4\sqrt N)$. At each tested size the reported upper bound for midpoint reflections is below $1/2$ and the lower bound for quantile moves is above $1/2$. The simultaneous sampling guarantee assumes independent trials. A separate experiment measures the response to Gaussian noise directly. Neither comparison determines an asymptotic exponent.
+\where{See \src{planar_transport}{6}{XXIX.2} for the moves, enumeration and statistical bounds. The trial records and programs are in \texttt{verification/planar}.}
+
+\newpage
+\section{Changing the graph}\label{sec:graphs}
+Retain all sites of an $N$ by $N$ free square. On the remaining edges after deletion use independent standard Gaussian bonds. As before $\bar p_q$ is defined by averaging over ordered distinct sites.
+
+\begin{theorem}\label{thm:gates}
+For all sufficiently large $N$ and each integer $1\le B\le N/4$, one can delete a matching of at most $4N$ edges so that
+\begin{equation*}
+ \bar p_{1/2}\le C/B^2,\qquad
+ 0\le d_G(x,y)-\norm{x-y}_1\le16B\quad\text{for every }x,y .
+\end{equation*}
+In particular $B=\lfloor N/\log N\rfloor$ gives $\bar p_{1/2}=O(\log^2 N/N^2)$ with additive distance distortion $o(N)$.
+\end{theorem}
+
+\begin{center}
+ \includegraphics[width=.91\linewidth]{wall.pdf}
+\end{center}
+
+Place two walls near the one-third and two-thirds columns. Stagger their openings so that passage through a wall forces a vertical displacement of at least $B$ within its two columns. At least $2/3-o(1)$ of pairs straddle a wall. At noise $C/B^2$ their correlation is at most $1/8$, which suffices even if all other correlations are one.
+\where{See \src{graph_noise}{5}{XXXIII.1, Corollary~3.1}. A fixed spanning subgraph of the lattice with arbitrarily low deletion density is treated in \src{graph_noise}{2}{Theorem~1.1}. For a prescribed pair, adding one Gaussian bond can raise or lower its half level, as shown in \src{graph_noise}{13}{XXXIII.3, Theorem~1.1}. Restoring the deleted bonds in the square remains an open step.}
+
+\subsection*{Cuts and hierarchical diamonds}
+For a finite connected loopless multigraph with $k$ pairwise edge-disjoint sets, each separating $x$ from $y$ and of total size at most $kw$, one has for integers $k,w\ge1$,
+\begin{equation*}
+ p_q(x,y)\le\frac{Cw^6}{q^5 k^{1+1/\max(1,w-1)}} .
+\end{equation*}
+In a hierarchical diamond, at generation $i$ take $k_i\ge2$ parallel branches, each made of $b_i\ge2$ copies of the preceding graph in series. There is a universal $1<\alpha<2$ such that
+\begin{equation*}
+ p_q(x,y)\le C_q d_G(x,y)^{-\alpha}
+ \quad(x\ne y),\qquad
+ \bar p_q\le C_q\left(\prod_i b_i\right)^{-\alpha}.
+\end{equation*}
+\where{See \src{graph_noise}{16}{XXXIII.4, Theorem~1.1}, \src{graph_noise}{20}{XXXIII.5, Theorem~1.1} and \src{graph_noise}{27}{Corollary~6.1}. The last bound averages over the whole graph, including interior sites.}
+\end{document}

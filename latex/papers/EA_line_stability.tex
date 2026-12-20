@@ -1,0 +1,192 @@
+\documentclass[11pt]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,microtype}
+\usepackage[a4paper,margin=1.02in]{geometry}
+\usepackage[colorlinks=true,allcolors=blue]{hyperref}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{proposition}[theorem]{Proposition}
+\numberwithin{equation}{section}
+\newcommand{\E}{\mathbb E}
+\newcommand{\PP}{\mathbb P}
+\newcommand{\R}{\mathbb R}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\one}{\mathbf 1}
+\newcommand{\eps}{\varepsilon}
+\setlength{\emergencystretch}{1.5em}
+\title{Stability under bounded total Gaussian noise along a prescribed line\\
+\large Resolving conditional ties by a switching-threshold estimate}
+\author{EA project research note}
+\date{December 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+On a long prescribed interior line in a free Gaussian square, perturb its bonds at a correlation deficit inversely proportional to the length. The expected fraction of changed optimizing bond products tends to zero. We combine the three-state line theorem with nested intervals on which the normalized Hermite degrees of the optimized score agree asymptotically. Two sites of similar conditional mean that often disagree would require a plateau of a difference of conditional means. A Gaussian rotation controls how often a sign can change on such a plateau. This resolves the equal-weight alternative in the preceding line analysis. For a relative spin, low-degree Hermite samples cannot typically occupy a positive fraction of a prescribed interior line. They may still be dispersed over many more candidate locations.
+\end{abstract}
+
+\section{The result}
+
+On a free square with independent standard Gaussian bonds $J$, maximize $\sum_{e=ij}J_e\sigma_i\sigma_j$ over signs and denote the optimum bond products by $u_e$. For a deterministic set $A$ of $n$ bonds let $d_A(z)$ be the expected fraction of changed products on $A$ on replacing just those couplings at correlation $1-z/n$ with the original ones, using independent Gaussian pairs.
+
+\begin{theorem}\label{t:line}
+If $A$ consists of $n$ consecutive horizontal bonds in one row, with $n\to\infty$ and distance to the rim tending to infinity, then $d_A(z)\to0$ for every fixed $z>0$. The rotated assertion holds as well.
+\end{theorem}
+
+We use three inputs proved in the accompanying notes. The first is the three-state theorem for a uniform root on a long line \cite{line}. The other inputs are a bounded submartingale of degree densities on nested intervals \cite{balance}, and a noise estimate for convex gradients approximable by short lists \cite{width}. We give the limiting argument explicitly. The consequences for the ordinary overlap problem are stated at the end.
+
+\section{Nested intervals and the order of limits}
+
+By the Hermite correlation formula it suffices to consider $z=1$, since $1-(1-z/n)^k$ is at most $\max(1,z)$ times the corresponding expression for $z=1$. Suppose $d_{A_0}(1)$ stays bounded away from zero on a sequence of prescribed lines $A_0$.
+
+\begin{lemma}\label{l:law}
+There are deterministic subintervals $B\subset A\subseteq A_0$ of sizes $m,N$ respectively, with $m\to\infty$, $m/N\to0$, and $d_B(1)\ge\eta>0$, having the following properties along a subsequence.
+\begin{enumerate}
+\item Choose $e$ uniform in $B$, then sample $\beta$ with probabilities equal to the squared normalized Hermite coefficients of $u_e$. With $D_C(\beta)=\sum_{g\in C}\beta_g$, one has
+\begin{equation}\label{e:law}
+  (D_B(\beta)/m,D_{A\setminus B}(\beta)/N)\ \Longrightarrow\ (V,V)
+        \quad\text{for a finite nonnegative random variable }V.
+\end{equation}
+\item For every fixed positive integer $Q$, given the disorder perturb only $A\setminus B$ at correlation $\sqrt{1-Q/N}$. The expected mass outside the three most probable conditional output words on all of $B$ tends to zero.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+Here are the details of the selection from \cite[Sections 2--3]{balance}. Use $k$ levels of interval refinement, with parts chosen by the position of a uniform bond in $A_0$. For each $k$, impose the four-draw estimate there at every step to accuracy $k^{-4}$ simultaneously for $Q=1,\ldots,k$, with minimum length at least $k^2$ and maximum child-to-parent ratio at most $1/k$. Specifically, the size-weighted chance of obtaining four distinct child words from four independent innovations on the parent minus the child must be at most $k^{-4}$. This finite list is permitted by \cite{line}, choosing the lengths from the bottom upwards. For each fixed upper bound on the child length, first perturb the full parent. Distinct child words imply distinct words in the fixed neighborhood of a uniform parent root with that radius. Removing the perturbation from the child costs a vanishing probability of any change by the one-coordinate Gaussian threshold estimate, as in \cite[Section 3]{balance}.
+
+For the uniform bond $e$ sample $\beta$ as in the statement and put $\alpha=\beta+\mathbf e$, adding one unit at that bond. At a part $C$ containing $e$ write $\lambda_C=D_C(\alpha)/|C|$ and $R_C=\lambda_C/(1+\lambda_C)$. The $R_C$ form a bounded submartingale down the tree of parts. Indeed given $\alpha$, the uniform bond in this sampler is selected with probabilities proportional to $\alpha_e$ on $A_0$, by differentiating the Hermite expansion of the optimized score. Thus $1/\lambda_C$ is a supermartingale and $v\mapsto1/(1+v)$ is convex decreasing. As in \cite[Section 2]{balance}, the sum of mean square successive differences is at most one and the size-weighted mean of $d_B(1)$ at every child level is bounded below. The latter follows from $\E R_{A_0}\ge d_{A_0}(1)$ and $2\E d_B(1)\ge\E R_B-o(1)$ by the Hermite response identity.
+
+Take a step with mean square difference at most $1/k$. The mean of this squared difference plus the sum of all $k$ four-draw probabilities tends to zero. By boundedness select deterministic parts where the corresponding conditional mean tends to zero while $d_B(1)$ stays bounded below. For the child the uniform degree tail of \cite[Section 2]{balance} applies directly with the entire starting interval taken to be $B$. Thus its normalized degree is tight. The transformed densities agree up to a term tending to zero in probability, so the parent density has the same limit jointly after subselection. Removing the one added unit and subtracting the child contribution on the parent scale gives \eqref{e:law}. Finally, for a discrete law with mass $a$ outside its three largest atoms, the chance of four different independent draws is at least $a^3$ by successive conditioning. This proves the second assertion.
+\end{proof}
+
+Use independent standard Gaussian arrays $G,X,Y$. On $A\setminus B$ take $\sqrt{1-Q/N}G+\sqrt{Q/N}X$, on $B$ take $\sqrt{1-T/m}G+\sqrt{T/m}Y$ and elsewhere take $G$, for positive integers $Q,T$ with sizes sufficiently large. Denote the resulting word on $B$ by $W$. Write $K$ for the combined couplings on $B$ and $G$ off $B$. Its entries are independent standard normals. Set
+\[
+     M=\E_X W,\qquad M_0=\E_Y M,\qquad
+     v_e=1-M_e^2\quad (e\in B).
+\]
+Thus $M$ is a function of $K$ and $M_0$ depends only on $G$. Let $a(K)$ be the mass outside the three largest atoms of the conditional law of $W$ given $K$.
+
+For integer $1\le z\le Q$, let $X'$ have correlation $1-z/Q$ with $X$ coordinatewise in independent pairs and put
+\[
+          b_e(z)=\PP(W_e(X)\ne W_e(X')\mid K).
+\]
+At $z=Q$ this is $v_e/2$. It is nondecreasing in $z$ by the conditional Hermite expansion. With $\E_e$ averaging over a uniform bond in $B$, \eqref{e:law} gives for fixed integers $Q,T$
+\begin{align}
+ \E_e\E\, b_e(z)&\longrightarrow \tfrac12\E(1-e^{-zV}),
+                       \quad 1\le z\le Q,\label{e:noise}\\
+ \frac1m\E\|M-M_0\|^2&\longrightarrow
+                   \E[e^{-QV}(1-e^{-TV})]\le T/Q .\label{e:small}
+\end{align}
+Indeed the first equality uses correlation $1-z/N$ on $A\setminus B$, and the second uses the expectation under the sampler of
+\[
+        (1-Q/N)^{D_{A\setminus B}(\beta)}
+                     [1-(1-T/m)^{D_B(\beta)}].
+\]
+
+Now choose integer $Q\to\infty$ sufficiently slowly and $T=\lfloor\sqrt Q\rfloor$ so that the errors in \eqref{e:noise} and \eqref{e:small} tend to zero simultaneously for $z\le Q$, and $\E a(K)\to0$. This is a diagonal choice at fixed $Q$, using Lemma~\ref{l:law}. In particular
+\begin{equation}\label{e:exhaust}
+ \frac1m\E\|M-M_0\|^2\longrightarrow0,\qquad
+    \lim_{z\to\infty}\limsup
+       \E_e\E\big[v_e/2-b_e(z)\big]=0 ,
+\end{equation}
+using integer $z$ and bounded convergence of $e^{-zV}$ as $z\to\infty$. This allows the rotation below to use fixed total deficit even though the conditional kernel itself uses a growing one.
+
+\section{An estimate on a plateau of the conditional mean}
+
+For distinct $e,f\in B$ choose a fixed $s\in\{\pm1\}$. Write $U=sW_e$, $U'=sW_f$ for signs from the same word, and
+\[
+       D=s(M_e-M_f),\qquad
+       r=\PP(U=U'=-1\mid K).
+\]
+Here the prime on $U'$ denotes the second bond, not another innovation. The bounds below are uniform in both bonds and the sign.
+\begin{lemma}\label{l:plateau}
+For $0<h\le1$, $\delta>0$, and $1\le z\le Q$,
+\begin{equation}\label{e:plateau}
+ \E\left[b_e(z)\one_{\{|D|\le\delta,\ r\le\delta\}}\right]
+      \le C h+C(1+\sqrt z/h)\delta .
+\end{equation}
+\end{lemma}
+\begin{proof}
+Fix the entries of $K$ other than $K_e$ and view $x=sK_e$ as the free variable. At fixed $X$ the two constrained optimizers under the two signs of $U$ give a threshold $L(X)$, with $U=\operatorname{sgn}(x-L(X))$. The entire word is constant on each side. As $x$ increases, $U-U'$ is nondecreasing, because below the threshold it is either $-2$ or $0$ and above it is $0$ or $2$. Thus $D(x)=\E_X(U-U')$ is nondecreasing, choosing monotone versions. The thresholds themselves are independent of $x$. Define
+\[
+        p_h(x)=\PP_X(x<L(X)<x+h).
+\]
+Except at null endpoints, each crossing counted here increases $U-U'$ by at least two unless both signs were negative below the threshold. Therefore
+\begin{equation}\label{e:ph}
+          p_h(x)\le r(x)+\tfrac12[D(x+h)-D(x)] .
+\end{equation}
+The exceptional set $\{D(x)\le\delta<D(x+h)\}$ is contained in an interval of length $h$ up to endpoints. The conditional law of $x$ is standard normal. Outside that set, on the event of \eqref{e:plateau}, we have $p_h(x)\le2\delta$.
+
+It remains to relate $p_h$ to the changing sign. Rotate $X$ against an independent standard Gaussian copy through angle $\theta=\arccos(1-z/Q)$, with $K$ fixed. The threshold as a function of $X$ is Lipschitz with constant at most $\sqrt Q$. Indeed it is half a difference of sector maxima, each of which has slopes of norm at most $\sqrt{(N-m)Q/N}$. The moving threshold is absolutely continuous on the rotation interval. Its velocity at each fixed time has conditional mean absolute value at most $\sqrt Q$ given the current Gaussian input, by independence of the Gaussian velocity and almost everywhere differentiability.
+
+If the endpoint signs differ, either an endpoint threshold lies in $(x,x+h)$ or the moving threshold traverses this entire interval. Endpoints of intervals can be ignored after integration over $x$, including for constant threshold functions. Hence for almost every $K$,
+\[
+ b_e(z)\le 2p_h(x)+\frac{\theta\sqrt Q}h p_h(x)
+                \le (2+C\sqrt z/h)p_h(x).
+\]
+For the middle term integrate the absolute velocity while the threshold is in the interval and use stationarity of the rotating Gaussian input. Combining with \eqref{e:ph}, using the trivial bound one on the exceptional set, proves \eqref{e:plateau}.
+\end{proof}
+
+\section{Predicting a whole word}
+
+Write $c_{ef}=\PP(W_e\ne W_f\mid K)$ for two coordinates in the same random word. Here $\E_{e,f}$ uses two independent uniform choices from $B$.
+
+\begin{lemma}\label{l:pair}
+Along the selected sequence,
+\begin{equation}\label{e:pairs}
+     \lim_{\delta\downarrow0}\limsup
+        \E_{e,f}\E\left[c_{ef}\one_{\{|M_e-M_f|\le\delta\}}\right]=0.
+\end{equation}
+\end{lemma}
+\begin{proof}
+The diagonal makes no contribution. On the event $|M_e-M_f|\le\delta$, $c_{ef}>4\delta$, both discordant sign patterns have conditional probability greater than $\delta$. This follows by taking their sum and difference. When also $a(K)\le\delta$, at least one of the two concordant patterns must have probability at most $\delta$, since only three words can be among the leading atoms. With one choice of $s$ this means $r\le\delta$ in Lemma~\ref{l:plateau}. Moreover
+\[
+     c_{ef}\le 1-\tfrac12|M_e+M_f|
+               \le 1-|M_e|+\delta/2\le v_e+\delta/2 .
+\]
+Apply \eqref{e:plateau} for both fixed signs, replacing $v_e$ by $2b_e(z)+2(v_e/2-b_e(z))$ and using nonnegativity of the residual. We obtain an upper bound for the expectation in \eqref{e:pairs} of
+\[
+  5\delta+\PP(a(K)>\delta)+C h+C(1+\sqrt z/h)\delta
+                     +2\E_e\E[v_e/2-b_e(z)] .
+\]
+Take the upper limit along the sequence, then let $\delta\downarrow0$, $h\downarrow0$ and finally $z\to\infty$. Equation \eqref{e:exhaust} gives the claim.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{t:line}]
+We show that the word can be predicted to arbitrarily small expected fractional Hamming error by a list of at most $2^8$ words determined by $G$ alone. Fix $\delta>0$. Choose eight centers in $[-1,1]$ maximizing the number of entries of $M_0$ within $\delta/4$ of a center. Measurability follows, for example, by allowing the ends of covering intervals to be entries of $M_0$, clipping the centers to $[-1,1]$ and breaking ties in a fixed order. Assign covered coordinates to a nearest center, forming at most eight groups.
+
+To see that the expected uncovered fraction tends to zero, call a coordinate good if $|M_e-(M_0)_e|\le\delta/8$ and $a(K)\le\delta/8$. The expected bad fraction tends to zero by \eqref{e:exhaust} and Markov's inequality. The three leading atoms with probabilities $p_i$ give at most eight possible values $\sum_{i=1}^3 p_i s_i$ with $s_i\in\{\pm1\}$. Every $M_e$ is within $a(K)$ of one of them. Thus a covering using those eight centers would cover every good coordinate of $M_0$, proving the claim by maximality. This comparison uses knowledge of $K$ only to certify the coverage of the chosen centers.
+
+Use the list of all words constant on each group, fixing the uncovered entries arbitrarily. If two good coordinates lie in a common group, $|M_e-M_f|\le\delta$. For an actual output word let $t_j$ be the fraction of all $m$ coordinates in the minority sign of group $j$. The fraction of all ordered pairs lying in the same group with different signs is at least $2\sum_j t_j^2$. Thus $(\sum_j t_j)^2$ is at most four times that fraction. Taking expectations and using Cauchy--Schwarz shows that for the list $\mathcal C_\delta(G)$,
+\[
+   \lim_{\delta\downarrow0}\limsup
+     \frac1m\E\min_{v\in\mathcal C_\delta(G)} d_{\rm H}(W,v)=0 .
+\]
+Indeed pairs with a bad coordinate and uncovered coordinates contribute vanishing fractions for each fixed $\delta$, and \eqref{e:pairs} controls the other within-group disagreements.
+
+Now condition on $(G,X)$. The optimized score divided by $\sqrt{T/m}$ is a convex function of $Y$ with gradient $W$ of norm $\sqrt m$. Perturbing $Y$ at deficit $1/T$ gives a pair of disorders with deficit $1/m$ on $B$ alone. Since the list is independent of $Y$, the Gaussian width bound \cite[Theorem 1.1]{width}, using $\|W-v\|^2=4d_{\rm H}(W,v)$, yields
+\[
+     \eta\le d_B(1)
+       \le\frac2m\E\min_{v\in\mathcal C_\delta(G)}d_{\rm H}(W,v)
+                 +\arcsin(T^{-1/2})\sqrt{2\log(2^8)} .
+\]
+Take the upper limit at fixed $\delta$, then let $\delta$ decrease. Since $T\to\infty$, this contradicts $\eta>0$.
+\end{proof}
+
+\section{Consequence for the square-window problem}
+
+Let $f=\sigma_x\sigma_y$ for any two distinct probes, independent of the disorder. Under its Hermite law $\pi_f(\alpha)=(\E f H_\alpha)^2$ with normalized product Hermites, set $S_A=\#\{e\in A:\alpha_e>0\}$. By \cite[Section 4]{width}, Theorem~\ref{t:line} gives
+\[
+     \pi_f\{S_A\ge\varepsilon n,\ D_A\le C n\}\longrightarrow0
+\]
+for every fixed $\varepsilon,C>0$ and every prescribed line as in the theorem. The line can depend on the probes. Conditioning first on deterministic probes gives the same conclusion for random probes under the uniform geometric assumptions, by the sequential statement.
+
+In particular, on a side-$r$ window, even a fixed finite family of prescribed deep horizontal or vertical segments of lengths comparable to $r$ cannot capture a positive fraction of $r$ occupied bonds at total degree at most $Cr$ with probability bounded away from zero. One applies the bound to each segment and takes a union bound. The parity rule forces an occupied path between the probes, but such a path can still use $O(r)$ edges scattered over many rows and columns. The argument does not show that $r p_{1/2}\to0$ for Gaussian noise on the whole square.
+
+\begin{thebibliography}{9}\raggedright
+\bibitem{line} EA project, \emph{At most three local states under bounded total Gaussian noise}, \texttt{EA\_line\_support.tex}.
+\bibitem{balance} EA project, \emph{A necessary balance of the three line states}, \texttt{EA\_line\_balance.tex}.
+\bibitem{critical} EA project, \emph{Critical cut classes and instability on an arbitrary set of bonds}, \texttt{EA\_critical\_classes.tex}.
+\bibitem{width} EA project, \emph{Gaussian noise stability from a short list of possible gradients}, \texttt{EA\_convex\_information.tex}.
+\end{thebibliography}
+\end{document}

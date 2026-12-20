@@ -1,0 +1,203 @@
+\documentclass[11pt]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,booktabs,microtype}
+\usepackage[a4paper,margin=1.08in]{geometry}
+\usepackage[colorlinks=true,allcolors=blue]{hyperref}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{proposition}[theorem]{Proposition}
+\newcommand{\E}{\mathbb E}
+\newcommand{\PP}{\mathbb P}
+\newcommand{\R}{\mathbb R}
+\newcommand{\Var}{\operatorname{Var}}
+\newcommand{\tr}{\operatorname{tr}}
+\newcommand{\op}{\mathrm{op}}
+\newcommand{\HS}{\mathrm{HS}}
+\newcommand{\one}{\mathbf 1}
+\newcommand{\av}[1]{\langle #1\rangle}
+\newcommand{\dd}{\,\mathrm d}
+\numberwithin{equation}{section}
+\setlength{\emergencystretch}{1em}
+\newcommand{\Cov}{\operatorname{Cov}}
+\newcommand{\Lip}{\operatorname{Lip}}
+\title{A uniform reverse entropy obstruction for product mixtures\\
+\large A local field score and the upper overlap endpoint}
+\author{EA project research notes}
+\date{19 December 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+We complement the sharp forward entropy bound of \texttt{EA\_zero\_information.tex} by a positive lower bound in the reverse direction for arbitrary mixtures of subexponentially many product probabilities. The bound is simultaneous over the mixtures with high probability in the disorder. It also holds in probability for the log likelihood of a sample from the mixture. The proof uses that under a product measure, a spin is independent of its local field. The same quadratic score that detects the conditional spin law in an ordinary Gibbs sample would force a product approximation past the upper endpoint of the overlap. We also show that a single product law achieves a strictly smaller reverse cost than the sharp forward cost. We do not identify the optimal reverse constant.
+\end{abstract}
+
+\section{Model and result}
+
+Consider the zero-field Gaussian Edwards--Anderson system of \cite{info,tap} on a product of $d$ cycles of lengths at least two with $n$ vertices, degree $m\in[d,2d]$ and fixed $\beta>1$. Use independent $N(0,\beta^2/m)$ interactions $w_{ij}$ on unordered nearest-neighbor edges in the exponent. Write $G_w$ for the Gibbs law,
+\[
+ H_i=\sum_{j\sim i} w_{ij}\sigma_j,\qquad
+ Q=n^{-1}\sum_i\sigma_i^1\sigma_i^2 .
+\]
+Let $u<1$ be the top of the SK Parisi support. We use two one-sample and pressure inputs, stated here in the form needed.
+
+\begin{enumerate}
+\item The limiting one-sample field at a uniform site has law $\rho_1=\rho_u K_c$ as in \cite[Section 2]{tap}, with $c=\beta^2(1-u)>0$,
+\[
+ K_c(y,\dd z)=e^{-c/2}\frac{\cosh z}{\cosh y}\,\gamma_c(\dd z-y),
+ \qquad \int\tanh^2 y\,\rho_u(\dd y)=u ,
+\]
+where $\gamma_c$ is the centered Gaussian law of variance $c$.
+\item For every $\eta>0$ and some fixed $\lambda>0$, with probability tending to one over the disorder,
+\begin{equation}\label{e:cap}
+ G_w^{\otimes2}(e^{n\lambda Q})\le e^{n\lambda(u+\eta)} .
+\end{equation}
+This is the fixed-parameter estimate in the small-ball proof of \cite[Section 3]{info}, obtained from the upper endpoint pressure bound of \cite{edge} by a diagonal argument and Gaussian concentration.
+\end{enumerate}
+
+\begin{theorem}\label{t:main}
+There are constants $a,b>0$ depending on the model such that with disorder probability tending to one, simultaneously for every mixture $P$ of at most $\exp(an)$ product probabilities on the spin cube,
+\begin{align}
+ P\left\{\frac1n\log\frac{P(\sigma)}{G_w(\sigma)}<a\right\}
+   &\le e^{-bn}, \label{e:prob}\\
+ \frac1n D(P\Vert G_w)&\ge a-o(1).\label{e:kl}
+\end{align}
+The remainder is deterministic and uniform. Product factors may have fixed spins. In particular every mixture of $\exp(o(n))$ products incurs a strictly positive reverse entropy cost per site.
+\end{theorem}
+
+\section{The score}
+
+Put $q_1=\int \tanh^2 z\,\rho_1(\dd z)$. Because $K_c$ preserves $\tanh$ and has a strictly positive density on the line, strict conditional Jensen gives
+\[
+ q_1> \int\tanh^2 y\,\rho_u(\dd y)=u .
+\]
+Use the statistic
+\begin{equation}\label{e:score}
+ F(\sigma)=\frac1n\sum_i\big(2\sigma_i\tanh H_i-\tanh^2 H_i\big).
+\end{equation}
+Under the joint ordinary law of disorder and one Gibbs sample, the conditional spin mean at $i$ given the other spins and disorder is $\tanh H_i$. Thus $\E F\to q_1$ by the first input.
+
+\begin{lemma}\label{l:score}
+Fix $\eta=(q_1-u)/8$. With probability tending to one over disorder there are bounds
+\begin{align}
+ G_w\{F<q_1-\eta\}&\le e^{-b_1 n},\label{e:true}\\
+ P_0\{F\ge q_1-\eta\}&\le e^{-b_2 n}
+ \quad\text{whenever }\ n^{-1}\sum_i v_i^2\le u+4\eta,\label{e:prod}
+\end{align}
+where $P_0$ is any product law with means $v_i$. The constants $b_1,b_2$ are positive and the second assertion holds simultaneously for all such laws.
+\end{lemma}
+
+\begin{proof}
+Gauge the disorder by the sampled spins, $J_{ij}=w_{ij}\sigma_i\sigma_j$. Under the joint ordinary law, $J$ has its centered Gaussian density multiplied by a constant times
+$\exp(\sum_{i<j}J_{ij})/Z_J$, where $Z_J$ is the partition sum. This follows by changing variables at each fixed spin configuration. In coordinates standardized by $\beta/\sqrt m$, the negative log density has Hessian at least the identity by convexity of $\log Z_J$. Now $F=n^{-1}\sum_i g(\sum_j J_{ij})$, with $g(t)=2\tanh t-\tanh^2 t$ and $|g'|\le4$. The squared gradient in standardized coordinates is at most
+\[
+ \frac{nm}{2}\left(\frac{8\beta}{n\sqrt m}\right)^2=32\beta^2/n .
+\]
+The strongly log-concave Gaussian concentration bound used in \cite{field} gives an annealed probability at most $e^{-2b_1 n}$ for the event in \eqref{e:true} for sufficiently large $d$ and sufficiently small fixed $b_1>0$. Markov's inequality proves \eqref{e:true}.
+
+At fixed disorder under the product law, $\sigma_i$ is independent of $H_i$ since there is no self-interaction. Completing the square yields
+\[
+ P_0(F)=\frac1n\sum_i\left[v_i^2-P_0\big((v_i-\tanh H_i)^2\big)\right]
+       \le \frac1n\sum_i v_i^2 .
+\]
+
+We give details of exponential concentration under arbitrary product laws. With disorder probability tending to one,
+\begin{equation}\label{e:cube}
+ \sup_{x\in[-1,1]^n}\|wx\|_2^2\le C_\beta n,\qquad
+ \sum_i\left(\sum_j w_{ij}^2\right)^2\le C_\beta n ,
+\end{equation}
+where $\|\cdot\|_2$ is the unnormalized Euclidean norm. For the first estimate it suffices by convexity to take sign vectors. At a fixed sign vector the Gaussian image has covariance of operator norm at most $2\beta^2$ by the row sum bound on absolute entries. Thus its squared norm is stochastically bounded by $2\beta^2$ times a chi-square variable of $n$ degrees of freedom. The exponential moment at parameter $1/4$ of that chi-square is $2^{n/2}$, so a union bound over the $2^n$ signs proves the estimate. For the second, each summand has bounded second moment uniformly in $m$, by Jensen on the standardized Gaussian squares. Nonadjacent sites have independent summands. The variance of the sum is therefore $O_\beta(n(1+m))=o(n^2)$.
+
+Write $\sigma^{(i)}$ for $\sigma$ with spin $i$ flipped. Differentiate each field argument of $2\sigma_j\tanh H_j-\tanh^2 H_j$ and write $a_j$ for the derivative. Its absolute value is at most four and the second derivative is bounded by a numerical constant. Taylor expansion at the original fields gives
+\[
+ n|F(\sigma^{(i)})-F(\sigma)|
+ \le 4+2|(wa)_i|+C\sum_jw_{ij}^2 .
+\]
+Here the first term pays for changing $\sigma_i$ in its own summand. By \eqref{e:cube},
+\[
+ \sup_\sigma\sum_i |F(\sigma^{(i)})-F(\sigma)|^2\le C'_\beta/n .
+\]
+For clarity, tensorization of entropy under a product law gives
+$\operatorname{Ent}_{P_0}(e^{tF})\le C'_\beta t^2 P_0(e^{tF})/n$ for $t\ge0$. Indeed each conditional entropy is bounded by the covariance of $e^{tF}$ with $tF$ by Jensen's inequality. For two independent copies of the coordinate this covariance is the mean of
+$(e^x-e^y)(x-y)/2$ for the two resulting values $x,y$ of $tF$, at most $(e^x+e^y)(x-y)^2/2$. Their squared difference is bounded by the squared flip difference times $t^2$. This proves the tensorized estimate, also for degenerate sign laws. Integrating the derivative of $t^{-1}\log P_0(e^{tF})$ gives a centered log moment bound of $C'_\beta t^2/n$. Exponential Markov at tolerance $3\eta$ proves \eqref{e:prod}, since $q_1-\eta=u+7\eta$.
+\end{proof}
+
+\section{Likelihood ratios}
+
+\begin{proof}[Proof of Theorem~\ref{t:main}]
+Work on the common event of Lemma~\ref{l:score} and \eqref{e:cap} with the same $\eta$. Choose a fixed $a>0$ so small that $3a<b_1$ and $6a<\lambda\eta$. For an arbitrary product $P_0$ put
+\[
+ A_0=\left\{\sigma:P_0(\sigma)<e^{3an}G_w(\sigma)\right\}.
+\]
+If $n^{-1}\sum_i v_i^2\le u+4\eta$, then
+\[
+ P_0(A_0)\le P_0\{F\ge q_1-\eta\}
+      + e^{3an}G_w\{F<q_1-\eta\}
+ \le e^{-b_2n}+e^{-(b_1-3a)n}.
+\]
+Otherwise, under two independent $P_0$ samples, $Q$ has mean greater than $u+4\eta$ and is an average of independent signs. Hoeffding's inequality and \eqref{e:cap} give
+\begin{align*}
+ P_0(A_0)^2
+ &\le P_0^{\otimes2}\{Q<u+2\eta\}
+       +e^{6an}G_w^{\otimes2}\{Q\ge u+2\eta\}\\
+ &\le e^{-2\eta^2n}+e^{-(\lambda\eta-6a)n}.
+\end{align*}
+Thus $P_0(A_0)\le e^{-b_3n}$ for some $b_3>0$ for all large $d$, uniformly in the product.
+
+Write $P=\sum_j p_j P_j$ and sample first the component and then its spins. The probability of selecting a component with $p_j<e^{-2an}$ is at most $e^{-an}$ by the bound on the number of components. On every other component,
+$P(\sigma)\ge e^{-2an}P_j(\sigma)$, so the event in \eqref{e:prob} implies $P_j(\sigma)<e^{3an}G_w(\sigma)$. Average the preceding single-component bound to obtain \eqref{e:prob} with a smaller $b>0$.
+
+Finally $P\{\log(P/G_w)<-t\}\le e^{-t}$ for every $t>0$ by summing over that event. Integrating gives a bound of one on the mean negative part of the unscaled log likelihood ratio. Hence
+\[
+ n^{-1}D(P\Vert G_w)\ge a(1-e^{-bn})-1/n,
+\]
+as asserted. In particular $\|P-G_w\|_{\rm TV}\ge 1-e^{-bn}-e^{-an}$, by testing the event where the likelihood ratio is at least $e^{an}$.
+\end{proof}
+
+\section{A strict improvement over the forward constant}
+
+Write $h$ for the entropy of a sign as a function of its mean and
+\[
+ \mathcal F(v)=\tfrac12 v^\top wv+\sum_i h(v_i),\qquad
+ g_*=\frac{\beta^2}4(1-u)^2.
+\]
+For the product $\Pi_v$ of means $v\in[-1,1]^n$ one has
+$D(\Pi_v\Vert G_w)=\log Z_w-\mathcal F(v)$. Mixing at most $M$ products lowers the best possible reverse cost by at most $\log M$. Indeed the difference between the average relative entropy of the components and that of the mixture is the mutual information between the component index and a sample, bounded by the entropy of the index.
+
+\begin{proposition}
+There is a constant $b_4>0$ such that with disorder probability tending to one,
+\[
+  \frac{1}{n}\min_{v\in[-1,1]^n}D(\Pi_v\Vert G_w)\le g_*-b_4.
+\]
+This uses also the TAP estimates in \cite{tap}.
+\end{proposition}
+\begin{proof}
+Take the random conditional magnetization $v$ from the sparse observations of \cite{tap}, with observation set $T$. The cited theorem gives
+\[
+ \frac1n(\log Z_w-\mathcal F(v))\longrightarrow g_*,
+ \qquad
+ \frac1n\sum_{i\notin T}\big((wv)_i-\operatorname{arctanh}v_i-cv_i\big)^2
+ \longrightarrow0
+\]
+in probability over disorder and observations. Set $z_i=v_i(1-v_i^2)$, so $z_i=0$ on $T$. The empirical law of the means in that theorem gives
+\[
+ \frac1n\sum_i v_i z_i\longrightarrow
+ b_5=\int \tanh^2 y(1-\tanh^2 y)\,\rho_u(\dd y)>0.
+\]
+Positivity follows from $u>0$ and finiteness of the scalar field. By Cauchy--Schwarz the derivative of $n^{-1}\mathcal F(v+t z)$ at $t=0$ converges in probability to $cb_5>0$, using $h'(v_i)=-\operatorname{arctanh}v_i$ off $T$.
+
+For $0\le t\le 1/4$ the perturbed vector stays in the cube, and
+$1-(v_i+t z_i)^2\ge (1-v_i^2)/4$ by expansion. Thus the entropy contribution to the normalized second derivative has absolute value at most four, using $h''(s)=-1/(1-s^2)$ and omitting the constant terms on $T$. The other contribution is $z^\top wz/n$, bounded in absolute value with high probability by a fixed constant uniformly on the cube. Indeed the maximum absolute value of this quadratic polynomial is attained at a sign vector by separate affinity, and the Gaussian variance of $\sigma^\top w\sigma$ there is $2n\beta^2$. A union bound over $2^n$ sign vectors suffices.
+
+Choose a sufficiently small fixed positive $t$. Taylor's inequality now gives a fixed strictly positive gain in $n^{-1}\mathcal F$ with probability tending to one. The assertion about the minimum at fixed disorder follows since existence of such a vector is implied by success for the sampled one.
+\end{proof}
+
+In particular, allowing subexponentially many components does not equate the optimal costs per site in the two directions. The forward lower bound in \cite{info} is attained by the sparse conditional mixture of \cite{tap}, while even a single perturbed product beats that constant in the reverse direction.
+
+\begin{thebibliography}{9}
+\raggedright
+\bibitem{info} EA project. \texttt{EA\_zero\_information.tex}.
+\bibitem{tap} EA project. \texttt{EA\_zero\_posterior\_TAP.tex}.
+\bibitem{edge} EA project. \texttt{EA\_upper\_endpoint.tex}.
+\bibitem{field} EA project. \texttt{EA\_field\_transport.tex}.
+\end{thebibliography}
+\end{document}

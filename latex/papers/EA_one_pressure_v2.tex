@@ -1,0 +1,340 @@
+\documentclass[11pt]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,booktabs,microtype}
+\usepackage[a4paper,margin=1.05in]{geometry}
+\usepackage[colorlinks=true,allcolors=blue]{hyperref}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newcommand{\E}{\mathbb E}
+\newcommand{\R}{\mathbb R}
+\newcommand{\one}{\mathbf 1}
+\newcommand{\av}[1]{\langle #1\rangle}
+\newcommand{\dd}{\,\mathrm d}
+\newcommand{\tr}{\operatorname{tr}}
+\newcommand{\op}{\mathrm{op}}
+\newcommand{\norm}[1]{\|#1\|_{2,n}}
+\numberwithin{equation}{section}
+\setlength{\emergencystretch}{1em}
+\title{A single pressure measurement characterizes the\\Sherrington--Kirkpatrick limit}
+\author{EA project research draft}
+\date{17 December 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+For symmetric Gaussian interactions with mean incident variance tending to one, a lower bound on the pressure at one fixed small inverse temperature and one fixed small nonzero constant field forces convergence to the Sherrington--Kirkpatrick pressure at all temperatures and fields. We prove a two-sided finite graph estimate at the test point. After a linear correction for the mean incident variance, the pressure deficit measures the sum of the dispersion of the row sums and the contribution of large individual entries, both with linear truncation. For bounded rows a one-site interpolation makes the remainder in the replica symmetric formula strictly positive and of the order of the mean squared row norm. A two-site calculation and a mixed Gaussian projection give the missing sign on arbitrarily large rows.
+\end{abstract}
+
+\section{The test}
+
+Let $S=(S_{ij})$ be any symmetric nonnegative $n$ by $n$ matrix with zero diagonal. For independent standard Gaussian variables $J_{ij}$, $i<j$, and $g_i$, set
+\[
+ p_S(\beta,h,v)=\frac1n\E\log\sum_{\sigma\in\{-1,1\}^n}
+ \exp\left(\beta\sum_{i<j}\sqrt{S_{ij}}J_{ij}\sigma_i\sigma_j
+          +\sum_i(h+\sqrt v\,g_i)\sigma_i\right).
+\]
+Use $P_{\rm SK}$ for the limiting pressure with $S_{ij}=1/n$ for $i\ne j$. Denote the row sums by $d_i$ and spatial averaging by an overline. Put
+\begin{equation}\label{eq:defect}
+ A(S)=\frac1n\sum_{i,j} S_{ij}\min(1,S_{ij}),\qquad
+ R(S)=\frac1n\sum_i\min\{(d_i-1)^2,|d_i-1|\}.
+\end{equation}
+For the one measurement choose any
+\begin{equation}\label{eq:choice}
+ 0<\beta\le1/10,\qquad 0<|h|\le 1/20,\qquad v=0.
+\end{equation}
+We made no attempt to optimize the range. Write $B=\beta^2$, let $G$ be standard normal, and set
+\[
+ f(x)=\E\tanh^2(h+\sqrt{Bx}\,G),\qquad
+ \ell(x)=\E\log(2\cosh(h+\sqrt{Bx}\,G)),\qquad x\ge0.
+\]
+Let $q\in[0,1]$ be the unique solution of $q=f(q)$. Define
+\[
+ P=\ell(q)+\tfrac B4(1-q)^2,\qquad
+ \kappa=\tfrac B4(1-q^2),\qquad
+ D(S)=P+\kappa(\bar d-1)-p_S(\beta,h,0).
+\]
+
+\begin{theorem}\label{th:main}
+At every test point \eqref{eq:choice}, $P=P_{\rm SK}(\beta,h,0)$ and there are constants $0<c<C<\infty$ depending only on $\beta,h$ such that for every finite graph
+\begin{equation}\label{eq:main}
+ c\big(A(S)+R(S)\big)\ \le\ D(S)\ \le\
+ C\big(A(S)+R(S)\big).
+\end{equation}
+In particular, for a simple $k$-regular graph with variance $1/k$ per edge, the pressure deficit at this point lies between $c/k$ and $C/k$ for every $k\ge1$.
+\end{theorem}
+
+\begin{corollary}\label{cor:one}
+Assume $\bar d\to1$ and choose one point \eqref{eq:choice}. The following conditions are equivalent.
+\begin{enumerate}
+ \item $\liminf p_S(\beta,h,0)\ge P_{\rm SK}(\beta,h,0)$.
+ \item $A(S)+\overline{|d-1|}\to0$.
+ \item $p_S(b,h',v')\to P_{\rm SK}(b,h',v')$ locally uniformly for all $b,v'\ge0$ and $h'\in\R$.
+\end{enumerate}
+\end{corollary}
+
+The finite estimate and the first implication below use only the arguments in this paper. For the all-temperature implication we use the diffuse pressure theorem in \cite{activation}. The earlier criterion in \cite{two} uses a separate zero-field measurement for large rows and large bonds. Here the same nonzero field handles both of them.
+
+\begin{proof}[Proof of Corollary~\ref{cor:one} given Theorem~\ref{th:main}]
+The corrected deficit is nonnegative and its upper limit in assertion 1 is at most zero. Also $\overline{|d-1|}\le\sqrt{R(S)}+R(S)$ by splitting at one. Thus assertion 1 implies assertion 2. Given assertion 2, reduce the incident entries of each row with sum above one until that sum equals one, keeping symmetry. No later change increases a row sum. The total removed unordered variance is at most $n\overline{|d-1|}$. The resulting matrix $S'$ is substochastic with mean row tending to one and $\tr((S')^2)/n\le A(S)$. The pressure changes by at most $b^2\overline{|d-1|}/2$ by Gaussian differentiation in the bond variances. Theorem~1.1 of \cite{activation} gives assertion 3 for $S'$, uniformly on compact parameter sets. Assertion 3 implies assertion 1.
+\end{proof}
+
+\section{The bounded row comparison}
+
+In this section assume
+\begin{equation}\label{eq:small}
+ T=\max_i d_i,\qquad BT\le\delta,\qquad \delta=0.08.
+\end{equation}
+Use the normalized Euclidean norm $\norm z=|z|/\sqrt n$ and put $a_i=\sum_j S_{ij}^2$, $a=\overline{a_i}$. We prove the stronger estimate, with absolute comparison constants,
+\begin{equation}\label{eq:bounded}
+ D(S)\asymp B^2\left(a+q^2\norm{d-\one}^2\right).
+\end{equation}
+
+Gaussian differentiation gives
+\begin{equation}\label{eq:fprime}
+ f'(x)=B\E(1-m^2)(1-3m^2),\qquad m=\tanh(h+\sqrt{Bx}\,G).
+\end{equation}
+In particular $|f'|\le B$ everywhere, which proves existence and uniqueness of $q$. On $[0,\max(1,T)]$ one has $f(x)\le h^2+Bx\le0.083$ and $f'(x)\ge B(1-4f(x))\ge0.66B$. All right derivatives at zero are understood by continuity. The map $u\mapsto f(Su)$ on the unit cube is a contraction in maximum norm. Denote its fixed point by $u$ and put $x=Su$.
+
+For $0\le t\le1$ take bonds of variances $t B S_{ij}$ in the exponent and site fields $h+\sqrt{(1-t)B x_i}\,g_i$. Write $\langle\cdot\rangle$ for independent Gibbs samples conditional on all disorder. For distinct replica labels $b,c$ define
+\begin{equation*}
+ X_i^{bc}=\sigma_i^b\sigma_i^c-u_i,\qquad
+ Y_i^{bc}=(S X^{bc})_i,\qquad
+ L(t)=\frac1n\sum_i \E\av{X_i^{12}Y_i^{12}} .
+\end{equation*}
+The derivative of the expected pressure in $t$ is
+\[
+ \frac B4\left(\bar d-2\bar x+\frac1n u^\top S u-L(t)\right).
+\]
+Indeed the bond derivative subtracts $B/(4n)$ times the weighted sum of the spin-pair squares and the field derivative adds $B/(2n)$ times the $x_i$-weighted sum of squared magnetizations, in addition to their deterministic terms. Put $\psi(x)=Bx/2-\ell(x)$. Integration gives the exact formula
+\begin{equation}\label{eq:sum}
+ p_S(\beta,h,0)=\mathcal U-\frac B4\int_0^1 L(t)\dd t,\qquad
+ \mathcal U=\frac B4\bar d-\overline{\psi(x)}+\frac B{4n}u^\top S u.
+\end{equation}
+The zeros of field variances present no problem since the differentiated expressions are continuous and bounded at fixed $S$.
+
+\begin{lemma}\label{lem:scalar}
+Under \eqref{eq:small},
+\[
+ P+\kappa(\bar d-1)-\mathcal U\asymp B^2 q^2\norm{d-\one}^2 .
+\]
+\end{lemma}
+\begin{proof}
+Write $z=u-q\one$. Since $\psi'=Bf/2$, the left hand side equals
+\[
+ \overline{\psi(x)-\psi(q)-\tfrac B2 q(x-q)}
+       -\frac B{4n}z^\top S z.
+\]
+The first term lies between $0.66B^2\norm{x-q\one}^2/4$ and $B^2\norm{x-q\one}^2/4$. Since $\|S\|_{\op}\le T$ and $\norm z\le B\norm{x-q\one}$, the subtracted term has absolute value at most $\delta B^2\norm{x-q\one}^2/4$. Finally $x-q\one=q(d-\one)+Sz$ and $\norm{Sz}\le\delta\norm{x-q\one}$ give the result.
+\end{proof}
+
+\section{A signed lower bound for the interpolation remainder}
+
+We prove
+\begin{equation}\label{eq:link}
+ L(t)\asymp Bt a \qquad(0\le t\le1)
+\end{equation}
+under \eqref{eq:small}. Together with Lemma~\ref{lem:scalar} and \eqref{eq:sum}, this proves \eqref{eq:bounded}. The matrix $S$ may have negative eigenvalues. In particular a lower bound on the quadratic form in \eqref{eq:link} needs an argument using the Gibbs law.
+
+Fix $t$ and a vertex $i$. Use $\mathcal E_s$ for the joint disorder and Gibbs expectation with the variances of the bonds incident to $i$ multiplied by $s$, and an extra independent field of variance $(1-s)tBx_i$ added at that site. Here $0\le s\le1$ and $\mathcal E_1$ is the original expectation at $t$. The notation suppresses $i$. At $s=0$ the spin at $i$ is independent of the other sites and its squared mean has expectation $u_i$.
+
+For a function $F$ of $k$ spin samples independent of the Gaussian inputs at fixed spins,
+\begin{align}
+ \partial_s\mathcal E_s F&=Bt\,\mathcal E_s(F\,\mathcal B_k),\label{eq:der}\\
+ \mathcal B_k&=\sum_{b<c\le k} A^{bc}
+       -k\sum_{b\le k}A^{b,k+1}+\tfrac{k(k+1)}2 A^{k+1,k+2},\nonumber\\
+ A^{bc}&=\sigma_i^b\sigma_i^cY_i^{bc}.\nonumber
+\end{align}
+Indeed the covariance derivative between distinct sample labels is $Bt A^{bc}$. The variance derivative for each single configuration is constant. In Gaussian differentiation of the normalized $k$-sample expectation, differentiating the numerator twice gives the first sum and a constant diagonal contribution. Differentiating numerator and denominator gives the second sum. The two derivatives of the inverse $k$th power of the partition function give the last term and the opposite diagonal contribution. This proves \eqref{eq:der}. The sum of the absolute coefficients is $2k^2$.
+
+Write $V_i(s)=\mathcal E_s (Y_i^{12})^2$ and $V=n^{-1}\sum_i V_i(1)$.
+
+\begin{lemma}\label{lem:transport}
+For every nonnegative two-sample function $F$ of the spins away from $i$,
+\begin{equation}\label{eq:transport}
+  \mathcal E_s F\le1.21\,\mathcal E_1 F
+  \qquad (0\le s\le1).
+\end{equation}
+Conditional on all disorder, let $m(\tau)$ be the mean of spin $i$ given a configuration $\tau$ off this site, and let $b_*=\av{m(\tau)^2}$ with the marginal Gibbs law of $\tau$. Then
+\begin{equation}\label{eq:m2}
+ \mathcal E_s(b_* F)\le0.13\,\mathcal E_s F.
+\end{equation}
+\end{lemma}
+\begin{proof}
+Condition first on the disorder away from $i$ and write $\nu$ for the Gibbs law with $i$ deleted. For $\tau$ fixed the total field $H(\tau)$ at $i$ has mean $h$ and variance
+\[
+ W=Bx_i+sBt(d_i-x_i)\le\delta.
+\]
+The conditional site mean is $m(\tau)=\tanh H(\tau)$, and the marginal law off $i$ has density $\cosh H(\tau)/A$ relative to $\nu$, with $A=\nu(\cosh H)$. Write $H$ for a single $N(h,W)$ variable. For two fixed configurations, the expectation over the remaining Gaussian inputs of the product of their densities is bounded below by $\E A^{-2}\ge(\E A)^{-2}$ and above by $\E\cosh^2 H$ by Cauchy--Schwarz, since $\cosh H(\tau)\ge1$ and $A\ge1$. These bounds lie in $[0.91,1.10]$ since
+\[
+ (\E A)^{-2}=e^{-W}\operatorname{sech}^2 h,\qquad
+ \E\cosh^2 H=(1+e^{2W}\cosh(2h))/2.
+\]
+Integrating against $F\,\dd\nu^{\otimes2}$ at $s$ and at one gives \eqref{eq:transport}.
+
+For \eqref{eq:m2} use a third sample for $b_*$. Discard the factor $A^{-3}\le1$. On the third sample use $\cosh x\,\tanh^2 x\le\sinh^2 x$. The remaining numerator has expectation bounded as follows.
+\begin{align*}
+ \E[\cosh H(\tau_1)\cosh H(\tau_2)\sinh^2 H(\tau_3)]
+ &\le\E[\cosh^2 H\,\sinh^2 H]\\
+ &=\frac{e^{8W}\cosh(4h)-1}{8}
+ <0.117 .
+\end{align*}
+The first inequality follows by the nonnegative even power series and H\"older's inequality for every mixed monomial, since the marginal distributions agree. The numerical bounds here follow by summing the exponential series through order eight and bounding the remaining terms by a geometric series, all arguments being at most $0.64$ in absolute value. Integrating and dividing by the preceding lower bound $0.91$ proves the assertion.
+\end{proof}
+
+\begin{lemma}\label{lem:V}
+Under \eqref{eq:small}, $a/10\le V\le200a$.
+\end{lemma}
+\begin{proof}
+Suppress replica labels $12$ and put $Z_i=(S^2 X)_i-a_i X_i$. This function contains no spin at site $i$. Hence $\mathcal E_0(X_iZ_i)=0$. By \eqref{eq:der}, Cauchy--Schwarz, exchangeability of the replicas and \eqref{eq:transport},
+\[
+ |\mathcal E_1 X_iZ_i|
+ \le8(1+u_i)Bt\,(1.21)\sqrt{V_i(1)\,\mathcal E_1 Z_i^2}.
+\]
+At $s=1$ all terms use the same law. Since $a_i\le T^2$, we have
+\[
+ \left(\mathcal E_1\norm Z^2\right)^{1/2}
+ \le T\sqrt V+2\sqrt{\overline{a_i^2}}
+ \le T(\sqrt V+2\sqrt a).
+\]
+Now $V=n^{-1}\sum_i(a_i\mathcal E_1 X_i^2+\mathcal E_1 X_i Z_i)$ by symmetry. Thus
+\[
+ \left|V-\frac1n\sum_i a_i\mathcal E_1 X_i^2\right|
+ \le8(1.083)(1.21)\delta(V+2\sqrt{Va})\le0.85(V+2\sqrt{Va}).
+\]
+The diagonal sum is between $0.83a$ and $1.18a$ since $0\le u_i\le0.083$. This proves the lemma.
+\end{proof}
+
+For $\lambda_i(s)=\mathcal E_s X_i^{12}Y_i^{12}$ we have $\lambda_i(0)=0$. Suppose $t>0$. In \eqref{eq:der} first integrate out spin $i$ in every sample, writing $m_c=m(\tau_c)$. Then
+\begin{align*}
+ \frac{\lambda_i'(s)}{Bt}
+ &= \mathcal E_s (Y_i^{12})^2(1-u_i m_1m_2)
+   -4\mathcal E_s Y_i^{12}Y_i^{13}(m_2m_3-u_i m_1m_3)\\
+ &\qquad +3\mathcal E_s Y_i^{12}Y_i^{34}(m_1m_2-u_i)m_3m_4 .
+\end{align*}
+The first term is at least $(1-u_i)V_i(s)$. For the second, independence given disorder and \eqref{eq:m2} give
+\[
+ \mathcal E_s (Y_i^{12}m_3)^2
+ =\mathcal E_s b_*(Y_i^{12})^2\le0.13 V_i(s)
+\]
+and the same bound holds with $12,3$ replaced by $13,2$. Use Cauchy--Schwarz and $|m_1|\le1$ to bound the absolute value of the second term by
+$4(0.13+u_i\sqrt{0.13})V_i(s)$.
+For the third, at fixed disorder let $U=\av{Y_i^{12}m_1m_2}$ and $R=\av{Y_i^{12}}$. The conditional expectation before multiplication by three is $U^2-u_i RU\ge-u_i^2 R^2/4$. Its average is bounded below by $-u_i^2 V_i(s)/4$.
+
+As $u_i\le0.083$, these estimates give $\lambda_i'(s)\ge Bt V_i(s)/4$. In the other direction \eqref{eq:der} and Cauchy--Schwarz give $|\lambda_i'(s)|\le9 Bt V_i(s)$. The proof of \eqref{eq:transport} also gives $V_i(s)\ge V_i(1)/1.21$ by interchanging the two parameters. Integrating and using Lemma~\ref{lem:V} proves \eqref{eq:link}. At $t=0$ all sites are separated and both sides vanish.
+
+\section{An estimate on a row of arbitrary size}
+
+Use the symmetry of the Gaussian bonds to randomize the constant external field. Namely, replacing $h$ by $h\epsilon_i$ at each site with independent fair signs leaves the expected pressure and every expected squared spin product unchanged. For a fixed list of signs change variables $\sigma_i\mapsto\epsilon_i\sigma_i$ and $J_{ij}\mapsto\epsilon_i\epsilon_j J_{ij}$. We may take $h>0$. Write $b=\tanh h$ and $m_0=b^2=f(0)$.
+
+\begin{lemma}\label{lem:pair}
+Take any probability law on two signs $\sigma_i,\sigma_j$ with means $x,y$ and product mean $z$. Tilt by $\exp(h\epsilon_i\sigma_i+h\epsilon_j\sigma_j)$ and call the resulting product mean $m_{ij}$. Then
+\[
+ \E_\epsilon m_{ij}^2-m_0^2
+ \ge 0.84\{z^2+m_0(x^2+y^2)\}.
+\]
+\end{lemma}
+\begin{proof}
+For $s=\epsilon_i$, $r=\epsilon_j$ write
+\[
+ m_{ij}=\frac{N}{1+w},\qquad
+ N=z+brx+bsy+b^2sr,\qquad w=bsx+bry+b^2srz.
+\]
+Use $(1+w)^{-2}\ge1-2w$ and average the four signs. The difference on the left is at least
+\[
+ (1-4m_0^2)z^2+(m_0-4m_0^2)(x^2+y^2)
+       -(8m_0+4m_0^2)zxy .
+\]
+Indeed $\E_\epsilon N^2=z^2+m_0(x^2+y^2)+m_0^2$ and the three nonconstant sign coefficients of $N^2$ give the remaining terms. As $|xy|\le\sqrt{(x^2+y^2)/2}$ and $b\le1/20$, the absolute value of the last term is at most $0.142(z^2+m_0(x^2+y^2))$. This proves the claim.
+\end{proof}
+
+\begin{lemma}\label{lem:large}
+Take arbitrary nonnegative symmetric variances $W_{ij}$ with zero diagonal for the Gaussian bonds in the exponent. Write $w_i=\sum_j W_{ij}$ and $G_{ij}=\E\av{\sigma_i\sigma_j}^2-m_0^2$ for $i\ne j$. Given a set of sites $I$, put $E_*=\{\{i,j\}:i<j,\ \{i,j\}\cap I\ne\varnothing\}$. Under the constant field in \eqref{eq:choice}, $G_{ij}\ge0$ and
+\begin{equation}\label{eq:row}
+ \sum_{e=\{i,j\}\in E_*} W_{ij} G_{ij}
+ \ge 0.59\, m_0^2\sum_{i\in I} w_i\min(\delta,w_i).
+\end{equation}
+\end{lemma}
+\begin{proof}
+Work with randomized field signs. For a pair $i,j$ let $x,y,z$ denote the two means and product mean with both corresponding fields deleted. These are random but independent of the signs at $i,j$. By Lemma~\ref{lem:pair},
+\begin{equation}\label{eq:G}
+ G_{ij}\ge0.84\E(z^2+m_0(x^2+y^2)).
+\end{equation}
+Let $M_i$ be the magnetization with only field $i$ deleted. Restoring the field at $j$ gives $M_i=(x+b\epsilon_j z)/(1+b\epsilon_j y)$. Thus
+\[
+ \E M_i^2\le (1-b)^{-2}\E(x^2+m_0 z^2).
+\]
+Combining this with its counterpart for $M_j$ and using $2m_0^2\le1$, we obtain
+\begin{equation}\label{eq:M}
+ G_{ij}\ge 0.75\,m_0(\E M_i^2+\E M_j^2)
+\end{equation}
+since $0.84(1-b)^2\ge0.75$. Each $M_i$ is the same for all its neighbors.
+
+For $w_i>0$ call the row small in this proof when $\sum_{j\ne i} W_{ij}G_{ij}<2m_0^2 w_i$. In that case
+\begin{equation}\label{eq:good}
+ \frac1{w_i}\sum_{j\ne i} W_{ij}\E(x^2+y^2+z^2)\le\frac{2m_0}{0.84}<0.006 ,
+\end{equation}
+where the pair means depend on $j$. For any neighbor vary its field over $[-h,h]$, keeping field $i$ deleted. At value $a$ the two means and product mean are
+\[
+ X=\frac{x+\tanh(a) z}{1+\tanh(a)y},\qquad
+ Y=\frac{y+\tanh(a)}{1+\tanh(a)y},\qquad
+ Z=\frac{z+\tanh(a)x}{1+\tanh(a)y}.
+\]
+The determinant of their two-spin covariance matrix is $H_{ij}(a)=1-X^2-Y^2-Z^2+2XYZ$. Since $|\tanh(a)|\le1/20$,
+\[
+ X^2+Y^2+Z^2\le 3(x^2+y^2+z^2)+0.007.
+\]
+Using $H_{ij}(a)\ge1-2(X^2+Y^2+Z^2)$ and \eqref{eq:good}, the weighted row average of $\E H_{ij}(a)$ is at least $0.94$ throughout the interval.
+
+Gaussian integration by parts at $J_{ij}$ followed by averaging $\epsilon_j$ gives
+\begin{equation}\label{eq:project}
+ \E[M_i J_{ij}\epsilon_j]
+ =\frac{\sqrt{W_{ij}}}{2}\int_{-h}^h\E H_{ij}(a)\dd a .
+\end{equation}
+Indeed the derivative of $X$ in $J_{ij}$ is $\sqrt{W_{ij}}(Y-XZ)$, and the derivative of $Y-XZ$ in $a$ equals $H_{ij}(a)$ since $X'=Z-XY$, $Y'=1-Y^2$ and $Z'=X-YZ$. These derivatives are bounded at fixed $W$. The random variables $J_{ij}\epsilon_j$ over the neighbors are orthonormal. Bessel's inequality, followed by Jensen's inequality with weights $W_{ij}/w_i$, yields on every small row
+\[
+ \E M_i^2\ge (0.94)^2 h^2 w_i .
+\]
+
+Allocate nine tenths of the left hand side of \eqref{eq:row} using \eqref{eq:M}, retaining only the terms for small rows in $I$. This gives at least $0.59\,m_0^2 w_i^2$ per such row since $0.9\cdot0.75\cdot(0.94)^2>0.59$ and $h^2\ge m_0$. Allocate the remaining tenth to the other rows in $I$ using their defining inequality. An edge is counted at most twice, so this gives at least $0.1\,m_0^2 w_i$ per such row, sufficient since $0.59\delta<0.1$. Rows with $w_i=0$ require no allocation. This proves \eqref{eq:row}.
+\end{proof}
+
+\section{Putting the estimates together}
+
+\begin{proof}[Proof of Theorem~\ref{th:main}]
+Let $T_0=\delta/B\ge8$. Delete all bonds touching $I=\{i:d_i>T_0\}$, leaving the vertices in place. Denote the resulting matrix by $S'$ and write
+\[
+ M=\frac1n\sum_{i\in I}d_i,\qquad
+ E_*=\{\{i,j\}:i<j,\ \{i,j\}\cap I\ne\varnothing\}.
+\]
+Use $S(s)=S'+s(S-S')$ for $s\in[0,1]$, and denote by $G_{ij}(s)$ the quantity in Lemma~\ref{lem:large} with $W=B S(s)$. Gaussian differentiation gives
+\begin{equation}\label{eq:recover}
+ D(S)-D(S')
+ =\frac B{2n}\int_0^1\sum_{e=\{i,j\}\in E_*}
+ S_{ij}\left(G_{ij}(s)-(q^2-m_0^2)\right)\dd s.
+\end{equation}
+For $i\in I$ the incident variance in the exponent is $s B d_i>s\delta$ when $s>0$. Thus \eqref{eq:row} gives
+\[
+ \frac1n\sum_{e=\{i,j\}\in E_*}S_{ij}G_{ij}(s)\ge0.59\,m_0^2 s\delta M.
+\]
+On the other hand $q\le m_0/(1-B)$ by \eqref{eq:fprime}, so $q^2-m_0^2\le0.021 m_0^2$. Since $\sum_{E_*} S_{ij}\le nM$ and $0.59\delta/2=0.0236$, integration gives
+\begin{equation}\label{eq:remove}
+ \frac{B m_0^2}{800} M
+ \le D(S)-D(S')\le\frac B2 M .
+\end{equation}
+The upper bound follows directly from \eqref{eq:recover} since the squared mean is at most one.
+
+For the truncated matrix \eqref{eq:bounded} applies. Since $T_0$ is fixed, $\tr((S')^2)/n$ lies between $A(S')$ and $T_0 A(S')$, and the mean squared deviation of the remaining row sums from one lies between $R(S')$ and $T_0 R(S')$. Also $q>0$. Hence
+\[
+ D(S)\asymp_{\beta,h} A(S')+R(S')+M.
+\]
+The deletion costs at most $2M$ in $A$ and $4M$ in $R$ since the function $x\mapsto\min(x^2,|x|)$ is two-Lipschitz. Finally $M\le2R(S)$ since each row in $I$ has $d_i>2$. This proves \eqref{eq:main}. Taking the complete graph with variance $1/n$ off the diagonal in that estimate gives $P=P_{\rm SK}(\beta,h,0)$ directly.
+\end{proof}
+
+\paragraph{Normalization and scope.}
+If only $\limsup\bar d\le1$ is assumed, the one pressure lower bound still implies $\bar d\to1$ by \eqref{eq:main} and $\kappa>0$. Without normalization the finite estimate controls the deficit relative to the tangent with slope $\kappa$. The necessity argument uses Gaussian bonds, including the integration by parts in \eqref{eq:project}. The proof of the finite estimate does not assume any information about the overlap distribution or the support of the Parisi measure.
+
+\begin{thebibliography}{9}
+\bibitem{activation} EA project. \emph{A cavity lower bound by random activation of sites}. \texttt{EA\_activation\_v2.tex}.
+\bibitem{two} EA project. \emph{Two pressure measurements characterize the SK limit}. \texttt{EA\_two\_pressures.tex}.
+\end{thebibliography}
+\end{document}

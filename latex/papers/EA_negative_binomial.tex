@@ -1,0 +1,239 @@
+\documentclass[11pt]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,booktabs,microtype}
+\usepackage[a4paper,margin=1.08in]{geometry}
+\usepackage[colorlinks=true,allcolors=blue]{hyperref}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{proposition}[theorem]{Proposition}
+\newcommand{\E}{\mathbb E}
+\newcommand{\PP}{\mathbb P}
+\newcommand{\R}{\mathbb R}
+\newcommand{\Var}{\operatorname{Var}}
+\newcommand{\tr}{\operatorname{tr}}
+\newcommand{\op}{\mathrm{op}}
+\newcommand{\HS}{\mathrm{HS}}
+\newcommand{\one}{\mathbf 1}
+\newcommand{\av}[1]{\langle #1\rangle}
+\newcommand{\dd}{\,\mathrm d}
+\numberwithin{equation}{section}
+\setlength{\emergencystretch}{1em}
+\newcommand{\Cov}{\operatorname{Cov}}
+\title{A negative binomial number of witnesses in the overlap identities}
+\author{EA project research notes}
+\date{December 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+The probability cost of specifying a large family of common witnesses can be avoided. We first bias the sampling measure by requiring many auxiliary labels to have two prescribed overlaps. Averaging over a negative binomial number of these labels bounds their contribution to each prediction identity by a fixed constant times a one-label prediction. A second average, over a geometric number of tests, now finds a large separated family inside a polynomial list of labels \emph{all} having the two prescribed overlaps. In the last duplication this entire list can be retained. The logarithm of the probability loss is independent of the required size of the separated family, up to the cost of logarithmically many accuracy levels.
+\end{abstract}
+
+\section{The finite accuracy statement}
+
+Labels are independent samples from a random probability measure, conditional on their environment. Each pair has two symmetric statistics $P_{ij},W_{ij}$ with values in $[-1,1]^2$, computed from the two samples and the environment. Each coordinate $W^b$, $b=X,Y$, is a Gram array with diagonal one. We put $P_{ii}=(1,1)$ by convention. We call $P$ the projected statistic and $W$ the terminal statistic, as in \cite{anchor}. No positivity is required of $P$. Expectations include the environment.
+
+Let $d\to\infty$, $s\downarrow0$, $s^{-1}\le d^{C_0}$ for some fixed $C_0$, and $\log d=o(H)$. For fixed $a_0\in[-1,1)$, $0<\varepsilon\le1$ and $0<\alpha<1/2$, assume
+\begin{equation}\label{e:low}
+ \PP\{W^b_{12}\le a_0+\varepsilon/4\}\ge\alpha\quad(b=X,Y).
+\end{equation}
+Put
+\begin{equation}\label{e:parameters}
+ \lambda=\varepsilon/16,\qquad \tau=\lambda s/200,\qquad
+ N=\lceil1/\tau\rceil,\qquad \delta=\frac{c_\alpha\tau}{\log(N+1)},
+ \qquad e_0=e^{-C_*H}.
+\end{equation}
+The constants $c_\alpha>0$ and $C_*$ are respectively sufficiently small and sufficiently large depending only on $\alpha$. Assume
+\begin{equation}\label{e:error}
+ \PP\{\|P_{12}-W_{12}\|_\infty>\delta\}\le e_0 .
+\end{equation}
+For $r\ge2$ distinguished labels including label one, let $F_0$ be a function of their projected pairs taking values in $[0,1]$, and take $h:[-1,1]^2\to[0,1]$. Set
+\begin{equation*}
+ F_j=F_0\prod_{i=r+1}^{r+j}(1-h(P_{1i})),\qquad f_i=f(W_{1i})
+\end{equation*}
+for any measurable $f:[-1,1]^2\to[0,1]$. We use the estimate
+\begin{equation}\label{e:gg}
+ \left|\E F_j\left((r+j)f_{r+j+1}-\sum_{i=2}^{r+j}f_i\right)
+              -\E F_j\,\E f_2\right|\le e_0.
+\end{equation}
+We require it for polynomially bounded $r$ and Lipschitz constants of $F_0,h$ in the maximum norm, and $r+j\le e^{C_*H}$. It suffices to allow a sufficiently large fixed polynomial depending on $C_0,\alpha$. A permutation can make any distinguished label the anchor of the prediction.
+
+\begin{theorem}\label{t:main}
+Under these assumptions, if $-1\le y<x\le1$, $x\ge a_0+\varepsilon$ and $x-y\ge s$, the two closed boxes of maximum-norm radius $\tau$ about $(x,y)$ and $(y,x)$ cannot both have $P_{12}$-probability at least $e^{-H}$ for sufficiently large $d$.
+\end{theorem}
+
+\begin{corollary}\label{c:ordinary}
+Write $\PP_D$ for the law in the theorem, and suppose that an ordinary law $\PP_0$ satisfies \eqref{e:error} with $\delta/4$ and has $W_{12}$ invariant in law under exchange of the two coordinates. Assume also $|\E_D F(P_{12})-\E_0 F(P_{12})|\le e_0$ for $[0,1]$-valued functions of Lipschitz constant at most $10/\tau$. Then
+\begin{equation*}
+ \PP_0\big\{|W^X_{12}-W^Y_{12}|>s,\ \max(W^X_{12},W^Y_{12})\ge a_0+\varepsilon\big\}
+ \le e^{-H/2}.
+\end{equation*}
+\end{corollary}
+\begin{proof}
+Otherwise use symmetry and a grid of mesh $\tau/4$ to find a point of the indicated event with first coordinate larger, such that both boxes of radius $\tau/4$ about that point and its interchange have ordinary $W$-mass at least $c\tau^2e^{-H/2}$. Apply a projected cutoff equal to one through radius $\tau/2$ and zero at radius $\tau$, with linear interpolation. Both transferred masses exceed $e^{-H}$ since $\log N=o(H)$, a contradiction.
+\end{proof}
+
+\section{Preparing a fixed number of labels}
+
+Write $u,v$ for the two labels that will have prescribed overlaps with the new labels, and call a label $i$ a contact at radius $a$ if
+\begin{equation*}
+ D_i=\max\{\|P_{iu}-(x,y)\|_\infty,\|P_{iv}-(y,x)\|_\infty\}\le a .
+\end{equation*}
+We use
+\begin{equation*}
+ Z(w)=(1-\lambda)w^X+\lambda w^Y,\qquad c=Z(x,y)=x-\lambda(x-y).
+\end{equation*}
+Both target values are at most $c$ after applying $Z$. By \eqref{e:low}, $\PP\{Z(W_{12})\le c\}\ge\alpha$, since $c\ge a_0+\varepsilon-2\lambda$.
+
+Take the fixed integers
+\begin{equation}\label{e:p}
+ p=100,\qquad n=\lceil100(p+1)/\alpha\rceil .
+\end{equation}
+Suppose both boxes in Theorem~\ref{t:main} have probability at least $e^{-H}$. Then for $n$ specified labels, distinct from $u,v$, the event
+\begin{equation}\label{e:start}
+ D_i\le4\tau,\qquad Z(P_{ii'})\le c+8\tau
+      \quad(i,i'\in\{1,\ldots,n\},\ i\ne i')
+\end{equation}
+has probability at least $e^{-B H}$ for a constant $B$ depending only on $\alpha$.
+
+Indeed \eqref{e:gg} with two labels, the first box enlarged to $2\tau$ by a projected linear cutoff and a terminal test of the reversed box of radius $2\tau$, gives probability at least $e^{-2H}/4$ for a contact at radius $3\tau$. This uses the nonnegative old term and \eqref{e:error}. Apply the geometric count of \cite[Lemma 2.1]{anchor} with $n$ in place of the desired number of candidates and $J=H$. The initial mark decreases from one to zero between $3\tau$ and $4\tau$ in $D_i$, the repeated $h$ increases from zero to one between $c+7\tau$ and $c+8\tau$ in $Z(P)$, and $f$ indicates $Z(W)>c+6\tau$. All separated-cutoff requirements follow from \eqref{e:error}. Specifying $n$ candidates costs a fixed multiple of $H$ in the exponent. This is the only time a subset is specified by paying for all its possible positions.
+
+Let $F$ be the minimum of the corresponding cutoffs for \eqref{e:start}, equal to one on those constraints and vanishing when some $D_i\ge5\tau$ or some $Z(P_{ii'})\ge c+9\tau$, linear in the intervening strips. Thus $\E F\ge e^{-BH}$.
+
+\section{Many contacts at polynomial cost}
+
+Set
+\begin{equation}\label{e:scales}
+ T=(N+1)^{10/\alpha},\qquad L=\lceil T^2\rceil,\qquad
+ D=\lceil T^{20}\rceil,\qquad K=\lceil\log_2 D\rceil .
+\end{equation}
+The scale $D$ is a number, distinct from the indexed distances $D_i$. Choose $c_\alpha$ so small that $4(K+3)\delta\le\tau$.
+For $0\le j\le K+1$ let $a_j$ be a projected one-label contact weight, one at distances $D_i\le5\tau+4j\delta$, zero from $5\tau+(4j+1)\delta$ on, and linear between. Its integral against a fresh label given the environment and $u,v$ is $g_j$. Write $a=a_{K+1}$ and $g=g_{K+1}$. A positive $a$ implies $D_i<6\tau$.
+
+\begin{lemma}\label{l:grow}
+For large $d$ one has $\E F g^D\ge D^{-20}\E F$.
+\end{lemma}
+\begin{proof}
+With $m$ extra labels give the old mark the value $F\prod_{i=1}^m a_j(i)$, using separate indices for the extra labels. Apply \eqref{e:gg} with anchor $u$ to test a terminal distance from $(x,y)$ greater than $5\tau+(4j+2)\delta$. On the positive mark all old terms vanish up to errors \eqref{e:error}, except possibly the term from $v$. The centering term costs at most the mass of the mark. Interchange $u,v$ and the target for the second test. A failure of unit weight at the next level implies a failure of one of these two terminal tests, up to \eqref{e:error}. Consequently
+\begin{equation}\label{e:advance}
+ \E Fg_j^m(1-g_{j+1})
+ \le\frac{4}{n+2+m}\E Fg_j^m + C(n+m+2)e_0 .
+\end{equation}
+First take $m=0,j=0$. This yields $\E F g_1\ge\tfrac12\E F$. Next use $m=2^{j-1}$ for $j=1,\ldots,K$. As long as $\E Fg_j^m\ge D^{-20}\E F$, the right side of \eqref{e:advance} is at most $5\E Fg_j^m/(n+2+m)$ for all large $d$, by the error budget. Since $g_{j+1}\ge g_j$, Jensen gives
+\begin{align*}
+ \E Fg_{j+1}^{2m}
+ &\ge\E Fg_j^m g_{j+1}^{m}
+ \ge \E Fg_j^m\left(1-\frac5{n+2+m}\right)^m
+ \ge e^{-10}\E Fg_j^m .
+\end{align*}
+Now $\tfrac12 e^{-10K}>D^{-20}$ for large $D$, closing the induction. The last exponent is $2^K\ge D$.
+\end{proof}
+
+\section{Averaging over the auxiliary labels}
+
+Use an independent negative binomial label count with probabilities
+\begin{equation*}
+ b_m=\binom{m+p-1}{p-1}(1-\rho)^p\rho^m,\qquad
+ \rho=1-D^{-1},\qquad m\ge0.
+\end{equation*}
+Take a truncation $M=\lceil D^2\rceil$, and define
+\begin{equation*}
+ A(g)=\sum_{m=0}^M b_m g^m,\qquad I=\E F A(g).
+\end{equation*}
+The truncation keeps every auxiliary label among the polynomially many distinguished labels. The following estimates will be used:
+\begin{align}
+ I&\ge c_p D^{-20}\E F, \label{e:I}\\
+ \E F A(g)(1-g)&\le C_p D^{-1/2}I, \label{e:tiny}\\
+ (1-g)A'(g)&\le p A(g).\label{e:nb}
+\end{align}
+For the first, sum over $D/2\le m\le D$, of total mass bounded below by a positive constant, and use Lemma~\ref{l:grow}. For the second, on $1-g>D^{-1/2}$ use $A(g)\le (1+D\rho(1-g))^{-p}\le C_pD^{-p/2}$. Finally, the coefficients in $(1-g)A'$ through degree $M-1$ are $(m+1)b_{m+1}-m b_m\le p b_m$, and the last one is nonpositive.
+
+We detail how \eqref{e:nb} affects a prediction. Take an old mark $G$ on $r$ fixed labels including the anchor, possibly with $j$ repeated factors as in \eqref{e:gg}. Assume $u,v$ are among the fixed labels and the anchor is neither. Multiply the mark by $\prod_{i=1}^m a(i)$ on $m$ additional distinguished labels and sum \eqref{e:gg} with weights $b_m$. Given the environment and the fixed and repeated labels, let $p_f$ be the conditional mean of the new terminal test and $p_{af}$ that of the test times $a$ on the same fresh label. Moving the auxiliary old terms to the left, their net contribution together with the $m$ extra copies of the new term is
+\begin{equation}\label{e:cost}
+ \E G A'(g)(g p_f-p_{af})\ \ge\ -p\,\E G A(g)p_f .
+\end{equation}
+Indeed $p_{af}\le p_f$. Thus for nonnegative $G$ we lose at most $p$ copies of the new prediction. This estimate does not approximate a terminal test by a projected function near its discontinuity.
+
+
+\section{A separated subset of an entire contact list}
+
+Add a label $w$ to the original $n+2$ fixed labels. The event
+\begin{equation}\label{e:pivot}
+ D_w\le7\tau,\qquad Z(P_{wi})\le c+12\tau\quad(1\le i\le n)
+\end{equation}
+has mass at least $\alpha I/2$ under the weight $F A(g)$.
+
+Indeed for each $i\le n$ predict $Z(W_{iw})>c+10\tau$ with $i$ as anchor. On the positive mark the original witnesses have test zero except for errors of probability at most $e_0$ per witness. The marginal is at most $1-\alpha$. By \eqref{e:cost} the mass of failure for the corresponding projected restriction in \eqref{e:pivot} is at most
+\begin{equation*}
+ \frac{1-\alpha}{n+2-p}\,I+O_n(e_0).
+\end{equation*}
+For the two contact tests use $u$ and $v$ as anchors. At each $m$ all old contacts, including the auxiliary ones, are within $6\tau$ on the positive mark. Predict terminal distance greater than $6\tau+\delta$ from the corresponding target. Only the other one of $u,v$ and the centering term can cost a unit each. Dividing by $n+2+m$ and averaging, these tests together lose at most $4I/(n+2)+O((M+n+2)e_0)$. The sum of the bounds, counting all $n$ high-overlap tests, is less than $(1-\alpha/2)I$ by \eqref{e:p} and \eqref{e:I}.
+
+Let $G_0$ be $F$ times a cutoff equal to one under \eqref{e:pivot}, decreasing to zero as the largest excess increases from zero to $\tau$. Use $w$ as anchor. Take $h$ increasing linearly from zero to one between $c+16\tau$ and $c+17\tau$ in $Z(P)$, clipped outside, and $f=\one_{\{Z(W)>c+15\tau\}}$. Let $G_j$ be $G_0$ times $j$ repeated factors $1-h$. With $q$ the conditional mean of $h$ against one fresh label given the environment and anchor, put
+\begin{equation*}
+ R=(1+tq)^{-1},\qquad
+ \phi(t)=\E G_0 A(g) R,\qquad 0\le t\le T.
+\end{equation*}
+
+Average over a geometric number of repeated labels of mean $t$ after the negative binomial sum. As in \cite[Section 2]{geo}, conditionally on the fixed labels and environment, the new term minus the repeated old terms gives, after factoring out $G_0 A(g)$,
+\begin{equation*}
+ (n+3-1+R)R p_f+tR^2p_{hf}.
+\end{equation*}
+Here $p_{hf}$ is the conditional mean of the product on a fresh label. The auxiliary loss in \eqref{e:cost} is at most $pR p_f$ in the same units. The first term absorbs this entirely. On the positive mark, each original witness has $f=0$ off its own error event, and $hf=h$ off the error event for the fresh pair. Therefore
+\begin{align}
+ -t\phi'(t)&\le(1-\alpha)\phi(t)+e_1,\label{e:ode}\\
+ e_1&\le C(n+T+M+1)e_0+C(n+L+T+M+1)e^{-L/(1+T)} I.\notag
+\end{align}
+The factor $I$ in the second term matters when $H$ is much larger than $T$. All terms for $j>L$ in the averaged identity are bounded in absolute value before geometric weighting by $C(n+M+j+1)I$, since $G_j\le F$ and averaging the auxiliary product gives $A(g)$. Thus the geometric tail gives the indicated bound. In particular $e_1=o(T^{-4}I)$.
+
+As $\phi(1)\ge\alpha I/4$, integration gives $\phi(T)\ge c_\alpha' I T^{-(1-\alpha)}$. For $J$ geometric of mean $T$, the count identity in \cite[Section 2]{geo} yields
+\begin{equation}\label{e:count}
+ \E[(J+1)G_J A(g)]
+  =(1+T)(\phi(T)+T\phi'(T))\ge c_\alpha'' I T^\alpha .
+\end{equation}
+The part $J>L$ is at most $(L+T+2)e^{-L/(1+T)}I$. Hence for some deterministic $j\le L$, with $\ell=j+1$,
+\begin{equation*}
+ \ell\,\E G_j A(g)\ge 4NI
+\end{equation*}
+for all large $d$. Give these $\ell$ candidates the same fixed labels $u,v,1,\ldots,n$. Count the candidates with a positive cutoff for \eqref{e:pivot} and $h<1$ against every other candidate. By exchangeability the expected count under the weight $F A(g)$ is at least $4NI$. If any candidate fails $D_i<6\tau$, the loss in this expectation is at most
+\begin{equation*}
+ \ell^2\E F A(g)(1-g)=o(I)
+\end{equation*}
+by \eqref{e:tiny}, since the candidates are sampled independently of the auxiliary labels given the fixed data and environment. The count is at most $\ell$. Thus with unweighted probability at least $I/\ell$ we have a list of $\ell$ specified candidates, all contacts at radius $6\tau$, containing a subset $S$ of $N$ elements with
+\begin{equation}\label{e:subset}
+ Z(P_{ii'})\le c+17\tau\quad(i,i'\in S,\ i\ne i').
+\end{equation}
+Discard the fixed $n$ labels and all auxiliary labels. The locations of the subset inside the list need not be specified.
+
+\section{Using the whole list}
+
+\begin{proof}[Completion of the proof of Theorem~\ref{t:main}]
+For $b=X,Y$ define
+\begin{equation*}
+ M_b=\min_{\substack{S\subseteq\{1,\dots,\ell\}\\ |S|=N}}
+                  \frac1{N^2}\sum_{i,i'\in S}P^b_{ii'} .
+\end{equation*}
+The map is 1-Lipschitz in maximum norm, irrespective of the number of subsets. On the preceding event, $(1-\lambda)M_X+\lambda M_Y\le c+19\tau$ by \eqref{e:subset} and $2/N\le2\tau$. Since $c\le x-200\tau$, for one fixed $b$ we have, with probability at least $I/(2\ell)$,
+\begin{equation*}
+ M_b\le x-181\tau,\qquad
+ |P^b_{iw}-x|\le6\tau\quad(1\le i\le\ell)
+\end{equation*}
+where $w=u$ if $b=X$ and $w=v$ if $b=Y$. Discard the other label. By \eqref{e:I} this probability exceeds $e^{-(B+1)H}$ for large $d$.
+
+Apply the geometric count in \cite[Lemma 2.1]{anchor} to the new anchor $w$ with the entire list of $\ell$ witnesses. Use $J=H$ in the notation of that lemma, initial exponent $B+1$, and a mark equal to one on the displayed constraints, decreasing linearly to zero for a maximum excess of $\tau$. Take $f=\one_{\{W^b>x+9\tau\}}$ and let $h$ increase linearly from zero to one between $x+10\tau$ and $x+11\tau$ in $P^b$, clipped outside. The logarithm of the distinguished count is $o(H)$, the low mass is \eqref{e:low}, and all witness errors are covered by \eqref{e:error}. The lemma gives $N$ new successful labels from a list of at most $1+\lceil e^{2M' H}\rceil$, with probability at least $e^{-3M'H}$, where $M'=(B+6)/\alpha$. Choose $C_*$ large enough for this application and the initial fixed duplication, and above $8M'+10$. This also suffices for all polynomial factors in the intervening estimates.
+
+Require \eqref{e:error} within tolerance for all pairs of the two lists, at a loss smaller than this probability by the union bound. The subset minimizing $M_b$ is the same for every new successful label, since its definition uses only the old list. Choose that subset. Let $z,z'$ be the means of the $W^b$ Gram vectors over this subset and the $N$ successes respectively. They satisfy
+\begin{equation*}
+ \|z\|^2\le x-179\tau,\qquad
+ \|z'\|^2\le x+14\tau,\qquad z\cdot z'\ge x-8\tau .
+\end{equation*}
+These bounds give $\|z-z'\|^2<0$, completing the proof.
+\end{proof}
+
+\paragraph{Precision.}
+The logarithmic loss in $\delta$ comes from doubling the number of contacts in Lemma~\ref{l:grow}. In particular if the terminal error is $\exp(-c m\delta^2)$ at list length $m$, one may take $H$ a sufficiently small fixed multiple of $m s^2/\log^2(N+1)$ provided $H/\log d\to\infty$. No rate of convergence of the low quantile in \eqref{e:low} is needed.
+\begin{thebibliography}{9}
+\bibitem{geo} EA project. \texttt{EA\_geometric.tex}.
+\bibitem{anchor} EA project. \texttt{EA\_anchor\_gram.tex}.
+\end{thebibliography}
+\end{document}

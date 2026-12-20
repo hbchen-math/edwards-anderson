@@ -1,0 +1,346 @@
+\documentclass[11pt]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,booktabs,microtype}
+\usepackage[a4paper,margin=1.08in]{geometry}
+\usepackage[colorlinks=true,allcolors=blue]{hyperref}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{proposition}[theorem]{Proposition}
+\newcommand{\E}{\mathbb E}
+\newcommand{\PP}{\mathbb P}
+\newcommand{\R}{\mathbb R}
+\newcommand{\Var}{\operatorname{Var}}
+\newcommand{\tr}{\operatorname{tr}}
+\newcommand{\op}{\mathrm{op}}
+\newcommand{\HS}{\mathrm{HS}}
+\newcommand{\one}{\mathbf 1}
+\newcommand{\av}[1]{\langle #1\rangle}
+\newcommand{\dd}{\,\mathrm d}
+\numberwithin{equation}{section}
+\setlength{\emergencystretch}{1em}
+\newcommand{\Cov}{\operatorname{Cov}}
+\newcommand{\sgn}{\operatorname{sgn}}
+\newcommand{\dist}{\operatorname{dist}}
+\title{Zero-temperature disorder chaos on hierarchical lattices}
+\author{EA project research notes}
+\date{December 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+We prove a power improvement over the reciprocal-distance noise scale for the ground-state spin product across a Gaussian diamond lattice. At each generation the number of parallel branches and the number of blocks in series on each branch can be any integers at least two. The exponent is uniform over these choices and applies also to arbitrary pairs of sites at their own graph distance. The estimate holds for every odd observable of the effective coupling and gives a weighted path bound on arbitrary networks of diamonds. For short branches the gain comes from an incompatibility between additive functions at parallel junctions and signed minima at the next generation. For long branches we compare Gaussian rotations to the noise scale already reached by the smaller graph.
+\end{abstract}
+
+\section{The result}
+
+Start with a single edge $G_0$ with two terminals. To form $G_i$, join $b_i$ independent copies of $G_{i-1}$ in series, then join $k_i$ disjoint copies of the resulting chain in parallel by identifying their corresponding terminals. Throughout,
+\[
+ b_i,k_i\ge 2,\qquad d_n=\prod_{i=1}^n b_i.
+\]
+Thus $d_n$ is the distance between the two terminals. All bonds have independent standard Gaussian weights $J_e$. Maximize $\sum_{e=xy}J_e\sigma_x\sigma_y$ over spins in $\{-1,1\}$ with free boundary and zero field. Let $U_n$ be half the difference of the best scores at terminal spin products $+1$ and $-1$, in that order. The ground-state terminal spin product is $\sgn U_n$ almost surely.
+
+Write $J(t)=e^{-t}J+\sqrt{1-e^{-2t}}Z$ with an independent standard Gaussian vector $Z$. Define
+\[
+ r_n(t)=\sup_{h}\E[h(U_n(J))h(U_n(J(t)))],
+ \qquad h\ \text{odd},\quad \E h(U_n)^2=1 .
+\]
+Only real observables are needed.
+
+\begin{theorem}\label{t:main}
+There are numerical constants $1<\alpha<2$ and $c>0$ such that for all generations, all choices of the integers and all $t\ge0$,
+\begin{equation}\label{e:main}
+ r_n(t)\le \exp\{-c\min(t d_n^\alpha,d_n t^{1/\alpha})\}.
+\end{equation}
+In particular the deficit $p=1-e^{-t}$ needed to reduce the terminal spin correlation to any fixed $q\in(0,1)$ is at most $C_q d_n^{-\alpha}$.
+\end{theorem}
+
+This includes the usual binary diamond $b_i=k_i=2$. For $n\ge2$ in that example no two vertices of degree two are adjacent. Estimate~\eqref{e:main} will also apply to a diamond used inside a larger graph, where the terminal spin product can depend on the magnitude of its coupling.
+
+The effective score at a prescribed terminal product $z$ has the form $A+zU$. Parallel junctions add the effective couplings. For a series chain with couplings $u_j$, the optimal choice satisfies every link unless the terminal product forces a violation, in which case a weakest link suffices. Hence the chain coupling is
+\[
+ M_b(u_1,\dots,u_b)=\Big(\prod_{j=1}^b\sgn u_j\Big)\min_j|u_j|.
+\]
+Starting at $U_0=J_e$, the recursions are therefore
+\begin{equation}\label{e:recur}
+ V_i=M_{b_i}(U_{i-1,1},\dots,U_{i-1,b_i}),\qquad
+ U_i=\sum_{\ell=1}^{k_i}V_{i,\ell},
+\end{equation}
+with independent copies within each operation. All these laws have symmetric log-concave densities. Indeed, if $p$ is the input density of the signed minimum, its output density is
+$b p(x)\PP(|U|>|x|)^{b-1}$. The survival function is log-concave on the positive half-line by integration of a log-concave function, and is nonincreasing there. Its composition with absolute value is log-concave. The same integration property gives closure under convolution. Here we use the standard Pr\'ekopa theorem for marginals of log-concave functions.
+
+The joint law at times $0,t$ of each output in \eqref{e:recur} is invariant under simultaneous negation, by induction. The corresponding conditional expectation operator is self-adjoint and positive semidefinite, by compression of the Gaussian noise operator, and preserves parity. In particular $r_n(t)$ is its odd operator norm. The elementary estimate $r_i\le r_{i-1}^{b_i}$ comes from oddness in every variable of a chain and at least one odd variable at a parallel junction. We first prove the uniform one-dimensional estimates needed to improve this inequality.
+
+\section{Two estimates for parallel junctions}
+
+We use a common normalization for a symmetric log-concave probability density $p$ on the line, scaling its variable so that $p(0)=1$. Choose the continuous version inside its support. Then
+\begin{equation}\label{e:env}
+ p(x)\le C e^{-c|x|},\qquad p(x)\ge 1/2\quad(|x|\le a)
+\end{equation}
+for numerical $a,c,C>0$. Indeed $p(1)\le1/2$ by monotonicity and normalization, giving the tail bound by concavity of $\log p$. If $p(a)<1/2$, integration on the positive axis gives at most $a+a/(2\log 2)$ by the same argument, impossible for small $a$. Also the slope of $\log p$ on $[1,\infty)$ where finite is at most $-\log 2$.
+
+\subsection{The only additive direction is linear}
+
+\begin{lemma}\label{l:add}
+Let $X_1,\ldots,X_k$ be independent with the same symmetric log-concave density, $k\ge2$, and let $S=\sum X_i$. Let $P$ denote orthogonal projection onto sums of centered functions of the individual coordinates. For every square-integrable odd $h$,
+\[
+ \|(I-P)h(S)\|_2^2\ge c_1\inf_{a\in\R}\|h(S)-aS\|_2^2
+\]
+with a numerical $c_1>0$.
+\end{lemma}
+
+\begin{proof}
+We first show for independent $X,Y$ with density $p$ and every $g$ orthogonal to $1,x$ in $L^2(p)$ that
+\begin{equation}\label{e:pair}
+ \E\Var(g(X)+g(Y)\mid X+Y)\ge c_2\|g\|_{L^2(p)}^2 .
+\end{equation}
+We give details of uniformity since the densities change at every generation.
+
+Normalize as in \eqref{e:env}, write $q=p*p$, and represent the map taking $g(X)$ to its conditional expectation given $X+Y$ on Lebesgue $L^2$ by multiplying input and output by their respective square-root densities. Its kernel is
+\[
+ K_p(s,x)=\frac{\sqrt{p(x)}p(s-x)}{\sqrt{q(s)}} ,
+\]
+taken as zero wherever the denominator vanishes. The density $p(x)p(s-x)/q(s)$ of $X$ given $X+Y=s$ is symmetric and nonincreasing away from $s/2$. Its value at $x$ is bounded by the reciprocal length of the interval with endpoints $x,s-x$. Consequently
+\begin{equation}\label{e:kernel}
+ K_p(s,x)\le C e^{-c|s-x|}|2x-s|^{-1/2}.
+\end{equation}
+
+The kernels are compact operators and any sequence admits a subsequence converging in operator norm to the kernel for a limiting symmetric log-concave probability density. To see this, use monotonicity on the half-line and \eqref{e:env} to extract a subsequence $p_j$ converging almost everywhere and in $L^1$ to a density $p$. Log-concavity passes to the limit on the interior of its support by concavity of the logarithms, which are locally bounded there on both sides. In particular convergence holds at every interior point. The convolutions converge uniformly by the $L^1$ convergence and uniform boundedness.
+
+When $q(s)>0$ the kernel convergence follows almost everywhere. If the limit support has finite radius $R$, consider $s>2R$. When $|s-x|>R$ use the bound $K_{p_j}(s,x)^2\le p_j(s-x)/|2x-s|$. Otherwise, except at endpoints, $y=s-x$ lies in $(-R,R)$ and $x>R$. Fix a small $\eta>0$ with $x-2\eta>R$ and $[y+\eta,y+2\eta]\subset(-R,R)$. Integration over $[x-2\eta,x-\eta]$ gives $q_j(s)\ge c_{s,x}\,p_j(x-\eta)$ eventually. The ratio $p_j(x)/p_j(x-\eta)$ tends to zero by log-concavity and $p_j(x-\eta)\to0$, with zero numerator interpreted as zero. This proves convergence also here. Negative $s$ follows by symmetry.
+
+Finally the bound in \eqref{e:kernel} restricted to $|2x-s|<\delta$ has both row and column integrals $O(\sqrt{\delta})$. On the complement, the part with $|x|+|s|>L$ has both integrals tending uniformly to zero at fixed $\delta$. Indeed either $|s-x|$ or $|2x-s|$ is at least $L/6$, and we retain an integrable exponential in $s-x$. Schur's test discards these two regions in operator norm. On the remaining compact set bounded convergence applies in Hilbert--Schmidt norm. This proves the asserted compactness and convergence.
+
+If \eqref{e:pair} failed, choose a violating sequence with unit norm and pass to this subsequence. The functions $f_j=g_j\sqrt{p_j}$ have a weak limit $f$ after further extraction. Set $g=f/\sqrt p$ where $p>0$, and set $g=0$ elsewhere. The $L^2$ convergence of $\sqrt{p_j},x\sqrt{p_j}$ to their limits gives $g\perp 1,x$. By compactness $K_{p_j}f_j\to K_pf$ strongly. Since the conditional mean of $g_j(X)+g_j(Y)$ is twice that of $g_j(X)$, failure of \eqref{e:pair} implies
+\[
+ 2=4\|K_p f\|_2^2\le 2\|g\|_{L^2(p)}^2\le 2 .
+\]
+Equality requires $g(X)+g(Y)=H(X+Y)$ almost surely for the limiting density. This forces $g$ affine on the interior interval of its support. Indeed all functions are locally integrable there and the identity holds Lebesgue almost everywhere on the product interval. Applying $\partial_x-\partial_y$ distributionally gives $g'(x)=g'(y)$, so testing in $y$ against a smooth function of integral one shows $g'$ is constant. This contradicts orthogonality and unit norm.
+
+For the general assertion subtract the linear projection from $h(S)$, which leaves the left side unchanged. Then
+$P h(S)=G=\sum_{j=1}^k g(X_j)$ where $g(X_j)=\E[h(S)\mid X_j]$. By symmetry $g\perp1,x$. Condition on the sums of disjoint pairs and the possible leftover coordinate. This determines $S$ and leaves the pairs conditionally independent. Thus
+\[
+ \|h(S)-G\|_2^2\ge\lfloor k/2\rfloor c_2\|g\|_2^2\ge (c_2/3)\|G\|_2^2 .
+\]
+Pythagoras proves the lemma.
+\end{proof}
+
+\subsection{An even function detects some signs}
+
+\begin{lemma}\label{l:even}
+Under the hypotheses of Lemma~\ref{l:add}, let $Q$ average over independent sign changes of all coordinates. For every centered square-integrable even $h$,
+\[
+ \|(I-Q)h(S)\|_2^2\ge c_3\|h(S)\|_2^2
+\]
+with a numerical $c_3>0$.
+\end{lemma}
+
+\begin{proof}
+Consider first two independent variables $X,Y$ with common density $p$ normalized as in \eqref{e:env}. Set $S=X+Y$, $D=X-Y$. We prove
+\begin{equation}\label{e:poin}
+ \Var h(S)\le C \E (h(S)-h(D))^2
+\end{equation}
+for every square-integrable $h$. The pair $(S,D)$ is exchangeable. Write $K(s,\dd u)$ for the conditional law of $D$ given $S=s$, and $\mu$ for their common marginal. The conditional density in $u$ is proportional to $p((s+u)/2)p((s-u)/2)$, hence symmetric decreasing in $|u|$. At $|u|>0$ the density is at most $1/(2|u|)$. Beyond $|u|=|s|+2$ it decreases at least exponentially with numerical rate $\log 2$ by the slope bound after \eqref{e:env}.
+
+For $W(s)=e^{a_0|s|}$ with $a_0=(\log 2)/2$ this implies
+\[
+ KW(s)\le C W(s)/(1+|s|).
+\]
+Indeed for $|s|\ge2$ use $W(s)^{1/2}$ on $|u|\le |s|/2$, the density bound $1/|s|$ up to $|s|+2$, and the exponential decrease thereafter. Bounded $s$ follows from the tail bound alone. Choose a numerical $L$ with $KW/W\le1/2$ outside $[-L,L]$. By exchangeability and the inequality
+$2v(s)v(u)\le v(s)^2W(u)/W(s)+v(u)^2W(s)/W(u)$,
+\[
+ \int v^2(1-KW/W)\dd\mu\le \tfrac12\E(v(S)-v(D))^2 .
+\]
+Thus the full second moment is controlled by the difference energy and the second moment on $[-L,L]$.
+
+Let $A=[-a,a]$ with $a$ as in \eqref{e:env}. For $|s|\le L$ the conditional probability $K(s,A)$ is bounded below by a numerical constant. Indeed a fixed bounded interval centered at zero has conditional mass at least $1/2$ by the tail bound, and the density decreases away from zero. On $A\times A$ the joint density is at least $1/8$, while $\mu$ has density at most one. Take $v=h-\bar h_A$ with $\bar h_A$ the Lebesgue average on $A$. Integrating the squared difference on $A\times A$ gives
+$\int_A v^2\dd\mu\le C\E(v(S)-v(D))^2$.
+On $|S|\le L,\ D\in A$ use $v(S)^2\le2(v(S)-v(D))^2+2v(D)^2$ and the lower bound on $K(s,A)$. This controls the second moment on $[-L,L]$ and proves \eqref{e:poin}.
+
+For $k=2$ and even $h$, $Qh(S)=(h(S)+h(D))/2$, as required. For arbitrary $k$, split the variables into two groups of size $\lfloor k/2\rfloor$ and a possible leftover. The two group sums are independent copies with symmetric log-concave density. Condition on the leftover $z$ (zero if absent) and consider $H(s)=h(z+s)$. Averaging over the two group signs annihilates its odd part, and the two-variable result controls the centered even part. Independent coordinate sign averaging projects onto a smaller subspace. We obtain
+\[
+ \|(I-Q)h(S)\|_2^2\ge c\,\E\Var(h(S)\mid z).
+\]
+When a coordinate is left over, its centered conditional expectation has squared norm at most $\|h(S)\|_2^2/k$ by symmetry and orthogonality of the one-coordinate projections. This proves the assertion.
+\end{proof}
+
+\section{A gain in three generations}
+
+For the last ingredient, consider a signed minimum $V=M_b(X_1,\ldots,X_b)$ of independent copies with symmetric log-concave density. Write $L_j$ for the projection onto the span of $X_j$ in its own coordinate, with all other coordinates left unchanged.
+
+\begin{lemma}\label{l:min}
+For $b\ge2$ and every square-integrable odd $g$,
+\[
+ \|(I-L_1L_2)g(V)\|_2^2\ge c_4\|g(V)\|_2^2
+\]
+with a numerical $c_4>0$.
+\end{lemma}
+
+\begin{proof}
+Freeze all variables after the first two and write $R_j=|X_j|$. After multiplication by the first two signs the observable is a function of $m=\min(R_1,R_2)$ alone and the projection is onto $R_1R_2$. It suffices to check
+\[
+ \E\Var(R_1R_2\mid m)\ge c_4 \E R_1^2R_2^2 ,
+\]
+since conditional expectation projects the product onto functions of $m$. Normalize as in \eqref{e:env}. The moment $\E R_1^2R_2^2$ is bounded above by a numerical constant. On $a/8\le m\le a/4$, an event of probability bounded below, the larger magnitude has the law of $R_1$ conditioned to exceed $m$. Both $[a/3,a/2]$ and $[3a/4,a]$ receive probability bounded below. This gives the claimed lower bound on the conditional variance after multiplication by $m^2$.
+\end{proof}
+
+Fix $t$ for now and suppress it. Denote the odd and centered even operator norms of $U_i$ by $r_i$ and $s_i$, and write $a_i=r_{i-1}^{b_i}$ for $i\ge1$. Every product of independent pairs has the tensor product operator, first on simple tensors and then by density. In each coordinate use the orthogonal decomposition into constants, odd functions and centered even functions. These subspaces are invariant under the pair operator. Odd functions of $V_i$ are odd in every input of the minimum, while centered even functions depend only on the magnitudes and have at least one centered factor. Their operator norms are at most $a_i$ and $s_{i-1}$ respectively.
+
+At the parallel sum for $U_i$, every odd observable has at least one odd factor. For a centered even observable, the part outside the range of $Q$ has at least two odd factors. Lemma~\ref{l:even} therefore gives
+\begin{equation}\label{e:basic}
+ r_i\le a_i,\qquad s_i\le1-c_3(1-a_i^2).
+\end{equation}
+For an odd observable, all components outside the range of $P$ have at least one further nonconstant factor beside an odd one. Their operator norms are at most $a_i m_i$, where $m_i=\max(a_i,s_{i-1})$. Let $T_i$ denote the operator on odd functions of $U_i$, and let $L$ project there onto the span of $U_i$. Lemma~\ref{l:add} gives the quadratic form inequality
+\begin{equation}\label{e:operator}
+ 0\le T_i\le a_i\big[I-c_1(1-m_i)(I-L)\big].
+\end{equation}
+Indeed pairing $h(U_i)$ against its noisy copy costs at least $a_i(1-m_i)\|(I-P)h(U_i)\|_2^2$ below the bound $a_i\|h(U_i)\|_2^2$.
+
+Apply \eqref{e:operator} to the first two odd factors in a function of $V_{i+1}$, using $a_i I$ on all others. Tensoring preserves order for positive semidefinite operators. The product of the two bracketed factors is at most $I-c_1(1-m_i)(I-L_1L_2)$, by the commuting projections. Lemma~\ref{l:min}, followed by the parallel sum, proves
+\[
+ r_{i+1}\le a_i^{b_{i+1}}\big[1-c_1c_4(1-m_i)\big].
+\]
+Since $a_i\le a_{i-1}$ for $i\ge2$, \eqref{e:basic} implies $1-m_i\ge c_3(1-a_{i-1})$, taking $c_3\le1$. In particular for all $j\ge0$,
+\begin{equation}\label{e:triple}
+ r_{j+3}\le r_j^{B}\big[1-c_5(1-r_j^{b_{j+1}})\big],
+ \qquad B=b_{j+1}b_{j+2}b_{j+3}.
+\end{equation}
+This already gives a uniform power improvement when all $b_i$ have a common fixed upper bound.
+
+\section{Long branches and the time scale}
+
+Every fixed normalized odd observable has correlation $\E e^{-tN}$ where $N$ is sampled from its squared Gaussian Hermite coefficients, grouped by total degree. Symmetry gives $N\ge1$. It follows that $r_j(0)=1$, $r_j(t)\le e^{-t}$ and $\log r_j$ is convex as a supremum of convex functions. It is continuous in the interior and right-continuous at zero by comparison to a single observable. Moreover $r_j(t+u)\le e^{-u}r_j(t)$ for $u\ge0$. There is a unique $\tau_j\in(0,1]$ with $r_j(\tau_j)=e^{-1}$, and convexity gives
+\begin{equation}\label{e:tau}
+ r_j(t)\le e^{-t/\tau_j},\quad 0\le t\le\tau_j.
+\end{equation}
+For the starting edge $\tau_0=1$.
+
+The next estimate uses the two-minimum argument of \cite{series}. The point here is to start the rotation at the time scale of the input graph.
+
+\begin{lemma}\label{l:rot}
+For numerical $C,c>0$ and $0<t\le\tau_j$,
+\begin{equation}\label{e:rot}
+ r_{j+1}(t)\le C\exp\{-c b_{j+1}\sqrt{t/\tau_j}\}.
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+Put $U=U_j$, $\varepsilon=\sgn U$, $B(u)=\PP(|U|>u)$ and $X=-\log B(|U|)$. Thus $X$ is standard exponential, independent of the fair sign. Use primes for the noisy copy. For $a\ge0$, $H_a=\varepsilon\one_{\{X>a\}}$ has squared norm $e^{-a}$. At time $\tau_j$ its squared difference from its noisy copy has expectation at least $2(1-e^{-1})e^{-a}$. Since it takes only three values, its probability of changing is at least a quarter of this bound.
+
+Write $\theta(t)=\arccos(e^{-t})$ and use $J\cos u+Z\sin u$ for $0\le u\le\theta(\tau_j)$. Split the interval into $\lceil\theta(\tau_j)/\theta(t)\rceil$ equal steps. By stationarity, the union bound and the fact that each change contributes at least one to the squared difference, the expected squared difference in a step is at least $c e^{-a}\sqrt{t/\tau_j}$. Here $\theta(t)$ is comparable to $\sqrt t$ on $[0,1]$. By the Hermite expansion the squared difference is nondecreasing in angle up to $\pi/2$, so the same bound holds at time $t$. For $\lambda=c'\sqrt{t/\tau_j}$ with suitable $c'>0$, positivity and Cauchy--Schwarz now give
+\begin{equation}\label{e:kappa}
+ |\kappa(a,z)|:=|\E H_a H'_z|
+ \le \min(e^{-\max(a,z)},e^{-(a+z)/2-\lambda}).
+\end{equation}
+The first estimate follows from the marginals.
+
+Write $b=b_{j+1}$. Every normalized odd observable of the chain is $\prod_{\ell=1}^b\varepsilon_\ell$ times $h(\min_\ell X_\ell)$ with
+$\int_0^\infty b e^{-ba}h(a)^2\dd a=1$.
+For $b\ge3$ decompose the correlation by the two minimizing indices. When they coincide, fixing their values gives a factor $\kappa(X,X')^{b-1}$ from the remaining inputs. By \eqref{e:kappa} and Cauchy--Schwarz, the total absolute contribution is at most
+\[
+ b e^{-(b-1)\lambda}\E |h(X)h(X')|e^{-(b-1)(X+X')/2}
+ \le e^{-(b-1)\lambda}.
+\]
+For distinct indices, the two fixed values are independent exponentials and the constraints on their partners cost at most one in absolute value. The contribution is bounded by
+\[
+ b(b-1)\int_0^\infty\!\int_0^\infty
+ |h(a)h(z)|e^{-a-z}|\kappa(a,z)|^{b-2}\dd a\dd z.
+\]
+Using the geometric mean in \eqref{e:kappa} and writing $F(a)=\sqrt b\,e^{-ba/2}|h(a)|$, this is at most
+\[
+ (b-1)e^{-(b-2)\lambda/2}
+ \int_0^\infty\!\int_0^\infty
+ F(a)F(z)e^{-(b-2)|a-z|/4}\dd a\dd z
+ \le \frac{8(b-1)}{b-2}e^{-(b-2)\lambda/2}.
+\]
+The last estimate uses $2F(a)F(z)\le F(a)^2+F(z)^2$. These calculations can first be made with bounded observables and then extended in $L^2$. Enlarging the prefactor treats $b=2$ by contraction. The odd norm cannot increase at the parallel sum, proving \eqref{e:rot}.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{t:main}]
+Set $\Lambda_j=1/\tau_j$. Equations~\eqref{e:basic} and \eqref{e:tau} give $\Lambda_{j+1}\ge b_{j+1}\Lambda_j$. In addition, choose a numerical $A\ge1$ so that $Ce^{-cA}\le e^{-1}$ in Lemma~\ref{l:rot}. Taking $t=\tau_j(A/b_{j+1})^2$ when $b_{j+1}\ge A$ and using the basic inequality otherwise yields
+\begin{equation}\label{e:long}
+ \Lambda_{j+1}\ge\Lambda_j\max(b_{j+1},b_{j+1}^2/A^2).
+\end{equation}
+
+In \eqref{e:triple}, take $t=\tau_j/((1+\eta)B)$ for $0<\eta\le1$. By \eqref{e:tau},
+\[
+ \log r_{j+3}(t)
+ \le-\frac1{1+\eta}-\frac{c_6}{b_{j+2}b_{j+3}},
+\]
+using $1-e^{-u}\ge u/2$ for $u\in[0,1]$. Thus for $B\le B_0$ we have $\Lambda_{j+3}\ge(1+\eta)B\Lambda_j$ with $\eta=\min(1,c_6/B_0)$. Take $B_0\ge\max(8,A^{12})$. For $B>B_0$, three applications of \eqref{e:long} give $\Lambda_{j+3}\ge B^2\Lambda_j/A^6\ge B^{3/2}\Lambda_j$. Choose
+\[
+ \alpha=1+\min\{1/2,\log(1+\eta)/\log B_0\}.
+\]
+Every triple gains a factor at least $B^\alpha$. At most two leftover levels and \eqref{e:long} therefore give
+\begin{equation}\label{e:scale}
+ \Lambda_j\ge c_7 d_j^\alpha,\qquad 0<c_7\le1 .
+\end{equation}
+
+For $t\le\tau_n$, \eqref{e:tau} now suffices. For $t\ge1$, iterating \eqref{e:basic} from $r_0(t)=e^{-t}$ gives $e^{-td_n}$ as an upper bound. In the remaining interval $\tau_n<t<1$, take $i$ with $\tau_i\le t<\tau_{i-1}$. By monotonicity and Lemma~\ref{l:rot},
+\[
+ r_i(t)\le\min(e^{-1},C e^{-c b_i\sqrt{t\Lambda_{i-1}}})
+ \le\exp\{-c_8 b_i\sqrt{t\Lambda_{i-1}}\}.
+\]
+Since $0<t\Lambda_{i-1}\le1$ and $\alpha\le2$, the square root is at least $(t\Lambda_{i-1})^{1/\alpha}\ge c_7^{1/\alpha}d_{i-1}t^{1/\alpha}$. Iterating \eqref{e:basic} through the remaining levels yields the exponent $c_9 d_n t^{1/\alpha}$. This proves \eqref{e:main}.
+\end{proof}
+
+\section{Networks of diamonds}
+
+Replace every edge $e$ of a finite connected loopless base multigraph by an independent diamond of the kind above with terminal distance $d_e$, allowing different parameters and depth zero. Identify only the prescribed endpoints. Pick distinct base vertices $x,y$ and put $f=\sigma_x\sigma_y$ at the ground state. Let $N_e$ count the total Hermite degree in module $e$ under the squared normalized Hermite coefficients of $f$ in the full input.
+
+\begin{corollary}\label{c:path}
+For arbitrary times $t_e\ge0$,
+\[
+ \E e^{-\sum_e t_e N_e}
+ \le\exp\left\{-c\min_{\pi:x\to y}
+     \sum_{e\in\pi}\min(t_e d_e^\alpha,d_e t_e^{1/\alpha})\right\}.
+\]
+For weights $w_e\ge0$ with $D=\min_{\pi:x\to y}\sum_{e\in\pi} w_e d_e^\alpha>0$,
+\[
+ \E\frac1{\sum_e w_e N_e}\le C/D.
+\]
+\end{corollary}
+\begin{proof}
+Maximization inside each module makes $f$ a function of the independent effective couplings. Decompose it by the set of coordinates where the component is odd. A base spin gauge flipping a set of vertices containing $x$ and excluding $y$ negates $f$ and changes the signs of exactly the crossing couplings. Hence every nonzero component has an odd set meeting every such cut. This set contains an $x$ to $y$ path, since otherwise the component of $x$ in it gives a missed cut. The pair operators preserve parity and tensorize. Apply Theorem~\ref{t:main} to the odd factors and contract the others, then sum the squared norms. The Hermite expansion identifies the resulting correlation with the left side.
+
+For $t_e=t w_e$ the function $z\mapsto\min(z,z^{1/\alpha})$ is increasing, concave and zero at zero, hence subadditive. The path sum is at least $\min(tD,(tD)^{1/\alpha})$. Integrate the first estimate over $t\in[0,\infty)$ and apply Tonelli's theorem.
+\end{proof}
+
+In particular, with all $w_e=1$, the mean reciprocal degree is bounded by $C/d_n^\alpha$ on one diamond. On an unsubstituted graph every $d_e=1$, and the corollary recovers only the reciprocal-distance estimate. The argument uses exact series and parallel reductions and gives no power improvement on an ordinary square lattice.
+
+\section{Arbitrary probe sites}
+
+Theorem~\ref{t:main} and Corollary~\ref{c:path} also allow a single branch at the final generation. Indeed the last parallel sum uses only contraction on odd functions. The uses of Lemmas~\ref{l:add} and \ref{l:even} to bound $r_n$ in \eqref{e:triple} involve exclusively earlier generations.
+
+\begin{corollary}\label{c:probes}
+For arbitrary distinct vertices $x,y$ in $G_n$ at graph distance $d$, write $f_{xy}=\sigma_x\sigma_y$ and $C_{xy}(t)=\E[f_{xy}(J)f_{xy}(J(t))]$. With numerical constants and the same exponent as before,
+\[
+ C_{xy}(t)\le\exp\{-c\min(td^\alpha,d t^{1/\alpha})\},\qquad
+ \E(1/N_{xy})\le C d^{-\alpha}
+\]
+where $N_{xy}$ is the total Hermite degree sampled from $f_{xy}$. For the average correlation over uniform ordered distinct sites of $G_n$, the deficit $p=1-e^{-t}$ needed to reach any fixed level $q\in(0,1)$ is at most $C_q d_n^{-\alpha}$.
+\end{corollary}
+
+\begin{proof}
+Every vertex of a diamond lies on a shortest path between its terminals by construction. Therefore its diameter is the terminal distance. Indeed for any pair of vertices the lengths of the two routes via the two terminals sum to twice that distance.
+
+Suppose $d\ge8$ and choose the largest $j$ with $d_j\le d/8$. Thus $j<n$. Write $m=\lfloor d/(8d_j)\rfloor\ge1$. In every copy of $G_{j+1}$ split each of the chains of $b_{j+1}>m$ copies of $G_j$ into groups of $m$ consecutive copies, absorbing any remainder into the final group. This decomposes the full graph into modules meeting only at prescribed terminals. Each is a series chain of $h$ diamonds, $m\le h<2m$, hence has terminal distance and diameter
+\[
+ D=h d_j \in [d/16,d/4].
+\]
+When $h=1$ it is just $G_j$. Otherwise we use the observation at the start of this section.
+
+Retain every bond of a module as an individual edge if $x$ or $y$ lies in its interior. There are at most two such modules. Regard each other module as a substituted base edge. This makes both probes base vertices in Corollary~\ref{c:path}. Give the individual edges weight zero and the substituted edges weight one. Every path from $x$ to $y$ has total substituted length at least $d/2$. To see this, contract the modules kept as individual edges to points. A simple path in the quotient lifts to a walk from $x$ to $y$ by paying at most $d/4$ inside each contracted module and length $D$ in each traversed substituted edge. The claimed bound follows by erasing loops in the quotient.
+
+Consequently the minimum weighted sum of $D^\alpha$ along paths is at least $(d/2)(d/16)^{\alpha-1}$. Apply Corollary~\ref{c:path} with time $t$ on substituted edges and zero elsewhere, using the subadditivity in its proof. Restoring the omitted noise can only decrease correlation, by the multivariate Hermite expansion. For $d<8$ use the ordinary bound $e^{-t}$ from mean zero and adjust constants. Integration in $t$ proves the reciprocal-degree estimate.
+
+Finally, label each vertex by its distance from the first terminal. Every edge joins successive levels, and exactly $K=\prod_{i=1}^n k_i$ edges cross each gap between successive levels, by induction. Thus each level contains at most $K$ vertices. When $n\ge1$, every level strictly between two successive multiples of $b_1$ contains exactly $K$ vertices, since these are interiors of the lowest-level chains. Hence $|V(G_n)|\ge K d_n/2$. For uniform ordered distinct probes,
+\[
+ \PP(d<\delta d_n)\le C\delta
+\]
+for every $\delta>0$. The event is empty if $\delta d_n\le1$, and otherwise the second site lies in at most $2\delta d_n+1$ levels around the first. The case $n=0$ is immediate. Choose $\delta$ so this probability is at most $q/2$ and apply the pair bound at $t=C_q d_n^{-\alpha}$ large enough to make the correlation at most $q/2$ on the remaining pairs.
+\end{proof}
+
+\begin{thebibliography}{9}
+\bibitem{series} EA project. \emph{An operator bound for series reduction in Gaussian spin glasses}. Internal research note, December 2026, \texttt{EA\_minimum\_operator\_v1.tex}.
+\end{thebibliography}
+\end{document}

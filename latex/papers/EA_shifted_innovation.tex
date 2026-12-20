@@ -1,0 +1,210 @@
+\documentclass[11pt]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,microtype}
+\usepackage[a4paper,margin=1.08in]{geometry}
+\usepackage[colorlinks=true,allcolors=blue]{hyperref}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{proposition}[theorem]{Proposition}
+\newcommand{\E}{\mathbb E}
+\newcommand{\PP}{\mathbb P}
+\newcommand{\Var}{\operatorname{Var}}
+\newcommand{\R}{\mathbb R}
+\newcommand{\cL}{\mathcal L}
+\newcommand{\one}{\mathbf 1}
+\newcommand{\dd}{\,\mathrm d}
+\numberwithin{equation}{section}
+\setlength{\emergencystretch}{1em}
+\title{An unknown shift of the perturbation at the site-overlap threshold}
+\author{}
+\date{}
+\begin{document}
+\maketitle
+\vspace{-2em}
+\begin{abstract}
+On a graph of bounded degree take a single Gaussian innovation, randomly relabel its edges and multiply by independent vertex signs. If every assignment probability is at most $1/b$, the squared conditional prediction gain for any unit-variance function of the perturbed disorder is at most $C(p+1/b)$, where $1-p$ is the disorder correlation. The randomization can use just one common shift with $b$ possible values. The argument applies at every interior site-overlap level in free squares, uniformly over the placement and ambient size. It also applies to the entire overlap distribution in expected Wasserstein distance at the original scale. An explicit family of signs needs only logarithmically many fresh random bits per trial. A weighted Cauchy--Schwarz estimate exploits the many original Hermite units that are typically left behind when an innovation degree survives a gauge average.
+\end{abstract}
+
+\section{One relabeling and independent vertex signs}
+
+Let $G=(V,E)$ be a finite simple graph of maximum degree at most $\Delta$, with at least one edge. Let $J,Y$ be independent vectors of independent standard Gaussians indexed by $E$. Independently, take a random permutation $\pi$ of $E$ and independent uniform signs $\epsilon_x$ at the vertices, independent of $\pi$. Write
+\[
+ a=\max_{e,g\in E}\PP\{\pi(e)=g\},\qquad
+ Z_e=\epsilon_x\epsilon_y Y_{\pi(e)}\quad(e=xy),\qquad
+ K=\sqrt{1-\beta}\,J+\sqrt\beta\,Z .
+\]
+The marginal law of $Z$ is standard Gaussian and independent of $J$. The graph controls the sign action. The permutation need not be a graph automorphism.
+
+\begin{theorem}\label{t:operator}
+Suppose $0<\beta\le1/2$. For every real square-integrable function $f$ of the second array,
+\begin{equation}\label{e:main}
+ \E\big|\E(f(K)\mid J,Y)-\E(f(K)\mid J)\big|^2
+ \le C_\Delta(\beta+a)\Var(f(K)).
+\end{equation}
+The same estimate holds with $\E f(K)^2$ on the right. The constant is independent of the number of edges, the function and the permutation law.
+\end{theorem}
+
+The left side is the reduction in optimal mean square error on learning $Y$ in addition to $J$. Equivalently, start from the actual innovation $Z$. Multiply it by a fresh independent vertex gauge, then put the resulting value of edge $e$ at position $\pi(e)$ and reveal this entire array. The observer knows the permutation law, but neither its outcome nor the gauge. This gives exactly the joint distribution above since a signed permutation preserves the product Gaussian measure. Revealing the outcome of $\pi$ as well would restore the original observation of magnitudes and cycle signs. The theorem does not cover that stronger observation.
+
+\paragraph{A common shift in the square.}
+In $[L]^2$ index vertical bonds by their column $1,\ldots,L$ within each row of lower endpoints. Index horizontal bonds within a row by their left endpoint $1,\ldots,L-1$. Add the same random integer $U$ modulo the respective row lengths, with $U$ uniform on $\{0,\ldots,b-1\}$ for $1\le b\le L-1$. This gives $a=1/b$. Most plaquettes have all four labels translated together if $b=o(L)$. Regardless of wrapping, all the magnitudes and every sign in the relabeled, gauge-randomized array can be given to the observer. For growing $L$, $b$ can tend to infinity arbitrarily slowly.
+
+\paragraph{Two limitations.}
+The function in \eqref{e:main} is fixed before $J$ is seen. An arbitrary $J$-dependent function of $K$ could extract the innovation itself. Also, when the relabeling is absent the bound need not tend to zero. The separate estimate for spin products in \cite{orbit} treats that case in a smaller range by using the actual geometry of maximizing cuts.
+
+\section{Proof of the prediction bound}
+
+Let $\mathcal H_j$ be the orthonormal Hermite polynomial with positive leading coefficient for standard Gaussian measure, and write $\mathcal H_\alpha$ for its tensor product over the edges. We can assume $f$ is a centered polynomial by density and contraction. Write $f=\sum_\alpha c_\alpha\mathcal H_\alpha$. Before the sign and permutation averages the expansion in $(J,Z)$ has coefficients
+\begin{equation}\label{e:split}
+ d_{\lambda,m}=c_{\lambda+m}
+ \left(\prod_{e\in E}\binom{\lambda_e+m_e}{m_e}^{1/2}\right)
+ (1-\beta)^{|\lambda|/2}\beta^{|m|/2}.
+\end{equation}
+Here the two scalar powers occur once outside the product, and $|\cdot|$ is total degree. The formula follows by the Hermite generating function. Thus squared coefficients correspond to drawing $\alpha$ with weight $c_\alpha^2$ and retaining its units independently with probability $\beta$, producing $m$ and leaving $\lambda=\alpha-m$.
+
+Let $\mathcal A$ be the set of nonzero $m$ with even incidence at every vertex, counting multiplicity. The vertex signs keep precisely even incidence. The zero index in $Z$ cancels when subtracting the conditional expectation given $J$. For a multi-index $n$ on the observed array put $m_e=n_{\pi(e)}$. Hence the left side of \eqref{e:main} equals
+\[
+ \sum_{\lambda}\sum_{n\ne0}
+   \left|\E_\pi\big[\one_{\{m\in\mathcal A\}}d_{\lambda,m}\big]\right|^2 .
+\]
+For each $n\ne0$ choose one edge $e(n)$ in its support. Its preimage $g=\pi^{-1}(e(n))$ satisfies $m_g>0$. Introduce
+\[
+ B_\lambda=\sum_g\min(1,\beta\lambda_g),\qquad
+ w_\lambda(g)=\min(1,\beta(\lambda_g+1)).
+\]
+The law of $g$ at any edge is at most $a$. In particular
+$\E_\pi w_\lambda(g)\le\beta+aB_\lambda$. Weighted Cauchy--Schwarz gives
+\[
+ \left|\E_\pi\big[\one_{\{m\in\mathcal A\}}d_{\lambda,m}\big]\right|^2
+ \le (\beta+aB_\lambda)
+ \E_\pi\left[\one_{\{m\in\mathcal A\}}|d_{\lambda,m}|^2
+       \sum_{g:m_g>0}\frac1{w_\lambda(g)}\right].
+\]
+Indeed one may replace the reciprocal for the selected preimage by the sum after applying the inequality. For each fixed permutation, summing over $n$ now amounts to summing over $m$. Since $B_\lambda\le B_{\lambda+m}$, \eqref{e:split} reduces the proof to the following estimate.
+
+\begin{lemma}\label{l:bin}
+For a deterministic multi-index $\alpha$, draw independent $M_g\sim\mathrm{Bin}(\alpha_g,\beta)$ and put $\lambda=\alpha-M$. For constants $C,c>0$ depending only on $\Delta$,
+\[
+ \E\left[\one_{\{M\in\mathcal A\}}\sum_{g:M_g>0} w_\lambda(g)^{-1}\right]
+ \le C B_\alpha e^{-c B_\alpha}.
+\]
+\end{lemma}
+\begin{proof}
+At a vertex $v$ write $B_v=\sum_{g\ni v}\min(1,\beta\alpha_g)$. The probability of even incidence at $v$ is
+\[
+ \tfrac12(1+(1-2\beta)^{\sum_{g\ni v}\alpha_g})\le e^{-c B_v}.
+\]
+Indeed $B_v\le\Delta\min(1,\beta\sum_{g\ni v}\alpha_g)$. Color the vertices greedily with at most $\Delta+1$ colors and select a class with $\sum_v B_v\ge 2B_\alpha/(\Delta+1)$ on that class. Its incidence tests are independent since the vertices are pairwise nonadjacent. Assign each edge $g$ to one of its endpoints $v$. Retain tests on this class outside $v$ and its neighbors. The loss in the sum is at most $\Delta(\Delta+1)$. These retained tests depend on no edge at $v$, and together give a factor at most $C e^{-c B_\alpha}$.
+
+It remains to control the expected cost at $v$. For $M\sim\mathrm{Bin}(n,\beta)$ let $w=\min(1,\beta(n-M+1))$. We claim
+\begin{equation}\label{e:bin}
+ \E\frac{\one_{\{M\ge1\}}}{w}\le C,\qquad
+ \E\frac{\one_{\{M\ge2\}}}{w}\le C\min(1,n\beta).
+\end{equation}
+In fact $1/w\le1+1/(\beta(n-M+1))$, and the binomial mass formula gives
+\[
+ \E\frac{M}{n-M+1}\le\frac{\beta}{1-\beta},\qquad
+ \E\frac{M(M-1)}{n-M+1}\le\frac{n\beta^2}{1-\beta}.
+\]
+Use $m\binom nm/(n-m+1)=\binom n{m-1}$ and shift the summation index. The first estimate proves the uniform bound in \eqref{e:bin}, and the second gives the improvement for $n\beta<1$.
+
+If $M_g\ge2$ we can use the second bound of \eqref{e:bin}. If $M_g=1$, even incidence at $v$ requires a retained unit on a different incident edge. Independence and the first bound of \eqref{e:bin} give a cost at most $C\sum_{f\ni v,\,f\ne g}\min(1,\beta\alpha_f)$. Summing the two bounds over the at most $\Delta$ choices of $g$ at $v$, and then over $v$, using $\sum_v B_v=2B_\alpha$ over all vertices, gives the claim.
+\end{proof}
+
+For fixed $\alpha$, after applying the lemma the cost is at most
+\[
+ C(\beta+aB_\alpha)B_\alpha e^{-cB_\alpha}\le C'(\beta+a).
+\]
+Sum against $c_\alpha^2$ to finish the proof of Theorem~\ref{t:operator}.
+
+\subsection{Sharpness for general observables}
+
+Both contributions in \eqref{e:main} are necessary in the class of all functions. Write $N=|E|$ and $k=\lfloor1/\beta\rfloor\ge2$. Take an edge $e$ whose image is uniform on $b$ destinations. For $f(K)=\mathcal H_k(K_e)$ retain the terms with exactly two units on the innovation. They survive every vertex sign average and give a squared norm
+\[
+ \binom k2\beta^2(1-\beta)^{k-2}\sum_g\PP\{\pi(e)=g\}^2
+ \ge c/b .
+\]
+For the other bound let $N\ge 2k$ and take the centered unit vector
+\[
+ f(K)=\binom Nk^{-1/2}\sum_{|A|=k}\prod_{e\in A}\mathcal H_2(K_e).
+\]
+Project the conditional-mean difference onto the orthonormal functions
+\[
+ \left(\prod_{e\in T}\mathcal H_2(J_e)\right)
+ N^{-1/2}\sum_g\mathcal H_2(Y_g),\qquad |T|=k-1 .
+\]
+Each coefficient is $(N-k+1)\beta(1-\beta)^{k-1}/\sqrt{N\binom Nk}$. Indeed one edge in $A$ supplies both retained units and all other factors remain in the first array. Summing the squares gives
+\[
+ k\frac{N-k+1}{N}\beta^2(1-\beta)^{2k-2}\ge c\beta
+\]
+for every permutation law. These examples concern the general operator norm. They do not claim lower bounds for spin probes.
+
+
+\subsection{How much randomness is needed?}\label{s:bits}
+
+The shift alone would be insufficient. Without vertex signs the direction $T(K)=N^{-1/2}\sum_e K_e$ is determined by $J,Y$. For $f=\mathcal H_m(T(K))$ the gain is $1-(1-\beta)^m$, bounded away from zero at $m=\lceil1/\beta\rceil$. On the other hand, full independence of all vertex signs is unnecessary.
+
+\begin{proposition}\label{p:bits}
+Take any law of signs independent of the other variables such that
+\[
+ \max_{\varnothing\ne A\subseteq V}\left|\E\prod_{x\in A}\epsilon_x\right|\le\delta .
+\]
+Then \eqref{e:main} holds with $C_\Delta(\beta+a+\delta^2)$ in place of $C_\Delta(\beta+a)$. One such law can be realized with $2\lceil\log_2(|V|/\delta)\rceil$ independent fair bits for $0<\delta<1$.
+\end{proposition}
+\begin{proof}
+Before averaging the signs, $K$ still has the required marginal law jointly with $J$, because any fixed signed permutation preserves the Gaussian law. The Hermite terms with even incidence give exactly the same contribution as before. Every remaining term has its coefficient multiplied by the mean sign character of its nonempty odd incidence set. For any fixed permutation the squared norm of this remainder is at most $\delta^2\Var(f(K))$ by Parseval. Averaging permutations contracts the norm. Use $(s+t)^2\le2s^2+2t^2$ for the sum.
+
+For the explicit construction number the vertices $0,\ldots,n-1$ and put $m=\lceil\log_2(n/\delta)\rceil$. In the field of $2^m$ elements take independent uniform elements $U_1,U_2$ and a nonzero linear functional $\ell$ to the two-element field. Use
+\[
+ \epsilon_i=(-1)^{\ell(U_1 U_2^i)},\qquad U_2^0=1 .
+\]
+Averaging over $U_1$ gives zero for a nonempty character $A$ except at roots of $\sum_{i\in A}U_2^i$. This nonzero polynomial has at most $n-1$ roots. The mean is therefore at most $(n-1)2^{-m}\le\delta$.
+\end{proof}
+
+This controls the simulation procedure in which signs and a permutation are sampled conditional on fixed $J,Y$. The signs are independent of $\pi$. With $b$ the largest power of two at most $r-1$ and $\delta=r^{-1/2}$ in the free square, the total number of fair bits needed for one trial is at most
+\[
+ 2\lceil \log_2(L^2\sqrt r)\rceil+\lfloor\log_2(r-1)\rfloor
+\]
+plus the global spin sign if required. The conditional laws below obey the same orders of error at the interior levels. The initial cost of sampling $J,Y$ and the work of finding the maximizing spins remain.
+
+
+For $L=O(r)$ this bit count is optimal in order for a universal squared bound of order $1/r$ within signed permutations. Indeed, with at most $M$ possible signed permutations independent of $J,Y$, the degree-two contribution in the first sharpness example is at least $c\sum_g\PP\{\pi(e)=g\}^2\ge c/M$. This argument even allows signs correlated with the permutation since their squares are one. Hence one needs at least $\log_2 r-O(1)$ fair bits in a fixed-length scheme. This restriction concerns uniformity over all probes.
+
+\section{Implications at the crossover}
+
+Consider zero-temperature Gaussian Edwards--Anderson ground states on the free square with independent fair global signs. Write $p=1-\sqrt{1-\beta}$, $\sigma=\sigma(J)$ and $\tau=\sigma(K)$. For a square window $W$ of side $r\ge2$, let $Q=r^{-2}\sum_{x\in W}\sigma_x\tau_x$. Use the common shift above. Denote by $\mu$ the law of $Q$ given $(J,\sigma,Y)$, averaging only the shift, vertex signs and second global sign. Write $\mu_0$ for its usual conditional law given $(J,\sigma)$ under fresh Gaussian noise.
+
+\begin{corollary}\label{c:law}
+Put $v=p+1/b$. When $v<1$,
+\[
+ \sup_{m\ge1}\E\left|\int x^m(\mu-\mu_0)(\dd x)\right|^2\le C v,
+ \qquad
+ \E W_1(\mu,\mu_0)\le \frac{C}{1+\log(1/v)} .
+\]
+The bounds hold simultaneously for all deterministic choices of window in the sense of uniform constants. They also hold for a window chosen after the observations inside a deterministic square of which it occupies at least a fixed positive fraction, with that fraction allowed in the constant for the Wasserstein bound and with the moment bound $C c^{-2m}v$ for fraction $c$. In the adaptive comparison the same realized weights must be used in the two laws.
+\end{corollary}
+\begin{proof}
+For $\beta>1/2$, the assertions hold by boundedness since $v\ge1-1/\sqrt2$. Otherwise expand the $m$th power as a uniform average over $m$ sites with replacement. For each tuple the product of first spins has absolute value one. For the second spins average over the independent fair global sign, giving a bounded fixed function of $K$. Apply Theorem~\ref{t:operator} and the triangle inequality in $L^2$. For the adaptive case sum over the deterministic containing square with each weight bounded by $c^{-m}$ times the corresponding uniform weight. This proves the moment estimates even with a supremum over allowed windows in the adaptive case. The reference conditional distribution for such a window is evaluated at its selected weights, without reselecting it.
+
+For the distance bound use the polynomial approximation in the proof of \cite[Theorem 1.2]{orbit}. A $1$-Lipschitz function on $[-1,1]$ vanishing at zero is approximated to $C/j$ by a polynomial of degree $2j$ and coefficient sum at most $C\,9^j$. The expected supremum of the error of integrals is bounded by $C/j+Cj 9^j c^{-2j}\sqrt v$, with $c=1$ for a deterministic window. Choose $j$ proportional to $1+\log(1/v)$ with a sufficiently small constant and round up. Use the dual formula for $W_1$.
+\end{proof}
+
+At a fixed interior level $a_0\in(0,1)$ set
+\[
+ \frac{\E Q^2-r^{-2}}{1-r^{-2}}=a_0,\qquad p=p_{a_0}.
+\]
+Then $p_{a_0}\le C_{a_0}/r$ for every placement. Indeed for distinct sites the spin product transforms under vertex gauge with the character of its two endpoints. Every nonzero Hermite coefficient has at least their lattice distance in total degree, since its odd edges join the endpoints. Its correlation at deficit $p$ is at most $e^{-p\|x-y\|_1}$. The sum over $y$ at each $x$ is at most $C/p^2$, proving the bound by averaging. For growing $r$ the small-$\beta$ condition is automatic, and taking $b=r-1$ gives $O_{a_0}(1/r)$ mean squared error for every conditional moment and $O_{a_0}(1/\log r)$ expected Wasserstein error. Even $b\to\infty$ arbitrarily slowly gives convergence.
+
+\paragraph{A pair of randomized copies.}
+Condition on $J,Y$ and take two independent shifts and gauges, forming $K_1,K_2$ from the same frozen arrays. For any fixed $f$ as in Theorem~\ref{t:operator},
+\[
+ 0\le \E f(K_1)f(K_2)-\E f(K_1^*)f(K_2^*)
+ \le C_\Delta(\beta+a)\Var(f(K)).
+\]
+Here $K_1^*,K_2^*$ use independent fresh Gaussian innovations with the same $J$. The difference equals the left side of \eqref{e:main} by conditioning. Hence at $p=p_{a_0}$ and $b=r-1$ the averaged squared site overlap of the two randomized copies agrees to $O_{a_0}(1/r)$ with the ordinary response including its diagonal at deficit $2p-p^2$. This does not identify the original threshold or the law of $Q$ at that threshold. It controls the price of using a relabeled, gauge-randomized perturbation there.
+
+\begin{thebibliography}{1}
+\bibitem{orbit} \emph{Replacing a Gaussian perturbation by vertex signs in the law of the site overlap}. Companion note, \texttt{EA\_innovation\_orbits.pdf}, 17 December 2026.
+\end{thebibliography}
+\end{document}

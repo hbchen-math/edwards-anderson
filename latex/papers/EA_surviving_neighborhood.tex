@@ -1,0 +1,321 @@
+\documentclass[11pt]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,microtype}
+\usepackage[margin=1.04in]{geometry}
+\usepackage[hidelinks]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{proposition}[theorem]{Proposition}
+\newcommand{\E}{\mathbb E}
+\newcommand{\Prob}{\mathbb P}
+\newcommand{\N}{\mathbb N}
+\newcommand{\R}{\mathbb R}
+\newcommand{\1}{\mathbf 1}
+\newcommand{\dd}{\,\mathrm d}
+\newcommand{\rank}{\operatorname{rank}}
+\newcommand{\cB}{\mathcal B}
+\newcommand{\cS}{\mathcal S}
+\newcommand{\cV}{\mathcal V}
+\title{Local stability near a surviving disagreement in the free planar spin glass}
+\date{17 December 2026}
+\author{Research note}
+\begin{document}
+\maketitle
+\begin{abstract}
+In two Gaussian Edwards--Anderson ground states with bond correlation $1-p$, condition on a given changed edge belonging to no short cut contained in the disagreement. If this conditioning has at least polynomial probability, then with high conditional probability the entire ball of radius $p^{-\rho}$ about the mark meets no minimal disagreement cut of length up to $p^{-\gamma}$, for $\rho<1/4$ and $\gamma<1/3$ below the survival cutoff. We also exclude low-cost local excitations in either disorder. The main point is that the restrictions of the low-cost cuts to each affordable short circuit have bounded binary rank outside a polynomially small exceptional event. This permits deletion of the circuit by moving only a bounded number of common Gaussian coordinates, with bounded inverse multiplicity. A local counting argument supplies surviving marks throughout the square in expectation.
+\end{abstract}
+
+\section{Short cuts near a surviving mark}\label{sec:intro}
+On the nearest-neighbor bonds $E$ of $\{1,\ldots,r\}^2$, with $r\ge2$, let $J,Z$ be independent standard Gaussian arrays. Set $K=(1-p)J+\sqrt{p(2-p)}Z$, $0<p<1/4$. A word has entries $u_{xy}=\sigma_x\sigma_y$ for spins $\sigma_x\in\{-1,1\}$ with free boundary. Write $u,v$ for the words maximizing $J\cdot u,K\cdot v$, respectively. They are almost surely unique. For a cut $C$, the edges leaving a site set, the half-losses from flipping that set are
+\begin{equation*}
+ M_J(C)=\sum_{g\in C}J_g u_g,\qquad M_K(C)=\sum_{g\in C}K_g v_g .
+\end{equation*}
+Both are strictly positive for nonempty cuts almost surely. Put $H_g^J=\min_{C\ni g} M_J(C)$, and define $H_g^K$ similarly. Two bonds are adjacent if they belong to a common plaquette, and $\cB_e(R)$ denotes the bonds at graph distance at most $R$ from $e$. The ball has size at most $C(1+R)^2$.
+
+Write $I=\{g:u_g\ne v_g\}$. A minimal cut is a nonempty cut containing no proper nonempty cut. For an integer $D\ge2$ put
+\begin{equation*}
+ \cS_e=\big\{e\in I,\ \text{every cut } C\text{ with }e\in C\subseteq I
+                  \text{ has }|C|\ge D\big\}.
+\end{equation*}
+Let $\ell=\log(1/p)$. In estimates with $p$ small enough, constants may depend on the fixed exponents denoted by $A,\gamma,\rho$, and are uniform in the box, $D$ and the marked bond.
+
+\begin{theorem}\label{th:main}
+Fix $A>0$, $0<\gamma<1/3$ and $0<\rho<1/4$. Let $1\le m<D$ and $1\le R$ be integers with $m\le p^{-\gamma}$ and $R\le p^{-\rho}$. Suppose $\Prob(\cS_e)\ge p^A$. Then
+\begin{align}
+ &\Prob\big\{\exists\text{ minimal cut }C\subseteq I,\
+    |C|\le m,\ C\cap\cB_e(R)\ne\varnothing\mid\cS_e\big\}
+ \le C_{A,\gamma,\rho}\sqrt p\,\ell\,(R^2+m^{3/2}).\label{eq:cut}\\
+ &\Prob\big\{\exists g\in\cB_e(R+m)\setminus I,\
+       \min(H_g^J,H_g^K)\le t\mid\cS_e\big\}
+ \le C_{A,\gamma,\rho}\big((R+m)^2t\sqrt\ell+p\big)
+ \qquad(t>0).\label{eq:gap}
+\end{align}
+Outside these two exceptional events, every cut of size at most $m$ meeting $\cB_e(R)$ has half-loss greater than $t$ in both systems.
+\end{theorem}
+
+For example, take $m=R=\lfloor p^{-1/5}\rfloor$ and $t=p^{9/20}$. Both exceptional probabilities together are $O_A(p^{1/20}\sqrt\ell)$. At the same radius the separate exclusion of minimal disagreement cuts in \eqref{eq:cut} goes up to any exponent $\gamma<1/3$ below the survival cutoff.
+
+The gap assertion follows from the two estimates by elementary duality. Indeed, membership in the cut space is equivalent to even intersection with each plaquette. One direction follows by summing spin differences modulo two, and the other by integrating the edge indicators modulo two from a fixed site, since plaquettes generate the cycle space. Thus a cut is an even dual subgraph when all bonds on the perimeter lead to the same exterior vertex. It decomposes into edge-disjoint simple cycles, including cycles of two parallel edges. The minimal cuts are exactly such cycles. Splitting the exterior vertex into one tip per perimeter edge gives a simple path between tips or a simple interior cycle. Each minimal cut is connected for plaquette adjacency. For a cut of size at most $m$ meeting the ball, take a minimal piece meeting it. By exclusion of the first event this piece contains an agreeing bond within distance $R+m$. By exclusion of the second event its half-loss exceeds $t$, and all other pieces have nonnegative half-loss.
+
+\begin{theorem}\label{th:local}
+Fix $0<\gamma<1/3$. Take $2\le D\le p^{-\gamma}$ and a square $W$ of side $b\ge40D$ inside the box. For sufficiently small $p$,
+\begin{equation}\label{eq:local}
+ \sum_{e\subset W}\Prob(\cS_e)\ \ge\ c b^2\sqrt{p/D},
+\end{equation}
+where $e\subset W$ means that both endpoints lie in $W$. The constant $c$ is absolute. If a mark and the disorder are sampled with probability proportional to $\1_{\cS_e}$ summed over these bonds, the bounds of Theorem~\ref{th:main} hold under this law with constants depending only on the exponents.
+\end{theorem}
+
+We include a proof of \eqref{eq:local} using the two sides of a tie as in \cite{reentry}. For a larger cutoff one can instead combine Theorem~\ref{th:main} with the global estimate of \cite[Theorem 1]{reentry}. For example at $p=z/r$, $z>0$ fixed, and $D=\lfloor p^{-1/3}\rfloor$, that estimate gives $\sum_e\Prob(\cS_e)\ge c_z r^2p^{2/3}$. Thus the same conclusion for marks weighted by expected incidence holds globally at that cutoff. No bound on the probability of $\cS_e$ for every individual edge is needed for either averaging assertion.
+
+\section{Counting accessible short cuts}\label{sec:count}
+We first give two estimates for the optimizer in a single disorder $K$. We also need the first one on an agreement event for two optimizers. Write
+\begin{equation*}
+ X=(J+K)/2,\qquad Y=(J-K)/2 .
+\end{equation*}
+These are independent arrays with coordinate variances $1-p/2$ and $p/2$, respectively.
+
+\begin{lemma}\label{lem:count}
+Fix a root bond $f$, an integer $k\ge1$, and $s>0,M\ge1$. Let $N$ count minimal cuts $C$ through $f$ of size at most $2k$ with $M_K(C)\le s$ and $|K_g|\le M$ for every $g\in C$. Then
+\begin{equation}\label{eq:count}
+ \E N\le C M s \exp(C k M s).
+\end{equation}
+For the two disorders let $N'$ count such cuts with $C\cap I=\varnothing$, replacing the coordinate cap by $|X_g|\le M$ on $C$. For every event $B$ determined by the pair $(u,v)$,
+\begin{equation}\label{eq:countpair}
+ \E[\1_B N']\le C M s \exp(C k M s)\Prob(B).
+\end{equation}
+In particular, for the second estimate one may take $B=\cS_e$.
+\end{lemma}
+\begin{proof}
+Use $x=K_g$ in the first assertion and $x=X_g$ in the second. Freeze all remaining inputs, including $Y$ in the second. For either prescribed sign $\epsilon$ of $v_g$, and requiring $u_g=\epsilon$ as well in the second case, the admissible values of $\epsilon x$ form a ray, up to null sets. Throughout that ray the corresponding words are fixed, since sector winners do not use the chosen coordinate. In particular $B$ is constant there. Increasing $\epsilon x$ increases the cost of every cut using $g$ by the same increment and leaves all other costs fixed.
+
+We use the following elementary comparison on this ray. If a subset of $[-M,M]$ lies in an interval of length $s$, and a second event holds from every point of that subset onwards along the ray, the Gaussian mass of the subset is at most $C M s$ times the mass of the second event. Indeed from a point of nearly maximal density integrate forward for length $1/M$, over which the density is bounded below by a constant times its value at that point. This is uniform for the two variances above.
+
+Explore any admissible simple cycle or tip-to-tip path from $f$, with a prescribed orientation of $f$. Advance through one end until closure or a tip. In the latter case continue through the other end of $f$ to the second tip, with no choice made at a tip. At an unfinished prefix there are at most three possible next edges. The end of a completed path or cycle is determined by the prefix. Keep a prefix if it extends to a cut with the required cost and agreement restrictions. Impose the coordinate cap only on edges already in the prefix. Also impose $B$ in the second case.
+
+At the root, on each sign ray for $f$, the minimum cost over the eligible geometric completions has slope one in the signed coordinate and is nonnegative. Here eligibility excludes the cost constraint and imposes the cap only on $f$, which is checked separately. The ray comparison gives probability at most $CMs$ times the base probability, which is one or $\Prob(B)$.
+
+At any fixed prefix and any proposed next edge $g$, consider the event that both this child and a different child are kept. Every completion of the different child avoids $g$, since the incidence at the current dual vertex is already two in its simple cycle. On the ray for $g$ the minimum cost over eligible completions of the child using $g$ is again affine of slope one, nonnegative and at most $s$, with $|x|\le M$. The other child remains a feasible completion of the parent as $\epsilon x$ is increased. The cap at the parent does not involve $g$. The ray comparison thus bounds the probability of this branching event by $CMs$ times the probability of the parent. Summing over the two signs and at most three possible next edges changes only the constant.
+
+Carry each completed leaf forward unchanged for any remaining steps. The expected number kept increases by a factor of at most $1+CMs$ per step, since a sole child costs at most the parent. After at most $2k$ steps every leaf has all its edge caps in force. This proves both estimates.
+\end{proof}
+
+For a minimal cut $C$ and $h>0$ let
+\begin{equation*}
+ \cV_K(C,h)=\operatorname{span}_{\mathbb F_2}
+       \{\1_{A\cap C}:A\text{ a cut},\ M_K(A)\le h\}\ \subseteq\mathbb F_2^C .
+\end{equation*}
+Write $\partial_* C$ for the bonds outside $C$ sharing a plaquette with a bond of $C$. In particular $|\partial_* C|\le6|C|$.
+
+\begin{lemma}\label{lem:rank}
+For fixed integer $q\ge1$, the expected number of cuts counted by $N$ in Lemma~\ref{lem:count} which also satisfy
+\begin{equation*}
+ \max_{g\in\partial_* C}|K_g|\le M,\qquad
+ \dim\cV_K(C,h)>q
+\end{equation*}
+is at most
+\begin{equation}\label{eq:rank}
+ C_q(kMh)^q\,\E N .
+\end{equation}
+\end{lemma}
+\begin{proof}
+List the edges of $C$ along its path or cycle. The successive differences modulo two of a trace on this list determine it up to a constant. Each difference is the sum of the two off-path entries at the corresponding plaquette, by parity. Hence if the trace dimension exceeds $q$, the restrictions of the affordable cuts to $\partial_* C$ span a space of dimension at least $q$. This gives $q$ coordinates $G\subseteq\partial_* C$ on which the affordable restrictions have full rank.
+
+Fix the geometric $C$ and such a candidate $G$. Freeze $K$ outside $G$ and prescribe the winning signs $\xi$ on $G$. The winner $v$ with these signs is independent of $K_G$, when the sector is feasible. In the variables $z_g=\xi_g K_g$, the set where this winner prevails is increasing in each coordinate. The conditions that $C$ be counted by $N$ are constant on this set, since $G$ misses $C$.
+
+For each possible trace $a\in\{0,1\}^G$ of a cut on $G$, the minimum half-loss among cuts with this trace is $a\cdot z+b_a$, with the intercept independent of $z$, omitting empty families. Full rank implies that $q$ such affine functions with linearly independent binary rows lie in $[0,h]$. Their integer determinant is odd, hence of absolute value at least one over the reals. The total volume of this event is at most $C_q h^q$, after summing over the choices of rows. On the part where $|z_g|\le M$, integrate the Gaussian density from a point of almost maximal density forward over a cube of side $1/M$. The entire cube preserves the winner and membership of $C$ in $N$. This shows that the conditional probability with the full-rank restriction and caps on $G$ is at most $C_q(Mh)^q$ times the unrestricted probability that $C$ is counted with this winner. Sum over the sectors, then the at most $(12k)^q$ choices of $G$, and finally over $C$. This proves \eqref{eq:rank}.
+\end{proof}
+
+\section{Deleting the short disagreement}\label{sec:delete}
+For $k\ge1$ set
+\begin{equation*}
+ s_k=B\sqrt{kp\ell},\qquad M=B\sqrt\ell
+\end{equation*}
+with $B$ a large fixed constant. We first make precise the exceptional events allowed in this section.
+
+\begin{lemma}\label{lem:exception}
+Fix $\gamma,\rho$ as in Theorem~\ref{th:main} and any $a>0$. The constants $B$ and the integer $q\ge1$ can be chosen such that, except on an event of probability at most $p^a$, the following hold simultaneously.
+\begin{enumerate}
+\item On $\cB_e(R+2m+3)$, all $|J_g|,|K_g|,|X_g|$ are at most $M$.
+\item For every dyadic $k\le m$ and every minimal cut $C\subseteq I$ meeting $\cB_e(R)$ with $k\le |C|<2k$ and $|C|\le m$,
+\begin{equation}\label{eq:good}
+ M_K(C),M_J(C)\le s_k,\qquad
+ \dim\cV_K(C,(2q+2)s_k)\le q .
+\end{equation}
+\end{enumerate}
+\end{lemma}
+\begin{proof}
+There are at most $Cp^{-1}$ bonds in the enlarged ball. The coordinate caps therefore fail with probability at most $p^{a+2}$ for $B$ large. Fix $k$ and a root $f$ in $\cB_e(R)$. Condition on $J$. For any minimal cut $C$ through $f$ in the length range, if $C\subseteq I$ then
+\begin{equation*}
+ -M_K(C)= (1-p)M_J(C)+\sqrt{p(2-p)}\sum_{g\in C}Z_g u_g .
+\end{equation*}
+If $j s_k\le M_J(C)<(j+1)s_k$ with $j\ge0$ integral and either loss exceeds $s_k$, the noise term must be at most $-c(j+1)s_k$. For $j=0$ this follows from $M_K(C)>s_k$. The Gaussian tail is bounded by $\exp(-c B^2(j+1)^2\ell)$. For the corresponding expected number of candidates in $J$ with the cap on $C$, Lemma~\ref{lem:count} gives the bound
+\begin{equation*}
+ CM(j+1)s_k\exp(CkM(j+1)s_k).
+\end{equation*}
+Now $kMs_k\le B^2 p^{(1-3\gamma)/2}\ell=o(1)$. Summing the products over $j$ and then over roots and scales makes the probability of an excessive loss at most $p^{a+2}$ for $B$ sufficiently large.
+
+For the remaining cuts use Lemma~\ref{lem:rank} with $s=s_k$ and $h=(2q+2)s_k$ in $K$. The enlarged ball covers the required adjacent bonds. For each root and scale the expectation in \eqref{eq:rank} is at most $C_q (kMs_k)^q$ for small $p$. There are at most $Cp^{-2}$ choices of root and scale. Choose $q$ such that $q(1-3\gamma)/2>a+4$. This proves the lemma.
+\end{proof}
+
+\begin{lemma}\label{lem:erase}
+Fix a geometric cut $C$ of the kind in Lemma~\ref{lem:exception}, a dyadic $k$ in its specified range, and write $s=s_k$. On $\cS_e$, the event that the conclusions of Lemma~\ref{lem:exception} hold and $C\subseteq I$ has probability at most $C_q$ times the probability of
+\begin{equation}\label{eq:image}
+ \cS_e,\qquad C\cap I=\varnothing,\qquad M_K(C)\le2q s,
+ \qquad |X_g|\le M+1\quad(g\in C).
+\end{equation}
+\end{lemma}
+\begin{proof}
+On the source event choose a deterministic coordinate basis $H\subseteq C$ of $\cV_K(C,s)$, meaning that restriction to $H$ is injective on this space and $|H|$ equals its dimension. Use the first such set in a fixed order. Then $|H|\le q$. The full trace of $C$ lies in this space since $M_K(C)\le s$.
+
+Keeping $Y$ fixed, translate $X$ to
+\begin{equation}\label{eq:shift}
+ X'=X+2s u\1_H .
+\end{equation}
+The new winner in the first disorder is still $u$. In the second it is $v^C$, the word reversing $v$ on $C$. Indeed for any cut $A$ the half-loss of $v^A$ relative to $v^C$ in the new second disorder is
+\begin{equation}\label{eq:repair}
+ M_K(A)-M_K(C)+2s|H\setminus A|.
+\end{equation}
+This is strictly positive if $H$ is not contained in $A$ or $M_K(A)>s$. Otherwise the trace on $C$ is full by the choice of $H$, so that the expression is $M_K(A\setminus C)$, strictly positive unless $A=C$. The new disagreement is $I\setminus C$. Since $|C|<D$, $\cS_e$ guaranteed $e\notin C$, and deleting these edges preserves $\cS_e$. Taking $A=\varnothing$ gives the asserted cost of $C$ in the image. All coordinate caps there follow for small $p$.
+
+It is important that the inverse count does not cost a power of $|C|$. Fix an image point, denote its second-disorder cost by $M_{K'}$, and consider all traces on $C$ of cuts with $M_{K'}\le(2q+1)s$. Every original trace of cost at most $s$ is the complement on $C$ of one of these image traces, by applying \eqref{eq:repair} to $A$ and the new cut $A\mathbin{\triangle} C$. Conversely, every one of the listed image traces comes from an original trace of cost at most $(2q+2)s$, by the same formula. The image list of distinct traces therefore has size at most $2^q$ whenever a preimage exists. Taking complements of subsets of that list and then their spans gives at most $2^{2^q}$ possibilities for $\cV_K(C,s)$, each determining $H$. Given $H$, the image winner $u$ recovers the translation and thus the source point.
+
+Finally this is a piecewise translation on finitely many sets of fixed winners and $H$. The source-to-image Gaussian density ratio is bounded by $\exp(Cq(sM+s^2))$ because $\operatorname{Var}X_g\ge1/2$. It is bounded by a constant depending only on $q$ for small $p$. The inverse count and change of variables give the claim.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{th:main}]
+Take $a=A+2$ in Lemma~\ref{lem:exception}. For each dyadic $k\le m$ sum Lemma~\ref{lem:erase} over all geometric minimal cuts of the corresponding size meeting $\cB_e(R)$. Each such cut has at least $k$ possible roots in $\cB_e(R+2k)$. The image estimate \eqref{eq:countpair} with $B=\cS_e$ and cost bound $2q s_k$ gives an upper bound for the sum of probabilities of the source events of
+\begin{equation*}
+ C_q\Prob(\cS_e)\frac{(R+k)^2}{k}\,M s_k
+        \exp(C_q k M s_k).
+\end{equation*}
+The exponential is bounded for small $p$. The sum over dyadic $k$ of $(R+k)^2/\sqrt k$ is at most $C(R^2+m^{3/2})$. Divide by $\Prob(\cS_e)$ and add the exceptional probability at most $p^2$ to prove \eqref{eq:cut}.
+
+For \eqref{eq:gap}, condition on all coordinates except $X_g$. On each ray where the two winners agree at $g$, both half-gaps $H_g^J,H_g^K$ are nonnegative affine functions of the common signed coordinate with slope one. Their minimum has the same property. The event $\cS_e$ stays constant on each such ray. The ray comparison in Lemma~\ref{lem:count} bounds the probability of the small minimum, agreement, $|X_g|\le M$ and $\cS_e$ by $CMt\Prob(\cS_e)$. Sum over the enlarged ball and use the same cap exception. This proves the theorem.
+\end{proof}
+
+\section{A supply of marks in every large enough square}\label{sec:supply}
+\begin{proof}[Proof of Theorem~\ref{th:local}]
+For a bond $e$, omit the term at $e$ and maximize separately with signs $+1,-1$ prescribed there. The two sector words are almost surely unique and exchange optimality at a single threshold $T_e=T_e(J_{-e})$. They tie at the vector $y=(J_{-e},T_e)$ and nowhere else on that line. Their difference set $F_e$ is a minimal cut. Indeed its cost is zero at the tie, and a decomposition into nonempty cut pieces would force each piece to have zero cost, giving at least three winners. Write $\phi$ for the standard normal density. First we show
+\begin{equation}\label{eq:mass}
+ \sum_{e\subset W} \E[\phi(T_e)\1_{\{|F_e|\ge D\}}]\ge c b^2/D .
+\end{equation}
+
+Choose $x$ at maximum-norm distance at least $10D$ from the boundary of $W$, and put $x'=x+6D(1,0)$. Reversing the signs of all couplings leaving the square of radius $3D$ about $x$ reverses the ground-state spin product at $x,x'$, by flipping the spins in this smaller square. Reverse those signs in a fixed order, one at a time. At each step the current array has the original Gaussian law. For the product to change at the step using $e$, the threshold must lie between the two values of the coordinate and the sector words must differ on that product. The latter requires $|F_e|\ge D$. Otherwise its plaquette-connected edges lie in a rectangle of maximum-norm radius at most $D+1$ about the midpoint of $e$, strictly inside $W$ and missing both probes. The probes are connected outside that rectangle, precluding their separation. The threshold condition has probability at most $C\phi(T_e)$ given the remaining coordinates, by the Gaussian tail bound. Sum over steps and then over the at least $c b^2$ possible $x$. Each bond occurs for at most $CD$ of these centers, by the four sides of the square. This proves \eqref{eq:mass}.
+
+For clarity, the following construction on the two sides of the tie is the one in \cite[Section 4]{reentry}. Here a logarithmic allowance in the transverse shift permits use of Lemma~\ref{lem:exception} in place of a count on the tie itself. Set
+\begin{equation*}
+ w=\sqrt{Dp},\qquad a=B\sqrt{Dp\ell}
+\end{equation*}
+with $B$ as in that lemma for exceptional probability $p^2$, increasing $B$ if necessary. In the mass on the left of \eqref{eq:mass}, restrict to $|y_g|\le M=B\sqrt{\ell}$ throughout $\cB_e(2D+2)$. This loses at most $Cb^2D^2 e^{-cM^2}$, by the density factor at $T_e$ and a union bound in the other Gaussian coordinates. Thus at least $cb^2/D$ remains, after adjusting $c$.
+
+Take a deterministic block $P$ of $D$ consecutive edges in $F_e$ containing $e$. Use the path with separate tips when there is an exterior contact. Let $N$ be the edges outside $F_e$ on the $D-1$ plaquettes joining successive edges of $P$. There are at most $2D$ such edges. A cut through $e$ missing part of $P$ must use $N$, by parity on a plaquette between successive edges with different membership. For each of the tied words $u^\pm$ consider
+\begin{equation}\label{eq:rays}
+ J^\pm=y+a u^\pm\1_N+\tau u^\pm\1_P,\qquad
+            0<\tau<w/(2D) .
+\end{equation}
+The indicated word wins. Its original tied partner has half-loss $D\tau$ and is its unique best contrary word at $e$. Indeed any cut through $e$ missing part of $P$ costs at least $a>D\tau$, and every other competing cut containing $P$ but different from $F_e$ costs strictly more than $D\tau$ by strictness at $y$. Thus $J^\pm$ and $e$ recover the two words, $F_e,P,N$, and $\tau=H_e^J/D$, hence $y$. The two images are disjoint and each parametrization is injective for fixed $e$.
+
+The volume Jacobian from $\dd y_{-e}\dd\tau$ to $\dd J^\pm$ is $D$. To see this, on a piece with the same two winners, the equation for the tie is $\sum_{g\in F_e}y_g u_g^\pm=0$. Replacing the $e$-coordinate by this linear functional has determinant of absolute value one, and the functional at $J^\pm$ equals $D\tau$. In those coordinates the remaining output coordinates are translations of the input coordinates for fixed $\tau$. The Gaussian density ratio at $J^\pm$ and $y$ is bounded below by $\exp(-CD(aM+a^2))\ge1/2$ for sufficiently small $p$, since $\gamma<1/3$.
+
+Given the two possible first disorders, the conditional Gaussian laws of $K$ have equal covariance $p(2-p)$ times the identity and means separated by at most $2\tau\sqrt D\le\sqrt p$. The integral of the smaller of their two densities is bounded below by an absolute constant, by projection on the line of the two means. For each $K$ at least one of the two first signs differs from its winning sign at $e$. Integrating over both images in \eqref{eq:rays} therefore gives
+\begin{equation*}
+ \sum_{e\subset W}\Prob\{e\in I,\ M_J(C)\ge a
+       \text{ for all cuts } C\ni e,\ |C|<D\}
+ \ge c w b^2/D .
+\end{equation*}
+On this event a cut through $e$ contained in $I$ of size below $D$ would have a minimal piece through $e$ with $M_J(C)\ge a$. Lemma~\ref{lem:exception} with $R=1,m=D-1$ excludes this except with probability at most $p^2$ per edge, since $s_k<a$ whenever $k<D$. The resulting loss $O(b^2p^2)$ is absorbed into the lower bound. This proves \eqref{eq:local}.
+
+For the averaged assertion take $A=3$ in Theorem~\ref{th:main}. The total weight of omitted marks with $\Prob(\cS_e)<p^3$ is at most $2b^2 p^3$, which after division by \eqref{eq:local} is $O(p^2)$. The same calculation with the global estimate cited after Theorem~\ref{th:local} proves the optional assertion at the larger cutoff.
+\end{proof}
+
+\section{A long unbranched arc through the mark}\label{sec:arc}
+
+The estimate for one prescribed neighboring bond is stronger than the estimate for a ball. This gives control on the intrinsic scale of the path. Let $U=\{e:\cS_e\text{ holds}\}$, $\Lambda_D=\E |U|$. Give the disorder and the mark the law
+\begin{equation*}
+ \Prob_D^*(A)=\Lambda_D^{-1}\E\sum_{e\in U}\1_{\{(J,K,e)\in A\}} .
+\end{equation*}
+We use the dual drawing with separate tips in describing paths.
+
+\begin{theorem}\label{th:arc}
+Fix $0<\gamma<1/3$, $2\le D\le p^{-\gamma}$ and $r\ge40D$. For $1\le h$ with $2h+1\le D$, under $\Prob_D^*$, except with probability at most $C_\gamma h/D$, the following hold.
+\begin{enumerate}
+\item There are $h$ successive distinct bonds of $U$ on either side of the mark, all $2h+1$ bonds distinct. All vertices between successive bonds have degree two in $I$.
+\item In every decomposition of $I$ into edge-disjoint minimal cuts the same minimal cut within that decomposition contains the entire arc.
+\end{enumerate}
+Moreover, except with probability at most $C_\gamma(1+R)^2/D$, every vertex incident to $U$ within $\cB_e(R)$ has degree two in both $U$ and $I$ and is not a tip. Here the vertex neighborhood consists of the endpoints of bonds in the ball.
+\end{theorem}
+
+\begin{proof}
+For fixed bonds $e,f$ we first establish
+\begin{equation}\label{eq:single}
+ \Prob\{e\in U,\ f\in I\setminus U\}
+ \le C_\gamma \sqrt{pD}\,\ell\,\Prob(\cS_e)+p^4 .
+\end{equation}
+Indeed $f\in I\setminus U$ entails a minimal cut $C\subseteq I$ through $f$ with $|C|<D$. Take Lemma~\ref{lem:exception} centered at $f$ with $R=1$, $m=D-1$ and exceptional probability $p^4$. The proof of Lemma~\ref{lem:erase} applies with $\cS_e$ at any bond since deleting $C$ cannot remove $e$. Sum its image bound over cuts through the specified $f$ using \eqref{eq:countpair}. There is no enlargement of the root set. The sum of $M s_k$ over dyadic $k<D$ is at most $C_\gamma\sqrt{pD}\,\ell$. This gives \eqref{eq:single} without requiring any lower bound at the individual $e$.
+
+Call an interior dual vertex mixed if it touches both $U$ and $I\setminus U$. Let $B$ count the mixed vertices. Sum \eqref{eq:single} over adjacent pairs and apply Theorem~\ref{th:local} with the full square. We obtain
+\begin{equation}\label{eq:mixed}
+ \E B\le C_\gamma(\sqrt{pD}\,\ell\,\Lambda_D+r^2p^4)
+       \le C_\gamma\Lambda_D/D ,
+\end{equation}
+since $D^{3/2}\sqrt p\,\ell=o(1)$ and $\Lambda_D\ge cr^2\sqrt{p/D}$.
+
+Identify the tips to one vertex temporarily, and consider the planar graph with edge set $U$ and all incident vertices. Every simple cycle has length at least $D$ by the definition of $U$. Write $E_0,V_0,c_0$ for its numbers of edges, vertices and components. The number of bounded faces is $E_0-V_0+c_0$ by Euler's formula. Each bounded face has boundary length at least $D$ since its boundary contains a cycle, with bridges counted twice in boundary walks. Hence $E_0-V_0+c_0\le2E_0/D$. The number of edges in the empty graph is understood as zero.
+
+For a nonempty graph let $l$ count its leaves. Interior leaves must be mixed because $I$ has even degree at a plaquette. Thus $l\le B+1$, with the extra one possible at the exterior vertex. Consequently
+\begin{equation*}
+ \sum_{v:\,\deg_U v>2}(\deg_U v-2)
+   =2(E_0-V_0)+l\le 4E_0/D+B .
+\end{equation*}
+The number of tips after splitting the exterior vertex is at most this sum plus two. If $0<E_0<D$, the graph is a forest and has at least two leaves, implying $B\ge1$. If $E_0\ge D$, then $E_0/D\ge1$. In either case the extra two can be absorbed into $C(B+E_0/D)$.
+
+After splitting, call an incident vertex bad if it is a tip, mixed, or has degree different from two in $U$. The number of bad vertices, including all their incidences, is at most $C(B+|U|/D)$ by the preceding bounds and bounded degree. By \eqref{eq:mixed} its expectation is at most $C_\gamma\Lambda_D/D$. At most $C(1+R)^2$ bonds have a given bad vertex in their vertex neighborhood, proving the second probability estimate. For the first estimate count from each bad incidence only along chains with internal vertices good, stopping after $h$ edges or at a bad vertex. This costs at most $C h$ marks per incidence. Any other mark can be followed for $h$ steps in both directions. A repeated edge would give a cycle of length less than $D$. At each traversed internal vertex there are exactly two incident edges in $I$, forcing them to be paired in every decomposition. Dividing by $\Lambda_D$ proves the theorem.
+\end{proof}
+
+Thus when $D=\lfloor p^{-\gamma}\rfloor$, every $h=o(D)$ is admissible with probability tending to one. The conclusion concerns a typical surviving incidence. It does not imply absence of more distant branches on the same component.
+
+\section{Conditioning on a spin-product reversal}\label{sec:reversal}
+
+Let $x,x'$ be distinct sites at lattice distance $d=|x-x'|_1$, let $\sigma,\tau$ be spin representatives of $u,v$, and put
+\begin{equation*}
+ B_{x,x'}=\{\sigma_x\sigma_{x'}\ne\tau_x\tau_{x'}\},\qquad d_*=\min(d,1/p).
+\end{equation*}
+The exceptional event below concerns an arbitrary ball, possibly far from both probes.
+
+\begin{corollary}\label{cor:reversal}
+Fix $\gamma,\rho$ as in Theorem~\ref{th:main}, $1\le m\le p^{-\gamma}$ and $1\le R\le p^{-\rho}$. Conditional on $B_{x,x'}$, for any deterministic $e$ the probability that a minimal cut $C\subseteq I$ of size at most $m$ meets $\cB_e(R)$ is at most
+\begin{equation}\label{eq:conditionrev}
+ C_{\gamma,\rho}\left(\sqrt p\,\ell\,(R^2+m^{3/2})+
+             \frac{m^{3/2}}{\sqrt{d_*}}\right).
+\end{equation}
+The probability of any cut of size at most $m$ meeting the ball with half-loss at most $t$ in either disorder is bounded by the same expression plus $C_{\gamma,\rho}((R+m)^2 t\sqrt\ell+p)$.
+\end{corollary}
+
+\begin{proof}
+We recall the two ingredients of the separating-cut estimate recorded as E60 and E87 in \cite{planarnotes}, and give the arguments to specify the conditioning. First,
+\begin{equation}\label{eq:reverseprob}
+ \Prob(B_{x,x'})\ge c\min(1,\sqrt{pd}).
+\end{equation}
+Indeed the maximizing product $f=\sigma_x\sigma_{x'}$ has Gaussian Hermite coefficients only on multi-indices whose bonds of odd multiplicity have odd incidence exactly at $x,x'$, by the vertex-spin gauge. Thus each nonzero term has degree at least $d$. At correlation $\cos\theta=1-p$ Gaussian orthogonality gives $\E f(J)f(K)\le(\cos\theta)^d$. This follows by expanding $\exp(tz-t^2/2)$ in powers of $t$ to obtain the Hermite eigenvalues, with completeness from uniqueness of the Gaussian-weighted Laplace transform. If $\theta\sqrt d\ge1/4$, the bound gives a positive constant. Otherwise subdivide a rotation of angle $j\theta$ into $j=\lceil(4\theta\sqrt d)^{-1}\rceil$ equal steps, using the same two independent Gaussian arrays throughout. The final reversal has probability bounded below by a constant since $1/4\le j\theta\sqrt d\le1/2$. Each step has reversal probability $\Prob(B_{x,x'})$, so a union bound proves \eqref{eq:reverseprob}.
+
+Next we bound the probability that any minimal cut of size at most $m$ contained in $I$ separates $x,x'$. The estimate needed before conditioning is $C\sqrt p\,m^{3/2}$. For a dyadic interval $k\le |C|<2k$, every such cut lies in a deterministic set $T$ of $O(k^2)$ bonds around the two probes. To check this, its midpoint coordinates have range at most $2k$ by plaquette connectivity. Enlarge their bounding rectangle by one unit on each side. If the side $r$ of the box is at most $10k$, take all bonds for $T$. Otherwise the complement of this rectangle in the square is connected, since it is a union of outer slabs with a nonempty slab on at least one side of each coordinate. Thus a probe must lie in the rectangle, and a fixed multiple of $k$ for the radii suffices.
+
+When such a cut exists, select one deterministically from $I$ for this interval. Fix candidate winners and condition on $X$ and on $Y$ off their prescribed disagreement. The signed coordinates $u_gY_g$ on that disagreement are independent centered Gaussians of variance $p/2$ before imposing the two optimality tests. The constraints for those winners form an increasing set in the indicated signed coordinates, since increasing one benefits both words. Their conditional coordinate means are nonnegative by the resulting one-dimensional truncations. On the selected cut, $\sum_{g\in C}u_gY_g=(M_J(C)+M_K(C))/2\ge0$. Freeze also the orthogonal complement of this sum on $C$. The allowable interval for its normalized projection is an upper ray contained in $[0,\infty)$. Thus the conditional expected sum on $C$ is at least $c\sqrt{pk}$, by the half-normal mean. For the other edges of $I\cap T$ use the nonnegative conditional coordinate means, prior to the additional projection. Averaging gives
+\begin{equation*}
+ c\sqrt{pk}\,\Prob\{\text{a cut of the indicated type exists}\}
+ \le \E\sum_{g\in T\cap I}Y_g u_g
+ =\frac p2\E\sum_{g\in T}J_g u_g\le Cp k^2 .
+\end{equation*}
+The equality uses $\1_{\{g\in I\}}u_g=(u_g-v_g)/2$, symmetry and Gaussian regression. Sum over dyadic intervals and divide by \eqref{eq:reverseprob}. This gives the second term of \eqref{eq:conditionrev}.
+
+For nonseparating minimal cuts the deletion in Lemma~\ref{lem:erase} preserves $B_{x,x'}$, since reversing the second word on such a cut leaves its product unchanged. Hence the proof of \eqref{eq:cut} applies with $\cS_e$ there replaced by $B_{x,x'}$, restricting the sum to nonseparating cuts, and using \eqref{eq:reverseprob} for the polynomial lower bound. This gives the first term of \eqref{eq:conditionrev}. The agreeing-gap proof of \eqref{eq:gap} only requires that the conditioning event depend on the two winning words. Combining the bounds as in Theorem~\ref{th:main} proves the second assertion.
+\end{proof}
+
+The bounds concern the local geometry around a surviving mark under incidence weighting. They permit further long disagreement paths in the same ball. They do not prove that a typical disorder carries a prescribed number of surviving marks or determine the site-overlap transition scale.
+
+\begin{thebibliography}{9}
+\bibitem{planarnotes} EA model project, \emph{Notes on planar ground states}, entries E60 and E87 on actual work and reversal radius, December 2026.
+\bibitem{reentry} EA model project, \emph{Short cuts at a long ground-state tie in the free square}, companion research note, 17 December 2026. Its Theorem 1 is used only for the optional endpoint comparison following Theorem~\ref{th:local}.
+\end{thebibliography}
+\end{document}

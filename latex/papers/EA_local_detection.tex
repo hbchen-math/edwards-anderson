@@ -1,0 +1,199 @@
+\documentclass[11pt]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,booktabs,microtype}
+\usepackage[a4paper,margin=1.08in]{geometry}
+\usepackage[colorlinks=true,allcolors=blue]{hyperref}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{proposition}[theorem]{Proposition}
+\newcommand{\E}{\mathbb E}
+\newcommand{\PP}{\mathbb P}
+\newcommand{\R}{\mathbb R}
+\newcommand{\Var}{\operatorname{Var}}
+\newcommand{\tr}{\operatorname{tr}}
+\newcommand{\op}{\mathrm{op}}
+\newcommand{\HS}{\mathrm{HS}}
+\newcommand{\one}{\mathbf 1}
+\newcommand{\av}[1]{\langle #1\rangle}
+\newcommand{\dd}{\,\mathrm d}
+\numberwithin{equation}{section}
+\setlength{\emergencystretch}{1em}
+\newcommand{\TV}{\operatorname{TV}}
+\newcommand{\KL}{\operatorname{KL}}
+\newcommand{\ui}{\mathsf U}
+\title{How many spins reveal the original disorder?\\A local threshold in high-dimensional spin glasses}
+\author{Research draft}
+\date{17 December 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+We observe the original Gaussian couplings and a section of a Gibbs sample taken after perturbing the couplings. The task is to distinguish these spins from independent fair signs. On a $k$-dimensional coordinate section in a box of $L^d$ sites the parameter is $kL^k/d$. When it vanishes, the conditional spin law approaches the uniform law in total variation. When it diverges, the two laws become asymptotically singular. At order one their distance stays away from both zero and one. The statement holds at any fixed nontrivial disorder correlation, uniformly for inverse temperatures bounded away from zero, including the ground state. The section is uniform in a free box and may be prescribed on a torus. The proof combines the entropy of a gauge transformation on a section, Gaussian noise contraction, and an energy test with a strongly log-concave law. We also treat overlapping windows and identify the mean shift of the test whenever the internal energy is known.
+\end{abstract}
+
+\section{The experiment}
+
+Take the free box $[L]^d$ for $L\ge2$, or the discrete torus of side $L\ge3$, with undirected nearest-neighbor edges. Let $n=L^d$ and $D=2|E|/n$. The hypercube is the free case $L=2$. Let $J,K$ be jointly Gaussian arrays with standard entries, independent across edges and with $\E J_e K_e=\rho$ on each edge, $0\le\rho<1$. Write $\tau_e=\tau_x\tau_y$ for $e=xy$. Given $K$, take $\tau$ with law
+\[
+ \mu_K(\tau)\ \propto\ \exp\Big(\frac{\beta}{\sqrt D}\sum_{e\in E} K_e\tau_e\Big).
+\]
+At $\beta=\infty$ take a uniform maximizing configuration. There is no field, and the global spin sign is always fair. Gauge covariance implies that $\tau$ is uniform after averaging over all the disorder.
+
+Choose a uniform set of $k$ directions and freeze the other coordinates at independent uniform levels, independently of the experiment. This gives a section $U$, known to the observer. Set $M=L^k$, $x=M k/d$, and
+\[
+ I_U=\E_J\KL\big(\mathcal L(\tau_U\mid J,U)\,\|\,\ui_U\big),\quad
+ V_U=\E_J\TV\big(\mathcal L(\tau_U\mid J,U),\ui_U\big),
+\]
+where $\ui_U$ is uniform on all signs on $U$. The subscript $U$ on $\tau$ denotes a restriction. We use natural logarithms and total variation in $[0,1]$. Write $I=\E_U I_U$ and $V=\E_U V_U$. Equivalently these are the relative entropy and total variation between the experiment $(U,J,\tau_U)$ and its null version $(U,J,\eta_U)$ with fresh fair signs $\eta$. In particular $V$ is the maximum difference of testing probabilities. On the torus or hypercube all sections are equivalent.
+
+\begin{theorem}\label{t:test}
+For every $1\le k\le d$ and $0\le\beta\le\infty$,
+\begin{equation}\label{e:info}
+ c\rho^2\min(1,\beta^2)x\le I\le
+ C\rho^2\frac{M k}{k+(1-\rho^2)(d-k)}.
+\end{equation}
+If $0<\beta_0\le\beta\le\infty$ and $0\le\rho\le\rho_0<1$, then
+\begin{equation}\label{e:tv}
+ c_*\min(1,\rho\sqrt x)\le V\le
+ \sqrt{1-\exp(-C_*\rho^2 x)} .
+\end{equation}
+Constants with a star can depend on $\rho_0,\beta_0$. In either geometry,
+\begin{equation}\label{e:sing}
+ V_U\ge 1-2\exp(-c_{\beta_0}\rho^2 x).
+\end{equation}
+This last bound holds on every prescribed section in both geometries. In particular as $\rho^2 x\to\infty$ the conditional distance converges to one in probability over $J$, uniformly in the section.
+\end{theorem}
+
+For fixed $L\ge2$ and fixed $0<\rho<1$, the crossover in $k$ is within bounded distance of
+$\log_L d-\log_L\log_L d$. In this statement $\beta\ge\beta_0$. The integrality of $k$ matters in the crossover itself.
+
+The upper bound in \eqref{e:info} requires only gauge covariance of the sampling rule, including its global sign. It builds on the direction erasure construction used for moments of bond overlaps in the earlier project note \cite{record}. Here the observer can use the whole original disorder and an arbitrary test of the entire spin pattern. No assumption about the pressure or a critical point enters the theorem. At $\rho=1$ a ground state is known up to sign from $J$, so a uniform upper bound of order $x$ all the way to that endpoint would be false.
+
+\section{Information on retained directions}
+
+A standard Gaussian vector $G$ observed through $G'=aG+\sqrt{1-a^2}Z$, with fresh independent $Z$, satisfies
+\begin{equation}\label{e:sdpi}
+ I(X;G'\mid B)\le a^2 I(X;G\mid B)
+\end{equation}
+if $G$ is independent of $B$ and $Z$ is independent of $(G,B,X)$. Here $I(\,\cdot\,;\,\cdot\,\mid\,\cdot\,)$ denotes conditional mutual information. For completeness, the Gaussian channel maps a density relative to standard Gaussian measure $\gamma$ to its Ornstein--Uhlenbeck transform. Along $a=e^{-t}$ the entropy has derivative $-\int|\nabla f_t|^2/f_t\dd\gamma$ by Gaussian integration by parts. The Gaussian logarithmic Sobolev inequality \cite{gross} bounds the derivative by minus twice the entropy. Integrate and apply to the conditional densities of $G$ given $(X,B)$, comparing to $\gamma$. Approximation by positive bounded smooth densities, or starting the flow at positive time, gives the assertion for finite relative entropy. All applications below have a finite spin observation.
+
+The information in this channel is bounded by that in a channel which, independently, reveals all of $G$ with probability $a^2$, otherwise giving an erasure symbol. Indeed the latter has right-hand side in \eqref{e:sdpi} as its conditional information. For independent blocks of Gaussians we may therefore replace the channels one at a time, using the observations on other blocks as $B$. Those observations are independent of the current input block. A block can contain arbitrarily many coordinates.
+
+Write $K_A$ for all edges in directions $A$, throughout the whole system. Set $a^2=(1+\rho^2)/2$, $q=1-a^2$. Factor the channel from $K$ to $J$ into correlations $a$ and $\rho/a$. The final channel costs at most the factor $\rho^2/a^2$ by \eqref{e:sdpi}. In the first channel reveal completely the $k$ directions of $U$, denoted $A$, and replace the remaining direction channels by the independent erasures just described. Let $S$ be $A$ together with all erased directions. Conditional on $S$ of size $s$, $A$ is a uniform $k$-subset of $S$. The observation is $K_{S^c}$ and $K_A$.
+
+To analyze it, fix the levels outside $S$ and let $X$ denote the spins on that $s$-dimensional section, with $N=L^s$ sites. Given $K_{S^c}$ they are independent fair signs. Indeed one may flip the spins independently at each projected point in $S$ at all outside levels, with the corresponding gauge changes of $K$. This preserves $K_{S^c}$ and the conditional law of the other inputs. In particular $H(X\mid K_{S^c})=N\log2$.
+
+For any $A\subseteq S$, the section splits into $N/M$ disjoint $A$-sections $U'$. By independence before revealing $K_A$ and entropy subadditivity afterwards,
+\[
+ \sum_{U'} I(\tau_{U'};K_A\mid K_{S^c})\le I(X;K_A\mid K_{S^c}).
+\]
+Average the right-hand side over $A$. In a fixed ordering of the directions, the chain rule and independence give
+\[
+ I(X;K_A\mid K_{S^c})
+ \le\sum_{i\in A} I(X;K_i\mid K_{S^c},K_{\{j\in S:j<i\}}).
+\]
+Indeed conditioning on additional independent inputs increases the information supplied by $K_i$, by the chain rule in the opposite order. Thus the average is at most $(k/s)N\log 2$. The random frozen levels select a uniform section in the sum. The outside inputs alone gave zero information. We obtain
+\begin{equation}\label{e:erasure}
+ I\le \frac{\rho^2}{a^2}\,M\log2\
+       \E\frac{k}{k+\operatorname{Bin}(d-k,q)} .
+\end{equation}
+A binomial lower-tail bound proves the upper bound of \eqref{e:info}.
+
+\paragraph{What else can be observed.}
+On the torus or the binary cube replace $U$ by any prescribed subset of $M'$ sites in a prescribed $k$-section. Then \eqref{e:erasure} holds with $M'$ in place of $M$. To see this, within each $A$-section use all translations of the pattern. Each point occurs $M'$ times. The sum of the conditional entropies of the translated patterns is at least $M'$ times the entropy of the full section by the chain rule, conditioning each site on all its predecessors. Subtract this inequality from the corresponding equality for uniform signs. In a free box the same assertion holds on averaging over cyclic translates of the pattern inside the chosen section, interpreted as subsets of $[L]^k$ with no change to its edges. This is an averaging statement only.
+
+
+
+\section{The law seen from a sampled configuration}
+
+Put $Y_e=K_e\tau_e$, $h_e=\E Y_e$. We need two elementary estimates:
+\begin{align}
+ &h_e\ge0,\qquad \sum_e h_e^2\le2n\log 2,\label{e:budget}\\
+ &\sum_{e\ni v}h_e\ge c\min(1,\beta)\sqrt D
+       \qquad\text{at every vertex }v.\label{e:star}
+\end{align}
+Nonnegativity follows by conditioning on the other edges and using monotonicity of the mean bond sign in $K_e$, also at zero temperature. For the second estimate in \eqref{e:budget}, maximize $\sum_e h_e K_e s_e$ over spins $s$ and take expectations. This bounds $\sum_e h_e^2$ from above by $(2n\log 2\sum_e h_e^2)^{1/2}$ by the Gaussian moment generating function.
+
+We prove a stronger version of \eqref{e:star} on each edge.
+
+\begin{lemma}\label{l:mincut}
+On any finite simple graph let $\lambda_e$ be the minimum size of a cut separating the two ends of $e$. With $b=\beta/\sqrt D$ and $G$ standard normal,
+\[
+ h_e\ge b\,\E\operatorname{sech}^2(b\sqrt{\lambda_e}G),
+ \qquad h_e\big|_{\beta=\infty}\ge\sqrt{2/(\pi\lambda_e)}.
+\]
+In the boxes of this paper $h_e\ge c\min(1,\beta)/\sqrt D$ since $\lambda_e\le2D$.
+\end{lemma}
+\begin{proof}
+Take $0<b<\infty$. Delete $e$ and let $Z_\pm$ denote the two partition sums with $\tau_e=\pm1$. The full bond mean is $\tanh(b(K_e-T))$, where $T=(2b)^{-1}\log(Z_-/Z_+)$. Condition on all bonds off a minimum cut separating the endpoints. The function $T$ is odd in the $\lambda_e-1$ remaining cut coordinates by flipping one shore. Its partial derivatives are bounded by one, since they are half-differences of constrained bond means. It has median zero. Gaussian isoperimetry therefore gives $|T|\preceq_{\rm st}\sqrt{\lambda_e-1}|G|$, including the constant case $\lambda_e=1$. Integration by parts in $K_e$ gives $h_e=b\E\operatorname{sech}^2(b(K_e-T))$. After averaging over $K_e$ the integrand is even and nonincreasing in $|T|$, by decomposing the squared hyperbolic secant into centered intervals. Substitute the stochastic bound and add the independent Gaussians. Finally let $b\to\infty$, using $\int_{\mathbb R}\operatorname{sech}^2 u\,du=2$. The finite-temperature estimate follows by restricting to $|G|\le\min(1,1/(b\sqrt{\lambda_e}))$. Summing over incident edges gives \eqref{e:star}.
+\end{proof}
+
+\begin{lemma}\label{l:convex}
+Let $b=(b_e)$ be a deterministic unit vector on edges. Then
+\[
+ \E \exp\left(t\sum_e b_e(J_e\tau_e-\rho h_e)\right)\le\exp(t^2/2)
+ \quad(t\in\mathbb R).
+\]
+\end{lemma}
+\begin{proof}
+By the gauge change $K_e\mapsto K_e\tau_e$, the law of $Y$ has density proportional to
+\[
+ \exp\Big(-\tfrac12\|y\|^2+\tfrac{\beta}{\sqrt D}\sum_e y_e\Big)
+ \bigg/\sum_s \exp\Big(\tfrac{\beta}{\sqrt D}\sum_e y_e s_e\Big)
+\]
+at finite temperature. Its negative log Hessian is bounded below by the identity. Linear exponential tilting preserves this bound. By the Brascamp--Lieb variance inequality \cite{bl}, the variance of $b\cdot Y$ under every such tilt is at most one. Integrate twice in the tilt parameter. The estimate passes to zero temperature by dominated convergence since $|Y_e|=|K_e|$. Finally $J_e\tau_e=\rho Y_e+\sqrt{1-\rho^2}Z_e$, where the $Z_e$ are fresh independent standard normals by sign symmetry of the residual.
+\end{proof}
+
+\section{Testing and the threshold}
+
+Write $m_U=M k D/(2d)$ for the number of internal edges and use the observable
+\[
+ Z_U=\frac1{\sqrt{m_U}}\sum_{e\subset U}J_e\tau_e,\qquad
+ a_U=\E[Z_U\mid U]=\frac{\rho}{\sqrt{m_U}}\sum_{e\subset U} h_e .
+\]
+Under the null the same test with $\eta$ in place of $\tau$ has the standard normal distribution, even conditional on $U$. Under the actual law it is subgaussian about $a_U$ by Lemma~\ref{l:convex}. For the full system let
+$u=(n\sqrt D)^{-1}\sum_e h_e$.
+Each edge has inclusion probability $(M/n)(k/d)$, so
+\begin{equation}\label{e:shift}
+ \E_U a_U=\rho\sqrt{2x}\,u,\qquad
+ c\min(1,\beta)\le u\le C .
+\end{equation}
+The last bounds follow from \eqref{e:budget}--\eqref{e:star}. Thus any identification of the limiting internal energy can be inserted directly into this shift. We make no assertion that $Z_U$ is Gaussian under the alternative.
+
+\begin{proof}[Proof of Theorem~\ref{t:test}]
+Test the variational inequality for relative entropy with a multiple of $Z_U$ to obtain $I\ge(\E_U a_U)^2/2$. This proves the lower bound of \eqref{e:info}. The upper bound on total variation follows from the affinity bound $V\le\sqrt{1-e^{-I}}$ by Jensen and Cauchy--Schwarz.
+
+Put $z=\rho\sqrt x$ and let $P,Q$ denote the actual and null joint laws. The second moment of the test under $P$ is at most $1+C z^2$, since
+\[
+ \E_U a_U^2\le\rho^2\E_U\sum_{e\subset U}h_e^2\le C z^2
+\]
+by \eqref{e:budget}. For $z\ge1$, applying Cauchy--Schwarz with measure $|P-Q|$ gives $c_* z\le \sqrt{2V(2+C z^2)}$.
+
+Suppose $0<z\le1$. Put $Y_R=Z_U\one_{\{|Z_U|>R\}}$, $b_R=\tfrac12\E_Q[Y_R^2 e^{|Y_R|}]$. Under $Q$ the test is standard normal, so $b_R\downarrow0$ and $\log\E_Q e^{tY_R}\le b_Rt^2$ for $0\le t\le1$. For a fixed large $B$ and $z\le1/B$, the entropy inequality with $t=Bz$ and \eqref{e:info} give
+\[
+ \E_P Y_R\le z(C_*/B+B b_R).
+\]
+Take $B$ and then $R$ large so this is at most half the lower bound for $\E_P Z_U$ in \eqref{e:shift}. The test $Z_U-Y_R$, bounded by $R$ and centered under $Q$, gives $V\ge c_* z$. For $1/B\le z\le1$ use the preceding second-moment bound.
+
+For \eqref{e:sing}, Lemma~\ref{l:mincut} gives $a_U\ge c_{\beta_0}\rho\sqrt x$ on every section. Threshold the test at $a_U/2$. The two errors together are at most $2e^{-a_U^2/8}$, proving the assertion.
+\end{proof}
+
+\section{Consequences and limitations}
+
+\paragraph{Quenched overlap.}
+Suppose $M\to\infty$ and $\rho^2 M k/[k+(1-\rho^2)(d-k)]\to0$. Let $\sigma$ be any spin word measurable with respect to $J,U$ and extra randomness independent of the second experiment given $J,U$. Then conditional on these data the law of
+$\#\{v\in U:\sigma_v\tau_v=1\}$
+has total variation distance from $\operatorname{Bin}(M,1/2)$ tending to zero in mean. In particular $M^{-1/2}\sum_{v\in U}\sigma_v\tau_v$ has the conditional standard normal limit. The same argument works jointly on any partition of $U$ into disjoint sets chosen using the data, using independent binomial laws of the realized sizes. This follows by applying a deterministic map to the two laws of the whole word. The converse uses $J$ and the spins, so it does not imply failure of a scalar central limit theorem.
+
+\paragraph{Several temperatures.}
+For a fixed number of conditionally independent perturbed experiments given $J$, relative entropies add. The upper estimates give a joint product limit whenever their sum vanishes, allowing different inverse temperatures including infinity. Reusing the same innovation could give identical ground states.
+
+\paragraph{Interpretation.}
+The proof does not use whether the low-temperature phase has nontrivial order. This testing threshold can therefore occur on both sides of a thermodynamic transition. By itself it cannot characterize the full Gibbs states.
+
+\begin{thebibliography}{9}
+\bibitem{record} EA project. \emph{EA\_pressure\_and\_chaos.tex}, section on the bond overlap at all temperatures. Earlier internal note.
+\bibitem{gross} L. Gross. Logarithmic Sobolev inequalities. \emph{American Journal of Mathematics} \textbf{97} (1975), 1061--1083.
+\bibitem{bl} H. J. Brascamp and E. H. Lieb. On extensions of the Brunn--Minkowski and Pr\'ekopa--Leindler theorems, including inequalities for log concave functions, and with an application to the diffusion equation. \emph{Journal of Functional Analysis} \textbf{22} (1976), 366--389.
+\end{thebibliography}
+\end{document}

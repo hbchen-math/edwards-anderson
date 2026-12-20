@@ -1,0 +1,132 @@
+\documentclass[11pt]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,microtype}
+\usepackage[a4paper,margin=1.08in]{geometry}
+\usepackage[colorlinks=true,allcolors=blue]{hyperref}
+\newcommand{\E}{\mathbb E}
+\newcommand{\PP}{\mathbb P}
+\newcommand{\Var}{\operatorname{Var}}
+\newcommand{\tr}{\operatorname{tr}}
+\newcommand{\HS}{\mathrm{HS}}
+\newcommand{\av}[1]{\langle #1\rangle}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\numberwithin{equation}{section}
+\setlength{\emergencystretch}{1em}
+\title{Diffuse Gaussian variance profiles characterize\\bond chaos and superconcentration}
+\author{Research draft}
+\date{17 December 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+For zero-field Gaussian Ising systems whose variance row sums are bounded above by one and bounded below on average, vanishing of the average squared Euclidean row norm is equivalent to both superconcentration and bond chaos at fixed nontrivial disorder correlation. This includes the ground state. The quantitative upper bound uses the weighted excursion argument of the companion graph paper. The converse follows from a minimum-cut estimate on one Gaussian coordinate. No low-temperature cavity estimate is used.
+\end{abstract}
+
+\section{Two disorders}
+
+Let $S=(s_{ij})$ be nonnegative symmetric with zero diagonal. Write
+\[
+ v_i=\sum_j s_{ij}\le1,\qquad v=\frac1n\sum_i v_i\ge v_0>0,\qquad
+ a=\frac1n\sum_{i,j}s_{ij}^2 .
+\]
+Use edges $e=ij$, $i<j$, of positive weight $s_e=s_{ij}$, and write $\sigma_e=\sigma_i\sigma_j$. For independent standard Gaussian $J_e$ let
+\[
+ H_J(\sigma)=\sum_e\sqrt{s_e}J_e\sigma_e,\qquad
+ F_\beta(J)=\beta^{-1}\log\Big(2^{-n}\sum_{\sigma\in\{-1,1\}^n}e^{\beta H_J(\sigma)}\Big).
+\]
+Use $F_0=0$ and $F_\infty=\max H_J$. At correlation deficit $0\le p\le1$ set $J'=(1-p)J+\sqrt{p(2-p)}Z$ for independent standard Gaussian $Z$. Sample $\sigma,\tau$ independently given both disorders from their Gibbs laws at inverse temperatures $\beta_1,\beta_2$, using uniform maximizers at infinity. Define
+\[
+ L^2=\sum_e s_e=nv/2,\quad Q_S=L^{-2}\sum_e s_e\sigma_e\tau_e,\qquad
+ b_p(\beta)=v\E Q_S\quad(\beta_1=\beta_2=\beta).
+\]
+Then $b_0(\beta)=b(\beta)$ in \cite{profiles}. At different disorders the order can be entirely different.
+
+\begin{theorem}\label{t:main}
+For any fixed $0<p<1$, along any sequence as above with $n\to\infty$ and $\beta\ge\beta_0>0$ possibly varying up to infinity, the following conditions are equivalent at equal temperatures:
+\[
+ a\to0,\qquad n^{-1}\Var F_\beta\to0,\qquad b_p(\beta)\to0,
+ \qquad \E Q_S^2\to0 .
+\]
+In fact for $0\le p\le1$ and $\beta\ge\beta_0$,
+\begin{equation}\label{e:lower}
+ n^{-1}\Var F_\beta\ge c_{\beta_0} a,\qquad
+ b_p(\beta)\ge c_{\beta_0}(1-p)a.
+\end{equation}
+For $D=a^{-1/2}$ put
+\[
+ R=\log(e+D)\exp\{-2\sqrt{\log(e+\log(e+D))}\}.
+\]
+Then for $0<p\le1$ we have, with constants depending only on $v_0$,
+\begin{equation}\label{e:upper}
+ \sup_{0\le\beta\le\infty} n^{-1}\Var F_\beta\le C/R,\qquad
+ \sup_{0\le\beta_1,\beta_2\le\infty}\E Q_S^2\le C e^{-cpR}.
+\end{equation}
+\end{theorem}
+
+For example, if $v\to1$ and $a\to0$, the bond order $b_0(\beta)$ at fixed $\beta>1$ is bounded away from zero by the separate near-critical input used in \cite{profiles}, whereas $b_p(\beta)$ vanishes at every fixed $p>0$ by this theorem. At $p=1$ independence and gauge symmetry give $\E Q_S=0$ and $\E Q_S^2=\sum_e s_e^2/L^4=2a/(nv^2)$, so neither overlap can characterize diffuseness there.
+
+\section{Lower bounds from one edge}
+
+Put $h_e=\E[J_e\av{\sigma_e}]$ at inverse temperature $\beta$. We use the weighted form of the minimum-cut estimate in \cite{detect}. Let $\lambda_e$ be the minimum sum of edge variances over cuts separating the endpoints of $e$. Thus $s_e\le\lambda_e\le1$. For a standard normal $G$,
+\begin{equation}\label{e:mincut}
+ h_e\ge\beta\sqrt{s_e}\,\E\operatorname{sech}^2(\beta\sqrt{\lambda_e}G)
+ \quad(0<\beta<\infty),\qquad
+ h_e\big|_{\beta=\infty}\ge\sqrt{2s_e/(\pi\lambda_e)} .
+\end{equation}
+To see this, let $Z_\pm$ be the two partition sums with the bond product at $e$ prescribed, omitting its energy contribution, and put $T=(2\beta)^{-1}\log(Z_-/Z_+)$. Then $\av{\sigma_e}=\tanh(\beta(\sqrt{s_e}J_e-T))$. Given the bonds off a minimizing cut, $T$ is odd in the other cut Gaussians by a spin flip on one shore. Its derivative in coordinate $f$ has absolute value at most $\sqrt{s_f}$. Gaussian isoperimetry applied to the two median half-level sets gives
+\[
+ \PP\{|T|>t\}\le \PP\{\sqrt{\lambda_e-s_e}|G|>t\}\qquad(t\ge0),
+\]
+including $T=0$ when the other cut variances vanish. Gaussian integration by parts in $J_e$ gives $h_e=\beta\sqrt{s_e}\E\operatorname{sech}^2(\beta(\sqrt{s_e}J_e-T))$. Averaging first in $J_e$ gives an even nonincreasing function of $|T|$ by decomposing the squared hyperbolic secant into centered intervals. Substitute the stochastic bound and add the independent Gaussians. Taking the zero-temperature limit proves \eqref{e:mincut}, since the squared hyperbolic secant has integral two. Restricting to $|G|\le\min(1,\beta^{-1})$ shows $h_e\ge c_{\beta_0}\sqrt{s_e}$ for $\beta\ge\beta_0$.
+
+Let $c_\alpha$ be the orthonormal Gaussian Hermite coefficients of $F_\beta$ and $\mathbf e_e$ the unit multi-index at $e$. The derivative $\partial_e F_\beta=\sqrt{s_e}\av{\sigma_e}$ holds almost everywhere, also for the Lipschitz maximum. Gaussian integration by parts gives
+\[
+ c_{2\mathbf e_e}=\sqrt{s_e/2}\,h_e,\qquad
+ b_p(\beta)=\frac2n\sum_{|\alpha|\ge1}|\alpha|(1-p)^{|\alpha|-1}c_\alpha^2 .
+\]
+The second equality follows by expanding the two correlated gradients. Keeping just the displayed individual quadratic coefficients in the variance and response proves \eqref{e:lower} since $\sum_e s_e^2=na/2$.
+
+\section{Transfer of the spectral estimate}
+
+We detail the changes needed in the low-degree calculation of \cite{bond}. All parameters below use $D=a^{-1/2}$, which need not be the graph's average degree. It suffices to consider large $D$. Use $K=\lfloor R\rfloor$, and let the Gaussian smoothing correlation be $s=\exp(-1/K)$. The Dirichlet sum is at most $L^2\le n/2$. The expected maximum is at most $Cn$ since each spin score has variance $L^2$. Consequently the smoothed Hessian $A=\nabla^2T_s F_\beta$ is positive semidefinite with
+\[
+ \E\tr A\le Cn,\qquad \E\tr A^2\le CKn .
+\]
+These follow by Gaussian integration by parts and Hermite differentiation just as in \cite{bond}.
+
+For repeated coordinates use the scalar monotonicity estimate of \cite{bond} at fixed other bonds on $\av{\sigma_e}$. It gives
+\[
+ \sum_e\sum_{\alpha:\alpha_e\ge2}\alpha_e c_\alpha^2
+ \le C\sum_e s_e h_e
+ \le C n\sqrt a .
+\]
+Indeed $\sum_e h_e^2\le2n\log2$ by taking the expected maximum of $\sum_e h_e J_e\sigma_e$ over all signs to bound $\sum_e h_e^2$ and using the Gaussian maximum estimate. Multiplication by $K$ suffices to control the degree-weighted mass through degree $K$.
+
+For the square-free terms first discard those containing an edge with $s_e>1/D$. The total discarded unweighted mass is at most
+\[
+ \sum_{s_e>1/D}\E|\partial_e F_\beta|^2
+ \le\sum_{s_e>1/D}s_e\le Dna/2=n/(2D).
+\]
+Only the family of coefficients in the estimate is restricted. The Hessian still uses all coordinates. On the remaining family, the sum of squared coefficients using any one edge is at most $1/D$, and the sum over edges incident to a given vertex $i$ is at most $v_i\le1$. The even-degree condition on every square-free edge set still follows from sign gauge invariance. These are precisely the edge and vertex bounds used in the weighted excursion and metric portions of \cite{bond}. In particular at size $k\le K$ the co-occurrence matrix with unit diagonal has row sums at most $1+K$. Removing sets with a large co-occurrence weight on an edge costs at most $CnK/\sqrt D$, and the triple deletion costs at most $n(1+K)^2e^{-2K}$. The cycle segment, weighted trace sums, matrix moment bound and H\"older estimate now apply unchanged. Together with the preceding deletion and repeated-coordinate bounds this gives
+\begin{equation}\label{e:low}
+ \sum_{1\le|\alpha|\le K}|\alpha|c_\alpha^2\le C n e^{-c K}
+\end{equation}
+uniformly in temperature. Dividing the Dirichlet bound by $K+1$ on the tail proves the variance bound. Also $A_0(q):=b_q(\beta)/v\le C e^{-cqR}$ by the gradient expansion and $v\ge v_0$.
+
+For clarity we give the remaining prediction argument. Put $Y=(\sqrt{s_e}\tau_e/L)_e$ at inverse temperature $\beta$ and $M_\beta(J)=\E[YY^\top\mid J]$. For $u^2=p(2-p)$ and $\beta Lu\ge1$, the general convex smoothing proposition of \cite{bond}, applied to the uniform spin law pushed onto $(\sqrt{s_e}\sigma_e)_e$, yields
+\[
+ \E\|M_\beta(J)\|_{\HS}^2\le C A_0(u^2/2)\le Ce^{-cpR}.
+\]
+For $\beta Lu<1$ the normalized partition function is at least one by Jensen. Under the uniform spin law $\E_0 YY^\top=\operatorname{diag}(s_e/L^2)$ has operator norm at most $1/L^2$. Conditional Cauchy--Schwarz against a unit Hilbert--Schmidt test matrix, followed by taking the supremum before averaging as in \cite{bond}, gives
+\[
+ \E\|M_\beta(J)\|_{\HS}^2\le L^{-2}e^{2\beta^2 L^2}\le C n^{-1} e^{2/p}.
+\]
+Since $n\ge v^2/a$ by Cauchy--Schwarz, this suffices for $pR\ge4$, and bounded $pR$ follows from $\|M_\beta(J)\|_{\HS}\le1$. Any orthogonal projection of rank at most $r$ chosen from $J$ and independent auxiliary randomness captures expected squared norm at most $C\sqrt r\,e^{-cpR}$ by the trace inequality, adjusting constants. The rank-one projection onto the first sampled bond vector gives \eqref{e:upper}. Together with \eqref{e:lower} and Cauchy--Schwarz this proves Theorem~\ref{t:main}.
+
+\begin{thebibliography}{9}
+\bibitem{bond} EA project, \emph{Bond chaos and superconcentration on graphs of growing degree}, companion research draft, \texttt{EA\_bond\_chaos.tex}, 17 December 2026.
+\bibitem{detect} EA project, \emph{How many spins reveal the original disorder? A local threshold in high-dimensional spin glasses}, companion research draft, \texttt{EA\_local\_detection.tex}, 17 December 2026.
+\bibitem{profiles} EA project, \emph{An averaged criterion for the mean-field transition in a Gaussian variance profile}, companion research draft, \texttt{EA\_diffuse\_profiles.tex}, 17 December 2026.
+\end{thebibliography}
+\end{document}

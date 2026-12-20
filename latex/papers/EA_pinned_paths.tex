@@ -1,0 +1,1038 @@
+\documentclass[11pt]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,microtype}
+\usepackage[margin=1.04in]{geometry}
+\usepackage[colorlinks=true,allcolors=blue]{hyperref}
+\newcommand{\E}{\mathbb E}
+\newcommand{\PP}{\mathbb P}
+\newcommand{\R}{\mathbb R}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\one}{\mathbf 1}
+\newcommand{\av}[1]{\langle #1\rangle}
+\newcommand{\dd}{\,\mathrm d}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{proposition}[theorem]{Proposition}
+\title{Pinned spins and the susceptibility matrix through second order in the Edwards--Anderson model}
+\author{Research note}
+\date{}
+\begin{document}
+\maketitle
+\begin{abstract}
+We bound squared correlations with independent symmetric disorder by a sum over self-avoiding paths with weights $\E\tanh^2 K_e$. Keeping three losses in the recursion gives a sharper result for Gaussian nearest-neighbor bonds in high dimension. For $D=2d$, bond variance $\lambda/D$ and $\lambda=1+3/D+t/D^2$, the largest susceptibility row on any finite subgraph of $\Z^d$ is at most $(1+o(1))D^2/(43/3-t)$ for fixed $t<43/3$. For free spins, the matrix of squared correlations averaged over disorder differs from the corresponding killed walk resolvent by $O(D^{3/2})$ in maximum absolute row sum. We obtain the limiting mass profile on boxes including the crossover at side of order $D^{3/2}$. We extend the comparison to narrower boxes beyond this parameter range and compute their susceptibility and leading eigenvalue on different scales. These results give a one-sided estimate on the onset of divergence.
+\end{abstract}
+
+\section{Statements}
+On a finite simple graph $G=(\mathcal V,\mathcal E)$ let $\av{\cdot}$ denote expectation for the spin law
+\[
+ \mu(\sigma)\propto \exp\Big(\sum_{e=uv\in\mathcal E} K_e\sigma_u\sigma_v\Big),
+ \qquad \sigma\in\{-1,1\}^{\mathcal V},
+\]
+where the $K_e$ are independent, almost surely finite, and symmetric. Write $\E$ for disorder expectation and $q_e=\E\tanh^2 K_e$. For a set $A$ of vertices with prescribed signs $\tau$, and $x\notin A$, write
+\[
+ \Delta_x^\tau F=\tfrac12\big(\av{F}_{\tau,x+}-\av{F}_{\tau,x-}\big),
+ \quad V_x^\tau=(\Delta_x^\tau\sigma_y)_{y\in\mathcal V},
+ \quad S(A,x)=\E\|V_x^\tau\|^2.
+\]
+All norms of spin vectors are Euclidean. The subscripts mean conditioning on the specified spins. Gauge symmetry, changing each $K_{uv}$ by a deterministic factor $\epsilon_u\epsilon_v$ and each $\sigma_u$ by $\epsilon_u$, shows that $S(A,x)$ is independent of the prescribed signs. At $A=\varnothing$, global spin symmetry gives $\Delta_x^\varnothing\sigma_y=\av{\sigma_x\sigma_y}$. Thus $S(\varnothing,x)$ is a susceptibility row and $\chi_G=|\mathcal V|^{-1}\sum_x S(\varnothing,x)$ is the spin glass susceptibility.
+
+\begin{theorem}\label{th:path}
+For any such graph and any deterministic pins,
+\begin{equation}\label{eq:path}
+ \E(\Delta_x^\tau\sigma_y)^2\le \sum_{\pi:x\to y}\prod_{e\in\pi}q_e,
+\end{equation}
+where the sum runs over self-avoiding paths in $G\setminus A$, including the empty path at $y=x$. In particular, for maximum degree at most $D$ and $q_e\le q$ with $(D-1)q<1$,
+\[
+ S(A,x)\le 1+\frac{Dq}{1-(D-1)q}.
+\]
+\end{theorem}
+
+For the sharper result let $G$ be any finite nearest-neighbor subgraph of $\Z^d$, $D=2d$, with $K_e=aJ_e$ for independent standard Gaussians $J_e$, $a^2=c=\lambda/D$.
+
+\begin{theorem}\label{th:upper}
+Let $\lambda=1+3/D+t/D^2$. Uniformly in $G,A,x$ and $t$ in a compact subset of $(-\infty,43/3)$,
+\begin{equation}\label{eq:upper}
+ S(A,x)\le (1+o(1))\frac{D^2}{43/3-t},\qquad D\longrightarrow\infty.
+\end{equation}
+For each $\epsilon>0$, at all sufficiently large $d$ the supremum of susceptibility over finite subgraphs is finite simultaneously for
+\[
+ 0\le \lambda\le 1+\frac3D+\frac{43/3-\epsilon}{D^2}.
+\]
+\end{theorem}
+
+In particular the infimum of $\lambda\ge0$ at which the free-box susceptibility is unbounded in side length, taken to be infinity for an empty set, has a corresponding second-order lower bound. The theorem does not imply that this infimum is finite. The constant in \eqref{eq:upper} agrees with the value predicted by the formal expansion of Fisher and Singh and with the local calculation in the project manuscript \cite{project}. Our argument uses no estimate from that calculation.
+
+\section{Flipping the incident bonds}
+Write $s=(A,x)$, $S_s=S(A,x)$, and let the available neighbors be those $i\sim x$ with $i\notin A$. The next state is $s_i=(A\cup\{x\},i)$, with $x$ pinned to $+1$. Put $W_i=\|V_i^{\tau,x+}\|^2$. In the law with pins $\tau,x+$ and edge $xi$ removed write $m_i=\av{\sigma_i}_{\tau,x+}^{G\setminus xi}$. The influence $V_i^{\tau,x+}$ is unchanged by removal of $xi$, because both endpoints are fixed in each of its two conditional expectations.
+
+\begin{lemma}\label{lem:sign}
+If $F$ does not depend on $\sigma_x$, then
+\begin{equation}\label{eq:sign}
+ \E(\Delta_x^\tau F)^2
+ \le \sum_{i\ {\rm available}}\E\left[
+ t_{xi}^2\frac{(1-m_i^2)^2}{(1-t_{xi}^2m_i^2)^2}(\Delta_i^{\tau,x+}F)^2\right],
+ \qquad t_e=\tanh K_e.
+\end{equation}
+Here $F$ is a deterministic function of the spins.
+\end{lemma}
+\begin{proof}
+Condition on all variables off the star at $x$ and on the magnitudes of its bonds. Represent the remaining signs by independent fair signs $\omega$, using an auxiliary sign at zero. For $f(\omega)=\av F_{\tau,x+}$, reversing all signs gives $f(-\omega)=\av F_{\tau,x-}$. The mean square of $(f(\omega)-f(-\omega))/2$ is at most the sum of the mean squares of $(f(\omega)-f(\omega^e))/2$, where $\omega^e$ flips just sign $e$. Indeed the former counts each squared Walsh coefficient of odd degree once, and the latter counts every coefficient with multiplicity equal to its degree.
+
+A flip to a pinned neighbor costs zero. At an available $i$, the law with the edge deleted has spin mean $m_i$. Restoring the edge replaces that mean by $(m_i+t_{xi})/(1+t_{xi}m_i)$ and leaves both laws conditioned on $\sigma_i$ unchanged. Taking the half difference at $t_{xi}$ and $-t_{xi}$ gives \eqref{eq:sign}.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{th:path}]
+Dropping the fraction, which is at most one, and using independence of $\Delta_i^{\tau,x+}F$ and $K_{xi}$ gives the single-step path bound. For $F=\sigma_y$, stop at $x=y$ with value one or at a pinned target with value zero. The pinned set increases by one vertex per step, so iteration proves \eqref{eq:path}. The path count at length $k\ge1$ is at most $D(D-1)^{k-1}$.
+\end{proof}
+
+For the rest of the proof take Gaussian bonds of common variance $c$. Put $q=\E t_e^2$, and define
+\[
+ \psi(m)=1-q^{-1}\E\left[t_e^2(1-m^2)^2/(1-t_e^2m^2)^2\right],
+ \qquad L_{si}=\E[\psi(m_i)W_i].
+\]
+The expectation in the definition of $\psi$ acts only on $t_e$. Applying \eqref{eq:sign} at all $y\ne x$ gives
+\begin{equation}\label{eq:main}
+ S_s\le 1+q\sum_{i\ {\rm available}}(S_{s_i}-L_{si}).
+\end{equation}
+Indeed the omitted $y=x$ coordinate of the next influence is zero. The function $\psi$ is even, nonnegative and increasing in $|m|$. Uniformly for $|m|\le1$ and $c\to0$,
+\begin{equation}\label{eq:psi}
+ \psi(m)\ge (1-O(c))(2m^2-m^4).
+\end{equation}
+To see this, for $0\le u<1$ the difference $(1-m^2)^2[(1-um^2)^{-2}-1]$ is at most $2um^2$. Now $\E t_e^4/q=O(c)$.
+
+We will need the following expansions, uniform for bounded $t$,
+\begin{align}
+ q &= c-2c^2+\tfrac{17}3c^3+O(c^4)
+     =D^{-1}+D^{-2}+(t-19/3)D^{-3}+O(D^{-4}),\nonumber\\
+ r &=(D-1)q=1+(t-22/3)D^{-2}+O(D^{-3}).\label{eq:q}
+\end{align}
+They follow from Taylor expansion of $\tanh^2$ and the Gaussian moments.
+
+\section{A weighted lower bound using short paths}\label{sec:local}
+Assume the graph has an edge. Define
+\[
+ S_*=\max\{S(A,x): x\notin A,\ \text{$x$ has a neighbor in $A$}\}.
+\]
+Every next state in \eqref{eq:main} lies in this class. In this section take all pins positive, as permitted by gauge symmetry. We keep $t$ in a fixed compact set and let $D$ grow.
+
+\begin{lemma}\label{lem:chord}
+If $i$ has a neighbor in $A$ then $L_{si}\ge (2-o(1))D^{-1}S_{s_i}$.
+\end{lemma}
+\begin{proof}
+For such a neighbor $w$, conditioning on all bonds except $iw$ gives $m_i=\tanh(H+aJ_{iw})$ for a fixed $H$, whereas $W_i$ is independent of $J_{iw}$. The probability that $|H+aJ_{iw}|$ belongs to $[0,h]$ is largest at $H=0$ for every $h\ge0$, by symmetry and unimodality of the Gaussian density. Thus $\E[\psi(m_i)\mid (J_e)_{e\ne iw}]\ge \E\psi(\tanh(aJ_{iw}))\ge 2c-O(c^2)$ by \eqref{eq:psi}.
+\end{proof}
+
+\begin{lemma}\label{lem:short}
+Consider an available $i$ with $S_{s_i}/S_*=1-o(1)$ and
+\begin{equation}\label{eq:small}
+ \E[m_i^2 W_i]/S_*\le D^{-2+1/8}.
+\end{equation}
+In $G\setminus xi$ suppose there are mutually edge-disjoint simple paths from $i$ to the pins $A\cup\{x\}$, one of length two and $(1+o(1))D$ of length three, with no internal pinned vertices. Then
+\[
+ L_{si}\ge(4-o(1))D^{-2} S_*.
+\]
+All errors are uniform when the errors in the hypotheses are uniform.
+\end{lemma}
+
+\begin{proof}
+Use the law defining $m_i$ and denote its expectation by $\av{\cdot}$ within this proof. Write $I=\sigma_i$, $m=\av I$, $V=V_i^{\tau,x+}/\sqrt{S_*}$ and $W=\|V\|^2$. For each selected path $\gamma$ write $k_\gamma=|\gamma|$, and let $V^\gamma$ be the vector $V$ with the couplings on $\gamma$ set to zero. For $B\subseteq\gamma$ set
+\[
+ X_{uv}=\sigma_u\sigma_v,\qquad b_B=\av{I\prod_{e\in B}X_e},\qquad
+ J_B=\prod_{e\in B}J_e,\qquad \partial_B=\prod_{e\in B}\frac{\partial}{\partial K_e}.
+\]
+In particular $b_\varnothing=m$ and $b_\gamma=1$ since the far end of the path is pinned positive.
+
+\smallskip
+\noindent\emph{Derivative bounds.}
+For one or two of the selected paths, let $U$ be the union of their edge sets. There exists a random variable $B_U\ge0$, independent of the couplings in $U$, with $\E B_U^2\le C$, which bounds the norms of $V$ and all its derivatives of order at most six in $U$, uniformly in the values of those couplings. It also bounds the corresponding quantities for $V^\gamma$ whenever $\gamma\subset U$ or $\gamma=U$.
+
+To prove this, condition on the spins at all vertices incident to $U$ in addition to the pins. Each of the two vectors defining $V$ before subtraction is a mixture of the resulting conditional spin expectation vectors. The latter are independent of the couplings in $U$ and of $K_{xi}$, since the endpoints are fixed. Mixture coefficients have bounded derivatives through order six, as follows by differentiating the finite Gibbs expectations of indicator functions with respect to the interaction coefficients. The coefficients in the difference, or in any derivative of it, sum to zero. Subtract one fixed conditional vector from every conditional vector before bounding the norms. Any difference of two vectors is a sum over single-vertex changes of the fixed signs. For such a change at $u$ the difference is twice a pinned influence at $u$, and $u$ has a fixed neighbor on one of the paths. We can restore the full graph with its original couplings because the changed edge coefficients all have fixed endpoints in these conditional vectors. The mean squared norm of each difference for a single change is thus at most $4S_*$. Only a bounded number of assignments and changes occur. A constant times the sum of these norms divided by $\sqrt{S_*}$ gives the claimed $B_U$.
+
+Consequently, uniformly in $\gamma$,
+\begin{equation}\label{eq:close}
+ \E\|V-V^\gamma\|^2=O(c),\qquad
+ \E\|V^\gamma\|^2=1+o(1),\qquad
+ \E[m^2\|V^\gamma\|^2]=o(1).
+\end{equation}
+The first bound follows by varying the path couplings from zero and using $a\sum_{e\in\gamma}|J_e|B_\gamma$. The other two follow by Cauchy--Schwarz, $\E W=1-o(1)$ and \eqref{eq:small}. Derivatives of any scalar spin moment used here are bounded by constants through order six. For disjoint paths $\gamma,\eta$ and nonempty subsets $B\subseteq\gamma$, $C'\subseteq\eta$, we therefore have
+\begin{equation}\label{eq:cross}
+ \big|\E[J_B J_{C'}\, f\, V^\gamma\cdot V^\eta]\big|
+ \le C a^{|B|+|C'|},
+\end{equation}
+where $f$ is any product of a bounded number of spin moments, or one. Indeed Gaussian integration by parts on each distinct variable differentiates the remaining factors once in its coefficient, giving a factor $a$ each time. Bounds on the derivatives and $\E B_{\gamma\cup\eta}^2$ finish the estimate.
+
+\smallskip
+\noindent\emph{Proper subsets of a path.}
+We show that $\E[b_B^2 W]=o(1)$ for singleton edges uniformly, and for pairs of edges on the paths of length three on average over those paths. By differentiating the quotient for $m$ we have for nonempty $B$
+\begin{equation}\label{eq:quot}
+ \partial_B m=b_B-\sum_{R\subsetneq B}(\partial_R m)
+ \av{\prod_{e\in B\setminus R}X_e}.
+\end{equation}
+In particular $\partial_Bm-b_B$ is bounded by a constant times the sum of $|b_R|$ for proper subsets $R$.
+
+For $B=\{e\}\subset\gamma$, the expression $\E[m V\cdot J_e b_B V^\gamma]$ is $O(D^{-1+1/16})$ by \eqref{eq:small}, Cauchy--Schwarz and independence of $V^\gamma$ and $J_e$. Integrating by parts and dividing by $a$ gives
+\[
+ o(1)=\E\partial_B(m b_B V\cdot V^\gamma)=\E[b_B^2 W]+o(1).
+\]
+In fact every term except the leading term contains $m$, and is bounded in expectation by $C(\E[m^2\|V^\gamma\|^2])^{1/2}$ by the derivative bounds. Replacing $V\cdot V^\gamma$ by $W$ costs $O(\sqrt c)$.
+
+Next choose the same two edge positions $B_\gamma$ in each of the paths of length three, ordered from $i$. In this paragraph the letter $B_\gamma$ denotes the chosen edge set, and no derivative envelope is used with this notation. Then
+\[
+ \E\left\|\sum_{|\gamma|=3} J_{B_\gamma} b_{B_\gamma} V^\gamma\right\|^2
+ =O(D+D^2a^4)=O(D)
+\]
+by bounding $|b_{B_\gamma}|\le1$ and using independence of the remaining factors on the diagonal, and by \eqref{eq:cross} off it. The expected inner product of this sum with $m V$ is $O(D^{-1+1/16}\sqrt D)=o(1)$. Integrating by parts twice in each summand now gives
+\[
+ o(1)=a^2\sum_{|\gamma|=3}\E\partial_{B_\gamma}(m b_{B_\gamma} V\cdot V^\gamma)
+     =a^2\sum_{|\gamma|=3}\E[b_{B_\gamma}^2W]+o(1).
+\]
+For the second equality, every derivative falling on a factor other than $m$ leaves a derivative of $m$ of order at most one. By \eqref{eq:quot} these terms and the correction to $b_{B_\gamma}$ contain $m$ or a singleton $b_R$, whose mean square weighted by $\|V^\gamma\|^2$ is $o(1)$ by \eqref{eq:close} and the singleton estimate. Cauchy--Schwarz and the derivative bounds make the error per path $o(1)$ before multiplication by $a^2$. Since $a^2D\to1$, this proves the assertion for pairs. It applies to all three possible position choices.
+
+\smallskip
+\noindent\emph{Complete paths.}
+Put
+\[
+ T=\sum_\gamma a^{k_\gamma}J_\gamma V^\gamma,
+ \qquad \Lambda=\sum_\gamma a^{2k_\gamma}=(2+o(1))D^{-2}.
+\]
+Then
+\begin{equation}\label{eq:test}
+ \E[mV\cdot T]=(1+o(1))\Lambda,\quad
+ \E\|T\|^2=(1+o(1))\Lambda,\quad \E[m^2\|T\|^2]=o(\Lambda).
+\end{equation}
+For the first identity the term of path $\gamma$ is $a^{2k_\gamma}\E\partial_\gamma(m V\cdot V^\gamma)$. The leading term after differentiation is $b_\gamma V\cdot V^\gamma=V\cdot V^\gamma$. By \eqref{eq:quot}, all other terms involve proper subsets. Their errors are $o(1)$ before the factor $a^{2k_\gamma}$, averaged separately at each length. This follows by the same Cauchy--Schwarz bound as for pairs, now also using Cauchy--Schwarz over the paths of length three. For the other identities the off-diagonal contribution is $O(\Lambda^2)$ by \eqref{eq:cross}. On the diagonal use \eqref{eq:close} and independence of $V^\gamma$ and $J_\gamma$. With the multiplier $m^2$, use Cauchy--Schwarz to bound $\E[J_\gamma^2 m^2\|V^\gamma\|^2]$ by
+\[
+ \big(\E[J_\gamma^4\|V^\gamma\|^2]\big)^{1/2}
+ \big(\E[m^2\|V^\gamma\|^2]\big)^{1/2}=o(1).
+\]
+
+Finally $m^2/\psi(m)\le(1+O(c))(1+m^2)/2$ by \eqref{eq:psi}, defining the ratio to be zero at $m=0$. Hence
+\[
+ (\E[mV\cdot T])^2\le
+ \E[\psi(m)W]\ \E\left[\frac{m^2}{\psi(m)}\|T\|^2\right]
+ \le \E[\psi(m)W]\ (\tfrac12+o(1))\Lambda.
+\]
+Together with \eqref{eq:test} this yields the asserted lower bound.
+\end{proof}
+
+\section{Following states from a maximum}
+\begin{proof}[Proof of Theorem~\ref{th:upper}]
+An edgeless graph is immediate. We first prove the upper bound for $S_*$. It suffices to work along any sequence of graphs and parameters in the indicated compact set on which $S_*\ge\delta D^2$ for some $\delta>0$. Put
+\[
+ b=r-1+S_*^{-1},\qquad d_s=1-S_s/S_*,\qquad
+ h_s=D-1-\#\{i\ \text{available at }s\}.
+\]
+We use only states with at least one pinned neighbor, so $h_s\ge0$. In particular $h_s=0$ means all $D$ lattice edges are present and exactly one neighbor is pinned. At a maximizing state, \eqref{eq:main} implies $b\ge0$, and \eqref{eq:q} shows $b=O(D^{-2})$.
+
+Start at a maximizing state, choosing one deterministically. From any live state give each available $i$ probability $1/(D-1)$ and go to $s_i$. With the remaining probability $h_s/(D-1)$ enter an absorbing cemetery state $\dagger$. Use $\mathbf P,\mathbf E$ for this chain, write $s_k$ for the state at time $k$, $x_k$ for its vertex while alive, and put $\ell_k=L_{s_ki}/S_*$ for a live move $i=x_{k+1}$ and zero otherwise. The quantities $L$ and $S$ already include disorder averaging.
+
+First set $d_\dagger=1$. By \eqref{eq:main},
+\[
+ d_{s_k}\ge -b+r\,\mathbf E[d_{s_{k+1}}+\ell_k\mid s_k].
+\]
+This holds at $\dagger$ as well since $-b+r=1-S_*^{-1}$. Starting with $d_{s_0}=0$, for each fixed horizon $T$ we obtain, uniformly in $0\le k\le T$,
+\begin{equation}\label{eq:near}
+ \mathbf E d_{s_k}=O_T(D^{-2}),\qquad
+ \mathbf E\ell_k=O_T(D^{-2}),\qquad
+ \mathbf E[\one_{\{s_k\ne\dagger\}} h_{s_k}]=O_T(D^{-1}).
+\end{equation}
+The last estimate uses the probability of being dead at time $k+1$. Here and below constants can depend on $\delta$ and the compact set. To count each death once, set $d^\circ_\dagger=0$ and $d_s^\circ=d_s$ on live states. The same inequality holds with $d^\circ$ and with $\ell_k$ replaced by $\ell_k+\one_{\{s_k\ne\dagger,\ s_{k+1}=\dagger\}}$, using $b\ge0$ at $\dagger$. Iteration gives
+\begin{equation}\label{eq:telescope}
+ b\sum_{k=0}^{T-1}r^k\ge
+ \sum_{k=0}^{T-1}r^{k+1}
+ \left(\mathbf E\ell_k+\mathbf P(s_k\ne\dagger,\ s_{k+1}=\dagger)\right).
+\end{equation}
+
+\smallskip
+\noindent\emph{A third side of a square.}
+Fix $k\ge2$. With probability $1-O_T(D^{-1})$ the last three vertices $w=x_{k-2},v=x_{k-1},x=x_k$ are alive, all three states have $h=0$, and the last two directions are perpendicular. Indeed \eqref{eq:near} handles the first conditions, and at most one forward choice continues in the previous direction. Under these conditions $i=w+x-v$ is available at $x$, since $x$ has all edges present and only $v$ pinned among its neighbors. Also $iw$ is present because $w$ had all edges present. Denote by $C_k$ the event of these conditions and of the next choice being this $i$. Thus $\mathbf P(C_k)=(1+o(1))/D$. At $s_{k+1}$ the two distinct neighbors $x,w$ are pinned, so
+\[
+ \mathbf P(s_{k+1}\ne\dagger,\ s_{k+2}=\dagger)\ge (1-o(1))D^{-2}.
+\]
+By Lemma~\ref{lem:chord} the loss at the move itself satisfies
+\begin{equation}\label{eq:extra}
+ \mathbf E[\one_{C_k}\ell_k]\ge(2-o(1))D^{-1}
+ \mathbf E[\one_{C_k}(1-d_{s_{k+1}})]\ge (2-o(1))D^{-2}
+\end{equation}
+by \eqref{eq:near}.
+
+\smallskip
+\noindent\emph{Typical moves.}
+Fix $k\ge1$. With probability $1-o(1)$ the states at $v=x_{k-1},x=x_k,i=x_{k+1}$ are alive with $h=0$, the two steps are perpendicular, $d_{s_{k+1}}\le D^{-1/4}$, and \eqref{eq:small} holds. This follows from \eqref{eq:near}, Markov's inequality and \eqref{eq:psi}. We may also require that all but at most $D^{1/2}$ of the available neighbors $j$ of $x$ satisfy $h_{(s_k)_j}=0$ in their respective next states. Indeed the expected number of exceptions at a live $x$ is at most $(D-1)\mathbf E[\one_{\{s_{k+1}\ne\dagger\}} h_{s_{k+1}}]=O_T(1)$, by the uniform transition rule. These requirements exclude $C_k$ whenever $k\ge2$.
+
+For these moves all edges of $i$ and $v$ are present and the vertex $z=i+v-x$ is an unpinned neighbor of $i$. Thus $i,z,v$ gives a two-edge path to a pin. For every available $j$ as above with $j-x$ perpendicular to $i-x$, take
+\[
+ i,\quad i+j-x,\quad j,\quad x.
+\]
+The middle edge is present since $j$ has all edges present. Both internal vertices are free because $i$ has only $x$ pinned among its neighbors in its next state and $j$ was available. These paths and the two-edge path are edge-disjoint, since $j\ne v$ and the offsets $j-x$ are distinct and perpendicular to $i-x$. Their counts meet Lemma~\ref{lem:short}, which supplies a contribution at least $(4-o(1))D^{-2}$ to $\mathbf E\ell_k$ from the typical moves.
+
+\smallskip
+\noindent\emph{Summation.}
+For every fixed $3\le k<T$, the two disjoint contributions to $\mathbf E\ell_k$ total at least $(6-o(1))D^{-2}$. The probability of dying in that step is at least $(1-o(1))D^{-2}$ from $C_{k-1}$. By \eqref{eq:telescope},
+\[
+ \liminf_{D\to\infty}D^2 b\ge 7(T-3)/T.
+\]
+Letting $T$ increase and using \eqref{eq:q} gives
+\[
+ D^2/S_*\ge 43/3-t-o(1).
+\]
+This holds along every sequence with $S_*\ge\delta D^2$. It proves the desired upper bound for $S_*$, since any violating sequence would satisfy that lower size condition for some $\delta>0$. Every other row is bounded by $1+DqS_*$ by \eqref{eq:main}, giving \eqref{eq:upper}. For the final assertion, $\lambda\le1+3/D$ is covered by Theorem~\ref{th:path} and \eqref{eq:q} at $t=0$, using monotonicity of $q$ in $\lambda$. The remaining interval is compact in $t$ and follows from \eqref{eq:upper}.
+\end{proof}
+
+\section{Weighted estimates for spin products}\label{sec:weighted}
+
+The proof extends to sources at many sites and gives exponential tails. A spin product $F_j=\prod_{v\in T_j}\sigma_v$ is indexed by a deterministic vertex set $T_j$. Include arbitrary finite families and arbitrary positive weights $w_j(x)$ satisfying
+\[
+ w_j(x)\le e^{\gamma/D^2}w_j(i)\quad (i\sim x).
+\]
+Zero coordinates may simply be omitted. Put
+\begin{align*}
+ \mathcal S(A,x)&=e^{-h|A|}\sum_j w_j(x)\E(\Delta_x^\tau F_j)^2,\\
+ \mathcal B&=\max_{A,x\notin A}e^{-h|A|}\sum_{j:\,x\in T_j}w_j(x)\E(\Delta_x^\tau F_j)^2.
+\end{align*}
+These are again independent of the pin signs by the gauge transformation.
+
+\begin{theorem}\label{th:weighted}
+Let $\lambda=1+3/D+t/D^2$ with $t$ in a fixed compact set. Suppose $h,\gamma\ge0$ and $\xi=43/3-t-\gamma-D^2h$ is bounded below by a positive constant. Then, uniformly over the families, weights and graphs just specified,
+\begin{equation}\label{eq:weighted}
+ \max_{A,x\notin A}\mathcal S(A,x)\le (1+o(1))D^2\mathcal B/\xi.
+\end{equation}
+In particular, for a fixed $\gamma>0$ with $t+\gamma<43/3$ bounded away from the endpoint,
+\begin{equation}\label{eq:spatial}
+ \sup_{A,x\notin A}\sum_y e^{\gamma\|x-y\|_1/D^2}\E(\Delta_x^\tau\sigma_y)^2
+ \le C D^2.
+\end{equation}
+\end{theorem}
+
+\begin{proof}
+For $\mathcal B=0$ the recursion below gives zero by induction on the number of free vertices. Otherwise divide the weights by $\mathcal B$ to assume it is one. In the proof above replace each influence vector at $(A,x)$ by
+\[
+ \big(e^{-h|A|/2}\sqrt{w_j(x)}\,\Delta_x^\tau F_j\big)_j,
+\]
+and use its expected squared norm in the maximum. In \eqref{eq:sign} omit all coordinates with $x\in T_j$, whose contribution to the left side is bounded by one. Add them to the right side, which is nonnegative coordinate by coordinate. Comparing weights at successive states gives \eqref{eq:main} with the coefficient $q$ there replaced by $\widehat q=e^{h+\gamma/D^2}q$, while $\psi$ retains its original definition and $W_i$ uses the new vector of the next state.
+
+Here are the details ensuring that the short-path calculation is unchanged. All estimates in Lemmas~\ref{lem:chord} and~\ref{lem:short} use $W_i$ at that next state, with the same weights in all changes of the couplings. In the derivative envelope, a vector of conditional means now has coordinates indexed by $F_j$ with the next-state weights. For a change of a single spin $u$ among the conditioned vertices, the squared weights used for the difference are at most $e^{O(h+\gamma/D^2)}$ times those in $\mathcal S$ at $u$. Indeed $u$ is within three graph steps of $i$, and only a bounded number of pins have been changed. Thus the bound on the mean squared norm of the difference still holds up to a constant independent of the number of coordinates. No other argument there depends on the test family. In \eqref{eq:near}--\eqref{eq:telescope} and the final summation take
+\[
+ \widehat r=(D-1)\widehat q=1+(t-22/3+\gamma+D^2 h)D^{-2}+O(D^{-3})
+\]
+in place of $r$. The loss estimates use $c$ and the original $\psi$ and hence still total seven. This gives \eqref{eq:weighted} by the same maximization. For \eqref{eq:spatial} take the family of all single spins, $h=0$ and $w_y(x)=e^{\gamma\|x-y\|_1/D^2}$.
+\end{proof}
+
+\begin{corollary}\label{cor:prediction}
+For predetermined pins $A$, all signs $\tau$ and all $y$,
+\[
+ \E\av{\sigma_y}_\tau^2\le\sum_{x\in A}\E(\Delta_x^{\tau|_{A\setminus\{x\}}}\sigma_y)^2 .
+\]
+Consequently in the regime of \eqref{eq:spatial},
+\[
+ \sum_{y:\,\operatorname{dist}_1(y,A)\ge R}\E\av{\sigma_y}_\tau^2
+ \le C|A|D^2 e^{-\gamma R/D^2}.
+\]
+\end{corollary}
+\begin{proof}
+Average over uniform independent pin signs. The conditional mean is odd in those signs by global spin symmetry, so the same Walsh inequality as in Lemma~\ref{lem:sign} applies to single pin flips. Gauge symmetry removes the averages over signs on both sides. The tail bound follows by summation of \eqref{eq:spatial}.
+\end{proof}
+
+\section{The full susceptibility matrix}\label{sec:resolvent}
+
+We now match the upper bound in large boxes. In fact we obtain an approximation to the whole matrix on any finite lattice subgraph. Write
+\[
+ X_{xy}=\E\av{\sigma_x\sigma_y}^2,\qquad
+ P(x,i)=D^{-1}\one_{\{xi\in\mathcal E\}},\qquad
+ \mu=43/3-t,\qquad r_0=1-\mu/D^2.
+\]
+Here $P$ is the walk killed on taking any missing edge. Write $\|K\|_{\infty\to\infty}=\max_x\sum_y|K_{xy}|$.
+
+\begin{theorem}\label{th:resolvent}
+Let $\lambda=1+3/D+t/D^2$ with $t$ in a compact subset of $(-\infty,43/3)$. Then uniformly on finite nearest-neighbor subgraphs of $\Z^d$,
+\begin{equation}\label{eq:resolvent}
+ \| X-(I-r_0P)^{-1}\|_{\infty\to\infty}\le C D^{3/2}.
+\end{equation}
+In particular on free boxes with $L/D^{3/2}\to\infty$,
+\begin{equation}\label{eq:massglobal}
+ D^{-2}\chi_G=\frac1{43/3-t}+o(1).
+\end{equation}
+\end{theorem}
+
+The incident expansion below adapts the second-order local calculation in \cite{project}. The new inputs for the unrestricted matrix estimate are the weighted influence bound, estimates with a free endpoint summed over the entire graph, and control of the boundary errors under the killed resolvent. We include the details since a bound on the total average mass alone would not justify taking an absolute row norm.
+
+Throughout the remaining proof let $M=D^2$, and use $C$ for constants which can depend on the indicated compact set. All estimates hold also on graphs with arbitrary deterministic deletions, by applying them directly to the new graph. For a vertex set $T$ let
+\[
+ m(T)=\av{\sigma_T},\qquad \sigma_T=\prod_{v\in T}\sigma_v,\qquad
+ W(T)=\sum_y m(T+y)^2.
+\]
+Addition between sets denotes symmetric difference, and a vertex stands for a singleton. We also write $m(i,j)=m(i+j)$. The free summation endpoint is $y$. For odd $T$ of size $p$, conditioning on $T$ gives
+\begin{equation}\label{eq:rowtail}
+ \sum_{\operatorname{dist}_1(y,T)\ge R}\E m(T+y)^2
+ \le C^p M e^{-\gamma R/D^2}
+\end{equation}
+for a fixed $\gamma>0$. Indeed apply Jensen, drop the conditional probabilities of the $2^p$ assignments and use Corollary~\ref{cor:prediction} for each one.
+
+\subsection{Averaging over spread-out endpoints}
+Let $\rho$ denote any subprobability on the vertices with largest atom at most $\epsilon$. In sums with several independently chosen endpoints the individual subprobabilities may be different. One additional endpoint may be summed with counting measure.
+
+\begin{lemma}\label{lem:diffuse}
+For $j\ge0$ and $\nu=0,1$ let $U_j^\nu(h)$ denote the supremum, over deterministic pins $A,\tau$ and the above subprobabilities, of
+\[
+ e^{-h|A|}\E\sum_{v_1,\ldots,v_j}\prod_{i=1}^j\rho_i(v_i)
+ \sum_{y}^{(\nu)}\av{\sigma_{v_1}\cdots \sigma_{v_j}\sigma_y^{\nu}}_\tau^2 .
+\]
+For $\nu=0$ there is no $y$ summation or factor. There exists $c_0>0$ such that with $\delta=c_0D^{-3}$,
+\begin{equation}\label{eq:diffuse}
+ U_{2k}^0(k\delta)\le (CD^6\epsilon)^k\quad(1\le k\le D),
+ \qquad U_2^1(2\delta)\le C D^{11}\epsilon.
+\end{equation}
+\end{lemma}
+\begin{proof}
+Choose $c_0$ less than half the lower bound for $\mu$. For $j+\nu$ positive and even, condition on the first spin, bounding the two conditional probabilities by one. If it is already pinned, remove its sign from the square. Thus
+\[
+ U_j^\nu(h)\le2e^h U_{j-1}^\nu(h).
+\]
+For $j+\nu$ odd, the product mean is odd in the pin signs. Apply the Walsh inequality in those signs and Theorem~\ref{th:weighted} to the vector of products with their indicated summation weights and $\gamma=0$. For $0\le h\le D\delta$ this gives
+\begin{equation}\label{eq:diffuse-rec}
+ U_j^\nu(h+\delta)
+ \le CD^2\delta^{-1}\big(j\epsilon\, U_{j-1}^\nu(h)+\nu\, U_j^0(h)\big),
+\end{equation}
+dropping zero summands. The pin flips cost at most $\sup_{p\ge1}p e^{-\delta p}\le\delta^{-1}$ after paying the original penalty at the remaining pins. Gauge invariance applies to each squared monomial. For the source at $x$ at least one of the labels equals $x$. Remove one such label, writing its product as $\sigma_x F$. The identity
+\[
+ \Delta_x^\tau(\sigma_x F)
+ =\tfrac12(\av F_{\tau,x+}+\av F_{\tau,x-})
+\]
+bounds the square by the average of the two squares with one extra pin, costing a factor at most $e^h$ in the penalty. Summing over possible removed labels costs $\epsilon$ for each ordinary label and one for a counting label. This proves \eqref{eq:diffuse-rec} even in the presence of repeated labels. Starting with $U_0^0=1$ gives the first bound by induction. Next $U_0^1(\delta),U_1^1(\delta)\le CD^5$, so the same recursion gives the second bound.
+\end{proof}
+
+Use the unrestricted simple walk $\widehat P$ on $\Z^d$, and fix $N=200$. For every starting site $u$, $\rho(v)=\widehat P^N(u,v)$ restricted to the graph has maximum at most $(N/D)^{N/2}$, by the return count with paired opposite increments and Cauchy--Schwarz. For fixed $n\ge1$ and $\|u-v\|_1=l$ we will also use
+\begin{equation}\label{eq:walk}
+ \widehat P^n(u,v)\le C_n D^{-(n+l)/2}
+\end{equation}
+when $n\ge l$ and $n-l$ is even, and zero otherwise. After choosing the positions of the $l$ net steps the remaining steps are opposite pairs. This proves the bound.
+
+\begin{lemma}\label{lem:smooth}
+For the above $\rho$ and every fixed set $R$ of vertices, put $Y_R=\sum_v\rho(v)m(R+v)^2$. There is an event of probability at most $D^{-60D}$ off which $Y_R\le D^{-12}$ simultaneously for all $R$. For any odd $T$,
+\begin{equation}\label{eq:smoothW}
+ \E Y_R\le C D^{-40},\qquad
+ \E[W(T)Y_R]\le C^{|T|} M D^{-12}.
+\end{equation}
+Also, for two such measures $\rho_1,\rho_2$ and any fixed set $R$,
+\begin{equation}\label{eq:smoothtwo}
+ \sum_{v,w}\rho_1(v)\rho_2(w)\E W(R+v+w)\le C^{1+|R|}D^{-80}.
+\end{equation}
+\end{lemma}
+\begin{proof}
+Given the bonds, take two independent samples and put $\eta_v=\sigma_v^1\sigma_v^2$, $Z=\sum_v\rho(v)\eta_v$. Cauchy--Schwarz gives $Y_R=\av{\eta_R Z}^{\otimes 2}\le(\av{Z^2}^{\otimes 2})^{1/2}$, where the brackets here denote expectation under the product law. Use \eqref{eq:diffuse} with $k=1$ for the first moment. Further, by Jensen,
+\[
+ \E\big(\av{Z^2}^{\otimes 2}\big)^D\le\E\av{Z^{2D}}^{\otimes 2}
+ \le (CD^6(N/D)^{N/2})^D.
+\]
+Markov's inequality at $D^{-24}$ gives the exceptional probability claimed. For its contribution to $\E[W(T)Y_R]$, sites within lattice distance $D^3$ of $T$ number at most $|T|(2D^3+1)^d$, and all others are covered by \eqref{eq:rowtail}. This proves \eqref{eq:smoothW}. For \eqref{eq:smoothtwo} condition on all vertices of $R$, drop the probabilities of the assignments after Jensen and apply $U_2^1(2\delta)$, at cost $2^{|R|} e^{2\delta |R|}$.
+\end{proof}
+
+\section{Moving marked vertices under a row weight}\label{sec:marks}
+
+We give a comparison for use with a whole row of squared correlations. In this section derivatives in the incident Gaussian variables are taken with respect to the standard normals. At a vertex $u$ write $F_u$ for the partition function divided by its value with the incident edges set to zero. Then
+\begin{equation}\label{eq:Fdiff}
+ \partial_{J_{uv}}(F_u m(S))=aF_u m(S+u+v),\qquad
+ \|\nabla_u\log F_u\|\le \sqrt\lambda.
+\end{equation}
+
+\begin{lemma}\label{lem:odd}
+For a standard Gaussian vector and a smooth even $L$-Lipschitz function $V$, every smooth odd $g$ of at most exponential growth together with its derivatives satisfies
+\[
+ \E e^V g^2\le C_L \E e^V|\nabla g|^2 .
+\]
+\end{lemma}
+\begin{proof}
+Center $V$ and normalize $\E e^Vg^2=1$. Assume $I=\E e^V|\nabla g|^2\le1$, the other case being immediate. The Gaussian entropy bound $\operatorname{Ent}(h^2)\le2\E|\nabla h|^2$ for $h=g e^{V/2}$ gives $\E h^2\log h^2\le4+L^2$. To recall its proof, for the Gaussian averaging operator $P_s f(z)=\E_{z'} f(e^{-s}z+\sqrt{1-e^{-2s}}z')$, differentiation of $\E(P_s f)\log(P_s f)$ and integration by parts give derivative $-\E|\nabla P_s f|^2/(P_s f)$. Its absolute value is at most $e^{-2s}\E|\nabla f|^2/f$ by Cauchy--Schwarz. Integrate to infinity with $f=h^2$, first with positive regularizations and then by dominated convergence. Applying the same inequality to $e^{sV/2}$ and integrating the derivative of $s^{-1}\log\E e^{sV}$ gives $\E e^{\pm V}\le e^{L^2/2}$.
+
+Jensen under $h^2$ times Gaussian measure gives $\E |h|\ge\exp(-\E h^2\log h^2/2)$. Cauchy--Schwarz yields $\E|h|\le(\E|g|)^{1/2}(\E |g|e^V)^{1/2}\le e^{L^2/8}(\E |g|)^{1/2}$. By oddness and integration along $z\cos s+z'\sin s$ from zero to $\pi$,
+\[
+ 2\E |g|=\E |g(z)-g(-z)|\le\sqrt{2\pi}\,\E|\nabla g|
+ \le\sqrt{2\pi}\,e^{L^2/4}\sqrt I .
+\]
+Here position and velocity are independent standard Gaussian vectors at each time. Combining gives a positive lower bound on $I$ depending only on $L$.
+\end{proof}
+
+For a nonnegative linear combination $\mathcal W$ of the $W(T)$ for odd $T$, define an operator on the coefficients by
+\[
+ L_uW(T)=D^{-1}\sum_{v\sim u}W(T+u+v),\qquad
+ \mathcal W^+=\sum_{l\ge0}\rho^l L_u^l\mathcal W
+\]
+with $0<\rho<1/4$ here a scalar. Then $\mathcal W\le\mathcal W^+$ and $L_u\mathcal W^+\le\rho^{-1}\mathcal W^+$. The gradient of $F_u\sqrt{\mathcal W^+}$ has squared norm at most $\lambda F_u^2 L_u\mathcal W^+$ by \eqref{eq:Fdiff} and Cauchy--Schwarz on its vector of numerators. Hence $V=\log\mathcal W^+-2\log F_u$ is even and Lipschitz with constant $2\sqrt{\lambda/\rho}+4\sqrt\lambda$. To ensure positivity one can initially add $\varepsilon W(\{u\})$ and pass to the limit. Lemma~\ref{lem:odd} in the incident variables gives, whenever $F_u R$ is odd in those variables,
+\begin{equation}\label{eq:weightedmove}
+ \E R^2\mathcal W\le\frac{C_\rho}{D}\sum_{v\sim u}
+ \E\left[\mathcal W^+\left((aF_u)^{-1}\partial_{J_{uv}}(F_u R)\right)^2\right].
+\end{equation}
+We use $\lambda\le2$ and absorb it into the constant. With both weights replaced by one the estimate also holds, taking $V=-2\log F_u$. In particular for $u\in S$ one can take $R=m(S)$, and then the expression being squared is $m(S+u+v)$.
+
+\begin{lemma}\label{lem:rows}
+For any nonempty $T$ of size $p$,
+\begin{align}
+ \E m(T)^2&\le C^p D^{-\min(p/2,8)} &&(p\ \text{even}),\label{eq:even}\\
+ \E W(T)&\le C^p M D^{-\min((p-1)/2,8)} &&(p\ \text{odd}).\label{eq:odd}
+\end{align}
+For odd $p\ge3$, the power of $D^{-1}$ in \eqref{eq:odd} can be raised to two if all lattice separations are at least two. It can be raised to three if all separations are at least three, or at least two with $p\ge5$.
+\end{lemma}
+\begin{proof}
+For \eqref{eq:even}, move one mark by the unweighted comparison for $N$ steps, stopping at the first contact with a different mark. A missing edge kills the term. Since $N$ is fixed, the comparison constants cost only a fixed factor. Each contact has total probability $O(D^{-1})$ per target by \eqref{eq:walk}, and removes two marks. Without contact, dropping restrictions on the walk gives a terminal bound $O(D^{-40})$ by \eqref{eq:smoothW}. Iterating to depth at most eight gives the stated estimate with at most a polynomial loss in $p$, absorbed in $C^p$.
+
+For \eqref{eq:odd} start with \eqref{eq:rowtail} and take $p\ge3$. Move two marks alternately for $N$ steps each by the unweighted comparison on $m(T+y)^2$. Stop at any contact among the marks or with $y$, including initial coincidences with $y$. For a contact among the marks use the same estimate as before, since the difference of the two moving walks is also a simple walk. After fixing their displacements the remaining sum over $y$ is bounded by the row with $p-2$ marks. For a contact with $y$ there is only one $y$ per choice of the walks, contact time and mark. Use \eqref{eq:even} for the remaining $p-1$ distinct sites. The unrestricted terminal sum is bounded by \eqref{eq:smoothtwo}. Iterating to depth at most eight again proves the bound. With all separations at least $b=2$ or $3$, the first contact among marks has cost $O(pD^{-b})$ by \eqref{eq:walk}. For $p\ge5$ the remaining row gains another power. Contacts with $y$ always cost $O(C^p/D)$ for $p\ge3$, which is $O(C^p M D^{-3})$. This proves the improvements.
+\end{proof}
+
+\begin{lemma}\label{lem:product}
+Let $S$ be a nonempty even set, $u\in S$, and $T$ odd. If the lattice separation of $u$ from $S\setminus\{u\}$ is at least $b$, $1\le b\le5$, then
+\begin{equation}\label{eq:product}
+ \E[m(S)^2 W(T)]\le C^{1+|T|}|S| M D^{-b}.
+\end{equation}
+We allow $b=2$ also when all edges from $u$ to other marks are absent. For $|S|\ge4$ and all separations at least two, the bound improves to $C^{1+|T|}|S|^2 M D^{-4}$.
+\end{lemma}
+\begin{proof}
+Use \eqref{eq:weightedmove} to move $u$, expanding $\mathcal W^+$ at each step. Along with the actual step choose $l\ge0$ auxiliary steps from the same vertex, each in an independent uniform lattice direction and each toggling both endpoints in the index of $W$, with missing edges killing. The coefficient in addition to the walk probabilities after $s$ steps is $C_\rho^s\rho^{\sum l}$. Stop at first contact with a different mark, after $27$ steps with positive $l$, or after $N$ consecutive steps with $l=0$, in that order of priority. There are at most $27N$ actual steps. The final index $T'$ has size at most $|T|+2\sum l$. Thus factors $C_1^{1+|T'|}$ from subsequent bounds are summable over the choices of $l$ by taking $\rho C_1^2<1/2$.
+
+At contact discard the remaining squared mean and use \eqref{eq:rowtail} on the row. The total probability per target is $O(D^{-b})$ by \eqref{eq:walk}. With an absent direct edge and lattice distance one the first possible hit has length at least three, giving $O(D^{-2})$. After $N$ consecutive steps without changes of weight, drop restrictions on these steps and use \eqref{eq:smoothW}. For the other stopping event, fix the walk, all the integers $l$ and all but one auxiliary neighbor at each of the $27$ positive steps. Drop missing-edge restrictions on those neighbors in bounding the probability of a small final index. That index is the symmetric difference of a fixed set and $27$ independent uniform neighbors of specified vertices. If the fixed set has size at least $44$, the final size is at least $17$. Otherwise each random neighbor hits the current set with conditional probability at most $70/D$. Ending below $17$ requires at least six hits and costs $O(D^{-6})$. Apply \eqref{eq:odd} when at least $17$ sites remain, and \eqref{eq:rowtail} otherwise. This proves \eqref{eq:product}. Finally, for $|S|\ge4$ and all separations at least two, the first contact leaves at least two marks still separated by at least two. There apply the proved estimate with $b=2$ to the new weight, choosing the original $\rho$ small enough for this further factor $C_1^{1+|T'|}$. Both other stopping events already give six powers of $D^{-1}$.
+\end{proof}
+
+\section{The contributions of short paths}\label{sec:squares}
+
+Fix any deterministic function $0\le f(y)\le1$. Use the notation
+\[
+ [U]=\E\sum_y f(y) U,\qquad \|U\|^2=[|U|^2].
+\]
+For vectors, $|\cdot|$ is Euclidean. We will occasionally omit one value of $y$ by setting its weight to zero. All bounds below are uniform in $f$.
+
+\subsection{Bond factors and path remainders}
+
+Write $t_e=\tanh(aJ_e)$ and $\partial_e^*=a^{-1}\partial_{J_e}$. We record two elementary rules. For a polynomial $H$ of bounded degree in a bounded number of spin moments and bond factors, and fixed nonnegative integers $l,k$,
+\begin{equation}\label{eq:repeat}
+ \E_e[(1+|J_e|^l)|t_e|^{2k} H^2]\le C_{l,k}D^{-k}\E_e H^2 .
+\end{equation}
+Here $\E_e$ averages one bond. In fact the one-edge formula makes $H$ a polynomial of bounded degree in $t_e/a$ divided by $(1+b t_e)^h$, $|b|\le1$, with bounded $h$. The unweighted second moment bounds the sum of squares of the coefficients up to a constant because the denominator is at most $2^h$ and the finite moment matrix of $t_e/a$ tends to the positive definite Gaussian one. For the numerator bound use $|t_e|\le a|J_e|$ and $(1-|t_e|)^{-1}\le e^{2a|J_e|}$. All spin moments in this argument are from the same graph, possibly with this edge omitted.
+
+For a single factor we use
+\begin{equation}\label{eq:stein}
+ \E_e[t_e H]=\E_e[k(J_e)\partial_{J_e}H],
+ \qquad 0\le k(z)\le a,\qquad |k(z)-a|\le C a^3(1+z^2).
+\end{equation}
+With standard Gaussian density $\phi$, take $k(z)=\phi(z)^{-1}\int_z^\infty\tanh(av)\phi(v)\,\dd v$. Use symmetry and $|\tanh w-w|\le C|w|^3$. Each derivative of a spin moment obeys
+\[
+ \partial_e^*m(S)=m(S+\partial e)-m(S)m(\partial e)
+\]
+with $\partial e$ the set of the endpoints. Thus products containing two factors with a free label $y$, such as $m(T_1+y)m(T_2+y)$ with odd $T_i$, and a bounded number of other moments, have the following bound after taking brackets. Each distinct single $t_e$ costs $C/D$ by \eqref{eq:stein}, and each double costs $C/D$ by \eqref{eq:repeat}. Indeed differentiate in the single edges, bound the remaining two factors with free labels by half the sum of their squares and apply \eqref{eq:rowtail} after the repeated-power estimate. The resulting prefactor is at most $C^{1+|T_1|+|T_2|}M$ when the total number of bond factors is bounded.
+
+Let $P_L(i,j)$ denote the sum of the products of $t_e$ over simple paths of length at most $L$ from $i$ to $j$ in the current graph. It is distinct from the walk matrix $P$.
+
+\begin{lemma}\label{lem:pathapprox}
+For odd $T$,
+\[
+ \E[(m(i,j)-P_L(i,j))^2 W(T)]
+ \le C^{1+|T|} M
+ \begin{cases}
+ D^{-3},&\|i-j\|_1=1,\ ij\text{ absent},\ L=3,\\
+ D^{-5},&\|i-j\|_1=2,\ \text{no two-step path},\ L=6 .
+ \end{cases}
+\]
+\end{lemma}
+\begin{proof}
+After $s$ steps of a walk from $i$ to $z$, put $k=L-s$. Let $U_s(z),V_s(z)$ sum over simple paths from $z$ to $j$ of lengths $k-2,k$ respectively, with a negative length contributing zero and the empty path allowed. There are no shorter walks, by the initial distance in the graph and bipartiteness. Let $R_s(z)=m(z,j)-U_s(z)-V_s(z)$. Stop with zero remainder at $j$. At any other $z$, for a present edge $zv$ and $s<L$,
+\begin{align}
+ F_z^{-1}\partial_{zv}^*(F_zR_s(z))
+ &=R_{s+1}(v)+(t_{zv}-m(z,v))U_s(z)-m(z,v)V_s(z)\notag\\
+ &\quad +t_{zv}^2V_{s+1}^{\setminus z}(v).\label{eq:peel}
+\end{align}
+The superscript requires avoidance of $z$. Indeed all paths at length $k-3$ from $v$ avoid $z$. A simple path from $v$ at length $k-1$ passing through $z$ must start with $vz$, followed by a path counted by $U_s(z)$ avoiding $v$. A path in $U_s(z)$ visiting $v$ must start with $zv$. Thus the omitted part is $t_{zv}(U_s(z)-t_{zv}U_{s+1}(v))$, giving \eqref{eq:peel} after differentiation.
+
+Apply \eqref{eq:weightedmove} to $R_s(z)$, which is odd in the incident variables, and bound the squared sum by four times the sum of squares. Iterate for at most six steps. The auxiliary factors are summable as in Lemma~\ref{lem:product}, choosing $\rho$ small enough for the exponential factors in the bounds below. It suffices to estimate the costs with the current odd index $T'$ in place of $T$. We suppress a factor $C^{1+|T'|}M$ throughout the count.
+
+Expand the squared path sums at length $h$ in pairs. Equal paths cost $O(D^{-h})$ per pair. Distinct paths have a symmetric difference with at least four edges, being a nonempty even subgraph of the lattice. Thus they cost $O(D^{-h-2})$ per pair by the two rules above. For the second and third terms of \eqref{eq:peel} the following further savings hold.
+\begin{itemize}
+\item On equal paths the extra factor $m(z,v)^2$ saves $D^{-1}$ by Lemma~\ref{lem:product}. The factor $(m(z,v)-t_{zv})^2$ saves $D^{-2}$. Indeed after removing the repeated powers by \eqref{eq:repeat}, delete $zv$ and write $r'$ for the remaining correlation. The difference is bounded by $2|r'|$. The one-edge restoring formula bounds the restored weight by a constant times the sum of the deleted weights for $T'$ and $T'+z+v$ after averaging the deleted bond, using the denominator bound $1-|t_{zv}|$. Apply \eqref{eq:product} with $b=2$.
+\item On distinct paths both extra factors save $D^{-1}$ on average over $v$. Fix the prefix and the auxiliary directions at the current vertex before averaging over $v$, so the new row index is fixed. Only a bounded number of choices lie on either path. For all other choices every differentiated copy of $m(z,v)$ retains a spin moment with a mark at $v$, since none of the differentiated edges touch it. The two such moments paired with the two free-label factors are bounded by half the sum of the corresponding squared products. Use Lemma~\ref{lem:product} with $b=1$. A $t_{zv}$ in place of either copy is treated by the same inequality and \eqref{eq:repeat}. For choices on the paths the original distinct-path bound holds without this saving, since derivatives of $\tanh K$ in $K$ of bounded order are bounded.
+\end{itemize}
+
+Put $d_0=\|i-j\|_1$, $p=(s+h-d_0)/2$. Over all prefixes, the numbers of equal and distinct pairs are at most $C D^p$ and $C D^{2p}$ respectively by the walk count on complete paths. The prefix weight is $D^{-s}$. For $U_s$, which can occur only in the second case, $s+h=4$, $p=1$, so the total cost is
+\[
+ O\big(D^{-4}(D D^{-2}+D^2 D^{-2}D^{-1})\big).
+\]
+For $V_s$, $s+h=L$ and $p=1$ or $2$, giving $O(D^{-L}(D^p+D^{2p-2})D^{-1})$. In the last term in \eqref{eq:peel} count a prefix of length $s+1$, with $s+1+h=L$. Both continuations avoid $z$, so $t_{zv}^4$ saves $D^{-2}$. All bounds have the required orders.
+
+At the terminal step the remaining endpoints other than $j$ have even distance from $j$. After three steps starting at distance one, distance two requires at least one decreasing step, with probability $O(D^{-1})$. After six steps from distance two, distances two and four require at least three and two decreasing steps, respectively. Each decreasing step has conditional probability at most $8/D$. Apply \eqref{eq:product} with $b=2,4,5$ at terminal distances two, four and larger. This finishes the proof.
+\end{proof}
+
+\subsection{A pair and a triple of neighbors}
+
+Fix $x$ and let $H$ denote the graph with all edges at $x$ deleted. In this subsection work in $H$, writing $b_z=m(z,y)$, $C_{ij}=m(i,j)$ and $p_{ij}=t_{iu}t_{uj}$ for the unique two-edge path in $H$ between distinct neighbors $i,j$ of $x$, if present. Put $p_{ij}=0$ if there is no such path.
+
+\begin{lemma}\label{lem:signed}
+For such $i,j$, and odd $T$ of bounded size,
+\begin{align}
+ \E[(C_{ij}-p_{ij})^2 W(T)]&\le C M D^{-3},\label{eq:pair}\\
+ [C_{ij} b_i b_j]&=c^2[b_i^2+b_j^2+b_u^2]+O(MD^{-5/2}).\label{eq:signed}
+\end{align}
+The main term is zero in the absence of the path. For three distinct neighbors $i,j,k$,
+\begin{equation}\label{eq:triple}
+ \|m(i+j+k+y)-p_{ij}b_k-p_{ik}b_j-p_{jk}b_i\|^2\le C M D^{-3}.
+\end{equation}
+\end{lemma}
+\begin{proof}
+\emph{Two neighbors.}
+Delete the two path edges, if present, to get $Q$. Write $r'=m_Q(i,j)$ and, for a present path, $r_1=m_Q(i,u)$, $r_2=m_Q(u,j)$, $t_1=t_{iu}$, $t_2=t_{uj}$. Restoring the edges gives
+\[
+ C_{ij}=r'+t_1(r_2-C_{ij}r_1)+t_2(r_1-C_{ij}r_2)
+              +t_1t_2(1-C_{ij}r').
+\]
+The denominator is at least $(1-|t_1|)(1-|t_2|)$. Thus the restored row weight is bounded after integration of these variables by a constant times the sum of the four deleted weights with indices toggled by subsets of these two edges. An extra factor $|t_l|^h$ gives an additional $O(D^{-h/2})$. In $Q$, Lemma~\ref{lem:pathapprox} and the equal and distinct path count at lengths four and six give $\E[(r')^2W_Q(T')]\le C M D^{-3}$ for each of those indices. The correlations $r_1,r_2$ have bounds $C M D^{-2}$ by Lemma~\ref{lem:product}. This proves \eqref{eq:pair}, including the no-path case using only $r'$.
+
+In the signed expression replace $r'$ by its sum through length six. Its remainder costs $O(MD^{-5/2})$ after restoration by Cauchy--Schwarz. A simple path of length $h$ costs $O(M D^{-h})$ by \eqref{eq:stein}, including in the term multiplied by $t_1t_2C_{ij}$. There are $O(D)$ paths of length four and $O(D^2)$ of length six. In terms $t_l r_j$ with or without $C_{ij}$ use the sum through length three. For the remainder integrate the explicit $t_l$ by parts first. The remainder is independent of that bond. The kernel and derivative together cost $O(D^{-1})$, leaving $O(MD^{-3/2})$ by Cauchy--Schwarz, restoration and Lemma~\ref{lem:pathapprox}. The $O(D)$ paths of length three each cost $O(MD^{-4})$ by integration over four distinct bonds. It remains to compute
+\[
+ [t_1t_2 b_i b_j]=c^2[\partial_1^*\partial_2^*(b_i b_j)]+O(MD^{-3})
+\]
+by \eqref{eq:stein} and \eqref{eq:repeat}. In the bracket norm,
+\[
+ \partial_1^* b_i=b_u+O(\sqrt{M/D}),\quad
+ \partial_2^* b_i=O(\sqrt{M/D}),\quad
+ \partial_2^*\partial_1^* b_i=b_j+O(\sqrt{M/D}).
+\]
+These follow from the derivative formula, \eqref{eq:product} at $b=1$ and \eqref{eq:odd} for $i+u+j$. For the last one differentiate $b_u-m(i,u)b_i$ using $\partial_2^*m(i,u)=C_{ij}-m(i,u)m(u,j)$. Interchange $i,j$ and $1,2$ for the other derivatives. The product rule gives \eqref{eq:signed}.
+
+\smallskip
+\noindent\emph{Three neighbors.}
+First let $z$ be at distance at least four from both $j$ and $k$. We claim that
+\[
+ \|m(z+j+k+y)-p_{jk}m(z,y)\|^2\le C M D^{-3}.
+\]
+Move $j$ twice by the unweighted version of \eqref{eq:weightedmove}. At the current site $w$ use the remainder $m(w+z+k+y)-p m(z,y)$, with $p$ the remaining prescribed path product to $k$, or zero if that path was not followed. Set aside $y=w$ before moving. Its squared cost is $O(D^{-1})$ by \eqref{eq:even} and the second moment of a nonempty path product. For $y\ne w$ the numerator is odd and its normalized derivative in edge $wv$ is
+\[
+ m(v+z+k+y)-p'm(z,y)+t_{wv}^2p'm(z,y)-p\,m(w+v+z+y),
+\]
+where $p'$ is the new prescribed product, zero off the prescribed step. The first error has squared cost $O(MD^{-2})$ in at most one direction by \eqref{eq:repeat}. The second has squared cost $O(MD^{-3})$ at the first move by \eqref{eq:odd} for $w,v,z$ and \eqref{eq:repeat}. At the second it costs $O(MD^{-2})$ only after the prescribed first step. Walk probabilities therefore give $O(MD^{-3})$ in all. A hit on $k$ at the second move cancels exactly. Otherwise the three marks are at mutual distances at least two. A separation below three has probability $O(D^{-1})$, since at least one step must decrease distance to one of the two fixed marks. Lemma~\ref{lem:rows} finishes the claim.
+
+For \eqref{eq:triple}, now move $i$ twice. Apply the derivative rule separately to the terms containing $p_{ij}$ and $p_{ik}$. In the second error at the second move the remaining fixed site cannot be $v$ when the first prescribed direction was taken, because the intermediate vertex for $i,j$ has lattice distance three from $k$, and conversely. The term $p_{jk}m(i,y)$ moves without error, since neither $i$ nor a neighbor of $i$ in $H$ is on either edge of that product. The omitted $y=w$ costs $O(D^{-1})$ as before. After two steps, hitting one of the fixed targets cancels its prescribed term and leaves only a term with $p_{jk}$ of squared cost $O(MD^{-2})$ on an event of probability $O(D^{-2})$. Without a hit, if the new site is at distance at least four from $j,k$, use the preceding claim. Otherwise the probability is $O(D^{-1})$ and all marks are separated by at least two, giving squared cost $O(MD^{-2})$ before that probability factor by Lemma~\ref{lem:rows} and \eqref{eq:repeat}.
+\end{proof}
+
+\section{Comparing a row with its neighbors}\label{sec:incident}
+
+Continue with a fixed vertex $x$ and the deleted graph $H$. Denote the set of neighbors of $x$ in $G$ by $\mathcal U$, its size by $m_0$, and the column vector $(b_i)_{i\in\mathcal U}$ by $B$. The matrix $C$ of deleted correlations on these neighbors has diagonal one. In this section brackets exclude $y=x$. Set
+\begin{align*}
+ Z&=m_G(x,y),& Y_i&=m_G(i,y),\\
+ A_i&=t_i\sum_{j\ne i}t_j b_j,&
+ R_i&=\sum_{\substack{j<k\\ j,k\ne i}}(p_{ij}b_k+p_{ik}b_j)t_jt_k,
+\end{align*}
+with $t_i=t_{xi}$ and any fixed ordering of $\mathcal U$. A star on sums means ordered distinct neighbors with a two-edge path in $H$ between the first two indices. All neighbor sums here use $\mathcal U$.
+
+\begin{proposition}\label{prop:incident}
+One has, uniformly in the vertex and the weights,
+\begin{align}
+ [Z^2]&=q[|B|^2]-2q^2[B^\top(C-I)B]+O(MD^{-5/2}),\label{eq:X}\\
+ [|Y|^2]&=(1+(m_0-1)q^2)[|B|^2]+\|R\|^2+O(MD^{-3/2}),\label{eq:Y}\\
+ \|R\|^2&=q^4\sum_{i,j,k}^{*}[b_k^2]+O(MD^{-3/2}).\label{eq:R}
+\end{align}
+For a neighbor or a vertex $z\ne x$ at lattice distance two from $x$,
+\begin{equation}\label{eq:translated}
+ [b_z^2]=(Xf)_z+O(MD^{-1/2}).
+\end{equation}
+\end{proposition}
+
+\begin{proof}
+\emph{Incident expansion.}
+For $S\subseteq\mathcal U$ write $t_S=\prod_{i\in S}t_i$. Dividing the restoring partition factor by the product of the individual hyperbolic cosines gives
+\begin{align*}
+ F&=\sum_{|S|\ {\rm even}}t_S m_H(S),&
+ F Y_i&=\sum_{|S|\ {\rm even}}t_S m_H(S+i+y),\\
+ F Z&=N_1+N'=\sum_{|S|\ {\rm odd}}t_S m_H(S+y),&
+ N_1&=\sum_i t_i b_i .
+\end{align*}
+Here the isolated spin $x$ is fair in $H$. Write $G_1=F-1$ and $g=\sum_{i<j}p_{ij}t_i t_j$.
+
+For each fixed even $p\ge2$ the conditional $L^p$ norm in the incident variables satisfies
+\begin{equation}\label{eq:chaos}
+ \left\|\sum_S t_S u_S\right\|_{*,p}^2\le \sum_S(C_p q)^{|S|}|u_S|^2 .
+\end{equation}
+Indeed expand the even power at one coordinate, use symmetry and $\E |t_i|^l\le C_l q^{l/2}$, then iterate by Minkowski on squares. For a polynomial using also $t_i^2-q$, the corresponding bound in one coordinate is
+\[
+ \|u+t_i v+(t_i^2-q)w\|_{*,p}^2\le |u|^2+C_p(q|v|^2+q^2|w|^2).
+\]
+This follows by expansion using centering of the increment and bounding its higher powers by the moment estimates and Young's inequality. Vector bounds follow coordinate by coordinate with Minkowski. All inverse moments of $F$ are bounded uniformly in the deleted law, since the original partition ratio is an average of a hyperbolic cosine and $\prod_i\cosh(aJ_{xi})$ has bounded fixed moments by independence and $cD=O(1)$. Thus squared norm bounds obtained by these coefficient estimates persist after division by $F$, using conditional H\"older with a larger fixed exponent. Products can be estimated by multiplying the respective conditional norm bounds before averaging.
+
+\smallskip
+\noindent\emph{The row at $x$.}
+Lemmas~\ref{lem:product} and~\ref{lem:signed}, followed by \eqref{eq:chaos}, give
+\begin{align}
+ \|G_1 B\|^2&\le C M/D,& \|(G_1-g)B\|^2&\le C M/D^2,\notag\\
+ \|G_1 N_1\|^2&\le C M/D^2,& \|(G_1-g)N_1\|^2&\le C M/D^3.\label{eq:G}
+\end{align}
+Indeed each row in the first pair of estimates costs $O(MD^{-2})$ and $O(MD^{-3})$ respectively, using \eqref{eq:pair} for the difference at degree two. All higher nonconstant degrees have at least four separated marks. The weight sum $\sum_S(C_1q)^{|S|}(1+|S|)^l$ is bounded for any fixed constants $C_1,l$, so polynomial and exponential factors in the number of marks are harmless. The factor $N_1$ introduces an additional $q$ relative to $B$ by conditional H\"older.
+
+The degrees at least five in $N'$ have squared norm $O(MD^{-3})$ by Lemma~\ref{lem:rows}. By \eqref{eq:triple} its cubic part is approximated to the same squared error by the part of $gN_1$ on three distinct indices. The rest of $gN_1$ equals
+\[
+ \sum_{i\ne j}p_{ij} b_i t_i^2 t_j .
+\]
+Centering $t_i^2$ at $q$, the centered sum has squared norm at most $Cq^3\sum_{i\ne j}[p_{ij}^2 b_i^2]=O(MD^{-3})$ by the polynomial form of \eqref{eq:chaos} and \eqref{eq:repeat}. For the other sum the bound is $Cq^3\sum_j[(\sum_{i\ne j}p_{ij}b_i)^2]$. Its diagonal terms satisfy the same bound, and the others have four distinct single edges so cost $O(MD^{-4})$ each before $q^3$ by \eqref{eq:stein}. These estimates hold after division by $F$. Thus
+\[
+ \|Z-N_1\|^2=\|(N'-G_1N_1)/F\|^2\le C M D^{-3}.
+\]
+In the cross term $[N_1(Z-N_1)]$ use $F(Z-N_1)=N'-G_1N_1$. By orthogonality $[N_1N']=0$ and $[G_1 N_1^2]=q^2[B^\top(C-I)B]$. Replacing $F$ by one on the left costs at most $\|G_1N_1\|\|Z-N_1\|=O(MD^{-5/2})$. This proves \eqref{eq:X}.
+
+\smallskip
+\noindent\emph{The neighboring rows.}
+Put $E_1=F(Y-B)-A-R$. We have
+\begin{equation}\label{eq:Yrem}
+ \|E_1\|^2\le C M D^{-2}.
+\end{equation}
+In degree two, for indices $j,k$ excluding $i$ the error is that of \eqref{eq:triple} plus $(p_{jk}-C_{jk})b_i$, with squared cost $O(MD^{-3})$ per coefficient. For indices $i,j$ it is $-C_{ij}b_i$, of squared cost $O(MD^{-2})$ per coefficient but with only $O(D^2)$ coefficients across the rows. For degrees $h\ge4$ the contribution from $-G_1 B$ is bounded by the last assertion of Lemma~\ref{lem:product}. In $F Y_i$ the sets excluding $i$ give rows of size at least five with squared cost $C^{1+h} M D^{-3}$. Those containing $i$ give rows of size at least three with squared cost $C^{1+h} M D^{-2}$ and cost an extra $q$ for the prescribed index. Summing proves \eqref{eq:Yrem} also after division by $F$.
+
+By the conditional estimates,
+\begin{align*}
+ \|A\|^2&\le C M,&\|R\|^2&\le C M/D,\\
+ \|G_1A\|^2&\le C M D^{-2},&\|G_1R\|^2&\le C M D^{-3}.
+\end{align*}
+For $A$ use the conditional squared norm bound $C D^{-1}|B|^2$ and then \eqref{eq:G}. For $R$ use $Cq^2\sum_{i,j,k}^*p_{ij}^2 b_k^2$. Multiplication by $G_1$ gives each nonempty even set $S$ with weight $(Cq)^{|S|}$ and extra factor $m_H(S)^2$. First remove $p_{ij}^2$ by \eqref{eq:repeat}, saving $D^{-2}$, then use \eqref{eq:product} at $b=2$ for a further $D^{-2}$. Consequently $\|Y-B-A-R\|^2\le C M D^{-2}$.
+
+In the cross term with $B$, use $[B^\top F(Y-B)]=0$ and \eqref{eq:G} to get
+\[
+ [B^\top(Y-B)]=-[G_1 B^\top A]-[g B^\top R]+O(M D^{-3/2}).
+\]
+The first term on the right is $-q^2[B^\top(C-I)B]=O(MD^{-2})$ by \eqref{eq:signed}. In the second, integration in the incident variables gives terms of the form $q^2[p_{jk}p_{ij}b_i b_k]$ for three distinct sites. The four edges are distinct for each nonzero term, giving $O(MD^{-4})$ before $q^2$. Also $[A^\top R]=0$ by orthogonality. To control the cross term with $A$ observe that
+\[
+ [A^\top(Y-B-A-R)]=[A^\top E_1]-[G_1 A^\top(Y-B)].
+\]
+Here $[A^\top E_1]=-q^2[B^\top(C-I)B]$ from the coefficients containing $i$. In $[G_1|A|^2]$ only terms $t_i^2 b_j b_k t_jt_k$ with $j\ne k$ paired to $\{j,k\}$ in $G_1$ contribute. This gives $q^3(m_0-2)[B^\top(C-I)B]=O(MD^{-2})$. The rest is bounded by $\|G_1A\|\|Y-B-A\|=O(M D^{-3/2})$. The cross term of $R$ with the error is of the same order by Cauchy--Schwarz. Since $\|A\|^2=(m_0-1)q^2[|B|^2]$, this proves \eqref{eq:Y}.
+
+In $\|R\|^2$ the cross terms after incident integration again contain four distinct single edges, costing $O(MD^{-4})$ each before $q^2$. The diagonal terms are $q^2\sum_{i,j,k}^*[p_{ij}^2 b_k^2]$. In each term replace $p_{ij}^2$ by $q^2$ at cost $O(MD^{-5/2})$ before the outer $q^2$. Indeed set the two path bonds to zero to obtain $H'$. The two-edge restoring formula bounds the absolute change of $b_k^2$ by
+\[
+ C(|t_{iu}|+|t_{uj}|)(1-|t_{iu}|)^{-3}(1-|t_{uj}|)^{-3}
+ \sum_{E'} m_{H'}(k+\partial E'+y)^2 ,
+\]
+where $E'$ ranges over subsets of the two bonds and $\partial E'$ is the set of odd-degree vertices. Average with multiplier $p_{ij}^2+q^2$ and use \eqref{eq:rowtail}. This proves \eqref{eq:R}.
+
+Finally $\|Y_i-b_i\|^2=O(M/D)$ since $\|A_i\|^2=O(M/D)$ and the bounds on $R$ and the error hold even summed over the rows. For a site $z$ at distance two, the numerator for the restored correlation $m_G(z,y)$ has constant coefficient $b_z$ and every other coefficient has at least three odd-row marks. Lemma~\ref{lem:rows} gives the same $O(M/D)$ squared cost. The denominator correction $G_1 b_z$ costs $O(MD^{-2})$ by \eqref{eq:product}, and division by $F$ preserves these orders. Cauchy--Schwarz and the cost at most one of the excluded label $y=x$ give \eqref{eq:translated}.
+\end{proof}
+
+\section{Resolvent comparison and finite boxes}
+
+\begin{proof}[Proof of Theorem~\ref{th:resolvent}, matrix estimate]
+Fix $0\le f\le1$ and put $H_z=(Xf)_z$, now using $H$ for this vector. Then $\|H\|_\infty\le CM$ by Theorem~\ref{th:upper}. Set $\nu_x=q/(1+(m_0-1)q^2)$ and $\nu_*=q/(1+(D-1)q^2)$. Eliminate $[|B|^2]$ from \eqref{eq:X} and \eqref{eq:Y}. The excluded $y=x$ contributes $f(x)$ on the left and costs $O(D^{-1})$ in the neighbor term by \eqref{eq:even}. By \eqref{eq:R}, \eqref{eq:translated} and \eqref{eq:signed},
+\begin{align}
+ H_x
+ &=f(x)+\nu_x\sum_{i\sim x}H_i
+ -2q^2c^2\sum_{i,j}^{*}(H_i+H_j+H_{u(i,j)})\notag\\
+ &\qquad-\nu_x q^4\sum_{i,j,k}^{*}H_k+O(D^{-1/2}),\label{eq:point}
+\end{align}
+where $u(i,j)=i+j-x$ in lattice coordinates. Indeed the error $O(MD^{-5/2})$ in each signed term is summed over at most $D^2$ pairs and multiplied by $2q^2$. Each replacement in \eqref{eq:translated} costs $O(MD^{-1/2})$ with total multiplier $O(D^{-2})$.
+
+Write $\Delta=\mathbf 1-P\mathbf 1$. Since $|\nu_x-\nu_*|\le C D^{-2}\Delta_x$, replacement by $\nu_*$ in the neighbor term costs $O(D\Delta_x)$. For the other two terms in \eqref{eq:point} replace $q^2c^2$ by $D^{-4}$ and $\nu_xq^4$ by $D^{-5}$, at total cost $O(D^{-1})$. The pair sum divided by $D^2$ equals $2(PH)_x+(P^2H)_x$ up to $O(M(D^{-1}+\Delta_x+(P\Delta)_x))$. In fact choose two independent uniform directions from $x$. Equal or opposite directions have probability $2/D$, and either missing first step has probability at most $2\Delta_x$. Given the first direction is present, failure of the second edge of the square has total probability at most $(P\Delta)_x$ before conditioning, and the same estimate holds in the reverse order. The retained term for $u$ is the ordinary two-step walk with these exceptions removed. The same argument with a third direction shows that the triple sum divided by $D^3$ equals $(PH)_x$ up to the same error.
+
+By \eqref{eq:q}, $D\nu_*=1+(t-22/3)D^{-2}+O(D^{-3})$. Thus
+\begin{equation}\label{eq:polynomial}
+ (I-r_0 P)H=f+2D^{-2}P(I-P)H+E,\qquad
+ |E|\le C(D^{-1/2}\mathbf 1+D\Delta+P\Delta)
+\end{equation}
+componentwise. Put $G_0=(I-r_0P)^{-1}$. Its entries are nonnegative and $G_0\mathbf 1\le (D^2/\mu)\mathbf 1$. Also $G_0\Delta\le\mathbf 1$ by $P\mathbf 1\le\mathbf 1$ and the geometric series. Therefore $\|G_0 E\|_\infty\le C D^{3/2}$. Since
+\[
+ G_0(I-P)=r_0^{-1}(I-(1-r_0)G_0),
+\]
+the middle correction in \eqref{eq:polynomial} costs only $O(1)$ after applying $G_0$. We conclude $\|(X-G_0)f\|_\infty\le C D^{3/2}$. Decomposing an arbitrary real test of sup norm at most one into positive and negative parts proves \eqref{eq:resolvent}.
+\end{proof}
+
+\begin{corollary}\label{cor:box}
+On free boxes $[L]^d$, suppose $t\to t_\infty<43/3$ and $L/D^{3/2}\to a_0\in[0,\infty]$. The following convergence is weak convergence of finite measures on $[0,\infty)$,
+\begin{equation}\label{eq:boxlaw}
+ \frac{1}{D^2 L^d}\sum_{x,y}X_{xy}\,\delta_{|x-y|^2/D^2}
+ \ \longrightarrow\
+ \exp\left(-(43/3-t_\infty)u-\frac{2}{a_0}\sqrt{\frac u\pi}\right)\,\dd u ,
+\end{equation}
+where $|\cdot|$ is Euclidean length. For $a_0=0$ take the zero measure, and for $a_0=\infty$ omit the last term in the exponent. In particular this proves \eqref{eq:massglobal}, by subsequences for varying $t$ in a compact set. For any $L$ one also has
+\begin{equation}\label{eq:boxop}
+ \left|\|X\|_{2\to2}-
+ \frac1{1-r_0\cos(\pi/(L+1))}\right|\le C D^{3/2}.
+\end{equation}
+\end{corollary}
+\begin{proof}
+By \eqref{eq:resolvent} replace $X$ by $G_0$ in the left side of \eqref{eq:boxlaw} at total variation cost $O(D^{-1/2})$. Expand $G_0$ in walk powers. For a simple walk $(S_k)$ on the full lattice from zero, let $R_j$ be the range of coordinate $j$ through time $n$, its maximum minus its minimum. The fraction of starting points for which this walk stays in the box is
+\[
+ B_n=\prod_{j=1}^d(1-R_j/L)_+ .
+\]
+For $n=\lfloor uD^2\rfloor$ and $u>0$ fixed we claim
+\[
+ D^{-3/2}\sum_j R_j\ \longrightarrow\ 2\sqrt{u/\pi}
+ \quad\text{in probability},\qquad \E\sum_j R_j^2=O_u(D^2).
+\]
+The second assertion follows by the $L^2$ maximal inequality in each coordinate. For the first, the variance of the sum is $O(n)$ since changing a single step alters the sum of ranges by at most four. Indeed expose independent steps successively and bound the variances of the martingale increments by a constant. The one-coordinate increments are symmetric with variance $2/D$, so $S_{n,1}/\sqrt D$ tends in law to a centered Gaussian of variance $2u$, for example by expanding its characteristic function. Its absolute first moment converges by the second-moment bound. The reflection principle, valid also for the zero increments, gives
+\[
+ \PP(\max_{k\le n}S_{k,1}\ge h)=\PP(S_{n,1}\ge h)+\PP(S_{n,1}>h)
+ \quad(h\in\mathbb N,\ h\ge1)
+\]
+by reflecting the path after its first visit to $h$. Thus $\E R_1=2\E|S_{n,1}|+O(1)=(4\sqrt{u/\pi}+o(1))\sqrt D$. Summing proves the claim.
+
+For $a_0>0$, $\sum_j R_j^2/L^2\to0$ in probability, so the logarithm expansion yields
+\[
+ B_n\to\exp(-2\sqrt{u/\pi}/a_0).
+\] For $a_0=0$ use $B_n\le\exp(-\sum_j R_j/L)$. Also $|S_n|^2/D^2\to u$ in probability, since its unscaled mean is $n$ and the variance is $2n(n-1)/d$ by expanding the independent increments. For a bounded continuous test $g$, the integral against the replaced measure equals
+\[
+ D^{-2}\sum_{n\ge0} r_0^n \E[B_n\,g(|S_n|^2/D^2)] .
+\]
+View it as an integral of a step function in $u$ and apply dominated convergence, using exponential decay of $r_0^{\lfloor uD^2\rfloor}$. This proves \eqref{eq:boxlaw}. Finally $P$ has largest eigenvalue $\cos(\pi/(L+1))$ by the product sine basis. For a symmetric matrix its Euclidean operator norm is bounded by the maximum absolute row sum, so \eqref{eq:resolvent} gives \eqref{eq:boxop}.
+\end{proof}
+
+\section{A shift caused by confinement}\label{sec:confine}
+
+The width of the graph can extend the matrix comparison to $t\ge43/3$. In this section we allow bounded $t$ of either sign relative to $43/3$, retaining $\lambda=1+3/D+t/D^2$, $\mu=43/3-t$ and $r_0=1-\mu/D^2$. Assume that a function $\phi$ on the graph and its lattice neighbors satisfies
+\begin{align}
+ e^{-C_0 D}\le\phi\le1,\qquad
+ \widehat P\phi&=(1-\kappa_D/D^2)\phi\quad\text{on the graph},\notag\\
+ \phi(i)/\phi(x)&=1+o(1)\quad\text{uniformly for lattice neighbors of }x\in\mathcal V,
+ \label{eq:potential}\\
+ 0\le\kappa_D&\le C_0,\qquad \mu+\kappa_D\ge c_0>0.\notag
+\end{align}
+In particular $P\phi\le(1-\kappa_D/D^2)\phi$ after killing. Write $\|f\|_\phi=\max_x|f(x)|/\phi(x)$ and use the corresponding matrix norm on operators. Thus $G_0=(I-r_0 P)^{-1}$ exists and is nonnegative for large $D$ even if $r_0\ge1$.
+
+\begin{theorem}\label{th:confine}
+Under \eqref{eq:potential},
+\begin{equation}\label{eq:confine}
+ \|X-G_0\|_{2\to2}\le\|X-G_0\|_{\phi\to\phi}\le C D^{3/2}.
+\end{equation}
+The constant depends only on the parameter bounds. In particular $\|X\|_{2\to2}\le (1+o(1))D^2/(\mu+\kappa_D)$. These conclusions apply to arbitrary deterministic subgraphs of the given graph.
+\end{theorem}
+
+\subsection{The distinguished back edge}
+
+We first prove the counterpart of Theorem~\ref{th:weighted}. With its notation set
+\[
+ \mathcal B_\phi=\max_{A,x\notin A}\frac{e^{-h|A|}}{\phi(x)}
+       \sum_{j:\,x\in T_j} w_j(x)\E(\Delta_x^\tau F_j)^2.
+\]
+For $\xi_\phi=\mu+\kappa_D-\gamma-D^2h$ bounded below by a positive constant,
+\begin{equation}\label{eq:confinedweighted}
+ \max_{A,x\notin A}\frac{\mathcal S(A,x)}{\phi(x)}
+ \le (1+o(1))D^2\mathcal B_\phi/\xi_\phi.
+\end{equation}
+
+\begin{proof}
+Take $\mathcal B_\phi=1$ by scaling, the zero case following by the recursion. Let $\rho$ be the larger root of $\rho+(D-1)/\rho=D-\kappa_D/D$. Then $\rho=D-1-\kappa_D/D+O(D^{-2})$. For a directed step $v,x$ put
+\[
+ w(v,x)=\phi(x)-\rho^{-1}\phi(v).
+\]
+Every such weight is positive for large $D$, including steps to missing lattice sites. On taking the full lattice sum over the $D-1$ directions other than $xv$, one has
+\[
+ \sum_{i\ne v:\,\|i-x\|_1=1} w(x,i)=\rho w(v,x).
+\]
+Designate one pinned neighbor $v$ in the state $(A,x)$ and maximize $\mathcal S(A,x)/w(v,x)$ over these states, with maximum denoted by $S_*$. At the next state designate $x$. Use transitions of probability $w(x,i)/(\rho w(v,x))$ to each lattice neighbor other than $v$, killing at a missing edge or an additional pin. All probabilities equal $(1+o(1))/D$ uniformly.
+
+In the proof of Theorem~\ref{th:weighted}, divide the squared vector norm by $w(v,x)$ at the current state and by $w(x,i)$ at the next. The derivative envelope continues to hold since all sites involved are within a bounded number of steps and all possible choices of the designated neighbor give weights $(1+O(D^{-1}))\phi$ there. The source in the normalized recurrence is bounded by $1+C/D$. The coefficient in front of the transition average becomes
+\[
+ r'=\rho q e^{h+\gamma/D^2}
+ =1+(t-22/3-\kappa_D+\gamma+D^2 h)D^{-2}+O(D^{-3}).
+\]
+Use $b=r'-1+(1+C/D)/S_*$ in \eqref{eq:near}--\eqref{eq:telescope}. The bounds on extra missing directions and on exceptional siblings still follow since every slot has probability $(1+o(1))/D$. The designated vertex at a live move is the actual preceding vertex, so a square completion has the same probability asymptotic, and a second pinned neighbor at its endpoint gives death probability at least $(1-o(1))/D$. The typical paths of Lemma~\ref{lem:short} are unchanged. The sum of the three losses is therefore still at least $(7-o(1))D^{-2}$ per step after the first three. The same argument from a maximum gives $S_*\le (1+o(1))D^2/\xi_\phi$. For other states use one step of \eqref{eq:sign} and $\sum_{i\sim x}w(x,i)\le D\phi(x)$ to get \eqref{eq:confinedweighted}.
+\end{proof}
+
+Taking $w_y(x)=\phi(y)e^{\gamma\|x-y\|_1/D^2}$ for single spins, with small constant $\gamma>0$ and $h=0$, gives
+\begin{equation}\label{eq:phiX}
+ \sum_y\phi(y)e^{\gamma\|x-y\|_1/D^2}\E(\Delta_x^\tau\sigma_y)^2\le CD^2\phi(x).
+\end{equation}
+In particular $\|X\|_{2\to2}\le CD^2$. Indeed for any symmetric matrix $K$, the nonnegative matrix $(|K_{xy}|)$ is symmetric and has spectral radius bounded by $\|K\|_{\phi\to\phi}$ by conjugating with the diagonal matrix of $\phi$. It bounds the absolute quadratic form of $K$ on vectors of coordinatewise absolute values. With $W_\phi(T)=\sum_y\phi(y)m(T+y)^2$ and $p=|T|$ odd we also have
+\begin{equation}\label{eq:phitail}
+ \sum_{\operatorname{dist}_1(y,T)\ge R}\phi(y)\E m(T+y)^2
+ \le C^p M e^{-\gamma R/D^2}\sum_{v\in T}\phi(v)
+\end{equation}
+by the proof of \eqref{eq:rowtail}. Here $M=D^2$ still.
+
+\subsection{Smoothing with an exponentially varying weight}\label{sec:confinedsmooth}
+
+A direct application of \eqref{eq:confinedweighted} to the uniform endpoint sums may lose $e^{C_0D}$ at each use of the maximum. To overcome that loss we move a fixed number of marks to a much longer walk time before applying the moment bound. We also need the following unweighted comparison with its precise factor, for $u\in S$,
+\begin{equation}\label{eq:sharp}
+ \E m(S)^2\le\lambda\sum_v P(u,v)\E m(S+u+v)^2.
+\end{equation}
+Indeed, in the incident Gaussian variables the measure with density proportional to $F_u^{-2}$ relative to the Gaussian has potential with Hessian at least $I$, since $\log F_u$ is convex. The Poincar\'e inequality with constant one applied to the odd function $F_um(S)$ and \eqref{eq:Fdiff} give \eqref{eq:sharp}. To recall the variance argument, for a smooth potential $U$ with $\nabla^2 U\ge I$ and bounded Hessian use the diffusion with generator $\Delta-\nabla U\cdot\nabla$, stationary for the law proportional to $e^{-U}$. Its semigroup $K_s$ satisfies $|\nabla K_s g|^2\le e^{-2s}K_s|\nabla g|^2$ by differentiating the flow in the starting point. Indeed the derivative solves $\dot J=-\nabla^2 U\, J$, so has norm at most $e^{-s}$. For smooth bounded Lipschitz $g$, contraction of two coupled starts gives convergence of $K_s g$ in stationary mean square to the stationary mean. Integrating the derivative $-2\E_U|\nabla K_sg|^2$ of $\E_U(K_sg)^2$ proves the inequality. Smooth cutoffs give it for the exponential growth functions here, since $U$ has a quadratic lower bound.
+
+We establish the exceptional estimate of Lemma~\ref{lem:smooth} under \eqref{eq:potential}, with probability bound $D^{-20D}$ in place of $D^{-60D}$. Two preliminary bounds will suffice. For a subprobability $\omega$ on the vertices and arbitrary $R$,
+\begin{equation}\label{eq:spatialY}
+ \E\sum_v\omega(v)m(R+v)^2\le \sqrt{\omega^\top X\omega}\le CD\|\omega\|_2 .
+\end{equation}
+The first inequality uses the two-replica Cauchy--Schwarz argument of Lemma~\ref{lem:smooth}. Next, for every \emph{fixed} $k\ge1$ the quantities from Lemma~\ref{lem:diffuse} satisfy
+\begin{equation}\label{eq:coarse}
+ U_{2k}^0(k\delta)\le e^{C_kD}\epsilon^k,\qquad U_2^1(2\delta)\le e^{CD}\epsilon
+\end{equation}
+with $\delta=c_0D^{-3}/2$. Indeed, \eqref{eq:confinedweighted} gives the same recursion as \eqref{eq:diffuse-rec} at the cost of an extra factor $e^{C_0D}$ at each use, and we need only a bounded number of uses.
+
+Let $l=\lfloor c_1D^2\rfloor$ with a small constant $c_1>0$. For $s\ge l$ the maximum walk atom is bounded by
+\begin{equation}\label{eq:longatom}
+ \max_v\widehat P^s(z,v)\le e^{C_{c_1}D}D^{-D/4}.
+\end{equation}
+It suffices by contraction to take $s=l$. Poissonize the number of steps at mean $l$, at cost at most $C\sqrt l$ for returning to exactly $l$ steps by Stirling's formula. The coordinates are then independent differences of Poisson variables of mean $l/D$. Each has maximum atom $O(\sqrt{D/l})$ by the univariate Poisson bound and convolution. This proves \eqref{eq:longatom}.
+
+For a fixed start $z$, set $Z_s=\sum_v\widehat P^s(z,v)\eta_v$, extending replica products by zero off the graph. Define
+\[
+ M_k=\sup_{s_1,\ldots,s_{2k}\ge N}\E\av{\prod_{j=1}^{2k} Z_{s_j}}^{\otimes2},
+ \qquad N=200.
+\]
+For $p=200$ fixed and $p\le k\le D$ we claim
+\begin{equation}\label{eq:momentrec}
+ M_k\le D^{-90}M_{k-1}+e^{CD}D^{-pD/4}.
+\end{equation}
+Expand into independent walk endpoints. Each coefficient is nonnegative after the spin average since it is a squared moment. At distinct sites move the first $2p$ marks cyclically by \eqref{eq:sharp}, each for $l$ steps, stopping at the first coincidence and allowing initial coincidences. At any coincidence the two marks cancel. Drop all restrictions except the equality of those two positions. All remaining endpoints are independent of the equality, and their contribution is at most $M_{k-1}$. At step $b\ge1$ the moving mark has advanced $\lceil b/(2p)\rceil$ times, so the unrestricted probability of equality with any other mark is a return probability at time at least $2N+\lceil b/(2p)\rceil$ by convolution. The initial bound uses time at least $2N$. Even return probabilities are nonincreasing and odd ones vanish. Through time $2pD$ these probabilities are bounded by $(2N/D)^N$ by pairing, with $\lambda^b=O(1)$. Later they are bounded by $e^{-c_2D}$ for an absolute $c_2>0$ by pairing at time $2\lfloor D/8\rfloor$ and monotonicity. Choose $c_1$ small enough that $\max(1,\lambda)^{2pl}\le e^{c_2D/4}$. Summing over pairs and times gives the first coefficient of \eqref{eq:momentrec}.
+
+If there is no contact, drop all walk restrictions. This yields a product as in the definition of $M_k$, with $l$ extra steps for the first $2p$ factors. Bound all remaining factors in absolute value by one and apply H\"older to the first $2p$. Each moment of order $2p$ is bounded by \eqref{eq:coarse} and \eqref{eq:longatom}, giving the last term of \eqref{eq:momentrec} including the walk weight. Iterating from $M_{p-1}\le1$ yields $M_D\le D^{-45D}$ for large $D$. Jensen and Markov at $\av{Z_N^2}^{\otimes2}>D^{-24}$ now give the required probability.
+
+Consequently the first inequality of \eqref{eq:smoothW} holds by \eqref{eq:spatialY}, and its second inequality holds with $W_\phi$ on the left and the extra factor $\sum_{v\in T}\phi(v)$ on the right. It also holds as stated for $W$ when an upper bound on $\E W(T)$ of order $C^{|T|}M$ is available. More precisely the exceptional contribution to either weighted or unweighted expectation is at most $C^{|T|}e^{-(C_0+1)D}$. Indeed truncate the distance to $T$ at $C_3D^3$ with $C_3$ sufficiently large in \eqref{eq:phitail}, allowing the loss $e^{C_0D}$ for removing $\phi$. The remaining count $|T|(2C_3D^3+1)^d$ is absorbed by the exceptional probability. Off that event we simply multiply the available first moment by $D^{-12}$.
+
+\subsection{Two forms of the row estimates}\label{sec:twonorms}
+
+We verify the inputs to the incident comparison in two settings.
+\begin{enumerate}
+\item At a fixed $x$ use $0\le f(y)\le\phi(y)$ in the brackets and multiply all bounds involving $M$ by $\phi(x)$ for marks at bounded offsets from $x$.
+\item Use $0\le f(y)\le1$ and include in the brackets the center average $n^{-1}\sum_x g(x)$, where $n=|\mathcal V|$, $g\ge0$ and $n^{-1}\sum_x g(x)^2\le1$. Require the marks to be specified by deterministic offsets from $x$, omitting centers where any required vertex is missing. In this case keep $M$ unchanged. We allow at most $2D$ deterministic edge deletions depending on $x$.
+\end{enumerate}
+In both cases the constants for local estimates are uniform for offsets up to any fixed bound.
+
+The even estimate \eqref{eq:even} is pointwise on any subgraph, since its terminal bound follows from \eqref{eq:spatialY}. For odd estimates in the first setting, we prove \eqref{eq:odd} and its improvements for $W_\phi(T)$ with the extra factor $\sum_{v\in T}\phi(v)$ at arbitrary offsets. For the second setting we prove the original estimates after the indicated center average, also at arbitrary offsets. The singleton estimate follows in the first case from \eqref{eq:phiX}. In the second, for any fixed offset $z$,
+\[
+ n^{-1}\sum_x g(x)(X\mathbf 1)_{x+z}\le\|X\|_{2\to2}\le CD^2
+\]
+by Cauchy--Schwarz and zero extension. Deletions cost a bounded factor even if they vary with $x$. Indeed for a restoring partition ratio $F$ and total restored variance $V\le2Dc$, conditional averaging over those variables gives $\E_{\rm res}F m_G(S)=e^{V/2}m_{\rm del}(S)$ and $\E_{\rm res} F^2\le e^{2V}$. Use Cauchy--Schwarz before the center average.
+
+For odd $p=|T|\ge3$, move two marks alternately, now for $l$ steps each by \eqref{eq:sharp}. The endpoint sum without a contact is bounded using \eqref{eq:coarse} for $U_2^1$ and \eqref{eq:longatom}, after conditioning on the other $p-2$ sites as for \eqref{eq:smoothtwo}. This costs at most $C^p e^{CD} D^{-D/4}$ including $\lambda^{2l}$, negligible even after dividing by $\min\phi$. For a contact between marks the total probability per target with its walk weight is $O(D^{-b})$ when the initial separations are at least $b$, $1\le b\le3$. This follows by \eqref{eq:walk} for the first $2N$ steps, then the maximum atom at time $N$ through $2D$ and the exponential bound for later times as in \eqref{eq:momentrec}. At a contact apply induction on the $p-2$ surviving marks. In the first setting, if a moving mark survives, its walk is independent of the specified contact after dropping prior restrictions other than survival of that walk. Its expected weight is bounded by its initial $\phi$ since $P\phi\le\phi$. In the second setting fix all displacements before center averaging, dropping any extra restrictions on centers on the nonnegative right side.
+
+For a contact with $y$ through the first $2N$ steps use \eqref{eq:even} as before. At subsequent times one other moving mark survives, with at least $N$ steps completed. For that mark drop the walk restrictions and use \eqref{eq:spatialY}. The cost is $O(D^{-40})$ through $2D$ and at most $CD e^{-c_2D/2}$ later by the return bound for the squared walk norm. These estimates absorb the number of times and the walk weight, with $c_1$ as above. In the first setting the walk determining $y$ retains its survival restriction and averages its weight to at most the initial $\phi$. This proves both forms of Lemma~\ref{lem:rows} by the same finite-depth induction, including the improved powers for separated marks.
+
+Lemma~\ref{lem:product} now holds in these two settings for marks at bounded offsets. Indeed the actual walks there have length at most $27N$ and all auxiliary choices are neighbors of sites on those walks. In the first setting every $\phi$ encountered is at most a fixed multiple of $\phi(x)$ by \eqref{eq:potential}. In the second, one may specify all directions before summing over centers and use the centered first moment estimate just proved. The exceptional contribution in the terminal stretch is bounded pointwise as above. The other estimates in that lemma require only the row powers already proved. Likewise in Sections~\ref{sec:squares} and~\ref{sec:incident} all extra offsets have bounded length, all estimates use nonnegative weights and the pointwise incident-bond calculations are unchanged. For a term with prescribed $y=w$ the weight in the first setting costs at most $C\phi(x)$ since $w$ is at a bounded offset. In the second, $n^{-1}\sum_x g(x)\le1$ suffices. Thus Proposition~\ref{prop:incident} holds in both forms, with the multipliers $m_0$ kept inside the center average in the second form. When applying an identity with a deterministic multiplier depending on $x$, it may be absorbed in $g$ at the cost of its supremum, by splitting into signs if needed.
+
+\begin{proof}[Proof of Theorem~\ref{th:confine}]
+Apply \eqref{eq:point} in the first setting. We now have $|H_z|\le CM\phi(z)$ and the final error in \eqref{eq:point} is $O(D^{-1/2}\phi(x))$. Every site within two steps has weight at most $C\phi(x)$, so the square count giving \eqref{eq:polynomial} yields the same bound on $E$ multiplied at $x$ by $\phi(x)$. For some fixed $c>0$,
+\[
+ (I-r_0P)\phi\ge c(D^{-2}\phi+\phi\Delta),\qquad
+ \phi(P\Delta)\le C P(\phi\Delta).
+\]
+The first bound follows by counting the missing steps in the full-lattice equality \eqref{eq:potential} and the second by comparing neighboring weights. Consequently $G_0\phi\le CD^2\phi$ and $G_0(\phi\Delta)\le C\phi$. The identity $G_0(I-P)=r_0^{-1}(I-(1-r_0)G_0)$ still gives a bounded operator in the weighted norm. Applying $G_0$ to \eqref{eq:polynomial} proves \eqref{eq:confine}, including the Euclidean operator bound by symmetry as after \eqref{eq:phiX}. The final bound on $X$ uses $P\phi\le(1-\kappa_D/D^2)\phi$.
+\end{proof}
+
+\section{Free boxes of side proportional to the degree}\label{sec:smallboxes}
+
+Assume $t=t_D\to t_\infty$ is finite. For $u\ge0$ let $m_1(u)$ be the expected range (maximum minus minimum, including the start) of a one-dimensional simple symmetric walk up to an independent Poisson time of mean $2u$.
+
+\begin{theorem}\label{th:smallboxes}
+Fix $a>0$ with
+\[
+ 43/3-t_\infty+\frac{\pi^2}{2a^2}>0.
+\]
+For free boxes of any side $L\le aD$,
+\begin{equation}\label{eq:smallboxestimate}
+ \|X-G_0\|_{2\to2}\le C_a D^{3/2},\qquad
+ \chi_G=\frac1{L^d}\mathbf 1^\top G_0\mathbf 1+O_a(\sqrt D)=O_a(D).
+\end{equation}
+Constants can also depend on the limiting gap. In particular, if $L/D\to a'>0$ with $a'\le a$, then
+\begin{align}
+ D^{-2}\|X\|_{2\to2}&\longrightarrow
+ \frac{1}{43/3-t_\infty+\pi^2/(2(a')^2)},\label{eq:boxprofile}\\
+ D^{-1}\chi_G&\longrightarrow
+ \int_0^\infty e^{-m_1(u)/(2a')}\,\dd u .\label{eq:chiprofile}
+\end{align}
+\end{theorem}
+
+\begin{proof}
+For a sequence with $L/D\to a$ approaching from above, first enlarge $a$ slightly while retaining the strict gap. Choose a small fixed $\eta>0$ so that the gap is still positive with $a+2\eta$ in place of $a$. Embed the graph in the box of side $A=\lfloor aD\rfloor$, put $b=\lfloor\eta D\rfloor$, and take
+\[
+ \phi(x)=\prod_{j=1}^d\sin\frac{\pi(x_j+b)}{A+1+2b}.
+\]
+This satisfies \eqref{eq:potential}, since the angles are uniformly separated from zero and $\pi$, and $\kappa_D=D^2(1-\cos(\pi/(A+1+2b)))\to\pi^2/(2(a+2\eta)^2)$. Theorem~\ref{th:confine} gives the first estimate of \eqref{eq:smallboxestimate}. As $P$ has largest eigenvalue $\cos(\pi/(L+1))$, this proves \eqref{eq:boxprofile}. To compute the susceptibility on the smaller scale we need the second averaging convention of Section~\ref{sec:twonorms}.
+
+In this proof use normalized norms $\|v\|_p=(L^{-d}\sum_x|v_x|^p)^{1/p}$. Put $V=G_0\mathbf1$. We claim that
+\begin{equation}\label{eq:Vbounds}
+ \|V\|_2\le C_a L,\qquad \|\Delta V\|_2\le C_a,\qquad \Delta=\mathbf1-P\mathbf1 .
+\end{equation}
+For the walk and $B_n$ in Corollary~\ref{cor:box}, $L^{-d}\mathbf1^\top P^n\mathbf1=\E B_n$. Write $T_n=\sum_j R_j$. We have $\E T_n\ge c\min(n,\sqrt{nD})$. For $n\le D$, count the axes used exactly once. For $n\ge D$, the displacement in one coordinate has second moment $2n/D$ and fourth moment at most $C(n/D)^2$ by independence. Interpolation gives $\E|S_{n,1}|\ge c\sqrt{n/D}$. Changing one step changes $T_n$ by at most four. Exposing the steps successively, the bounded martingale difference inequality therefore gives
+\[
+ \PP(T_n\le \E T_n/2)\le e^{-c\min(n,D)}.
+\]
+Since $B_n\le e^{-T_n/L}$,
+\begin{equation}\label{eq:survival}
+ \E B_n\le e^{-c\min(n,\sqrt{nD})/L}+e^{-c\min(n,D)}\quad(n\ge1).
+\end{equation}
+Each $P^n\mathbf1$ is between zero and one, so its normalized fourth norm is at most $(\E B_n)^{1/4}$. Through time $D^2$, $r_0^n$ is bounded, and summing this fourth norm costs $O_a(L+L^2/D)=O_a(L)$ by \eqref{eq:survival}. The remaining tail in $V$ has normalized second norm at most $C D^2 e^{-c_a\sqrt D}$ by the operator norm of $G_0$ and $\|P^{D^2}\mathbf1\|_2^2=\E B_{2D^2}$. This proves the first bound in \eqref{eq:Vbounds}. For $L\ge2$ the number $D\Delta$ of missing directions at a uniform vertex has the binomial law with parameters $d,2/L$. Thus $\|\Delta\|_4\le C_a/L$ since $D/L\ge1/a$. The same bound holds when $L=1$. Apply H\"older on the truncated series and the bound $\Delta\le1$ on the tail to get the second assertion.
+
+Let $H=X\mathbf1$. The first estimate in \eqref{eq:smallboxestimate} and \eqref{eq:Vbounds} give $\|H\|_2\le C_aD^{3/2}$. Apply \eqref{eq:point} in the second averaging convention with $f=\mathbf1$. Since $g$ is an arbitrary nonnegative function with normalized second norm at most one, the final error in \eqref{eq:point} has normalized second norm $O(D^{-1/2})$, by testing the positive and negative parts separately. Each of the two sums with stars, including its prefactor, has norm at most $C D^{-2}\|H\|_2$ by counting at most $D^2$ or $D^3$ possible offsets and using contraction of each shift with zero extension. Also $|D\nu_*-r_0|\le C D^{-2}$. Consequently
+\[
+ (I-r_0P)H=\mathbf1+D(\nu_x-\nu_*)(PH)_x+E_0,\qquad
+ \|E_0\|_2\le C_a D^{-1/2},
+\]
+where the middle vector is specified by its $x$ coordinate. Take the normalized inner product with $V$. Since $D|\nu_x-\nu_*|\le C\Delta_x/D$, the error after this pairing is bounded by
+\[
+ C D^{-1}\|\Delta V\|_2\|H\|_2+\|V\|_2\|E_0\|_2=O_a(\sqrt D).
+\]
+This proves \eqref{eq:smallboxestimate}.
+
+Finally, for $n=\lfloor uD\rfloor$ the number of steps along one coordinate tends in law to a Poisson variable of mean $2u$, with bounded second moment. Hence $\E R_1\to m_1(u)$. As $\operatorname{Var}T_n=O(n)$ and $\E\sum_j R_j^2=O_u(D)$, if $L/D\to a'>0$ then $B_n\to e^{-m_1(u)/(2a')}$ in probability. In $D^{-1}\sum_n r_0^n\E B_n$ the terms up to $D^2$ admit an integrable majorant $C_a e^{-c_a\sqrt u}$ as step functions for $u\ge1$, by \eqref{eq:survival}. The remaining tail tends to zero by the same spectral estimate as for \eqref{eq:Vbounds}. Since $r_0^{\lfloor uD\rfloor}\to1$, this proves \eqref{eq:chiprofile}.
+\end{proof}
+
+\begin{corollary}\label{cor:firstdeparture}
+Let $T_D/D\to\infty$ and let $L_*(D)$ be the least positive integer side with free-box susceptibility at least $T_D$, taking $L_*=\infty$ if none exists. Then
+\[
+ \liminf_{D\to\infty}\frac{L_*(D)}D\ \ge\
+ \begin{cases}
+ \pi/\sqrt{2(t_\infty-43/3)},&t_\infty>43/3,\\
+ +\infty,&t_\infty\le43/3 .
+ \end{cases}
+\]
+\end{corollary}
+\begin{proof}
+The uniform estimate $O_a(D)$ applies up to any fixed $a$ strictly below the indicated endpoint. No monotonicity in the side is needed.
+\end{proof}
+
+\section{Confinement in a fixed number of directions}\label{sec:slabs}
+
+The operator scale also appears in the total susceptibility if only a fixed number of directions are confined.
+
+\begin{theorem}\label{th:slab}
+Take a rectangular free box with sides $L_j/\sqrt D\to b_j\in(0,\infty)$ for $1\le j\le m$, where $m$ is fixed, and $\min_{j>m}L_j/D^{3/2}\to\infty$. Suppose $t_D\to t_\infty$ and
+\[
+ \mu_\infty+\sum_{j=1}^m\frac{\pi^2}{b_j^2}>0,\qquad
+ \mu_\infty=43/3-t_\infty.
+\]
+Writing $n$ for the number of sites, one has weak convergence of finite measures
+\begin{equation}\label{eq:slablaw}
+ \frac1{nD^2}\sum_{x,y} X_{xy}\delta_{|x-y|^2/D^2}
+ \ \longrightarrow\
+ e^{-\mu_\infty u}\prod_{j=1}^m
+ \left(\sum_{k\ge1,\ k\ {\rm odd}}\frac{8}{\pi^2 k^2}e^{-\pi^2 k^2 u/b_j^2}\right)\,\dd u .
+\end{equation}
+In particular, for every fixed $t_\infty\ge43/3$,
+\begin{equation}\label{eq:supslab}
+ \lim_{D\to\infty}D^{-2}\sup_{G\ {\rm finite\ lattice\ subgraph}}\chi_G=+\infty
+ \quad\text{if }t_D\to t_\infty.
+\end{equation}
+\end{theorem}
+
+\begin{proof}
+Use
+\[
+ \phi(x)=\prod_{j=1}^m\sin\frac{\pi(x_j+B)}{L_j+1+2B},\qquad
+ B=\lfloor\eta\sqrt D\rfloor.
+\]
+Here $\inf\phi$ is bounded below by a positive constant and
+\[
+ \kappa_D=2D\sum_{j=1}^m(1-\cos(\pi/(L_j+1+2B)))
+ \ \longrightarrow\ \sum_{j=1}^m\pi^2/(b_j+2\eta)^2.
+\]
+Choose $\eta>0$ small enough for \eqref{eq:potential}. Thus \eqref{eq:confine} implies an ordinary maximum absolute row error $O(D^{3/2})$. Replace $X$ by $G_0$ in the measure as in Corollary~\ref{cor:box}.
+
+At time $s=\lfloor uD^2\rfloor$, confinement outside the first $m$ coordinates changes the survival probability by $o(1)$, uniformly for $u$ in compact sets. Indeed by the maximal inequality the expected sum of coordinate ranges is $O(D^{3/2})$ there. In the first $m$ coordinates, the walk operator is a product-space sum of one-dimensional killed adjacency matrices divided by $D$, plus $(1-2m/D)I$ for unused directions. The normalized constant vector in one interval of side $L$ has squared projection onto the $k$-th normalized sine vector equal to
+\[
+ \frac{2}{L(L+1)}\cot^2\frac{\pi k}{2(L+1)}
+\]
+for odd $k\le L$, and zero for even $k$. This follows by summing a geometric progression. The weights are bounded by $C/k^2$ and tend to $8/(\pi^2 k^2)$ for each fixed odd $k$. At a fixed multi-index $(k_1,\ldots,k_m)$ the eigenvalue raised to time $s$ is
+\[
+ \left(1-\frac{2}{D}\sum_{j=1}^m
+       \big(1-\cos(\pi k_j/(L_j+1))\big)\right)^s
+ \ \longrightarrow\ e^{-\sum_{j=1}^m \pi^2 k_j^2 u/b_j^2}.
+\]
+Summing gives the product in \eqref{eq:slablaw}. The Euclidean displacement under the unrestricted walk has $|S_s|^2/D^2\to u$ in probability, as before. For the time integral the survival probability times $r_0^s$ is bounded by $\|r_0P\|_{2\to2}^s\le e^{-cs/D^2}$ by \eqref{eq:potential}. This proves the measure convergence.
+
+For $m=1$ the total limiting mass is at least $8/(\pi^2(\mu_\infty+\pi^2/b_1^2))$. If $\mu_\infty<0$ take $b_1$ approaching $\pi/\sqrt{-\mu_\infty}$ from below, and if $\mu_\infty=0$ let $b_1$ grow. Each choice is fixed before sending $D$ to infinity. This proves \eqref{eq:supslab}.
+\end{proof}
+
+\section{Limitations}
+Our estimates use a fixed positive gap $43/3-t$ on unrestricted graphs or a positive gap after adding the shift from confinement. The rectangular result \eqref{eq:supslab} takes a supremum over shapes and then a limit in dimension. It does not give divergence at any fixed finite dimension or a lower bound for larger cubes by inclusion. Corollary~\ref{cor:firstdeparture} gives only a lower bound on the first side with large susceptibility. The behavior on the other side of that threshold is open here.
+
+\begin{thebibliography}{9}
+\bibitem{project} \emph{The susceptibility window of the high-dimensional Edwards--Anderson model}. Project manuscript, twelfth draft, 13 December 2026. See the subsection \emph{A second-order coefficient for the local susceptibility} and its discussion of the Fisher--Singh expansion.
+\end{thebibliography}
+\end{document}

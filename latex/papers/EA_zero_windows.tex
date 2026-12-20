@@ -1,0 +1,410 @@
+\documentclass[11pt]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,microtype}
+\usepackage[a4paper,margin=1.04in]{geometry}
+\usepackage[colorlinks=true,allcolors=blue]{hyperref}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{proposition}[theorem]{Proposition}
+\newcommand{\E}{\mathbb E}
+\newcommand{\PP}{\mathbb P}
+\newcommand{\R}{\mathbb R}
+\newcommand{\C}{\mathbb C}
+\newcommand{\one}{\mathbf 1}
+\newcommand{\av}[1]{\langle #1\rangle}
+\newcommand{\dd}{\,\mathrm d}
+\newcommand{\op}{\mathrm{op}}
+\newcommand{\HS}{\mathrm{HS}}
+\newcommand{\tr}{\operatorname{tr}}
+\newcommand{\dist}{\operatorname{dist}}
+\newcommand{\Lip}{\operatorname{Lip}}
+\newcommand{\GG}{\mathsf{GG}}
+\newcommand{\pn}[1]{\|#1\|_{2,n}}
+\newcommand{\sgn}{\operatorname{sgn}}
+\numberwithin{equation}{section}
+\setlength{\emergencystretch}{1em}
+\title{Signed overlap agreement in logarithmic windows at zero field\\
+\large Gaussian temperature continuation and an even parity constraint}
+\author{EA project research draft}
+\date{19 December 2026}
+\begin{document}
+\maketitle
+
+\begin{abstract}
+We obtain joint identities for even products of the two local overlaps on high-dimensional Gaussian tori at zero field. The hypotheses for the spatial conclusion are the local overlap estimates and the finite-error synchronization theorem of the project. We deduce agreement of the signed overlaps up to graph distance $c_\beta\log d$. One ingredient is a dimension-independent complex neighborhood of every positive temperature parameter for Gaussian averages of bounded replica observables with an arbitrary prior of bounded support. Another is a finite zero-field Ising system whose ground states implement the even parity distribution. The proof does not reach the diameter of the hypercube.
+\end{abstract}
+
+\section{Result and conventions}
+
+Let $V=\prod_{i=1}^d\mathbb Z/L_i\mathbb Z$, with $L_i\ge2$, $n=|V|$. Use each undirected nearest-neighbor edge once and let $m\in[d,2d]$ be the degree. The Gibbs exponent is
+\begin{equation*}
+ \sum_{e=ij}w_e\sigma_i\sigma_j,\qquad w_e\sim N(0,\beta^2/m)
+\end{equation*}
+with independent bonds, $0<\beta<\infty$ fixed and spins in $\{-1,1\}$. Let $S$ be simple random walk. For independent samples at the same disorder put
+\begin{equation*}
+ X_i^{ab}=\sigma_i^a\sigma_i^b,\qquad R^{ab}=SX^{ab},\qquad
+ (u,v)_n=n^{-1}u^\top v,\qquad \pn u^2=(u,u)_n .
+\end{equation*}
+Expectations include the samples and the disorder. Write $\dist$ for graph distance. Limits are as $d\to\infty$.
+
+\begin{theorem}\label{th:main}
+Assume the local spatial estimate
+\begin{equation}\label{eq:local}
+ \E(R^{12},(I-S)R^{12})_n\to0 .
+\end{equation}
+Use the quantitative synchronization result of \cite[Theorem 1.1]{sync}. There is a constant $c_\beta>0$ such that
+\begin{equation}\label{eq:window}
+ \sup_{\dist(x,y)\le c_\beta\log d}\E|R_x^{12}-R_y^{12}|^2\to0 .
+\end{equation}
+Consequently for any fixed number of sites in such a ball their signed arrays have the same joint limit as repeated copies of the signed array at the center, whenever the latter converges.
+\end{theorem}
+
+The project proofs in \cite{local,marks} supply \eqref{eq:local} and the signed local SK cascade law in this model. The sign of each replica in that law is an independent fair sign. We use only \eqref{eq:local} to pass from a smoothed array to $R$. All quantitative estimates before this last passage hold without a local convergence input.
+
+The proof proceeds by changing the variance of all crossing bonds of a small set. A local concentration argument initially permits only a tiny change. Section~\ref{sec:analytic} gives the analytic estimate used to continue almost to zero variance. The remaining bonds inside the set implement a parity constraint. This isolates an arbitrary even boundary product in one replica. We average the last step of each path before restoring the ordinary model. This order keeps the cost of comparing two measures independent of the number of old replicas.
+
+\section{Analytic continuation for Gaussian averages}\label{sec:analytic}
+
+Let $P$ be a probability on a finite space $\Omega$, and let $x:\Omega\to\R^N$ satisfy $|x|\le1$. For a standard Gaussian $y$ in $\R^N$, let $P_{a,y}$ have density proportional to $\exp(a y\cdot x)$ with respect to $P$. In the next theorem $F$ is any function on $\Omega^l$ with $|F|\le1$.
+
+\begin{theorem}\label{th:analytic}
+There are numerical $c,C>0$ such that
+\begin{equation*}
+ f(a)=\E_y P_{a,y}^{\otimes l}F
+\end{equation*}
+has a holomorphic extension to the disk $|z-a|<c a/(1+a^2)$ for every $a>0$. Its modulus there is at most $C e^{Cl}$. These estimates are independent of $N$, the prior and the observable.
+\end{theorem}
+
+The dimension independence matters when $N$ is the number of crossing edges. Direct complex scaling of the Gaussian density gives an upper bound exponential in $N$. Instead we displace the contour only in directions where the posterior second moment is large.
+
+\subsection{A tail estimate by adaptive Gaussian projections}
+
+For real $a>0$ write $\av{\cdot}=P_{a,y}(\cdot)$ and $D=\av{xx^\top}$. For an integer $p\ge1$ define
+\begin{equation*}
+ R_0=(I+pD)^{-1},\qquad v=R_0 y,\qquad u=y-v .
+\end{equation*}
+Also write
+\begin{equation*}
+ A=\min_h\{|h|^2+p\av{((y-h)\cdot x)^2}\}
+   = y\cdot u=|u|^2+p\av{(v\cdot x)^2}.
+\end{equation*}
+The minimizer is $u=pDv$.
+
+\begin{lemma}\label{lem:tail}
+For $K\ge C(1+a^2)$ one has $\PP(A\ge Kp)\le C e^{-c Kp}$.
+\end{lemma}
+
+\begin{proof}
+Compare two procedures which reveal at most two scalar Gaussian coordinates per round. At the beginning of a round, let $h$ be the projection of $y$ onto the span of the directions already revealed, initially zero. Let $P_h$ be the tilted law with exponent $a h\cdot x$ and write $b_h=P_h x$. In the reference procedure choose $x$ according to $P_h$ and enlarge the span by $x$ and $b_h$. Conditional also on this proposal the increase $G$ in $|h|^2$ has the chi-squared law of rank at most two. Indeed the fresh directions are chosen using only the previous projections and independent randomization. The Gaussian component orthogonal to the enlarged span remains standard in that subspace. Thus for the total gain $T$ in $p$ rounds, $\E_{\rm ref} e^{T/4}\le 2^p$.
+
+In the second procedure use the same reference rule once $|h|^2\ge Kp/2$. Otherwise put $r=(y-h)\cdot x$ and $M_h=\av{r^2}$. If $M_h\ge K/2$ choose from the posterior with density $r^2/M_h$ relative to that posterior. If the inequality fails, use the reference rule. The enlarged span is defined as before. On every biased choice the logarithm of the density ratio to the reference rule is
+\begin{equation*}
+ \log(r^2/M_h)+a r-\log P_h e^{a r}
+ \le \log(r^2/M_h)+a r-a(y-h)\cdot b_h
+ \le G/8+C(1+a^2).
+\end{equation*}
+Here $r^2\le G$, $|(y-h)\cdot b_h|\le\sqrt G$ and $K\ge2$. The likelihood comparison is on the joint space of the entire $y$ and the choices. It follows that
+\begin{equation*}
+ \PP_{\rm second}(T\ge Kp/32)
+ \le \exp(Cp(1+a^2)-Kp/256)\,2^p.
+\end{equation*}
+For every fixed $y$ with $A\ge Kp$, the minimizing property gives $M_h\ge K/2$ until the stopping level $Kp/2$. At any such step the biased probability of $r^2<K/8$ is at most $1/4$. Count steps after the stopping level as successes. By Markov's inequality on the number of failures there is probability at least $1/2$ of at least $p/4$ successes. These imply $T\ge Kp/32$. Increase the constant in the condition on $K$ to obtain the claim.
+\end{proof}
+
+\subsection{Contour estimate}
+
+\begin{proof}[Proof of Theorem~\ref{th:analytic}]
+Fix $a_0>0$ and set $K=C_0(1+a_0^2)$ with $C_0$ large enough in Lemma~\ref{lem:tail} throughout $a_0/2\le a\le2a_0$. Work on the disk
+\begin{equation*}
+ z=a+ib,\qquad |z-a_0|<\varepsilon a_0/(1+a_0^2)
+\end{equation*}
+for a sufficiently small numerical $\varepsilon$. All the real quantities above use $a=\operatorname{Re} z$. Let $\chi=\chi_0(A/(Kp))$ with smooth $\chi_0$ equal to one up to one, taking values in $[0,1]$ and vanishing from two onwards. Use the contour
+\begin{equation*}
+ h(y,z)=y-\tau u,\qquad \tau=ib/z,\qquad zh=a y+i b v .
+\end{equation*}
+On $A\le 2Kp$, $M=\av{(v\cdot x)^2}\le 2K$, so $|\av{e^{ibv\cdot x}}|\ge1-b^2M/2\ge1/2$. The complex replica average $g(z,h)$ formed with exponent $zh\cdot x$ therefore has modulus at most $2^l$ there. It is holomorphic in $z,h$ on a neighborhood of this part of the contour.
+
+Let $B=\partial_y u$. Differentiation of $u=pDv$ gives
+\begin{equation*}
+ B=p R_0 D + a p R_0\av{x(v\cdot x)(x-\av{x})^\top}.
+\end{equation*}
+For the nuclear norm and the Hilbert--Schmidt norm we have
+\begin{equation}\label{eq:matrix}
+ \|B\|_*\le C p(1+a\sqrt M),\qquad
+ \|B\|_{\HS}^2\le C p(1+a^2M).
+\end{equation}
+The first bound follows from the rank-one formula. For the second, the first summand is a positive contraction of trace at most $p$. For a random vector $q$, Cauchy--Schwarz in each column gives
+$\|R_0\av{x q^\top}\|_{\HS}^2\le\|R_0 D R_0\|_{\op}\av{|q|^2}\le \av{|q|^2}/(4p)$.
+
+Write $J=I-\tau B$. The inequality
+$|\det(I+U)|\le\exp(\operatorname{Re}\tr U+\|U\|_{\HS}^2/2)$
+follows by applying $\log t\le t-1$ to the squared singular values. Since $B$ is real and $\operatorname{Re}\tau=|\tau|^2$, on the cutoff support
+\begin{equation}\label{eq:det}
+ |\det J|+\|\operatorname{adj} J\|_{\op}
+ \le C\exp\{C|\tau|^2 p(1+a^2 K)\}
+ \le C\exp(C\varepsilon^2 Kp).
+\end{equation}
+For the adjugate use the same bound after adding a rank-one matrix of norm one and subtract the original determinant. The analytic Gaussian density $\phi(h)=(2\pi)^{-N/2}\exp(-h\cdot h/2)$ uses the bilinear dot product. Its absolute ratio to $\phi(y)$ is at most
+$\exp\{|\tau|^2(A+|u|^2/2)\}\le\exp(C\varepsilon^2 Kp)$.
+
+Now define the smooth function
+\begin{equation*}
+ f_p(z)=\int_{\R^N} \chi\,g(z,h)\phi(h)\det J\dd y .
+\end{equation*}
+The integrand is extended by zero outside the cutoff. For fixed $N$ and support, real differentiation under this integral is justified by a Gaussian times a polynomial bound on compact subdisks. The preceding bounds and Lemma~\ref{lem:tail} give
+\begin{equation}\label{eq:approx}
+ |f_p(z)|\le C 2^l e^{C\varepsilon^2 Kp},\qquad
+ |f_p(a)-f(a)|\le C e^{-cKp}\quad(b=0).
+\end{equation}
+
+For $\bar\partial=(\partial_a+i\partial_b)/2$ the chain rule and integration by parts give
+\begin{equation}\label{eq:bar}
+ \bar\partial f_p=
+ \int g(z,h)\phi(h)\left[(\bar\partial\chi)\det J-
+   (\nabla_y\chi)^\top\operatorname{adj}(J)\bar\partial h\right]\dd y .
+\end{equation}
+Indeed the derivative of the pulled-back holomorphic density times $\det J$ is the $y$-divergence of that density times $\operatorname{adj}(J)\bar\partial h$. This follows by expanding the cofactors, with the terms involving mixed second $y$-derivatives canceling in pairs. The formula does not require invertibility of $J$. Gaussian decay justifies the integration by parts.
+
+For completeness the remaining factors in \eqref{eq:bar} are bounded independently of $N$. On the support,
+\begin{align*}
+ \nabla_y A&=2u+ap\av{(v\cdot x)^2(x-\av{x})},\\
+ \partial_a A&=p\av{(v\cdot x)^2(y\cdot x-\av{y\cdot x})},\\
+ \partial_a u&=p R_0\av{x(v\cdot x)(y\cdot x-\av{y\cdot x})}.
+\end{align*}
+The first two follow by differentiating the minimum. The first and third are bounded by a polynomial in $K,p$ since $y=v+u$ and $\av{(y\cdot x)^2}\le 2M+2|u|^2$. The second has the additional term $C p\av{|y\cdot x|^3}$. This last posterior average has second Gaussian moment at most $C e^{C a^2}$ by Jensen twice, using $P e^{a y\cdot x}\ge e^{a y\cdot P x}$ and one-dimensional Gaussian moments. Furthermore $a_0|\bar\partial\tau|\le C$. Thus by Cauchy--Schwarz, \eqref{eq:det}, and the tail estimate on $A\ge Kp$,
+\begin{equation*}
+ a_0|\bar\partial f_p(z)|\le C 2^l e^{-cKp}.
+\end{equation*}
+Here $C_0$ is first increased to absorb the polynomial and $e^{Ca^2}$ costs, then $\varepsilon$ is decreased.
+
+The Cauchy--Pompeiu formula on the disk of half the original radius gives holomorphic functions $H_p$ there with $|H_p-f_p|\le C2^l e^{-cKp}$ by integrating the absolute Cauchy kernel. Take the dyadic sequence $p=1,2,4,\ldots$. For $H_{2p}-H_p$ rescale this last disk to the unit disk. The bound on the real diameter is $C2^l e^{-cKp}$, and throughout the disk it is $C2^l e^{C\varepsilon^2 Kp}$. On the upper half disk use the harmonic function $x^2-y^2+2y$ in the rescaled variable $x+iy$. It is nonnegative on the diameter and at least one on the arc. The maximum principle for the log modulus gives a bound $C2^l e^{-c'Kp}$ on a fixed smaller half disk. Reflect the argument on the lower half. In applying the maximum principle one can first shrink the disk slightly.
+
+To bound the initial term uniformly in $K$, use \eqref{eq:matrix}--\eqref{eq:det} before the last simplification. In fact $|\tau|^2(1+a^2 K+K)\le C\varepsilon^2$ for all $a_0$. Hence $H_1$ is bounded by $C2^l$. Summation gives a holomorphic limit with the claimed bound, agreeing on the real interval by \eqref{eq:approx}.
+\end{proof}
+
+\section{Removing Gaussian rows}
+
+In what follows $c,C$ may depend on $\beta$. We give the quantitative details of continuing from a very short interval and of taking the limit to zero. All parameters introduced here can be chosen independently of the side lengths.
+
+\begin{lemma}\label{lem:continue}
+There are constants $\theta,\kappa>0$ such that the following holds. Let $1\le k\le\kappa\log d$, $a_*=\beta\sqrt k$, and $l\le d^{\theta/16}$. Let $f$ be as in Theorem~\ref{th:analytic}, allowing averages over arbitrary additional randomness in the prior, the map and the observable, all independent of $y$, and allowing $|F|\le2$. If
+\begin{equation*}
+ |f(a)|\le e^{-d^{0.40}}\quad\text{for } a_*(1-d^{-1})\le a\le a_* ,
+\end{equation*}
+then $|f(0)|\le e^{-d^{\theta/5}}$ for sufficiently large $d$.
+\end{lemma}
+
+\begin{proof}
+The extension in Theorem~\ref{th:analytic} passes to the additional average. For example, the Taylor coefficients obtained by real difference quotients are measurable and the bounds are uniform. Decrease its numerical radius constant if necessary and write $\rho(a)=c a/(1+a^2)$, $c<1/10$, $M=C e^{Cl}$. Interpolate at $\lfloor d^{0.36}\rfloor$ equispaced points of the given interval. On $|z-a_*|\le \rho(a_*)/16$ the sum of the absolute interpolation weights is at most $\exp(Cd^{0.36}\log d)$ by the spacing bound. The analytic interpolation error is at most $C M 2^{-\lfloor d^{0.36}\rfloor}$ by the Cauchy integral on the circle of radius $\rho(a_*)/2$, inserting the product of the ratios of distances to each node. Thus the bound on this first disk is $e^{-d^{0.35}}$.
+
+Move its center left by $\rho(a)/32$ per step, reducing the final step to stop at $d^{-\theta}$. The next disk of radius $\rho(a_{\rm next})/16$ is contained in the current disk of radius $\rho(a)/4$. Hadamard's three circles theorem, with radii $\rho/16,\rho/4,\rho/2$, preserves at least $1/3$ of the logarithmic saving relative to $M$. The number of steps is at most
+\begin{equation*}
+ C+C\int_{d^{-\theta}}^{a_*}(a+a^{-1})\dd a
+ \le C_\beta(1+(\theta+\kappa)\log d+\log\log d).
+\end{equation*}
+This follows since the radii at consecutive centers are comparable. Choose $\theta,\kappa$ small enough, with $\theta<1/10$, so that on the last disk the bound is at most $e^{-d^{0.25}}$.
+
+For real $a\in[0,1]$ and integer $j\ge1$,
+\begin{equation}\label{eq:realder}
+ \frac{|f^{(j)}(a)|}{j!}\le [C(l+j)\sqrt j]^j .
+\end{equation}
+Indeed each derivative appends a sum of at most $2(l+j)$ single-sample scores $y\cdot x$ with signs, using fresh samples to represent the derivative of the normalization. Hölder bounds each product by the posterior absolute $j$th moment averaged over $y$. That moment is at most $(C\sqrt j)^j$ by $P e^{a y\cdot x}\ge e^{a y\cdot P x}$, Cauchy--Schwarz and Gaussian moments. This also justifies the real differentiations. Now interpolate at $j=\lfloor d^{\theta/4}\rfloor$ equispaced real points in the last disk to evaluate at zero. The spacing gives total weight at most $e^{C j\log j}$. The real interpolation remainder is at most $[C d^{-\theta}(l+j)\sqrt j]^j$ by \eqref{eq:realder}. Apply the real formula separately to real and imaginary parts if needed. This proves the lemma.
+\end{proof}
+
+\subsection{Projected observables and a change of law}
+
+Let $P=\one_{\{|S|\ge d^{-1/4}\}}$ denote the spectral projection, with absolute value in the spectral sense. Its relative rank $r_P$ is at most $2e^{-c\sqrt d}$. Indeed, at a uniform Fourier frequency the eigenvalue of $S$ is a sum of independent centered cosine terms each bounded by $2/d$ in absolute value. The claimed estimate follows by Hoeffding's inequality. The projector commutes with translations and has constant diagonal $r_P$.
+
+Consider a mark $F$, bounded by one, of at most $d^{10}$ entries at prescribed sites of $TPX^{ab}$ for $a,b\le l$, with any translation-invariant contractions $T$ on Euclidean space. Different entries may use different $T$. We allow $\Lip(F)\le d^{10}$ in the maximum norm. Write $\E_0$ for the ordinary expectation and $\E_B$ for that on deleting a set $B$, with spins on $B$ extended by plus and the remaining couplings unchanged in law. Denote by $F^\circ$ the mark with all spins on $B$ replaced by plus.
+
+\begin{lemma}\label{lem:shift}
+Let $|B|=k\le\kappa\log d$, $k\ge1$, $l\le d^{\theta/16}$. Fix all internal bonds of $B$ and up to $k^2$ crossing bonds at arbitrary deterministic values of absolute value at most $d^{-1}$. Set the other crossing bonds to zero and leave all exterior bonds ordinary. Write $\E'$ for this law with thermal replicas. For every function $H(\sigma^1)$ of the first sample bounded by one,
+\begin{equation}\label{eq:decor}
+ \left|\E'[(F^\circ-\E_0 F)H(\sigma^1)]\right|\le e^{-d^{\theta/5}} .
+\end{equation}
+In particular $|\E_B F-\E_0 F|\le e^{-d^{\theta/5}}$.
+\end{lemma}
+
+\begin{proof}
+We include the concentration argument of \cite[Section 2]{bridge} at the reduced rank scale. In the original law write $y_e=w_e\sigma_i^1\sigma_j^1$ on $e=ij$. Then $\sigma^1$ is uniform independent of $y$ and the relative samples $\sigma^a\sigma^1$, $a>1$. Indeed the simultaneous spin and bond gauge change gives the density of $y$ proportional to its original Gaussian density times $\exp(\sum_e y_e)/Z(y)$ with $Z$ the partition sum. In standardized coordinates this density has negative log Hessian bounded below by the identity by convexity of $\log Z$. Hence it has Gaussian concentration for Lipschitz functions by the logarithmic Sobolev Hessian criterion.
+
+For every function $G$ of at most $d^{10}$ gauged coordinates with supremum and standardized Lipschitz norms at most $\exp(d^{0.48})$, we have
+\begin{equation}\label{eq:conc}
+ |\E_0 (F-\E_0 F)G|\le e^{-c\sqrt d}.
+\end{equation}
+To see this, take translates $G_i,F_i$ over $i\in V$. For fixed $|b_i|\le1$, the centered average $n^{-1}\sum_i b_i(G_i-\E_0 G_i)$ has Lipschitz constant at most $2d^5\exp(d^{0.48})/\sqrt n$, since each coordinate occurs in at most $2d^{10}$ lists, including both orientations when a side has length two. The vectors $(F_i)_i$ have an internal net in $\pn\cdot$ at precision $e^{-c_1\sqrt d}$ of log cardinality at most $n e^{-c_2\sqrt d}$ for small $c_1,c_2>0$. Cover the balls of normalized radius one in the image of $P$ for each old pair and use the contraction and Lipschitz bounds, with a polynomial loss in precision. Taking the expected maximum of the absolute centered averages on the net costs at most the Lipschitz constant times the square root of twice the log of twice the net size. The approximation costs at most $2e^{d^{0.48}-c_1\sqrt d}$. Translation invariance proves \eqref{eq:conc}. Since $F$ uses only relative spins, the same estimate applies to a test of the original local disorder and an arbitrary bounded function of $\sigma^1$, by averaging over the uniform first spin configuration at fixed $y$. Also
+\begin{equation*}
+ |F-F^\circ|\le2d^{10}\sqrt{k r_P}
+\end{equation*}
+by Cauchy--Schwarz on the changed coordinates, using $\|PT^\top e_i\|\le\sqrt{r_P}$.
+
+First give the nonspecified crossing bonds standard deviation $(a/a_*)\beta/\sqrt m$ for $a/a_*\in[1-d^{-1},1]$. Relative to the ordinary product density their ratio is bounded by $\exp(Ck)$ since there are at most $km$ such bonds and the variance is decreased. Its standardized gradient is bounded by $\exp(Ck)$ times a polynomial, by differentiating the Gaussian exponential, including at ratio one. For the specified bonds use smooth probability bumps of width $\exp(-d^{0.44})$ at their desired values. The density ratios and their first derivatives together cost at most $\exp(C k^2(d^{0.44}+\log d))$, since each center has size at most $d^{-1}$. Thus \eqref{eq:conc} applies to the product of the ratios and the first-spin test. Replacing $F$ by $F^\circ$ costs at most the preceding deterministic bound. Replacing the bumps by their centers costs $C l k^2 e^{-d^{0.44}}$, by the bound $2l$ on the derivative of a bounded replica expectation with respect to a bond.
+
+The result is the hypothesis of Lemma~\ref{lem:continue}. Condition on the exterior disorder and include the specified bonds in the prior. For the remaining crossing edges take the vector $x=(\sigma_i\sigma_j/\sqrt{km})_{ij}$, which has norm at most one. Use the observable $(F^\circ-\E_0 F)H$. At $a=0$ the lemma proves \eqref{eq:decor}. To obtain the final assertion set $H=1$ and use no specified crossing bond.
+\end{proof}
+
+\section{Even boundary products from a zero-field constraint}
+
+Call distinct vertices $v_1,\ldots,v_r$ of $B$ terminals. Here $r\ge2$ is even. Suppose a nonnegative integer function $Q$ on the spins of $B$ is a constant plus pair interactions on internal nearest-neighbor edges with coefficients bounded by a fixed polynomial in $k=|B|$, and $\max Q$ is also polynomially bounded. Assume that the uniform law on $Q=0$ induces the uniform law on the terminal signs with product $+1$.
+
+\begin{proposition}\label{prop:gadget}
+Under the hypotheses of Lemma~\ref{lem:shift} on $k,l,F$, take $j_i\notin B$ adjacent to $v_i$ and write $X_*^{ab}=\prod_{i=1}^r X_{j_i}^{ab}$. Then for $l\ge2$,
+\begin{equation}\label{eq:raw}
+ \left|\E_B F\left(l X_*^{1,l+1}-\sum_{a=2}^l X_*^{1a}-\E_B X_*^{12}\right)\right|\le e^{-d^{\theta/9}} .
+\end{equation}
+The $j_i$ need not be distinct.
+\end{proposition}
+
+\begin{proof}
+Use the exponent $-\lambda Q$ inside $B$, the crossing exponent $\sum_i t_i\sigma_{v_i}\sigma_{j_i}$, zero on all other crossing bonds, and the ordinary exterior disorder. Let
+\begin{equation*}
+ g_\lambda(t)=\E_{\lambda,t}\left[(F^\circ-\E_0 F)\prod_{i=1}^r\sigma_{j_i}^1\right].
+\end{equation*}
+For $0\le\lambda\le d^{-2}$ and $|t_i|\le d^{-1}$, Lemma~\ref{lem:shift} bounds $|g_\lambda(t)|$ by $e^{-d^{\theta/5}}$. The mixed derivative $D(\lambda)=\partial_{t_1}\cdots\partial_{t_r}g_\lambda(0)$ is at most $e^{-d^{\theta/7}}$ in absolute value. Indeed take the rectangular forward difference with mesh $h=e^{-d^{\theta/6}}$. Its size is at most $(2/h)^r e^{-d^{\theta/5}}$. It averages the derivative over the small cube, and moving to the origin costs at most $2rh[2(l+r+1)]^{r+1}$ by differentiating replica expectations.
+
+Set $q=e^{-\lambda}$ and $Z_B(q)=\sum_{\sigma_B}q^{Q(\sigma_B)}$. Then $Z_B(q)^{l+r}D(\lambda)$ is a polynomial in $q$ of degree at most $(l+r)\max Q$. In fact each derivative at zero can be represented by at most one additional replica, and all replicas factor into independent exterior and interior configurations at zero crossing strength. The exterior disorder average does not affect the polynomial dependence. On $e^{-d^{-2}}\le q\le1$ the polynomial is bounded by $2^{k(l+r)}e^{-d^{\theta/7}}$. Interpolation at equally spaced points of this interval to $q=0$ costs at most $\exp(C (1+(l+r)\max Q)\log d)$ by the product formula for the weights. Since $Z_B(0)\ge1$, the mixed derivative for the uniform ground law is bounded by $e^{-d^{\theta/8}}$. This is a coefficient extraction using only small actual changes of the internal bonds.
+
+At the ground law each nonempty proper subset of the terminal signs has zero product mean. In the numerator of the replica expectation, each differentiated edge is assigned to a replica. The denominator is the inverse $l$th power of the one-sample partition ratio. In that ratio all nonempty proper multilinear coefficients vanish, so its inverse power contributes only the constant and $-l$ times the full coefficient. In the numerator the only surviving full assignments put all edges on one label. The interior product is then one. The first label gives one after multiplying by the first-sample test, and the other labels give $X_*^{1a}$. The derivative therefore equals
+\begin{equation*}
+ \E_B (F-\E_0 F)
+ \left(1+\sum_{a=2}^l X_*^{1a}-lX_*^{1,l+1}\right).
+\end{equation*}
+Apply the last assertion of Lemma~\ref{lem:shift} and exchangeability to finish.
+\end{proof}
+
+\begin{lemma}\label{lem:embed}
+Fix two poles $x,y$ and $r$ distinct terminals, each assigned to one of the poles and adjacent to it. Write $s=\dist(x,y)$. Provided $s+r=O(\log d)$, there is a set $B$ containing the terminals with $|B|\le C(r+s+1)$ and a function $Q$ with all the properties used in Proposition~\ref{prop:gadget}.
+\end{lemma}
+
+\begin{proof}
+First use an abstract graph of logical spins. Introduce one reference spin per pole and impose equality of the reference spins by a penalty $(1-\sigma\sigma')/2$. A spin $\sigma$ at a pole with reference $z$ represents the bit $(1-z\sigma)/2$. Within each group compute the sum modulo two of the terminal bits successively. For two input bits $a,b$ use two fresh spins representing $c,h$ and the penalty
+\begin{equation*}
+ (a+b-c-2h)^2 .
+\end{equation*}
+Zero penalty determines $c$ as the sum modulo two and $h$ as the carry, uniquely. On expansion into spins only constants and pairs occur, because $z^2=1$. For a singleton the output spin is its terminal, and for an empty group use its reference as output. Require the two output spins to be equal by one more equality penalty. The abstract energy is a nonnegative integer, with $O(r+1)$ interactions and coefficient sum $O(r+1)$ including the constant. At zero energy the two reference spins have one common free sign. Since $r$ is even, the equality of the parities requires precisely that the product of the actual terminal spins be one, independently of this free sign. For each admissible terminal pattern there are precisely two completions.
+
+Place the other logical spins at distinct neighbors of their poles using fresh coordinate directions. For each distinct interacting pair choose a private coordinate unused on any logical placement relative to $x$ or on the chosen pole geodesic. Connect the pair by stepping up one unit in that coordinate, following a translated path between the endpoints and stepping back. Before translation choose a simple path using only the occupied coordinates, of length at most two for pairs at one pole and at most $s+2$ across poles. This is possible by going through the poles and removing loops. The lifted interiors are disjoint and avoid every logical site, also when a fresh side has size two. Only the two equality constraints need a path across the poles. The number of vertices is therefore $O(r+s+1)$.
+
+On each path copy the first spin by equality penalties up to the penultimate vertex and implement its pair interaction on the last edge. Give each copying violation a common integer cost larger than twice the sum of absolute interaction coefficients plus one. Any violation now has positive energy and a zero-energy completion has unique copies. The modified function is integer-valued since each abstract pair coefficient is a multiple of $1/2$, as follows by expanding the squares. Its size and coefficients are polynomially bounded. All unused nearest-neighbor edges have coefficient zero. This proves the construction.
+\end{proof}
+
+\section{Joint tests on the ordinary torus}
+
+Let $A_x^{ab}=(S^2 X^{ab})_x$. These are Gram arrays with diagonal one. For a two-coordinate pair $Z_{ab}=(A_x^{ab},A_y^{ab})$ and an old mark $F$ write
+\begin{equation*}
+ \mathcal D(F,f)=\E_0 F\left(l f(Z_{1,l+1})-\sum_{a=2}^l f(Z_{1a})-\E_0 f(Z_{12})\right).
+\end{equation*}
+
+\begin{theorem}\label{th:joint}
+There is $\varepsilon_0>0$ such that for $D=\lfloor\varepsilon_0\log d\rfloor$ and $\dist(x,y)\le D$,
+\begin{equation}\label{eq:joint}
+ |\mathcal D(F,f)|\le e^{-D}
+\end{equation}
+for every monomial $f(u,v)=u^p v^q$ of even total degree $p+q\le D$, every $2\le l\le e^D$, and every $|F|\le1$ on the two arrays restricted to the first $l$ labels with $\Lip(F)\le e^D$ in maximum norm.
+\end{theorem}
+
+\begin{proof}
+For a positive even degree $r=p+q$ choose $p$ independent uniform neighbors of $x$ and $q$ of $y$. The chance of repetition is at most $r^2/d$, so it suffices to work on distinct choices at cost $O(lr^2/d)$ in the final test. These are the terminals $v_i$. Use Lemma~\ref{lem:embed} and decrease $\varepsilon_0$ to ensure $k=|B|\le\kappa\log d$ and $l\le d^{\theta/16}$.
+
+Put $Y_v^{ab}=[(PS X^{ab})_v]_{[-1,1]}$ and $\widehat A_v^{ab}=[(PS^2 X^{ab})_v]_{[-1,1]}$, where the brackets denote clipping. By translation invariance and the spectral cutoff, for every site
+\begin{equation}\label{eq:cut}
+ \E_0 |R_v^{12}-Y_v^{12}|^2\le d^{-1/2},\qquad
+ \E_0 |A_v^{12}-\widehat A_v^{12}|^2\le d^{-1}.
+\end{equation}
+We also need a two-sample estimate on a deleted graph. If $0\le U\le2$ uses only the spins of two samples off $B$, then
+\begin{equation}\label{eq:deletecost}
+ \E_B U\le e^{Ck}\E_0 U .
+\end{equation}
+To verify this, take the law without any incident bonds, keeping independent fair spins on $B$. Condition on exterior disorder and denote this one-sample law by $P_0$. For the missing Gaussian exponent $H$, the likelihood of any fixed pair after averaging over the new bonds is
+$\E_H e^{H(\sigma^1)+H(\sigma^2)}/(P_0 e^H)^2$,
+where the expectation covers the entire ratio. Jensen bounds it below by $\exp(-2\E_H\log P_0 e^H)\ge e^{-\beta^2 k}$ since the variance of $H(\sigma)$ is at most $\beta^2 k$. Integrate against the test to get \eqref{eq:deletecost}. In particular replacing the spins on $B$ by plus costs at most $2\sqrt{k r_P}$ in $Y_v$ and $2k/d$ in $R_v$. Thus
+\begin{equation}\label{eq:laststep}
+ \E_B|R_v^{12}-Y_v^{12}|\le e^{Ck}\big(d^{-1/4}+2k/d+2\sqrt{k r_P}\big).
+\end{equation}
+
+Apply Proposition~\ref{prop:gadget} with the old mark evaluated at $\widehat A_x,\widehat A_y$. Average independently over a uniform neighbor $j_i$ of each $v_i$ outside $B$. The resulting product for each replica pair differs from $\prod_i R_{v_i}^{ab}$ by at most $2rk/d$ since at most $k$ choices are excluded per terminal. Replace each factor by $Y_{v_i}^{ab}$ using \eqref{eq:laststep} and the telescoping product bound. The error in the identity is at most $C lr e^{Ck} d^{-1/4}$ for large $d$.
+
+All tests, including the product and the product times the old mark, are now projected marks. Their Lipschitz constants are at most $e^D+r$, and the number of entries is polynomially bounded as required. Restore the ordinary model by the final assertion of Lemma~\ref{lem:shift}, with error $C l e^{-d^{\theta/5}}$. Replace $Y$ by $R$ and $\widehat A$ by $A$ using \eqref{eq:cut}. This costs at most $C lr d^{-1/4}+C l^3 e^D d^{-1/2}$. The means in the centering term are restored separately by the same bounds.
+
+Finally average over the initial terminal choices, including repetitions at the stated cost. In the ordinary law the independent-neighbor average of $\prod_i R_{v_i}^{ab}$ is exactly $(A_x^{ab})^p(A_y^{ab})^q$. Since $k\le C(D+1)$, taking $\varepsilon_0$ sufficiently small makes the sum of the errors at most $e^{-D}$. Degree zero holds identically.
+\end{proof}
+
+\section{From even tests to signed agreement}
+
+Here is the quantitative positivity step for a product of two arrays. It uses only the finite identities. We also give a separate exact identity explaining why a single mixed monomial can suffice once the magnitudes agree.
+
+\begin{lemma}\label{lem:pos}
+Under Theorem~\ref{th:joint} let $C_{ab}=A_x^{ab} A_y^{ab}$. For $s=D^{-1/20}$ and all sufficiently large $D$,
+\begin{equation*}
+ \PP(C_{12}\le-s)\le s .
+\end{equation*}
+\end{lemma}
+
+\begin{proof}
+Suppose the probability exceeds $s$. Put $N=\lceil 4/s\rceil$, $\delta=s/(4N)$ and $q_j=-s+(j-1)\delta$. For $2\le j\le N$ take $\phi_j$ equal to one on $[-1,q_j-\delta/2]$, zero on $[q_j,1]$ and linear in between. Put
+\begin{equation*}
+ W_j=\prod_{b=2}^j\prod_{a<b}\phi_b(C_{ab}).
+\end{equation*}
+Then $\E W_2\ge s$. On $W_j>0$ every old value is at most $q_j$. Let $h_j(t)$ be the probability that a binomial variable of size $m_0=\lceil s^{-8}\rceil$ with success probability $(1+t)/2$ has fraction of successes at least $(1+q_j+\delta/4)/2$. By Hoeffding's bound with $\eta=e^{-c s^{-4}}$,
+\begin{equation*}
+ h_j(t)\le\eta\quad (t\le q_j),\qquad 1-\phi_{j+1}(t)\le h_j(t)+\eta .
+\end{equation*}
+This polynomial has coefficient sum in absolute value at most $2^{m_0}$. Its monomials on $C$ are even products of total degree at most $2m_0\le D$. Also $\Lip(W_j)\le4N^2/\delta\le e^D$ in the original entries. Theorem~\ref{th:joint} applies with any old label as anchor. Summing over the $j$ anchors, using $\E h_j(C_{12})\le1-s+\eta$ and the union bound on the next weight gives
+\begin{equation*}
+ \E W_{j+1}\ge s\,\E W_j-CN\eta-2^{m_0} e^{-D}.
+\end{equation*}
+Iteration gives $\E W_N>0$ since $N^2\eta+N 2^{m_0}e^{-D}=o(s^N)$. But $C$ is a Gram array by tensor products, and all the off-diagonal entries on $W_N>0$ are at most $-3s/4$. Its quadratic form on the all-ones vector is then negative, a contradiction.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{th:main}]
+Write $U=A_x$, $V=A_y$, and use entrywise squares. The arrays $U^2,V^2$ are jointly exchangeable Gram arrays of equal marginal laws. Theorem~\ref{th:joint} implies the condition $\GG(D/3)$ of \cite[Theorem 1.1]{sync} for these arrays. Indeed taking squares costs a factor two in Lipschitz constant and doubles the probe degree. The cited theorem states that for sufficiently small $t>0$, $\GG(t^{-400})$ gives $\E(U_{12}^2-V_{12}^2)^2\le t$. Hence with $t=(D/3)^{-1/400}$,
+\begin{equation*}
+ \E(U_{12}-V_{12})^2
+ \le \E|U_{12}^2-V_{12}^2|+4\E(-C_{12})_+
+ \le t^{1/2}+8 D^{-1/20}.
+\end{equation*}
+Finally $A^{12}=S R^{12}$. By translation invariance and $(1-\lambda)^2\le 2(1-\lambda)$ on $[-1,1]$,
+\begin{equation*}
+ \E|A_x^{12}-R_x^{12}|^2\le2\E(R^{12},(I-S)R^{12})_n .
+\end{equation*}
+This proves \eqref{eq:window}. The finite-array assertion follows by the triangle inequality through the center and replica exchangeability.
+\end{proof}
+
+\subsection{An exact sign identity with only two old labels}
+
+\begin{proposition}\label{prop:sign}
+Let $U,V$ be jointly exchangeable symmetric arrays in $[-1,1]$. Put
+\begin{equation*}
+ C=UV,\quad D_0=|C|,\quad H=(U^2+V^2)/2,\quad T=H-D_0 ,
+\end{equation*}
+entrywise. Suppose $C_{ab}=s_{ab}(D_0)_{ab}$ off the diagonal with exchangeable signs satisfying $s_{12}s_{13}s_{23}=1$ almost surely, jointly exchangeable with the arrays. Write $N_{ab}=(1-s_{ab})/2$, $p=\E N_{12}$, $\Delta=\E(H_{12}-C_{12})$. If for $L=C,H$,
+\begin{equation*}
+ 2\E N_{12} L_{13}=p\,\E L_{12}+\E N_{12} L_{12},
+\end{equation*}
+then
+\begin{equation*}
+ \Delta p=2\E N_{12} T_{13}-\E N_{12}T_{12},\qquad
+ \Delta^2\le 5\,\E T_{12}.
+\end{equation*}
+In particular agreement of magnitudes gives agreement of signs on every nonzero entry.
+\end{proposition}
+
+\begin{proof}
+The triangle relation gives $2N_{12}N_{13}=N_{12}+N_{13}-N_{23}$. Multiply by $(D_0)_{13}$ and take expectation. Exchangeability cancels the terms with $N_{12}$ and $N_{23}$. Thus $2\E N_{12}N_{13}(D_0)_{13}=\E N_{12}(D_0)_{12}$. Use $H-C=T+2ND_0$ in the difference of the two hypotheses. The terms involving $ND_0$ cancel, giving the claimed identity. Since $0\le T\le1/2$ and $\Delta\le\E T_{12}+2p$, we have
+$\Delta^2\le(\E T_{12}+2p)\Delta\le (\E T_{12})\Delta+4\E T_{12}$.
+Here one can replace the last factor $\Delta$ multiplying $\E T_{12}$ by one whenever $\Delta\le1$. For $\Delta>1$ the identity actually rules out this case. Indeed
+$\Delta p\le2\E N_{12} T_{13}\le p$,
+so $\Delta>1$ forces $p=0$ and then $\Delta=\E T_{12}\le1/2$.
+\end{proof}
+
+\paragraph{Range of the argument.}
+The radius in Theorem~\ref{th:analytic} gives a number of continuation steps linear in $k$ at $a_*=\beta\sqrt k$. Each step keeps a fixed fraction of the logarithmic saving. The comparison \eqref{eq:deletecost} also loses an exponential in $k$. Both estimates allow logarithmic distances with a small constant. They leave open signed agreement at distances of order $d$ and the global ordinary overlap on the hypercube.
+
+\begin{thebibliography}{9}\small
+\bibitem{bridge} EA project. \emph{Long paths as probes of joint overlaps}. \texttt{EA\_bridge.tex}.
+\bibitem{sync} EA project. \emph{Quantitative synchronization of two overlap arrays}. \texttt{EA\_quantitative\_sync.tex}.
+\bibitem{local} EA project. \emph{The signed local overlap array at zero field}. \texttt{EA\_zero\_RPC.tex}.
+\bibitem{marks} EA project. \emph{Marked absolute overlaps at zero field}. \texttt{EA\_abs\_marks.tex}.
+\end{thebibliography}
+\end{document}

@@ -1,0 +1,194 @@
+\documentclass[11pt]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,microtype}
+\usepackage[a4paper,margin=1.04in]{geometry}
+\usepackage[colorlinks=true,allcolors=blue]{hyperref}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\numberwithin{equation}{section}
+\newcommand{\E}{\mathbb E}
+\newcommand{\PP}{\mathbb P}
+\newcommand{\R}{\mathbb R}
+\newcommand{\one}{\mathbf 1}
+\newcommand{\dd}{\,\mathrm d}
+\newcommand{\sgn}{\operatorname{sgn}}
+\newcommand{\osc}{\operatorname{osc}}
+\newcommand{\cH}{\mathcal H}
+\setlength{\emergencystretch}{1em}
+\title{Three independent exterior optimizations at one shell\\
+\large Winding through a graph of competing traces}
+\author{EA project research note}
+\date{19 December 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+We give a criterion for short couplings of opposite spin products in the Gaussian ground state. Independently optimize three times with one shell held fixed and with exterior inputs resampled. Count a failure when all three pairs of winning traces are different. The number of possible trace pairs is unrestricted. For shells of size at most $m$, a mean failure probability $o(1/(m\log(2+m)))$ suffices under the grouping condition below. A variant based on a forest of likely transitions requires a weaker rate. The proof uses convexity at two distinct maximizing words to estimate changes of winner on a Gaussian sphere. We have not established the required failure bounds on growing free squares.
+\end{abstract}
+
+\section{The experiment}
+
+Let $f$ be a sign function of finitely many independent standard Gaussians. Suppose changing the signs on any one of $n$ disjoint sets of coordinates, called shells, negates $f$. Group the shells deterministically, each group having at least $B$ shells. At shell $i$, let $X$ be its Gaussian vector, and let $Y$ consist of the other shells of its group and possibly further deterministic coordinates disjoint from that group. Freeze all inputs outside $X,Y$. Allow the extra coordinates to vary with $i$. The following assumptions are conditional on the frozen inputs.
+
+There are finitely many labels $1,\ldots,k$. The winning label and the sign take the form
+\begin{equation}\label{eq:rule}
+ I(X,Y)=\mathop{\rm argmax}_{j\le k}\{A_j(X)+B_j(Y)\},
+ \qquad F(X,Y)=s_I(X)t_I(Y).
+\end{equation}
+Here $F$ is $f$ with the frozen inputs fixed and $s_j,t_j$ are signs. Each $A_j$ is even, convex and $\sqrt m$-Lipschitz, with $1\le\dim X\le m$. Each $B_i-B_j$, $i\ne j$, has density bounded above by one. Thus ties of labels have probability zero for every fixed $X$. The labels and functions can depend measurably on the frozen inputs. No common bound on $k$ is required.
+
+Draw $X$ once and three independent copies of $Y$. Let $D_i$ be the probability, including the frozen inputs, that the three winning labels are all different. For a variant, choose a forest $G$ on the labels using only frozen inputs. Count also a failure if any two distinct observed labels are nonadjacent in $G$, and write $D_i^G$ for this enlarged failure probability. The choice of forest may depend on the shell.
+
+\begin{theorem}\label{thm:main}
+Put $L:=\sqrt{m\log(2+m)}$. Suppose $n\to\infty$, $L=o(B)$ and
+\begin{equation}\label{eq:rate}
+ \frac{L^2}n\sum_i D_i\longrightarrow0
+ \qquad\text{or}\qquad
+ \frac L n\sum_i D_i^G\longrightarrow0.
+\end{equation}
+There exist symmetric couplings of opposite signs whose common marginal densities relative to the original product Gaussian law tend to one in $L^2$ and whose displacements are almost surely bounded by a deterministic $o(n^{-1/2})$. For the original disorder $J$ and an independent copy $Z$, at every fixed $z>0$,
+\begin{equation*}
+ \E f(J)f(e^{-z/n}J+\sqrt{1-e^{-2z/n}}Z)\longrightarrow0 .
+\end{equation*}
+One can exclude exceptional frozen inputs from the assumptions and count only failures outside those exceptions if the mean exceptional probability tends to zero.
+\end{theorem}
+
+\paragraph{Application to a free square.}
+Use a pair of probes and disjoint separating bond cuts, for example boundaries of vertex balls about one probe excluding the other. For each selected shell use two disjoint ordered vertex separators, separating the probes into two ends and a middle. Put $X$ in the middle and require the other group shells to lie in the ends. The gauge producing the change on $X$ should be constant with opposite signs on the two ends. Assign the bonds within each separator to the corresponding end, assume they connect its vertices and include these bonds in $Y$. One can also use a single separator if one probe lies in the piece containing $X$, with the gauge constant on the other piece.
+
+A label specifies the spin pattern on each separator relative to a fixed reference vertex there. Put $A_j$ equal to the optimal middle score with those patterns, leaving their relative sign free. Put $B_j$ equal to the sum of the optimal end scores. The resulting reference-to-reference sign and the product of the two probe-to-reference signs give $s_j$ and $t_j$, respectively. The analogous factors for one separator are the two probe-to-reference signs. Absolute signs on the pieces can be aligned when they are joined. A tie affecting the product on a winning branch would give two distinct optimizing bond words, a null event. Since the gauge preserves the patterns, each $A_j$ is even. It is a maximum of affine functions with slopes in $\{-1,1\}^{\dim X}$. For different labels, some within-separator bond has fixed opposite products in their scores, so the difference $B_i-B_j$ has slope $2$ or $-2$ on its independent standard Gaussian coupling. This proves the asserted density bound.
+
+For $m=O(n)$, groups with $\sqrt{n\log(2+n)}=o(B)$ suffice for the grouping condition. The test in \eqref{eq:rate} is additional. In particular the graph geometry alone does not provide its rate.
+
+\section{An angular test}
+
+Fix one shell and its frozen inputs. Put $\cH=L^2(Y)$, $U(X)=F(X,\cdot)$ and $p_j(X)=\PP_Y(I(X,Y)=j)$. The functions $p_j$ are even. For the unrestricted experiment let $G$ be the complete graph. In either experiment a permitted set is a singleton or the endpoints of one edge of $G$. Put
+\begin{equation*}
+ d(X)=1-\max_{P\ {\rm permitted}}\sum_{j\in P}p_j(X).
+\end{equation*}
+For the conditional failure probability $D$ in the chosen experiment,
+\begin{equation}\label{eq:tail}
+ \PP_X(d(X)>\tau)\le D/\tau^2\qquad(0<\tau<1).
+\end{equation}
+Indeed when $d>\tau$, after the first observed label the second differs with probability greater than $\tau$. If this has not already given a failure, the third avoids both with probability greater than $\tau$.
+
+\begin{proposition}\label{prop:small}
+For $a=2$ in the unrestricted experiment and $a=1$ in the forest experiment, and each $\eta>0$, there are $b_\eta,c_\eta>0$ independent of the dimensions and the number of labels with the following property. If $L^a D\le b_\eta$, then every odd Gaussian $H^1$ map $g$ into $\cH$ with $\E\|Dg\|_{\rm HS}^2\le1$ satisfies
+\begin{equation}\label{eq:small}
+ \PP_X\{|\langle U(X),g(X)\rangle|\le\eta\}\ge c_\eta/L .
+\end{equation}
+\end{proposition}
+
+\subsection{A family of linear maps on the graph}
+
+Identify $G$ with the subset of the probability simplex consisting of vectors supported on permitted sets. We use linear contractions $T_q:\cH\to\R^k$ for $q\in G$. At vertex $j$ set $T_qv=e_j\E_Y[t_jv]$. For $q$ on edge $i,j$ with $i<j$, let $E_{ij}(u)$ be the upper $u$ fraction of the distribution of $B_i-B_j$. As an event in $Y$ it has probability $u$ and these events are nested, since the distribution is continuous. Set
+\begin{equation*}
+ T_q v=e_i\E_Y[t_i v\one_{E_{ij}(q_i)}]+
+ e_j\E_Y[t_j v\one_{E_{ij}(q_i)^c}] .
+\end{equation*}
+These formulas agree at the vertices and are contractions by Cauchy--Schwarz on disjoint events. They give
+\begin{equation}\label{eq:mod}
+ \|T_q-T_{q'}\|_{\rm op}\le C\sqrt{\|q-q'\|_1}.
+\end{equation}
+On the same edge use nesting and Cauchy--Schwarz. On two edges sharing a vertex use the two distances to that vertex, each at most $\|q-q'\|_1$. Disjoint supports have distance two.
+
+For all $q\in G$, almost every $X$, and all $v\in\cH$,
+\begin{equation}\label{eq:transfer}
+ |\langle U(X),v\rangle|\le\sqrt2\,\|T_qv\|+
+ C\sqrt{\|q-p(X)\|_1}\,\|v\|.
+\end{equation}
+For an edge $i,j$, first ignore the other labels. The two-label decision event for $i$ is an upper tail of $B_i-B_j$. It contains $\{I=i\}$ and has probability at most $1-p_j(X)$. Replacing it by $E_{ij}(q_i)$ changes the decision on probability at most $\|q-p(X)\|_1$. The other labels had total probability at most the same bound. Use \eqref{eq:rule} and Cauchy--Schwarz on the changed event. At a vertex the same conclusion follows by retaining that label alone.
+
+\subsection{Comparing adjacent winners}
+
+Use a standard Gaussian $(\dim X)$ by $3$ matrix $Z_0$ and write $X_u=Z_0u$ for $u\in S^2$. We record the following estimate. Given $0<\tau<1/10$ and a fixed constant $C_0$, let $N=\lceil A L\rceil$ and consider at most $C_0N^2$ specified pairs $u,v$ of spherical points of arclength distance at most $C_0/N$. The pairs may be random independently of $Z_0$. If $A$ is large enough in terms of $\tau,C_0$, then with probability at least $15/16$, simultaneously for all such pairs with $d(X_u),d(X_v)\le\tau$,
+\begin{equation}\label{eq:pair}
+ \|p(X_u)-p(X_v)\|_1\le C\tau .
+\end{equation}
+
+To prove this choose at every endpoint $u$ a maximizing permitted set $P_u$ in the definition of $d(X_u)$, using only $X_u$ and breaking ties by a fixed ordering. For $i\in P_u$ take $\xi_i^u$ a subgradient of $A_i$ at $X_u$. Almost surely gradients suffice by differentiability almost everywhere. All these vectors have length at most $\sqrt m$. Write $v=u\cos\theta+u'\sin\theta$ with $u'$ a unit tangent vector. Conditional on $X_u$, the vector $Z_0u'$ is an independent standard Gaussian. Thus except on probability at most $1/16$, for both directions of every pair and all selected indices,
+\begin{equation*}
+ |\xi_i^u\cdot Z_0u'|\le C_1\sqrt{m\log(2+N)},
+ \qquad \|X_u\|\le C_1\sqrt{m+\log(2+N)} .
+\end{equation*}
+Here $C_1$ depends only on $C_0$, by Gaussian tails and a union bound. Consequently
+\begin{equation*}
+ |\xi_i^u\cdot(X_v-X_u)|
+ \le C_2\left(\frac{\sqrt{m\log(2+N)}}{N}+
+ \frac{\sqrt{m(m+\log(2+N))}}{N^2}\right)\le\tau
+\end{equation*}
+uniformly for sufficiently large $A$, since $N=\lceil A\sqrt{m\log(2+m)}\rceil$.
+
+Couple the two winners by using the same $Y$. If their labels are $i\in P_u$ and $j\in P_v$ with $i\ne j$, convexity and optimality give
+\begin{align*}
+ 0&\le A_i(X_u)+B_i-A_j(X_u)-B_j\\
+ &\le A_i(X_u)-A_i(X_v)+A_j(X_v)-A_j(X_u)\\
+ &\le(\xi_j^v-\xi_i^u)\cdot(X_v-X_u)\le 2\tau .
+\end{align*}
+For each of at most four label pairs this has $Y$-probability at most $2\tau$ by the density bound. The probability of either winner outside its selected pair is at most $2\tau$. This proves \eqref{eq:pair} by the coupling inequality. In particular no union over all labels was used.
+
+\subsection{Winding on a finite choice of meshes}
+
+\begin{proof}[Proof of Proposition~\ref{prop:small}]
+First let $g$ be polynomial. Put $h(u)=g(Z_0u)$ on $S^2$. Its expected squared spherical $H^1$ norm, with uniform probability on $S^2$, is at most three. Indeed the $L^2$ bound of one follows by Gaussian Poincar\'e and oddness. At $u$ the images of an orthonormal tangent frame under $Z_0$ are independent standard Gaussian vectors independent of $X_u$, giving the derivative bound of two.
+
+Use Lemma 2.1 of \cite{two} with energy bound $12$ and $\epsilon=\min(1,\eta)/100$. It provides a finite list of geodesic triangulations of $S^2$ containing an equator, obtained by radial projection of subdivisions of an octahedron. After an independent uniform rotation of the list, with probability at least $9/16$ one of the meshes satisfies
+\begin{equation}\label{eq:mesh}
+ \osc_e h\le\epsilon,\qquad \sup_e\|h\|\le M_\eta
+ \quad\text{on every edge }e .
+\end{equation}
+Indeed the spherical energy bound holds with probability at least $3/4$, and then the lemma gives conditional probability at least $3/4$. The list and $M_\eta$ depend only on $\eta$.
+
+Use a small $\tau>0$ depending only on $\eta,M_\eta$. Subdivide the edges of every mesh into $N$ equal parts before radial projection. In the unrestricted experiment also subdivide the triangle interiors using the corresponding triangular grid. In the forest experiment retain only the subdivided edges. The number of fine vertices and edges on the list is bounded by $C_\eta N^a$ and the spherical length of each fine edge by $C_\eta/N$. Choose $A$ as in \eqref{eq:pair} and use $N=\lceil AL\rceil$. With probability at least $15/16$ all fine vertices have $d(X_u)\le\tau$, by \eqref{eq:tail} and the hypothesis on $D$ with $b_\eta$ small enough. By the angular estimate the probability that \eqref{eq:pair} fails on some fine edge with both endpoints passing is at most $1/16$.
+
+Suppose the probability in \eqref{eq:small} were below $c_\eta/L$. Then with probability at least $15/16$ every fine vertex on every original edge has $|\langle U(X_u),h(u)\rangle|>\eta$, by taking $c_\eta$ small enough. Only $C_\eta N$ vertices are involved in this last test, even in the unrestricted experiment. There is a realization satisfying these three bounds as well as \eqref{eq:mesh}. Fix a passing mesh.
+
+Interpolate the probability vectors $p(X_u)$ from the fine vertices affinely on each fine simplex before radial projection. Write $r$ for this interpolation, on the entire sphere in the unrestricted experiment and on the original edges in the forest experiment. For some absolute $C_3$ we have $\|r-p(X_u)\|_1\le C_3\tau$ on each fine simplex incident to $u$, by \eqref{eq:pair}. Set
+\begin{equation*}
+ q_j=\frac{(r_j-(C_3+2)\tau)_+}{\sum_l(r_l-(C_3+2)\tau)_+}.
+\end{equation*}
+For sufficiently small $\tau$ the denominator is positive. Indeed at most $(1+C_3)\tau$ of the mass lies outside $P_u$, and thresholding loses at most $2(C_3+2)\tau$ more on $P_u$. All surviving coordinates belong to $P_u$. Thus $q$ maps continuously into $G$ with $\|q-p(X_u)\|_1\le C_4\tau$ on each such simplex, for an absolute $C_4$. It is even by evenness of $p$ and antipodal symmetry of the subdivision.
+
+On the original edges put $W(u)=T_{q(u)}h(u)$. By \eqref{eq:transfer}, $\|W(u)\|\ge\eta/2$ at every fine vertex there for $\tau$ small enough. By \eqref{eq:mod} and \eqref{eq:mesh}, within a fine edge the variation from its endpoint is at most $\epsilon+C\sqrt{\tau} M_\eta$. Thus $\|W\|\ge\eta/3$ everywhere on the original edges, choosing $\tau$ sufficiently small before $A$. The map $W$ is continuous, odd and has at most two nonzero coordinates at each point.
+
+Choose a linear map $P:\R^k\to\R^2$ sending the basis vectors to nonzero pairwise nonparallel vectors. It is nonzero on every nonzero vector supported on at most two coordinates. The equatorial winding of $PW$ is odd, since a continuous argument on the first half of an odd loop changes by an odd multiple of $\pi$ and changes by the same amount on the second half.
+
+On each original triangle boundary freeze $h$ at its value $h_0$ at one vertex. The change before applying $P$ is at most $2\epsilon$ by \eqref{eq:mesh}. Straight interpolation in $h$ keeps the vector nonzero and supported on the same permitted set at each point. Hence it also avoids zero after applying $P$, with no quantitative lower bound on the angles between the column vectors of $P$ needed. The new loop $PT_q h_0$ has zero winding. In the forest experiment the loop of $q$ lies in a tree, and contracts in its own image. In the unrestricted experiment the loop of $q$ extends to the triangle with values in $G$. It therefore lifts to a closed loop in the covering tree of its component, and contracts in its own image there. For clarity, the covering tree has vertices the finite paths from a base vertex without immediate reversals, joined by adding or removing one step. The endpoint projection covers the graph. The extension to a disk lifts by path lifting since the disk is simply connected. A connected subset of a tree contains the arc between any two of its points and contracts to any one of them along these arcs. Projecting the contraction therefore uses only values of $q$ already taken on the boundary. The map $PT_q h_0$ avoids zero on all those values.
+
+Summing the triangle windings over one hemisphere cancels the internal edges and contradicts the odd winding on the equator. This proves \eqref{eq:small} for polynomial maps. For general $g$ use odd Hermite truncations with finite-dimensional ranges, converging in Gaussian $H^1$ with energy at most one. Since $\|U\|=1$ almost surely, the polynomial bound at $\eta/2$ gives the result after adjusting constants.
+\end{proof}
+
+\section{From the angular test to a coupling}
+
+\begin{proof}[Proof of Theorem~\ref{thm:main}]
+Fix $\delta>0$. At each shell call frozen inputs good if the assumptions hold and the conditional failure probability passes Proposition~\ref{prop:small} with $\eta=\sqrt\delta/2$. By Markov's inequality and \eqref{eq:rate} the mean probability $e_n$ of the complement tends to zero. For each good input there is an even density $w_i(X)$ satisfying
+\begin{equation}\label{eq:source}
+ 0\le w_i\le C_\delta L,\qquad \E_X w_i=1,
+ \qquad \sum_{\alpha\ne0}\frac{\|\widehat{w_i U}(\alpha)\|_{\cH}^2}{|\alpha|}\le\delta
+\end{equation}
+in the orthonormal Hermite basis of $X$.
+
+Indeed, take the closed convex hull of $w_i U$ under the first two constraints and evenness, in the Hilbert norm given by the last sum. Every function involved is odd in $X$. If the distance to zero exceeded $\sqrt{\delta/2}$, separation by the unit direction of the nearest point would give an odd map $g$ of Gaussian Dirichlet energy at most one such that $\E_X w_i\langle U,g\rangle>\sqrt{\delta/2}$ for all admissible densities. This dual norm assertion follows by dividing the coefficients of the unit direction by $|\alpha|$. The normalized indicator of the event in \eqref{eq:small} is even, has the required cap for $C_\delta$ sufficiently large and contradicts that separation. Taking a near-minimizer gives \eqref{eq:source}, since the set before closure is already convex. Select measurably using the first member of a countable $L^2$-dense subset of capped even densities with last sum below $\delta$. On other frozen inputs set $w_i=1$.
+
+Let $P_t^i$ be Gaussian averaging at correlation $e^{-t}$ on shell $i$ alone. Put
+\begin{equation*}
+ w=\frac1n\sum_i w_i,
+ \qquad V=\frac1n\sum_i\int_0^\infty \nabla_i P_t^i(fw_i)\dd t.
+\end{equation*}
+The shell integrals divide positive Hermite coefficients by their degree before taking the gradient. The degree zero term vanishes by oddness. As a result $\E fwh=\E V\cdot\nabla h$ on polynomials $h$, and disjointness of the shell directions and \eqref{eq:source} give
+\begin{equation*}
+ \E|V|^2\le\frac{\delta+e_n}{n},
+ \qquad \E(w-1)^2\le \frac{C_\delta L}{B}.
+\end{equation*}
+Indeed for the second estimate the weights within each group are independent and of mean one conditional on all inputs outside the group. Apply the variance bound to each group average and then convexity. The fields are bounded at each finite size by Gaussian differentiation, using $\|\nabla_iP_t^i H\|_\infty\le\|H\|_\infty/\sqrt{e^{2t}-1}$.
+
+Choose $\delta$ tending to zero sufficiently slowly. Proposition 2.1 of \cite{flows} gives the claimed correlation limit and a symmetric coupling of opposite signs of marginal density $w$ and expected displacement at most $2\sqrt{\E|V|^2}=o(n^{-1/2})$. Condition on distance at most a deterministic $o(n^{-1/2})$ chosen to lose $o(1)$ probability. The marginal density is then bounded by $w/(1-o(1))$, so it still tends to one in $L^2$.
+\end{proof}
+
+\begin{thebibliography}{9}
+\raggedright
+\bibitem{two} EA project. \emph{Two competing boundary traces in a Gaussian shell}, \texttt{EA\_two\_trace\_flow\_v1.tex}, December 2026.
+\bibitem{flows} EA project. \emph{Coupling opposite spin products by Gaussian flows}, \texttt{EA\_shell\_flows\_v1.tex}, December 2026.
+\end{thebibliography}
+\end{document}

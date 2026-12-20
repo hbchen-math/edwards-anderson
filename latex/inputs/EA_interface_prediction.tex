@@ -1,0 +1,611 @@
+\documentclass[11pt]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,microtype}
+\usepackage[margin=1.04in,headheight=14pt]{geometry}
+\usepackage[hidelinks]{hyperref}
+\hypersetup{pdftitle={The length of low-energy interfaces and prediction of the ground state}}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\newcommand{\E}{\mathbb E}
+\newcommand{\Pp}{\mathbb P}
+\newcommand{\one}{\mathbf 1}
+\newcommand{\Ent}{\operatorname{Ent}}
+\newcommand{\dd}{\,\mathrm{d}}
+\newcommand{\R}{\mathbb R}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\cA}{\mathcal A}
+\newcommand{\cC}{\mathcal C}
+\newcommand{\cF}{\mathcal F}
+\newcommand{\cI}{\mathcal I}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\lip}{\operatorname{Lip}}
+\newcommand{\sgn}{\operatorname{sgn}}
+\newcommand{\supp}{\operatorname{supp}}
+\newcommand{\dist}{\operatorname{dist}}
+\numberwithin{equation}{section}
+\setlength{\emergencystretch}{1.5em}
+\begin{document}
+\begin{center}
+{\LARGE The length of low-energy interfaces\\ and prediction of the ground state\par}
+\smallskip 12 December 2026
+\end{center}
+\begin{abstract}
+On a free Gaussian Edwards--Anderson square of side $r$, the expected number of connected interfaces of length $k$ with score deficit at most $a$ is bounded by $r^C\exp(C\sqrt{ka})$. The estimate allows an exponential weight for four-way contacts. After a perturbation of correlation deficit $z/r$, a bond whose maximizing product changes despite a fixed positive margin must lie on a disagreement component of length at least $c_z r^{2/3}$, with high probability. We show that persistence of the site overlap at this scale forces uncertainty about such bonds for a positive fraction of common Gaussian parents and probe pairs. The uncertainty is present on a positive fraction of cross-sections at the same parent, in every fixed dimension. A signed version gives a two-way test. The order of the half-overlap threshold for the exact optimizer remains open.
+\end{abstract}
+
+On the nearest-neighbor graph with vertex set $V=\{1,\ldots,r\}^2$, maximize
+\[
+ H_J(\sigma)=\sum_{e=xy} J_e\sigma_x\sigma_y,\qquad \sigma\in\{-1,1\}^V ,
+\]
+where the $J_e$ are independent standard normals. The maximum is unique modulo overall reversal almost surely, since the bond products determine the spins up to reversal. Write $\sigma(J)$ for a maximizing representative. For a second disorder $K$ of coordinatewise correlation $1-p$, with independent Gaussian pairs across edges, put
+\[
+ Q=\frac1{r^2}\sum_{x\in V}\sigma_x(J)\sigma_x(K),\qquad
+ S(p)=\frac{\E Q^2-1/r^2}{1-1/r^2},\qquad S(p_{1/2})=1/2 .
+\]
+We ask whether $r p_{1/2}\to0$. The first section treats single-disorder excitations and gives a simultaneous bound on their gains under perturbation. The next two sections link the site response to errors in predicting the signs of energetically stable bonds.
+
+\section{Counting low-energy interfaces by their length}\label{sec:animals12}
+
+Work on a free side-$r$ square with $n=r^2$ sites and edge set $E$. Write $u$ for the maximizing bond products at $J$. A cut is a nonempty edge boundary, and a cut is minimal if it contains no proper cut. In the planar dual with one exterior vertex these are precisely the simple cycles, allowing two parallel bonds as a cycle. Indeed the cuts are precisely the even dual subgraphs, since even parity on every plaquette permits reconstruction of vertex signs, and every such nonempty subgraph splits into cycles. Split the exterior vertex into distinct tips, one for each incident bond. A minimal cut is then a simple cycle in the interior or a simple path between tips. Two bonds are called adjacent when they lie on a common plaquette.
+
+For a cut $I$ define the deficit and gain by
+\[
+ x_I=2\sum_{e\in I}J_eu_e,\qquad
+ g_I=-2\sum_{e\in I}K_eu_e,\qquad
+ K=(1-p)J+\sqrt{p(2-p)}Z.
+\]
+Thus $x_I$ is nonnegative and the gain is measured by flipping from the old optimizer at the new disorder. The array $Z$ is an independent standard Gaussian. Let $\mathcal I_k$ denote the set of minimal cuts with $k$ bonds.
+
+\begin{theorem}\label{th:animals12}
+For $\beta\ge1$, $k\ge1$ and $a\ge0$ one has
+\begin{align}
+ \log \E\left[1+\sum_{I\in\mathcal I_k} e^{-\beta x_I/2}\right]
+   &\le C\left(\log r+\frac{k}{\beta}\right),\label{eq:countpartition12}\\
+ \log\E\left[1+\#\{I\in\mathcal I_k:x_I\le a\}\right]
+   &\le C(\log r+\sqrt{ka}).\label{eq:count12}
+\end{align}
+Given $L>0$, except on a set of probability $O_L(r^{-L})$, simultaneously for every minimal cut of every size $k$ and all $0\le p\le1$ using the same $Z$,
+\begin{equation}\label{eq:work12}
+ |g_I+x_I|\le p x_I+C_L\sqrt p\left(\sqrt{k\log r}+k^{3/4}x_I^{1/4}\right).
+\end{equation}
+In particular for $0\le p\le1/4$,
+\begin{equation}\label{eq:amort12}
+ g_I+\tfrac12 x_I\le C_L\left(\sqrt{pk\log r}+kp^{2/3}\right).
+\end{equation}
+\end{theorem}
+
+The factor in the entropy term of \eqref{eq:count12} involves the actual perimeter. A prescribed box containing the interface could have order $k^2$ bonds, and even its location is allowed to depend on the disorder.
+
+\begin{proof}
+Put $M_e=J_eu_e$. The law of $M$ is product Gaussian conditioned on the increasing cone $\mathcal C=\{M_I\ge0\text{ for every cut }I\}$, where $M_I=\sum_{e\in I}M_e$. This follows by partitioning the space into the gauge images of that cone, up to null sets. In particular $|M_e|$ are independent absolute Gaussians. Set
+\[
+ Y=1+\sum_{I\in\mathcal I_k}e^{-\beta M_I}.
+\]
+Let $\pi$ be the probability on $\mathcal I_k\cup\{\varnothing\}$ proportional to the summands, with mass $1/Y$ at the empty set. Denote by $\E_v$ expectation under the change of density $Y^v/\E Y^v$ on $M$, $0\le v\le1$. Since all costs are nonnegative,
+\[
+ \frac{\dd}{\dd v}\log\E Y^v=\E_v\log Y\le\E_v H(\pi),
+\]
+with $H$ denoting Shannon entropy. We estimate the entropy by revealing the interface as it is followed.
+
+\paragraph{The next step.}
+Give a nonempty path a deterministic starting tip, and a cycle a deterministic first directed bond. The empty symbol and these initial choices have entropy at most $C\log r$. After an incoming directed bond $d$ at an interior face, the outgoing bond is one of at most three others at that face. For each such $d$ let $A_d$ be the event under $\pi$ that the underlying unoriented bond belongs to the cut. On $A_d$ the face has exactly one other occupied bond. For an outgoing choice $e$ write $q_e=\pi(e\in I\mid A_d)$, suppressing the dependence on $d$. Terms with $\pi(A_d)=0$ are zero.
+
+The chain rule and concavity give
+\begin{equation}\label{eq:follow12}
+ H(\pi)\le C\log r+\sum_d\pi(A_d)H((q_e)_e).
+\end{equation}
+Indeed for given $d$ the histories in which a choice is made there are disjoint events since the path is simple. All are contained in $A_d$. Conditioning on the history only lowers the mean entropy, and adding the unused part of $A_d$ can only increase the resulting weighted upper bound. The length is known in advance and there is no choice at an exterior tip.
+
+In a probability vector, the entropy of a possible entry above $1/2$ is bounded by a constant times the sum of $-q\log q$ for the other entries, since $-q\log q\le1-q$ for the largest entry. Hence we need only bound the terms with $0<q_e\le1/2$.
+
+\paragraph{Integrating an undecided step.}
+Freeze all coordinates but $x=M_e$. The unnormalized weight of $A_d$ is $W_0+e^{-\beta x}W_1$, where the two terms exclude and include $e$ respectively. If either coefficient vanishes there is no contribution from this entry. Otherwise put $s=\log(W_1/W_0)-\beta x$. Then
+\[
+ Y^v\pi(A_d)(-q_e\log q_e)\one_{\{q_e\le1/2\}}
+ =W_0Y^{v-1} e^s\log(1+e^{-s})\one_{\{s\le0\}}.
+\]
+The factor $B(x)=\one_{\mathcal C}W_0Y^{v-1}$ is nondecreasing in $x$. For normal density $\phi$,
+\[
+ \phi(x) B(x)\le \int_x^\infty |y|\phi(y) B(y)\dd y,
+\]
+since $\int_x^\infty y\phi(y)\dd y=\phi(x)$. The remaining kernel has integral $C/\beta$ in $x$, by integrability on $s\le0$. Integrate first in $x$ and then in the other coordinates and divide by the normalizing constant. We obtain
+\[
+ \E_v[\pi(A_d)(-q_e\log q_e)\one_{\{q_e\le1/2\}}]
+ \le \frac C\beta \E_v[|M_e|\pi(A_d)] .
+\]
+
+\paragraph{Summing the cost.}
+Each occupied bond has at most two incoming orientations. For each $I$ let $B_I$ be the sum of $|M_e|$ over all the neighboring choices charged to its bonds, with multiplicity. There are $O(k)$ terms of bounded multiplicity. The number of simple paths or cycles is at most $C n 3^k$ by traversal. The absolute Gaussian law therefore gives $\log\E\exp(\max_I B_I)\le C(k+\log r)$, including $B_\varnothing=0$. The relative entropy of the $v$-tilt is also at most $C(k+\log r)$ since $1\le Y\le1+C n3^k$. The entropy inequality gives $\E_v\max_I B_I\le C(k+\log r)$. Thus \eqref{eq:follow12} bounds $\E_v H(\pi)$ by $C\log r+C(k+\log r)/\beta$. Integrating proves \eqref{eq:countpartition12}.
+
+For $0<a\le k$ take $\beta=\sqrt{k/a}$ and use the weight of every counted cut. At $a=0$ use a limit, and for $a>k$ use the traversal count. This proves \eqref{eq:count12}. Given $J$, each $\sum_{e\in I}Z_eu_e$ is a Gaussian of variance $k$. For each $k$ split the cuts by $j=\lfloor\sqrt{k x_I}\rfloor$. The expected size of class $j$ is at most $\exp(C(\log r+j+1))$. A union bound and the conditional Gaussian tail give simultaneously
+\[
+ \left|\sum_{e\in I}Z_eu_e\right|\le C_L\sqrt{k(\log r+j+1)}
+\]
+with the asserted probability, summing a geometric bound in $j$ and over $k\le2n$. This proves \eqref{eq:work12}. Young's inequality absorbs the term containing $x_I^{1/4}$ into $x_I/4+C_L kp^{2/3}$, which gives \eqref{eq:amort12}.
+\end{proof}
+
+
+\subsection{Allowing crossings of a connected interface}\label{sec:animalext12}
+
+\begin{theorem}\label{th:animalext12}
+All four conclusions of Theorem~\ref{th:animals12} hold with $\mathcal I_k$ the family of \emph{all} cuts of size $k$ connected by plaquette adjacency, including nonminimal cuts. In \eqref{eq:work12} and \eqref{eq:amort12} the simultaneous bounds apply to this larger family. Moreover, write $T(I)$ for the number of plaquettes with all four bonds occupied, $b(I)$ for the number of occupied perimeter bonds and $N(I)=T(I)+b(I)$. The summands of \eqref{eq:countpartition12} and the counted cuts of \eqref{eq:count12} may each receive weight $\exp(cN(I))$ for an absolute $c>0$. Except on a set of probability $O_L(r^{-L})$, simultaneously for all such cuts,
+\begin{align}
+ N(I)&\le C_L(\log r+\sqrt{kx_I}),\label{eq:numb12}\\
+ N(I)&\le C_L(\log r+k p^{1/3})\quad\text{if } g_I\ge0,\quad 0\le p\le1/4 .\label{eq:numbgain12}
+\end{align}
+\end{theorem}
+
+\begin{proof}
+Use $Y,\pi,\E_v$ from that proof with the enlarged family and the extra weight $e^{cN(I)}$ in each term, with $N(\varnothing)=0$. The number of possible sets is at most $n C^k$ by a depth-first traversal of a spanning tree on the bounded-degree adjacency graph. Retain the exact identity
+\begin{equation}\label{eq:retain12}
+ \log Y=H(\pi)+c\E_\pi N(I)-\beta\E_\pi M_I,\qquad M_\varnothing=0.
+\end{equation}
+The last term will absorb both the extra entropy of crossings and their added weight.
+
+\paragraph{Exploration.}
+Record emptiness or one deterministically chosen occupied bond. Explore the incident interior faces of discovered occupied bonds in deterministic order. When a face is first queried, record all its occupied bonds. This recovers the whole cut by connectivity. At a query with incoming bond $d$, exactly one or all three of the other bonds are occupied, by parity. Histories with the same directed $d$ are disjoint events contained in $A_d$, so the chain rule and concavity argument of \eqref{eq:follow12} applies with this four-symbol entropy. One can pad the exploration with dummy symbols after termination.
+
+Given $A_d$, let $p_1,p_2,p_3$ be the probabilities of the three singleton choices, $t$ the probability of all three and $q_i=p_i+t$ the marginal occupation probabilities. For every $\epsilon>0$ there are $\delta>0$ and $C_\epsilon<\infty$ such that
+\begin{equation}\label{eq:crossentropy12}
+ H(p_1,p_2,p_3,t)
+ \le C_\epsilon\sum_{i:\,0<q_i\le1-\delta}(-q_i\log q_i)+\epsilon t .
+\end{equation}
+Order the $p_i$ decreasingly. If $p_1\ge1/2$, put $b=1-p_1$. The entropy is at most $C b\log(1/b)$ and $q_2,q_3\le b$, $q_2+q_3\ge b$, proving the bound by continuity also at $b=0$. If $t\ge1-3\delta$, the entropy is at most $\epsilon t$ for small enough $\delta$. In the remaining case $q_2\ge1/4$ since $p_2\ge(1-t-p_1)/2$, and $1-q_2\ge p_1\ge(1-t)/3\ge\delta$.
+
+The marginal $q_i$ in \eqref{eq:crossentropy12} has exactly the two-term representation used in Theorem~\ref{th:animals12}, since it tests membership of a single bond. The kernel there now integrates up to $\log((1-\delta)/\delta)$, a finite constant, so its integral remains $O_\epsilon(1/\beta)$. Summing the last term of \eqref{eq:crossentropy12} with weights $\pi(A_d)$ counts each fully occupied plaquette four times. The same absolute Gaussian and tilt entropy estimate as before therefore gives
+\begin{equation}\label{eq:entropyext12}
+ \E_v H(\pi)\le C\log r+C_\epsilon(k+\log r)/\beta
+               +4\epsilon\E_v\E_\pi T(I).
+\end{equation}
+
+\paragraph{The energy of disjoint subcuts.}
+For each nonempty $I$ there is a deterministic partition into $q(I)\ge N(I)/4$ nonempty cuts $J$. To see this, restore the single exterior vertex of the planar dual and use only the occupied edges and their incident vertices. This is a connected even plane graph. Euler's formula gives $2+\sum_v(\deg(v)/2-1)$ faces, at least $1+T(I)+b(I)/2$ since the exterior vertex has degree $b(I)$ when present. Its faces admit a two-coloring since all vertex degrees are even. For instance one may color by the parity of crossings from a fixed face, well defined by decomposing the edges into simple cycles. The boundaries of the faces of the more numerous color partition the edges. Each boundary is even and so is a cut of the original square. Put $q(\varnothing)=0$.
+
+Fix $I$ and one such $J$, choose $e\in J$, and use on $M$ the unnormalized density
+\[
+ F_I(M)=\phi_{|E|}(M)\one_{\mathcal C}(M)Y(M)^{v-1}e^{cN(I)-\beta M_I}.
+\]
+The translation $M'=M+\mathbf 1_e/\beta$ preserves the cone and gives $\beta M'_J\ge1$ there. The factor $Y^{v-1}$ is nondecreasing under the translation. Hence
+\[
+ F_I(M')\ge e^{-3/2}e^{-|M_e|/\beta}F_I(M)\ge
+ e^{-3/2}(1-|M_e|/\beta)F_I(M).
+\]
+Integrate, bounding the mass of the translated region by the integral of $\beta M_J F_I(M)$. Sum over the disjoint pieces and over $I$, dividing by the joint normalizer. Since the selected bonds are distinct,
+\[
+ \beta\E_v\E_\pi M_I\ge e^{-3/2}\E_v\E_\pi q(I)
+ -\frac{C}{\beta}\E_v\E_\pi\sum_{e\in I}|M_e|
+ \ge \tfrac14 e^{-3/2}\E_v\E_\pi N(I)-C(k+\log r)/\beta .
+\]
+The final bound again uses the exponential moment of the maximum absolute sum over connected sets. Take $c+4\epsilon<e^{-3/2}/4$ in \eqref{eq:entropyext12}. By \eqref{eq:retain12} the crossing term is absorbed, giving the same differential bound on $\log\E Y^v$. Integration and the counting and Gaussian tail steps of Theorem~\ref{th:animals12} give the weighted bounds and the simultaneous Gaussian estimates. To see \eqref{eq:numb12}, use $j=\lfloor\sqrt{k x_I}\rfloor$ as before. The expected total weight $e^{cN(I)}$ in each class is at most $\exp(C(\log r+j+1))$. Markov's inequality with a larger constant in the exponent, followed by summation in $k,j$, gives \eqref{eq:numb12}. When $g_I\ge0$, \eqref{eq:amort12} implies
+\[
+ \sqrt{kx_I}\le C_L\big((k p^{1/3})^{3/4}(\log r)^{1/4}+k p^{1/3}\big),
+\]
+which gives \eqref{eq:numbgain12} by the arithmetic-geometric mean inequality.
+\end{proof}
+
+For example, let $I$ be any plaquette-connected component of the bonds differing between the two true maximizing words. It is a cut by parity, and $g_I\ge0$ since reverting this component alone cannot improve the optimum at $K$. Thus \eqref{eq:numbgain12} applies simultaneously to all these components. If $p\to0$, on every component with $k/\log r\to\infty$ the fraction of bonds incident to a four-way contact or an exterior tip tends to zero, with the stated polynomial control of the failure probability.
+
+\paragraph{Counting through a prescribed bond.}
+The volume factor can be removed when the interface must pass through one prescribed bond. For any fixed $e$, integer $s\ge2$ and $\beta\ge1$ we claim
+\begin{equation}\label{eq:rootcount12}
+ \E\sum_{\substack{I\ni e\ {\rm minimal}\\ |I|\le s}}
+      \exp(-\beta x_I/2)\le \frac{C}{\beta}\exp(Cs/\beta).
+\end{equation}
+Use the gauged field $M=Ju$ on its increasing cone $\mathcal C$ as in Theorem~\ref{th:animals12}. Write $M_I=\sum_{f\in I}M_f$, and let $\mathcal F$ be the family in the sum, which may be assumed nonempty. Put
+\[
+ H=\min_{I\in\mathcal F} M_I,\qquad
+ Y=\sum_{I\in\mathcal F}\exp[-\beta(M_I-H)] .
+\]
+In particular $1\le Y\le C^s$ and $Y$ does not depend on $M_e$. We first prove
+\begin{equation}\label{eq:rootnorm12}
+ \E[|M_e|Y]\le C\exp(Cs/\beta).
+\end{equation}
+Use the law on the cone further weighted by $|M_e|/\E|M_e|$ as reference, and tilt by $Y^v$, $0\le v\le1$. As before $\log Y$ is bounded by the entropy of the distribution on $\mathcal F$ proportional to the summands.
+
+Use the exploration in \eqref{eq:follow12} starting at $e$ in a fixed orientation. Follow a cycle until it closes, or a path until it reaches an exterior tip and then explore the other direction from $e$ to the other tip. An initial exterior tip is allowed. The stopping rule is determined by the revealed bonds, so no length or starting symbol has to be recorded. Pad the exploration by deterministic blanks if necessary. All choices are on interior plaquettes, and a nonconstant membership choice necessarily tests a bond $f\ne e$. The same entropy estimate as in \eqref{eq:follow12} thus holds with no initial $C\log r$ term.
+
+For clarity the integrated one-step bound still applies after subtracting $H$. For an incoming bond $d$, let $W_0+e^{-\beta x}W_1$ be the sum of \emph{unnormalized} weights $e^{-\beta M_I}$ over members containing $d$, with $x=M_f$. The factor multiplying the one-step kernel, apart from the Gaussian density and the root weight, is
+\[
+ \one_{\mathcal C}W_0 e^{\beta H}Y^{v-1}
+ =\one_{\mathcal C}W_0 e^{v\beta H}
+      \left(\sum_{I\in\mathcal F}e^{-\beta M_I}\right)^{v-1}.
+\]
+This is nondecreasing in $x$, since $H$ is a minimum of nondecreasing functions and $v-1\le0$. The extra weight $|M_e|$ is constant in $x$. Integrating as in Theorem~\ref{th:animals12} therefore bounds the mean entropy by $C/\beta$ times the tilted mean of the largest neighboring absolute sum $B_I$ there. There are at most $C^s$ rooted paths and cycles of lengths at most $s$. Their neighboring sums have log exponential moment $O(s)$ even after weighting by $|M_e|$, by Cauchy--Schwarz and the absolute Gaussian law. The entropy of the tilt relative to this reference is at most $s\log C$ by the bounds on $Y$. The entropy inequality now gives mean entropy at most $Cs/\beta$. Integrating in $v$ proves \eqref{eq:rootnorm12}.
+
+Finally freeze all but $x=M_e$. The cone section is a ray $x\ge a$, and $H(x)\ge x-a$ there since every member contains $e$. Since $Y$ is constant in $x$ and $\phi(x)\le\int_x^\infty |z|\phi(z)\dd z$,
+\[
+ \int_a^\infty \phi(x)e^{-\beta H(x)}Y\,\dd x
+ \le\frac{Y}{\beta}\int_a^\infty |z|\phi(z)\dd z .
+\]
+Integrating the remaining coordinates and applying \eqref{eq:rootnorm12} proves \eqref{eq:rootcount12}.
+
+\section{Testing the site response on distant bonds}\label{sec:slab12}
+
+Write $f_{xy}(J)=\sigma_x(J)\sigma_y(J)$. For each coordinate direction and integer $1\le j\le27$, take $U$ to be the sites with that coordinate at most $jr/32$, $V$ the sites with coordinate at least $(j+4)r/32$ and $E$ the bonds in the given direction with both endpoints in the central half of that gap. In this section $V$ denotes the second rectangle and $E$ the tested bonds. The pairs of rectangles and their reversals cover all site pairs of Manhattan distance at least $r/2$ for large $r$.
+
+\begin{proposition}\label{prop:remote11}
+For $x\in U$, $y\in V$ write $F(G)=\E[f_{xy}(\sqrt{1-p}\,G+\sqrt p Z)\mid G]$ with $G,Z$ independent standard normal arrays. If $D_e F$ is half the difference under reversal of $G_e$, then
+\[
+ \sum_{e\in E}\E(D_e F)^2\ge cr\,\E F^2,\qquad
+ \E F^2=\E_p f_{xy}(J)f_{xy}(K).
+\]
+The same statement holds for any two rectangles separated by a fixed positive fraction of the side in one coordinate, taking all sections in the central third of the gap.
+\end{proposition}
+\begin{proof}
+A gauge at one site negates its incident couplings and flips just that spin in the maximizing configuration, up to overall sign. Thus in every nonzero Gaussian Hermite coefficient of $f_{xy}$ the bonds of odd degree have boundary $\{x,y\}$, hence contain a path joining those sites. Gaussian smoothing multiplies degree $j$ by $(1-p)^{j/2}$ and the operator $D_e$ retains the indices odd on $e$. Each path must cross every complete section in the chosen slab. Orthogonality proves the inequality. The identity follows by taking independent copies given $G$.
+\end{proof}
+
+In particular each pair response is a positive mixture of powers of $1-p$, of degrees at least the distance for distinct sites. Thus the half level is unique, and summing distance shells gives $\E Q^2\le C/(rp)^2$. For the finite family above the omitted site pairs have limiting fraction at most $11/32$, by integrating the distance on the unit square. Consequently $rp_{1/2}\ge z$ forces positive average response on some rectangle pair at $p=z/r$. If every one of these finitely many rectangular means tends to zero at this noise, each tends to zero at every $z'/r$ with $0<z'<z$ by Jensen applied with exponent $\log(1-z'/r)/\log(1-z/r)$. Thus $rp_{1/2}\to0$.
+
+\subsection{Separated switching thresholds at the same remote bond}\label{sec:sep12}
+
+Use the full free square and the rectangles $U,V$ and central slab $E$ of Section~\ref{sec:slab12}. More generally one may take any two rectangles of fixed positive rescaled area separated in one coordinate by a fixed positive fraction of $r$, using the complete cross-sections in the central third of the intervening slab. All geometry constants may depend on these fixed proportions. To test convergence of the full $\E Q^2$ to zero one uses this enlarged collection. Indeed for every $\epsilon>0$ finitely many such pairs cover all pairs of sites at distance at least $\epsilon r$ for large $r$, and all the omitted pairs together cost $O(\epsilon^2)$. Fix $z>0$, set $p=z/r$, $\rho=1-p$, and let $\E_i$ average over $i=(x,y)$ uniform in $U\times V$. Write $f_i(J)$ for the maximizing site product and $C_{UV}=\E_i\E_p[f_i(J)f_i(K)]$.
+
+At a bond $e$, prescribe its product to be $+$ or $-$ and maximize with the coupling at $e$ removed. Write $T_e$ for the value of the removed coupling at which the two resulting scores would tie, and
+\[
+ H_{i,e}=\tfrac12(f_i^+-f_i^-)
+\]
+for the signed response of the site product in those two words. Use primes for the same data at $K$. For smooth functions $g,h$ of compact support put
+\begin{equation}\label{eq:sep12}
+ W(g,h)=\E_i\sum_{e\in E}\E_p[H_{i,e} H'_{i,e}g(T_e)h(T'_e)] .
+\end{equation}
+Here $g$ and $h$ need not coincide. Individual summands can have either sign.
+
+\begin{theorem}\label{th:sep12}
+For every $a>0$ there are $c>0$ and a finite list of pairs $g,h$ depending only on $a,z$ such that for all large $r$,
+\begin{equation}\label{eq:seplow12}
+ C_{UV}\ge a\quad\Longrightarrow\quad
+ \max_{g,h} W(g,h)\ge c r .
+\end{equation}
+Every function in the list takes values in $[0,1]$. Each pair satisfies
+\[
+ 0<\min\supp g\le\max\supp g<\min\supp h\le\max\supp h<\infty .
+\]
+Conversely every fixed smooth pair of compact support satisfies
+\begin{equation}\label{eq:sepup12}
+ |W(g,h)|\le C_{g,h,z}(r\sqrt{C_{UV}}+1).
+\end{equation}
+\end{theorem}
+
+Thus two separated positive thresholds can be required at the marked bond. Under persistence, their separation does not have to shrink with the perturbation.
+
+\begin{proof}
+Use $J=\sqrt\rho G+\sqrt p Z$ and another independent innovation given $G$ for $K$. Write $F_i(G)=\E_Z f_i(J)$. Conditional on the parent off $e$, define the signed measure
+\[
+ \mu_{i,e}(\dd t)=\E\left[ H_{i,e}\,
+ \delta_{(T_e-\sqrt p Z_e)/\sqrt\rho}(\dd t)\mid G_{\ne e}\right].
+\]
+It has a smooth density $b_{i,e}(t)$ from averaging the independent $Z_e$. The common switching point for the two whole sector winners gives
+\[
+ \frac{\partial}{\partial t} F_i(G_{\ne e},t)=2b_{i,e}(t).
+\]
+Consequently, with $\phi$ the standard normal density,
+\begin{equation}\label{eq:sepenergy12}
+ D:=\E_i\sum_{e\in E}\E\int b_{i,e}(t)^2\phi(t)\dd t
+ \le C_z r\sqrt{C_{UV}} .
+\end{equation}
+Indeed four times this sum is bounded by the all-bond Dirichlet integral. With $c_{i,\alpha}$ the Hermite coefficients of $f_i$, that integral is
+$\E_i\sum_\alpha |\alpha|\rho^{|\alpha|} c_{i,\alpha}^2$.
+Use $d\rho^{d/2}\le2/p$ and Cauchy--Schwarz on the squared coefficient law.
+
+Write $R$ for an independent absolute standard normal. By the fundamental theorem of calculus, the conditional second moment of the odd part of $F_i$ in $G_e$ is $\E_R\mu_{i,e}([-R,R])^2$. Summing this quantity in expectation over $i,e$ as in \eqref{eq:sepenergy12} gives at least $c_0 r C_{UV}$ by Proposition~\ref{prop:remote11}. In fact this is exactly the sum there since Gaussian averaging commutes with coordinate reflection. By a vertex gauge at one endpoint of $e$, the expected squares of the integrals on $[0,R]$ and $[-R,0]$ coincide. This gauge negates $T_e$ and $Z_e$ and multiplies $H_{i,e}$ by a fixed sign. Thus
+\begin{equation}\label{eq:sepquadratic12}
+ \E_i\sum_{e\in E}\E
+ \iint_{(0,\infty)^2} K(u,v) b_{i,e}(u)b_{i,e}(v)\dd u\dd v
+ \ge c_0 r C_{UV}/4,
+ \qquad K(u,v)=\Pp(R\ge\max(u,v)).
+\end{equation}
+This uses $(s+t)^2\le2(s^2+t^2)$ before restricting to the positive side.
+
+The kernel has finite norm
+\[
+ \|K\|_{\dagger}^2=
+ \iint_{(0,\infty)^2}\frac{K(u,v)^2}{\phi(u)\phi(v)}\dd u\dd v .
+\]
+On $u\ge v$ use $K\le C\phi(u)/(1+u)$ and
+$\int_0^u\phi(v)^{-1}\dd v\le C/((1+u)\phi(u))$. The latter estimate follows by bounding $u^2-v^2\ge u(u-v)$. The resulting integrand in $u$ is bounded by $C/(1+u)^3$.
+
+For any $\eta>0$ approximate $K$ within $\eta$ in this norm by a finite sum with positive coefficients of $g(u)h(v)$ and their transposes, with the stated separated supports. Indeed first restrict to a compact square in the positive quadrant and discard a thin strip about the diagonal. Approximate on the two remaining triangles by step functions on interior rectangles of a fine grid, then approximate the interval indicators from inside by smooth cutoffs. Cauchy--Schwarz bounds the error in \eqref{eq:sepquadratic12} by $\eta D$. Under $C_{UV}\ge a$, choose $\eta$ small enough in terms of $a,z$. At least one pair must then satisfy
+\begin{equation}\label{eq:sepsmooth12}
+ \E_i\sum_{e\in E}\E[\mu_{i,e}(g)\mu_{i,e}(h)]\ge c_1 r .
+\end{equation}
+The transposed terms have identical integrals.
+
+Finally let $\nu_{i,e}(g)=\E[H_{i,e}g(T_e)\mid G_{\ne e}]$. Uniformly in the threshold,
+\[
+ \sup_{t\in\R}\left|\E_{Z_e}g((t-\sqrt p Z_e)/\sqrt\rho)-g(t)\right|\le C_g p
+\]
+for $p\le1/2$, by the second derivative bound for the centered translation and boundedness of $t g'(t)$ for dilation. Hence the squared distance between the arrays $\nu(g)$ and $\mu(g)$, using the norm squared $\E_i\sum_{e\in E}\E|\cdot|^2$, is $O_g(r^2p^2)=O_{g,z}(1)$. The squared norm of $\mu(g)$ is at most $D\int g^2/\phi$ by Cauchy--Schwarz. By conditional independence $W(g,h)$ is the inner product of $\nu(g),\nu(h)$. This proves \eqref{eq:sepup12} and shows that replacing both measures in \eqref{eq:sepsmooth12} costs only $O_{g,h,z}(\sqrt r+1)$. Finiteness of the list proves \eqref{eq:seplow12}.
+\end{proof}
+
+\begin{corollary}\label{cor:rigid12}
+Suppose $rp_{1/2}\ge z$. For some triple $U,V,E$, some pair $g,h$ from a fixed finite list and a closed interval $I$ of positive length strictly between their supports, one has
+\begin{equation}\label{eq:rigid12}
+ \E_i\sum_{e\in E}\E_p\left[
+  f_i(J) f_i(K)\,
+  \one_{\{J_e,K_e\in I,\ H_{i,e}H'_{i,e}\ne0\}}
+  g(T_e)h(T'_e)\right]\le -c_z r .
+\end{equation}
+On every nonzero term both observed couplings are positive, the two maximizing bond products at $e$ are opposite, and the two half-gaps for changing that bond product are at least $c_z$. Both changes of constrained optimizer have diameter at least $c r$.
+\end{corollary}
+\begin{proof}
+As in Section~\ref{sec:slab12} a rectangular mean covariance is bounded below. Use Theorem~\ref{th:sep12} and take the closed middle third of the gap between the supports for $I$. On the indicated support $J_e>T_e$ and $K_e<T'_e$. When both responses are nonzero, this gives $f_i(J)=H_{i,e}$ and $f_i(K)=-H'_{i,e}$. The left side of \eqref{eq:rigid12} is therefore exactly $-\Pp(J_e,K_e\in I)W(g,h)$, since the thresholds and prescribed words omit the bond. The probability tends to $\Pp(G_e\in I)>0$. The half-gaps are $|J_e-T_e|$ and $|K_e-T'_e|$, and each change separates the distant probes while containing $e$.
+\end{proof}
+
+In particular the expected number of bonds with opposite maximizing products and both half-gaps bounded below by the indicated constant must be at least $c_z r$. This assertion concerns the count in the original pair of disorders. The stronger signed conclusion retains the requirements on both constrained changes. If the signed averages in \eqref{eq:rigid12} are $o(r)$ for every such fixed choice at one $z>0$ and for all triples, then $rp_{1/2}\to0$ by Theorem~\ref{th:sep12} and the Jensen argument of Section~\ref{sec:slab12}.
+
+\paragraph{The actual disagreement through a marked bond.}
+The estimate \eqref{eq:rigid12} also holds, with changed constants, when requiring every cut in the actual bond disagreement through $e$ to have at least $c_z r^{2/3}$ bonds. Indeed take a disjoint decomposition into minimal cuts. The piece through $e$ has gain at least zero by optimality in the second disorder, since reversing it would undo precisely its own changed products. Its deficit in the first is at least twice the stated half-gap. Thus \eqref{eq:amort12} forces this length outside an event of probability $O(r^{-4})$, costing $O(r^{-2})$ in the signed sum.
+
+\paragraph{Most individual sections.}
+The conclusion is not restricted to a sum over the slab. For every fixed $\epsilon>0$ and $C_{UV}\ge a$, all but at most $\epsilon r$ complete cross-sections of $E$ satisfy \eqref{eq:seplow12} with the sum restricted to that section and the right side replaced by a positive constant. The finite list and the constant may now depend on $\epsilon$, and the successful test may vary with the section. The negative estimate \eqref{eq:rigid12} likewise holds with a negative constant on each such section.
+
+In fact gauge parity gives at least $C_{UV}$ for the odd-part sum on \emph{every} section. By \eqref{eq:sepenergy12} the section contribution to $D$ is at most $C_z/\epsilon$ except on at most $\epsilon r$ sections. Apply the same kernel approximation with these bounds. The squared error in passing from $\mu(g)$ to $\nu(g)$ on a section is now $O_{g,z}(rp^2)=o(1)$, so the positive lower bound survives uniformly.
+
+
+\section{Conditional uncertainty at bonds of positive flexibility}\label{sec:post12}
+
+Use the setting of Theorem~\ref{th:sep12}. Thus $p=z/r$ for fixed $z>0$ and $\rho=1-p$. Given $G$, let
+\[
+ J=\sqrt\rho\,G+\sqrt p\,Z,\qquad K=\sqrt\rho\,G+\sqrt p\,Z'
+\]
+use independent standard Gaussian innovations. Let $u_e(J)$ be the maximizing bond product, $B_e(J)=|J_e-T_e|$ its half-gap, and $i=(x,y)$ a uniformly random pair in the separated rectangles, independent of $G$. For $b>0$, $s=\pm1$ and a sign $a_e$ define
+\[
+ q_e(s,a_e)=\Pp\left\{u_e(J)=s,\ f_i(J)=s a_e,\ H_{i,e}=a_e,\
+                B_e(J)\ge b,\ J_e\ge b\mid G,i\right\}.
+\]
+Both signs of the product are tested at positive couplings. The condition on $H_{i,e}$ requires that forcing the opposite product at $e$ reverses the distant site product.
+
+\begin{theorem}\label{th:post12}
+If $C_{UV}\ge a>0$, there exist constants $b,c>0$ depending only on $a,z$ and the geometry such that, with probability at least $c$ over $G,i$, one can choose signs $a_e$ for all slab bonds, before seeing the innovations, with
+\begin{equation}\label{eq:post12}
+ \sum_{e\in E}\min\{q_e(+,a_e),q_e(-,a_e)\}^2\ge c r .
+\end{equation}
+For the same parents and probes, let $w$ be any prediction of the bond products, even an inconsistent one, and let $N_w$ count slab bonds with
+\[
+ u_e(J)\ne w_e,\quad H_{i,e}=a_e,\quad B_e(J)\ge b,\quad J_e\ge b .
+\]
+Then simultaneously for all $w$,
+\begin{equation}\label{eq:postroot12}
+ \E_Z\sqrt{N_w}\ge c\sqrt r .
+\end{equation}
+\end{theorem}
+
+In particular, exceptional parents of probability tending to zero cannot alone account for this uncertainty. The assertion still permits concentration on rare innovations at each parent.
+
+\begin{proof}
+We first bound a second moment of a sum of conditional variances. Write $F=F_i(G)=\E_Z f_i(J)$, let $P_e$ integrate out the parent coordinate $G_e$, and put
+\[
+ A=\sum_{e\in E}(I-P_e),\qquad V=\sum_{e\in E}(P_e F^2-(P_e F)^2).
+\]
+Pointwise,
+\[
+ 0\le V\le 2 F A F-A(F^2)
+\]
+by adding the squares $(F-P_e F)^2$. We claim $\|V\|_2\le C/p$, uniformly in the probes. On Hermite indices of total degree $j$, $A$ has eigenvalues at most $j$. Thus $\|A F\|_2\le C/p$ by $|f_i|\le1$ and $\sup_j j\rho^{j/2}\le C/p$. For the square, the conditional joint Gaussian pair has the representation
+\[
+ (J,K)=\left(\sqrt{(1+\rho)/2}\,Y+\sqrt{p/2}\,D,\
+ \sqrt{(1+\rho)/2}\,Y-\sqrt{p/2}\,D\right),
+\]
+where $D$ is standard normal independent of $Y,G$, and $Y$ is standard normal with correlation $\sqrt{2\rho/(1+\rho)}$ with $G$. Integrating the product over $D$ gives a function of $Y$ bounded by one. Consequently $F^2$ is its Gaussian smoothing with correlation $\sqrt{2\rho/(1+\rho)}$ and $\|A(F^2)\|_2\le C/p$. This proves the claim.
+
+Use a fixed successful pair $g,h$ in Theorem~\ref{th:sep12}, possibly selected from the finite list according to $r$. Write $\mu_e,\nu_e$ for the conditional signed measures in its proof. For any of these smooth tests $l$, integration by parts gives
+\[
+ \mu_e(l)=-\frac12\int l'(t)\big(F(G_{\ne e},t)-P_e F\big)\dd t .
+\]
+Thus $\mu_e(l)^2\le C_l(P_e F^2-(P_e F)^2)$ since $l'$ has compact support. Since $|\nu_e(l)-\mu_e(l)|\le C_l p$, we have
+\[
+ \left\|\sum_{e\in E}(\nu_e(g)^2+\nu_e(h)^2)\right\|_2
+ \le C_{a,z}(p^{-1}+r^2p^2)\le C_{a,z} r .
+\]
+
+Choose a closed interval $I$ of positive length strictly between the two supports. Since $\nu_e$ does not use $G_e$, the random variable
+\[
+ S=\sum_{e\in E}\one_{\{G_e\in I\}}\,\nu_e(g)\nu_e(h)
+\]
+has expectation at least $c r$, by conditional independence of the daughters and \eqref{eq:seplow12}. All constants can be taken uniformly over the finite list. The second moment bound just proved and Cauchy--Schwarz give probability at least $c'>0$ that $S\ge c r/2$ and $\sum_e(\nu_e(g)^2+\nu_e(h)^2)\le C' r$, taking $C'$ sufficiently large. Restrict the sum to the positive terms. On this event
+\[
+ \sum_{\substack{e:G_e\in I\\\nu_e(g)\nu_e(h)>0}}
+       \min(|\nu_e(g)|,|\nu_e(h)|)^2\ge c''r
+\]
+by another Cauchy--Schwarz inequality.
+
+On each retained bond take $a_e$ to be the common sign, and choose all other signs arbitrarily. The conditional probability of $H_{i,e}=a_e$ with $T_e$ in the support of $g$ is at least $|\nu_e(g)|$, and likewise for $h$. Independently of these events given the parent, $J_e$ lies in a fixed small enlargement of $I$ with probability at least one half for large $r$. The enlargement is still strictly between the supports and bounded away from zero. It forces opposite product signs in the two cases and gives a uniform lower bound on both possible half-gaps. This proves \eqref{eq:post12}. For any prediction $w$, the conditional probability of each counted event is at least the corresponding minimum. Apply Jensen's inequality to the Euclidean norm of the vector of indicators to get \eqref{eq:postroot12}.
+\end{proof}
+
+\begin{corollary}\label{cor:joint12}
+In two actual disorders at $p=z/r$ let $N_b$ count bonds with different maximizing products, half-gap at least $b$ in the first disorder, and the following additional property. Every cut contained in the bond disagreement and containing that bond has at least $b r^{2/3}$ bonds. If $C_{UV}\ge a$ then, for sufficiently small fixed $b>0$,
+\[
+ \E\sqrt{N_b}\ge c\sqrt r .
+\]
+The same result holds if the counted bonds are restricted to the slab and are required to reverse the probe product when forced in the first disorder, with expectation also over the probes.
+\end{corollary}
+\begin{proof}
+Condition on $G,i,Z'$ in Theorem~\ref{th:post12} and choose $w=u(K)$. For any cut inside the actual disagreement the gain at $K$ is positive, by reversing it in the new maximizer. Split the cut into disjoint minimal cuts. The piece through the marked bond has deficit at least $2b$ at $J$ if its half-gap is at least $b$. By \eqref{eq:amort12}, such a piece must have length at least $c(b,z)r^{2/3}$ outside an event of probability $O(r^{-4})$. This event costs at most $O(r^{-3})$ in the mean square root. Decrease the constant in the statement to cover both restrictions.
+\end{proof}
+
+For example, $N_b\le2r^2$ gives $\Pp(N_b\ge c' r)\ge c''/\sqrt r$ for suitable constants. More importantly, a bound $\E\sqrt{N_b}=o(\sqrt r)$ for every fixed $b>0$ at just one $z>0$ would imply $r p_{1/2}\to0$. Indeed the rectangular cover then gives $\E Q^2\to0$ there. Jensen's inequality for the Hermite degree law gives the same conclusion at each smaller positive multiple of $1/r$.
+
+\subsection{A two-way test using prediction errors at a typical parent}
+
+One can retain the signs of the probe responses and obtain a converse. The test needs only prediction errors on high-margin bonds. The prediction may be the exact optimizer of the parent.
+
+Fix a pair of smooth tests $g,h$ as in Theorem~\ref{th:sep12} and a closed interval $I$ strictly between their supports and of positive length. Choose $b>0$ sufficiently small compared to the distances of $I$ from zero and the supports. For each bond put
+\[
+ l_e=\begin{cases}
+ g &\text{if }u_e(G)=-1,\\
+ h &\text{if }u_e(G)=1 .
+ \end{cases}
+\]
+Let $\mathcal B_e(G,J)$ require $u_e(J)\ne u_e(G)$, $B_e(J)\ge b$, $J_e\ge b$, $H_{i,e}\ne0$, and that every cut through $e$ contained in the bond disagreement of $G,J$ has length at least $b r^{2/3}$. Define
+\begin{equation}\label{eq:testpost12}
+ \mathcal R(G,i)=\frac1r\sum_{e\in E}\one_{\{G_e\in I\}}
+ \left(\E_Z[f_i(J)l_e(T_e)\one_{\mathcal B_e(G,J)}\mid G,i]\right)^2 .
+\end{equation}
+
+\begin{theorem}\label{th:testpost12}
+For fixed $z>0$ and fixed separated rectangles, $C_{UV}\to0$ if and only if $\mathcal R(G,i)\to0$ in probability for every fixed choice of the tests, interval and sufficiently small $b$. The same equivalence holds for convergence in $L^1$. If $C_{UV}\ge a>0$, one of a finite list of tests has $\mathcal R(G,i)\ge c$ with probability at least $c>0$, uniformly for large $r$.
+
+The equivalence remains valid if one replaces $u_e(G)$ in both the prediction and the choice of $l_e$ by arbitrary signs determined by $G,i$, and omits the requirement on cut lengths. The positive-probability lower bound then holds simultaneously for every such prediction on the same set of parents and probes.
+\end{theorem}
+
+\begin{proof}
+First omit the length requirement. On $G_e\in I$ and the support of the selected test, except when $|J_e-G_e|$ exceeds a fixed constant, the prediction is wrong, the margin and coupling exceed $b$, and $f_i(J)\one_{\{H_{i,e}\ne0\}}=-u_e(G)H_{i,e}$. The exceptional conditional probability is exponentially small in $r$, uniformly since $G_e$ is bounded on $I$. Thus the statistic differs negligibly from
+\[
+ \frac1r \sum_{e\in E}\one_{\{G_e\in I\}}\nu_e(l_e)^2 .
+\]
+The comparison works simultaneously for any choice of predicted signs. For the true parent word the length restriction costs $o(1)$ in $L^1$ by the proof of Corollary~\ref{cor:joint12} applied to $G,J$ with correlation deficit $1-\sqrt\rho\le p$ and exceptional probability $O(r^{-4})$. More explicitly, first fix a positive margin below the distances above, then take $b$ below both this margin and the length constant deduced from that margin.
+
+The mean of the last display is at most $C_{g,h,z}(\sqrt{C_{UV}}+1/r)$ by \eqref{eq:sepup12} applied separately to $(g,g)$ and $(h,h)$. Conversely the sum of squared minima in the proof of Theorem~\ref{th:post12}, before taking probabilities of the two orientations, gives a lower bound independent of the prediction. This proves both equivalences by passing to subsequences and using the finiteness of the list.
+\end{proof}
+
+Consequently at a single fixed $z>0$, testing \eqref{eq:testpost12} on all the separated rectangles gives a criterion for the stronger conclusion $\E Q^2\to0$ at every positive multiple of $1/r$. This would imply the strict half-level conjecture. Failure of this stronger conclusion alone need not imply persistence of the half level.
+
+
+\subsection{Many cross-sections at the same parent}\label{sec:same12}
+
+The lower bound on conditional uncertainty can be distributed in space. We give the argument on the free cube in any fixed dimension $d\ge2$. A section $S$ consists of the bonds crossing one complete coordinate level between the two separated probe boxes. Take all levels of the central third of the gap. There are order $r$ sections. As before $p=z/r$. For tests $g,h$ with separated positive supports, let $I$ be the closed middle third of the gap between them. Define
+\[
+ L_S(g,h)=\sum_{e\in S}\one_{\{G_e\in I,\ \nu_e(g)\nu_e(h)>0\}}
+          \min\{|\nu_e(g)|,|\nu_e(h)|\}^2 .
+\]
+The conditional measures $\nu_e$ depend on the parent and the probe pair. In particular $L_S$ has no remaining dependence on the innovations.
+
+\begin{theorem}\label{th:same12}
+Fix $a,z>0$ and the box proportions. There are $c>0$ and a finite list of test pairs as in Theorem~\ref{th:sep12} with the following property in every sufficiently large volume with $C_{UV}\ge a$. With probability at least $c$ over the parent and the pair of probes, there is a \emph{single} test pair on this list for which at least $cr$ distinct sections satisfy
+\begin{equation}\label{eq:same12}
+ L_S(g,h)\ge c .
+\end{equation}
+In particular on each of those sections \eqref{eq:post12} and \eqref{eq:postroot12} hold with right sides replaced by $c$, simultaneously for all predictions in the latter inequality. Conversely if $C_{UV}\to0$, for any fixed test pair and fixed $c>0$ the fraction of sections satisfying \eqref{eq:same12} tends to zero in $L^1$.
+\end{theorem}
+
+The distinction from a separate averaged estimate for each section is that the successful sections now occur together, at the same parent, for the same pair of probes and the same two threshold windows.
+
+\paragraph{Replacing the smoothed threshold in arbitrary dimension.}
+We record a precise version of the comparison between $\nu_e$ and $\mu_e$. Put
+\[
+ d_e^2=\int b_{i,e}(t)^2\phi(t)\dd t .
+\]
+For every fixed smooth compactly supported $g$ and positive integer $N$ one has
+\begin{equation}\label{eq:inverse12}
+ |\nu_e(g)-\mu_e(g)|\le C_{g,N}(p d_e+p^N).
+\end{equation}
+Indeed let $P_s$ denote convolution by the centered Gaussian of variance $s$ on the line. Set
+\[
+ h_p(x)=\sum_{j=0}^{N-1}\frac{(-p/2)^j}{j!}g^{(2j)}(\sqrt\rho\,x).
+\]
+On evaluating $\mu_e(h_p)$ the test against $\nu_e$ is precisely
+$\sum_{j<N}(-p/2)^j P_p g^{(2j)}/j!$. Taylor's formula for $P_sg$ from $s=p$ back to $s=0$ gives a uniform error $O_{g,N}(p^N)$, since $\partial_s^N P_s g=2^{-N} P_sg^{(2N)}$. The total variation of $\nu_e$ is at most one. Also $h_p-g$ is $O_{g,N}(p)$ on a common compact set and zero outside, for $p\le1/2$. Cauchy--Schwarz against $b_{i,e}$ proves \eqref{eq:inverse12}.
+
+The Hermite energy estimate \eqref{eq:sepenergy12} holds unchanged in the cube. In particular taking $N>d$ gives
+\[
+ \E_i\E\sum_{e\in E}|\nu_e(g)-\mu_e(g)|^2=O_{g,z,d}(1/r).
+\]
+This proves the converse by bounding $\sum_S L_S$ by $\sum_{e\in E}\nu_e(g)^2$. It also gives the full signed comparisons \eqref{eq:seplow12} and \eqref{eq:sepup12} in the cube, since the gauge argument and the kernel estimate are dimension independent. The odd-part lower bound used before kernel approximation holds on each complete section by gauge parity.
+
+\begin{proof}[Proof of the lower bound in Theorem~\ref{th:same12}]
+By \eqref{eq:sepenergy12}, for all but an arbitrarily small fixed fraction of the sections
+\begin{equation}\label{eq:sectionenergy12}
+ \E_i\E\sum_{e\in S}d_e^2\le M
+\end{equation}
+for some fixed $M$. We work separately on any such section with constants uniform in its location. In this proof take expectations over both probes and parent unless specified otherwise.
+
+\paragraph{A low-degree test on the section.}
+With all coordinates off $S$ fixed, let $P$ be the orthogonal projection of $F=F_i$ onto Hermite degrees at most $D$ in $S$. The total mean Dirichlet integral in this section is at most $4M$. Take a fixed $D$ sufficiently large that $\E P^2\ge a/2$, since the discarded squared norm is at most $4M/(D+1)$ in expectation. Reversing the whole section negates $F$ by the gauge on the side of the first probe. Hence every nonzero coefficient of $P$ is odd on at least one coordinate in $S$. Let $D_e$ denote odd projection in $G_e$ and put
+\[
+ w_e=(P_e[(D_e F)^2])^{1/2},\qquad
+ B_e^*=(P_e[(D_e P)^2])^{1/2},
+\]
+where $P_e$ averages $G_e$. These are functions of the parent off $e$ and the probes. Orthogonality and Cauchy--Schwarz in one coordinate give
+\begin{equation}\label{eq:lowdeg12}
+ a/2\le \E\sum_{e\in S}(D_eF)(D_eP)\le \E\sum_{e\in S} w_e B_e^*,
+ \qquad \left\|\sum_{e\in S}(B_e^*)^2\right\|_2\le C_D .
+\end{equation}
+For the last bound, conditional on the probes and the coordinates off $S$, the sum is a nonnegative polynomial of degree at most $2D$ and has mean at most $D$ since $|F|\le1$. The fixed-degree Gaussian polynomial bound $\|R\|_4\le C_D\|R\|_2$ and interpolation give $\|R\|_2\le C_D^2\|R\|_1$ independently of the number of coordinates. For completeness, write the degree-$j$ component as a symmetric tensor contracted with the degree-$j$ Wick monomials, the derivatives at zero of $\exp(\langle t,G\rangle-|t|^2/2)$. Its squared norm is $j!$ times the squared Euclidean tensor norm. The fourth moment is a sum over pairings of four blocks of $j$ indices, with no within-block pairs, by multiplying the four generating functions and integrating. Every contraction is bounded by the fourth power of the tensor norm, by first contracting the first two tensors along their shared indices, doing the same for the last two, and using Cauchy--Schwarz. The number of pairings depends only on $j$. Sum over $j\le2D$.
+
+\paragraph{Two windows for one coordinate.}
+For a density $b$ in $L^2(\phi)$ of norm one define
+\[
+ w(b)^2=\E_R\left(\int_{-R}^R b(t)\dd t\right)^2
+\]
+where $R$ is an absolute standard normal. The quadratic form $w(b)^2$ is weakly continuous on the closed unit ball, by the square-integrable kernel estimate of Theorem~\ref{th:sep12} applied to the two half-lines. In particular $w_e\le C d_e$. For each $\delta>0$ there are $\kappa>0$ and finitely many pairs of smooth tests $g,h$ with $0\le g,h\le1$, strictly separated compact supports on the same open half-line, such that if $w(b)\ge\delta$, some pair satisfies
+\[
+ \left(\int b g\right)\left(\int b h\right)>0,
+ \qquad \min\left\{\left|\int b g\right|,\left|\int b h\right|\right\}>\kappa .
+\]
+Indeed a nonzero density has two distinct Lebesgue points of like nonzero sign on one of the open half-lines. Small smooth bumps there suffice. These strict inequalities give a weakly open cover, with a positive bound for each member, and the set $w(b)\ge\delta$ in the closed unit ball is weakly compact. A finite subcover works.
+
+By \eqref{eq:sectionenergy12} and \eqref{eq:lowdeg12}, terms with $w_e<\delta d_e$ cost at most $\delta\sqrt{MD}$. Take $\delta$ sufficiently small. On all remaining terms with $d_e>0$ apply the finite list to $b_{i,e}/d_e$. For any test pair set
+\[
+ m_e(g,h)=\one_{\{\nu_e(g)\nu_e(h)>0\}}\min\{|\nu_e(g)|,|\nu_e(h)|\}.
+\]
+This function of the two entries is Lipschitz. Thus the comparison \eqref{eq:inverse12} and Cauchy--Schwarz with \eqref{eq:lowdeg12} give
+\[
+ \sum_{g,h}\E\sum_{e\in S} B_e^* m_e(g,h)\ge c>0 .
+\]
+Indeed the analogous maximum using $\mu_e$ is at least $\kappa d_e\ge c_\delta w_e$ on each retained term, and the total replacement error tends to zero. A gauge reversing the whole section reflects both negative windows to positive ones while preserving $B_e^*$, and changes the two signed integrals by the same sign after reflection. We can therefore use only positive pairs, reordering their supports if needed. Some pair has the lower bound with a changed constant.
+
+\paragraph{Restricting the actual parent coordinate.}
+For this pair insert $\one_{\{G_e\in I\}}$ in each term. The expectation is multiplied by the fixed positive Gaussian mass of $I$ since both factors omit $G_e$. Put $B=\sum_{e\in S}(B_e^*)^2$. Cauchy--Schwarz on the section gives
+\[
+ \E\sqrt{B L_S(g,h)}\ge c,\qquad
+ \|B\|_2\le C_D,\qquad
+ \E L_S(g,h)\le C_{M,g,h}.
+\]
+The last estimate follows from \eqref{eq:sectionenergy12} and \eqref{eq:inverse12}. The contribution of $L_S<t$ is at most $\sqrt{t\,\E B}$. On $L_S\ge t$ the contribution is at most
+$\|B\|_2^{1/2}(\E L_S)^{1/2}\Pp(L_S\ge t)^{1/4}$.
+Thus $\Pp(L_S\ge c')\ge c'$ for a uniform $c'>0$.
+
+Summing the success probabilities over the sections gives an expected number of at least order $r$ for one fixed pair from the finite list. Since there are at most $r$ sections, at least a fixed positive fraction succeed together with probability bounded below. The conversion to the two conditional probability bounds is the same as in Theorem~\ref{th:post12}, choosing the signs from the common signs of the two integrals on each section.
+\end{proof}
+
+\subsubsection*{One random section, with area weights and no probes}
+
+In the free cube choose $S$ uniformly among the $r-1$ complete sections in the first coordinate direction, independently of both disorders. At $e$ force the opposite product in the first optimizer and maximize again. Let $I_e$ denote the bonds changed by this constraint, and $v_e$ the number of changed sites up to spin reversal. Let $\mathcal H_b$ consist of bonds satisfying all of
+\[
+ u_e(J)\ne u_e(K),\quad b\le J_e,K_e,T_e\le b^{-1},\quad
+ \min\{B_e(J),B_e(K)\}\ge b,\quad\operatorname{diam} I_e\ge br,
+\]
+where $T_e$ is the threshold in the first disorder. Put
+\[
+ A_b(S)=\frac1{r^d}\sum_{e\in S\cap\mathcal H_b}v_e .
+\]
+The diameter uses the maximum norm on bond midpoints. On the square impose in addition, for membership of $\mathcal H_b$, that every cut through $e$ in the actual bond disagreement has at least $br^{2/3}$ bonds. This disagreement is distinct from the forced change $I_e$ used to compute $v_e$.
+
+\begin{corollary}\label{cor:sectionarea12}
+For fixed $z,a>0$ there exist $b,c>0$ such that, at $p=z/r$ in every sufficiently large cube,
+\[
+ \E Q^2\ge a\qquad\Longrightarrow\qquad
+ \E\sqrt{A_b(S)}\ge c.
+\]
+In particular, $\E\sqrt{A_b(S)}\to0$ for every fixed sufficiently small $b>0$ at one $z>0$ would imply $\E Q^2\to0$ at every positive multiple of $1/r$ and hence $r p_{1/2}\to0$.
+\end{corollary}
+
+\begin{proof}
+Cover all but a fraction less than $a/2$ of the site pairs by a finite number of products of boxes separated in one coordinate by a fixed positive fraction of the side. This is possible by first deleting pairs with both sites within a small rescaled distance. Since every site-product covariance is nonnegative and at most one, some box pair has $C_{UV}\ge c_a$. Permute the coordinates by symmetry so that its separation is in the first coordinate.
+
+Use the test from Theorem~\ref{th:same12}. For a uniform section $S$ among all $r-1$ sections, with probability bounded below over $G,i,S$ one has $S$ in the central slab and $L_S\ge c_1$. One may fix the pair of tests here by finiteness, with the choice possibly depending on $r$. We claim that one can retain a fixed positive lower bound while discarding every summand for which
+\[
+ U_e(G)=\Pp\{B_e(K)<b\mid G\}>1/4 .
+\]
+Indeed $m_e(g,h)$ omits $G_e$. Given $G_{\ne e}$, integrating $G_e,Z'_e$ makes $K_e$ a standard normal independent of $T'_e$. Hence $\E[U_e\mid G_{\ne e}]\le C b$, and the expected amount discarded on a uniform section of the slab is at most
+\[
+ 4\E\sum_{e\in S} m_e(g,h)^2 U_e
+ \le C b\,\E\sum_{e\in S} m_e(g,h)^2\le C' b .
+\]
+The last inequality uses \eqref{eq:sepenergy12} and \eqref{eq:inverse12} averaged over the order $r$ sections. Markov's inequality proves the claim on choosing $b$ small enough.
+
+At every retained summand $G_e\in I$, so $K_e$ stays in a fixed compact subinterval of the positive half-line with conditional probability tending uniformly to one. The second product therefore has margin at least $b$ and $b\le K_e\le b^{-1}$ with conditional probability at least $1/2$. Regardless of which sign that product takes, the independent first innovation gives the opposite sign and $H_{i,e}\ne0$ with both the required coupling and threshold bounds and first margin, with probability at least $m_e(g,h)/2$. This follows by using the appropriate one of the two windows exactly as in Theorem~\ref{th:post12}. Thus the conditional joint probability at this bond is at least $m_e(g,h)/4$.
+
+The forced cut $I_e$ separates the probes and contains $e$. A box about $e$ of radius a sufficiently small fixed fraction of $r$ misses both probes in the first coordinate and can be bypassed in another coordinate inside the cube. Hence $I_e$ cannot be contained in it. Applying Jensen's inequality to the Euclidean norm of the vector of success indicators over the two innovations gives a conditional lower bound of $\sqrt{c_1/2}/4$ on the event where the retained sum is at least $c_1/2$. In the square the extra restriction on the actual disagreement costs $o(1)$ after averaging by \eqref{eq:amort12}, exactly as in Corollary~\ref{cor:joint12}. Decreasing $b$ if needed we have
+\[
+ c\le \E_{J,K,S,i}\sqrt{\sum_{e\in S\cap\mathcal H_b}\one_{\{H_{i,e}\ne0\}}}.
+\]
+For fixed disorders the event under the indicator requires one of the two probes to belong to the smaller shore of the forced change. Its probability over the probe pair is at most $C_a v_e/r^d$ by the box volumes. Apply Jensen's inequality over the probes to prove the claim. The last implication follows from the positive mixture of Hermite powers as before.
+\end{proof}
+
+The test uses an actual pair of optimizers and one-coordinate constrained optimizers. A vanishing probability of seeing a marked bond on the section, without moment control, does not by itself give the required bound.
+
+\end{document}

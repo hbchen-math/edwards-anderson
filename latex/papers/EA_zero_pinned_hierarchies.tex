@@ -1,0 +1,309 @@
+\documentclass[11pt]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,microtype}
+\usepackage[a4paper,margin=1.04in]{geometry}
+\usepackage[colorlinks=true,allcolors=blue]{hyperref}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{proposition}[theorem]{Proposition}
+\newcommand{\E}{\mathbb E}
+\newcommand{\PP}{\mathbb P}
+\newcommand{\R}{\mathbb R}
+\newcommand{\C}{\mathbb C}
+\newcommand{\one}{\mathbf 1}
+\newcommand{\av}[1]{\langle #1\rangle}
+\newcommand{\dd}{\,\mathrm d}
+\newcommand{\op}{\mathrm{op}}
+\newcommand{\HS}{\mathrm{HS}}
+\newcommand{\tr}{\operatorname{tr}}
+\newcommand{\dist}{\operatorname{dist}}
+\newcommand{\Lip}{\operatorname{Lip}}
+\newcommand{\GG}{\mathsf{GG}}
+\newcommand{\pn}[1]{\|#1\|_{2,n}}
+\newcommand{\sgn}{\operatorname{sgn}}
+\numberwithin{equation}{section}
+\setlength{\emergencystretch}{1em}
+\title{Which local overlap laws can two neighboring pins select?\\
+\large A characterization by signed ultrametric arrays at fixed disorder}
+\author{EA project research draft}
+\date{19 December 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+For the zero-field Gaussian Edwards--Anderson model at $\beta>1$, fix a center and pin two of its neighbors positive. Retain pairs for which the pin event has Gibbs probability at least $\rho_d$, where $\rho_d$ tends to zero more slowly than every inverse power. As the dimension grows, the set of conditional laws of the local overlap array at fixed disorder converges in probability in Hausdorff distance. The limiting set consists of all exchangeable dissociated signed hierarchies with overlap magnitudes bounded by the SK upper endpoint. In particular one can force a deterministic local overlap at any prescribed level between zero and that endpoint. The proof uses the ability to select overlap events by two spins, and the existence of small classes of comparable mass in a cascade at any finite set of levels.
+\end{abstract}
+
+\section{Setting and result}
+Take the product of $d$ cycles of lengths at least two, with common degree $m\in[d,2d]$. Use independent centered Gaussian bond coefficients of variance $\beta^2/m$ in the exponent, one per undirected nearest-neighbor edge, no site fields and $\beta>1$ fixed. Let $G_w$ be the Gibbs measure conditional on the disorder $w$. For a deterministic center $x$, write
+\begin{equation*}
+ R_x^{ab}=\frac1m\sum_{j\sim x}\sigma_j^a\sigma_j^b,\quad
+ \mathcal N_x=\{x+e_i:1\le i\le d\}.
+\end{equation*}
+For distinct $z,z'\in\mathcal N_x$ put
+\begin{equation*}
+ P_{zz'}=\{\sigma_z=\sigma_{z'}=+1\},\qquad
+ G_{zz'}=G_w(\cdot\mid P_{zz'}).
+\end{equation*}
+
+The denominator of the pinned law is $G_w(P_{zz'})=(1+\av{\sigma_z\sigma_{z'}})/4$, where brackets denote the ordinary expectation at fixed disorder. Write $\mathcal L_w(z,z')$ for the law of the array $R_x$ on infinitely many independent samples from $G_{zz'}$ at this same disorder. We take only off-diagonal entries as coordinates, with diagonal always one.
+
+Let $\mu$ denote the SK Parisi measure at these parameters, supported on $[0,q_*]$, with $q_*>0$. Define $\mathcal K$ as the set of array laws satisfying all the following conditions.
+\begin{enumerate}
+ \item The symmetric array is exchangeable under finite permutations and dissociated, meaning that subarrays on disjoint finite label sets are independent.
+ \item The off-diagonal magnitudes lie in $[0,q_*]$ almost surely and are ultrametric, that is $|R^{ab}|\ge\min(|R^{ac}|,|R^{bc}|)$.
+ \item The product of the three entries on every triple is nonnegative almost surely.
+\end{enumerate}
+The last two properties say that on each class of nonzero magnitudes the signs factor into signs on the labels. Indeed the relation of strictly positive magnitude is transitive by ultrametricity. Fix the sign of one representative and use its incident signs for the other labels. Classes may be oriented separately. Neither fairness nor independence of the signs is part of this definition.
+
+For $r\ge2$ let $d_r$ be bounded Lipschitz distance of the first $r$ labels, testing by functions of absolute value and Lipschitz constant at most one in the maximum norm. Use the metric
+\begin{equation*}
+ D(\mathcal L,\mathcal L')=\sum_{r=2}^\infty 2^{-r} d_r(\mathcal L,\mathcal L')
+\end{equation*}
+on the compact space of probability laws on the product of the off-diagonal coordinate intervals $[-1,1]$. This metrizes weak convergence. The set $\mathcal K$ is compact since all its requirements are closed, using continuous tests on disjoint subarrays for dissociation.
+
+\begin{theorem}\label{t:class}
+Assume the project inputs specified below. Take any deterministic $\rho_d>0$ such that
+\begin{equation}\label{e:rho}
+ \rho_d\to0,\qquad \log(1/\rho_d)=o(\log d).
+\end{equation}
+For example one can take $\rho_d=1/\log d$. Form the random set
+\begin{equation*}
+ \mathcal S_d(w)=
+ \{\mathcal L_w(z,z'): z,z'\in\mathcal N_x,\ z\ne z',\
+                      G_w(P_{zz'})\ge\rho_d\}.
+\end{equation*}
+The Hausdorff distance of $\mathcal S_d(w)$ to $\mathcal K$ for the metric $D$ tends to zero in probability over the disorder, with the distance assigned value one if $\mathcal S_d(w)$ is empty. The convergence is uniform in the side lengths and center.
+
+In fact for every fixed $\delta>0$ and $0<\eta<1$, with probability tending to one, for each law in $\mathcal K$ there are at least $\lfloor d^{2-\eta}\rfloor$ distinct unordered pairs meeting the probability requirement and approximating that law within $\delta$. This last assertion uses only $\rho_d\to0$.
+\end{theorem}
+
+\begin{corollary}\label{c:constant}
+For every $q\in[0,q_*]$ one can choose the two pins as a function of the disorder alone so that
+\begin{equation*}
+ \E\av{(R_x^{12}-q)^2}_{zz'}\longrightarrow0 ,
+\end{equation*}
+where brackets denote independent samples from the pinned measure. The choice can satisfy $G_w(P_{zz'})\ge1/\log d$ with probability tending to one.
+\end{corollary}
+\begin{proof}
+The constant off-diagonal array $q$ meets all three requirements. Minimize the displayed conditional expectation over the eligible pairs with a deterministic tie rule and use any two neighbors on failure. Apply Theorem~\ref{t:class} and boundedness.
+\end{proof}
+
+\paragraph{Inputs.}
+We use the following statements for the ordinary, unpinned model.
+\begin{enumerate}
+ \item The signed local cascade theorem of \cite{local} gives finite-dimensional convergence after disorder averaging to
+ \begin{equation*}
+ T_{ab}=\xi_a\xi_b Q_{ab}
+ \end{equation*}
+ with independent fair signs $\xi_a$ independent of the nonnegative SK cascade $Q$. Its one-pair law $\mu$ has support $[0,q_*]$ and no atom at zero. We use only ultrametricity, this support statement, and the ordinary cascade prediction for each new entry against the old array.
+ \item For every fixed positive tolerance the probabilities of a magnitude above $q_*$ by at least that tolerance, a violation of magnitude ultrametricity by at least that tolerance, and a negative sign product with all three magnitudes at least that tolerance, are bounded by a negative power of $d$. These are the estimates of \cite{upper,um,sign}. For the second use the positive-part version in \cite{um} with clipping below half the tolerance.
+ \item Theorem 1.1 of \cite{pins} approximates any odd sign function of the local overlaps of a fresh sample with a fixed number of references, continuous almost surely under the limiting signed array, by a spin at one of the candidate sites. For any fixed $\theta>0$ there are $\lfloor d^{1-\theta}\rfloor$ such choices, with the maximum error probability under $G_w$ tending to zero in expectation over disorder and references.
+\end{enumerate}
+
+\section{Excluding other limiting laws}
+At every fixed disorder the laws $\mathcal L_w(z,z')$ are exchangeable and dissociated by independent sampling. Let $B_d$ be any of the exceptional events in input two at a fixed tolerance for a given triple or pair. For $r$ labels involved and every eligible pair of pins,
+\begin{equation*}
+ G_{zz'}^{\otimes r}(B_d)\le \rho_d^{-r} G_w^{\otimes r}(B_d).
+\end{equation*}
+
+The right side tends to zero in mean, uniformly for all choices on the left, by \eqref{e:rho}. It follows that the supremum over $\mathcal S_d(w)$ of the distance to $\mathcal K$ tends to zero in probability, taking the supremum to be zero on the empty set. Indeed if this failed, there would be a sequence along which a law at a fixed positive distance was available with probability bounded below. By Markov's inequality and a diagonal selection we could take realizations with such laws for which the displayed bounds tend to zero at every positive rational tolerance. A weak limit is still exchangeable and dissociated. Using strict inequalities for the exceptional events and the open-set inequality under weak convergence gives all the remaining requirements of $\mathcal K$, a contradiction.
+
+This reasoning works for any choice of conditioning events with probability bounded below by $\rho_d$, applied independently to each replica at fixed disorder. In particular it gives the same upper inclusion for pairs selected among all sites, when the lower probability requirement is kept.
+
+\section{Approximating the target class by finite trees}
+
+A finite model has $n$ leaves with signs $s_i\in\{-1,1\}$ and nonnegative symmetric entries $h_{ij}\le q_*$, with $h_{ii}=q_*$ and the ultrametric inequality. Its sampled law on off-diagonal entries is
+\begin{equation}\label{e:template}
+ s_{I_a}s_{I_b}h_{I_a I_b},\qquad I_1,I_2,\ldots
+ \text{ independent uniform on }\{1,\ldots,n\}.
+\end{equation}
+This includes repeated leaves in the sampling.
+\begin{lemma}\label{l:dense}
+Laws \eqref{e:template} are dense in $\mathcal K$.
+\end{lemma}
+\begin{proof}
+Draw an array of law in $\mathcal K$ and retain the first $n$ labels as leaves, using its off-diagonal magnitudes and the sign factorization. For fixed $r$ and a bounded continuous test on $r$ labels, the empirical mean over ordered distinct $r$-tuples of leaves has expectation equal to the target expectation, by exchangeability.
+
+Its variance is $O_r(1/n)$ times the squared supremum norm, since tuples with no shared indices have independent tests by dissociation. Sampling with replacement changes the mean by at most $O_r(1/n)$ times the supremum norm. Thus one can approximate any finite list of tests simultaneously by a deterministic realization of the leaves. Approximate the bounded Lipschitz classes for a finite number of label counts by finite uniform nets, available by compactness. The tail of $D$ is uniformly small for a sufficiently large number of counts. This proves the lemma.
+\end{proof}
+
+\section{Small classes of comparable mass}
+We give a sampling proof of the needed property of the limiting cascade. For thresholds
+\begin{equation*}
+ 0<t_1<\cdots<t_k<q_*,\qquad
+ \alpha_j=\mu([0,t_j)),\qquad \alpha_0=0
+\end{equation*}
+at continuity points, one has $0<\alpha_1<\cdots<\alpha_k<1$ by the support assumption. At level $j\ge1$ group labels by $Q_{ab}\ge t_j$, and at level zero put all labels in a single group. By ultrametricity these partitions are nested. Frequencies below mean limiting proportions among the first $m'$ labels as $m'\to\infty$.
+
+\begin{lemma}\label{l:mass}
+Almost surely each class at a level less than $k$ has positive frequency and infinitely many children of positive frequency. Moreover, for any fixed $0<\delta<1$ and any parent at level $k-1$, the number of its children with frequencies in the following interval tends to infinity as the integer $m'$ tends to infinity,
+\begin{equation}\label{e:mass}
+ [u_{m'},(1+\delta)u_{m'}],\qquad u_{m'}=2^{-m'/\alpha_k}.
+\end{equation}
+The frequencies are absolute, measured among all labels. Thus a finite number of parents can use the same choice of scale.
+\end{lemma}
+
+\begin{proof}
+Given the old $N$ labels, the new one joins a specified old class $C$ at level $j$ with probability $(|C|-\alpha_j)/N$ by the prediction for an entry to any member of the class. The formula also works at level zero. These joining events are nested or disjoint and determine the law of the extension. Thus the random hierarchy can be generated from independent random choices at its vertices. More explicitly, at a parent of level $j-1$, write $\alpha=\alpha_j$, $\beta_0=\alpha_{j-1}$, and let $n$ be the number of preceding labels in this parent. Conditional on entering the parent, the next label joins an existing child of size $l$ with probability
+\begin{equation}\label{e:crp}
+ \frac{l-\alpha}{n-\beta_0}
+\end{equation}
+when $n\ge1$. With $b$ existing children it starts a new child with probability $(b\alpha-\beta_0)/(n-\beta_0)$. The first arrival always starts a new child. Use an independent sequence of uniforms at each vertex to implement these decisions. When a new child starts, create its first descendants all the way down. This construction has the specified conditional law at every step. The random choices within each parent can be considered in their order of local arrivals.
+
+We record a direct description of the child frequencies in order of creation. For the first child versus all others, the two weights just after the first arrival are $1-\alpha,\alpha-\beta_0$, and each subsequent choice adds one to the selected weight. This sequence of choices after the initial arrival can be produced by first choosing $V_1$ with the beta law of those two parameters, then making independent Bernoulli choices of probability $V_1$. Indeed for any prescribed pattern with $p$ first-child choices and $q$ others the integral of $v^p(1-v)^q$ against this beta density equals the product of the successive weight ratios.
+
+Conditional on a choice among the others, their process follows \eqref{e:crp} with $\beta_0$ replaced by $\beta_0-\alpha$, independently of the binary choices. This is seen by dividing by the probability of choosing another child and using its local arrival count. The calculation works also for negative values of this parameter. Iteration and the law of large numbers yield relative child frequencies
+\begin{equation}\label{e:stick}
+ V_i\prod_{j<i}(1-V_j),\qquad
+ V_i\text{ independent},\quad V_i\sim{\rm Beta}(1-\alpha,i\alpha-\beta_0).
+\end{equation}
+Every finite stage receives infinitely many residual arrivals since these beta variables lie strictly between zero and one. All these conclusions hold simultaneously over the countably many vertices of the construction, inductively using positive frequencies from the root down.
+
+Set $p=(1-\alpha)/\alpha$. The beta moments give
+\begin{equation*}
+ \E V_j=p/j+O(j^{-2}),\qquad \E V_j^2=O(j^{-2}).
+\end{equation*}
+Independence and square summability give almost sure convergence of the centered series, and $\sum_j V_j^2<\infty$ almost surely. Expanding $\log(1-V_j)$ for all sufficiently large $j$ therefore gives
+\begin{equation}\label{e:prod}
+ i^p\prod_{j<i}(1-V_j)\longrightarrow C\in(0,\infty)
+\end{equation}
+almost surely, using convergence of the harmonic sum minus the logarithm.
+
+For every positive open interval with rational endpoints the probability that $iV_i$ belongs to it is eventually bounded below. Indeed represent $V_i$ by the ratio of a Gamma variable of shape $1-\alpha$ to its sum with an independent Gamma variable of shape $i\alpha-\beta_0$, both of rate one. The latter divided by $i$ converges in probability to $\alpha$ by its variance. The ratio times $i$ converges in law to the first Gamma variable divided by $\alpha$, which has positive density on $(0,\infty)$. Fix a rational $\lambda>0$. In each block of indices
+\begin{equation*}
+ 2^{m'}\le i\le(1+\lambda)2^{m'}
+\end{equation*}
+the count for this interval tends to infinity almost surely, by independence, Chebyshev's inequality and summability of $O(2^{-m'})$. Take the simultaneous probability-one event for all such intervals and $\lambda$.
+
+At a last-level parent of absolute frequency $D_0>0$, the absolute frequency of child $i$ is by \eqref{e:stick}--\eqref{e:prod}
+\begin{equation*}
+ D_0(C+o(1))(iV_i)i^{-1/\alpha_k}.
+\end{equation*}
+Choose a small rational $\lambda>0$ and a positive rational-endpoint interval $J$ so that
+\begin{equation*}
+ 1<D_0 C\,v\, a^{-1/\alpha_k}<1+\delta
+ \qquad (v\in\overline J,\ 1\le a\le1+\lambda).
+\end{equation*}
+This is possible by continuity, first choosing $v$ for $a=1$ strictly inside the bounds. The simultaneous count assertion allows these choices after observing $D_0,C$. Use $a=i/2^{m'}$ and $v=i V_i$. All the counted children satisfy \eqref{e:mass} for large $m'$, proving the lemma.
+\end{proof}
+
+
+\section{Embedding a finite tree}
+
+Fix a model \eqref{e:template}, and write $H_{ij}=s_i s_j h_{ij}$, including $H_{ii}=q_*$. Choose a small $\epsilon>0$, used to control errors, and a separate tolerance $0<\gamma<1/4$ for failure probabilities. Choose $k\ge2$ thresholds as in Lemma~\ref{l:mass} so that all gaps including the two end gaps are less than $\epsilon/4$. We may avoid the finitely many target heights.
+
+In the limiting hierarchy, embed the template up to level $k-1$ by mapping its classes defined by $h_{ij}\ge t_l$ into distinct classes at each level $l$, respecting all parent relations. This is possible recursively by the infinite branching from Lemma~\ref{l:mass}. At the last level choose a distinct child $C_i$ for each individual template leaf $i$ under its designated parent, even for leaves tied at $q_*$. We can require
+\begin{equation}\label{e:balance}
+ u\le\operatorname{freq}(C_i)\le(1+\epsilon)u
+ \qquad(1\le i\le n)
+\end{equation}
+at some common deterministic $u>0$ with probability at least $1-\gamma$. Indeed choose the earlier embedding by a fixed rule such as the first children in creation order. Almost surely every sufficiently large $m'$ in the lemma works simultaneously at the finitely many parents. Thus a deterministic sufficiently large $m'$ works with the indicated probability, and gives $u=u_{m'}$. We use $\epsilon<1/20$ and can also take $nu<1/2$.
+
+Each of these classes contains infinitely many representatives with sign $\xi_a=s_i$, of absolute frequency $\operatorname{freq}(C_i)/2$. This holds simultaneously for all classes by the independence of the signs and the law of large numbers. Therefore, for some fixed large $M$, with probability at least $1-2\gamma$ there are distinct representatives $a_1,\ldots,a_n$ among the first $M$ labels, one such representative for each class satisfying \eqref{e:balance}.
+
+Here and below we may search over all ordered tuples of $n$ distinct labels from the first $M$. For a tuple $\mathbf a$ and vector $v$ of overlaps of a new label with these representatives, use the event
+\begin{equation}\label{e:A}
+ A=\{v:\ \max_i v_i>t_k,\ \min_i v_i>-t_k\}.
+\end{equation}
+It has boundary of zero mass in the limiting law for every tuple and is disjoint from its negative. On $A$ assign the smallest index $i$ with $v_i>t_k$ as the cell of the label. We use the same definitions even when the chosen tuple fails to represent a tree.
+
+For a successful tuple in the limiting law, $A$ is precisely membership in one of the $C_i$ with matching sign, almost surely on the countable list of subsequent labels. Indeed the class at level $k$ determines the unique possible absolute hit, and there are no ties at $t_k$. Cell frequencies are therefore in $[u/2,(1+\epsilon)u/2]$. For any two distinct subsequent labels $a,b$ assigned to cells $i,j$ we have
+\begin{equation}\label{e:value}
+ |T_{ab}-H_{ij}|<\epsilon .
+\end{equation}
+For different parents this follows by matching the last common threshold and first separate threshold, with zero as lower endpoint if necessary. Within a parent both magnitudes are between $t_{k-1}$ and $q_*$, including when $i=j$, and the prescribed signs give the assertion.
+
+\section{Transfer to typical disorder}
+
+In the finite system sample the first $M$ references and write $A_i(\mathbf a)$ for the subset of fresh configurations assigned to cell $i$ by \eqref{e:A} with $v_i=R_x^{a_i,\tau}$. Put $E(\mathbf a)=\bigcup_i A_i(\mathbf a)$ and, for independent fresh configurations $\tau,\tau'$ given the disorder and references, define
+\begin{align*}
+ w_i(\mathbf a)&=G_w(A_i(\mathbf a)),\\
+ B(\mathbf a)&=\sum_{i,j}
+ G_w^{\otimes2}\left\{\tau\in A_i(\mathbf a),\
+    \tau'\in A_j(\mathbf a),\
+ |R_x^{\tau,\tau'}-H_{ij}|>e\right\},
+\end{align*}
+where $e\in(\epsilon,2\epsilon)$ is chosen to avoid atoms of $|T_{12}-H_{ij}|$ for all $i,j$. Such a choice exists since a probability has at most countably many atoms. Put $p_0=nu/2$.
+
+\begin{lemma}\label{l:transfer}
+For large $d$ the following event has probability at least $1-5\gamma$ in the joint law of disorder and references. Some tuple $\mathbf a$ satisfies
+\begin{equation}\label{e:weights}
+ |w_i(\mathbf a)-u/2|\le 2\epsilon u\quad(1\le i\le n),
+ \qquad B(\mathbf a)\le\epsilon p_0^2 .
+\end{equation}
+\end{lemma}
+\begin{proof}
+Use $2L$ further labels, taking their empirical proportions for the $n$ cell probabilities and using $L$ disjoint pairs for the empirical exceptional probability defining $B$. In the limiting law, with probability at least $1-3\gamma$ for $L$ sufficiently large, a tuple exists with all empirical cell proportions within $\epsilon u$ of $u/2$ and with no exceptional pair. This follows from the almost sure frequencies and \eqref{e:value} on the previous event of probability at least $1-2\gamma$. Only finitely many tuples are under consideration. Removing the first $M$ labels does not affect any frequencies.
+
+For fixed $L$ the event just described uses a finite list of comparisons with thresholds outside the atoms of the corresponding limiting entries, including all the tests at $e$. Indicator patterns of these comparisons converge in distribution by the first input. Thus the event has probability at least $1-4\gamma$ in the finite model for large $d$. Separately, conditional on disorder and the first $M$ samples in the finite model, the empirical proportions and empirical pair estimate have variances at most $1/L$ around their true conditional probabilities, for each tuple.
+
+Choose $L$ in advance large enough also for a union bound over all tuples and cells to make the probability of any estimation error above $\epsilon u$ for a cell or $\epsilon p_0^2$ for a pair estimate at most $\gamma$. All parameters on which this requirement depends were fixed before $L$. On both good events \eqref{e:weights} follows. The conclusion involves only the disorder and original $M$ samples, so the further labels can be discarded.
+\end{proof}
+
+For a successful tuple, the mass $p=G_w(E(\mathbf a))$ lies between $(1-4\epsilon)p_0$ and $(1+4\epsilon)p_0$. Conditional on $E(\mathbf a)$ the law of the cell index has total variation distance at most $C\epsilon$ from the uniform law on $n$ leaves, by \eqref{e:weights}. Also two independent samples conditioned on $E(\mathbf a)$ violate the bound with tolerance $e$ on their assigned cells with probability at most $\epsilon p_0^2/p^2\le 2\epsilon$.
+
+\section{Replacing the event by two pins}
+
+Fix $0<\eta<1$. For every tuple from the first $M$ references we apply input three to two functions of $v$.
+Let $s(v)$ be the sign of the first nonzero coordinate, with value one at zero. Define
+\begin{equation*}
+ b_1(v)=
+ \begin{cases}
+ +1&v\in A,\\
+ -1&v\in -A,\\
+ s(v)&\text{otherwise},
+ \end{cases}
+ \qquad
+ b_2(v)=
+ \begin{cases}
+ b_1(v)&v\in A\cup(-A),\\
+ -b_1(v)&\text{otherwise}.
+ \end{cases}
+\end{equation*}
+They are odd away from zero and almost surely continuous under the limiting law, since the first magnitude is nonzero almost surely and $t_k$ is a continuity point. The pair equals $(+1,+1)$ exactly on $A$.
+
+With probability tending to one over the disorder and references, for every one of the finitely many tuples there are two sets of sites of sizes at least $\lfloor d^{1-\eta/4}\rfloor$ which predict the respective functions with conditional error at most $\epsilon p_0$ per site. This is input three and Markov's inequality, with a union bound over the fixed number of functions and tuples. In particular it works for a tuple selected in Lemma~\ref{l:transfer}. For every pair of distinct sites $z,z'$ obtained by taking one site from each predicting set,
+\begin{equation}\label{e:replace}
+ G_w(P_{zz'}\triangle E(\mathbf a))\le 2\epsilon p_0,\qquad
+ G_w(P_{zz'})\ge(1-6\epsilon)p_0.
+\end{equation}
+This provides at least $\lfloor d^{2-\eta}\rfloor$ unordered pairs for large $d$, after dividing the number of ordered choices by two and excluding the diagonal. The estimate is simultaneous without summing any error over these choices.
+
+For any one of these pairs the conditional law of a single sample given $E(\mathbf a)$ differs from $G_{zz'}$ by at most $C\epsilon$ in total variation. Indeed the common mass of the two densities is the mass of the intersection divided by the larger of the event probabilities, so \eqref{e:replace} proves this bound. The distance for $r$ independent samples is at most $Cr\epsilon$. For samples conditional on $E(\mathbf a)$, couple their cell indices independently with uniform indices, failing with probability at most $Cr\epsilon$. A union bound over their pairs costs at most $r^2\epsilon$ for any discrepancy larger than $e$ in the actual overlaps relative to the corresponding template entries. Consequently for the template law $\mathcal L_*$,
+\begin{equation*}
+ d_r(\mathcal L_w(z,z'),\mathcal L_*)\le C r^2\epsilon,\qquad
+ D(\mathcal L_w(z,z'),\mathcal L_*)\le C'\epsilon,
+\end{equation*}
+where the last constant is numerical by summability.
+
+The probability bounds giving these pairs used both the disorder and finitely many reference samples. The conclusion that sufficiently many pairs satisfying the displayed law comparison and the lower mass bound exist is a property of the disorder alone. Therefore this conclusion holds with disorder probability at least $1-6\gamma$ for sufficiently large $d$. In particular the pairs may be sought directly using the disorder, for example by ordering all eligible pairs by the distance of their conditional laws to the target. No reference samples remain in those laws. Since $p_0$ is fixed for given template and tolerances, $\rho_d\to0$ ensures eligibility for large $d$.
+
+\begin{proof}[Completion of Theorem~\ref{t:class}]
+For a fixed target accuracy $\delta$, use compactness and Lemma~\ref{l:dense} to choose a finite $\delta/3$-net of template laws for $\mathcal K$. Apply the result just proved to each, taking $C'\epsilon<\delta/3$ and using an arbitrarily small $\gamma$ divided by the net size. A union bound then gives the asserted simultaneous lower approximation with the stated number of pairs, since the failure probability can have arbitrarily small upper limit. Combining with the upper inclusion proves the Hausdorff convergence.
+\end{proof}
+
+\paragraph{Interpretation.}
+The condition on $\rho_d$ permits pin events of small probability. It excludes events of polynomially small probability in the upper inclusion. The lower approximation gives a fixed positive lower probability bound when the target tolerance and allowed failure probability are fixed, but it need not keep that bound fixed as tolerances vanish. The ordinary, unconditioned local law is the signed SK cascade after averaging disorder. The larger class above describes conditional laws selected using the disorder. All these results concern a local overlap at a specified center.
+
+
+\section{Propagation through a local region}
+Assume also \cite[Theorem 1.1]{spatial}. For any deterministic sets of at most $d^{o(1)}$ centers $v$ at distance $d^{o(1)}$ from $x$, under \eqref{e:rho} we have
+\begin{equation}\label{e:prop}
+ \E\sup_{z,z'\text{ eligible}}
+ \av{\max_v|R_x^{12}-R_v^{12}|}_{zz'}\longrightarrow0
+\end{equation}
+taking the supremum to be zero on an empty set. Indeed for any fixed $a>0$ and all these positions, the ordinary annealed probability of a discrepancy larger than $a$ is bounded by $d^{-c(a)}$ for some $c(a)>0$, by using the spatial result at level $a/2$. The probability under a pinned pair is bounded by its ordinary quenched counterpart divided by $\rho_d^2$. Thus the left side is at most $a+2\rho_d^{-2} d^{o(1)}d^{-c(a)}$ by a union bound. Let $a$ decrease to zero.
+
+This conclusion also holds with the maximum replaced by any deterministic weighted average of absolute differences over centers in the indicated distance range, without a restriction on the number of centers. One simply averages the individual bounds. In particular every target law in Theorem~\ref{t:class} can be approached with the same two pins at all positions of such a finite list, or for any convex average of the local overlaps there. This does not give a corresponding statement for the full volume of a hypercube.
+
+
+\begin{thebibliography}{9}\small
+\bibitem{local} EA project. \texttt{EA\_zero\_RPC.tex}.
+\bibitem{upper} EA project. \texttt{EA\_zero\_unclipped.tex}.
+\bibitem{um} EA project. \texttt{EA\_zero\_power\_UM.tex}.
+\bibitem{sign} EA project. \texttt{EA\_zero\_power\_cascade.tex}.
+\bibitem{pins} EA project. \texttt{EA\_zero\_two\_pins.tex}.
+\bibitem{spatial} EA project. \texttt{EA\_zero\_power\_windows.tex}.
+\end{thebibliography}
+\end{document}

@@ -1,0 +1,278 @@
+\documentclass[11pt]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,booktabs,microtype}
+\usepackage[a4paper,margin=1.08in]{geometry}
+\usepackage[colorlinks=true,allcolors=blue]{hyperref}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{proposition}[theorem]{Proposition}
+\newcommand{\E}{\mathbb E}
+\newcommand{\PP}{\mathbb P}
+\newcommand{\R}{\mathbb R}
+\newcommand{\Var}{\operatorname{Var}}
+\newcommand{\tr}{\operatorname{tr}}
+\newcommand{\op}{\mathrm{op}}
+\newcommand{\HS}{\mathrm{HS}}
+\newcommand{\one}{\mathbf 1}
+\newcommand{\av}[1]{\langle #1\rangle}
+\newcommand{\dd}{\,\mathrm d}
+\numberwithin{equation}{section}
+\setlength{\emergencystretch}{1em}
+\newcommand{\cA}{\mathcal A}
+\newcommand{\ind}{\mathbf 1}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\sgn}{\operatorname{sgn}}
+\title{A strict Gaussian noise bound on three consecutive cuts\\in the planar Edwards--Anderson model}
+\author{EA project research draft}
+\date{17 December 2026}
+\begin{document}
+\maketitle
+
+\begin{abstract}
+For the relative spin of a ground state in a free Gaussian square, consider the degree of its squared Hermite spectrum on a diagonal cut separating the two sites. The probability of degree one is at most $2/\pi$ by the balanced sign bound. We show that approaching this upper bound forces the sum of the degrees on the two neighboring cuts to diverge in probability. Consequently every three consecutive cuts incur an absolute deficit. We convert this into a uniform strict improvement of the arcsine noise bound, including the small-noise coefficient. The proof uses a one-bond threshold, a plaquette, conditioning on the exterior of the cut, and a Gaussian martingale.
+\end{abstract}
+
+\section{Statement}
+
+In a free square $\{1,\ldots,L\}^2$ with independent standard Gaussian nearest-neighbor bonds $J_e$ let $\sigma$ maximize $\sum_{e=uv}J_e\sigma_u\sigma_v$. For distinct sites $x,y$, set $d=|x-y|_1$ and $f=\sigma_x\sigma_y$. The maximizing bond products and $f$ are almost surely unique, since distinct bond words have distinct Gaussian scores almost surely. With $H_\alpha$ the orthonormal product Hermite basis, write
+\[
+ \nu(\alpha)=(\E fH_\alpha)^2,\qquad D=\sum_e\alpha_e .
+\]
+Thus $\nu$ is a probability law. Reflect the axes if needed so both coordinates of $y-x$ are nonnegative. The height of a vertex is the sum of its coordinates. For any integer $j$ let $C_j$ be the edges from height $j$ to $j+1$, and put $N_j=\sum_{e\in C_j}\alpha_e$. There are $d$ consecutive separating cuts, from the height of $x$ to one below the height of $y$. On any such cut, reversing all its bonds reverses $f$, by flipping the spins at heights at most $j$. Hence $N_j$ is odd almost surely.
+
+\begin{theorem}\label{t:main}
+For each separating cut let $\Delta_j=2/\pi-\nu(N_j=1)$. Then $\Delta_j\ge0$. For every integer $K\ge0$ there is a function $\omega_K$ with $\omega_K(u)\to0$ as $u\downarrow0$ and $\omega_K(0)=0$ such that uniformly in the square and the sites
+\begin{equation}\label{e:adj}
+ \nu(N_{j-1}+N_{j+1}\le K)\le \omega_K(\Delta_j).
+\end{equation}
+In particular some absolute $\delta>0$ satisfies
+\[
+ \max\{\Delta_{j-1},\Delta_j,\Delta_{j+1}\}\ge\delta
+\]
+whenever all three cuts separate the sites.
+\end{theorem}
+
+Let $\cA(s)=(2/\pi)\arcsin(e^{-s})$.
+
+\begin{theorem}\label{t:response}
+There is an absolute $\eta>0$ such that whenever $d\ge3$, for every $s>0$,
+\begin{equation}\label{e:response}
+ \E_\nu e^{-sD/d}\le \cA_*(s):=\cA(s)-\eta e^{-s}\sqrt{1-e^{-s}} .
+\end{equation}
+Equivalently the left side is the mean product of the two relative spins at Gaussian bond correlation $e^{-s/d}$. In particular
+\[
+ \liminf_{s\downarrow0}\ \inf_{d\ge3,\ L,x,y}
+ \frac{1-\E_\nu e^{-sD/d}}{\sqrt s}
+ \ \ge\ \frac{2\sqrt 2}{\pi}+\eta.
+\]
+\end{theorem}
+
+The elementary cut argument gives $\cA$ in place of $\cA_*$ by conditioning on the other bonds and applying the balanced Gaussian sign bound. The improvement in \cite{terminal,star} uses a lower cutoff on total degree and a change of time. Section~\ref{sec:consequences} combines the two improvements. We do not obtain divergence of $D/d$ in probability.
+
+\section{A halfspace direction on one cut}
+
+Fix a separating cut $C=C_j$. Write $X=J_C$ and $Y=J_{C^c}$. For fixed $Y$ the function $f$ is an odd sign in $X$. Put
+\[
+ a(Y)=\E_X[Xf],\qquad c_0=\sqrt{2/\pi},\qquad
+ \Delta(Y)=c_0^2-\|a(Y)\|_2^2 .
+\]
+Let $v$ be the unit vector in the direction of $a$, using any fixed unit vector if $a=0$, and $H(X)=\sgn(v\cdot X)$. Then
+\[
+ \|a\|_2\le\E_X|v\cdot X|=c_0,\qquad
+ 2\E_X[|v\cdot X|\ind_{\{f\ne H\}}]=c_0-\|a\|_2 .
+\]
+In particular $\Delta(Y)\ge0$ and
+\begin{equation}\label{e:robust}
+ \E_X|f-H|^2\le C_0\sqrt{\Delta(Y)}
+\end{equation}
+by splitting according to $|v\cdot X|\le\sqrt{\Delta(Y)}$ and using the normal density bound, with the zero case immediate. By Parseval in the exterior variables, $\E\Delta(Y)=\Delta_j$.
+
+We specify a random subset $B(Y)\subset C$ to which a nearly extremal direction must be confined. For each $e\in C$, choose one incident plaquette. Let $R_e$ be all bonds outside $C$ incident to either endpoint of $e$, together with the edges of that plaquette outside $C$. In particular
+\[
+ |R_e|\le7,\qquad R_e\subset C_{j-1}\cup C_{j+1}.
+\]
+The last inclusion uses the diagonal cuts. For each end of $e$ write $T_e^\pm$ for the sum of the absolute couplings of incident bonds outside $C$ at that end. There is at most one other incident bond of $C$ per end.
+
+For fixed couplings other than $J_e$, let $b_e$ be the threshold at which the two best words with opposite prescribed products on $e$ tie. Indeed the two scores are $J_e+m_+$ and $-J_e+m_-$, so $b_e=(m_--m_+)/2$. Almost surely in those other inputs $f$ is either constant in $J_e$ or one of the signs $\pm\sgn(J_e-b_e)$. Also
+\begin{equation}\label{e:clip}
+ |b_e|\le \text{sum of the absolute couplings of the other incident bonds at either end}.
+\end{equation}
+Flipping the spin at that end relates the two constrained optima and proves the bound.
+
+For $H_0\ge3$ and $0<\lambda<1/4$ let $B(Y)$ consist of the edges $e$ for which at least one of the following holds,
+\begin{align}
+ &\max(T_e^+,T_e^-)>H_0-1,\label{e:large}\\
+ &\PP_{X_{C\setminus\{e\}}}(|b_e|\le\lambda\mid Y)\ge 1/2.\label{e:small}
+\end{align}
+Here the second probability integrates the other cut coordinates with $Y$ fixed.
+
+\begin{lemma}\label{l:rare}
+For absolute constants $C_1,c_1>0$ and every $e\in C$,
+\[
+ \PP(e\in B(Y)\mid Y_{C^c\setminus R_e})
+ \le C_1(e^{-c_1 H_0^2}+\lambda).
+\]
+\end{lemma}
+\begin{proof}
+The first event has the indicated Gaussian bound. For the second, the constrained maximizing words have different products on some other edge $l$ of the plaquette, since the product around the plaquette is one in either word. With all other inputs fixed except $J_e,J_l$, each $m_\pm$ is the maximum of two affine functions of $J_l$ of slopes $\pm1$. On intervals where the prescribed optima differ at $l$, the threshold $b_e$ has slope $1$ or $-1$. There are at most three intervals. The conditional probability of $|b_e|\le\lambda$ and such a difference at $l$ is therefore at most $6\lambda/\sqrt{2\pi}$. Each of the three candidate edges is integrated either in $R_e$ or in the other cut coordinates. A union bound followed by Markov's inequality for the conditional probability in \eqref{e:small} proves the assertion.
+\end{proof}
+
+\begin{lemma}\label{l:confinement}
+For fixed $H_0,\lambda$,
+\[
+ \E\big|f-\E[f\mid Y,X_{B(Y)}]\big|^2\longrightarrow0
+ \qquad\text{whenever }\Delta_j\longrightarrow0,
+\]
+uniformly in dimensions and positions.
+\end{lemma}
+\begin{proof}
+We work at fixed $Y$ and prove that $\sum_{e\notin B}v_e^2$ tends uniformly to zero as $\Delta(Y)\to0$. First, if $|v_e|$ is sufficiently close to one depending only on $\lambda$, then $H$ is within arbitrarily small probability of $\sgn(v_e X_e)$, by the Gaussian angular formula. For a constant sign or a sign with threshold $|b_e|>\lambda$, the probability of disagreement with $\sgn(v_e X_e)$ over the single coordinate $X_e$ is at least $\Phi(\lambda)-1/2$, with $\Phi$ the standard normal distribution function. Thus by \eqref{e:robust}, for a fixed $\kappa=\kappa(\lambda)>0$ and all sufficiently small $\Delta(Y)$,
+\[
+ |v_e|>1-\kappa\quad\Longrightarrow\quad e\in B .
+\]
+One can for instance choose the angular error and then the error in \eqref{e:robust} each smaller than a quarter of $\Phi(\lambda)-1/2$.
+
+For any $e\notin B$ choose one endpoint so that the other incident cut coordinate $l$ there satisfies $v_l^2\le(1-v_e^2)/2$. A missing coordinate counts as zero. This choice is possible since the two alternative coordinates are distinct when both exist. On $|X_l|\le1$ the function $f$ is constant in $X_e$ on each of the rays beyond $\pm H_0$ by \eqref{e:clip}. Set
+\[
+ V_e(X)=\ind_{\{|X_l|\le1\}}\ind_{\{H_0<|X_e|<H_0+1\}}
+             (X_e-\sgn(X_e)m_0),
+ \qquad m_0=\E[G\mid H_0<G<H_0+1]
+\]
+for a standard normal $G$, omitting the first indicator if the coordinate is missing. Then $\E_X f V_e=0$. The $V_e$ are pairwise orthogonal by individual coordinate parities and have norm at most one.
+
+On fixing $X_l$ with $|X_l|\le1$, the conditional mean of $H$ at $X_e=z$ is
+\[
+ 2\Phi\left(\frac{v_e z+v_l X_l}{\sqrt{1-v_e^2-v_l^2}}\right)-1 .
+\]
+The residual variance is bounded below by $(1-(1-\kappa)^2)/2$. The derivative in $z$ has sign $\sgn(v_e)$ when $v_e\ne0$, and its magnitude on either of the two intervals in $V_e$ is at least $c(H_0,\kappa)|v_e|$. The covariance with $z$ on each interval thus has magnitude at least this constant times the conditional variance of $z$ there. This follows by the formula using half the product of differences of two independent samples. Both intervals contribute with the same sign, so
+\[
+ |\E_X H V_e|\ge c'(H_0,\kappa)|v_e|.
+\]
+Bessel's inequality and \eqref{e:robust} give $\sum_{e\notin B}v_e^2\le C(H_0,\lambda)\sqrt{\Delta(Y)}$ for sufficiently small $\Delta(Y)$.
+
+Truncating the halfspace normal to $B$ now changes its sign on a set of probability tending to zero by the Gaussian angular formula, uniformly as $\Delta(Y)\to0$. An arbitrary constant may be used when the truncation is zero. By optimality of conditional expectation and \eqref{e:robust} the conditional squared error tends to zero uniformly as well. It is always at most one, so averaging over $Y$ and using $\E\Delta(Y)=\Delta_j$ proves the lemma.
+\end{proof}
+
+\section{An obstruction on three cuts}
+
+\begin{proof}[Proof of Theorem~\ref{t:main}]
+Expand $f$ in the cut coordinates only, with coefficients
+\[
+ h_\alpha(Y)=\E_X f H_\alpha(X),\qquad
+ \sum_{\alpha\ne0}\|h_\alpha\|_2^2=1 .
+\]
+The zero coefficient vanishes by oddness. For each nonzero cut index choose deterministically an occupied edge $e=e(\alpha)$. Conditional Parseval and Lemma~\ref{l:confinement} imply for fixed $H_0,\lambda$
+\begin{equation}\label{e:locate}
+ \sum_{\alpha\ne0}\|\ind_{\{e(\alpha)\notin B\}}h_\alpha\|_2^2
+ \le \E|f-\E[f\mid Y,X_{B(Y)}]|^2\longrightarrow0
+\end{equation}
+as $\Delta_j\to0$. This uses the fact that the conditional projection at fixed $Y$ removes every coefficient with an occupied edge outside $B(Y)$.
+
+Let $P_{e,K}$ project to degree at most $K$ on $R_e$ only. For $p_0=C_1(e^{-c_1H_0^2}+\lambda)$,
+\[
+ \|P_{e,K}(\ind_{\{e\in B\}}h)\|_2^2
+ \le C_K \sqrt{p_0}\,\|h\|_2^2 .
+\]
+Indeed by duality test $\ind_{\{e\in B\}}h$ against a unit vector $q$ in the projected space. Given $Y_{C^c\setminus R_e}$ the test is a polynomial of degree at most $K$ in at most seven independent standard normal variables, so its fourth moment is at most $C_K^2$ times its second moment squared by equivalence of norms in a fixed finite-dimensional space. Conditional Cauchy--Schwarz and Lemma~\ref{l:rare} give $\E[\ind_{\{e\in B\}}q^2]\le C_K\sqrt{p_0}$. A second Cauchy--Schwarz gives the claim.
+
+The projection to total degree at most $K$ on both neighboring cuts is dominated by $P_{e,K}$ for every $e$. Therefore
+\[
+ \nu(N_{j-1}+N_{j+1}\le K)\le
+ 2\sum_{\alpha\ne0}\|\ind_{\{e(\alpha)\notin B\}}h_\alpha\|_2^2+
+ 2 C_K\sqrt{p_0}.
+\]
+First let $\Delta_j\to0$ and then take $H_0\to\infty$ and $\lambda\downarrow0$. This proves \eqref{e:adj}, for instance taking the supremum over instances of deficit at most the argument. The proof also applies at deficit zero by constant sequences.
+
+If all three separating cuts had deficits tending to zero along some sequence, their two outer cuts would both have degree one with probability at least $4/\pi-1-o(1)>0$ by the union bound. This contradicts \eqref{e:adj} for $K=2$.
+\end{proof}
+
+\section{A Gaussian martingale}
+
+We give the needed stability estimate explicitly to keep the dependence uniform as the correlation tends to either endpoint. Write $\phi$ for the standard normal density.
+
+\begin{lemma}\label{l:borell}
+For any balanced sign $g$ on a finite-dimensional standard Gaussian space and jointly Gaussian standard $X,X'$ with cross covariance $\rho I$ for $0<\rho<1$, an absolute $c>0$ satisfies
+\[
+ \E g(X)g(X')\le \frac2\pi\arcsin\rho-
+ c\rho\sqrt{1-\rho}\left(\frac2\pi-\|\E X g(X)\|_2^2\right)^2 .
+\]
+\end{lemma}
+\begin{proof}
+Put $h=(1+g)/2$. For standard Brownian motion $W$ in the given dimension let $M_t=\E[h(W_1)\mid W_t]$ and let $\xi_t$ be the spatial gradient of the corresponding heat convolution at $W_t$. Then $\dd M_t=\xi_t\cdot\dd W_t$ and
+\[
+ |\xi_t|\le I(M_t)/\sqrt{1-t},\qquad I(q)=\phi(\Phi^{-1}(q)).
+\]
+Indeed the gradient is $(1-t)^{-1/2}\E_Z Z h(W_t+\sqrt{1-t}\,Z)$ with $Z$ standard normal. The projection of this expectation in any direction is maximized at fixed mass by taking the upper tail in that direction.
+
+Let $r_t=(\rho-t)/(1-t)$ for $0\le t\le\rho$. Let $G(t,q)$ be the probability that two standard normals of correlation $r_t$ are both at most $z=\Phi^{-1}(q)$. Direct differentiation of the Gaussian integral gives
+\[
+ G_{qq}=2a_t\frac{\phi(a_t z)}{\phi(z)},\qquad
+ G_t=-\frac{I(q)^2}{2(1-t)}G_{qq},
+ \qquad a_t=\sqrt{\frac{1-r_t}{1+r_t}}.
+\]
+In fact $G_q=2\Phi(a_t z)$, and differentiation in the correlation gives the bivariate density at $(z,z)$ by integrating its mixed spatial derivative. In particular $G_{qq}\ge2\sqrt{(1-\rho)/(1+\rho)}$. Apply It\^o's formula to $G(t,M_t)$. Since $G(\rho,q)=q^2$, this gives
+\[
+ G(0,1/2)-\E M_\rho^2
+ =\frac12\int_0^\rho\E\left[G_{qq}(t,M_t)
+ \left(\frac{I(M_t)^2}{1-t}-|\xi_t|^2\right)\right]\dd t .
+\]
+One may stop first at $M_t\notin(\eps,1-\eps)$ and then use bounded convergence on the left and monotone convergence on the right. The heat convolution stays strictly between zero and one up to $\rho<1$.
+
+Write $\Delta=2/\pi-\|\E Xg(X)\|_2^2$. For $0\le t\le1/2$ the Hermite expansion of the heat convolution gives
+\[
+ \E(M_t-1/2)^2\le t/4,\qquad
+ \E|\xi_t|^2=\sum_{k\ge1} k t^{k-1}\|h_k\|_2^2
+ \le \tfrac14(2/\pi-\Delta)+C t ,
+\]
+where $h_k$ is the degree $k$ projection. Indeed $M_t$ at $W_t=\sqrt t X$ has Hermite multipliers $t^{k/2}$, and the gradient in $W_t$ divides the gradient in $X$ by $\sqrt t$. The zero-time expressions follow by continuity. Also $I(q)^2\ge I(1/2)^2-C(q-1/2)^2$ by symmetry and Taylor's formula near $1/2$ and boundedness elsewhere. Thus the mean of the nonnegative term in parentheses in the integral is at least $\Delta/4-C't$. Integrating up to $\min(\rho,c'\Delta)$ for a sufficiently small absolute $c'>0$ gives a lower bound $c''\rho\sqrt{1-\rho}\Delta^2$. Finally $\E M_\rho^2=\E h(X)h(X')$ by independent continuation after time $\rho$. The Gaussian angular formula gives $4G(0,1/2)-1=(2/\pi)\arcsin\rho$, proving the lemma.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{t:response}]
+At cut $j$ apply Lemma~\ref{l:borell} to the conditional sign at fixed $Y$ and average. With $\rho=e^{-s}$ this gives
+\[
+ \E_\nu e^{-s N_j}\le\cA(s)-c e^{-s}\sqrt{1-e^{-s}}\,\Delta_j^2
+\]
+by Jensen's inequality and Parseval. Partition the $d$ separating cuts into $\lfloor d/3\rfloor$ disjoint triples and at most two leftovers. By Theorem~\ref{t:main} the average squared deficit is at least $\delta^2/5$ for $d\ge3$. Since $D$ dominates the sum of the cut counts, convexity of the exponential gives \eqref{e:response}.
+\end{proof}
+
+\section{Consequences for degrees and overlaps}\label{sec:consequences}
+
+\paragraph{Degree on a local neighborhood.}
+In fact \eqref{e:adj} holds with $N_{j-1}+N_{j+1}$ replaced by the sum of degrees on $R_{e(\alpha)}$ for \emph{any} rule selecting an occupied edge from the cut index alone. The estimate with $P_{e,K}$ in the proof already gives this statement. Consequently, if $\nu(D\le Cd)\ge b>0$, then all but at most $\eps d$ of the separating cuts have $\Delta_j\ge\delta(C,b,\eps)>0$. Indeed the sum of the neighboring counts over these cuts is at most $2D$. With $K>4C/(b\eps)$, at most $\eps d$ cuts can have $\nu(D\le Cd,\ N_{j-1}+N_{j+1}>K)>b/2$. On the remaining cuts use \eqref{e:adj}.
+
+\paragraph{Uniform tail comparison.}
+For any subset of Gaussian inputs of any sign-valued function, let $U$ be the sum of degrees there under the squared Hermite law and write $L(t)=\E(1-e^{-tU})$. Then for every integer $k\ge1$,
+\begin{equation}\label{e:tail}
+ \frac12 L(1/(8k))\le \PP(U>k)\le \frac{L(1/(8k))}{1-e^{-1/8}} .
+\end{equation}
+For the lower bound take $t=1/(8k)$ and $\cos\theta=e^{-t}$. Rotate the selected inputs together toward an independent Gaussian copy, leaving the others unchanged. The probability of a sign change between angles zero and $2\theta$ is at most twice that for zero and $\theta$ by the triangle inequality and stationarity. Since $0<\cos(2\theta)=2e^{-2t}-1\le e^{-4t}$, this gives $L(4t)\le2L(t)$. On $0<U\le k$ the ratio $(1-e^{-4tU})/(1-e^{-tU})$ is at least $1+e^{-1/8}+e^{-2/8}+e^{-3/8}>3$, and everywhere on $U>0$ it is at least one. Thus the contribution to $L(t)$ from $U\le k$ is no larger than that from $U>k$. This proves the lower estimate. The upper estimate is immediate. For the relative spin with $d\ge3$ this yields
+\[
+ \nu(D>k)\ge\tfrac12\big(1-\cA_*(d/(8k))\big)
+ \ge c_2\min(1,\sqrt{d/k}).
+\]
+This compares tails at finite volume and arbitrary cutoff. It allows a positive fraction of the mass at degrees of order $d$.
+
+\paragraph{Combination with a cutoff.}
+Suppose $\nu(D<(1+q)d)\to0$ uniformly for some $0<q<2$, as for $q=0.031$ in \cite{star}. Define
+\begin{gather*}
+ w_q(s)=\frac{2e^{-qs}-q e^{-2s}}{2-q},\qquad
+ u_q(s)=s+\tfrac12\log w_q(s),\\
+ F^*_q(s)=\min\{\cA_*(s),w_q(s)^{3/2}\cA_*(u_q(s))\}.
+\end{gather*}
+Here $u_q(s)>0$ for $s>0$ since $w_q(s)>e^{-2s}$. By the discrete time change in \cite[Section 4]{terminal}, on $D\ge(1+q)d$ we have
+\[
+ e^{-sD/d}\le w_q(s)^{3/2}\frac1d\sum_{j\ \mathrm{separating}}e^{-u_q(s)N_j}.
+\]
+That inequality uses only oddness of $N_j$ and $\sum N_j\le D$, so it holds also on diagonal cuts. The preceding cut comparison gives $\E_\nu e^{-sD/d}\le F^*_q(s)+o(1)$ as $d\to\infty$, uniformly on bounded intervals of $s$. For the side-$r$ square window at correlation $1-z/r$ and fixed $z>0$, the upper limit of the mean squared site overlap is at most
+\[
+ \int_0^1\int_0^1 4(1-u)(1-v) F^*_q(z(u+v))\,\dd u\,\dd v .
+\]
+Indeed $(u,v)$ are the limits of the absolute coordinate differences of two uniform sites divided by $r$, and bounded distances have vanishing weight. This is strictly less than the same expression with $\cA$ replacing $\cA_*$ throughout. The proof does not estimate the numerical size of the strict improvement.
+
+\begin{thebibliography}{9}
+\raggedright
+\bibitem{terminal} EA project. \emph{Boundary scores and low Hermite degrees in the planar Edwards--Anderson model}. \texttt{EA\_terminal\_scores\_v1.tex}.
+\bibitem{star} EA project. \emph{Projecting the four-bond test onto Gaussian gradients}. \texttt{EA\_projected\_star.tex}.
+\end{thebibliography}
+\end{document}

@@ -1,0 +1,226 @@
+\documentclass[11pt]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,microtype}
+\usepackage[a4paper,margin=1.04in]{geometry}
+\usepackage[colorlinks=true,allcolors=blue]{hyperref}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{proposition}[theorem]{Proposition}
+\newcommand{\E}{\mathbb E}
+\newcommand{\PP}{\mathbb P}
+\newcommand{\R}{\mathbb R}
+\newcommand{\C}{\mathbb C}
+\newcommand{\one}{\mathbf 1}
+\newcommand{\av}[1]{\langle #1\rangle}
+\newcommand{\dd}{\,\mathrm d}
+\newcommand{\op}{\mathrm{op}}
+\newcommand{\HS}{\mathrm{HS}}
+\newcommand{\tr}{\operatorname{tr}}
+\newcommand{\dist}{\operatorname{dist}}
+\newcommand{\Lip}{\operatorname{Lip}}
+\newcommand{\GG}{\mathsf{GG}}
+\newcommand{\pn}[1]{\|#1\|_{2,n}}
+\newcommand{\sgn}{\operatorname{sgn}}
+\numberwithin{equation}{section}
+\setlength{\emergencystretch}{1em}
+
+\newcommand{\law}{\mathcal L}
+\title{A polylogarithmic loss in zero-field overlap tails\\
+\large One-sided polynomial localization of a repeated pair}
+\author{EA project research draft}
+\date{19 December 2026}
+\begin{document}
+\maketitle
+
+\begin{abstract}
+We improve the earlier $d^{-1+\epsilon}$ estimates for rare exceptional overlaps to a polylogarithmic loss over $1/d$ for neighboring sites, and give an explicit dependence on distance. A change of the distinguished pair requires control of a repeat on the scale of the bias. When the bias is monotone it is enough to localize from one side. A polynomial of degree $m$ then resolves distances of order $m^{-2}$. A dyadic choice of the biased interval allows the degree to depend only on the logarithm of the available relative precision.
+\end{abstract}
+
+\section{Result}
+
+Use the Gaussian Edwards--Anderson model on a product of $d$ cycles of lengths at least two with zero site fields. Each undirected nearest-neighbor edge occurs once, the degree is $m_0\in[d,2d]$, and the independent bonds in the exponent have law $N(0,\beta^2/m_0)$, with $\beta>0$ fixed. Let $S$ be simple random walk. Put $X_i^{ab}=\sigma_i^a\sigma_i^b$ for independent thermal replicas and $R^{ab}=SX^{ab}$. The SK Parisi measure at these parameters has upper support point $q_*$. Limits are as $d\to\infty$ with arbitrary side lengths.
+
+\begin{theorem}\label{th:main}
+Use the project estimates in \cite{windows,rare,stars,upper}. There exist $A,C>0$ depending only on $\beta$ such that for each $t>0$,
+\begin{align}
+ \PP(|R_x^{12}|\ge q_*+t)&=o((\log d)^A/d),\label{eq:tail}\\
+ \PP(|R_x^{12}-R_y^{12}|\ge t)&=o\left(e^{C\dist(x,y)}(\log d)^A/d\right)
+ \quad\text{if }\dist(x,y)\le c_t\log d ,\label{eq:dist}
+\end{align}
+with $c_t>0$ depending on $t,\beta$. The little-oh bounds are uniform over the sites and graphs in these ranges.
+\end{theorem}
+
+For example, \eqref{eq:dist} has a polylogarithmic loss for every distance $O(\log\log d)$. This estimate applies at a fixed discrepancy threshold. It does not control the sum of small increments along a long path.
+
+\section{Choice of cutoff and a relative estimate}
+
+Take distinct sites $x,y$ at distance $k-1$. For numerical bookkeeping fix a small $\eta>0$ and a large $A_0>0$, in that order, depending only on $\beta$. Use any $H$ satisfying
+\begin{equation}\label{eq:budget}
+ (\log d)^{A_0}\le H\le d^{1/10},\qquad k\le\eta\log H .
+\end{equation}
+Define
+\begin{equation*}
+ P=\one_{\{|S|\ge\sqrt{H/d}\}},\quad L=[PSX]_{[-1,1]},\quad
+ U=L_x,\quad V=L_y,\quad Z_{ab}=(U_{ab}^2,V_{ab}^2,U_{ab}V_{ab}) .
+\end{equation*}
+The relative rank of $P$ is at most $2e^{-cH}$ by the Fourier estimate of \cite{windows}. At each site $i$,
+\begin{equation}\label{eq:projection}
+ \E|R_i^{ab}-L_i^{ab}|^2\le H/d.
+\end{equation}
+This follows by translation invariance, the spectral bound and clipping. Let $\mathcal K=\{(u^2,v^2,uv): |u|,|v|\le1\}$. For a weight $w:\mathcal K\to[0,1]$ with $\Lip(w)\le(\log d)^3$, put $p=\E w(Z_{12})$ and $M=\log(dp)$.
+
+\begin{lemma}\label{lem:rel}
+Suppose $p\ge H^3/d$. For any fixed $l\ge2$, an old test $G$ of the first $l$ signed entries of $U,V$ with supremum and Lipschitz norms at most one, and any monomial $f$ in the three $Z$ coordinates of degree at most $c_1 M$,
+\begin{equation}\label{eq:gg}
+ \left|\E w(Z_{12})G\left(l f(Z_{i,l+1})-\sum_{j\le l,\ j\ne i} f(Z_{ij})-\E f(Z_{12})\right)\right|\le p e^{-c_1 M}.
+\end{equation}
+Here $1\le i\le l$ and $c_1>0$ is fixed, independent of $l$. The starting dimension may depend on $l$.
+\end{lemma}
+
+\begin{proof}
+We check explicitly the parameter substitutions in the two-star identity \cite[Lemma 2.1 and Proposition 3.1]{stars}. The initial concentration estimate of \cite[Section 3]{windows} has error $e^{-cH}$ for local probes of norm at most $e^{H^{0.95}}$ and polynomially bounded projected marks, since the rank cost is $2e^{-cH}$ and $H$ dominates $\log d$. For the prescribed internal edges use bump width $e^{-H^{0.85}}$. For the standardized linear statistic of the shifted crossing means use cutoff $H^{0.90}$, keeping the coordinate cutoff at $d$. The total cost of the bumps and their derivatives is at most $\exp(C k^2(H^{0.85}+\log d))$. The same Gaussian concentration and Cauchy--Schwarz estimate as in the two-star argument fits these costs and gives starting error $e^{-H^{0.75}}$ on the relative interval $[1-d^{-1},1]$.
+
+For continuation of the Gaussian crossing amplitude $a$ from $a_*=\beta\sqrt k$, the disk radius is $c a/(1+a^2)$ and the supremum is $C_l e^{C a^2}$, after summing over the first sample as in \cite[Section 2]{stars}. Use $\lfloor H^{0.65}\rfloor$ equispaced nodes to get the first disk bound $e^{-H^{0.60}}$ from the Cauchy interpolation estimate of \cite[Lemma 3.1]{windows}. The logarithm of the interpolation cost is $O(H^{0.65}\log d)$. The number of three circles steps to reach $H^{-\eta}$ is at most
+\begin{equation*}
+ C_\beta(1+k+\log(1+k)+\eta\log H).
+\end{equation*}
+This follows by integrating $a+a^{-1}$ between the two amplitudes. Each step keeps at least a third of the logarithmic saving relative to $C_l e^{C a_*^2}$. Choose $\eta$ so small that the final disk bound is at most $e^{-H^{0.45}}$ and $C\eta\le1/4$ for the fixed constant in the two-sample deletion bound below. Finally interpolate to zero from this disk with $\lfloor H^{\eta/4}\rfloor$ real nodes. The derivative estimate there bounds the remainder by
+$[C H^{-\eta}(l+H^{\eta/4})H^{\eta/8}]^{\lfloor H^{\eta/4}\rfloor}$.
+Thus the real zero-amplitude error is at most $e^{-H^{\eta/5}}$.
+
+Choose $A_0>100/\eta$. The path correlation ranges from $-(\tanh(1/d))^{k-1}$ to $(\tanh(1/d))^{k-1}$, and $k\log d=o(H^{\eta/12})$. Hence first and second differences at mesh $e^{-H^{\eta/8}}$ fit this interval and give derivative errors at most $e^{-H^{\eta/10}}$. These bounds apply both to the centered mark identity and to the projected score identity of \cite[Section 3]{stars}. The old test is $F=w(Z_{12})G$, with $\E F^2\le p$. Under deletion its plus-extension second moment is at most $2p$ by the projected comparison. At the poles the two raw overlaps with the path omitted have squared errors relative to their projections bounded in the deleted expectation by $C e^{Ck}(H/d+k^2/d^2)$ by \eqref{eq:projection} and the two-sample comparison of \cite[Section 5]{windows}. Thus Cauchy--Schwarz as in the proof of the projected score identity costs, after dividing by $p$, at most
+\begin{equation*}
+ C_l e^{Ck}\sqrt{H/(dp)}\le C_l\exp(-M/2+3(\log H)/4)
+ \le C_l e^{-M/4}.
+\end{equation*}
+Here the fixed constant in $e^{Ck}$ was absorbed by the choice of $\eta$. The same bound covers the first path-correlation derivative of this replacement, which uses bounded real derivatives of the two-star weights for fixed $l$.
+
+Consequently the four real probes
+\begin{equation*}
+ u\tanh(su),\quad v\tanh(t'v),\quad
+ \tanh(su)\tanh(t'v),\quad \tanh^2(su)\tanh^2(t'v)
+\end{equation*}
+have normalized errors at most $e^{-M/5}$ on $|s|,|t'|\le1/4$. Interpolate in each variable with a sufficiently small fixed multiple of $M$ nodes as in \cite[Section 3]{stars}. The normalized functions have modulus at most $C_l$ in the unit bidisk, by $\E|F|\le p$. Interpolation followed by the Cauchy coefficient estimate and the lower bound on the nonzero Taylor coefficients of the hyperbolic probes gives normalized errors $e^{-c_1M}$ through degree $2c_1M$ in $u,v$ for the even products. This proves \eqref{eq:gg}. Only the supremum, second moment and Lipschitz bounds of the old marks were used. In particular all old signed entries are allowed.
+\end{proof}
+
+\section{An adaptive tilt and one-sided localization}
+
+We use two scalar scores on $\mathcal K$,
+\begin{equation*}
+ T(z)=z_1 \qquad\text{or}\qquad
+ T(z)=(z_1+z_2-2z_3)/4 .
+\end{equation*}
+They take values in $[0,1]$. The corresponding upper endpoints of the scores on the ordinary limiting support are $q_*^2$ and zero, respectively. Call this endpoint $s_0$. Assume along a sequence that the ordinary law of $Z_{12}$ tends to $\nu$, the law of $(Q^2,Q^2,Q^2)$ with $Q$ distributed as the SK Parisi measure. Fix $s_0<s_-<s_+\le1$. In this section suppose
+\begin{equation}\label{eq:gap}
+ \PP(T(Z_{12})\ge s_-)\le d^{-1/3},\qquad
+ \PP(T(Z_{12})\ge s_+)\ge c_* H^4/d
+\end{equation}
+for some constant $c_*>0$.
+
+\begin{lemma}\label{lem:bias}
+There are $s_-\le a<b\le s_+$ and a number $J\ge3\log H$ with
+\begin{equation}\label{eq:interval}
+ \PP(T(Z_{12})\ge a)\le e^{2J}/d,\qquad
+ \PP(T(Z_{12})\ge b)\ge e^J/d,\qquad
+ (b-a)J\to\infty .
+\end{equation}
+One can choose an increasing weight $w(z)=w_0(T(z))$ supported on scores at least $a$, with $\Lip(w)\le(\log d)^3$, $p=\E w(Z_{12})\ge e^J/d$, and the following properties. In the biased law of density $w(Z_{12})/p$,
+\begin{equation}\label{eq:interior}
+ \PP_{\rm bias}\big(T(Z_{12})< a+2/J\big)=o(1).
+\end{equation}
+On $[a+1/J,1]$ the function $\log w_0$ has Lipschitz constant at most $J^2$.
+\end{lemma}
+
+\begin{proof}
+Let $L(s)=\log(d\PP(T(Z_{12})\ge s))$. It is nonincreasing on $[s_-,s_+]$ and at least $3\log H$ for large $d$. Partition its range into half-open dyadic intervals $[J,2J)$ starting from $3\log H$. The sum of $1/J$ is at most $2/(3\log H)$. Since the sum of the lengths of their preimages is $s_+-s_-$, at least one preimage has length times $J$ tending to infinity. Take a closed subinterval $[a,b]$ of at least half that length inside it. This proves \eqref{eq:interval}. Put
+\begin{equation*}
+ w_0(s)=\min(1,J(s-a)_+)\exp(-J^2(b-s)_+).
+\end{equation*}
+This weight has the stated bounds, since $J\le\log d$. The biased probability in \eqref{eq:interior} is at most $\exp(3J-J^2(b-a))$, which tends to zero.
+\end{proof}
+
+Let $P_{ij}^{(d)}$ have density $w(Z_{ij})/p$. Pass to subsequential limits $P_{ij}$, related by relabeling, of the signed arrays. Other data attached to the replicas may be kept whenever jointly tight. By \eqref{eq:projection} and $p\ge H^3/d$ the signed arrays are Gram arrays in these limits. As in \cite[Lemma 3.1]{rare}, Lemma~\ref{lem:rel} implies under $P_{12}$ that
+\begin{equation}\label{eq:prediction}
+ \law(Z_{i,l+1}\mid U^{[l]},V^{[l]})
+ =\frac{\nu+\sum_{j\le l,\ j\ne i}\delta_{Z_{ij}}}{l}\qquad (l\ge2,\ i\le l).
+\end{equation}
+Here and below $\law$ denotes probability law. Indeed test first with fixed polynomials and bounded Lipschitz old functions, then use compactness and uniqueness of conditional laws. Thus each pair is an ordinary value in the support of $\nu$, or repeats the distinguished exceptional value, whose score is at least $s_-$. Call the latter pairs exceptional.
+
+\begin{lemma}\label{lem:switch}
+The restrictions of $P_{12}$ and $P_{ij}$ to the event that both pairs are exceptional agree, including any extra data kept in the joint limit.
+\end{lemma}
+
+\begin{proof}
+For $m=\lfloor\lambda J\rfloor$ with small fixed $\lambda>0$, define
+\begin{equation*}
+ K_m(u)=\frac{m+2\sum_{r=1}^{m-1}(m-r) T_r(1+u)}{m^2},
+ \qquad g_m(u)=2K_m(u)-K_m(u)^2 ,
+\end{equation*}
+where $T_r$ denotes the Chebyshev polynomial. For $-1\le u\le0$, write $1+u=\cos\theta$. Then
+\begin{equation*}
+ K_m(u)=\left(\frac{\sin(m\theta/2)}{m\sin(\theta/2)}\right)^2.
+\end{equation*}
+It is one at zero, between zero and one on this interval and tends to zero uniformly away from zero. For every fixed $\delta>0$, on $u\le-\delta/J^2$ in this interval it is bounded away from one uniformly for large $d$. In fact $\sin(\theta/2)=\sqrt{-u/2}$, so either $m\theta$ diverges or a subsequential limit is positive and the strict sinc inequality applies. The same properties hold for $g_m$ here. On the entire real line,
+\begin{equation*}
+ g_m(u)=1-(1-K_m(u))^2\le1 .
+\end{equation*}
+The polynomial can be very negative for $u>0$. It is the upper bound that permits the one-sided comparison.
+
+Apply Lemma~\ref{lem:rel} to the polynomial
+$g_m(T(Z_{i,l+1})-T(Z_{12}))$
+in old and new coordinates. Its degree and the logarithm of its absolute coefficient sum are at most $C m$ by the Chebyshev recurrence. Old coordinate monomials cost $O(m)$ in Lipschitz norm. Since $M\ge J$, choose $\lambda$ small so that the total normalized error tends to zero. The independent centering term tends to zero as well. Indeed the biased score is at least $s_-$. For an independent ordinary draw with score below $s_-$ the integrand is bounded by one in absolute value and tends to zero in probability by the gap to $s_0$. On scores at least $s_-$ use the bound $e^{Cm}$ and \eqref{eq:gap}, reducing $\lambda$ if necessary.
+
+At $l=2$ this gives
+\begin{equation*}
+ \E_{P_{12}^{(d)}}g_m(T(Z_{13})-T(Z_{12}))\to1/2.
+\end{equation*}
+At $l=3$ with anchor three, the two old terms have the preceding limit, so the expectation with $34$ in place of $13$ tends to $1/3$. These are exactly the exceptional probabilities by \eqref{eq:prediction}. Write $E_{ij}=\{T(Z_{ij})>(s_0+s_-)/2\}$. Off $E_{ij}$ the polynomial tends uniformly to zero because the old score is at least $s_-$. On $E_{ij}$ the nonnegative deficit $1-g_m$ must therefore have expectation tending to zero. Hence for any fixed pair and $\delta>0$,
+\begin{equation}\label{eq:lower}
+ P_{12}^{(d)}\left(E_{ij},\ T(Z_{ij})<T(Z_{12})-\delta/J^2\right)\to0 .
+\end{equation}
+
+On $E_{12}\cap E_{ij}$ outside the negligible events of \eqref{eq:interior} and \eqref{eq:lower}, the bias ratio $w(Z_{ij})/w(Z_{12})$ is at least $e^{-\delta}$. This uses monotonicity for upward changes and the log Lipschitz bound for downward changes. Thus the integral of the positive part of the difference between the two densities, restricted to this event, is at most $1-e^{-\delta}+o(1)$. Exchange the two pairs for the opposite difference. Letting $\delta$ tend to zero gives vanishing restricted total variation. The events are continuity sets for both limits, proving the claim.
+\end{proof}
+
+\section{Proof of the estimates}
+
+\begin{proof}[Proof of Theorem~\ref{th:main}]
+For the upper tail take $y$ any neighbor of $x$ and $H=H_0=(\log d)^{A_0}$. We first prove
+\begin{equation}\label{eq:Yupper}
+ \PP(|L_x^{12}|\ge q_*+t)=o(H_0^4/d).
+\end{equation}
+The local convergence and \eqref{eq:projection} give the required ordinary convergence to $\nu$. For any fixed $s_->q_*^2$, the first bound of \eqref{eq:gap} for $T(z)=z_1$ follows from \cite[Theorem 1.1]{upper} with $\epsilon=1/2$ and \eqref{eq:projection}, using a slightly smaller threshold for $R_x$.
+
+If \eqref{eq:Yupper} fails, restrict to a sequence with a positive lower bound after multiplication by $d/H_0^4$, and set
+\begin{equation*}
+ r_*=\sup\{s\in[0,1]:\limsup_d d H_0^{-4}
+                        \PP(|L_x^{12}|\ge s)>0\}.
+\end{equation*}
+Then $r_*\ge q_*+t$. Write $D(r)$ for the scalar response of \cite[Section 1]{upper}, nondecreasing on $[q_*,1]$ and strictly below $r$ for $r>q_*$. Choose
+\begin{equation*}
+ \max(q_*,D(r_*))<\sqrt{s_-}<\sqrt{s_+}<r_* .
+\end{equation*}
+Passing to a subsequence gives the second bound of \eqref{eq:gap}. Use the weight of Lemma~\ref{lem:bias}, depending only on $x$. Its mean $p$ is at least $\PP(T(Z_{12})\ge s_+)\ge c_* H_0^4/d$. Choose the neighbor $y$ maximizing the biased expectation of $\sgn(U_{12})X_y^{12}$.
+
+We check that the conditional field argument of \cite[Sections 2--4]{upper} applies. The bias is a Lipschitz projected mark with norm at most $1+(\log d)^3$ and $1/p$ is at most polynomial. The one-sample gauge decorrelation and the omission of a single spin in the projected marks cost $e^{-cH_0}=o(p)$, after adjusting $c$. Thus the fields and spins at $y$ may be retained jointly in a biased limit as in that proof. The signed prediction \eqref{eq:prediction} and the switch in Lemma~\ref{lem:switch} supply the other inputs to the exceptional class argument. Its geometry uses only that $U_{12}^2\ge s_->q_*^2$. Its integration by parts involves no derivative of the bias at fixed spins. All overlap replacements there have mean squared errors at most $H_0/(dp)=o(1)$. Consequently $r=|V_{12}|\ge q_*$ in the biased limit, and the limiting left side of
+\begin{equation*}
+ \E_{P_{12}^{(d)}}[\sgn(U_{12})X_y^{12}]
+ \ge\E_{P_{12}^{(d)}}[\sgn(U_{12})R_x^{12}]
+\end{equation*}
+is the expectation of $D(r)$. Here $r\le r_*$ almost surely by translation invariance and the density bound $1/p\le d/(c_* H_0^4)$. The right side tends to at least $\sqrt{s_-}$, a contradiction. This proves \eqref{eq:Yupper}. The replacement bound \eqref{eq:projection} proves \eqref{eq:tail} with $A=4A_0$.
+
+For the discrepancy take $H=H_0 e^{k/\eta}$. By shrinking $c_t>0$, \eqref{eq:budget} holds throughout the asserted range. We may assume $0<t\le2$. Suppose the probability of $|U_{12}-V_{12}|\ge t/2$ is at least $c_* H^4/d$ on a sequence. Use the second score with $s_+=t^2/16$ and $s_-=s_+/2$. Ordinary convergence to $\nu$ follows from \cite[Theorem 1.1]{windows}, and the first bound of \eqref{eq:gap} from \cite[Theorem 1.1]{upper} with $\epsilon=1/2$ and \eqref{eq:projection}. Reduce $c_t$ to meet the two distance bounds. The bias again has $p\ge c_* H^4/d$.
+
+In the biased limit $|U_{12}|,|V_{12}|\le q_*$ by \eqref{eq:tail}, the projection estimate and the density bound. For $q_*=0$ this already contradicts the lower score bound. Otherwise the exceptional value $(a,b,c')$ has $c'<0$ or unequal first two coordinates with $\min(a,b)<q_*^2$, since its score is strictly positive. This is exactly the case excluded by the geometric proof of \cite[Section 4]{rare}. Its inputs are the Gram property, the prediction \eqref{eq:prediction}, the change of pair of Lemma~\ref{lem:switch} and the full interval support of the marginal. In brief, an exceptional triangle would allow each label to be duplicated while retaining an exceptional edge off that label. A negative third coordinate violates the resulting norm bound, and unequal magnitudes are contradicted by a fourth label with an ordinary value strictly between the two. Without triangles the prediction forces arbitrarily many leaves with small mutual overlap and a fixed positive scalar overlap to one central unit vector. This also violates the Gram bound.
+
+We have proved the estimate $o(H^4/d)$ for the projected discrepancy. The projection error at the two sites costs only $O_t(H/d)$ in probability. This gives \eqref{eq:dist} with $C=4/\eta$, absorbing the fixed factor from $k=1+\dist(x,y)$.
+\end{proof}
+
+\begin{thebibliography}{9}\small
+\bibitem{windows} EA project. \emph{Signed overlap agreement in logarithmic windows at zero field}. \texttt{EA\_zero\_windows.tex}.
+\bibitem{rare} EA project. \emph{Polynomial bounds on rare signed disagreements at zero field}. \texttt{EA\_zero\_rare.tex}.
+\bibitem{stars} EA project. \emph{Rare discrepancies of the one-step overlap at zero field}. \texttt{EA\_zero\_stars.tex}.
+\bibitem{upper} EA project. \emph{Removing the upper cutoff in the rare overlap bound}. \texttt{EA\_zero\_unclipped.tex}.
+\end{thebibliography}
+\end{document}

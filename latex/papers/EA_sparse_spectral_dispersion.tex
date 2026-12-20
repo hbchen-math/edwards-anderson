@@ -1,0 +1,176 @@
+\documentclass[11pt]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,microtype}
+\usepackage[a4paper,margin=1.02in]{geometry}
+\usepackage[colorlinks=true,allcolors=blue]{hyperref}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{proposition}[theorem]{Proposition}
+\numberwithin{equation}{section}
+\newcommand{\E}{\mathbb E}
+\newcommand{\PP}{\mathbb P}
+\newcommand{\R}{\mathbb R}
+\newcommand{\one}{\mathbf 1}
+\newcommand{\Var}{\operatorname{Var}}
+\newcommand{\eps}{\varepsilon}
+\setlength{\emergencystretch}{1.5em}
+\title{Dispersion on sparse moving sets in the planar spin glass\\
+\large A test by concentration of conditional switching thresholds}
+\author{EA project research note}
+\date{December 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+In a growing square window choose a set of order the side length that moves with the probes. Assume each bond has probability at most a constant divided by the side length of being selected. On this set a Hermite sample of a relative ground-state spin cannot typically occupy a positive fraction of the bonds while having bounded mean degree per selected bond. This applies to occupied bonds of either parity and does not require a degree bound off the selected set. The proof uses a local stability result from the project and a one-variable inequality. For homogeneous noise the same inequality gives a test in terms of how much conditional switching-threshold mass lies outside a set of small total length. We give the qualitative concentration result and identify the rate still needed for the overlap problem.
+\end{abstract}
+
+\section{Dispersion at bounded total perturbation}
+
+In the free nearest-neighbor Gaussian square $[L]^2$ maximize $\sum_{e=uv}J_e\sigma_u\sigma_v$ over signs, with iid standard normal couplings. Let $W$ be a square window of side $r\to\infty$ at any position, with internal edge set $E_W$. An index $i$, independent of the couplings, specifies two distinct probes and a set $A_i\subset E_W$. Use $f_i=\sigma_{x_i}\sigma_{y_i}$ and its Hermite law
+\[
+       \pi_i(\alpha)=(\E f_i H_\alpha)^2
+\]
+with normalized product Hermites. Write $D_A(\alpha)=\sum_{e\in A}\alpha_e$ and $S_A(\alpha)=\#\{e\in A:\alpha_e>0\}$.
+
+\begin{theorem}\label{t:sparse}
+Let $n=n_r\to\infty$ and $C<\infty$. Suppose
+\begin{equation}\label{e:balanced}
+     |A_i|\le Cn,\qquad
+     \max_{e\in E_W}\PP_i(e\in A_i)\le C n/r^2 .
+\end{equation}
+For every fixed $z>0$,
+\begin{equation}\label{e:disp}
+       \frac1n\E_i \E_{\pi_i}
+         S_{A_i}\,(1-z/n)^{D_{A_i}}\longrightarrow0 .
+\end{equation}
+In particular for any fixed $M,\eta>0$,
+\[
+        \E_i\pi_i\{S_{A_i}\ge\eta n,\ D_{A_i}\le Mn\}\longrightarrow0 .
+\]
+\end{theorem}
+
+The theorem uses the finite-support and local stability assertions of the project \cite{transfer,remote}. For $n=r$ it complements \cite{tubes}, which excludes almost complete odd coverage of prescribed narrow tubes and gives exponential estimates for fixed widths. The fraction in Theorem~\ref{t:sparse} may be arbitrarily small but fixed, the edge set may have any shape, and positive even orders also count. The selection bound in \eqref{e:balanced} is essential to our averaging argument.
+
+\begin{corollary}\label{c:shape}
+Take a uniform ordered distinct pair $i=(x,y)$ in $W$. For every possible displacement $v$ prescribe an arbitrary set $B_v$ of at most $Cr$ bonds in the infinite lattice, and take $A_i=(x+B_{y-x})\cap E_W$. Then Theorem~\ref{t:sparse} applies with $n=r$, uniformly over these specifications. This includes the path moving first horizontally, then vertically, and a fixed-width neighborhood of any prescribed path of length $O(r)$ chosen by the displacement alone.
+\end{corollary}
+\begin{proof}
+For each of fewer than $4r^2$ possible displacements and each fixed edge, there are at most $Cr$ possible origins placing that edge in the set. Divide by $r^2(r^2-1)$.
+\end{proof}
+
+\section{A conditional inequality at one coordinate}
+
+Fix an index $i$ and a set $A$, and use $0<p<1$ and $b=\sqrt{1-p}$. For independent Gaussian arrays $G,Z$, put $J_e=b G_e+\sqrt p Z_e$ on $A$, with $J_e=G_e$ elsewhere. Let $F(G)=\E[f_i(J)\mid G]$. For $e\in A$, optimizing with the $e$th coupling omitted under the two signs of its bond product gives optimal scores $M_e^+,M_e^-$ and two probe products $f_i^+,f_i^-$. Define
+\[
+         T_e=(M_e^--M_e^+)/2,\qquad o_{ei}=(f_i^+-f_i^-)/2 .
+\]
+Then $f_i(J)$ is the sum of $(f_i^++f_i^-)/2$ and $o_{ei}\operatorname{sgn}(J_e-T_e)$. Write $G_{-e}$ for the parent off the marked bond. Define the random subprobability measure
+\begin{equation}\label{e:mu}
+    \mu_{ei}(D)=\PP\left\{o_{ei}\ne0,\,
+                 (T_e-\sqrt p Z_e)/b\in D\ \middle|\ G_{-e}\right\}.
+\end{equation}
+The measure $\mu_e$ drops the activity condition. For a measure $\nu$ on the line and $s>0$ put
+\[
+           q_s(\nu)=\inf_{|B|\le s}\nu(\R\setminus B),
+\]
+where $B$ is a Borel set and $|B|$ is its total Lebesgue length. These measures have densities, so it suffices to use finite unions of intervals with rational endpoints and length strictly below $s$, by regularity and absolute continuity. In particular $q_s$ is measurable.
+
+\begin{lemma}\label{l:one}
+There is a numerical constant $C_0$ such that
+\begin{equation}\label{e:local}
+ \E\Var(F\mid G_{-e})\le
+       C_0 s\E |\partial_e F|^2+C_0\E q_s(\mu_{ei})^2 .
+\end{equation}
+Consequently
+\begin{equation}\label{e:sum}
+ \E_{\pi_i} S_A (1-p)^{D_A}
+       \le C_0 s/p+C_0\sum_{e\in A}\E q_s(\mu_{ei})^2 .
+\end{equation}
+For the left side counting only edges of a subset $A'\subset A$, the same bound holds with the last sum restricted to $A'$, keeping $D_A$ unchanged. Every upper bound remains valid with $\mu_e$ in place of $\mu_{ei}$.
+\end{lemma}
+\begin{proof}
+Condition on $G_{-e}$. Viewed as a function $u(t)$ of $G_e=t$, $F$ has derivative measure with absolute value bounded by $2\mu_{ei}$, by the displayed one-bond formula. The Gaussian innovation on the bond ensures an ordinary smooth density. With $\phi,\Phi$ the standard normal density and distribution function, Minkowski's inequality for the centered indicators of half-lines gives
+\[
+  \sqrt{\Var(u(G_e))}
+      \le\int |u'(t)|\sqrt{\Phi(t)(1-\Phi(t))}\,dt .
+\]
+The ratio $\Phi(t)(1-\Phi(t))/\phi(t)$ is bounded on the entire line by the Gaussian tail estimate. Over $B$ of length at most $s$, Cauchy--Schwarz therefore bounds the integral by $C\sqrt{s\E |u'(G_e)|^2}$. Over its complement the integral is at most $\mu_{ei}(B^c)$. Square, minimize and integrate to obtain \eqref{e:local}.
+
+The Hermite coefficients of $F$ are those of $f_i$ times $b^{D_A}$. Summing the left side of \eqref{e:local} over $A$ gives exactly the left side of \eqref{e:sum}. The sum of derivative energies is bounded by $\sup_{k\ge0} k(1-p)^k\le1/p$. The same proof bounds the restricted sum.
+\end{proof}
+
+\section{Proof of the sparse assertion}
+
+We recall the local stability input \cite[Section 2]{remote} in words. At a uniform site of $W$, consider a second disorder whose joint law with the root is contiguous to the original product law. Suppose the couplings differ by $o_{\PP}(1)$ in each fixed neighborhood, and the loss in the original score at the second optimizer is tight. Then the two optimizing bond fields agree on every fixed neighborhood with probability tending to one. The input is applied only with bounded total expected score loss.
+
+\begin{proof}[Proof of Theorem~\ref{t:sparse}]
+Use $p=z/n$. Given $i$ take two copies $J^1,J^2$ from the same parent, with independent innovations on $A_i$. Let $u^1,u^2$ be the two optimal bond words. Their marginal laws of disorder are iid standard Gaussians on the whole square, and
+\begin{align}
+   \E\bigg[\sum_g J^1_g(u^1_g-u^2_g)\ \bigg|\ i\bigg]
+     &=p\sum_{g\in A_i}\E[J^1_g u^1_g\mid i]
+       \le Cn p\sqrt{2/\pi} .\label{e:loss}
+\end{align}
+This follows by Gaussian regression and equality of the two marginal laws. The loss is nonnegative.
+
+We claim
+\begin{equation}\label{e:typ}
+        \frac1n\E_i\sum_{e\in A_i}\PP(u^1_e\ne u^2_e\mid i)\longrightarrow0 .
+\end{equation}
+Take a uniform root in $W$ and test each of its two positive coordinate directions separately. If the corresponding edge $e$ is present in $E_W$, select $i$ conditionally with subprobability $\one_{\{e\in A_i\}}\,r^2\PP_i(di)/(Cn)$, which is allowed by \eqref{e:balanced}. On the remaining probability, or if $e$ is absent, take identical disorders. For each direction both marginal laws are exactly the original product law with the uniform root. Local differences tend to zero since $p\to0$, and \eqref{e:loss} bounds the expected loss. Apply the local principle and sum the two directions, obtaining \eqref{e:typ}.
+
+Conditional on $G_{-e}$, put $Y_l=(T_e(J^l)-\sqrt p Z^l_e)/b$, $l=1,2$. These are independent with law $\mu_e$. The common scalar $G_e$ is independent of them and $u^l_e=\operatorname{sgn}(G_e-Y_l)$. Thus the conditional probability of a disagreement is $\E[|\Phi(Y_1)-\Phi(Y_2)|\mid G_{-e}]$. The $Y_l$ have uniformly tight unconditional laws for $p\le1/2$, since $|T_e|$ is bounded by the sum of absolute couplings on the other bonds incident to one endpoint, by flipping that spin. On any fixed compact interval $\Phi$ has derivative bounded away from zero. Therefore for every $s>0$,
+\[
+    \frac1n\E_i\sum_{e\in A_i} \PP(|Y_1-Y_2|>s/2\mid i)\longrightarrow0 .
+\]
+Taking an interval of length $s$ centered on an independent first draw gives $q_s(\mu_e)\le\PP(|Y_1-Y_2|>s/2\mid G_{-e},i)$. Divide \eqref{e:sum} by $n$, average over $i$, and take first the upper limit and then $s\downarrow0$. This proves \eqref{e:disp}. The claimed probability bound follows by restricting to the indicated event.
+\end{proof}
+
+\section{Ordinary noise and the remaining rate}
+
+Now $A$ is the entire edge set, $i$ is a uniform ordered distinct pair in $W$, and $p=z/r$ for a fixed $z>0$. Write $C_r(p)=\E_i\E_{\pi_i}(1-p)^{D_A}$ and let $p_a$ be its level at $0<a<1$. Define
+\[
+         B_r(s)=\E_i\sum_{e\in E_W}\E q_s(\mu_{ei})^2,
+        \qquad B_r^0(s)=\sum_{e\in E_W}\E q_s(\mu_e)^2 .
+\]
+These use the subprobabilities and probabilities of \eqref{e:mu} with the new choice of $A$.
+
+\begin{theorem}\label{t:criterion}
+For every $0<t<1/4$,
+\begin{equation}\label{e:full}
+       C_r(z/r)\le C_5(t+r^{-1})+
+                      \frac{C_5}{t}\left(s/z+B_r(s)/r\right).
+\end{equation}
+In particular if $B_r(s)=o(r)$ for every fixed $s>0$ along a sequence, then $r p_a\to0$ there at every fixed level. The stronger premise using $B_r^0(s)$ also suffices.
+
+Without these premises, the stationary result of \cite{transfer,remote} gives
+\begin{equation}\label{e:qual}
+                   B_r(s)\le B_r^0(s)=o(r^2)
+                      \qquad (s>0\text{ fixed}).
+\end{equation}
+\end{theorem}
+
+\begin{proof}
+The odd-degree bonds of a Hermite index of $f_i$ have vertex boundary $\{x_i,y_i\}$ by vertex sign changes. They contain a path between the probes. If the first probe has distance at least $tr$ from the window rim and the probes have distance at least $tr$ from one another, such a path occupies at least $tr$ internal window bonds. The other pairs have probability $O(t+r^{-1})$. Apply Lemma~\ref{l:one} with the count restricted to $E_W$ to obtain \eqref{e:full}. Under the premise, first let $s\downarrow0$ after taking the upper limit in $r$, then let $t\downarrow0$. Vanishing of this Hermite transform for a single positive $z$ implies vanishing for every fixed $z'>0$ by the power-mean inequality applied to $(1-z/r)^{D_A}$. Monotonicity gives the level assertion.
+
+For clarity, we spell out the use of the stationary input for \eqref{e:qual}. At an edge of fixed direction based at a uniform window site, draw four daughters from the common parent. Ignore the negligible sites where the edge is absent from the window. In any subsequential joint local limit, the four disorders coincide because $p\to0$. For each daughter the joint marginal of disorder and optimizing bond field is stationary and has the common conditional kernel on at most three atoms of \cite[Appendix A]{transfer}. The threshold determination argument of \cite[Section 5]{remote} identifies the limiting threshold as the same measurable function of this rooted disorder and optimizing field for every daughter. To recall why the function is common, one includes optimizers under all rational shifts at the root edge. The shifted kernel is determined by the shifted disorder by Gaussian equivalence. Its atom realized by any one rational shift is the unique one with zero density discrepancy from the original field, by the bounded-loss argument of \cite{remote}. The shifted bond signs determine the threshold. Tightness follows from the incident sum bound, and independence from the unshifted coupling excludes ties for the countably many rational comparisons.
+
+Consequently there are almost surely at most three distinct limiting thresholds among the four daughters. The four variables $Y_l=(T_e(J^l)-\sqrt p Z^l_e)/b$ have the same limits. The probability that all six separations are at least a fixed $d>0$ thus tends to zero at the uniform root, by the closed-set inequality. On the other hand, conditional on $G_{-e}$ their law is a product of four copies of $\mu_e$. After each of the first three draws exclude intervals of radius $s/6$ around all previous draws. The total excluded length is at most $s$, so the conditional probability of four mutually separated draws is at least $q_s(\mu_e)^3$. Averaging over the two directions and the uniform root gives $r^{-2}\sum_{e\in E_W}\E q_s(\mu_e)^3\to0$. H\"older proves \eqref{e:qual}.
+\end{proof}
+
+\paragraph{A count with several daughters.}
+For $k\ge2$ let $N_k(d)$ denote the expected number of window bonds active for the same random probe pair in all $k$ daughters and with all $k$ switching locations $Y_l$ mutually at distance at least $d$. The expectation includes the probes and the common parent. If $C_r(z/r)\ge a_0>0$, then for some fixed $s,c>0$, \eqref{e:full} implies $B_r(s)\ge cr$ for large $r$. Conditional on $G_{-e}$ and $i$, successive exclusions of radius $d=s/(2(k-1))$ now give
+\[
+  N_k(d)\ \ge\ \E_i\sum_{e\in E_W}\E q_s(\mu_{ei})^k
+     \ \ge\ c_k r^{2-k/2}.
+\]
+In particular three active, separated locations require a count of order at least $\sqrt r$ and four require a positive lower bound. If in addition the expected number of active bonds in a single daughter is $O(r)$, then the same argument gives $N_k(d)\ge c'_k r$ for every fixed $k$. Indeed for the measure given by summing over edges and averaging over probes and parents, $q=q_s(\mu_{ei})$ satisfies $\int q=O(r)$ and $\int q^2\ge cr$. Interpolation between powers one and $k$ gives the assertion.
+
+These are necessary counts. Equation \eqref{e:qual} leaves a factor of the side length between qualitative threshold concentration and the sufficient rate. Neither the sparse assertion nor the several-daughter bounds remove this gap.
+
+\begin{thebibliography}{9}\raggedright
+\bibitem{remote} EA project, \emph{Screening of prescribed remote bonds in free planar Gaussian squares}, \texttt{EA\_remote\_bonds.tex}.
+\bibitem{transfer} EA project, \emph{Transfer matrices with few admissible rows in the planar Gaussian spin glass}, \texttt{EA\_transfer\_entropy.tex}.
+\bibitem{tubes} EA project, \emph{Dispersion of the odd Hermite support of a relative spin in a Gaussian spin glass}, \texttt{EA\_narrow\_tubes.tex}.
+\end{thebibliography}
+\end{document}

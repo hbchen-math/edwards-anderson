@@ -1,0 +1,200 @@
+\documentclass[11pt]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,microtype}
+\usepackage[a4paper,margin=1.04in]{geometry}
+\usepackage[colorlinks=true,allcolors=blue]{hyperref}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\numberwithin{equation}{section}
+\newcommand{\E}{\mathbb E}
+\newcommand{\PP}{\mathbb P}
+\newcommand{\R}{\mathbb R}
+\newcommand{\one}{\mathbf 1}
+\newcommand{\dd}{\,\mathrm d}
+\newcommand{\sgn}{\operatorname{sgn}}
+\newcommand{\osc}{\operatorname{osc}}
+\newcommand{\cH}{\mathcal H}
+\setlength{\emergencystretch}{1em}
+\newcommand{\Var}{\operatorname{Var}}
+\newcommand{\Tr}{\operatorname{tr}}
+\newcommand{\divg}{\operatorname{div}}
+\newcommand{\calP}{\mathcal P}
+\title{Noise thresholds in Gaussian Ising networks with long chains\\
+\large A weighted path bound and uniform control of parallel branches}
+\author{EA project research note}
+\date{19 December 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+Replace every edge of a graph by $n$ copies in series of a fixed two-terminal graph with independent Gaussian bonds. For two base vertices at graph distance $d$, the mean reciprocal Hermite degree of their ground-state spin product is $O(1/(n^2d))$ uniformly over base graphs of bounded degree. With an arbitrary number of chains in parallel between two vertices the noise threshold at every fixed level is of order $n^{-2}$, uniformly in the number of chains. The proofs use a reflection preserving the magnitude of the effective coupling. Conditioning on its available interval leads to a shortest-path problem with random reciprocal squared lengths. The bounds cover subdivided square lattices as the subdivision length grows. They leave the ordinary square problem open.
+\end{abstract}
+
+\section{Results}
+
+Fix a finite connected graph $B$ with two distinct terminals. For a finite connected loopless base multigraph $H$ replace each edge by a chain of $n\ge1$ copies of $B$. Neighboring copies share just the terminal where they are joined. All other interior vertices are distinct across the construction. The bonds $J$ in the resulting graph are independent standard Gaussians. Let $f$ be $\sigma_x\sigma_y$ for the maximizer of $\sum_{e=ij}J_e\sigma_i\sigma_j$, with $x,y$ distinct base vertices. Finite dimensional absolute continuity makes the maximizing bond word almost surely unique.
+
+Write $N$ for the degree of a random multi-index drawn with probabilities equal to the squared coefficients of $f$ in the orthonormal Gaussian Hermite basis. The law is supported on positive integers by gauge symmetry. For an independent copy $Z$ of $J$, put
+\begin{equation*}
+ C(p)=\E[f(J)f((1-p)J+\sqrt{p(2-p)}Z)]
+      =\E(1-p)^N,\qquad C(p_q)=q,\quad 0<q<1.
+\end{equation*}
+
+\begin{theorem}\label{thm:main}
+Let $d$ be the graph distance in $H$ between $x$ and $y$.
+\begin{enumerate}
+\item If the maximum degree of $H$ is at most $\Delta$, then
+\begin{equation}\label{eq:main}
+ \E\frac1N\le\frac{C_{B,\Delta}}{n^2d},
+ \qquad p_q\le\frac{C_{B,\Delta}}{qn^2d}.
+\end{equation}
+\item If $H$ consists of $k$ parallel edges from $x$ to $y$, then for every $k,n\ge1$,
+\begin{equation}\label{eq:parallel}
+ \E\frac1N\le\frac{C_B}{n^2},\qquad
+ \frac{c_{B,q}}{n^2}\le p_q\le\frac{C_B}{qn^2}.
+\end{equation}
+\end{enumerate}
+The constants in the second assertion are independent of $k$.
+\end{theorem}
+
+For example, use a square base graph and choose uniform ordered distinct base vertices in a side-$r$ square. Averaging $1/d$ gives $O(1/r)$, so the threshold of the averaged correlation is $O_{B,q}(1/(n^2r))$. The physical scale is proportional to $nr$. The gain over its reciprocal tends to infinity with $n$, without any restriction on the growth of the base square.
+
+The bounds on $\E(1/N)$ follow by testing against polynomials $h$ in the full Gaussian input. We use
+\begin{equation}\label{eq:duality}
+ \E\frac1N=\sup_h\frac{(\E f h)^2}{\E|\nabla h|^2},
+ \qquad
+ \E\frac1{1+sN}=\sup_h\frac{(\E f h)^2}{\E h^2+s\E|\nabla h|^2},
+ \quad s>0,
+\end{equation}
+omitting zero denominators. Both formulas follow by orthonormal Hermite expansion and truncation. Also $(1-p)^N\le1/(pN)$ for $p>0$, so the upper bounds on $p_q$ follow immediately.
+
+\section{Keeping one Gaussian coordinate in a chain}
+
+For a single block $B$ write $U=(M_+-M_-)/2$, with $M_\pm$ the optimal scores given terminal spin product $\pm1$. The effective score with terminal product $b$ is a constant plus $bU$. Under a gauge reversing the product, $U$ changes sign, so its distribution is symmetric. Since $U$ is piecewise linear with finitely many nonzero gradients, it has a bounded density, no atom at zero, and is Lipschitz with constant at most $\sqrt{|E(B)|}$.
+
+\begin{lemma}\label{lem:tube}
+There are a unit vector $v$, a bounded open set $O\subset v^\perp$ of positive relative Gaussian measure, and $a\in(0,1]$, $b>0$ such that
+\begin{equation}\label{eq:tube}
+ U(P+t v)=b t\qquad(P\in O,\ |t|<a).
+\end{equation}
+\end{lemma}
+\begin{proof}
+Choose a spanning tree and delete an edge on its terminal path. Give weight one to the remaining tree edges and zero to all other bonds. Both components are internally forced to be constant in any maximizing assignment. There is a unique maximizing bond word in each sector and their scores are equal. By finiteness these words persist in a neighborhood. There $U$ is a nonzero linear form, since the two words differ. Use its unit gradient as $v$ and take a sufficiently small rectangular neighborhood as in \eqref{eq:tube}. The same argument in dimension one uses the full zero-dimensional space for $O$.
+\end{proof}
+
+Along a chain with block values $U_1,\ldots,U_n$ the effective coupling is
+\begin{equation}\label{eq:series}
+ Y=\left(\prod_{i=1}^n\sgn U_i\right)\min_{1\le i\le n}|U_i|.
+\end{equation}
+In fact, if the desired terminal product is incompatible with satisfying every block, it suffices to violate a weakest block. Consequently $f$ equals the base spin product with independent couplings $Y_e$ from the chains. These couplings are absolutely continuous by \eqref{eq:series}.
+
+Decompose each block input as $P_i+t_i v$. Mark it when $P_i\in O$ and $|t_i|<a$. In each chain with at least one mark keep the scalar $t_i$ of the marked block with smallest $|t_i|$. Condition on all orthogonal components, all marks, the selected index in each chain and all scalars except those kept. A chain with no mark is entirely conditioned on. For a chain with a kept coordinate write $R_e$ for the second smallest marked absolute scalar, using $a$ when there is just one mark. Put $R_e=\infty$ when there is no mark.
+
+\begin{lemma}\label{lem:conditional}
+The kept coordinates are conditionally independent standard Gaussians restricted to $[-R_e,R_e]$ in their respective chains. Reversing any one of them reverses exactly the corresponding effective coupling and preserves its absolute value. The variables $R_e$ are independent over base edges before conditioning. There are constants $C,c>0$ depending only on $B$ such that
+\begin{equation}\label{eq:R}
+ \PP(R_e>u)\le C\exp[-c n\min(u,a)]\qquad(u>0).
+\end{equation}
+\end{lemma}
+\begin{proof}
+The selection event for each kept scalar, given the other values in its chain, is precisely that it lies in the stated symmetric interval, up to null endpoints. Equation~\eqref{eq:tube} and then \eqref{eq:series} prove the sign reversal. For $0<u\le a$ the probability of a mark with $|t_i|\le u$ is bounded below by $c_1 u$ and above by $C_1 u$. The event $R_e>u$ requires at most one such mark. The binomial formula bounds this probability by $C e^{-cnu}$. For $u>a$ the only contribution comes from a chain with no marks.
+\end{proof}
+
+We use two elementary conditional inequalities. On a symmetric interval $[-R,R]$, $0<R\le1$, the standard Gaussian conditioned there satisfies
+\begin{equation}\label{eq:poinc}
+ \Var(g)\le C_0 R^2\E|g'|^2
+\end{equation}
+with an absolute constant. This follows by comparing the restricted density to the uniform density and applying the fundamental theorem of calculus and Cauchy--Schwarz. In particular the right hand side bounds the second moment of an odd function. For a product law, the variance is bounded by the sum of the expected one-coordinate conditional variances by successive conditioning.
+
+\section{A shortest-path estimate}
+
+Set $W_e=1/R_e^2$, with $1/\infty=0$, and define
+\begin{equation*}
+ L=\min_{\pi:x\to y}\sum_{e\in\pi} W_e
+\end{equation*}
+on the base graph. The following bound holds without a degree assumption.
+
+\begin{proposition}\label{prop:passage}
+For $s>0$,
+\begin{equation}\label{eq:passage}
+ C(1-e^{-s})\le\E\frac1{1+sN}\le \E\frac1{1+sL/C_0}.
+\end{equation}
+\end{proposition}
+\begin{proof}
+Work conditionally as in Lemma~\ref{lem:conditional}, denoting the conditional integral by $\mu$. Decompose functions into orthogonal parity components indexed by subsets $S$ of kept edges. In the component $S$ the function is odd in precisely those kept coordinates and even in the others. If a vertex set separates $x,y$ and none of its boundary edges is unkept, reversing the kept coordinates on its boundary reverses $f$ by the base gauge symmetry. Every parity component of $f$ with positive norm must therefore meet this boundary an odd number of times. In particular the union of $S$ and the unkept edges connects $x$ to $y$, since otherwise the component of $x$ in this union gives a forbidden boundary. Thus $\sum_{e\in S} W_e\ge L$.
+
+Project $h$ to the sum $h_*$ of the parity components occurring in $f$. Its conditional Dirichlet energy in the kept scalars cannot increase, since each derivative toggles just its own parity and distinct components remain orthogonal after that derivative. Apply \eqref{eq:poinc} on each odd coordinate of each retained component. Summing gives
+\begin{equation*}
+ \mu|\nabla h|^2\ge \mu|\nabla_{\rm kept} h_*|^2
+ \ge (L/C_0)\mu h_*^2 .
+\end{equation*}
+The first inequality uses orthonormality of the kept directions. Hence
+\begin{equation*}
+ |\mu f h|^2\le\mu h_*^2
+ \le\frac{\mu h^2+s\mu|\nabla h|^2}{1+sL/C_0}.
+\end{equation*}
+Average by Cauchy--Schwarz and apply \eqref{eq:duality}. The inequality $e^{-sN}\le (1+sN)^{-1}$ finishes the proof.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:main}, part 1]
+For $A\le t\le an$, with $A$ sufficiently large depending on $B,\Delta$, \eqref{eq:R} and simple path counting give
+\begin{equation}\label{eq:passage-tail}
+ \PP\left(L<\frac{n^2 d}{2t^2}\right)\le C e^{-c t d}.
+\end{equation}
+Indeed a minimizing simple path has length $l\ge d$. More than half of its edges must have $R_e>t/n$, since the others cost at least $n^2/t^2$ apiece. There are at most $\Delta^l$ such paths of length $l$ from $x$ and at most $2^l$ choices of an exceptional subset. The sum of $\Delta^l 2^l(C_1 e^{-c_1 t})^{l/2}$ over $l\ge d$ has the stated bound.
+
+For $an\ge A$, apply \eqref{eq:passage-tail} at $t=A,2A,4A,\ldots$ through the last value $t_*\le an$, so that $t_*>an/2$. The contribution to $\E(1+L/C_0)^{-1}$ above the first threshold is $O(A^2/(n^2d))$. Between consecutive thresholds the contribution is at most $C t^2 e^{-ctd}/(n^2d)$ for the smaller $t$. The remaining probability is at most $C e^{-c t_* d}\le C'/(n^2 d)$. Apply Proposition~\ref{prop:passage} with $s=1$ and $1/N\le 2/(1+N)$. For the bounded range $an<A$, the ordinary gauge argument gives $N\ge nd$ by using the successive edge boundaries of graph balls around $x$. This proves \eqref{eq:main}.
+\end{proof}
+
+\section{Uniform estimates for parallel chains}
+
+Here the base product is $f=\sgn T$ for $T=\sum_{j=1}^k Y_j$. We shall remove branches whose conditional intervals are too large and estimate the error by anti-concentration. This avoids any loss from the maximum over $k$ branches.
+
+\begin{lemma}\label{lem:density}
+The random variable $nY$ in \eqref{eq:series} has fourth moment bounded by a constant depending only on $B$. Its density is bounded above uniformly and bounded below by a positive constant on a fixed neighborhood of zero. In particular
+\begin{equation}\label{eq:smallball}
+ \PP(|T|\le\epsilon\sqrt{k}/n)\le C_B\epsilon
+ \qquad(\epsilon>0).
+\end{equation}
+\end{lemma}
+\begin{proof}
+Let $g$ denote the density of $|U|$ and $b(t)=\PP(|U|>t)$. The density is bounded above by the finite linear decomposition and below near zero by Lemma~\ref{lem:tube}. Also $b(t)\le e^{-ct}$ for $t\ge0$ by this lower bound, the Gaussian tails at infinity and monotonicity in between. Hence $\PP(n|Y|>t)=b(t/n)^n\le e^{-ct}$. The sign in \eqref{eq:series} is uniform independently of the absolute values. The density of $nY$ at $z$ is $g(|z|/n)b(|z|/n)^{n-1}/2$, giving both asserted bounds.
+
+For completeness let $\chi$ be the characteristic function of $nY$. Its law contains a uniform distribution on a fixed symmetric interval with a fixed positive mixture weight. Thus $|\chi(t)|\le\exp(-c\min(t^2,1))$ by the characteristic function of that uniform distribution. Plancherel and the density upper bound give $\int |\chi|^2\le C$. For $k\ge2$ the integral of $|\chi|^k$ on $[-1,1]$ is $O(k^{-1/2})$ and the integral outside is $O(e^{-c(k-2)})$. Fourier inversion gives \eqref{eq:smallball}. For $k=1$ use the density bound directly.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:main}, part 2]
+For $0\le j\le J:=\lceil an\rceil$ set
+\begin{equation*}
+ T_j=\sum_{e:R_e\le j/n}Y_e,\qquad f_j=\sgn T_j,
+ \qquad \sgn 0=0.
+\end{equation*}
+In particular $f_0=0$. Each $Y_e\one_{\{R_e>j/n\}}$ is centered. To see this even for chains with no marks, one needs the marking rule to be invariant under a block gauge reversing terminal product. We justify the needed centering below by an independent randomization of the rule. With this randomization the summands on different edges remain independent. Cauchy--Schwarz, Lemmas~\ref{lem:conditional} and \ref{lem:density} give
+\begin{equation*}
+ \E(T-T_j)^2\le C k n^{-2}e^{-c j}.
+\end{equation*}
+Here $\min(j,an)\ge j-1$. If $f\ne f_j$, then $|T|\le |T-T_j|$. Apply \eqref{eq:smallball} and Chebyshev's inequality at $\epsilon\sqrt{k}/n$ with $\epsilon=e^{-cj/3}$, decreasing $c$ as necessary. This gives
+\begin{equation}\label{eq:resid}
+ \|f-f_j\|_2\le C e^{-c' j}.
+\end{equation}
+
+To implement the randomization, before the marking procedure independently for each chain apply with probability $1/2$ a fixed terminal-reversing gauge to its first block. Mark and select in these coordinates, and include the random bits in the conditioning. The transformed Gaussian inputs are independent of the bits, whereas the original $Y_e$ is the transformed value multiplied by the corresponding fair sign. This proves centering. Conditional sign reversal of a kept coordinate and its derivative bound are unchanged, since the gauge is orthogonal.
+
+For the increment $g_j=f_j-f_{j-1}$, condition as in Lemma~\ref{lem:conditional} and in addition freeze kept scalars outside $\{e:R_e\le j/n\}$. Reversing all remaining scalars simultaneously negates both sums defining the increment. Thus $g_j$ is conditionally centered. The product version of \eqref{eq:poinc}, Cauchy--Schwarz and \eqref{eq:resid} give
+\begin{equation*}
+ |\E g_j h|\le C (j/n)\|g_j\|_2\|\nabla h\|_2
+ \le C' (j/n)e^{-c''j}\|\nabla h\|_2.
+\end{equation*}
+The residual $f-f_J$ has mean zero and norm $O(e^{-c'J})$, so the ordinary Gaussian Poincar\'e inequality bounds its pairing with $h$ by $C e^{-c'J}\|\nabla h\|_2$. Sum and use \eqref{eq:duality} to obtain the first bound in \eqref{eq:parallel}.
+
+For the lower bound on the threshold, $Y_e$ is Lipschitz in its chain with constant bounded by $\sqrt{|E(B)|}$. Indeed it is continuous, piecewise linear, and at regular points only the weakest block contributes a gradient. Therefore $\E|\nabla T|^2\le k|E(B)|$. For the noisy copy $T'$ at deficit $p$, Hermite expansion gives $\E(T-T')^2\le2p\E|\nabla T|^2$. Using \eqref{eq:smallball} once more yields
+\begin{equation*}
+ 1-C(p)\le C_B(\epsilon+p n^2/\epsilon^2).
+\end{equation*}
+Choose $\epsilon$ small depending on $q,B$, followed by $p=c_{B,q}/n^2$ sufficiently small. This proves the lower bound.
+\end{proof}
+
+The use of independent marks across the chains is essential to the counting argument given here. In the ordinary free square the base-edge subdivision length is one, and \eqref{eq:main} gives only the reciprocal-distance bound. Establishing a further gain in that setting would require additional input.
+
+\end{document}

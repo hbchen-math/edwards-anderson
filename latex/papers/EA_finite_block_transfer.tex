@@ -1,0 +1,200 @@
+\documentclass[11pt]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,microtype}
+\usepackage[a4paper,margin=1.02in]{geometry}
+\usepackage[colorlinks=true,allcolors=blue]{hyperref}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{proposition}[theorem]{Proposition}
+\numberwithin{equation}{section}
+\newcommand{\E}{\mathbb E}
+\newcommand{\PP}{\mathbb P}
+\newcommand{\R}{\mathbb R}
+\newcommand{\one}{\mathbf 1}
+\newcommand{\cD}{\mathcal D}
+\newcommand{\Var}{\operatorname{Var}}
+\newcommand{\eps}{\varepsilon}
+\setlength{\emergencystretch}{1.5em}
+\title{What can a distant boundary learn about a fixed block?\\
+\large Additive functions of a Gaussian separator in the planar spin glass}
+\author{EA project research note}
+\date{December 2026}
+\begin{document}
+\maketitle
+
+\begin{abstract}
+We refine the stationary crossing construction by charging each time the Hermite support uses two or more short blocks on the same transverse cut. Under persistence of linear Hermite mass, this gives nearly exact transmission of an additive statistic of a Gaussian separator by the optimized boundary scores. Each summand uses a block of bounded length at any prescribed accuracy. Even a single block must support a smooth odd statistic predictable to that accuracy when the remaining inputs are revealed to the decoder. The block and statistic can be selected before seeing any separator inputs. In particular, on a set of block inputs of uniformly positive probability, reversing all signs on that block must be visible for nearly every realization of the rest of the line. The required upper bound on transmission remains open.
+\end{abstract}
+
+\section{A test with a fixed number of consecutive bonds}
+
+On a free square $[L]^2$ with independent standard Gaussian bonds maximize $\sum_{e=uv}J_e\sigma_u\sigma_v$ over signs. With normalized product Hermites $H_\alpha$, consider the hypothesis that for some $C,\xi>0$ along a sequence with $d=|x-y|_1\to\infty$ and $x$ of depth at least $\xi d$,
+\begin{equation}\label{e:hyp}
+       \limsup \sum_{|\alpha|\le Cd}
+          (\E[\sigma_x\sigma_y H_\alpha])^2>0 .
+\end{equation}
+We use the stationary argument of \cite{st}. All the tests below concern separate finite squares $Q_m=\{0,\ldots,m\}^2$. Prescribe the signs $\tau$ on the entire rim, omit the perimeter bonds and denote the optimal score by $S_\tau$. The observed vector is
+\[
+             U=(S_\tau-S_+)_{\tau},
+\]
+where $+$ denotes the all-plus assignment. The inputs $X$ are the Gaussian couplings of all horizontal bonds between two adjacent columns $j,j+1$, on rows $1,\ldots,m-1$. Let $K$ consist of all remaining bonds. Write $\E_k,\PP_k$ for expectation and probability with $K=k$ fixed, so $X$ retains its standard product law.
+
+Partition the input line into consecutive blocks of a fixed length $B$, allowing an arbitrary deterministic offset and disregarding incomplete end blocks. For a deterministic segment $D$ of rows let $\mathcal B(D)$ denote the complete blocks within it. Call
+\[
+           H(X)=\sum_{I\in\mathcal B(D)} h_I(X_I)
+\]
+additive and odd if each $h_I$ is odd under $z\mapsto-z$. For scalar $H$ in Gaussian $H^1$ let $\cD(H)=\E_k\|\nabla_X H\|^2$. A conditional variance of a vector will mean expected squared distance from its conditional mean, conditional on the given information.
+
+\begin{theorem}\label{t:main}
+Suppose \eqref{e:hyp}. Given $0<\gamma<1$ there is a finite $M$ such that the following holds for each $0<\delta<1/4$. There is a fixed integer $B$ and there are lengths $b_m=o(m)$ such that for every deterministic choice of columns, offset and segment $D$ with $|D|\ge b_m$, with limiting lower probability at least $1-\gamma$ over $K$, both assertions below hold.
+\begin{enumerate}
+\item There is an additive odd scalar $H$ with $\E_k H^2=1$, $\cD(H)\le M$ and
+\begin{equation}\label{e:add}
+             \E_k\Var_k(H\mid U)\le\delta .
+\end{equation}
+\item There are a block $I\in\mathcal B(D)$ and an odd scalar $h=h(X_I)$ with $\E_k h^2=1$, $\cD(h)\le M$ and
+\begin{equation}\label{e:one}
+             \E_k\Var_k(h\mid U,X_{I^c})\le\delta^2 .
+\end{equation}
+In particular there is a set of block values of Gaussian measure at least $c(M)>0$ on which
+\begin{equation}\label{e:visible}
+  \PP_k\{U(X)=U(X^I)\mid X_I\}\le\delta ,
+\end{equation}
+where $X^I$ reverses all inputs of $I$.
+\end{enumerate}
+All choices are allowed to depend on $k$ and are made before observing $X$. The energy bound and $c(M)$ are independent of the accuracy and block length. One can require the two claims on a fraction at least $1-\gamma$ of a deterministic partition of $D$ into a diverging number of disjoint shorter segments, apart from a possible remainder.
+\end{theorem}
+
+The information given to the decoder in \eqref{e:one} matters. Equation \eqref{e:visible} uses the same other inputs in the two tables and averages over their entire Gaussian distribution. The block length can increase when the requested error decreases.
+
+\paragraph{A finite matrix test.}
+Let $\Psi$ list all normalized Hermite polynomials of odd total degree at most $R$ on individual blocks within $D$, and define
+\begin{equation}\label{e:matrix}
+     A(k)=\E_k\big[\E_k(\Psi\mid U)\E_k(\Psi\mid U)^{\mathsf T}\big].
+\end{equation}
+For a single block $I$ let $A_I(k)$ use only its polynomials and condition the inner means on $(U,X_{I^c})$. These matrices are positive contractions.
+\begin{corollary}\label{c:matrix}
+Under \eqref{e:hyp}, for any fixed $0<\gamma,\eta<1$ one can take fixed $B,R$ such that, in the setting of Theorem~\ref{t:main}, with limiting lower probability at least $1-\gamma$ the matrix $A(k)$ has a diverging number of eigenvalues at least $1-\eta$, and $\|A_I(k)\|\ge1-\eta$ for a diverging number of distinct blocks $I$.
+\end{corollary}
+
+Failure of any of these necessary conditions for all choices of constants would imply $r p_q\to0$ uniformly over side-$r$ windows in larger free squares at each fixed level $0<q<1$ of the mean distinct-pair response. Indeed failure excludes \eqref{e:hyp}, so the argument of \cite[Corollary 1.2]{st} applies. The transfer estimates do not establish such failure.
+
+\section{A block penalty in the stationary construction}
+
+For a horizontal separator $C$ and a partition $\mathcal P$ of its bonds, set
+\[
+       L_{C,\mathcal P}(g)=
+          \sum_{I\in\mathcal P}\E\Var_I(g)-\E\|g\|^2 ,
+\]
+where $\Var_I$ conditions on every variable except the Gaussian bonds of $I$. Write $\overline L_{C,B}$ for the average over the $B$ offsets of blocks of size $B$, keeping the clipped blocks at both ends. If $g$ is odd under reversing $C$ then these quantities are nonnegative. In its Hermite expansion, each term uses at least one block, and its weight in $L_{C,\mathcal P}$ equals the number of occupied blocks minus one. Occupation here means positive total degree of either parity.
+
+\begin{lemma}\label{l:refine}
+Under \eqref{e:hyp}, for each $\beta>0$ there is an integer $B$ for which the conclusion of \cite[Theorem 1.1]{st} holds with the additional bound
+\begin{equation}\label{e:penalty}
+               \sum_C \overline L_{C,B}(g)\le\beta w .
+\end{equation}
+Here $C$ runs over the $2w$ consecutive horizontal separators of the rectangle, and the constants $M_0,H$ in its energy and height bounds are independent of $\beta$. The slope may depend on $\beta$.
+\end{lemma}
+
+\begin{proof}
+We detail the changes in \cite[Sections 2--5]{st} since the use of a fixed $B$ requires an order of limits. Recall its stationary limit of the Hermite lists, taken under the low-degree conditioning. At every time $i$ there are finitely many marks of total degree $Z_i$ with integrable $Z_0$. Marks whose heights differ by finite amounts lie in the same class. Distinct classes are infinitely separated. Classes with odd horizontal parity have representatives at every time. At positive probability there is a reached odd class, and one can select the lowest such class with a limiting slope $S$ and with $Z_*=\lim N^{-1}\sum_{i=0}^{N-1} Z_i\le B_1/2$, using the constant $B_1$ of that proof.
+
+Fix $0<u<1$. For a positive integer $l$ put
+\[
+ R_l(i)=Z_i\one_{\{\text{some odd class at }i\text{ has horizontal marks of diameter greater than }l\}} .
+\]
+This stationary integrable variable has expectation tending to zero as $l\to\infty$. Its ergodic average $R_l^*$ is also the backward average and is measurable from the infinite past without reachability labels. Take $l$ so large that imposing $R_l^*<u/2$ retains positive probability in the event used to select the slope. Choose the slope $s$ in the support of the selected slope on that restricted event. Finally choose $B\ge l/u$.
+
+For the prediction lemma of \cite{st}, keep the symbols $a,\delta_0=a/100,N=4Kw$ for the window accuracy, the prediction tolerance and the future length. In this paragraph $K$ is the integer parameter of that construction. Include the additional past condition $R_l^*<u/2$ in the ideal prediction rule. In the finite tests for each prediction with line $p(i)$ add
+\begin{equation}\label{e:spread}
+    \sum_{0\le i<N} Z_i\one_{\{\text{horizontal marks in } |v-p(i)|\le3Hw
+                       \text{ have diameter greater than }l\}}\le uN .
+\end{equation}
+Empty lists have diameter zero. In the stationary limit this band can contain only members of the predicted odd class since the anchor has finite distance to the line at every finite index. Thus the sum is bounded by $\sum_i R_l(i)$ and the additional test fails with probability tending to zero. For fixed $w$ its finite comparisons pass to the finite models as in the prediction lemma. The backward average condition is available to the same finite-cylinder approximations. For every fixed $a$ the choice of slope ensures positive probability of the required slope neighborhood even with the extra condition. Hence the constants giving a positive density of predictions may change, but remain independent of the integer $K$. The same argument applies with a larger fixed band for extended heights.
+
+For an index $\alpha$ let $n_{C,\mathcal P}(\alpha)$ count the occupied blocks. Add to the weight $W_Q$ of a test rectangle in \cite[Section 4]{st} the nonnegative expression
+\begin{equation}\label{e:added}
+     u^{-1}\sum_{C\subset Q}\overline{(n_{C,\mathcal P}(\alpha)-1)_+} ,
+\end{equation}
+where the bar again averages the $B$ offsets. In successful starts the rectangles lie within the tested bands. On each horizontal list of diameter at most $l$ in the band, the fraction of offsets cutting between extremal occupied rows is at most $l/B$. The excess count is always at most $Z_i$. Thus \eqref{e:spread} and $\sum Z_i\le B_1N$ bound the total added cost over the disjoint rectangles of such a start by $(1+B_1)N$. The bound on successful costs therefore retains a constant independent of $u,a$. For failed starts, before multiplying by $u^{-1}$ the new sum is bounded by the total future degree. The truncated cost estimate of \cite[Section 4]{st} uses a factor $2+a^{-2}$ there. One simply replaces it by $2+a^{-2}+u^{-1}$ and takes the failure threshold coefficient correspondingly smaller before applying the prediction lemma. This adjustment is allowed since its failure tolerance is arbitrary. In particular the constants in the combined truncated cost remain independent of $u,a$.
+
+The spectral conversion in \cite[Section 5]{st} only uses diagonal nonnegative weights commuting with terminal gauges, the bounds on good and truncated costs, and domination of total degree for compactness. These hold for the modified weight. On the admissible subspace each separator has odd total parity, so the quadratic form associated with \eqref{e:added} is exactly $u^{-1}\sum_C \overline L_{C,B}$. We obtain a vector $g_0$ of mean squared norm one, with $\E(\|g_0\|-1)^2$ arbitrarily small for all sufficiently large $w$, and
+\[
+        \sum_C \overline L_{C,B}(g_0)\le C_1 u w
+\]
+for an absolute-in-$u,a$ constant $C_1$. The original energy bounds are preserved with modified constants. Under projection to the unit ball each block variance can only decrease, by the formula using independent copies of that block. The loss of mean squared norm can be made as small as desired and enters the sum of $\overline L$ only $2w$ times. First choose $u$ so $C_1u<\beta/2$, and then make this loss smaller than $\beta/4$. As in \cite{st} the window accuracy can be taken arbitrarily small after $u,B,s$ have been fixed, since the added past condition was imposed before selecting the slope. This proves \eqref{e:penalty}.
+\end{proof}
+
+\section{An additive projection and its conditional errors}
+
+Take a rectangle as in Lemma~\ref{l:refine} of half-width $w=10m$, with a sequence of window accuracies $a_m\downarrow0$ decreasing sufficiently slowly. We recall the properties needed here. The columns are $0,\ldots,2w$, the rows $-Hw,\ldots,Hw$, and the vertical end bonds are absent. Its observable $g$ is a Hilbert-valued function of the optimized rim score differences. Vertex gauge invariance away from the end windows and oddness at either window make $g$ odd under reversal of each entire horizontal separator. Moreover
+\[
+    \|g\|\le1,\qquad \E\|g\|^2\ge1-a_m,\qquad
+    \cD(g)\le M_0w,\qquad \cD_{\rm off}(g)\le a_m w .
+\]
+Here $\cD$ sums Gaussian derivative energies on the rectangle and the last subscript restricts to midpoint distances $|v-s(z-w)|>a_m w$ in column and row coordinates $(z,v)$. We have $|s|\le H-5$.
+
+Among the separators at columns between $w-2m$ and $w+2m$ take one with
+\begin{equation}\label{e:good}
+    \cD_C(g)\le C_2,\qquad
+    \cD_{C,\rm off}(g)\le C_2a_m,\qquad
+    L_{C,\mathcal P}(g)\le C_2\beta
+\end{equation}
+for one offset of its block partition. Indeed average the sum of the three quantities divided respectively by $1,a_m,\beta$ and then choose an offset. The constant $C_2$ is independent of $\beta$. Place the separator of $Q_m$ on $C$. In a deterministic interval of length
+\[
+          l_m=\lceil 2 a_m w + 8B+10\rceil
+\]
+in the input line, center the intersection with the test strip up to a translation of at most $B$ rows, aligning the prescribed offset with the offset chosen on $C$. Every block meeting the strip on $C$ now lies completely inside the interval. The square fits strictly inside the rectangle by the bounds on the slope and the chosen column. Complete the rectangle with independent standard Gaussians, including the omitted perimeter of $Q_m$.
+
+Write $Y$ for all Gaussian variables on $C$, so $Y=(X,Z)$ with $Z$ the exterior part. Write $K_*$ for $K$ and the completion off $C$. In these variables the resulting $G=g(Y,K_*)$ is measurable in $(U,Z,K_*)$. Indeed once the spins on the square rim are prescribed the optimized score within is a table entry up to a common additive constant. Maximizing also over those rim spins yields each rectangular score up to that same constant.
+
+Use the orthogonal decomposition of $G$ into functions of subsets of the independent blocks in $Y$, conditionally on $K_*$. Each term is centered in every block it uses, and is obtained by conditional projections onto constants and their orthogonal complements on the blocks. The empty term is zero by oddness. For a block $I$ let
+\[
+              h_I(Y_I,K_*)=\E[G\mid Y_I,K_*] .
+\]
+It is odd. Keep only these one-block terms on complete blocks inside the chosen interval, and denote their sum by $H_*$. The conditional coefficients of $H_*$ are independent of $Z$ and of all the $X$ inputs. In particular their only randomness apart from the arguments $X_I$ comes from $K_*$. We have
+\begin{align}
+  \E\|G-H_*\|^2+
+     \sum_{I\in\mathcal P}\E\Var_I(G-H_*)
+      &\le C_3(\beta+a_m),\label{e:error}\\
+     \sum_{I\ \mathrm{kept}}\E\|h_I\|^2
+        &\ge1-C_4(\beta+a_m),\qquad
+     \sum_{I\ \mathrm{kept}}\cD_I(h_I)\le C_2 .\label{e:energy}
+\end{align}
+Indeed for terms on $k\ge2$ blocks the first line counts their mass $1+k\le3(k-1)$ times, controlled by $L_{C,\mathcal P}(g)$. Every discarded one-block term uses an off-strip bond, so its mass is charged to the second bound in \eqref{e:good}. Orthogonality gives the mass estimate, and conditional projections contract derivative energies on retained inputs.
+
+Let $\mathcal R=(U,Z,K_*)$. The following two estimates use different information at the decoder.
+\begin{align}
+       \E\Var(H_*\mid\mathcal R)&\le C_3(\beta+a_m),\label{e:dec1}\\
+    \sum_{I\ \mathrm{kept}}\E\Var(h_I\mid\mathcal R,X_{I^c})
+                  &\le C_3(\beta+a_m).\label{e:dec2}
+\end{align}
+For the first use $G$ as a predictor. For the second, conditioned on $(\mathcal R,X_{I^c})$, both $G$ and $H_*-h_I$ are known. The conditional variance thus equals that of $G-H_*$. Forgetting $U$ can only increase its average, giving the corresponding block variance on the first line of \eqref{e:error}. At fixed $K_*$, $Z$ is independent of $(X,U)$ and of all $h_I$. Consequently it can be removed from both conditioning lists.
+
+\begin{proof}[Proof of Theorem~\ref{t:main}]
+Fix a small $0<\gamma_0<1$ depending only on $\gamma$. By \eqref{e:energy}, the conditional mass of the kept sum given $K_*$ is at most one and is at least $1/2$ except on an event of probability at most $2C_4(\beta+a_m)$. With probability at least $1-\gamma_0$ this mass bound holds, the conditional energy is at most $4C_2/\gamma_0$, and the sum of conditional errors in \eqref{e:dec1}--\eqref{e:dec2} is at most $8C_3(\beta+a_m)/\gamma_0$, provided $\beta$ is small enough and $m$ large. This follows by Markov's inequality.
+
+At such a fixed $K_*$, decompose $H_*$ in a countable orthonormal basis of its target. Weight each nonzero scalar component by its squared $L^2$ norm divided by the conditional mass. The weighted average energy after variance normalization is at most $8C_2/\gamma_0$. The corresponding average error of the first predictor is at most $16C_3(\beta+a_m)/\gamma_0$. Hence one scalar component after normalization has both energy and error at most four times their respective bounds. Repeat the argument with weights on pairs consisting of a kept block and a scalar component of $h_I$, using the second predictor. This yields the single-block assertion with the same bounds. Taking $\beta$ sufficiently small in terms of $\gamma_0,\delta$ makes both errors at most $\delta^2$ for all sufficiently large $m$. The energy bound $M$ depends only on $\gamma_0$ and $C_2$.
+
+The extra variables in $K_*$ need only supply witnesses. Whenever the construction succeeds for a completion of $k$, the two claims hold for that $k$, since the input law remains the product Gaussian law. Equivalently one may use a countable dense family of odd Hermite polynomials in Gaussian $H^1$, with slack in the bounds just obtained, and select the first successful witness. This also ensures measurable selection.
+
+To see \eqref{e:visible}, put $p(z)=\PP_k(U(X)=U(X^I)\mid X_I=z)$. For every predictor using $(U,X_{I^c})$, on the equality event it gives identical answers at $X,X^I$. The average squared error there is at least $h(X_I)^2$ by oddness. Thus $\E_k h^2p\le\delta^2$, and the tilted probability measure with density $h^2$ assigns at least $1-\delta$ to $A=\{p\le\delta\}$. It has relative entropy at most $2M$ against Gaussian measure. For completeness, for smooth bounded positive $f$ bounded away from zero, Gaussian integration by parts along the Ornstein--Uhlenbeck semigroup $T_t$ gives
+\[
+   \operatorname{Ent}(f)=\int_0^\infty
+       \E\frac{|\nabla T_t f|^2}{T_t f}\,dt
+       \le \int_0^\infty e^{-2t}\E\frac{|\nabla f|^2}{f}\,dt .
+\]
+The inequality is conditional Cauchy--Schwarz after commuting the gradient. Apply this to the square of a smooth bounded approximation to $h$ plus a positive constant, then pass to $h$ by Gaussian $H^1$ approximation and lower semicontinuity. This proves the entropy bound. Coarsening to $A,A^c$ now gives $2M\ge(1-\delta)\log(1/\PP_k(A))-\log 2$. We can take $c(M)=\exp[-2(2M+\log2)]$.
+
+Finally $l_m=o(m)$. Take $b_m=\lceil\sqrt{m l_m}\rceil$ and use disjoint successive intervals of length $l_m$ within $D$. There are at least $\lfloor b_m/l_m\rfloor\to\infty$. The preceding single-interval probability bound is uniform. Taking $\gamma_0<\gamma^2$ and applying Markov to the fraction of failures proves the simultaneous assertion and the theorem.
+\end{proof}
+
+\begin{proof}[Proof of Corollary~\ref{c:matrix}]
+Choose the accuracy in Theorem~\ref{t:main} so that $\delta<\eta/32$. Truncate the scalar functions at degree $R$ with $M/(R+1)\le\eta/32$. Each loses squared norm at most $\eta/32$, and its distance to the relevant predictor space is at most $\sqrt{\delta}+\sqrt{\eta/32}$. Normalize again. The new squared prediction error is at most $\eta/2$, so the coefficient vector has Rayleigh quotient at least $1-\eta/2$ in \eqref{e:matrix} or in the appropriate single-block matrix. The vectors obtained for the full matrix on disjoint successful intervals are orthonormal by disjoint support. On their span the compression of $I-A(k)$ has trace at most $\eta/2$ times its dimension. At least half of that dimension therefore has Rayleigh quotient for $A(k)$ at least $1-\eta$. The variational principle gives the claim.
+\end{proof}
+
+\begin{thebibliography}{9}\raggedright
+\bibitem{st} EA project, \emph{A stationary crossing process for the odd Hermite support}, research draft \texttt{EA\_stationary\_corridors.tex}.
+\end{thebibliography}
+\end{document}

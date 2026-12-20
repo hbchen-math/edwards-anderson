@@ -1,0 +1,263 @@
+\documentclass[11pt]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,booktabs,microtype}
+\usepackage[a4paper,margin=1.08in]{geometry}
+\usepackage[colorlinks=true,allcolors=blue]{hyperref}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{proposition}[theorem]{Proposition}
+\newcommand{\E}{\mathbb E}
+\newcommand{\PP}{\mathbb P}
+\newcommand{\R}{\mathbb R}
+\newcommand{\Var}{\operatorname{Var}}
+\newcommand{\tr}{\operatorname{tr}}
+\newcommand{\op}{\mathrm{op}}
+\newcommand{\HS}{\mathrm{HS}}
+\newcommand{\one}{\mathbf 1}
+\newcommand{\av}[1]{\langle #1\rangle}
+\newcommand{\dd}{\,\mathrm d}
+\numberwithin{equation}{section}
+\setlength{\emergencystretch}{1em}
+\newcommand{\Cov}{\operatorname{Cov}}
+\newcommand{\Lip}{\operatorname{Lip}}
+\title{A mixed score distinguishes a spatially varying hierarchy\\
+\large Two times, one new label and a signed insertion comparison}
+\author{EA project research notes}
+\date{19 December 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+Marked predictions for a single coordinate at each time imply all additive covariance derivative identities. They leave room for nonconstant continuous paths. In the hierarchy obtained by resampling adjacent levels we exhibit a mixed prediction that fails, with a definite sign and a polynomial lower bound at short times. For positive field variance on a high-dimensional torus we give a projected statistic for which this mixed prediction is valid to any prescribed inverse power on short displacements, under the insertion and local law inputs of the EA project. The argument uses a single terminal on each of two independent smoothing segments of one connected path. The signed average is taken before approximating the score.
+\end{abstract}
+
+\section{The prediction}
+Take a jointly exchangeable family of overlap arrays $U(x)=(U_{ab}(x))$ indexed by sites or times $x$. For any score $C_{ab}$ symmetric in its two labels and any bounded mark $F$ on the first $l$ labels put
+\[
+ \mathcal D_l(F;C)=\E F\left(lC_{1,l+1}-\sum_{a=2}^l C_{1a}-\E C_{12}\right).
+\]
+For locations $x,z$ set $C_{ab}=U_{ab}(x)U_{ab}(z)$. The two-label test considered here is
+\begin{equation}\label{e:two}
+ \mathcal D_2(C_{12};C)
+ =2\E C_{12}C_{13}-\E C_{12}^2-(\E C_{12})^2 .
+\end{equation}
+This quantity uses three replicas. When the one-site marked predictions hold for every anchor, the discrepancy vanishes for all additive scores $C_{ab}=\sum_i f_i(U_{ab}(x_i))$, with the $f_i$ arbitrary bounded functions. For these scores also
+\begin{equation}\label{e:ac}
+ \E F\left(\sum_{\substack{a,b\le l\\ a\ne b}} C_{ab}
+      -2l\sum_{a\le l} C_{a,l+1}+l(l+1) C_{l+1,l+2}\right)=0 .
+\end{equation}
+
+
+Indeed apply the marked prediction with anchor $l+1$ and $l+1$ old labels to the last term, then apply the $l$-label predictions with all the remaining anchors. This is the zero covariance derivative identity of \cite[Section 2]{ac} when the diagonal is constant. Signed linear combinations are allowed in \eqref{e:ac} by linearity. The same reasoning applies to linear combinations of products of the additive expressions in parentheses taken in successive disjoint new label sets, since each later expression is tested against an old mark. All these assertions hold in the process of \cite{resample}.
+
+There is also a zero-field version of this observation. Give the labels independent fair signs $s_a$, independent of all hierarchies, and replace each entry by $s_as_b Q_{ab}(x)$ using the same signs at every location. Predictions for even scores still hold against every old mark of the signed histories, by conditioning first on the signs. The mixed product in \eqref{e:two} is unchanged. Odd covariance directions need separate treatment. For instance for $C_{ab}=s_as_b Q_{ab}(x)$ with $l=2$, $F=C_{12}$, the left side of \eqref{e:ac} is $2\E C_{12}^2$, since each term with a fresh sign has zero mean.
+
+\begin{theorem}\label{t:defect}
+For the stationary process $Q$ of \cite[Theorem 1.1]{resample} and $C_{ab}=Q_{ab}(0)Q_{ab}(h)$,
+\[
+ \mathcal D_2(C_{12};C)\le -c h^5\qquad(0<h\le1)
+\]
+for some numerical $c>0$. The discrepancy is nonpositive at every fixed lag.
+\end{theorem}
+The exponent in the bound is deliberately coarse. In particular the mixed score cannot be inferred from the one-site predictions, even when all earlier coordinates can be observed at arbitrary times.
+
+\section{A calculation with three labels}
+
+Use the finite construction in \cite[Sections 2 and 3]{resample}. There are $M$ levels $q_i=(i-1/2)/M$, each of mass $1/M$, and each neighboring level pair is resampled conditionally on its collapse at rate $2M^2$. Write $X=Q_{12}$, $Y=Q_{13}$ and $Z=Q_{23}$ for this finite process. Its three-label semigroup $T_s$ and one-entry semigroup $P_s$ are reversible. By restriction the latter acts on each entry of the triple, even conditional on the full starting state. Its generator is the nearest-neighbor reflecting walk of rate $M^2$ to each available neighbor. By the one-point marked identity the stationary joint law of $X,Y$ is the equal mixture of identical and independent uniform grid values.
+
+
+Let $f(q)=q$, $g_t=P_t f$, and set
+\[
+ b_t(q_i)=M^2\sum_{|j-i|=1}(g_t(q_j)-g_t(q_i))^2
+\]
+using available indices only. For the three-label generator write $\Gamma_t$ for its jump rate times the product of the increments of $g_t(X)$ and $g_t(Y)$, summed over all possible jumps. This is the extra term in the generator product rule.
+\begin{lemma}\label{l:rate}
+For $0\le t\le1$ and $M\ge2$,
+\[
+ c\sin^2(\pi q_i)\le b_t(q_i)\le 2,
+ \qquad \E|\Gamma_t-\one_{\{X=Y\}} b_t(X)|\le C/M .
+\]
+The second inequality and the upper bound on $b_t$ hold for all $t\ge0$.
+\end{lemma}
+\begin{proof}
+The successive differences $v_i(t)=M(g_t(q_{i+1})-g_t(q_i))$ solve the discrete heat equation with generator $M^2$ times the second difference, on $1\le i<M$, with zero boundary values at $0,M$ and initial values one. The comparison principle gives
+\[
+ e^{-4M^2\sin^2(\pi/(2M))t}\sin(\pi i/M)\le v_i(t)\le1 .
+\]
+The lower comparison is the first eigenfunction. Since $\sin(\pi q_i)$ is at most twice the larger adjacent edge sine, the first claim follows.
+
+When $X\ne Y$ both can move at once only at neighboring levels. The absolute jump product times rate is at most two and the event has probability at most $1/M$. When $X=Y$ the difference $b_t(X)-\Gamma_t$ is half the sum of the rates times the squared differences of the two increments. Only jumps from equality to distinct values matter. Each such jump goes to neighboring levels and contributes a squared difference at most $1/M^2$. By reversibility the total stationary rate of these jumps is at most the stationary mass of neighboring distinct values times $2M^2$. This proves the estimate without resolving the third coordinate at a merger.
+\end{proof}
+
+
+\begin{proof}[Proof of Theorem~\ref{t:defect}]
+Let $H=XY$ as a function of the triple and use brackets for stationary inner products, with the space determined by the arguments. For fixed $h>0$, differentiation of $T_s(g_{h-s}(X)g_{h-s}(Y))$ and integration give
+\[
+ \langle H,T_h H\rangle
+ =\langle H,g_h(X)g_h(Y)\rangle+\int_0^h\langle T_s H,\Gamma_{h-s}\rangle\dd s .
+\]
+Here the two first-order terms cancel by restriction, and reversibility moves $T_s$ to the first factor. The scalar version is
+\[
+ \langle f^2,P_h f^2\rangle
+ =\langle f^2,g_h^2\rangle+\int_0^h\langle P_s f^2,b_{h-s}\rangle\dd s.
+\]
+The two-point stationary mixture gives
+\[
+ 2\langle H,g_h(X)g_h(Y)\rangle
+ =\langle f^2,g_h^2\rangle+\langle f,P_h f\rangle^2 .
+\]
+On $\{X=Y\}$ we have, by the restriction property,
+\[
+ 2T_s H=2(P_s f^2)(X)-T_s\big((X-Y)^2\big).
+\]
+Also $\PP(X=Y\mid X)=(1+1/M)/2$. Thus for the finite chain the discrepancy in \eqref{e:two} equals
+\begin{equation}\label{e:deficit}
+ -\int_0^h\E\left[
+ \one_{\{X(0)=Y(0)\}} b_{h-s}(X(0))
+       (X(s)-Y(s))^2\right]\dd s+O(h/M)
+\end{equation}
+by Lemma~\ref{l:rate}. This already proves the nonpositive sign in the limit.
+
+
+For the quantitative bound write $I_s=\one_{\{X(s)=Y(s)\}}$, $L_s=\cos(\pi X(s))-\cos(\pi Z(s))$. Ultrametricity implies $I_s L_s\ge0$ and $\E I_s L_s\ge c_0>0$ uniformly in large $M$. Indeed $X\le1/4,\ Z\ge3/4$ has probability bounded below by the stationary mixture for $X,Z$, and forces $X=Y$. The function $\cos(\pi q)$ is an eigenfunction of the scalar generator with eigenvalue $-\lambda_M=-4M^2\sin^2(\pi/(2M))$. By restriction and stationarity,
+\[
+ \E (I_s-I_0)L_s=(1-e^{-\lambda_M s})\E I_0 L_0 .
+\]
+The two directions of change of $I$ have equal probability and $|L_s|\le2$. Hence for $0<s\le1$,
+\[
+ \PP\{I_0=1,\ I_s=0\}\ge c_1s .
+\]
+On this event discard $X(0)$ within $a s$ of either boundary and $0<|X(s)-Y(s)|<a s$. The cost is at most $C a s+C/M$ by the one-time marginals. Take $a$ a sufficiently small numerical constant. For $h\le1$, $h/2\le s\le h$ and sufficiently large $M$ depending on $h$, the remaining event has probability at least $c_1s/2$. On it $b_{h-s}(X(0))\ge c s^2$ by Lemma~\ref{l:rate}, and the squared difference is at least $a^2s^2$. Thus the integral in \eqref{e:deficit} is at least $c h^5$. The discrepancy itself uses only continuous functions of finitely many entries, so convergence to the process in \cite{resample} proves the theorem.
+\end{proof}
+
+For the spatial example of \cite[Theorem 5.1]{resample}, condition on the two random times. Use their absolute difference in Theorem~\ref{t:defect}. Removing the conditioning subtracts the square of the conditional mean in \eqref{e:two} after averaging, so one must check the resulting variance term. In particular a direct averaging of the signed deficit is insufficient without a correction.
+
+
+\begin{corollary}\label{c:spatial}
+For the stationary torus example of \cite[Theorem 5.1]{resample}, \eqref{e:two} is at least $c d^{-4}$ at each adjacent pair of sites for all sufficiently large $d$.
+\end{corollary}
+\begin{proof}
+First the absolute fixed-time deficit in Theorem~\ref{t:defect} is $o(h^2)$ as $h\downarrow0$. Indeed in the finite calculation use $b_t\le2$ and majorize the indicator in \eqref{e:deficit} by a continuous cutoff equal to one when $X(0)=Y(0)$ and supported on $|X(0)-Y(0)|\le\eta$. Pass to the limit in the resulting upper bound by bounded convergence, then let $\eta\downarrow0$. In the continuous process this gives the bound
+\[
+ 2\int_0^h\E[\one_{\{X(0)=Y(0)\}}(X(s)-Y(s))^2]\dd s .
+\]
+The probability that $X(0)=Y(0)$ but $X(s)\ne Y(s)$ tends to zero. By reversibility it equals that of the reverse change, which tends to zero by continuity on $X(0)\ne Y(0)$. The fourth moments of the coordinate increments are $O(s^2)$ by the Gaussian tail. Cauchy--Schwarz now gives the assertion.
+
+For the continuous process let $m(h)=\E X(0)X(h)$. The folding construction gives $m(h)=m(0)-h+o(h)$ because the mean squared increment divided by $h$ tends to two. Indeed condition on the uniform initial value and use the Gaussian increment before folding as a dominating bound after division by $\sqrt h$. For an adjacent pair on axis $i$, the absolute lag is
+\[
+ H=\frac{L_i\sin(\pi/L_i)}{\pi d^2}|\sin\theta|
+\]
+with $\theta$ uniform on $[0,2\pi]$. Thus $\Var m(H)\ge c d^{-4}$ uniformly, for large $d$. The unconditional discrepancy is the mean conditional discrepancy plus $\Var m(H)$ by \eqref{e:two}. The first term is $o(d^{-4})$, proving the claim.
+\end{proof}
+
+
+\section{Two terminals in the positive-variance model}
+
+Use the Gaussian torus of \cite{linear}, with positive field variance and parameters covered by its local law and projected comparison. In particular all sides are at least three. Write $X^{ab}_i=\sigma_i^a\sigma_i^b$ and $R^{ab}=SX^{ab}$ for simple walk $S$ on all axes. Fix a set of active axes of size $\lfloor d/2\rfloor$ or $\lceil d/2\rceil$. The distance in this section is graph distance.
+
+\begin{theorem}\label{t:ea}
+Assume the estimates of \cite{buffer,identify,dis,linear}. For every fixed $A>0$ and fixed $l_0\ge2$, there is a translation-equivariant bounded projected field $U$ of pairs of replicas and the ordinary disorder, including a fixed Gaussian splitting of the site fields, with
+\[
+ \sup_x \E_0|U_{12}(x)-R_x^{12}|^2=o(1).
+\]
+One may take $|U|\le1$. On the first $l_0+1$ labels at any site the expected squared Euclidean distance of its vector of unordered off-diagonal entries from
+\[
+ \mathcal C=\operatorname{conv}\{(s_as_b)_{a<b}:\ s\in\{-1,1\}^{l_0+1}\}
+\]
+is at most $d^{-A}$. For all $x,z$ differing only on active axes with $\operatorname{dist}(x,z)\le d/\log^4d$ and $C_{ab}=U_{ab}(x)U_{ab}(z)$,
+\begin{equation}\label{e:mixed}
+ |\mathcal D_l(F;C)|\le d^{-A},\qquad 2\le l\le l_0.
+\end{equation}
+Here the law in $\mathcal D_l$ is the full ordinary law. The mark $F$, bounded by one, can depend on at most $d^5$ entries of $U$ on the first $l$ labels at arbitrary specified sites, with polynomial Lipschitz constant. The two sites in the score can coincide.
+\end{theorem}
+
+The finite-list proximity to the convex hull gives a comparison to Gram matrices with diagonal one. We make no assertion of exact positive semidefiniteness for $U$. The comparison to $R$ is qualitative and cannot transfer the error $d^{-A}$ to the latter. For the test \eqref{e:two} divide the mark by its constant bound before using the theorem and increase $A$ if necessary.
+
+
+\subsection{Signed comparison of a fixed terminal product}
+
+We use the path and lift of \cite[Section 1]{buffer}, with spacing constant two, pool exponent one, and two marked layers separated from each other and the ends by the prescribed constants. The base path is simple and has length at most $d$. In the next lemma $v,w$ are the marked base positions, $t_v,t_w$ their terminals, $D$ the whole lifted path and $Z_v,Z_w$ the bounded local corrections of that paper. The fixed base path, in particular its two local sections, is given before the lifts. The letters $X,Z$ use the same pair $a,b$ throughout.
+
+\begin{lemma}\label{l:prod}
+For every fixed $B>0$ one can choose the fixed constants of the lift and the local correction such that
+\begin{equation}\label{e:prod}
+ \left|\E_{\rm lift}\E_D F X_{t_v}X_{t_w}
+            -\E_0 F Z_v Z_w\right|\le d^{-B}.
+\end{equation}
+Here $F$ uses at most $l_0+1$ replicas, including $a,b$ in this allowance, is bounded by one, is fixed before the lift, and changes by at most $e^{-cd}$ on arbitrary changes to at most $d^3$ spins or inputs. The insertion estimates can use two disjoint palettes of pools and colors on consecutive sections, each with the original period inside that section, with the marks far from the junction.
+\end{lemma}
+
+\begin{proof}
+We specify the modifications of \cite[Sections 2--5]{buffer}. In that proof the pool conditions used are a lower bound $c'd$ on each pool size, mutually disjoint pools within every $2W$ consecutive draws for width $W$, and independence of the draws. In particular the hit estimate only needs a bounded number of specified targets and a bound $C_W/d$ on each hit probability. The different colors within distance two give disjoint row compensation variables. The estimates therefore apply also with two disjoint palettes, splitting the fields with the resulting fixed number of colors. In fact below we take the original palette near both marks and the second palette on an intervening section of length greater than $2W$ and the color period. The same checks apply at the two junctions.
+
+
+All fixed negative powers in the comparison can be increased as follows. Put $b_*=B+100$. In the bounded-segment proof use the fixed number of replicas at hand. Each numerator coefficient on an affected set of rows $S$ now has moments of order $u\ge1$ at most $\exp(C_{l_0}u^2|S|)$, since the multiplicity of each Gaussian increment in the product is at most $l_0+1$. The normalized denominator power is at most $l_0+1$. Hence the same passing and failure argument works with constants depending on $l_0$ and with a positive saving per squared interpolation order independent of fixed segment length. Choose the low rule exponent small as in that paper, and increase the high order constant and stopping count until the two inequalities in \cite[(3.2)]{buffer} for the savings exceed $100 b_*$. Then increase the width until the local variance, truncation, and isolated-mark bounds there are at most $d^{-10b_*}$ in second norm and the free-hit gain per block after taking a square root is at least $d^{-10b_*}$. This is possible since at fixed stopping count and order constants the coefficient of the width in the hit exponent is strictly negative. The local correction remains bounded by some fixed $K$ and has the identification of \cite[Theorem 2.1]{identify}. In particular the choice of the low exponent still satisfies its shared-row requirement.
+
+Use the initial low, difference and error expansion of the lifted list, stopping at the first error or the first interval reaching the difference threshold. A restart is unnecessary. At a stop use the clean cut of \cite[Section 5]{buffer} with both marked neighborhoods excluded, retaining the signed likelihood of the prefix until the stopped segment has been integrated. Terminal spins are exterior throughout. For the prefix one may keep every terminal factor $X_t$ directly instead of a factor $1+\theta(X_t-Z)$. Here is the corresponding prefix calculation.
+
+Expand the low factors as one plus their centered parts. At an isolated marked position the local sum gives $Z'_j$ of \cite[Section 3]{buffer}, which differs from $Z_j$ by at most $d^{-10b_*}$ in second norm of the spin supremum. Thus it costs at most $K+1$ there. The input sets of these factors are disjoint from each other and the outside active rows. For nonisolated marked positions condition on their terminal axes and bound the spin factors by one as in the cited prefix calculation. Each such position forces an active row in its guard. With $h$ occupied blocks of distant active rows the same conditional square root bound is $d^{o(1)}d^{-10b_*h}$. There are at most $(C_W(d+1)^2)^h$ outside choices, apart from boundedly many boundary choices. Thus the prefix spin supremum has second norm at most $d^{o(1)}$.
+
+
+At a stop the segment is bounded, and $F$ can be frozen at the preceding inputs and spins at an exponentially small cost, since the variation of the real rules on this segment is bounded and the prefix was already grouped. The segment estimate bounds the integrated frozen term in absolute value by $d^{-10b_*}$ times the prefix spin supremum. This bound is independent of the remaining absent sites. Summing over $O_W(d)$ stopped groups costs at most $d^{-8b_*}$. At completion without a stop there is no boundary. All terms with at least one distant block cost at most $d^{-8b_*}$ by the preceding estimate. The contribution with no such block is precisely the product of the two local sums $Z'_vZ'_w$. Indeed all active positions are inside the two isolated marked intervals, and every choice of fewer than the threshold number of differences in each interval is admitted. Replacing these two factors by $Z_v,Z_w$ costs $O_K(d^{-10b_*})$ by Cauchy--Schwarz. The remaining full-law mark multiplies this signed sum without depending on the lifts. This proves \eqref{e:prod}.
+\end{proof}
+
+The comparison also holds for a single marked terminal and its correction, by using only that position in the prefix calculation.
+
+\subsection{Independent smoothing and a common path}
+
+\begin{proof}[Proof of Theorem~\ref{t:ea}]
+Take $B=2A+40$ in Lemma~\ref{l:prod}. Reserve disjoint positive fractions of the inactive axes for the two palettes of pools and a smoothing walk. Reserve also $2J$ distinct inactive axes outside these groups, where $J$ is a fixed constant larger than all clearance requirements of the lift. Their first and last sets of $J$ positive unit vectors sum to $h_-,h_+$ respectively. Use one fixed order of these $2J$ directions for the local path from $a-h_-$ through $a$ to $a+h_+$. The middle position $a$ is marked. The pool and color residues in this local path are fixed, giving a single local correction $Z_a$ on every translate. Increase $K$ to at least one.
+
+Split the smoothing axes as equally as possible into $m=\lceil C_B\log d\rceil$ pools. Draw a displacement $U'$ by adding one independent uniformly signed unit vector from each pool in order. Let $L$ denote the operator of averaging a translate by $U'$. Use a second independent such displacement $V'$. Put $v=x+U'$ and $w=z+V'$.
+
+
+Except on an event of probability smaller than every fixed inverse power of $d$, fewer than $m/2$ of the axes of $U'$ are also used by $V'$. Indeed the probability of the complementary event is at most $2^m(Cm/d)^{m/2}$. For every accepted draw, put the two local paths at $v,w$ on one base path. After the first local path remove $U'$ in reverse order, traverse a shortest active displacement from $x$ to $z$ at the current offset $h_+$, subtract $h_-$ and then $h_+$ one unit at a time, add $V'$ in order, then follow the second local path. The length is at most $d$ for large $d$. Across the long middle use the second palette on a middle section of length at least $2W$ plus the color period so that the two desired local residues on the original palette can be specified independently.
+
+We verify that two vertices more than two steps apart are at distance greater than two. Within an interval without a repeated inactive axis the distance equals the number of steps by disjointness and the active geodesic. For an interval meeting both the removal and addition of smoothing axes, if its ends are within those two smoothing segments, the full intervening change in the $2J$ local axes remains. If it reaches the first or last local path instead, at least one entire smoothing displacement occurs, so more than $m/2$ axes in it are uncancelled. For an interval repeating one of the $2J$ local axes without meeting both smoothing segments, an entire smoothing displacement occurs between those occurrences. These cases exhaust every possible repetition. This proves the spacing condition and simplicity.
+
+For uniform Fourier frequency $\theta$, the multiplier of $L$ is the product of the averages of $\cos\theta_i$ on the $m$ pools. A given average has probability at most $2e^{-c d/m}$ of absolute value larger than $1/2$ by independence, boundedness and mean zero. Thus the set where the product has absolute value above $2^{-m/2}$ has relative size at most $e^{-c' d}$ by independence across pools and a union bound. Let $P$ be the orthogonal projection to these exceptional frequencies and put
+\[
+ U_{ab}(a')=[(LP Z^{ab})(a')]_{[-K,K]} .
+\]
+
+
+The map $f\mapsto [LPf]_{[-1,1]}$ is an admissible bounded projection map in \cite[Theorem 1.1]{dis}, since its difference has Euclidean norm bounded by that of the projected input difference. This gives the exponential stability required of $F$ in Lemma~\ref{l:prod} by the column bound there. Also, by the spectral estimate and translation invariance,
+\[
+ \E_0|U_{ab}(a')-(L Z^{ab})(a')|^2\le K^2 2^{-m}
+ \le d^{-2B}
+\]
+on taking $C_B$ sufficiently large. The local identification estimate of \cite{identify} and Jensen replace $Z$ in $LZ$ by the ordinary terminal average over offsets at vanishing mean square cost. The resulting deterministic weights on $X$ are supported within distance $O(\log d)$ of the center and have maximum $O(1/d)$ since a terminal offset contains an independent axis from a pool of size at least $cd$. The diffuse estimate used in \cite[Section 4]{linear} proves the stated approximation to $R$.
+
+At each fixed accepted path and lift, use the connected deletion identity of \cite[Theorem 1.1]{dis} with the two exterior terminals $t_v,t_w$. For a pair $a,b$ write $C_{ab}^D=X_{t_v}^{ab}X_{t_w}^{ab}$. The deletion size is $O(d/\log^4d)$, and the label count is bounded. The bridge gives
+\[
+ \left|\E_D F\left(l C^D_{1,l+1}-\sum_{a=2}^l C^D_{1a}\right)
+            -\E_0 F\,\E_D C^D_{12}\right|\le 2e^{-cd},
+\]
+using the mean comparison for $F$ first. It is important to have $\E_0 F$ outside the subsequent lift average.
+
+
+Average first in the lifts and apply Lemma~\ref{l:prod} to each term, also with the trivial mark for the last factor. This replaces $C^D_{ab}$ by $Z_v^{ab}Z_w^{ab}$ in the ordinary law. Now average over the smoothing choices, restoring the omitted event at error $o(d^{-B})$ by boundedness. The two choices are independent, and their local rules are identical translates. Consequently at fixed ordinary inputs and samples their mean product equals $(L Z^{ab})(x)(L Z^{ab})(z)$. Apply the mean square comparison with $U$ to each factor and use boundedness. The resulting total error is $O_{K,l_0}(d^{-B})$, proving \eqref{e:mixed} before the final clipping.
+
+For the convex hull assertion use $x=z$ in the construction and only the first terminal $t_v$. Write $u=(U_{ab}(x))_{a<b}$, let $\Pi$ be Euclidean projection to $\mathcal C$, and put $G=u-\Pi u$. Both $G$ and its support function $\max_{a'\in\mathcal C}G\cdot a'$ are bounded Lipschitz functions of $u$, with fixed constants. The single-terminal comparison just proved, with mark $G_{ab}$ for each pair, gives
+\begin{align*}
+ \E_0 G\cdot u
+ &=\E_{\rm geom}\E_D\sum_{a<b} G_{ab} X_{t_v}^{ab}+O(d^{-B})\\
+ &\le \E_{\rm geom}\E_D\max_{a'\in\mathcal C}G\cdot a'+O(d^{-B})
+ =\E_0\max_{a'\in\mathcal C}G\cdot a'+O(d^{-B}).
+\end{align*}
+Here $\E_{\rm geom}$ averages the accepted smoothing draws and the lifts, and the last comparison uses the projected mean identity. Since the maximizing point can be taken to be $\Pi u$ by the variational inequality for projection, $\E_0|u-\Pi u|^2=O(d^{-B})$. Coordinatewise clipping to $[-1,1]$ can only decrease this distance and changes each coordinate by $O(d^{-B/2})$ in mean absolute error. Use this clipped version for the final $U$. A mark of its entries was already allowed before clipping, since clipping is nonexpansive. Thus only the bounded score factors need replacement in \eqref{e:mixed}. This proves all assertions.
+\end{proof}
+
+\paragraph{Scope.}
+At a given $A$ the field in Theorem~\ref{t:ea} is chosen once and works for every active displacement in the stated range. The proof gives no common statistic working at all $A$ simultaneously. A further argument would be needed to convert a mixed prediction for a restricted set of scores into spatial rigidity. The signed test of Theorem~\ref{t:defect} excludes the specific resampling process in its stated coordinates. It does not exclude every coupling of marked hierarchies.
+
+\begin{thebibliography}{9}
+\raggedright
+\bibitem{resample} EA project. \texttt{EA\_resampled\_cascade.tex}.
+\bibitem{ac} EA project. \texttt{EA\_all\_means\_windows.tex}.
+\bibitem{buffer} EA project. \texttt{EA\_buffered\_lift.tex}.
+\bibitem{identify} EA project. \texttt{EA\_local\_identification.tex}.
+\bibitem{dis} EA project. \texttt{EA\_local\_disorder\_bridge.tex}.
+\bibitem{linear} EA project. \texttt{EA\_linear\_range.tex}.
+\end{thebibliography}
+\end{document}

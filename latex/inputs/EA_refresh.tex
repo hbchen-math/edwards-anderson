@@ -1,0 +1,261 @@
+\documentclass[11pt]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,microtype}
+\usepackage[a4paper,margin=1.04in]{geometry}
+\usepackage[colorlinks=true,allcolors=blue]{hyperref}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\numberwithin{equation}{section}
+\newcommand{\E}{\mathbb E}
+\newcommand{\PP}{\mathbb P}
+\newcommand{\R}{\mathbb R}
+\newcommand{\one}{\mathbf 1}
+\newcommand{\tr}{\operatorname{tr}}
+\newcommand{\sech}{\operatorname{sech}}
+\newcommand{\Cov}{\operatorname{Cov}}
+\newcommand{\Var}{\operatorname{Var}}
+\newcommand{\V}{\mathcal V}
+\newcommand{\av}[1]{\langle #1\rangle}
+\newcommand{\pn}[1]{\|#1\|_{2,n}}
+\setlength{\emergencystretch}{1em}
+\title{Bond resampling at the de Almeida--Thouless line\\for non-Gaussian interactions}
+\author{Research draft}
+\date{17 December 2026}
+\begin{document}
+\maketitle
+
+\begin{abstract}
+An independent resampling of a small fraction of the bonds causes a macroscopic change in the Gibbs magnetization if the mean squared covariance between neighbors stays positive. We prove a lower bound on the response in terms of the empirical spectrum of the variance profile. For product graphs this gives an exponentially small perturbation in the dimension. The proof replaces Gaussian derivatives by centered projections in a single bond, with a truncation that preserves a Gram matrix estimate. In the region of neighborhood overlap concentration a two-copy calculation gives a universal response curve for correlated pairs of bonds, using only second moments and a Lindeberg condition.
+\end{abstract}
+
+\section{Model and conclusions}
+
+Let $S$ be symmetric, nonnegative with zero diagonal, row sums at most one and average row sum tending to one. The independent centered bonds $W_e$ on unordered pairs have variances $S_e$ and satisfy
+\begin{equation}\label{eq:rem}
+ \rho_n=\frac1n\sum_e\rho_e\to0,\qquad
+ \rho_e=\E W_e^2\min(1,|W_e|).
+\end{equation}
+Here $S_e=S_{jk}$ for $e=\{j,k\}$. Condition \eqref{eq:rem} implies $\tr S^2/n\to0$, since $\rho_e\ge S_e^{3/2}/(2\sqrt2)$ by retaining $|W_e|\ge\sqrt{S_e/2}$. Conversely the latter trace condition suffices in the case $W_e=\sqrt{S_e}J_e$ with uniformly integrable squares of the independent centered unit-variance $J_e$, by splitting at $|J_e|=K$ and applying Cauchy--Schwarz.
+
+Use the Gibbs exponent
+\begin{equation*}
+ \beta\sum_{e=\{j,k\}}W_e\sigma_j\sigma_k+\sum_i(h+\sqrt v\,g_i)\sigma_i,
+ \qquad \sigma\in\{\pm1\}^n,
+\end{equation*}
+where $\beta>0$, $v\ge0$, $h^2+v>0$ and the $g_i$ are independent standard normals independent of the bonds. Write $m_i=\av{\sigma_i}$ and $C_{ij}=\av{\sigma_i\sigma_j}-m_i m_j$ for the means and connected correlations. Set
+\begin{equation*}
+ V=\frac1n\sum_{ij}(S^2)_{ij}\E C_{ij}^2,\qquad
+ r(\delta)=\frac1n\#\{j:|\lambda_j(S)|>\delta\}
+ \quad\text{and}\quad \pn x^2=\frac1n\sum_i x_i^2 .
+\end{equation*}
+Resample each bond independently from its own law with probability $p$, keeping all fields unchanged, to obtain $m^{(p)}$.
+
+\begin{theorem}\label{thm:refresh}
+If $\liminf_n V>0$, then for some $c,\delta>0$, all large $n$ and every $p\in[0,1]$,
+\begin{equation}\label{eq:main}
+ \E\pn{m-m^{(p)}}^2\ge c\min\{1,p/r(\delta)\}.
+\end{equation}
+For normalized adjacency on hypercubes, on nearest-neighbor tori with sides at least three, and on free boxes with sides tending to infinity and edge variances $1/(2d)$, one can replace $p/r(\delta)$ by $p e^{\kappa d}$ for some $\kappa>0$ after adjusting $c$, as the dimension $d$ tends to infinity.
+\end{theorem}
+
+For the other direction put $T=\beta^2$ and let $q$ be the solution of $q=\E\tanh^2 Y$ for $Y=h+\sqrt{v+Tq}\,G$, $G$ standard Gaussian. Use the scalar uniqueness calculation in \cite[Section~1]{entropy}. Put $A=T\E\sech^4Y$. Consider two copies with the same marginal disorder laws. The bond pairs are independent across edges, with $\E W_e W_e'=\theta S_e$, and the pairs $(g_i,g_i')$ are jointly Gaussian with correlation $\eta$, independent over $i$ and independent of the bonds. Take $0\le\theta,\eta\le1$, allowing convergent sequences with these limits. Let $X_i=\sigma_i\sigma_i'$ for independent Gibbs draws given both disorders, and $b_i=m_i m_i'$.
+
+\begin{theorem}\label{thm:curve}
+Assume $A\le1$ and $n^{-1}\E\av{|S\widetilde X-q\one|^2}\to0$ for the product $\widetilde X$ of two independent configurations drawn in the same disorder. Then
+\begin{equation*}
+ \E\pn{Sb-c\one}^2+\E\av{\pn{SX-c\one}^2}\to0 ,
+\end{equation*}
+where, for a jointly Gaussian pair with both marginals distributed as $Y$, $c$ is the unique solution in $[-q,q]$ of
+\begin{equation}\label{eq:fixed}
+ c=\E\tanh Y_1\tanh Y_2,\qquad
+ \text{and}\quad
+ \Cov(Y_1,Y_2)=\eta v+\theta T c .
+\end{equation}
+The global averages of $b$ and $X$ converge to $c$ in mean square. In particular $\E\pn{m-m^{(p_n)}}^2\to0$ whenever $p_n\to0$.
+\end{theorem}
+
+For the uniformly integrable standardized bonds described after \eqref{eq:rem}, the companion characterization \cite[Corollary~1.3]{univ} gives the hypotheses of Theorem~\ref{thm:refresh} if $A>1$ and of Theorem~\ref{thm:curve} if $A\le1$. This application relies on the pressure lower bound and entropy computation specified there. The two theorems here are conditional only on their displayed assumptions. The Gaussian spectral argument of \cite[Section~2]{noise} and the two-copy calculation of \cite{cavity} motivate the respective proofs.
+
+\section{A spectral estimate for resampling}
+
+Put $B=S^2$, $\ell_{ie}=B_{ij}+B_{ik}$ for $e=\{j,k\}$, and
+\begin{equation*}
+ D_{ie}=\Cov_{\rm Gibbs}(\sigma_i,\sigma_j\sigma_k)
+ \quad\text{and}\quad
+ L=\frac1n\sum_{i,e}\ell_{ie}S_e\E D_{ie}^2.
+\end{equation*}
+Thus $\ell_{ie}\le2$, $\sum_e\ell_{ie}S_e\le1$ and $\sum_i\ell_{ie}\le2$.
+
+\begin{lemma}\label{lem:compact}
+If $\liminf_n V>0$, then $\liminf_n L>0$.
+\end{lemma}
+\begin{proof}
+Use weights $n^{-1}B_{ij}S_{jk}$ with $k\ne j$. Their sum is at most one. The weighted sum of $\E D_{i;\{j,k\}}^2$ is $L$, and that of $\E C_{ij}^2$ differs from $V$ by at most the average row deficit. For each term replace all bonds incident to either $j$ or $k$ by independent Gaussians of matching variance. The cost is bounded by $C_\beta\sum_{e:e\cap\{j,k\}\ne\varnothing}\rho_e$, since the first three derivatives of squared covariances in one bond are bounded by differentiating finite Gibbs averages. Taylor expansion at zero through second order costs at most $C_\beta x^2\min(1,|x|)$ for input $x$, and the corresponding Gaussian remainder is bounded by $C_\beta S_e^{3/2}\le C_\beta'\rho_e$. Thus the averaged change is $o(1)$ by the column bounds on $B$ and $S$.
+
+We recall the four-sign argument of \cite[Section~3]{stars}. For the replaced law both squared covariances can be averaged over independent signs of the two fields at their given magnitudes. This uses the two vertex gauge changes on the incident Gaussian bonds. With the fields initially zero let $p_{ab}$ be the four probabilities of $(\sigma_j,\sigma_k)=(a,b)$ and $r_{ab}$ the corresponding conditional means of $\sigma_i$. At fields $x,y$ the weights are proportional to $p_{ab} e^{ax+by}$. Suppose the covariance with $ab$ is zero at all four choices $x=\pm u,y=\pm w$ with $u,w>0$. After multiplying by half the squared normalizer the equation reads
+\begin{equation*}
+ P e^{2x}+Q e^{-2x}+R e^{2y}+U e^{-2y}=0,
+\end{equation*}
+where the coefficients are $p_{++}p_{+-}(r_{++}-r_{+-})$, $p_{--}p_{-+}(r_{--}-r_{-+})$, $p_{++}p_{-+}(r_{++}-r_{-+})$ and $p_{--}p_{+-}(r_{--}-r_{+-})$ in that order. Subtraction gives $P=Q$, $R=U$ and $P\cosh(2u)+R\cosh(2w)=0$. The case $P>0>R$ would force $r_{++}>r_{+-}>r_{--}>r_{-+}>r_{++}$. The reverse signs give the reverse contradiction. Thus all coefficients vanish, so the conditional means are constant and the covariance with $a$ vanishes too.
+
+Restrict $u,w$ to $[\epsilon,1/\epsilon]$ and $p_{ab}\ge\epsilon$. The omitted probability tends to zero uniformly as $\epsilon\downarrow0$. Indeed the fields have no atom at zero, and each of the four unnormalized weights relative to the partition function deleting both sites has first and inverse first moments at most $e^{\beta^2}$ by Jensen and the incident Gaussian variance bound of two. On this compact set a positive lower bound on the sign average of $C_{ij}^2$ forces a positive lower bound on the sign average of $D_{i;\{j,k\}}^2$ by continuity. Since the tests are bounded by one and the total weight is at most one, this proves the claim.
+\end{proof}
+
+Let $T_s$ resample each bond with probability $1-s$ for $0<s<1$ and average, holding fields fixed. Put $d(s)=\frac12\E\pn{m-m^{(1-s)}}^2$. For fixed fields decompose a function of the bonds into orthogonal components indexed by subsets $I$ of bonds, using the commuting projections $P_e$ integrating out bond $e$ and $Q_e=1-P_e$. The $I$ component uses $Q_e$ on $I$ and $P_e$ elsewhere. The operator $T_s$ multiplies it by $s^{|I|}$. Let $w_{i,I}$ be the squared $L^2$ norm of the component of $m_i$, averaged also in the fields, and write $N_i(I)=\sum_{e\in I}\ell_{ie}$. Then
+\begin{equation}\label{eq:mom}
+ d(s)=\frac1n\sum_{i,I}(1-s^{|I|})w_{i,I}
+ \quad\text{and}\quad
+ \sum_I w_{i,I}N_i(I)^2\le36\beta^4+2\beta^2 .
+\end{equation}
+Indeed $\E|Q_e m_i|^2\le\beta^2 S_e$ by the independent-copy formula for variance and the derivative bound $\beta$. For $e\ne f$ we have $\E|Q_e Q_f m_i|^2\le36\beta^4 S_e S_f$. This follows by the mixed difference of the four evaluations at two independent values of each bond. Its second moment is four times the projection's squared norm, and $|\partial_e\partial_f m_i|\le6\beta^2$ by the third cumulant formula. Sum with weights $\ell_{ie}\ell_{if}$ and use $\ell_{ie}\le2$ for the diagonal.
+
+\begin{lemma}\label{lem:spec}
+Uniformly for $0<s<1$ and $0<\delta<1$,
+\begin{equation}\label{eq:spec}
+ L\le e^{8\beta t_n}\left(\delta^2+\frac{\sqrt{2r(\delta)}}{\beta\sqrt{1-s^2}}\right)
+ +\frac{\sqrt{72\beta^4+4\beta^2}}{\beta^2}\sqrt{d(s)}+o(1),
+\end{equation}
+where $t_n=\min(1,\rho_n^{1/4}+1/n)$.
+\end{lemma}
+\begin{proof}
+\emph{Step 1. A bounded multiple of the physical covariance.}
+Put $t=t_n$ and let $K_e=\{|W_e|\le t\}$. Define
+\begin{equation*}
+ \psi_e(W_e)=(W_e-\E[W_e\mid K_e])\one_{K_e},\qquad
+ \Gamma_{ie}=\frac{P_e(\psi_e m_i)}{\beta S_e}
+ \quad\text{and}\quad H_{ie}=\one_{K_e}\Gamma_{ie}.
+\end{equation*}
+Set these variables to zero if $S_e=0$ or $\PP(K_e)=0$. Given all other inputs, the dependence on $W_e=x$ is
+\begin{equation*}
+ m_i(x)=b_0+b_1\tanh(\gamma+\beta x)
+ \quad\text{and}\quad D_{ie}(x)=b_1\sech^2(\gamma+\beta x),
+\end{equation*}
+where $b_0\pm b_1$ are the two conditional spin means given the bond product and $\gamma$ is its half log odds at zero coupling. In particular $|b_1|\le1$ and $\gamma$ is independent of $i$.
+
+Put $u_e=\E\psi_e^2/S_e$ at positive variance and zero otherwise. We have $0\le u_e\le1$. Applying the two-sample formula for covariance to $W_e$ and $m_i(W_e)$ conditionally on $K_e$ shows $|\Gamma_{ie}|\le u_e$. It averages the divided difference of $m_i/\beta$ with weights proportional to the squared difference of the inputs, of total mass $u_e$. Since the logarithmic derivative of $\sech^2$ has magnitude at most two, we have
+\begin{equation}\label{eq:multiple}
+ H_{ie}=\lambda_e D_{ie},\qquad
+ \one_{K_e}u_e e^{-4\beta t}\le\lambda_e\le\one_{K_e}u_e e^{4\beta t},
+\end{equation}
+where $\lambda_e$ is common to all $i$. Indeed the averaged derivative divided by $\sech^2(\gamma+\beta W_e)$ depends only on the common odds and the input values. This also defines the multiplier when $b_1=0$.
+
+Denote $P_e^{\rm bad}=\PP(K_e^c)$. At positive variance,
+\begin{equation*}
+ S_e(1-u_e)\le2\E W_e^2\one_{K_e^c}
+ \quad\text{and}\quad
+ S_e P_e^{\rm bad}\le\E W_e^2\one_{K_e^c}.
+\end{equation*}
+For the first inequality, the squared conditional mean on $K_e$ times its probability is bounded by the tail second moment. Use centering and Cauchy--Schwarz if $\PP(K_e)\ge1/2$, and the bound $t^2\PP(K_e)$ otherwise. The second inequality follows by monotonicity in $|W_e|$. Thus, for a random array $F$ and the notation
+\begin{equation*}
+ \mathcal M(F)=\frac1n\sum_{i,e}\ell_{ie}S_e\E F_{ie}^2 ,
+\end{equation*}
+we have $L=\mathcal M(H)+O_\beta(t+\rho_n/t)$ by \eqref{eq:multiple}, since $\sum_i\ell_{ie}\le2$ and the tail second moment is at most $\rho_e/t$.
+
+\smallskip
+\noindent\emph{Step 2. Loss under smoothing.}
+The map $f\mapsto P_e(\psi_e f)/(\beta S_e)$ kills components omitting $e$, sends support $I\ni e$ to $I\setminus\{e\}$, and has squared norm at most $1/(\beta^2 S_e)$ by Cauchy--Schwarz. Hence
+\begin{equation*}
+ \mathcal M(\Gamma)-\mathcal M(T_s\Gamma)
+ \le \frac1{n\beta^2}\sum_{i,I\ne\varnothing}w_{i,I} N_i(I)(1-s^{2(|I|-1)})
+ \le\frac{\sqrt{72\beta^4+4\beta^2}}{\beta^2}\sqrt{d(s)}
+\end{equation*}
+by \eqref{eq:mom} and $(1-s^{2(k-1)})^2\le2(1-s^k)$. We have $\mathcal M(H)\le\mathcal M(\Gamma)$. Since $\Gamma_{ie}$ omits $W_e$, the equality $T_s H_{ie}=(T_s\one_{K_e})T_s\Gamma_{ie}$ and $|\Gamma_{ie}|\le1$ give
+\begin{equation*}
+ 0\le\mathcal M(T_s\Gamma)-\mathcal M(T_s H)
+ \le\frac2n\sum_{i,e}\ell_{ie}S_e P_e^{\rm bad}=O(\rho_n/t).
+\end{equation*}
+
+\smallskip
+\noindent\emph{Step 3. Trace and Hilbert--Schmidt estimates.}
+Let $A_{ij}'=\sum_{k\ne j}S_{jk}\E (T_s H_{i;\{j,k\}})^2$. Then $\mathcal M(T_s H)=n^{-1}\tr(S^2 A')$. The matrix $D$ is a cross-block of a covariance matrix of spins and bond products with diagonal bounded by one, so its entries are inner products of vectors of norms at most one. Multiplying the bond-side vectors by $\lambda_e$ bounds their norms by $e^{4\beta t}$. Averaging over the noise preserves the Gram representation with those bounds, by averaging the whole Gram matrix. Squaring entries uses tensor squares of the two vector families. The column vector for $j$ is then a mixture with weights $S_{jk}$, of norm at most $e^{8\beta t}$. By the product bound on the nuclear norm using the Hilbert--Schmidt norms of the two factors, followed by convexity under disorder averaging,
+\begin{equation*}
+ \|A'\|_{\rm nuclear}\le n e^{8\beta t}.
+\end{equation*}
+Each entry of $A'$ lies in $[0,1]$ by the original bound on $\Gamma$. Using the component estimate of Step~2 gives
+\begin{equation*}
+ \|A'\|_{\rm HS}^2\le\sum_{ij} A_{ij}'\le 2\sum_{i,e}S_e\E (T_s\Gamma_{ie})^2
+ \le\frac2{\beta^2}\sum_{i,I\ne\varnothing}|I|s^{2(|I|-1)}w_{i,I}
+ \le\frac{2n}{\beta^2(1-s^2)} .
+\end{equation*}
+Here $ks^{2(k-1)}\le \sum_{j=0}^{k-1}s^{2j}$. Split $S^2$ into its eigenvalues at most $\delta^2$ and the remaining part with Hilbert--Schmidt norm at most $\sqrt{nr(\delta)}$. Trace duality and the first two steps prove \eqref{eq:spec}.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:refresh}]
+Use Lemma~\ref{lem:compact} followed by Lemma~\ref{lem:spec}. Choose $\delta$ sufficiently small and $K$ sufficiently large that the spectral term in \eqref{eq:spec} at $p=1-s=Kr(\delta)$ is eventually below half a uniform lower bound for $L$. Here $r(\delta)\to0$ by the trace bound and $r(\delta)\ge1/n$ eventually by the average row sum. Thus $d(1-p)$ is bounded below by a positive constant there. By \eqref{eq:mom} it is increasing and concave in $p$ with value zero at zero. This proves \eqref{eq:main}. On the stated products the normalized adjacency eigenvalue under uniform counting is an average of $d$ independent centered variables in $[-1,1]$. The one-dimensional lists are signs on the cube, $\cos(2\pi k/L)$ for $0\le k<L$ on a cycle and $\cos(\pi k/(L+1))$ for $1\le k\le L$ on a path. Hoeffding gives $r(\delta)\le 2e^{-d\delta^2/2}$.
+\end{proof}
+
+\section{Two correlated systems}
+
+We give a direct cavity proof of Theorem~\ref{thm:curve}. Define $F(x)$ to be the right side of \eqref{eq:fixed} with $c$ replaced by $x$, for $|x|\le q$. Extend it to $[-1,1]$ by clipping the argument to $[-q,q]$. Gaussian differentiation in the covariance gives, on $(-q,q)$,
+\begin{equation*}
+ 0\le F'(x)=\theta T\E\sech^2 Y_1\sech^2 Y_2\le\theta A\le1 .
+\end{equation*}
+The derivative is zero if $\theta=0$. For $\theta>0$ the Gaussian pair has full rank on this open interval, so the last Cauchy--Schwarz comparison with $\theta A$ is strict. By continuity up to the endpoints, $F$ strictly decreases the distance between distinct points, including at $A=1$. It takes values in $[-q,q]$ by Cauchy--Schwarz and thus has a unique fixed point $c$.
+
+Write $[\,\cdot\,]$ for expectation including a uniform root $i$. The hypothesis of Theorem~\ref{thm:curve} implies
+\begin{equation}\label{eq:marginal}
+ V\to0
+ \quad\text{and}\quad
+ [|(Sm^2)_i-q|^2]\to0 ,
+\end{equation}
+with $m^2$ entrywise. Indeed the latter expression is bounded by the assumed loss by conditional Jensen. The conditional variance of the neighborhood product at $i$ is
+\begin{equation*}
+ \sum_{jk}S_{ij}S_{ik}C_{jk}^2+2\sum_{jk}S_{ij}S_{ik}m_jm_k C_{jk},
+\end{equation*}
+and the second term is nonnegative. For each $l=1,2,3$ and $w_j=(S^l)_{ij}$ this yields
+\begin{equation}\label{eq:walk}
+ \left[\sum_{jk}w_jw_k C_{jk}^2\right]\to0.
+\end{equation}
+The quantity is the trace of $S^{2l}\E(C\circ C)/n$, with $\circ$ entrywise product. The latter covariance-square matrix is positive semidefinite by tensor squares, and $S^{2l}\preceq S^2$ by the spectral theorem. The same bounds hold for the primed system.
+
+At the uniform root replace each incident pair by a centered Gaussian pair of the same covariance, independently over edges. Denote expectation including this replacement by $[\,\cdot\,]_G$. The replacement changes by $o(1)$ the expectation of any polynomial of fixed degree in the spin moments from the two systems with sum of absolute coefficients bounded uniformly in $i,n$. Indeed differentiation in the two entries of a bond pair through order three has uniform bounds as in Lemma~\ref{lem:compact}. Taylor expansion in two variables gives error at most a constant times $\rho_e$ per pair. For $z=(x,x')$ the bound uses $|z|^2\min(1,|z|)\le 2\sqrt2\sum_{u=x,x'}u^2\min(1,|u|)$. This includes singular Gaussian pairs. Averaging over the root charges every bond twice. The assertion also holds for continuous functions on fixed compact intervals applied to bounded walk averages, by uniform polynomial approximation and the bounded row sums. In particular \eqref{eq:marginal} for the local squared-mean test and \eqref{eq:walk} hold in the replaced system.
+
+Delete the spin at $i$ and all its interactions and let $\pi$ be the deleted law, with means $m^0$ and covariance $C^0$, extending these by zero at $i$. Put $U=h+\sqrt v\,g_i+\beta\sum_{j\ne i} W_{ij}\sigma_j$ in the replaced system. The exterior marginal in the full system has density $\cosh U/\pi(\cosh U)$ relative to $\pi$. As in the star comparison \cite[Section~2]{univ}, for any four fixed exterior words the expected product of these densities over the fresh row is bounded below by a positive constant independent of the words and the deleted law. Indeed each reciprocal is bounded by $e^{|U-h-\sqrt v g_i|}\pi(e^{|U-h-\sqrt v g_i|})$ and the row variance is bounded. Apply this comparison to the nonnegative four-replica test for the sum in \eqref{eq:walk} with $j,k\ne i$. Thus \eqref{eq:walk} holds also for $C^0$.
+
+We record the consequence
+\begin{equation}\label{eq:move}
+ \left[\sum_j w_j|m_j-m_j^0|\right]_G\to0\qquad (l=1,2,3).
+\end{equation}
+For $|a_j|\le1$, the $\pi$-variance of $\sum_{j\ne i}w_ja_j\sigma_j$ is bounded by $\sum_{jk}w_jw_k |C^0_{jk}|$, tending to zero in mean by Cauchy--Schwarz. Its change in mean under the tilt by $\cosh U$ is bounded by the square root of this variance times $\pi(\cosh^2 U)^{1/2}$, since the tilt has normalizer at least one. The latter factor has bounded second moment by Gaussian integration. Choose $a_j$ as the sign of the change at each fixed input. The omitted weight $w_i$ has vanishing mean by the zero diagonal for $l=1$ and the trace bound for $l=2,3$. This proves \eqref{eq:move}, also for the second system.
+
+In the replaced law, for $a=\pm1$, we have in mean square including the root
+\begin{equation}\label{eq:expo}
+ \pi(e^{aU})=\exp\left\{a U(m^0)+\tfrac T2\big(d_i-(S(m^0)^2)_i\big)\right\}+o_{L^2}(1),
+\end{equation}
+where $d_i=\sum_j S_{ij}$ and $U(m^0)$ substitutes the deleted means for the exterior spins. To verify this, write $(u,v)_i=\sum_j S_{ij}u_jv_j$. Given the deleted law, Gaussian integration over the row and root field gives for the squared error
+\begin{equation*}
+ e^{2ah+2v+Td_i}
+ \left\{\pi^{\otimes2}\big(e^{T(\sigma,\tau)_i}\big)
+ -2\pi\big(e^{T(\sigma,m^0)_i}\big)+e^{T(m^0,m^0)_i}\right\}.
+\end{equation*}
+The two random inner products have common mean $(m^0,m^0)_i$ and variances bounded by $3\sum_{jk} S_{ij}S_{ik}|C^0_{jk}|$ by the conditional variance computation. The exponential is Lipschitz on this bounded range, proving \eqref{eq:expo}. Taking the difference divided by the sum for the two signs shows $m_i=\tanh U(m^0)+o_{L^1}(1)$ because $\pi(\cosh U)\ge1$. This calculation is the one-system cavity estimate used in \cite[Section~3]{entropy}.
+
+Put $b_j^0=m_j^0(m_j')^0$, using deletion in each system. Given the deleted pair, the two approximate fields are Gaussian with means $h$, variances $v+T(S(m^0)^2)_i$ and its primed counterpart, and covariance $\eta v+\theta T(Sb^0)_i$ with the current correlations. By \eqref{eq:marginal} and \eqref{eq:move} the variances approach $v+Tq$ in mean. Also $|(Sb^0)_i|$ is at most the geometric mean of the two weighted squared means, so clipping this argument to $[-q,q]$ costs $o(1)$ in mean. The expectation of the product of hyperbolic tangents is uniformly continuous on the compact set of allowed Gaussian means and covariance matrices, including singular pairs, by continuity of the matrix square root. Consequently for every bounded test $Y_i$ of the deleted pair,
+\begin{equation}\label{eq:test}
+ [Y_i\{b_i-F((Sb^0)_i)\}]_G=o(1)
+\end{equation}
+uniformly for $|Y_i|\le2$.
+
+\begin{proof}[Proof of Theorem~\ref{thm:curve}]
+Take $Y_i=(S^2(b^0-F(Sb^0)))_i$ in \eqref{eq:test}, with $F$ applied entrywise. By \eqref{eq:move} and the Lipschitz bound on $F$, replacing each $b^0$ by $b$ costs $o(1)$, using precisely the three walk lengths. Transfer the resulting expectation to the original row law by the polynomial comparison above. Symmetry of $S$ gives
+\begin{equation*}
+ \E\pn{Sb-SF(Sb)}^2=o(1).
+\end{equation*}
+Set $u=Sb$. Since $F(c)=c$, the column sums are at most one and the average row deficit vanishes,
+\begin{equation*}
+ [|u_i-c|]\le [|F(u_i)-F(c)|]+o(1).
+\end{equation*}
+The continuous difference $|x-c|-|F(x)-F(c)|$ on $[-1,1]$ is strictly positive off $c$. This proves $\E\pn{Sb-c\one}^2\to0$ by compactness.
+
+Given the disorders the covariance of $X_j,X_k$ is $C_{jk}C_{jk}'+C_{jk}m_j'm_k'+C_{jk}'m_jm_k$. The resulting mean conditional variance of $(SX)_i$ is bounded by $V+2\sqrt V\to0$. For either vector its global average differs from the average after applying $S$ by at most the average row deficit. Finally with resampling $p_n\to0$ both limiting correlations are one and $q$ solves \eqref{eq:fixed}. The mean squared magnetization norms tend to $q$ by \eqref{eq:marginal}, proving the last assertion.
+\end{proof}
+
+\begin{thebibliography}{9}
+\bibitem{univ} EA project. \emph{Pressure equality and neighborhood correlations with independent bonds of finite variance}. Research draft, \texttt{EA\_universality.tex}.
+\bibitem{entropy} EA project. \emph{Gaussian observations, entropy and the necessity of the de Almeida--Thouless condition}. Research draft, \texttt{EA\_AT\_entropy.tex}.
+\bibitem{stars} EA project. \emph{From edges to neighborhoods in the Edwards--Anderson model and the transition in shifted Gaussian fields}. Research draft, \texttt{EA\_stars.tex}.
+\bibitem{noise} EA project. \emph{Magnetization, disorder noise and neighborhood overlaps at the de Almeida--Thouless line}. Research draft, \texttt{EA\_AT\_alignment.tex}.
+\bibitem{cavity} EA project. \emph{From local covariance to magnetization estimation in a shifted Gaussian field}. Research draft, \texttt{EA\_shifted\_cavity\_AMP.tex}.
+\end{thebibliography}
+\end{document}

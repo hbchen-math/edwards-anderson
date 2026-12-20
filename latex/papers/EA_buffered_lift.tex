@@ -1,0 +1,340 @@
+\documentclass[11pt]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,booktabs,microtype}
+\usepackage[a4paper,margin=1.08in]{geometry}
+\usepackage[colorlinks=true,allcolors=blue]{hyperref}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{proposition}[theorem]{Proposition}
+\newcommand{\E}{\mathbb E}
+\newcommand{\PP}{\mathbb P}
+\newcommand{\R}{\mathbb R}
+\newcommand{\Var}{\operatorname{Var}}
+\newcommand{\tr}{\operatorname{tr}}
+\newcommand{\op}{\mathrm{op}}
+\newcommand{\HS}{\mathrm{HS}}
+\newcommand{\one}{\mathbf 1}
+\newcommand{\av}[1]{\langle #1\rangle}
+\newcommand{\dd}{\,\mathrm d}
+\numberwithin{equation}{section}
+\setlength{\emergencystretch}{1em}
+\newcommand{\Cov}{\operatorname{Cov}}
+
+\newcommand{\T}{\mathsf T}
+\newcommand{\Lo}{\mathsf L}
+\newcommand{\Hi}{\mathsf H}
+\newcommand{\Df}{\mathsf D}
+\newcommand{\Er}{\mathsf E}
+\title{Reading terminal spins from a random lifted deletion\\
+\large A local correction and a relative exponential moment estimate}
+\author{EA project research notes}
+\date{December 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+A random lifted path can record spins on its own exterior boundary. A recorded position reveals most of a displacement, which prevents direct use of the usual comparison at high precision. We center the recorded product by an average with the signed insertion density on a bounded interval of the path. Splitting Gaussian fields into independent components allows an expansion into centered factors. An isolated recorded position cancels against its local correction. The other positions require a contact between independent lists in a surrounding interval. We obtain an exponential moment comparison with a constant independent of dimension for every fixed positive field variance.
+\end{abstract}
+
+\section{Statement and geometry}\label{sec:main}
+
+Take a product of cycles $V=\prod_{i=1}^d\mathbb Z/L_i\mathbb Z$, $L_i\ge3$, with nearest-neighbor couplings $w_{ij}\sim N(0,\beta^2/(2d))$ and site fields $H_i\sim N(h,v)$. The inputs are independent and enter the Gibbs exponent as $\sum_{ij}w_{ij}\sigma_i\sigma_j+\sum_i H_i\sigma_i$. Fix $\beta,v>0$ and $h\in\mathbb R$. Write $\E_B$ for ordinary disorder and two independent thermal replicas in the induced model off $B$, with plus spins and zero disorder on missing inputs. Write $\E_0$ in the full graph, and $X_i=\sigma_i^1\sigma_i^2$. We use a fixed finite Gaussian decomposition of the fields described below.
+
+Let $v_0,\ldots,v_n$ be a nearest-neighbor path without holding steps, $0\le n\le d$, satisfying for a fixed integer $C_0\ge2$
+\begin{equation}\label{eq:spacing}
+ \operatorname{dist}(v_j,v_{j'})\le2\ \Longrightarrow\ |j-j'|\le C_0 .
+\end{equation}
+Repeated vertices at nonconsecutive positions are allowed. Fix $0<\tau\le1$. Reserve a pool of at least $c d^\tau$ axes unused on this path. Take a fixed width $W>C_0+10$, split the pool into $2W$ parts as equally as possible and independently choose $\alpha_i$ uniformly in the part indexed by $i\bmod 2W$ for $1\le i\le n+W$. Write $[a,b]=\sum_{i=a}^b e_{\alpha_i}$. As in \cite{restart}, the list $B$ starts at $v_0+[1,W]$ and has three vertices in layer $j=1,\ldots,n$ in the order
+\begin{equation}\label{eq:list}
+ v_j+[j,j+W-1],\qquad v_j+[j,j+W],\qquad v_j+[j+1,j+W].
+\end{equation}
+It is a simple path. Indeed a repetition requires equal base vertices by projection. Within $C_0$ layers all axes on the union of the relevant intervals are distinct. The only common interval between different layers occurs at consecutive layers with distinct base vertices.
+
+Let $R$ be a fixed positive integer specified later and put $N=40W(R+2)$. Mark a set $I$ of layers each at distance at least $250N$ from the ends and from every other marked layer. For $j\in I$ read the terminal
+\begin{equation}\label{eq:terminal}
+ t_j=v_j+[j+1,j+W-1].
+\end{equation}
+This is adjacent to $B$ and outside every possible list, since its offset has $W-1$ coordinates. Prescribed signs on pool axes are allowed if fixed per axis throughout the list. A cyclic shift of the period of the pools is allowed as well.
+
+For $q=3(C_0+5)$ split
+\begin{equation}\label{eq:split}
+ H_i=H_i^0+\sum_{a=1}^q H_i^a,\qquad
+ H_i^0\sim N(h,v/2),\qquad H_i^a\sim N(0,v/(2q)),\quad 1\le a\le q ,
+\end{equation}
+with independent parts. Give each list position a color in $\{1,\ldots,q\}$ by the layer modulo $C_0+5$ and the position within the layer. Use position three in layer zero. No two positions of the same color are within distance two. A disorder input means a component of a field or a bond.
+
+\begin{theorem}\label{thm:main}
+There exist fixed $R,W$ and $K\ge1$ and, for each $j\in I$, a function $Z_j$ of the pair products and split disorder, defined before drawing any lift axes, with the following properties.
+\begin{enumerate}
+\item $Z_j$ uses inputs and spins within a fixed radius $C_W$ of $v_j$ and only the base segment from $j-4W$ through $j+4W$ in its definition, together with the pool data and residues of $j$ for the colors and axes. Identical local data up to translation give translates of the same function. It is bounded by $K$, uses spins only at possible $t_j$, and is Lipschitz in the local disorder with constant at most $d^{C_W}$.
+\item Take functions $Y_j$ of the two replicas and disorder, fixed before the lift, bounded by $K$, changing by at most $e^{-c_0d}$ for some $c_0>0$ on changing arbitrarily any $d^3$ spins or disorder inputs. For $|\theta|\le 1/(8K)$ and all sufficiently large $d$,
+\begin{align}\label{eq:mgf}
+ &\E_{\rm lift}\E_B
+          \exp\left(\theta\sum_{j\in I}(X_{t_j}-Y_j)\right)\\
+ &\qquad\le
+ 2\exp(C |I|\theta^2K^2)
+ \left[\E_0\exp\left(2\theta\sum_{j\in I}(Z_j-Y_j)\right)\right]^{1/2}.
+ \notag
+\end{align}
+\end{enumerate}
+The conclusions hold for any fixed number of independently lifted paths with possible list sites at mutual distance at least ten between paths, provided all possible terminals miss all possible lists. In this version local corrections for different paths use their respective orientations and pools. In \eqref{eq:mgf} one can use any subset of the marks and omit the others.
+\end{theorem}
+
+The constant $K$ may depend on the model but does not grow with $d$. The separate estimate in \cite[Theorem 2.1]{ident} compares $Z_j$ with the unweighted average $\E_{\rm lift}X_{t_j}$ at fixed spins in ordinary mean square. The present proof treats the exponential estimate, which needs a different precision.
+
+\section{Insertion with independent row factors}\label{sec:insert}
+
+We use the ordered insertion and interpolation rules of \cite[Section 2]{restart}. At a site $u$ of color $a$, insert fresh ordinary bonds to all currently present neighbors $i$ and subtract $w_{ui}$ from $H_i^a$ only. At $u$ draw independent ordinary components $H_u^b$ for $1\le b\le q$ and use a signed rule on $H_u^0$. After division by the all-positive factor at $u$, the multiplier of a negative spin is
+\begin{equation}\label{eq:fug}
+ x_u\exp\left(-2\sum_{b=1}^q H_u^b-2\sum_{i\ {\rm present},\ i\sim u}
+                      w_{ui}\sigma_i\right),\qquad x_u=e^{-2H_u^0}.
+\end{equation}
+At the last insertion evaluation at $x_u=0$ amounts to absence for a test of the old spins which ignores the changed disorder.
+
+Write $\phi_b$ for the centered Gaussian density of variance $b$, and put $v_1=v/(2q)$. For a prefix inserted in list order with later holes fixed, one row with field rule of density $f$ has likelihood factor
+\begin{equation}\label{eq:row}
+ L_u(f)=\frac{f(H_u^0)}{\phi_{v/2}(H_u^0-h)}
+ \exp\left[-\sum_{i\ {\rm earlier},\ i\sim u}
+                 \frac{2 H_i^a w_{ui}+w_{ui}^2}{2v_1}\right] .
+\end{equation}
+Here earlier includes every initially present site. The product of these factors is the exact likelihood relative to ordinary disorder after insertion. Indeed each shift changes a distinct auxiliary component, and no subsequent shift touches a base field. The factors for one list use disjoint input sets, including for adjacent rows. Each has expectation equal to the mass of its rule. Whether a neighbor is earlier depends only on the list positions within $C_0$ layers, the local holes and the position order. Thus as a function of the lift draws a row in layer $i$ uses only indices in $[i-C_0,i+W+C_0]$ that exist. As a function of disorder it uses only inputs at distance at most one from its site.
+
+Write $q_m$ for a smooth signed field rule of mass one reproducing evaluation at zero in $x=e^{-2H^0}$ through order $m$. We choose a geometric mesh to obtain bounded variation independent of $m$. Use the $m+1$ interpolation points $e^{-C_*m}2^i u$ for $0\le i\le m$, averaging $u$ against a fixed smooth probability density supported in $(1,2)$. The absolute value of the $i$th Lagrange weight for evaluation at zero is
+\begin{equation*}
+ \prod_{r=1}^i(2^r-1)^{-1}
+ \prod_{r=1}^{m-i}(1-2^{-r})^{-1}
+ \le C\,2^{-i(i+1)/2},
+\end{equation*}
+since $\prod_{r\ge1}(1-2^{-r})>0$. Consequently the total variation, density supremum and derivative supremum in $H^0$ are bounded by a fixed constant, since each node gives a translate of the same smooth field density. The support is contained in
+\begin{equation*}
+ [(C_*-\log 2)m/2-1,\ C_*m/2+1].
+\end{equation*}
+Fix $C_*$ sufficiently large. For constants $A>a>0$ to be chosen put
+\begin{equation*}
+ \Lo=q_{\lfloor a\sqrt{\log d}\rfloor},\quad
+ \Hi=q_{\lfloor A\sqrt{\log d}\rfloor},\quad
+ \Df=\Hi-\Lo,\qquad
+ \Er=\T-\Hi ,
+\end{equation*}
+where $\T$ is absence. Use the same letters for insertion operations.
+
+\begin{lemma}\label{lem:segment}
+On any bounded segment at arbitrary preceding disorder, suppose a test $G$ ignores the inserted spins and the changed disorder. For words of $\Lo,\Df$ with at least $p$ differences the absolute integrated thermal mean is bounded by
+\begin{equation*}
+ d^{-b a^2p}\av{|G|}_{\rm old}.
+\end{equation*}
+With a last letter $\Er$ or $\T-\Lo$, the respective bounds are
+$d^{-bA^2}\av{|G|}_{\rm old}$ and $d^{-ba^2}\av{|G|}_{\rm old}$. Here $b>0$ is independent of segment length and the powers may be taken for all sufficiently large $d$ depending on the fixed length.
+\end{lemma}
+\begin{proof}
+Apply the bounded-segment proof in \cite[Lemma 2.1]{restart} with the additional independent scalar in \eqref{eq:fug}. For clarity, the normalized single-replica denominator has constant term one, and the coefficient indexed by a negative subset $S$ uses only its crossing rows, its extra scalar fields and internal bonds. If the sum of absolute internal bonds is at most one, the internal contribution is bounded by a fixed constant. In a remaining set of unresolved positions, the positive-spin reference law is independent of their crossing rows and auxiliary fields by compensation. The moment of order $u\ge1$ of a coefficient on $S$ is at most $\exp(Cu^2 |S|)$ by Jensen and Gaussian integration, since the extra scalar at each row has variance $v/2$. The same estimate holds for the two-sample numerator weighted by $|G|$ and normalized at zero, with $S$ the union of its two negative sets. Denominator and numerator coefficients larger than $e^{C_1 m|S|}$ have probability at most $e^{-c m^2|S|}$.
+
+Select $p$ differences or the single final error, with interpolation order $m$ the corresponding low or final order. On passing all coefficient tests the normalized functions are bounded on the polydisc with radii $e^{-(C_1+2)m}$. Cauchy's bound and cancellation through order $m$ in each surviving variable give $e^{-c m^2}$ per variable by taking $C_*>C_1+6$. On a failure, integrate the failing support in absolute variation, retain the absolute value of the integral on the remaining variables, and discard the priority conditions on other supports. The successive failure probabilities multiply by the row independence just checked. At any real arguments in $[0,1]$ the absolute thermal mean is bounded by the positive numerator at $\mathbf1$ times $\av{|G|}_{\rm old}$ after normalization. This numerator has bounded second moment for a fixed segment by the same Gaussian calculation, including all internal bonds. Thus Cauchy--Schwarz pays at most half of the failure exponents, and the internal exception costs $e^{-c_J d}$ for a segment $J$. The variations of the letters and the number of histories cost $d^{o(1)}$. This gives the claimed bounds.
+\end{proof}
+
+\section{Contact bounds and the local correction}\label{sec:contact}
+
+In a word set $L_u=L_u(\Lo)$ or $L_u(\Df)$ as appropriate. One can also use a centered low row $L_u(\Lo)-1$. For any fixed number of copies, consider products of such rows at fixed geometries. If an occurrence has a centered low or difference row, and its site is at distance greater than two from all used sites on other copies, the integral over ordinary disorder vanishes. Indeed its row inputs are independent of every other factor and its mass is zero.
+
+For upper bounds in absolute value, let $M$ count low occurrences sharing their exact site with another used copy, and $D_*$ count all difference occurrences. For any fixed number $p_*$ of copies the integral of absolute products is at most
+\begin{equation}\label{eq:contact}
+ d^{o(1)Q+\epsilon_0 M+B_0D_*},
+\end{equation}
+where $Q$ is the number of row occurrences. The constant $\epsilon_0$ can be arbitrarily small by taking $a$ small, and $B_0$ depends on $A$ and the model. In fact integrate the base fields separately, using absolute variation $d^{o(1)}$ for an unshared site, and the density ratio bounds $d^{Ca^2+o(1)}$ or $d^{CA^2+o(1)}$ for the other factors. For the compensations, each has bounded $p_*$-th moment uniformly in $d$. This follows by integrating its auxiliary fields first, leaving an exponential of a fixed multiple of the sum of its squared bonds, with at most $2d$ independent terms of variance $\beta^2/(2d)$. Apply H\"older across copies and independence within each copy. The constant per row is included in $d^{o(1)}$. In \eqref{eq:contact} the coefficient of $Q$ tends to zero for fixed $p_*$ and $W$.
+
+Take $\epsilon_0<\tau/10^6$ and choose $a$ accordingly. After fixing $b$ in Lemma~\ref{lem:segment}, take $A,R$ so that
+\begin{equation}\label{eq:powers}
+ b A^2>100,\qquad ba^2 R>100 .
+\end{equation}
+Take $B_0\ge1$ sufficiently large for \eqref{eq:contact}. Increase $W$ after these choices so that
+\begin{equation}\label{eq:width}
+ W>100(C_0+10),\qquad \tau W>10^6 (B_0 R+100).
+\end{equation}
+All constants are fixed as $d\to\infty$.
+
+\subsection{The defining average}
+
+For a marked layer $j$ let $J_j$ be all rows from layers $j-3W$ through $j+3W$. For this local definition insert just these rows on the full graph, treating every other site as already present. At fixed axes let $\Lambda_j$ be the sum of the products of \eqref{eq:row} over all choices of low and difference letters on $J_j$ with fewer than $R$ differences. Define
+\begin{equation}\label{eq:def}
+ M_j=\E_{\alpha}\Lambda_j,\qquad
+ Z_j^\circ=\E_{\alpha}\Lambda_j X_{t_j},
+\end{equation}
+where all local draws are free. The products use ordinary disorder as arguments, including at all possible row sites. Bounds on spin-dependent functions in this section use the supremum over both spin configurations, denoted by $\|\cdot\|_{\rm sp}$, before disorder integration. Write $\|\cdot\|_{p}$ for a disorder norm.
+
+\begin{lemma}\label{lem:local}
+For each fixed integer $p_*\ge2$,
+\begin{equation}\label{eq:abs}
+ \left\|\E_\alpha\sum_{\rm words}\prod_{u\in J_j}|L_u|\right\|_{p_*}
+ \le d^{o(1)},\qquad
+ \|M_j-1\|_2\le d^{-50}.
+\end{equation}
+There is a function $Z_j$ with the bounds and locality in part 1 of Theorem~\ref{thm:main} such that
+\begin{equation}\label{eq:clip}
+ \big\|\|Z_j-Z_j^\circ\|_{\rm sp}\big\|_2\le d^{-40}.
+\end{equation}
+Moreover changing arbitrarily any $d^3$ disorder inputs changes $Z_j$ by at most $d^{-40}$ uniformly.
+\end{lemma}
+\begin{proof}
+In the first moment bound use $p_*$ independent copies of the lift choices. For a copy with a site within distance two of a used site on another copy, at least $W-2$ of its axis draws agree with draws on the other copies. If $q'$ copies have such contacts, the probability is bounded by
+\begin{equation*}
+ C_{W,p_*}\,d^{-\tau(W-2)q'/2}.
+\end{equation*}
+To see this, specify the contacted position in every such copy, the agreeing indices and one witness on another copy for each agreement. Draw a directed edge from an agreeing index to its witness. Each source has one outgoing edge, and every directed cycle has at least two edges. Removing one edge per cycle leaves a forest with at least half the original edges. Reveal roots first and then the remaining independent draws, paying $C_W d^{-\tau}$ per forced edge. There are boundedly many choices at fixed $W,p_*$. In the absolute moment, copies with no contacts contribute $d^{o(1)}$ each by absolute variation. The others cost at most $d^{(22W\epsilon_0+B_0R+o(1))q'}$ by \eqref{eq:contact}. This proves the first assertion by \eqref{eq:width}. At fixed axes $\Lambda_j$ has integral one. In the second moment of $M_j-1$ only pairs with a contact survive by independence, and the same bounds give the second assertion.
+
+For a deterministic truncation, set $\epsilon_1=\tau/10^6$. In each row smoothly cut off the compensation factor above $d^{\epsilon_1}$, keeping it unchanged below half that value and bounded by $2d^{\epsilon_1}$. Also multiply by smooth cutoffs for the disorder coordinates used in the row, equal to one up to magnitude $d$ and zero above $2d$. This changes the average in \eqref{eq:def} by less than any fixed inverse power in the norm in \eqref{eq:clip}. Indeed at fixed axes the probability of a changed row is smaller than any inverse power by Gaussian tails and arbitrarily high fixed moments of the compensation. The untruncated product has a polynomial fourth norm by \eqref{eq:contact} at fixed $W$. Use Cauchy--Schwarz and average, with cutoffs chosen to decrease the absolute values.
+To clip at a constant, let $A_j$ be the averaged absolute product sum inside the first norm in \eqref{eq:abs}. Its ordinary disorder mean is bounded by a fixed constant $K\ge1$. Indeed for each fixed list the absolute row factors are independent, and their means are the variations of their field rules, which are uniformly bounded by the geometric interpolation. There are only a fixed number of positions and words. Moreover
+\begin{equation*}
+ \Var(A_j)\le d^{-100}.
+\end{equation*}
+For this bound use two independent lists and write the variance as the average of their disorder covariances. Without a contact the two absolute sums are independent. Otherwise use the same two-copy contact bound as for $M_j-1$, which used absolute products on the contact event. Clipping the truncated average to $[-K,K]$ costs at most $(A_j-K)_+$ pointwise in spin supremum, of second norm at most $d^{-50}$. This proves \eqref{eq:clip}.
+
+The truncated word products are bounded by
+$d^{22W(\epsilon_0+\epsilon_1)+B_0R+o(1)}$ after taking $B_0$ large enough initially. Their derivatives are bounded by a fixed polynomial by the cutoffs and the interpolation bounds. A fixed input can affect such a product only if a row lies at distance at most one from one of its endpoints. At a given layer at least $W-1$ draws must then belong to a specified set of at most $W+2$ axes, or the event is impossible, by projection onto the pool. Its probability is at most $C_Wd^{-\tau(W-1)}$. A union over $d^3$ inputs and the product bound prove the deterministic change estimate by \eqref{eq:width}. This proof permits the changed inputs to be chosen after seeing all the values, since the bound for each specified input is uniform.
+\end{proof}
+
+\subsection{Embedding a local average inside a longer list}
+
+For an interval of inserted rows containing all layers from $j-4W$ to $j+4W$, write $\Lambda'_j$ for the same sum as $\Lambda_j$ on $J_j$ but with the earlier-neighbor sets of the full insertion interval. In particular a neighbor inserted later just beyond $J_j$ is excluded in the corresponding row of $\Lambda'_j$. Define $M'_j,Z_j'$ by \eqref{eq:def} with $\Lambda'_j$. All draws used in these definitions are free. Both versions are regarded as functions of the ordinary inputs in the graph containing the interval.
+
+\begin{lemma}\label{lem:cancel}
+For the embedded average,
+\begin{equation}\label{eq:cancel}
+ \left\|\left\|\E_\alpha \Lambda'_j(X_{t_j}-Z_j)\right\|_{\rm sp}\right\|_2
+ \le d^{-30}.
+\end{equation}
+\end{lemma}
+\begin{proof}
+The estimate $\|M'_j-1\|_2\le d^{-50}$ follows by the same proof. To see that $Z_j'$ and $Z_j^\circ$ differ by at most $d^{-50}$ in the norm in \eqref{eq:clip}, expand every low row as $1+(L_u(\Lo)-1)$ in both versions. Call the selected centered low and difference factors active. Terms with all active positions within $2W$ layers of $j$ are identical by \eqref{eq:spacing}. For each remaining term condition on the draws in \eqref{eq:terminal} before taking a disorder norm. The spin factor is now fixed, of modulus one. An active position beyond $2W$ layers has all its offset indices free. In the second moment of the averaged row product this position must have a contact in the second copy, by the zero-mean property preceding \eqref{eq:contact}. Given that copy the probability is at most $C_Wd^{-\tau(W-2)}$ by the independent draws. The cost of \eqref{eq:contact} in the two copies is at most $d^{44W\epsilon_0+2B_0R+o(1)}$. Use \eqref{eq:width}, sum the bounded number of terms and average the conditional bounds. Together with \eqref{eq:clip}, the bound $|Z_j|\le K$ and the identity
+$\E_\alpha\Lambda'_j (X_{t_j}-Z_j)=Z'_j-Z_j M'_j$
+this proves \eqref{eq:cancel}.
+\end{proof}
+
+\section{A prefix estimate with terminal factors}\label{sec:prefix}
+
+Use the following prefix conventions from \cite[Section 3]{restart}. A part starts at layer $s=0$ with the first vertex, or at $s\ge1$ with the second vertex of layer $s$. Set $e=0$ in the first case and $e=s+W-1$ in the second, fixing the axes through index $e$. A prefix ends with the list, in which case $c=n+W$, or after the second vertex of layer $c\ge s+2W$, called a proper cut. At a proper cut fix the axes with indices above $c$. The uninserted suffix and earlier permanent omissions remain absent. The graph after prefix insertion is fixed under the choices of the free axes $e+1,\ldots,c$.
+
+Write $I'$ for the marked layers in this prefix. Require every $j\in I'$ to be at least $4N$ layers from both ends of the prefix. The words on the prefix use low and difference letters, with fewer than $R$ differences in every interval of at most $N$ consecutive layers. At a restart the first $20W$ layers have no differences. At a proper cut the last $20W$ layers have no differences. Allow any subfamily of these words determined by positions alone with the following closure property. Whenever a word has no differences in
+\begin{equation}\label{eq:guard}
+ \{i:3W<|i-j|\le 2N\},\qquad j\in I',
+\end{equation}
+membership is unchanged by replacing its letters on $J_j$ with any of the local words of Section~\ref{sec:contact}. Indeed this replacement automatically respects the interval bound.
+
+For a word $w$ let $\Lambda(w)$ denote its product of row factors on the prefix. At fixed disorder and spins define
+\begin{equation}\label{eq:marked}
+ \mathcal L=\E_{\rm free}\sum_w\Lambda(w)
+        \prod_{j\in I'}(1+\theta(X_{t_j}-Z_j)),\qquad
+ V=\|\mathcal L\|_{\rm sp}.
+\end{equation}
+Here $|\theta|\le 1/(8K)$ and the sum is over the specified family.
+
+\begin{lemma}\label{lem:prefix}
+In ordinary disorder after prefix insertion,
+\begin{equation*}
+ \|V\|_2\le d^{o(1)} .
+\end{equation*}
+If the prefix is the entire list at the initial start, then $\|V\|_2\le1+d^{-5}$. The variable $V$ uses only inputs at distance at most one from possible list sites of the prefix.
+\end{lemma}
+
+\begin{proof}
+Expand the terminal product by choosing its nonconstant terms on a subset of $I'$, called the selected marks. Expand low rows into one and a centered low row, again calling the nonconstant rows and difference rows active. All active factors now have mass zero.
+
+\paragraph{Isolated marks.}
+A selected mark $j$ is isolated if no row in \eqref{eq:guard} is active. In this case sum all choices on $J_j$, keeping other choices fixed. This either gives zero by exclusion of the whole family, or by closure it gives exactly the local contribution in \eqref{eq:cancel} times $\theta$. In fact all letter and active choices on $J_j$ preserve the isolated set, by the separation of the marks. All random draws used by those rows and $t_j$ are free and disjoint from draws used by other active factors. The corresponding disorder input sets are also disjoint from those of other active factors and other selected marks by \eqref{eq:spacing}. Hence after taking spin suprema these estimates multiply in second norm, at cost at most $d^{-30}$ per isolated mark. One can sum over their locations at total cost at most $(1+d^{-30})^{n+1}$. The estimate uses the signed average before any absolute values are taken on these local sums.
+
+\paragraph{The other rows.}
+For the remaining selected marks fix the draws determining all their $t_j$ in \eqref{eq:terminal}. Their spin factors, including $\theta$, are then independent of the remaining free draws and bounded by one. Take them outside the average and use this bound before integrating the disorder. In particular they cost no entropy from listing all their possible values. We bound the second norm of the conditional averaged product of the remaining active rows and then average the conditional bounds.
+
+Call a layer a boundary layer if it is among the first $3W$ layers of a restart or the last $3W$ layers at a proper cut. No differences occur there. Excluding the boundary, call an active row distant if its layer is more than $3W$ from each remaining selected mark. Partition all layers into consecutive blocks of length $W$, allowing shorter end blocks. Let $h$ count blocks containing at least one distant active row. Each remaining selected mark has an active row in \eqref{eq:guard}, necessarily distant, and distinct such marks require distinct counted blocks. There are therefore at most $h$ remaining selected marks. In particular the total number of active rows away from the boundary is at most $30Wh$, and there are at most $2Rh$ differences, by the interval bound on each counted block and each marked interval $J_j$.
+
+In the second moment take two independent copies with the same conditioned axes. A nonzero integral requires every active row to be within distance two of an active site of the other copy, by the centering in Section~\ref{sec:contact}. A free draw in one copy is a hit if it agrees with an axis on the other copy within $W+C_0+3$ indices. Given the other copy, a specified collection of $q'$ distinct still free indices are all hits with probability at most $(C_Wd^{-\tau})^{q'}$. Indeed the potential targets are fixed and a bounded number per index. A distant row has all offset draws still free. Its required contact forces at least $W-2$ hits by projection onto the pool and \eqref{eq:spacing}. Choose one distant row per counted block. Any index lies in the displacement of at most two chosen rows, so the probability of the required contacts is at most
+\begin{equation}\label{eq:cost}
+ \big(C_W d^{-\tau(W-2)/2}\big)^h .
+\end{equation}
+Here the choices of the at most two missed indices per row are included in $C_W$.
+
+At a boundary the number of contacts can be bounded merely by $O(W)$, but shared sites require a further estimate. An offset interval $[l,r']$ has $l\le c$ and $r'>e$. Assign its row to $l$ if $l>e$ and to $r'$ otherwise. In the latter case $r'\le e+W$ and hence $r'\le c$ at a proper cut, and the full end is immediate. At the boundary the assigned index is free, since the fixed terminal indices lie far away. Each index occurs in this assignment at most six times. Every shared row forces a hit at its assigned index, because a shared site has the same full pool support on both copies. Let $S_1,S_2$ count hits among the at most $C_W$ boundary indices of the two copies. For any fixed $b'<\tau$ the conditional hit estimate gives
+\begin{equation*}
+ \E d^{b' S_i}\le(1+C_Wd^{b'-\tau})^{C_W}\qquad(i=1,2).
+\end{equation*}
+The boundary cost in \eqref{eq:contact} is at most $d^{6\epsilon_0(S_1+S_2)+o(1)}$.
+
+Use Cauchy--Schwarz for the boundary factor against the indicator in \eqref{eq:cost}, and once more between the two boundary counts. Since $24\epsilon_0<\tau$, the conditional second moment is at most
+\begin{equation*}
+ d^{o(1)}
+ \left(C_W d^{60W\epsilon_0+4B_0R+o(1)-\tau(W-2)/4}\right)^h .
+\end{equation*}
+Its square root is at most $d^{o(1)} d^{-30h}$ by \eqref{eq:width}. There are at most $(C_W(d+1)^2)^h$ choices of counted blocks, remaining selected marks and active patterns outside the boundary, since all such rows lie in the counted blocks or in the corresponding $J_j$. Once these choices are made, each inactive position is an unselected low letter. There are at most $C_W$ further boundary choices. Summing proves the first bound. For a full initial prefix there is no boundary. The term with no selected mark or active row contributes at most one. The locations of isolated marks and the terms with $h\ge1$ together cost $O(d^{-20})$ beyond this term. This proves the second bound. Finally all the local correction inputs used in \eqref{eq:marked} are at distance at most one from possible prefix sites, because each $J_j$ lies fully inside the prefix with all its local draws free. This gives the locality claim.
+\end{proof}
+
+\section{Stops and the exponential test}\label{sec:finish}
+
+\begin{proof}[Proof of Theorem~\ref{thm:main}]
+The first assertion was proved in Section~\ref{sec:contact}. We give the details of the remaining bound because taking absolute values of individual terminal factors throughout would lose the gain from centering.
+
+\paragraph{The positive test.}
+Put
+\begin{equation*}
+ D_*=\exp\left(\theta\sum_{j\in I}(Z_j-Y_j)\right),\qquad
+ P_j=1+\theta(X_{t_j}-Z_j).
+\end{equation*}
+Here $D_*$ denotes a test, unrelated to the row count in \eqref{eq:contact}. We have $3/4\le P_j\le5/4$. By the elementary estimate $e^x\le(1+x)e^{C x^2}$ for $|x|\le1/4$, it suffices to show
+\begin{equation}\label{eq:product}
+ \E_{\rm lift}\E_B \left[D_*\prod_{j\in I} P_j\right]
+ \le 2(\E_0 D_*^2)^{1/2}.
+\end{equation}
+On changing the values of at most $d^3$ disorder inputs and changing spins only on list sites, $D_*$ changes pointwise by a relative $O(d^{-38})$ by Lemma~\ref{lem:local} and the hypothesis on $Y_j$. This uses that no possible terminal is a list site. The same relative bound holds for the product with any subset of the $P_j$. These tests are fixed functions on full configurations, with our zero and plus conventions for missing entries. In particular $D_*$ does not depend on the chosen lift.
+
+\paragraph{Stopping rule.}
+Use the expansion of \cite[Section 4]{restart} on one list. At the initial start use $\T=\Lo+\Df+\Er$ at each position. Stop on an error or whenever a difference makes the count of differences in its layer and the preceding $N-1$ layers reach $R$. Other positions after a stop remain absent. At a restart only, in its first $20W$ layers use $\T=\Lo+(\T-\Lo)$ and stop on the second letter. Call this a boundary stop. Terms reaching the end without stopping give a family in Lemma~\ref{lem:prefix}, since the interval rule and the initial restriction at a restart obey the required closure. We maintain that all still used marks are at least $4N$ layers from the start of each part.
+
+For a stop in layer $t$ of a part starting at $s$, take an empty prefix if $t-s<24N$. Otherwise choose a clean block of $20W$ consecutive layers between $t-22N$ and $t-N-1$, away from marks. More precisely partition those $21N$ layers into successive $20W$ blocks. Discard blocks meeting the closed interval of radius $4N$ about any mark. At most one mark interferes, so at least $13N/(20W)-3$ blocks remain. Fewer than $21R$ differences occur in those $21N$ layers by the stopping rule. Since $13N/(20W)-3>21R$, at least one retained block is clean. In reverse order use the first retained clean block and cut after the second vertex of its last layer $c$. This gives $c\ge s+2W$ and leaves every triggering difference inside the segment from the cut through the stop. If necessary require the third vertex at $c$ to be low in the segment specification, as it lies in the clean block. Group terms by stopping position, cut and letters from the cut to the stop. There are $O_W(1)$ such groups at each position.
+
+The prefix words of a group have the closure property of Section~\ref{sec:prefix}. Indeed differences inside a marked $J_j$ with \eqref{eq:guard} free of differences cannot trigger a stop or affect the interval restrictions outside that neighborhood. The cut selection ignores every trial block meeting this neighborhood. No triggering position in the segment can depend on those differences because every prefix mark is at least $4N$ from the cut.
+
+\paragraph{A stopped group.}
+Condition on the axes still needed by the segment and suffix, retaining the already fixed data at the start. For a nonempty prefix this fixes all indices greater than $c$ and through $e$ in the notation of Section~\ref{sec:prefix}. For an empty prefix retain all choices until the segment has been treated. The graph after prefix insertion with the remaining sites absent is fixed. The operation of inserting the stopped segment uses only this graph and its disorder, independently of how it was obtained. All marks in the prefix are far enough from the segment that their factors $P_j$ are unchanged by segment insertions. Their terminals are never inserted, and their local disorder inputs are disjoint from the segment by \eqref{eq:spacing}. The other terminals use no free prefix draws. Thus one can sum the prefix first to get the signed function $\mathcal L$ of \eqref{eq:marked}, equal to one for the empty prefix. The test for the segment is
+\begin{equation}\label{eq:stage}
+ \mathcal L\,D_*\prod_{\text{remaining marks }j} P_j .
+\end{equation}
+Here the unprocessed marks include any that will be discarded at this stop. The function $\mathcal L$ may depend on spins, but those spins are all outside the list. This calculation is at fixed disorder after the prefix and before inserting the segment.
+
+Freeze $D_*$ and the remaining factors in \eqref{eq:stage} to their versions using the preceding values at inputs and spins changed by this segment. This keeps them functions of the preceding spins. For the frozen test use Lemma~\ref{lem:segment} and dominate $|\mathcal L|$ by $V$. For the difference use its pointwise bound by $O(d^{-38})$ times $V$ and the frozen positive test. The real absolute numerator estimate in the proof of that lemma, including the $d^{o(1)}$ total variations, bounds the additional integrated error by
+\begin{equation*}
+ O(d^{-38+o(1)}) V\left\langle D_*\prod_{\text{remaining marks }j}P_j\right\rangle_{\rm old}.
+\end{equation*}
+A last absence in an error letter uses exactly the preceding convention on that site. This argument also treats that term in the difference. Combining the estimates gives an upper bound of the same form with prefactor $d^{-20}$ at a nonboundary stop and $d^{-c_1}$ at a boundary stop for some fixed $c_1>0$. In particular the other positive factors can be kept without expanding them or bounding them one at a time.
+
+\paragraph{Omissions and restarting.}
+Leave permanently absent the stopped segment and the positions afterwards through the first vertex of layer $s'=t+W+C_0+5$, or through the end if this exceeds $n$. If an unprocessed mark is within $4N$ layers of $s'$, move $s'$ forward to $4N+1$ layers past that mark, extending the omissions accordingly. This can add at most $8N+1$ layers and cannot encounter a second mark by their separation. Discard the $P_j$ for marks now in the omitted region at a bounded cost, since that region has length $O_W(1)$. The test $D_*$ remains unchanged throughout. The next part, if present, starts at the second vertex of layer $s'$.
+
+At this point the axes with indices above $s'+W-1$ have their independent original laws. To justify forgetting the earlier conditioning, all permanently omitted positions are fixed by indices through $s'+W-1$. The graph with the still absent suffix can of course depend on the later draws, and it is exactly the graph for the new expansion. The prefactor $V$ does not depend on these later draws, since only sites within $C_0$ layers of the preceding prefix can affect its likelihoods. No site of the next part can touch the input sets in $V$. Previously averaged indices never occur in later positions. Thus we may start afresh with the positive test on the remaining marks and the passive nonnegative factor $V$. In particular no inequality is being acted on by an unevaluated signed insertion. If a part finishes without a stop, its complete prefix gives the same kind of passive factor by taking the supremum in \eqref{eq:marked}. Continue on any further lists with the same procedure. The mutual separation of all their possible sites gives the required input disjointness, and no other list uses a still needed terminal as an insertion site.
+
+\paragraph{The final comparison.}
+Condition on all retained choices after the expansions. Suppose there have been $r$ stops and let $D$ denote the permanently omitted sites. We have $|D|\le C_W r$. The remaining ordinary-disorder expectation, apart from the stop costs, is bounded by
+\begin{equation}\label{eq:last}
+ \E_D\left[D_*\prod_i V_i\right],
+\end{equation}
+with one nonnegative factor per part. The input sets for the factors are mutually disjoint by the projections, the omitted gaps and the separation of lists. Filling subsequent parts has not changed their input sets or laws. This holds as well for the supremum in $V_i$, which is over all spin assignments and does not need any Gibbs data.
+
+For completeness, ordinary filling of the last holes compares \eqref{eq:last} to the full law at cost at most $2 e^{C |D|}$ when $D\ne\varnothing$. Fix the old disorder and denote by $z(\sigma)$ the uniform average over signs on $D$ of the exponential of all new terms for a fixed exterior configuration. Jensen gives $z(\sigma)\ge1$ since each new term averages to zero in its exponent. The single-sample partition ratio divided by $2^{|D|}$ is $Z=\av{z}_{\rm old}$. The Gibbs law on the exterior is changed by $z/Z$, and $\E_{\rm fresh}Z^2\le e^{C |D|}$ by the Gaussian moment formula, since at most $2d|D|$ edges are added. The test $D_*$ changes by at most a relative $O(d^{-38})$ on filling the holes, using that their number of affected inputs is $O(d^2)$ for the fixed number of lists. Each passive factor still uses its old inputs only. Thus the new integral dominates at least half the old one divided by $Z^2$, and $\E_{\rm fresh}Z^{-2}\ge 1/\E_{\rm fresh}Z^2$. With no omitted sites no such comparison is needed.
+
+It follows by Cauchy--Schwarz that \eqref{eq:last} is at most
+\begin{equation*}
+ C_W^r (\E_0D_*^2)^{1/2}\prod_i \|V_i\|_2 .
+\end{equation*}
+The norms are those of Lemma~\ref{lem:prefix}. In each list the no-stop term costs at most $1+d^{-5}$. At any start there are $O_W(d)$ nonboundary groups and $O_W(1)$ boundary groups, with no boundary group at the initial start. Absorbing the omitted-region costs and the $d^{o(1)}$ norms, the total factor for a list is at most
+\begin{equation*}
+ 1+d^{-5}+
+ d^{-19+o(1)}\sum_{r\ge1}
+        \left(d^{-19+o(1)}+d^{-c_1+o(1)}\right)^{r-1}
+ \le 1+2d^{-5}
+\end{equation*}
+for all large $d$. The constants are uniform over retained choices. The product over a fixed number of lists tends to one. This proves \eqref{eq:product} and hence \eqref{eq:mgf}.
+\end{proof}
+
+\begin{thebibliography}{9}
+\raggedright
+\bibitem{ident} EA project. Identifying the local correction on a lifted path. \texttt{EA\_local\_identification.tex}.
+\bibitem{restart} EA project. A second moment comparison for long random deletions. \texttt{EA\_restarted\_lift\_v3.tex}.
+\end{thebibliography}
+\end{document}

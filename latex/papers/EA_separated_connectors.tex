@@ -1,0 +1,210 @@
+\documentclass[11pt]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,booktabs,microtype}
+\usepackage[a4paper,margin=1.08in]{geometry}
+\usepackage[colorlinks=true,allcolors=blue]{hyperref}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{proposition}[theorem]{Proposition}
+\newcommand{\E}{\mathbb E}
+\newcommand{\PP}{\mathbb P}
+\newcommand{\R}{\mathbb R}
+\newcommand{\Var}{\operatorname{Var}}
+\newcommand{\tr}{\operatorname{tr}}
+\newcommand{\op}{\mathrm{op}}
+\newcommand{\HS}{\mathrm{HS}}
+\newcommand{\one}{\mathbf 1}
+\newcommand{\av}[1]{\langle #1\rangle}
+\newcommand{\dd}{\,\mathrm d}
+\numberwithin{equation}{section}
+\setlength{\emergencystretch}{1em}
+\newcommand{\Cov}{\operatorname{Cov}}
+\title{A second moment estimate for separated connectors\\
+\large An enlarged explicit range for the Gaussian torus overlap law}
+\author{EA project research notes}
+\date{December 2026}
+\begin{document}
+\maketitle
+
+\begin{abstract}
+We improve the polynomial side-length bound for the nearest-neighbor Gaussian Edwards--Anderson model in a Gaussian external field. We route the short connections from each pole through a binary tree embedded in unused coordinates. This permits the connections to be divided into a bounded number of classes with disjoint input neighborhoods within each class. Averaging an untruncated signed insertion separately in each neighborhood gives an explicit power by a second moment argument.
+\end{abstract}
+
+\section{Result}
+
+Consider the product of cycles $V=\prod_{i=1}^d\mathbb Z/L_i\mathbb Z$, $L_i\ge3$, and the Ising exponent
+\begin{equation*}
+ \sum_{\{x,y\}}w_{xy}\sigma_x\sigma_y+\sum_x H_x\sigma_x ,
+ \qquad w_{xy}\sim N(0,\beta^2/(2d))\quad\text{and}\quad H_x\sim N(h,v)
+\end{equation*}
+with independent inputs on nearest-neighbor edges and sites. Fix $\beta,v>0$ and take $|h|\le4\sqrt v/3$ or the wider sufficient conditions of \cite{explicit} for the local and bridge estimates. Given the disorder, sample independent Gibbs replicas $\sigma^a$. Put $X_x^{ab}=\sigma_x^a\sigma_x^b$ and $Q^{ab}=|V|^{-1}\sum_x X_x^{ab}$.
+
+\begin{theorem}\label{thm:main}
+Under the local and connected deletion inputs of \cite{rect,align,explicit}, for equal sides $L=O(d^\kappa)$ with
+\begin{equation}\label{eq:range}
+ 0\le\kappa<\min\left\{\frac14,\frac{1}{2+2\beta^2/v}\right\},
+\end{equation}
+the global overlap array converges to the Ruelle probability cascade array for the SK Parisi measure at $(\beta^2,h,v)$. This holds jointly with the complete-graph limiting law of the replicated spins, site fields and incident interaction fields at any fixed number of prescribed distinct sites.
+\end{theorem}
+
+The anisotropic and window conclusions of \cite[Theorem 1.1]{rect} also apply for every $\xi>0$ strictly below the upper bound in \eqref{eq:range} and all sufficiently small $\zeta>0$. For example, if $\beta^2\le v$, every $\kappa<1/4$ is admissible. As in \cite{explicit}, our task is to construct one connected deletion with a sufficiently accurate two-sample terminal test. We retain the long lifted paths of \cite[Lemma 3.1]{explicit}. The proof below changes the short connections and the comparison for those connections.
+
+\section{Averaging in disjoint neighborhoods}
+
+Write $\E_D$ for the ordinary law of the inputs and two thermal samples on an induced graph after deleting $D$, with both samples extended by plus there. Write $\E_0$ for the corresponding law before deletion. We use the following part of the sparse field interpolation in \cite[proof of Lemma 2.1, up to the truncation step]{explicit}. Here the symbols $a$ and $b$ denote positive real parameters, chosen with
+\begin{equation}\label{eq:ab}
+ b<\frac{a^2v}{2\beta^2}\qquad\text{and}\qquad a^2/2<1 .
+\end{equation}
+
+For a set $U$ of at most four sites, suppose the ordinary disorder off $U$ is fixed. Insert ordinary independent bonds on all edges meeting $U$, subtract $\xi_i=\sum_{u\in U:u\sim i}w_{iu}$ from each exterior field $H_i'$ and give the new sites a signed field density $q$ of mass one. For $0\le G\le1$ depending only on the two exterior spin samples, let $g$ be its thermal expectation before insertion. The density can be chosen so that the thermal mean of $G$ integrated over the inserted inputs differs from $g$ by at most $d^{-b}g$, uniformly in the initial disorder. With $\phi_v$ the centered normal density of variance $v$, the function
+\begin{equation*}
+ A_U=\frac{q((H_u)_{u\in U})}{\prod_{u\in U}\phi_v(H_u-h)}
+\end{equation*}
+has supremum norm at most $d^{a^2/2+o(1)}$ and first absolute moment under the ordinary field law at most $d^{o(1)}$. These are the relative interpolation and size estimates of the cited proof. They require only the first inequality of \eqref{eq:ab}, since the extra restriction on the parameters in \cite{explicit} is used at the later conditional concentration step.
+
+\begin{lemma}\label{lem:color}
+On an induced graph, take $p$ families of possible blocks. Family $i$ comprises $N_i\in[c_0d,d]$ alternatives $U_{ij}$ of one to four sites, where $c_0>0$ is fixed. Within each family the alternatives are disjoint and nonadjacent. Across distinct families the distance between any two alternatives is at least three. Choose one alternative independently and uniformly in each family and let $D$ be the union of the chosen blocks. For every fixed two-sample test $0\le G\le1$ ignoring the sites of all possible blocks,
+\begin{equation}\label{eq:color}
+ \E_{\rm choices}\E_D G
+ \le \exp\left(Cp\left(d^{-b}+d^{-1+a^2/2+o(1)}\right)\right)
+       (\E_0G^2)^{1/2}.
+\end{equation}
+\end{lemma}
+\begin{proof}
+The insertion at $U$ has likelihood with respect to the ordinary disorder on the graph containing $U$ given by
+\begin{equation*}
+ L_U=A_U R_U,\qquad
+ R_U=\exp\left(-\sum_{k\notin U}
+          \frac{2(H_k-h)\xi_k+\xi_k^2}{2v}\right).
+\end{equation*}
+The likelihood uses only the fields on $U$ and its neighbors and the bonds incident to $U$. All subsequent estimates on likelihoods are in the ordinary disorder. For a given $U$ the shifts are independent normal variables, with variances $r_k\le C/d$ and $\sum_k r_k\le4\beta^2$. Consequently
+\begin{equation*}
+ \E R_U^2=\E\exp\left(\sum_k\xi_k^2/v\right)\le C
+ \quad\text{and}\quad
+ \E L_U^2\le d^{a^2/2+o(1)},
+\end{equation*}
+using independence of $A_U$ and $R_U$ and the two bounds on $A_U$.
+
+For distinct alternatives $U,U'$ in the same family, no edge joins their sites. The two field ratios are independent of one another and of both exterior factors, and have means one. The shift vectors in the two insertions are independent. Integration of the ordinary exterior fields therefore gives
+\begin{equation*}
+ \E L_U L_{U'}=\E\exp\left(\sum_k \xi_k\xi'_k/v\right)
+ =\prod_k(1-r_k r'_k/v^2)^{-1/2}\le 1+C/d
+\end{equation*}
+by $\sum_k r_k r'_k=O(1/d)$, using zero shifts off their supports. It follows that
+\begin{equation}\label{eq:moment}
+ \overline L_i=\frac1{N_i}\sum_{j=1}^{N_i} L_{U_{ij}}
+ \qquad\text{satisfies}\qquad
+ \E\overline L_i^2\le1+d^{-1+a^2/2+o(1)} .
+\end{equation}
+
+We specify the order of the estimates for these signed likelihoods. Fix the choices in all families after $i$, and let $D_{>i}$ be their chosen union. Suppose the families preceding $i$ have been restored. Take a nonnegative disorder factor $V$ depending only on the likelihoods from those preceding families. By the distance assumption insertion at $U_{ij}$ does not change $V$, and deleting later blocks does not affect any of the likelihoods up to family $i$. Multiply the conditional relative interpolation bound by $V$, integrate ordinary disorder before insertion, then average the choice $j$. This gives
+\begin{equation*}
+ (1-d^{-b})\frac1{N_i}\sum_j \E_{D_{>i}\cup U_{ij}}[V G]
+ \le \E_{D_{>i}}[V\overline L_i G]
+ \le \E_{D_{>i}}[V|\overline L_i|G].
+\end{equation*}
+The first expectation on the right has a common thermal test because the restored graph is independent of $j$. In particular the absolute value is taken only after averaging the likelihood in that family.
+
+Start with $V=1$ and apply the last inequality successively with $V=\prod_{k<i}|\overline L_k|$. The result is bounded by
+\begin{equation*}
+ (1-d^{-b})^{-p}\E_0\left[G\prod_i|\overline L_i|\right]
+ \le (1-d^{-b})^{-p}(\E_0 G^2)^{1/2}\prod_i(\E\overline L_i^2)^{1/2}.
+\end{equation*}
+Here the input sets of the averaged likelihoods are disjoint across families. This and \eqref{eq:moment} prove \eqref{eq:color}.
+\end{proof}
+
+\section{The short connections}
+
+Let $k=\lfloor d/\log^4 d\rfloor$ and take distinct poles $x,z$ at distance at most $k$. We describe the geometry after all the long paths have been lifted as in \cite[Section 3]{explicit}. The base paths are one geodesic from $x$ to $z$ and one from its pole to each of $m$ terminals at each pole. All lifts use mutually disjoint private pools of axes, disjoint from every base-path axis. Each lifted end at a base point $y$ is
+\begin{equation*}
+ y+\sum_{\alpha\in I}e_\alpha
+\end{equation*}
+for a set $I$ of $W$ axes in the corresponding private pool, where the fixed $W$ can be taken at least ten. Let $B$ be the union of the lifted paths. All base-path and realized lift coordinates together use $o(d)$ axes. We assume $m\log(2m)=o(d)$, and the terminals are pairwise at distance at least five. We require every terminal to differ from both poles. We also assume the base points and paths have identical coordinates on every unused axis. These conditions will be verified in Section~\ref{sec:proof}.
+
+\begin{lemma}\label{lem:route}
+There is a preliminary graph of $O_W(m\log(2m))$ vertices with the following properties.
+\begin{enumerate}
+\item Its union with $B$ is connected, each component meets $B$, and each terminal is a vertex of the preliminary graph.
+\item Every physical ball of radius two contains at most $C_W$ preliminary vertices.
+\item It uses only $O(m)$ additional axes.
+\end{enumerate}
+\end{lemma}
+\begin{proof}
+At each terminal, descend from its lifted end by dropping the $W$ offsets one by one. All such paths have length $W$. By projection onto the base axes, a radius-two ball can meet only one of these paths.
+
+At $x$ there are $m+1$ lifted ends to join to the pole. Take a full binary tree of height $\lceil\log_2(m+1)\rceil$ and choose $m+1$ distinct leaves. Use one new axis for each tree edge, with all axes distinct. Embed the root at $x$ and embed any vertex by adding to $x$ the unit vectors for the edges on its path from the root. Distances between embedded vertices are tree distances since $L_i\ge3$ and each axis is used once in the tree. Thus any ball of radius two contains at most the number of vertices in a tree ball of radius four, a fixed constant. The tree uses $O(m)$ axes.
+
+Assign each of the lifted ends at $x$ to one of the chosen leaves. From that leaf add the $W$ offsets of the assigned end and then drop the tree coordinates of the leaf one by one. During addition, projection to the tree axes is the leaf. The leaves from paths meeting a given radius-two ball during this part are therefore within tree distance four of one another, and each contributes at most $W+1$ vertices. During removal, distinct leaf paths retain full private offsets in disjoint sets of axes and hence have pairwise distance at least $2W$. Within one path the removals form a geodesic, so a radius-two ball meets at most five removal vertices. Repeat this construction at $z$ with a new set of axes. The bounds for the trees are summed separately, so the main lift using the same private pool at its two ends creates no issue. Taking the union of all these preliminary paths and trees proves the assertions.
+\end{proof}
+
+Take the simple graph formed by the preliminary vertices and the edges used in its construction. Regard each vertex and each edge as an object with its one or two supporting vertices. Color the vertices so any two of the same color are at distance at least three. Separately color the edges so the supports of any two of the same color are at distance at least three. By Lemma~\ref{lem:route} every vertex has at most $C_W$ nearby vertices and incident edges, so in each coloring the number of conflicts per object is bounded by a constant depending on $W$. Greedy coloring therefore uses at most $C'_W$ colors, using different colors for edges and vertices.
+
+For each color reserve a separate pool of at least $c_W d$ unused coordinate axes, possible by the bound on the number of colors. Independently for each vertex $y$ draw a uniform axis $\alpha_y$ from its color pool and put a junction at $y+e_{\alpha_y}$. Independently for each edge $yy'$ draw a uniform $\gamma$ from its own color pool and use the four sites
+\begin{equation}\label{eq:four}
+ y+e_{\alpha_y}+e_\gamma,\qquad y+e_\gamma,\qquad
+ y'+e_\gamma,\qquad y'+e_{\alpha_{y'}}+e_\gamma.
+\end{equation}
+The junctions and four-site blocks together with $B$ form a connected deletion $D$. Indeed the blocks join the junctions along the preliminary graph and every junction at an end of a lifted path is adjacent to that end. Each terminal is exterior and adjacent to its junction. Distinct color pools ensure that an edge block misses all junctions and blocks of other edge colors. Within a color, projection away from the color axes gives separation by at least three between different objects. Here one may project away from all the new color pools simultaneously. For a single object, distinct candidate axes yield blocks at distance at least two from one another, since their two fresh coordinate values differ.
+
+\begin{corollary}\label{cor:comparison}
+Conditionally on the fixed lifts, for any event $G$ of two spin configurations ignoring all possible new sites in this construction,
+\begin{equation}\label{eq:compare}
+ \E_{\rm choices}\PP_D(G)
+ \le \exp\left(C_W m\log(2m)\left(d^{-b}+d^{-1+a^2/2+o(1)}\right)\right)
+        \PP_B(G)^{\,2^{-C'_W}} .
+\end{equation}
+\end{corollary}
+\begin{proof}
+Restore the four-site blocks a color at a time, conditional on the junction axes and on the other still needed edge axes. For each color the chosen alternatives are independent uniform choices. The remaining holes in the graph are fixed independently of those choices and all candidate sites for the current color are present in this graph. Thus Lemma~\ref{lem:color} applies. After the edges, restore the junctions a color at a time. Their choices are again independent because all edges have been restored. In each application the test is an indicator, and Jensen's inequality bounds the remaining average of a square root by the square root of the remaining average. There are at most $C'_W$ applications, so \eqref{eq:compare} follows. The constant in the exponent absorbs the total number of objects per $m\log(2m)$.
+\end{proof}
+
+\section{Choosing the lists}\label{sec:proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:main}]
+Choose
+\begin{equation*}
+ \kappa<\xi<\min\{1/4,1/(2+2\beta^2/v)\}
+\end{equation*}
+and then $a,b>0$ with
+\begin{equation}\label{eq:choose}
+ 2\xi<b<a^2v/(2\beta^2)\qquad\text{and}\qquad 2\xi<1-a^2/2 .
+\end{equation}
+Such a choice is possible by first taking $a^2/2$ strictly between $2\xi\beta^2/v$ and $1-2\xi$. Take $\zeta>0$ sufficiently small that
+\begin{equation*}
+ 4\xi+40\zeta<1,\qquad 2\xi+21\zeta<\min(b,1-a^2/2).
+\end{equation*}
+Use the parameters of \cite[Section 3]{rect} with $D_0\to\infty$, $D_0\le d$,
+\begin{equation*}
+ s=D_0^{-\zeta},\quad H=D_0^\xi,\quad B_i=Hs^{-i},
+ \quad B_9/2\le j\le B_9,\quad
+ m=\lceil H^3 s^{-29}\rceil\quad\text{and}\quad t=H^{-1}s^{10}.
+\end{equation*}
+Write $S$ for simple random walk, $T=(I+S)/2$ and $P=\one_{[3/4,1]}(T)$. At each pole $u=x,z$ let $W_u$ be the empirical mean of the spin product $X^{12}$ at $m$ independent endpoints of the lazy walk of depth $j$ started at $u$. Let $Y_u$ be the clipping to $[-1,1]$ of $(PT^j X^{12})_u$.
+
+With probability $1-o(1)$ the terminals are all at mutual distances at least five and none equals either pole. Fix any two different walks and condition on the second one. In the $j$ steps of one walk, with probability at least $1-e^{-c j}$ there are at least $j/3$ nonholding steps, by the binomial bound. At each step the conditional probability of an axis used in a specified other walk, or in a fixed geodesic between the two poles, or earlier in the same walk is at most $(2j+k)/d=o(1)$. The probability of at least $j/10$ such steps is at most $2^j((2j+k)/d)^{\lfloor j/10\rfloor}\le e^{-cj}$. Outside these events at least $j/3-2j/10$ axes of the first walk are used exactly once and are absent from the second walk and the geodesic. They force distance greater than four. The same proof with a stationary second endpoint at either pole excludes returns to the poles. A union bound over $O(m^2)$ pairs works because $m$ is polynomial in $D_0$. This verifies the separation claim uniformly.
+
+By conditional Hoeffding and the spectral truncation estimate of \cite[Section 3]{rect},
+\begin{equation}\label{eq:walk}
+ \E_{\rm walks}\PP_0\left(\max_u|W_u-Y_u|>t/4\right)
+ \le Ce^{-cmt^2}+Ct^{-2}(3/4)^{2j}\le e^{-c' B_9}.
+\end{equation}
+Conditioning the walks on the separation event increases this upper bound by at most a factor two. We work with those lists from now on. Choose geodesics between the poles and from each pole to its own terminals using only their original axes. Use the long lifts of \cite[Lemma 3.1]{explicit} with pool exponent $1-3\xi-30\zeta>0$. The base paths use at most $k+2mj=o(d)$ axes. The number of paths is $O(d^{3\xi+29\zeta})$, as required by that lemma. The realized lift union $B$ has $O(k+mj)=O(k)$ sites. The lifts and base paths use only $o(d)$ axes together, and the remaining axes have common base coordinates. Thus Lemma~\ref{lem:route} and Corollary~\ref{cor:comparison} apply.
+
+The union of all possible extra deletion sites conditional on $B$ and the realized list of paths has size $O_W(m\log(2m)d^2)$ by \eqref{eq:four}. Set spins to plus there in the definition of $Y_u$ in the comparison test. This changes the projected value by $o(t)$ uniformly by the Euclidean row norm of $PT^j$, bounded by $e^{-\gamma d/2}$. It leaves $W_u$ unchanged. The comparison with threshold $3t/4$, followed by undoing this replacement, yields
+\begin{equation*}
+ \E_{\rm choices}\PP_D\left(\max_u|W_u-Y_u|>t\right)
+ \le e^{o(B_8)}\PP_B\left(\max_u|W_u-Y_u|>t/2\right)^{2^{-C'_W}} .
+\end{equation*}
+Indeed $m\log(2m)d^{-\min(b,1-a^2/2)+o(1)}/B_8=o(1)$ by \eqref{eq:choose} and the choice of $\zeta$. Now the event on the right is independent of the lift choices as a function of the two full spin configurations. Apply Jensen's inequality over the lifts, then \cite[Lemma 3.1]{explicit} and Jensen's inequality over the separated lists in \eqref{eq:walk}. The resulting upper bound is at most $\exp(o(B_8)-c_W B_9)\le e^{-B_8}$ for all sufficiently large $D_0$. Hence one deterministic choice gives the common terminal estimate of \cite[Section 3, Proposition 3.1, Step 1]{rect}. The final deletion is connected and has size $O(k)$, since $m\log(2m)=o(k)$.
+
+After that step the proof of \cite[Proposition 3.1]{rect} needs only that estimate, the repeated-test bridge of \cite[Lemma 2.1]{align}, and the inequality $4\xi+40\zeta<1$. Its dyadic approximation is valid by the uniformity in $D_0$. The spatial and finite-site arguments of \cite[Theorem 1.1]{rect} therefore give the claimed laws since $L=O(d^\kappa)=o(d^{\xi+2\zeta}/\log^4d)$ and $\kappa<1/2$.
+\end{proof}
+
+\begin{thebibliography}{9}
+\raggedright
+\bibitem{rect} EA project. Anisotropic windows and prescribed spins on high-dimensional tori. \texttt{EA\_rectangular\_tori.tex}.
+\bibitem{align} EA project. Rare disagreements of smoothed overlap arrays on high-dimensional tori. \texttt{EA\_rare\_alignment.tex}.
+\bibitem{explicit} EA project. An explicit range of growing tori for the nearest-neighbor overlap law. \texttt{EA\_explicit\_power.tex}.
+\end{thebibliography}
+\end{document}

@@ -1,0 +1,147 @@
+\documentclass[11pt]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,microtype}
+\usepackage[a4paper,margin=1.04in]{geometry}
+\usepackage[colorlinks=true,allcolors=blue]{hyperref}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\numberwithin{equation}{section}
+\newcommand{\E}{\mathbb E}
+\newcommand{\PP}{\mathbb P}
+\newcommand{\R}{\mathbb R}
+\newcommand{\one}{\mathbf 1}
+\newcommand{\dd}{\,\mathrm d}
+\newcommand{\sgn}{\operatorname{sgn}}
+\newcommand{\osc}{\operatorname{osc}}
+\newcommand{\cH}{\mathcal H}
+\setlength{\emergencystretch}{1em}
+\newcommand{\Var}{\operatorname{Var}}
+\newcommand{\Tr}{\operatorname{tr}}
+\newcommand{\divg}{\operatorname{div}}
+\newcommand{\calP}{\mathcal P}
+\title{Sharp anisotropic contraction for signed minima\\
+\large The extremal odd observable of a Gaussian chain}
+\author{EA project research note}
+\date{19 December 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+For independent two-terminal blocks in series, the effective coupling is the product of their signs times their least magnitude. We allow an arbitrary Gaussian noise time on each block. The negative logarithm of the largest possible retention of an odd observable, optimized also over the block functions, is comparable to the sum of the times plus the smaller of the sum of their square roots and its square. The examples proving sharpness use only scaled single Gaussian bonds. We derive a weighted path bound on an arbitrary network of chains and a stochastic lower bound at the level of Laplace transforms for the joint Hermite degree profile.
+\end{abstract}
+
+\section{The extremal problem}
+
+For $1\le i\le n$ let $J_i$ be independent finite standard Gaussian vectors and $U_i=U_i(J_i)$ real measurable functions. Each $U_i$ changes sign under some orthogonal involution on its input. Its absolute value has a continuous distribution with positive survival at each finite value. Define
+\begin{equation*}
+ Y=\left(\prod_i\sgn U_i\right)\min_i |U_i|,
+ \quad J_i'=e^{-s_i}J_i+\sqrt{1-e^{-2s_i}}Z_i,
+\end{equation*}
+with independent standard Gaussian innovations $Z_i$ and finite $s_i\ge0$. Let $Y'$ use the primed inputs. Write
+\begin{equation*}
+ L=\sum_i\sqrt{s_i},\quad T=\sum_i s_i,
+ \qquad \Psi(s)=T+\min(L^2,L).
+\end{equation*}
+Let $\Theta(s)$ be the supremum of $\E[g(Y)g(Y')]$ over all such blocks and all odd $g$ normalized by $\E g(Y)^2=1$. Let $\Theta_1(s)$ restrict the supremum to $U_i=a_iJ_i$ for positive constants $a_i$ and scalar Gaussian inputs.
+
+\begin{theorem}\label{thm:main}
+There are positive numerical constants $c,C$ with
+\begin{equation}\label{eq:sharp}
+ e^{-C\Psi(s)}\le\Theta_1(s)\le\Theta(s)\le e^{-c\Psi(s)}
+\end{equation}
+for every $n$ and every profile. The normalization permits unbounded observables in $L^2$.
+\end{theorem}
+
+In particular, on the ray $s_i=t b_i$, the small-time bound involves $(\sum_i\sqrt{b_i})^2$. Equal time $s_i=t$ gives the initial scale $n^{-2}$ and the intermediate exponent $n\sqrt t$.
+
+\section{Upper bound}
+
+The function $g(Y)$ is odd under the involution of each individual block. Every nonzero Hermite component has positive degree in every block. Write $D_i$ for the degree in block $i$ under the squared normalized Hermite coefficients of $g(Y)$. Then
+\begin{equation}\label{eq:law}
+ \E[g(Y)g(Y')]=\E e^{-\sum_i s_i D_i}\le e^{-T}.
+\end{equation}
+
+\begin{lemma}\label{lem:coarse}
+There are numerical $C_0,c_0>0$ such that every normalized odd observable satisfies
+\begin{equation}\label{eq:coarse}
+ \E[g(Y)g(Y')]\le C_0 e^{-c_0 L}.
+\end{equation}
+\end{lemma}
+\begin{proof}
+For each block form the signed upper-level indicator $h_a=\sgn U_i\one_{\{|U_i|>a\}}$. For $a,b\ge0$ it satisfies
+\begin{equation*}
+ |\E[h_a(J_i)h_b(J_i')]|\le
+   e^{-\lambda_i}\|h_a\|_2\|h_b\|_2,\qquad
+ \lambda_i=\max(s_i,c_1\sqrt{1-e^{-s_i}}).
+\end{equation*}
+The $s_i$ estimate follows by mean zero and the Hermite multipliers. The other bound follows by the quarter-rotation argument of \cite[Lemma 1.2]{operator}. Indeed an event of probability $u\le1/2$ has joint probability of starting inside and leaving at deficit $p$ at least $c u\sqrt p$, by splitting a Gaussian rotation to independence into equal steps of angle at most $\arccos(1-p)$ and using monotonicity. Apply this to $\{U_i>a\}$ and discard the opposite-sign terms on the diagonal, then use positivity for unequal levels.
+
+For $n\ge3$, the two-index estimate of \cite[Theorem 1.1]{mixed} gives
+\begin{equation}\label{eq:except}
+ \E[g(Y)g(Y')]\le C_2\exp\left(-\tfrac12\min_{i\ne j}\sum_{l\ne i,j}\lambda_l\right).
+\end{equation}
+That estimate uses only the joint laws of the individual pairs, their common one-copy marginals within each pair, independence across blocks and the displayed bounds on the signed indicators. Hence the same proof applies when the correlations differ between blocks. Briefly, one fixes the two minimizing indices, integrates their joint restrictions as positive measures and bounds the remaining signed factors by the geometric mean of the indicator bound and the trivial survival bound. The resulting two marginal estimates in \cite[Section 2]{mixed} are independent of the correlations.
+
+One has $\lambda_l\ge c_3\sqrt{s_l}$ for all $l$. Also $\max_{i\ne j}(\sqrt{s_i}+\sqrt{s_j})\le 2+T$. Combine \eqref{eq:except} with \eqref{eq:law}, decreasing $c_3$ if needed, to obtain \eqref{eq:coarse}. When $n\le2$ use $L\le 2+T$ directly.
+\end{proof}
+
+\begin{proof}[Proof of the upper bound in Theorem~\ref{thm:main}]
+Choose a large numerical $K\ge1$ so that \eqref{eq:coarse} is at most $e^{-c_0 L/2}$ for $L\ge K$. When $0<L<K$ multiply every $s_i$ by $v=(K/L)^2$. The correlation at this longer time is at most $e^{-c_0 K/2}$. By \eqref{eq:law} the correlation along the time ray is a log-convex function with value one at zero. At the original time it is thus at most $e^{-c_0 L^2/(2K)}$. Combining both estimates with the $e^{-T}$ bound proves \eqref{eq:sharp}. At $L=0$ there is equality.
+\end{proof}
+
+\section{Matching examples}
+
+\begin{proof}[Proof of the lower bound in Theorem~\ref{thm:main}]
+For $L\ge1$ use $U_i=J_i$ and $g(Y)=\sgn Y$. The correlation is
+\begin{equation*}
+ \prod_i \frac2\pi\arcsin(e^{-s_i})
+ \ge \exp\left(-C_3\sum_i(s_i+\sqrt{s_i})\right).
+\end{equation*}
+The identity follows by the angle formula on a Gaussian plane. The bound follows from $1-(2/\pi)\arcsin(e^{-s})=O(\sqrt s)$ at zero, the lower bound $(2/\pi)e^{-s}$ at infinity and continuity in between.
+
+For $0<L<1$ take $a_i=1/\sqrt{s_i}$ on noisy bonds. On the remaining bonds choose finite $a_i>0$ so large that $\sum_{s_i=0}a_i^{-1}\le L$. Put $U_i=a_iJ_i$. For every $t>0$ the union bound gives
+\begin{equation*}
+ \PP(|Y|\le t)\le \sqrt{2/\pi}\,t\sum_i a_i^{-1}
+                  \le 2\sqrt{2/\pi}\,tL .
+\end{equation*}
+Taking $t$ a sufficiently small constant divided by $L$ gives $\E Y^2\ge c_4/L^2$. The signed minimum is continuous piecewise linear, and its derivative is concentrated at the minimizing index outside a null set. Thus
+\begin{equation*}
+ \sum_i s_i |\partial_i Y|^2\le 1.
+\end{equation*}
+For $g(Y)=Y/\sqrt{\E Y^2}$ the Hermite derivative identity gives $\E\sum_i s_iD_i\le C_4L^2$. Jensen's inequality in \eqref{eq:law} proves the lower bound. When $L=0$ all correlations equal one.
+\end{proof}
+
+These examples concern the extremum over block laws and odd observables. In particular the small-time optimizer used in the proof is the normalized effective coupling itself. A spin product has the additional restriction of taking values in $\{-1,1\}$.
+
+\section{A path estimate with arbitrary time profiles}
+
+On each edge $e$ of a finite connected loopless base graph put a chain of independent finite connected two-terminal Gaussian Ising graphs, with distinct interior vertices. Parallel base edges are allowed. In block $i$ of chain $e$ use common Gaussian noise time $s_{ei}$ on all its bonds, independently between bonds. For probes $x,y$ at distinct base vertices let $N_{ei}$ be the block degrees of their ground-state spin product $f$ under its squared normalized Hermite coefficients. Define $\Psi_e$ by applying $\Psi$ to the vector $(s_{ei})_i$.
+
+\begin{corollary}
+For arbitrary time profiles,
+\begin{equation}\label{eq:path}
+ \E e^{-\sum_{e,i}s_{ei}N_{ei}}
+   \le \exp\left(-c\min_{\pi:x\to y}\sum_{e\in\pi}\Psi_e\right).
+\end{equation}
+In particular, for nonnegative weights $b_{ei}$ put
+\begin{equation*}
+ L_*:=\min_{\pi:x\to y}\sum_{e\in\pi}
+                    \left(\sum_i\sqrt{b_{ei}}\right)^2 .
+\end{equation*}
+If $L_*>0$ then $\E[(\sum_{e,i} b_{ei} N_{ei})^{-1}]\le C_5/L_*$.
+\end{corollary}
+\begin{proof}
+The effective block coupling is half the difference of the optimal scores for the two terminal products. It has the required reversal and continuity properties by gauge symmetry and piecewise linearity. The effective chain coupling is the signed minimum. The spin product on the base graph depends on the independent chain couplings alone. Their two-sample operators preserve parity by simultaneous sign symmetry. Decompose the spin product according to parity in each chain. The odd chains of each contributing component contain an $x$ to $y$ path by gauge symmetry. Applying Theorem~\ref{thm:main} in the odd factors and contraction in the even factors gives \eqref{eq:path} by tensorization, as in \cite[Section 3]{mixed}.
+
+Substitute $s_{ei}=t b_{ei}$. By subadditivity of $v\mapsto\min(v,\sqrt v)$ on the positive half-line the path sum is at least $\min(tL_*,\sqrt{tL_*})$. Integrating \eqref{eq:path} over $t\in[0,\infty)$ gives the final assertion by Tonelli's theorem.
+\end{proof}
+
+The estimate gives only a linear bound on an ordinary square with one block per edge at uniform times. It does not resolve the ordinary square overlap question.
+
+\begin{thebibliography}{9}
+\raggedright
+\bibitem{operator} EA project. \emph{An operator bound for series reduction in Gaussian spin glasses}, \texttt{EA\_minimum\_operator\_v1.tex}.
+\bibitem{mixed} EA project. \emph{Nonidentical blocks in series}, \texttt{EA\_mixed\_chains\_v1.tex}.
+\end{thebibliography}
+\end{document}

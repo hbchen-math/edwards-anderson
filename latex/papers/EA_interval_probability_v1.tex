@@ -1,0 +1,198 @@
+\documentclass[11pt]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,microtype}
+\usepackage[a4paper,margin=1.04in]{geometry}
+\usepackage[colorlinks=true,allcolors=blue]{hyperref}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\numberwithin{equation}{section}
+\newcommand{\E}{\mathbb E}
+\newcommand{\PP}{\mathbb P}
+\newcommand{\R}{\mathbb R}
+\newcommand{\one}{\mathbf 1}
+\newcommand{\dd}{\,\mathrm d}
+\newcommand{\sgn}{\operatorname{sgn}}
+\newcommand{\osc}{\operatorname{osc}}
+\newcommand{\cH}{\mathcal H}
+\setlength{\emergencystretch}{1em}
+\newcommand{\vol}{\operatorname{vol}}
+\newcommand{\loss}{\mathcal L}
+\title{Independent interval changes at small cost\\
+\large A power bound for rigidity classes along a Gaussian interface}
+\author{EA project research note}
+\date{19 December 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+On $k$ ordered Gaussian bonds, the probability of finding $k$ independent circular interval changes among words within loss $a$ of optimality is at most $(Ca)^k$. The bound holds conditionally on every choice of the other couplings. We prove it by integrating a family of trimmed simplices of constraint normals. Counting the positions of the selected bonds along a planar cut then bounds the number of endpoint classes at threshold $a$ by $O(d\sqrt a+\log(nd))$ on the optimizing interface, with length $d$ and probe distance $n$. This leads to an internal gap of order at least $(G/d)^{2/3}$ on long interfaces, where $G$ is the original pair gap. The power bound improves the earlier logarithmic estimate. It does not establish the planar overlap exponent.
+\end{abstract}
+
+\section{A bound independent of the graph}
+
+Consider a finite graph with Ising score $\sum_{e=uv}J_e\sigma_u\sigma_v$. A prescribed nonempty family of spin words is allowed, fixed independently of the couplings under test. Let the loss of a word be half its score deficit from the maximum in that family. On $k$ specified distinct bonds in a specified circular order, a change of a word means the zero-one vector indicating where its bond products differ from those of a reference word. A circular interval is a consecutive set in that order, possibly the whole set.
+
+\begin{theorem}\label{thm:interval}
+Assume the specified couplings are independent standard Gaussian and condition on all other couplings, taken independent of them. For any $a\ge0$ and integer $q\ge1$ the following event has conditional probability at most $(C q a)^k$ for an absolute $C$. There is a reference word and $k$ other words, all of loss at most $a$, whose changes from the reference are linearly independent over $\R$ and each supported exactly on a union of at most $q$ circular intervals.
+\end{theorem}
+
+A direct count of choices of $k$ intervals would introduce a factor growing with $k$ in the base. The following volume estimate avoids this factor.
+
+\begin{lemma}\label{lem:volume}
+Let $\mathcal V\subset\mathbb Z^k$ be finite, and let
+\begin{equation*}
+ P=\{x\in\R^k:v\cdot x\ge b_v\text{ for every }v\in\mathcal V\}.
+\end{equation*}
+Write $A_\epsilon$ for the set of $x\in P$ at which $k$ linearly independent constraints have slack at most $\epsilon$. Put $U=\operatorname{conv}(\{0\}\cup\mathcal V)$. Then
+\begin{equation}\label{eq:volume}
+ \vol(A_\epsilon)\le (8 k\epsilon)^k\vol(U).
+\end{equation}
+\end{lemma}
+\begin{proof}
+At every $x\in A_\epsilon$ choose one such ordered basis $v_1,\ldots,v_k$ by a fixed ordering. Use the set
+\begin{equation*}
+ W_x=\left\{\sum_{j=1}^k\alpha_j v_j:
+  \alpha_j\ge\frac1{2k},\quad \sum_j\alpha_j\le1\right\}\subset U.
+\end{equation*}
+Its volume is at least $2^{-k}/k!$, by the nonzero integer determinant. For each $u\in W_x$,
+\begin{equation}\label{eq:almost}
+ u\cdot x\le\inf_{z\in P}u\cdot z+\epsilon.
+\end{equation}
+Indeed the slack of the combination is at most $\epsilon$.
+
+Fix $u$ having a nonempty fiber and choose a single $x$ in it, with the displayed basis and coefficients. For every $x'$ in the same fiber, \eqref{eq:almost} applied to $x'$ gives $u\cdot x'\le u\cdot x+\epsilon$. Thus
+\begin{equation*}
+ \sum_{j=1}^k\alpha_j(v_j\cdot x'-b_{v_j})\le2\epsilon .
+\end{equation*}
+The individual slacks are nonnegative, so their unweighted sum is at most $4k\epsilon$. Mapping to the $k$ slacks has Jacobian of absolute value at least one. Hence the fiber has volume at most $(4k\epsilon)^k/k!$. Integrate in $u$ and use the lower bound on $\vol(W_x)$ to prove \eqref{eq:volume}. All sets used for this integration are Borel, by the finite choice of bases.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:interval}]
+Fix the reference bond signs $s\in\{-1,1\}^k$ and multiply the specified inputs by these signs, obtaining a standard Gaussian vector $X$. For a feasible mask $v\in\{0,1\}^k$ of changes, let $M_v$ be the maximum score off the specified bonds among words realizing that mask. The best full score for $v$ is
+\begin{equation*}
+ M_v+\one\cdot X-2v\cdot X.
+\end{equation*}
+An infeasible reference can be discarded. If the reference has loss at most $a$, then
+\begin{equation*}
+ v\cdot X\ge b_v:=\tfrac12(M_v-M_0)-a
+\end{equation*}
+for every feasible mask. A mask realized by another word of loss at most $a$ has slack at most $2a$ in this inequality. Retain only the masks consisting of at most $q$ intervals.
+
+The convex hull $U$ of the retained masks and zero has volume at most $(8q)^k/k!$. Indeed under the linear map
+\begin{equation*}
+ u\longmapsto (u_1,u_2-u_1,\ldots,u_k-u_{k-1})
+\end{equation*}
+of determinant one its image lies in the $\ell^1$ ball of radius $4q$, by counting the changes of a mask. Lemma~\ref{lem:volume} now bounds the relevant volume by $(16ka)^k(8q)^k/k!$. Use the Gaussian density upper bound, sum over $2^k$ possible references and use $k!\ge(k/\mathrm e)^k$.
+\end{proof}
+
+\section{Selecting a sparse list along a cut}
+
+Return to a free square with independent standard Gaussian couplings. Fix distinct probes $x,y$ at distance $n=|x-y|_1$. For any inclusion-minimal separating edge cut $D$, let $d=|D|$ and use its cyclic dual order. Deleting the cut leaves two connected graphs $L,R$ containing the two probes. As in \cite{gauss}, let $M_L,M_R$ be the two isolated maximum scores, let $M_+,M_-$ be the full maxima at pair signs $+1,-1$ and put
+\begin{equation*}
+ G=\tfrac12|M_+-M_-|,\qquad B_D=\tfrac12(M_++M_-)-M_L-M_R\ge0 .
+\end{equation*}
+The last inequality follows by joining the isolated optimizers in both relative orientations. The actual interface $D_*$ of the two full sector winners is an inclusion-minimal separating cut with $B_{D_*}=0$ almost surely, as recalled in Section 1 of \cite{gauss}.
+
+At internal loss threshold $a\ge0$ partition the incidences on each side according to equality of relative signs over all words of internal loss at most $a$ from the respective isolated optimum. Thus two incidences have the same class if their spins have a fixed product throughout these words. Let $p_L(a),p_R(a)$ be the two numbers of classes for the given $D$, and $p_D(a)$ the number of distinct pairs of classes carried by its edges.
+
+\begin{theorem}\label{thm:main}
+For every $t\ge0$ with probability at least $1-e^{-t}$ the bound
+\begin{equation}\label{eq:main}
+ p_D(a)\le C\left(1+t+\log(n(1+d))+d\sqrt{B_D+2a}\right)
+\end{equation}
+holds simultaneously for all inclusion-minimal separating cuts $D$ and all $a\ge0$. The constant is independent of the ambient side length.
+\end{theorem}
+
+\begin{lemma}\label{lem:lists}
+The number of sets of $k$ distinct bonds equipped with a cyclic order that occur along some separating dual cycle of length at most $d$ is at most
+\begin{equation}\label{eq:count}
+ C n\left(\frac{Cd}{k}\right)^{2k}\qquad(1\le k\le d).
+\end{equation}
+\end{lemma}
+\begin{proof}
+Anchor a cycle at a crossing of a fixed shortest probe path, giving at most $n$ anchor choices. Starting at the midpoint of the anchor, split the cycle into two parts ending at the outer face if visited, otherwise at any common point. Each part stays on the ordinary dual grid until it ends. The midpoints of the selected edges occur on these parts in order. If the anchor is selected, list its midpoint at the start of one part. The cyclic order is obtained by concatenating one list with the reverse of the other.
+
+Double the planar midpoint coordinates. They become integer vectors specifying the primal edges uniquely. From the anchor midpoint the total $\ell^1$ length of successive displacements through the two lists is at most $C_1d$, since each dual step between adjacent bounded faces has bounded length and no step across the outer face is needed. This also holds for a selected edge abutting that face, measured from its incident bounded face. The $2k$ absolute coordinates of the displacements thus have at most $\binom{\lceil C_1d\rceil+2k}{2k}$ possibilities. Allow $2^{2k}$ signs, a split of the list into two parts, and a choice of orientation. The binomial bound gives \eqref{eq:count}.
+\end{proof}
+
+\begin{lemma}\label{lem:extract}
+If $p_L(a)\ge k+1$ or $p_R(a)\ge k+1$, there are $k$ distinct edges in $D$ on which the event of Theorem~\ref{thm:interval} holds with $q=1$ and loss allowance $B_D+2a$. The family of words there may be taken to be the entire plus pair sector.
+\end{lemma}
+\begin{proof}
+Suppose the left side has at least $k+1$ classes. Normalize its words at $x$ and the right optimizer at $y$ to have sign plus. In the left isolated optimizer gauge, the interval witnesses of loss at most $a$, together with the all-plus boundary word, span dimension $p_L(a)$ by the proof of Theorem 1.1 of \cite{planar}. Indeed those witnesses already span the image of the consecutive-difference map in that proof. Normalizing at $x$ can negate a whole boundary word, preserving the span. Equivalently one can repeat the argument with the boundary incidences as separate marks, carrying equal spins on repeated endpoints. This is the disk-with-stubs convention in \cite{planar}. The negative sets of the normalized witnesses are circular intervals, since the complement of a circular interval is again one.
+
+It follows that their indicator vectors have rank at least $k$, since subtracting the reference word and dividing by $-2$ loses at most one dimension. Choose $k$ witnesses and $k$ columns giving a nonsingular minor. On this subsequence of cut edges each interval remains a circular interval, and joining the words to the fixed right optimizer gives exactly the changes in their bond products on the cut. These relative changes are unaffected by undoing the gauge.
+
+It remains to check the losses of the joined words. For the left witness and the right optimizer with cut bond word $w$, their two possible orientations have scores
+\begin{equation*}
+ M_L+M_R-2c\pm J_D\cdot w,\qquad 0\le c\le a .
+\end{equation*}
+Their deficits from $M_+$ and $M_-$ are nonnegative and sum to $2B_D+4c$. In the plus sector the half deficit is therefore at most $B_D+2a$, also for the reference using the two isolated optimizers. The other side is identical.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:main}]
+For fixed $d,k$ and $\epsilon>0$, consider the event that some length-$d$ cut and some $a\ge0$ have $B_D+2a\le\epsilon$ and a side with at least $k+1$ classes. By the two lemmas and Theorem~\ref{thm:interval}, this event has probability at most
+\begin{equation}\label{eq:count2}
+ C_2 n\left(C_3\epsilon\,\frac{d^2}{k^2}\right)^k .
+\end{equation}
+The list chosen by the witnesses could depend on the entire disorder. The union bound in \eqref{eq:count2} uses all deterministic lists, and the constrained family in the interval test is fixed by the probes alone.
+
+Take $\epsilon=c k^2/d^2$ with $c>0$ so small that the base in \eqref{eq:count2} is at most $e^{-2}$. Sum over $d\ge1$ and $k$ at least
+\begin{equation*}
+ 1+t+\log(C_4 n(1+d)^2),
+\end{equation*}
+increasing $C_4$ to make the sum at most $e^{-t}$. Outside this event apply the result with $k=\max(p_L(a),p_R(a))-1$ whenever it reaches the stated threshold. This proves \eqref{eq:main} for both individual counts.
+
+On the circle the number of changes of a noncrossing partition into $p$ classes is at most $2(p-1)$. Indeed a class with shortest enclosing interval is consecutive. Otherwise a class meeting an internal gap between consecutive occurrences of that class must be confined there by noncrossing, contradicting minimality of the interval. Delete the consecutive class and use induction. The two side partitions are noncrossing by \cite[Theorem 1.1]{planar}, with the repeated marks treated as above. Thus at most $2(p_L(a)-1)+2(p_R(a)-1)$ changes of class pair occur, bounding the number of different pairs by one plus this quantity. This proves \eqref{eq:main}.
+\end{proof}
+
+\section{An internal gap on the optimizing interface}
+
+For $D=D_*$ use the internal pair gaps $g_L,g_R$ of the two isolated graphs, namely half the loss in score required to reverse the relative spin from its isolated optimum. Put $g_L(x,x)=g_R(y,y)=+\infty$. If $e$ joins $u_e\in L$ to $v_e\in R$ define
+\begin{equation*}
+ A_*=\max_{e\in D_*}\max\{g_L(x,u_e),g_R(y,v_e)\},\qquad d=|D_*|.
+\end{equation*}
+
+\begin{corollary}\label{cor:gap}
+On the event of Theorem~\ref{thm:main},
+\begin{equation}\label{eq:gap}
+ A_*\ge c\min\left\{\frac{G}{1+t+\log(n(1+d))},
+                     \left(\frac Gd\right)^{2/3}\right\}.
+\end{equation}
+As $n\to\infty$, with probability tending to one, uniformly in the ambient square and probe positions,
+\begin{equation}\label{eq:power}
+ d\ge \sqrt n\,\log^2 n\quad\Longrightarrow\quad
+ A_*\ge c\left(\frac Gd\right)^{2/3}.
+\end{equation}
+\end{corollary}
+\begin{proof}
+If $A_*<\infty$, the two-side switching estimate of \cite[Lemma 3.1]{gauss}, proved there from \cite[Lemmas 4.2 and 4.3]{planar}, gives
+\begin{equation*}
+ G\le A_*\max\{4,p_{D_*}(A_*)\}.
+\end{equation*}
+Put $K=1+t+\log(n(1+d))$. Since $B_{D_*}=0$, \eqref{eq:main} gives $G\le C(K A_*+d A_*^{3/2})$, proving \eqref{eq:gap}.
+
+For the second assertion take $t=\log n$ and use the following elementary bound for integers $l\ge1$ and real $b\ge0$,
+\begin{equation}\label{eq:gaplaw}
+ \PP(l\le d<2l,\ G\le b)\le C(n+l)b .
+\end{equation}
+For any bond $e$, half the gap to the best word reversing its product is $|J_e-T_e|$, where $T_e$ is fixed by all other inputs. This follows by maximizing separately under the two product signs. Hence the probability this gap is at most $b$ is at most $\sqrt{2/\pi}\,b$. Every edge of $D_*$ has this gap at most $G$ by comparison with the opposite pair winner. If $d<2l$ those edges lie within distance $C_5l$ of a fixed shortest probe path consisting of at most two straight segments. Indeed one can walk from the anchor to every edge along the cycle in a direction avoiding the outer face, as in Lemma~\ref{lem:lists}. The number of edges in the resulting neighborhood is at most $C_6(n+l)l$. Count those with gap at most $b$ and use Markov's inequality at $l$ to obtain \eqref{eq:gaplaw}.
+
+With $l_0=\lfloor\sqrt n\log^2 n\rfloor$ and $l_j=2^j l_0$, the probability that some realized $d\ge l_0$ has $Gd^2<K^3$ is at most
+\begin{equation*}
+ C\sum_{j\ge0}(n+l_j)\frac{(1+\log n+\log l_j)^3}{l_j^2}
+ =O\left(\frac1{\log n}\right).
+\end{equation*}
+The estimate follows by summing the geometric factors with a cubic polynomial in $j$. On the complement $G/K\ge (G/d)^{2/3}$ at the indicated lengths, proving \eqref{eq:power}.
+\end{proof}
+
+\paragraph{What the power controls.}
+The conclusion is about an internal pair gap after deleting the actual interface. It is conditional in the sense of an implication on long interfaces, without asserting that they occur with a particular probability. The sparse list estimate is unconditional and holds for all deterministic placements of the probes. Neither estimate bounds the Gaussian noise correlation of the original pair at $o(1/n)$.
+
+\begin{thebibliography}{9}
+\raggedright
+\bibitem{planar} EA project. \emph{Boundary spin spans and a sharp interface inequality}, \texttt{EA\_planar\_interfaces\_v1.tex}, December 2026.
+\bibitem{gauss} EA project. \emph{The number of rigid classes along a Gaussian interface}, \texttt{EA\_gaussian\_interface\_rank\_v1.tex}, December 2026.
+\end{thebibliography}
+\end{document}

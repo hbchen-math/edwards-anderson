@@ -1,0 +1,122 @@
+\documentclass[11pt]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,microtype}
+\usepackage[a4paper,margin=.93in]{geometry}
+\usepackage[colorlinks=true,allcolors=blue]{hyperref}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newcommand{\E}{\mathbb E}
+\newcommand{\PP}{\mathbb P}
+\newcommand{\R}{\mathbb R}
+\newcommand{\one}{\mathbf 1}
+\newcommand{\dd}{\,\mathrm d}
+\newcommand{\supp}{\operatorname{supp}}
+\newcommand{\ii}{\mathrm i}
+\newcommand{\eps}{\varepsilon}
+\numberwithin{equation}{section}
+\setlength{\emergencystretch}{1.4em}
+\title{How many predetermined Gaussian observations can predict a spin product?}
+\author{EA project research draft}
+\date{17 December 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+In the free Gaussian Edwards--Anderson cube of dimension $d\ge2$, we bound the additional squared prediction gain from linear measurements of the innovation after observing the original disorder. The measurement directions are fixed before observing either Gaussian input. For any fixed spin product the gain vanishes if the trace of the explained covariance is $o(p^{-d/(2d-1)})$. In particular for a window of side $r$ in a square, any $o(r^{2/3})$ predetermined directions give vanishing gain at every interior threshold. The estimate is uniform over the sites in the product. It uses a weighted low-degree estimate from differentiating along the changing cut.
+\end{abstract}
+
+\section{Observations}
+Use the free nearest-neighbor cube $[L]^d$, $d\ge2$, with bond set $E$. Take independent standard Gaussian vectors $J,Z$ on the bonds and set $K=(1-p)J+\sqrt\beta Z$, $\beta=p(2-p)$, $0<p\le1$. Let $\sigma(H)$ maximize $\sum_{e=xy}H_e\sigma_x\sigma_y$, using an independent fair global sign. Almost surely at either input the maximizing bond word is unique. For a nonempty even site set $A$, write $f(H)=\prod_{x\in A}\sigma_x(H)$. Consider any Gaussian measurements $Y$ jointly Gaussian with $Z$ and jointly independent of $J$. Put $M=\operatorname{Cov}(\E[Z\mid Y])$, so $0\preceq M\preceq I$, and write $k=\operatorname{tr} M$.
+
+\begin{theorem}\label{t:rank}
+With constants depending only on $d$,
+\begin{align}
+ \E\big|\E[f(K)\mid J,Y]-\E[f(K)\mid J]\big|^2
+ &\le C_d\left(
+  k p^{d/(2d-1)}
+   +\sqrt p\, |A|^{1/(2d)} k^{1-1/(2d)}\right).
+ \label{e:gain}
+\end{align}
+\end{theorem}
+In particular $k$ can be replaced by the number of scalar measurements. They can be chosen for each site set separately. Choosing directions after seeing $J$ is outside the theorem.
+
+For a uniform ordered distinct pair in a side-$r$ square window, the interior levels of the mean squared site overlap with the diagonal removed occur at $p=O(1/r)$. Indeed the odd edges of each nonzero Hermite coefficient for a pair connect the two sites by gauge symmetry, so the corresponding correlation is at most $(1-p)^{\|x-y\|_1}$. Summing this bound gives $O(1/(r^2p^2))$ for the mean over the pair. Thus $o(r^{2/3})$ predetermined measurements give vanishing additional squared prediction gain there, even for a single prescribed pair.
+
+\section{Allocating the gain to coordinates}
+
+Let $\Pi(\alpha)=(\E f(J)H_\alpha(J))^2$ for the orthonormal product Hermite basis and $N=\sum_e\alpha_e$. This is a probability law with $N\ge1$ by vertex sign gauge symmetry. We first verify
+\begin{equation}\label{eq:allocation}
+ \E\big|\E[f(K)\mid J,Y]-\E[f(K)\mid J]\big|^2
+ \le \sum_e M_{ee}\E_\Pi\left[
+ \frac{\alpha_e}N\big(1-(1-\beta)^N\big)\right].
+\end{equation}
+For two independent conditional copies of $K$ given $J,Y$, the cross covariance is $(1-\beta)I+\beta M$. Given only $J$, the cross covariance is $(1-\beta)I$. The prediction gain is the difference of the two mean products of $f$. At total degree $n$ the Gaussian cross expectation operator for covariance $C$ acts as $C^{\otimes n}$ on symmetric tensors. Indeed in an eigenbasis this is the product Hermite formula, and the identification with symmetric tensors respects orthogonal changes by comparing homogeneous terms of $\exp(t\cdot J-|t|^2/2)$.
+
+Expand $\big((1-\beta)I+\beta M\big)^{\otimes n}$ and remove the term with no $M$. For each nonempty subset of factors with $M$, the tensor product is bounded in quadratic form by the average of the operators retaining just one of those factors and taking identity elsewhere, by diagonalizing $M$. Summing gives an upper bound of
+\[
+ \big(1-(1-\beta)^n\big)\frac1n\sum_{i=1}^n M^{(i)}
+\]
+where $M^{(i)}$ acts on factor $i$.
+ Each vertex gauge multiplies the degree-$n$ tensor of $f$ by a sign, so the quadratic form is unchanged by conjugating $M$ by any such gauge. Averaging the gauge removes every off-diagonal entry since distinct bonds have distinct endpoint sets. The diagonal operator gives exactly \eqref{eq:allocation}.
+
+\section{A bound on the truncated first moment}
+
+For $R_e$ the maximum-norm distance from the midpoint of $e$ to the nearest site in $A$, we prove
+\begin{equation}\label{eq:trunc}
+ \E_\Pi[\alpha_e\one_{\{N\le T\}}]\le
+ C_d\left(T^{(d-1)/(2d-1)}+\sqrt{T/(1+R_e)}\right),\qquad T\ge1 .
+\end{equation}
+Here the crucial estimate is that for $1\le j\le T$ and integers $1\le h\le R_e/10$,
+\begin{equation}\label{eq:main}
+ \Pi\{\alpha_e=j,\ N\le T\}\le C_d j^{-3/2}
+ \min\left(1,\ \frac{T}{hj}+\frac{h^{d-1}}{\sqrt j}\right).
+\end{equation}
+The first bound $C_d j^{-3/2}$ is valid regardless of distance. We give the details using the local sector representation of \cite[Section 2]{faces}.
+
+Condition on all inputs except $J_e$ and the $n\le C_d h^d$ other coordinates $z$ in midpoint distance at most $2h$ of $e$. At fixed $z$ let $U$ be the exchange threshold of the two maximizing sectors with opposite signs at $e$. The function of $J_e$ is either constant or a signed copy of $\operatorname{sgn}(J_e-U)$. Thus after integrating the $j$th normalized Hermite polynomial in $J_e$ and multiplying by $j^{3/4}$ we get a bounded function. On the cells where the two labels differ it is, to uniform error $O(j^{-1/2})$, a bounded linear combination of the two waves
+\[
+ \sqrt{\phi(U)}e^{\pm\ii\sqrt j\, U},
+\]
+with $\phi$ the standard normal density, by the elementary Hermite estimate in \cite[Eq.~(2.1)]{faces}. The combination is constant in its coefficients on each open cell of fixed sector winners. On the other cells the function is zero.
+
+On every active cell the slope $a$ of $U$ has entries in $\{-1,0,1\}$ and at least $h$ nonzero entries. Indeed the two winning bond words differ on a cut connected for adjacency by common plaquettes. A decomposition into two nonempty subcuts would give a third optimizer at the exchange point, and each plaquette component is itself a cut by generation of cycles by elementary plaquettes. If the cut were confined to the block, all sites in $A$ would be connected off the cut, so their even product could not change. A path of changed bonds from $e$ to the exterior gives the required entries.
+
+Write $\gamma$ for standard Gaussian measure in $z$ and $\delta=1/(h\sqrt j)$. On each open cell $P$ of the two sector winners insert the cutoff
+\[
+ \chi(z)=\min(1,\operatorname{dist}_\infty(z,P^c)/\delta).
+\]
+The set where $\chi<1$ has $\gamma$-measure at most $C n\delta$. For each of the two sectors separately, translate each open winning cell by $\delta w$ where $w\in\{-1,1\}^n$ is its winning slope. The translate stays in the cell with margin $\delta$ in the maximum norm, because $(w-w')\cdot w=\|w-w'\|_1$ for every competing slope. The translates are disjoint, so their combined Gaussian measure is at least $\int e^{-\delta\|z\|_1-n\delta^2/2}\dd\gamma(z)\ge1-Cn\delta$. Take the union bound over the two sectors.
+
+Pair the waves against any polynomial $P_0$ in $z$ of degree at most $T$ with $\int |P_0|^2\dd\gamma=1$. Inserting the cutoff costs at most $C\sqrt{n\delta}$ by Cauchy--Schwarz. On each active cell let $v$ be the restriction of $a$ to $h$ nonzero entries divided by $\sqrt h$. Integrate by parts along $v$, using
+\[
+ \partial_v U=\sqrt h,\qquad
+ |\partial_v\chi|\le 1/(\delta\sqrt h),\qquad
+ \int|\nabla P_0|^2\dd\gamma\le T.
+\]
+The first two identities hold on each cell, the derivative bound almost everywhere, and the last follows from Hermite orthogonality. There are no boundary terms because the cutoff vanishes there. After dividing by the phase derivative and summing over disjoint cells, the total contribution is bounded by
+\[
+ \frac C{\sqrt{jh}}
+ \left(\sqrt T+\sqrt n+\sqrt h+
+        \frac{\sqrt{n\delta}}{\delta\sqrt h}\right).
+\]
+These four terms respectively differentiate the polynomial, Gaussian density, scalar amplitude and cutoff. For the last one use that the derivative is supported where $\chi<1$ up to null sets. In particular the cutoff term after division is $C\sqrt{n\delta}$, since $\delta h\sqrt j=1$. Thus its square is $O(h^{d-1}/\sqrt j)$. Squaring gives the bound in parentheses in \eqref{eq:main} up to a constant, since $n\le C_d h^d$ and $\delta=1/(h\sqrt j)$. The same holds for the initial cutoff error and Hermite approximation error. Taking the supremum over the polynomials and applying Parseval in the frozen variables proves \eqref{eq:main}, dropping their part of the degree restriction.
+
+For $R_e\ge10$ choose $h$ to be the integer part of $\min(R_e/10,(T/\sqrt j)^{1/d})$. Up to a constant the bound within the minimum becomes
+\[
+ \frac{T}{j(1+R_e)}+T^{1-1/d}j^{-1+1/(2d)}.
+\]
+After multiplying by $j^{-1/2}$ and capping each of these two terms at one before multiplication, the sums are bounded respectively by $C\sqrt{T/(1+R_e)}$ and $C_d T^{(d-1)/(2d-1)}$. Indeed their cutoffs are $j=T/(1+R_e)$ and $j=T^{(2d-2)/(2d-1)}$. This proves \eqref{eq:trunc}, using the unconditional bound for $R_e<10$.
+
+\begin{proof}[Proof of Theorem~\ref{t:rank}]
+Use $\big(1-(1-\beta)^N\big)/N\le\min(\beta,1/N)$. Apply \eqref{eq:trunc} first at $T=1/\beta$ and then on the successive dyadic ranges above it. Summing the resulting geometric series bounds \eqref{eq:allocation} by
+\[
+ C_d\left(kp^{d/(2d-1)}+
+  \sqrt p\sum_e M_{ee}(1+R_e)^{-1/2}\right).
+\]
+The $i$th largest distance weight is at most $C_d(|A|/i)^{1/(2d)}$ by counting sites in cubes. Since $0\le M_{ee}\le1$ and $\sum M_{ee}=k$, the weighted sum is bounded by $C_d |A|^{1/(2d)}k^{1-1/(2d)}$, using the trivial bound by $k$ when $k<1$. This proves \eqref{e:gain}.
+\end{proof}
+
+\begin{thebibliography}{9}\raggedright
+\bibitem{faces} EA project. \emph{Large Hermite multiplicities and changes of the optimizing sectors}. \texttt{EA\_projected\_faces\_v2.tex}.
+\end{thebibliography}
+\end{document}

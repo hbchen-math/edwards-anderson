@@ -1,0 +1,173 @@
+\documentclass[11pt]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,booktabs,microtype}
+\usepackage[a4paper,margin=1.08in]{geometry}
+\usepackage[colorlinks=true,allcolors=blue]{hyperref}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{proposition}[theorem]{Proposition}
+\newcommand{\E}{\mathbb E}
+\newcommand{\PP}{\mathbb P}
+\newcommand{\R}{\mathbb R}
+\newcommand{\Var}{\operatorname{Var}}
+\newcommand{\tr}{\operatorname{tr}}
+\newcommand{\op}{\mathrm{op}}
+\newcommand{\HS}{\mathrm{HS}}
+\newcommand{\one}{\mathbf 1}
+\newcommand{\av}[1]{\langle #1\rangle}
+\newcommand{\dd}{\,\mathrm d}
+\numberwithin{equation}{section}
+\setlength{\emergencystretch}{1em}
+\newcommand{\Cov}{\operatorname{Cov}}
+
+\title{Perturbing a vanishing fraction of the bonds\\
+\large Conditional overlap laws in a free Gaussian square}
+\author{EA project research draft}
+\date{17 December 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+Choose a random fraction $q$ of the bonds once. Run the Gaussian noise on these bonds at speed $1/q$ and leave the others fixed. We compare the resulting ground-state overlap law, conditional on the original disorder and on the selected set, with the usual homogeneous law. The comparison allows $q$ to vanish by a power and is uniform down to zero noise. The proof uses a degree estimate with an explicit dependence on the ratio of total degree to individual degree. A separate necessary and sufficient criterion applies to a fixed fraction without a prescribed scale.
+\end{abstract}
+
+\section{Result}
+
+On the free nearest-neighbor square $[r]^2$ let $\sigma(J)$ maximize the bond score $\sum_{e=xy}J_e\sigma_x\sigma_y$, with independent standard Gaussian bonds. Use a fair independent global sign at each sampling of an optimizer. The bond word is unique almost surely. For independent standard Gaussian $Z$ put
+\[
+ J_e(t)=e^{-t}J_e+\sqrt{1-e^{-2t}}Z_e,\qquad
+ J_e^M(t)=e^{-tM_e/q}J_e+\sqrt{1-e^{-2tM_e/q}}Z_e.
+\]
+Here $M_e$ are independent Bernoulli variables of mean $0<q\le1$, independent of $J,Z$. Write $C_A(t)$ for the expectation of the product of $\prod_{x\in A}\sigma_x$ in the initial and usual perturbed sample, and $C_A^M(t)$ for the same expectation under the mask, conditional only on $M$. We compare also the two laws of the weighted overlap $\sum_x a_x\sigma_x(J)\sigma_x(J')$, where $J'$ is drawn by either prescription. Denote these laws by $\nu_{t,a}^M,\nu_{t,a}$ conditional on $J,M$ and the chosen initial orientation, with fresh innovation and final orientation.
+
+
+\begin{theorem}\label{t:mask}
+Suppose $r\to\infty$, $0<b\to0$ and
+\begin{equation}\label{e:range}
+ r^2 b^{7/6}q^{-49/6}+b^{1/2}q^{-15/2}\to0 .
+\end{equation}
+For every fixed $k$,
+\[
+ \sup_{|A|\le k}\E_M\sup_{0\le t\le b}|C_A^M(t)-C_A(t)|\to0 .
+\]
+The same holds for any deterministic probability mixture of these curves, in particular the normalized squared overlap with diagonal removed in any fixed choice of window. Moreover for every deterministic probability vector $w$ on the sites,
+\[
+ \E_M\sup_{0\le t\le b}\E_J
+   \sup_{|a_x|\le w_x}W_1(\nu_{t,a}^M,\nu_{t,a})\to0 ,
+\]
+uniformly in $w$, with $W_1$ the Wasserstein distance of order one.
+\end{theorem}
+
+For fixed $q$ the condition is $b=o(r^{-12/7})$. For $b=r^{-2}$ one can use $q=r^{-1/25}$, since $49/150<1/3$. The time variable corresponds exactly to the deficit $p=1-e^{-t}$. The result gives an approximation on an interval. Whether the half level lies in this interval remains open.
+
+\section{Dependence on the ratio of degrees}
+
+For a nonempty even set $A$, let $\Pi_A$ be the probability distribution with weights the squared orthonormal Hermite coefficients of $f_A(J)=\prod_{x\in A}\sigma_x(J)$. Put $N=\sum_e\alpha_e$, $J_*=\max_e\alpha_e$ under this distribution. We use the projected face argument of \cite{faces} with the changes of smoothing width in \cite[Section 2]{orbit}. Details about the constants are needed for a vanishing fraction.
+
+
+\begin{lemma}\label{l:degrees}
+For $|A|\le k$, $D\ge1$ and $m\ge2$,
+\[
+ \Pi_A\{J_*\ge m,\ N\le D J_*\}\le C_k\big(
+ D^7 r^2 m^{-7/6}+D^7m^{-1/2}+D^2m^{-1/2}\log^2(2m)\big).
+\]
+\end{lemma}
+\begin{proof}
+For a bond $e$ let $R_e$ be the distance in maximum norm of its midpoint to $A$. We verify the following version of \cite[Theorem 1.1]{faces} for $j\ge2$:
+\begin{equation}\label{e:mark}
+ \Pi_A\{\alpha_e=j,\ N\le Dj\}\le C D^7 j^{-2}h^{-1/2},
+ \qquad C_0 D\log(2j)\le h\le j^{1/3},\quad R_e\ge10h .
+\end{equation}
+Here $h$ is integral. The argument of \cite{faces} applies to an even product. If its two sector labels differ, a changing cut confined to the local box would have all the marked spins connected outside the box, with the same relative signs, so that the even product would be unchanged. The path and cell arguments there are otherwise independent of the labels.
+
+Use the notation of Sections 2--6 of \cite{faces}, in particular $\lambda=\sqrt j$, local dimension $n\le C h^2$, and $l$ the position on the chosen path. In the Mehler kernel take $2\sinh t=1/(Dj)$. Then $e^{Djt}\le e$ and the convolution width is $1/(\lambda\sqrt D)$. The errors in norm from the amplitude approximation and the Mehler factors before restoring $j^{-3/4}$ are $O(j^{-1/2}+n/j)$, with square at most $C/(\lambda\sqrt h)$ since $h^3\le j$.
+
+
+The integrated kernel identity now reads
+\[
+ K_l=e^{-1/(2D)}K_{l+1}
+       -\frac{\mathrm i}{\lambda D}u_l\cdot\nabla_z(K_l b_{u_l}(x-z)),
+\quad
+ b_u(w)=\int_0^1 e^{-(1-s^2)/(2D)}
+               e^{\mathrm i(1-s)\lambda u\cdot w}\dd s ,
+\]
+by differentiating the integrand in $s$. The last volume term costs $O(e^{-h/(2D)})$ in norm and the interior derivatives cost $O(\sqrt{\log(2n)}/\lambda)$ since $\sum_l e^{-(l-1)/(2D)}\le CD$. Both are sufficient.
+
+For clarity the bound before restoring the prefactor on each face group at $l$ becomes
+\begin{equation}\label{e:group}
+ C\sqrt\lambda\,h^{-1/4}D^{3/4}(1+\sqrt l).
+\end{equation}
+Indeed the new convolved majorants $L,B$ of \cite{faces} use the smaller width and obey
+\[
+ \|L\|_2\le1,\quad\|\nabla L\|_2\le C\lambda\sqrt D,\quad
+ \int B(z(y))^2\dd y\le C\lambda\sqrt D,\quad
+ |\partial_v F_y(z)|\le C\lambda(\sqrt D+\sqrt l)B(z)
+\]
+for unit $v$. These follow by the same Gaussian derivative and Fourier bounds. When $l>\sqrt h$ the crude estimate $C\sqrt\lambda D^{1/4}$ suffices since $\sqrt l>h^{1/4}$. Otherwise keep all geometric cutoffs, label counts and normal segments unchanged. In the normal trace estimate of Section 5 the only increase is at most $\sqrt D$ from the norm of the gradient. The discarded sets in Section 6 cost at most $D^{1/2}$ times the old bound by the crude trace estimate in the smallest range and the normal trace estimate in the larger ranges.
+
+In the tangential integral the directional derivative costs at most an additional factor $\sqrt D$ and the $B$ norm another $D^{1/4}$. The cutoff derivatives and the lower bound on the phase derivative still use $\lambda$, so the geometric sums over $Q$ are unchanged. This proves \eqref{e:group}. With at most $C(l+1)^2$ groups at step $l$, the sum of the norms with prefactors is at most
+\[
+ C\frac{D^{3/4}}{D\sqrt\lambda\,h^{1/4}}
+ \sum_{l\ge1}(l+1)^{5/2}e^{-(l-1)/(2D)}
+ \le C\frac{D^{13/4}}{\sqrt\lambda\,h^{1/4}}.
+\]
+Squaring, restoring $j^{-3/2}$ and using $D^{13/2}\le D^7$ proves \eqref{e:mark}.
+
+At distance below $30C_0D\log(2j)$ use the one-coordinate estimate $C j^{-3/2}$, giving $C_k D^2 j^{-3/2}\log^2(2j)$ in total. When $j^{1/3}<2C_0 D\log(2j)$, the crude bound on all $O(r^2)$ edges already costs at most $Cr^2D^7j^{-13/6}$ since $j^{2/3}\le C D^7$ in that case. Otherwise take $h=\lfloor\min(j^{1/3},R_e/10)\rfloor$ on the remaining edges. Those beyond $10 j^{1/3}$ cost $C r^2D^7 j^{-13/6}$. The other shells cost at most $C_k D^7 j^{-2}\sum_{a\le 11 j^{1/3}}\sqrt a\le C_k D^7 j^{-3/2}$. Sum over $j\ge m$.
+\end{proof}
+
+
+\section{Randomizing the speed}
+
+\begin{proof}[Proof of Theorem~\ref{t:mask}]
+Work at a fixed nonempty even product, and put $N_M=q^{-1}\sum_e M_e\alpha_e$. We claim uniformly over $|A|\le k$ that
+\begin{equation}\label{e:joint}
+ \E_{\Pi_A,M}\sup_{0\le t\le b}
+       |e^{-tN_M}-e^{-tN}|\to0 .
+\end{equation}
+Take $0<\epsilon<1/4$. When $N\le\epsilon/b$, the expectation over the mask is at most $2\epsilon$ by $1-e^{-x}\le x$. For $N>\epsilon/b$ discard indices with $J_*\ge \epsilon q N$. Their probability tends to zero by Lemma~\ref{l:degrees} with $D=1/(\epsilon q)$ and $m=\epsilon^2 q/b$, rounding the latter down. Indeed \eqref{e:range} implies $b=o(q^{15})$ and the extra term $q^{-2}(b/q)^{1/2}\log^2(2q/b)$ vanishes too, since $\log^2(2x)\le C x^{1/4}$ for $x\ge1$. On all remaining indices with $N>\epsilon/b$,
+\[
+ \Var_M(N_M/N)\le \frac{\sum_e\alpha_e^2}{q N^2}
+ \le \frac{J_*}{qN}<\epsilon .
+\]
+The expected supremum over all $t\ge0$ there is $O(\sqrt\epsilon)$ by the mean value theorem on $N_M/N\ge1/2$ and Chebyshev on its complement. This proves \eqref{e:joint}. Pairwise independence, or nonpositive pairwise covariances with common inclusion probability, suffice throughout this proof. In particular one can take a uniform set of a prescribed size.
+
+
+The product Mehler formula gives $C_A^M(t)=\E_{\Pi_A}e^{-tN_M}$ and its homogeneous version. Moreover, for the predictions $P_A^M(t),P_A(t)$ of the perturbed spin product conditional on $J,M$,
+\begin{equation}\label{e:pred}
+ \E_J|P_A^M(t)-P_A(t)|^2=\E_{\Pi_A}(e^{-tN_M}-e^{-tN})^2.
+\end{equation}
+Thus even with the supremum over $t$ outside the $J$ expectation but inside the mask expectation these errors vanish. Odd products have zero prediction and empty products are constant. For any fixed moment order expand the weighted overlap power. The coefficient of a tuple in absolute value is bounded by the product of its $w$ weights, of total sum one. After canceling repeated sites, the prediction errors of the resulting products therefore give a uniform bound for the moment error even with the supremum over $a$ inside the $J$ expectation. The Wasserstein result follows since the unit Lipschitz functions on $[-1,1]$ vanishing at zero admit a finite uniform polynomial net at each fixed tolerance.
+\end{proof}
+
+\section{A test at the unknown threshold}
+
+For independent Bernoulli masks of fixed mean $0<q<1$ define
+\[
+ B_A(t)=\E_M C_A^M(t)-C_A(t)
+  =\E_{\Pi_A}\left\{\prod_e(1-q+qe^{-t\alpha_e/q})-e^{-tN}\right\}\ge0.
+\]
+The sign follows by Jensen. At any sequence of times $t$, without a size restriction, $B_A(t)\to0$ is equivalent to $\E_{J,M}|P_A^M(t)-P_A(t)|^2\to0$. Indeed let $X=tN_M$, $x=tN$. Conditional on the index, $\E_M X=x$ and
+\[
+ (e^{-X}-e^{-x})^2\le 2(e^{-X}-e^{-x}+e^{-x}(X-x)).
+\]
+This follows by integrating the difference of derivatives of the convex function $e^{-x}$ on the nonnegative axis, since its derivative is 1-Lipschitz. Thus \eqref{e:pred} is bounded in mask mean by $2B_A(t)$, and the converse follows by Cauchy--Schwarz.
+
+
+For $t/q\to0$, a single random mask also suffices for the response comparison in probability, because
+\[
+ \Var_M C_A^M(t)\le C\sqrt{t/q}.
+\]
+Indeed let $\Delta_e$ denote the decrease in $C_A^M$ on setting $M_e$ to one instead of zero. The one-coordinate threshold estimate gives
+\[
+ 0\le \Delta_e\le \E_{\Pi_A}(1-e^{-t\alpha_e/q})
+ \le C\sum_{j\ge1}j^{-3/2}\min(1,tj/q)\le C'\sqrt{t/q}.
+\]
+Also $q\sum_e\E_M\Delta_e\le1$, since conditional on the index the sum is precisely the probability of one success in independent trials of probabilities $q(1-e^{-t\alpha_e/q})$. Use the product variance bound $\Var_M C_A^M\le q(1-q)\sum_e\E_M\Delta_e^2$.
+
+All these conclusions hold for deterministic mixtures, averaging the squared prediction error over the product selected by the mixture. In particular let $t=-\log(1-p_a)$ for a square-window threshold, so the homogeneous response equals $a$. For growing windows $t\to0$ by the gauge distance bound. Then convergence in probability of the masked normalized squared response to $a$ is equivalent to vanishing mean square prediction error for a uniform pair of distinct window sites. This measures whether scaling up the noise on a fraction of the bonds preserves the conditional prediction. It leaves the size of $p_a$ undetermined.
+\begin{thebibliography}{9}\raggedright
+\bibitem{faces} EA project. \texttt{EA\_projected\_faces\_v2.tex}.
+\bibitem{orbit} EA project. \texttt{EA\_innovation\_orbits.tex}.
+\end{thebibliography}
+\end{document}

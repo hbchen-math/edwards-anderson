@@ -1,0 +1,207 @@
+\documentclass[11pt]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,booktabs,microtype}
+\usepackage[a4paper,hmargin=0.95in,vmargin=0.91in]{geometry}
+\usepackage[colorlinks=true,allcolors=blue]{hyperref}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{proposition}[theorem]{Proposition}
+\newcommand{\E}{\mathbb E}
+\newcommand{\PP}{\mathbb P}
+\newcommand{\R}{\mathbb R}
+\newcommand{\Var}{\operatorname{Var}}
+\newcommand{\tr}{\operatorname{tr}}
+\newcommand{\op}{\mathrm{op}}
+\newcommand{\HS}{\mathrm{HS}}
+\newcommand{\one}{\mathbf 1}
+\newcommand{\av}[1]{\langle #1\rangle}
+\newcommand{\dd}{\,\mathrm d}
+\numberwithin{equation}{section}
+\setlength{\emergencystretch}{1em}
+\newcommand{\Cov}{\operatorname{Cov}}
+
+\newcommand{\cR}{\mathcal R}
+\newcommand{\cG}{\mathcal G}
+\newcommand{\cD}{\mathcal D}
+\newcommand{\pn}[1]{\|#1\|_{2,n}}
+\title{A Gaussian observation detects spatial sign agreement\\
+\large Mutual information and real powers at a fixed total signal}
+\author{EA project research draft}
+\date{December 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+Observation of a Gibbs sample with Gaussian noise of fixed total signal strength gives a test for the full global overlap array. In zero field the gap between its mutual information and the signed SK prediction is comparable to the missing second moment. The constants are dimension independent. A real power comparison includes the ordinary quenched pressure response to a sufficiently small independent Gaussian field. A heat flow version locates the deficit in the spectrum of a stochastic variance profile. The finite-volume comparison needs no spin-glass input.
+\end{abstract}
+
+\section{Finite observations}
+Let $P$ be any probability on $\{-1,1\}^n$, potentially the Gibbs law given the disorder. For a nonnegative vector $a$, take $X\sim P$ and observe $Y_j=\sqrt{a_j}X_j+g_j$, with independent standard Gaussian noise. Relative to the standard normal law $\gamma$ the density of $Y$ is
+\[
+ L_a(y)=\int\exp\left(\sum_j\sqrt{a_j}y_j x_j-\tfrac12\sum_j a_j\right)P(\dd x).
+\]
+Define, with the continuous extensions indicated,
+\[
+ D_m(P,a)=\frac{\log\int L_a^m\dd\gamma}{m(m-1)}, \qquad
+ D_1(P,a)=\int L_a\log L_a\dd\gamma,\qquad
+ D_0(P,a)=-\int\log L_a\dd\gamma .
+\]
+The mutual information in nats is $\frac12\sum_j a_j-D_1(P,a)$ by splitting the expected log density of $Y$ given $X$ at the marginal density. At $m=2$ the quantity $2D_2$ is the log moment of the pair overlap weighted by $a$. At $m=0$ the quantity $D_0$ measures the shortfall of the expected log partition increment from the annealed increment in an independent Gaussian field of variances $a_j$.
+
+For a signed direction $d$, let $A_d(x,x')=\sum_j d_jx_jx'_j$. For independent draws from $P$, write
+\[
+ J_d(P)=\E_{P^{\otimes2}} A_d(X^1,X^2)^2,\qquad
+ H_d(P)=\sum_{i,j}d_i d_j\Cov_P(X_i,X_j)^2.
+\]
+In particular $H_d=J_d$ if each spin has mean zero. Let $c_m=2(m+4)^2$.
+
+\begin{theorem}\label{t:curvature}
+If $\sum a_j\le t$ and $m\ge1$ then
+\begin{equation}\label{e:curvature}
+ e^{-c_m t}H_d(P)
+ \le 2\partial_d^2 D_m(P,a)
+ \le (m+m(m-1)/2)e^{c_m t}J_d(P).
+\end{equation}
+If $0\le m<1$ and each spin has mean zero, the same comparison holds with lower and upper factors $2e^{-c_m t}-e^{c_m t}$ and $e^{c_m t}$, respectively. The lower factor is then positive for $2c_m t<\log 2$. Derivatives are interpreted by continuity at the boundary.
+\end{theorem}
+
+\begin{proof}
+Write $\pi(\dd y)=L_a(y)^m\gamma(\dd y)/\int L_a^m\dd\gamma$, and $P_y$ for the posterior given $y$. Denote its mean and covariance by $b$ and $K$, and put
+\[
+ U=\sum_i d_i b_i^2,\qquad V=\sum_{ij}d_i d_j b_i K_{ij} b_j\ge0.
+\]
+The directional version of the heat calculation in \cite{mom} gives
+\begin{align}
+ 2\partial_d D_m &=\E_\pi U,\nonumber\\
+ 2\partial_d^2 D_m
+ &=\E_\pi\big[H_d(P_y)+2(m-1)V\big]
+    +\frac{m(m-1)}2\Var_\pi U. \label{e:second}
+\end{align}
+Indeed use $z_i=\sqrt{a_i}y_i$ and
+$f(a,z)=\int e^{z\cdot x-\sum_i a_i/2}\,P(\dd x)$.
+Then $b=\nabla_z\log f$, $K=\nabla_z^2\log f$, and $\mathcal L_j=\partial_{a_j}+\tfrac12\partial_{z_j}^2$ annihilates $f$. Thus $\mathcal L_j f^m=\tfrac12m(m-1)f^m b_j^2$ and $\mathcal L_j b_i=-K_{ij}b_j$. Apply $\mathcal L_j$ to $f^m U$ and differentiate the normalization, summing with coefficients $d_j$. Gaussian integration justifies these derivatives by bounded spins and exponential growth on compact parameter sets, also giving the continuous limits in $m$.
+
+Two formulas keep the estimates independent of the dimension. First, for $A_{ab}=A_d(X^a,X^b)$,
+\begin{equation}\label{e:four}
+ H_d(P_y)=\tfrac14\E_{P_y^{\otimes4}}(A_{12}-A_{13}-A_{42}+A_{43})^2,
+ \qquad J_d(P_y)=H_d(P_y)+2V+U^2.
+\end{equation}
+The first follows by pairing $X^1-X^4$ with $X^2-X^3$, and the second by expanding about $b$. Second, for $1\le r\le4$,
+\begin{equation}\label{e:law}
+ e^{-c_m t}\le
+ \frac{\dd\int P_y^{\otimes r}\pi(\dd y)}{\dd P^{\otimes r}}
+ \le e^{c_m t}.
+\end{equation}
+To see this, put $Z(y)=\int e^{y\cdot h(x)}P(\dd x)$ with $h_j(x)=\sqrt{a_j}x_j$. The ratio at a tuple is
+\[
+ \frac{\E_\gamma e^{y\cdot\sum_{\ell\le r}h(x^\ell)}Z(y)^{m-r}}
+      {\E_\gamma Z(y)^m}.
+\]
+Since $0\le\E_\gamma\log Z\le t/2$, Jensen bounds the numerator below by $e^{-rt/2}$ and the denominator below by one. For all real $s$ one has $\E_\gamma Z^s\le e^{\max(1,s^2)t/2}$ by Jensen inside $Z$ when $s\notin(0,1)$ and outside otherwise. Thus the upper bound follows by Cauchy--Schwarz in the numerator and the lower bound follows by using this estimate on the denominator.
+
+For $m\ge1$ retain the first square in \eqref{e:second} for the lower bound and use \eqref{e:four} for the upper bound, then apply \eqref{e:law}. For $0\le m<1$, the right side of \eqref{e:second} lies between $\E_\pi(2H_d(P_y)-J_d(P_y))$ and $\E_\pi H_d(P_y)$. Now use \eqref{e:law} and $H_d(P)=J_d(P)$.
+\end{proof}
+
+For given $m,t$ let $l$ and $u$ denote the respective lower and upper factors in Theorem~\ref{t:curvature}, restricting to $l>0$ and, when $m<1$, zero prior spin means. If $s$ is random with nonnegative entries and sum at most one, let $\bar s=\E_s s$. For each fixed prior the theorem gives
+\begin{equation}\label{e:jensen}
+ \frac{lt^2}4\E_s H_{s-\bar s}(P)
+ \le \E_s D_m(P,ts)-D_m(P,t\bar s)
+ \le \frac{ut^2}4\E_s J_{s-\bar s}(P).
+\end{equation}
+Indeed expand from the mean along each segment and average. The linear term cancels and the integral remainder contributes $1/2$. In particular this compares the information in a spread observation to the mean information in a localized one at $m=1$.
+
+\section{Application to the signed array}
+
+Consider independent centered bonds $W_{ij}$ of variances $C_{ij}$, extended by symmetry with diagonal zero. Assume
+\[
+ d_i=\sum_j C_{ij},\qquad n^{-1}\sum_i|d_i-1|\to0,\qquad
+ n^{-1}\sum_{i<j}\E W_{ij}^2\one_{\{|W_{ij}|>\epsilon\}}\to0\quad(\epsilon>0).
+\]
+Take Gibbs law $\cG$ with exponent
+$\beta\sum_{i<j} W_{ij}\sigma_i\sigma_j+\sum_i H_i\sigma_i$
+at fixed $\beta>0$ and independent $N(h,v)$ fields independent of the bonds, allowing $h=v=0$. Use
+\[
+ S_{ij}=C_{ij}/\max(1,d_i,d_j),\qquad X_i^{ab}=\sigma_i^a\sigma_i^b,\qquad
+ R^{ab}=S X^{ab},\qquad Q_{ab}=n^{-1}\sum_iX_i^{ab}.
+\]
+Here the observation is applied to a sample after the disorder is fixed. Write $\mathcal T$ for the corresponding SK cascade with diagonal one, using independent fair label signs in zero field. Put $b_2=\E\mathcal T_{12}^2$ and $\kappa=1$ in zero field, $\kappa=1/3$ otherwise.
+
+Define $\cD_{n,m}(t)=\E D_m(\cG,t\one/n)$. For an $M\times M$ Gram matrix $A$ with diagonal one, take $Z\sim N(0,A)$ and set
+\[
+ L=M^{-1}\sum_{j\le M} e^{\sqrt t Z_j-t/2},\qquad
+ B_{m,t}(A)=
+ \begin{cases}
+  \log\E_Z L^m/(m(m-1)) & m\notin\{0,1\},\\
+  \E_Z L\log L & m=1,\\
+  -\E_Z\log L & m=0 .
+ \end{cases}
+\]
+Here the logarithm in the first line acts only on the expectation. The reference value is
+\[
+ \cD_{*,m}(t)=\lim_{M\to\infty}\E B_{m,t}(\mathcal T^{[M]}).
+\]
+
+\begin{theorem}\label{t:global}
+Fix $m\ge1$ and $t>0$. In zero field one may also take $0\le m<1$ and $0<2c_mt<\log2$. Under the local array inputs \cite{signed,univ,spatial} the reference limit exists and
+\[
+ \frac{lt^2}4\,\kappa(b_2-\E Q_{12}^2)-o(1)
+ \le \cD_{*,m}(t)-\cD_{n,m}(t)
+ \le\frac{ut^2}4(b_2-\E Q_{12}^2)+o(1).
+\]
+Thus equality in the limit at one allowed pair $(m,t)$ characterizes convergence of the full ordinary global array to $\mathcal T$. At power one this tests the mutual information $I(\sigma;Y\mid W,H)$ against $t/2-\cD_{*,1}(t)$, with $Y=\sqrt{t/n}\,\sigma+g$. At power zero it tests the expected log partition increment from adding an independent field of variance $t/n$ per site.
+\end{theorem}
+
+\begin{proof}
+First compare $D_m(P,ts)$ with its value for the empirical measure of $M$ independent samples from $P$. Write $L$ and $\widehat L$ for the two observation densities. Under $\gamma$ and these samples,
+\[
+ \E|\widehat L-L|^2\le e^t/M,\qquad
+ \E(\widehat L^a+L^a)\le 2e^{C_a t}
+\]
+for every fixed real $a$, by conditional variance and Jensen. The moment bounds hold also conditional on the empirical samples by Jensen alone. Thus the powers $x^m$, $\log x$ and $x\log x$ have expected absolute approximation error $O_{m,t}(M^{-1/2})$ by the mean value bound and Cauchy--Schwarz, using polynomial bounds in $x$ and $1/x$ for the derivatives. For the outer logarithm use $\E_\gamma \widehat L^m\ge e^{-mt/2}$ by Jensen on $\log\widehat L$, and similarly for $L$. This proves the uniform empirical approximation.
+
+For $s=S_{i\cdot}$, the empirical Gaussian vector before scaling by $\sqrt t$ has covariance $R_i^{[M]}$ with diagonal $\sum_j S_{ij}$, so the empirical test is the same formula as $B_{m,t}$ with $t/2$ in $L$ replaced by $t\sum_j S_{ij}/2$. This extension to diagonal in $[0,1]$ is bounded and continuous at fixed $M$ by the Gaussian moment bounds. At a uniform site the array converges to $\mathcal T$ by \cite{signed,univ}. Taking the size limit and using the uniform empirical approximation proves existence of the reference limit and
+\[
+ \frac1n\sum_i\E D_m(\cG,t S_{i\cdot})\longrightarrow\cD_{*,m}(t).
+\]
+The uniform mean row $\bar s$ differs from $\one/n$ by $o(1)$ in $\ell^1$ since the mean row deficit vanishes. Thus $D_m(\cG,t\bar s)$ differs from the uniform observation by $o(1)$ by the first derivative formula.
+
+Finally apply \eqref{e:jensen} with a uniform random row. Writing $\bar R=n^{-1}\sum_i R_i$, we have $|\bar R^{ab}-Q_{ab}|\le\|\bar s-\one/n\|_1=o(1)$. Expanding the square gives
+\[
+ \E\E_s J_{s-\bar s}(\cG)=b_2-\E Q_{12}^2+o(1).
+\]
+In zero field $H=J$ for these forms. Otherwise expand $H$ as the expectation of $A_{12}(A_{12}-2A_{13}+A_{34})$ for the corresponding direction. Averaging gives the difference between the local value and the spatial-mean value. By the one-site and two-site identities of \cite{spatial}, these are respectively $(b_2-b^2)/3+o(1)$ and $(\E Q_{12}^2-b^2)/3+o(1)$, where $b=\E\mathcal T_{12}$. This proves the bounds. Vanishing deficit means $R$ at a uniform site agrees in mean square with $Q$ for each pair, hence the global array has the claimed law. The converse follows by boundedness.
+\end{proof}
+
+\section{Diffusing the observation}
+
+Suppose $S$ is stochastic and the prior has zero spin means. For $z\ge0$ let $A(z)=e^{-z(I-S)}S$, $a_i(z)=A(z)_{i\cdot}$ and
+\[
+ G(z)=n^{-1}\sum_i\E D_m(\cG,t a_i(z)),\qquad
+ M(z)=\E\pn{A(z)X^{12}}^2,\qquad \pn x^2=n^{-1}|x|^2 .
+\]
+Then with the same allowed $m,t$ one has at every size
+\begin{equation}\label{e:flow}
+ \frac{lt^2}4(-M'(z))\le -G'(z)\le \frac{ut^2}4(-M'(z)).
+\end{equation}
+Indeed, by symmetry $-G'(z)$ equals
+\[
+ \frac{t}{2n}\sum_{ij}S_{ij}\E
+ \left(\nabla D_m(\cG,t a_i)-\nabla D_m(\cG,t a_j)\right)\cdot(a_i-a_j).
+\]
+Use Theorem~\ref{t:curvature} on each segment and the identity
+$-M'(z)=n^{-1}\sum_{ij}S_{ij}\E J_{a_i-a_j}(\cG)$. This proves \eqref{e:flow}.
+
+In particular for a connected graph with gap $g=1-\lambda_2(S)>0$,
+\[
+ G(0)-G(1/g)\ge
+ \frac{lt^2}4(1-e^{-2})\left(\E\pn{R^{12}}^2-\E Q_{12}^2\right).
+\]
+The opposite bound holds with factor $ut^2/4$ in place of the lower factor. Indeed each nonconstant eigenmode of $R$ at eigenvalue $\lambda$ retains the squared fraction $e^{-2z(1-\lambda)}$ in $M(z)$. Thus on the nearest-neighbor torus of side $L\ge3$ in dimension $d$ one can test agreement by a single diffusion time $z=d/(1-\cos(2\pi/L))$. The estimate measures the loss of information due to concentrating the signal on one variance neighborhood. It does not determine whether the loss vanishes for a given sequence of tori.
+
+\begin{thebibliography}{9}\raggedright\small\setlength{\itemsep}{0pt}\setlength{\parsep}{0pt}
+\bibitem{mom} EA project. \emph{Real powers of the partition sum in a weak Gaussian field}. \texttt{EA\_real\_moments.tex}.
+\bibitem{signed} EA project. \emph{Zero-field universality of the signed cascade}. \texttt{EA\_signed\_Lindeberg.tex}.
+\bibitem{univ} EA project. \emph{The local overlap array under a Lindeberg condition}. \texttt{EA\_universal\_RPC.tex}.
+\bibitem{spatial} EA project. \emph{A two-point criterion for the global cascade}. \texttt{EA\_spatial\_criteria.tex}.
+\end{thebibliography}
+\end{document}

@@ -1,0 +1,264 @@
+\documentclass[11pt]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,microtype}
+\usepackage[margin=1.04in]{geometry}
+\usepackage[colorlinks=true,allcolors=blue]{hyperref}
+\newcommand{\E}{\mathbb E}
+\newcommand{\PP}{\mathbb P}
+\newcommand{\R}{\mathbb R}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\Var}{\operatorname{Var}}
+\newcommand{\one}{\mathbf 1}
+\newcommand{\dd}{\,\mathrm d}
+\newcommand{\cF}{\mathcal F}
+\newcommand{\cL}{\mathcal L}
+\newcommand{\tr}{\operatorname{tr}}
+\newcommand{\op}{\mathrm{op}}
+\newcommand{\HS}{\mathrm{HS}}
+\newcommand{\dK}{d_{\rm K}}
+\newcommand{\eps}{\varepsilon}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{proposition}[theorem]{Proposition}
+\numberwithin{equation}{section}
+\setlength{\emergencystretch}{1em}
+\newcommand{\TV}{\mathrm{TV}}
+\newcommand{\B}{\mathcal B}
+\newcommand{\mb}{\boldsymbol m}
+\title{Conditional binomial approximation for spin counts in the planar Edwards--Anderson model}
+\author{}
+\date{}
+\begin{document}
+\maketitle
+\vspace{-2em}
+\begin{abstract}
+Given the first disorder and spin sample, we count spins of the second system in disjoint sets. The two Gaussian bond arrays have correlation $1-p$. For $k$ sets of size at least $n_0$ we obtain an expected chi-square divergence from independent binomial counts of order $k/(p^2 n_0)$ when that ratio is small. In a square of side $r$ this gives expected total variation error $O(1/(rp))$ for the total count. The results allow signs selected using gauge-invariant data, and all temperatures including zero. A separate estimate permits arbitrary first-system signs followed by independent random signs of small bias. A further bound allows arbitrary use of the first spins and bonds on a sparse set. Two examples show how more general selection can destroy the comparison. The ordinary overlap with the first spin sample is outside the unrestricted binomial assertion.
+\end{abstract}
+
+\section{Counts and allowed information}
+
+On a finite square $\Lambda\subset\Z^2$ with nearest-neighbor bonds let $J,Z$ be independent arrays of independent standard Gaussians and set
+\begin{equation*}
+ K=(1-p)J+\sqrt{p(2-p)}Z,\qquad 0<p\le1.
+\end{equation*}
+Given the disorders, sample $\sigma,\tau$ independently with free Gibbs laws at $J,K$ respectively. The first weights are proportional to $\exp(\beta_1\sum_{xy}J_{xy}\sigma_x\sigma_y)$ and similarly for the second system at $\beta_2$. The temperatures can be different. Either inverse temperature may be infinite, with a uniform maximizer, retaining the random global sign. Write $\cF=\sigma(J,\sigma)$.
+
+A vertex gauge change with signs $a_x\in\{-1,1\}$ replaces $J_{xy}$ by $a_x a_y J_{xy}$ and $\sigma_x$ by $a_x\sigma_x$. It preserves their joint law. Fix a deterministic set $D\subseteq\Lambda$ and disjoint deterministic cells $W_1,\ldots,W_k\subseteq D$, of sizes $n_i\ge n_0\ge1$. No condition on the shapes or the distances between cells is required. Let $e_x\in\{-1,1\}$, $x\in D$, be $\cF$-measurable and invariant under all vertex gauge changes supported in $D$. This allows deterministic signs, arbitrary functions of all bond magnitudes and plaquette sign products, functions of the array $(J_{xy}\sigma_x\sigma_y)_{xy}$, and any data of the first system entirely outside $D$.
+
+Define
+\begin{equation*}
+ M_i=\#\{x\in W_i:e_x\tau_x=1\},\qquad
+ \pi=\bigotimes_{i=1}^k\mathrm{Bin}(n_i,1/2).
+\end{equation*}
+Use $d_{\TV}(P,Q)=\tfrac12\sum|P-Q|$ and $\chi^2(P\|Q)=\sum(P-Q)^2/Q$ on the finite count space.
+
+\begin{theorem}\label{th:counts}
+There are absolute constants $c,C>0$ such that, writing $B=p^2 n_0$, if $k\le c B$ then
+\begin{align}
+ \E\,\chi^2\big(\cL((M_i)_i\mid\cF)\|\pi\big)&\le C k/B,\label{eq:counts}\\
+ \E\,d_{\TV}\big(\cL((M_i)_i\mid\cF),\pi\big)&\le C\sqrt{k/B}.
+\end{align}
+The same conclusions hold if the cells, with the same size lower bound, are chosen using the first spins outside $D$. Alternatively they may be chosen using the signs of $J$ on any fixed forest of bonds with both endpoints outside $D$. For these choices $\pi$ uses the realized sizes.
+\end{theorem}
+
+In particular, a single deterministic square of side $r$ has expected total variation error $O((rp)^{-1})$ when $rp\to\infty$. This compares probabilities of all events in the discrete count, including individual parity classes. For a partition into $k$ cells each of size at least $c_0r^2/k$, the mean total variation error is $O_{c_0}(k/(rp))$ if $k=o(rp)$.
+
+The next result uses a different information restriction. Let $W$ be a deterministic cell of $n$ sites, and let $a_x$ be arbitrary $\cF$-measurable signs. Given $\cF$, generate independent signs $\xi_x$ independently of the second system conditional on $\cF$, with
+\begin{equation*}
+ |\E[\xi_x\mid\cF]|\le b\qquad(x\in W).
+\end{equation*}
+The signs are observed, so the conditioning below includes them. Put $M=\#\{x\in W:a_x\xi_x\tau_x=1\}$.
+
+\begin{theorem}\label{th:noisy}
+There are absolute $c,C>0$ such that, for $B=p^2 n\ge C$ and $0\le b\le cp$,
+\begin{equation}\label{eq:noisy}
+ \E\,\chi^2\big(\cL(M\mid\cF,\xi)\|\mathrm{Bin}(n,1/2)\big)
+ \le C\left(B^{-1}+(b/p)^4\right).
+\end{equation}
+The expected total variation distance is at most $C(B^{-1/2}+(b/p)^2)$.
+\end{theorem}
+
+For instance $a_x=\sigma_x$ gives a count of positive overlaps after independent sign randomization. The requirement $b=o(p)$ suffices for convergence when $p\sqrt n\to\infty$. This permits probing a sign chosen from the entire first system, but the added signs then have means close to zero.
+
+\section{An orthogonal expansion of the count law}
+
+For a set $S$ of sites put $\tau_S=\prod_{x\in S}\tau_x$ and
+\begin{equation*}
+ m_S(J)=\E[\tau_S\mid\cF].
+\end{equation*}
+For odd $|S|$ this is zero. For even $|S|$ let $d_*(S)$ be the minimum sum of $\ell^1$ distances over pairings of $S$. Then
+\begin{equation}\label{eq:gauge}
+ \E m_S(J)^2\le e^{-2p d_*(S)},\qquad
+ m_S(J^a)=\left(\prod_{x\in S}a_x\right)m_S(J).
+\end{equation}
+Indeed the Gibbs mean of $\tau_S$ at the second disorder has the given sign under a gauge change. A multi-index in its Gaussian Hermite expansion therefore has an odd sum of incident degrees exactly at the vertices of $S$. Pairing the odd vertices by edge-disjoint trails in the corresponding multigraph shows that the total Hermite degree is at least $d_*(S)$. Conditional expectation at $K$ given $J$ multiplies the degree-$j$ part by $(1-p)^j$, by the generating function for Gaussian Hermite polynomials. Parseval and the unit bound on the Gibbs mean give the first inequality. The sign identity follows either from the same expansion or by changing the innovation signs as well. These arguments include inverse temperature infinity.
+
+For each vector of counts $\mb=(m_1,\ldots,m_k)$ with $0\le m_i\le n_i$, let
+\begin{equation*}
+ \mathcal S_{\mb}=\{S\subseteq\cup_i W_i:|S\cap W_i|=m_i\text{ for all }i\},
+ \qquad H_{\mb}=|\mathcal S_{\mb}|=\prod_i\binom{n_i}{m_i}.
+\end{equation*}
+The function of signs $z_x\in\{-1,1\}$ given by
+\begin{equation*}
+ P_{\mb}(z)=H_{\mb}^{-1/2}\sum_{S\in\mathcal S_{\mb}}\prod_{x\in S}z_x
+\end{equation*}
+is invariant under permutations within each cell, hence is a function of the positive counts. For independent fair signs these functions are orthonormal by orthogonality of the products. Their number $\prod_i(n_i+1)$ is the dimension of the space of count functions, so they give the full orthonormal basis under $\pi$. In particular, if $e_S=\prod_{x\in S}e_x$, Parseval applied to the density minus one gives the identity
+\begin{equation}\label{eq:kraw}
+ \chi^2\big(\cL((M_i)_i\mid\cF)\|\pi\big)=
+ \sum_{\mb\ne0}\frac1{H_{\mb}}
+ \left(\sum_{S\in\mathcal S_{\mb}}e_S m_S(J)\right)^2 .
+\end{equation}
+
+For deterministic cells and gauge-invariant signs every cross term for $S\ne T$ vanishes after expectation. Indeed flip the first system at one vertex of $S\mathbin{\triangle}T$ and apply \eqref{eq:gauge}. For cells chosen by either rule in Theorem~\ref{th:counts}, first restrict to the event of any fixed cell choice. This event is unchanged by the same flip. Moreover $m_S(J)^2$ is invariant under every gauge change in the full square. Conditional on any such invariant information, the first spins outside $D$ are uniform by sign symmetry under independent vertex changes. Likewise the signs on a fixed exterior forest are uniform, since any signs on a forest can be produced by vertex changes by starting at a root of each tree. Thus each of the two allowed selection rules separately gives a cell choice independent of $m_S(J)^2$ for every fixed $S$.
+
+Consequently, to prove \eqref{eq:counts} it suffices to bound, uniformly over fixed cells,
+\begin{equation}\label{eq:target}
+ \sum_{\substack{d\ge2\\d\ \mathrm{even}}}
+ \sum_{|\mb|=d}\frac1{H_{\mb}}\sum_{S\in\mathcal S_{\mb}}
+ e^{-2p d_*(S)} .
+\end{equation}
+Here $|\mb|=\sum_i m_i$ and all count vectors are restricted to the feasible ranges.
+
+\section{A distance estimate at large degrees}
+
+\begin{lemma}\label{lem:tail}
+For uniform $S\in\mathcal S_{\mb}$ and even $d=|\mb|\ge2$,
+\begin{equation}\label{eq:tail}
+ \E_S e^{-2p d_*(S)}\le e^{-d}+e^{-c_1\sqrt{Bd}}
+\end{equation}
+with absolute $c_1>0$ and $B=p^2 n_0$.
+\end{lemma}
+\begin{proof}
+Generate the $d$ labeled sites independently and uniformly in their prescribed cells, and condition on no repetitions. The conditioning probability is at least $e^{-d}$. Indeed for $j$ draws from $n$ sites without collisions the probability is
+$\prod_{l=0}^{j-1}(1-l/n)\ge j!/j^j\ge e^{-j}$.
+
+Take $R=\eta\sqrt{n_0/d}$ for a sufficiently small absolute $\eta>0$. If $R\le1$, all distances between distinct sites are at least $R$. Otherwise for any two independent draws the probability of distance below $R$ is at most $C R^2/n_0$. For $q=\lceil d/4\rceil$, the number of collections of $q$ disjoint pairs of labels is at most $d^{2q}/q!\le(Cd)^q$. Independence within a collection and the conditioning probability show that the chance of $q$ disjoint pairs of length below $R$ is at most
+\begin{equation*}
+ e^d(Cd R^2/n_0)^q\le e^{-d}
+\end{equation*}
+by choice of $\eta$. Otherwise every pairing has at least $d/4$ pairs of length at least $R$, giving \eqref{eq:tail}.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{th:counts}]
+First consider $2\le d\le\delta B$ with $\delta>0$ small. For independent draws in cells $i,j$ let
+\begin{equation*}
+ A_{ij}=\frac1{n_i n_j}\sum_{x\in W_i,y\in W_j}e^{-2p|x-y|_1}.
+\end{equation*}
+By disjointness and the lattice sum, $\sum_j A_{ij}\le C/(n_0 p^2)=C/B$ for every $i$. For a vector $\mb$ of nonnegative integers of even total $d$, take $d$ labels with these cell multiplicities. Define $F(\mb)$ to be the sum over pairings of products of $A_{ij}$ along the pairs according to their cell labels, with $F(0)=1$. For feasible $\mb$, the mean in \eqref{eq:target} is at most $e^d F(\mb)$ by the collision estimate and by keeping the optimal pairing among all the nonnegative terms.
+
+To sum over cell assignments, put $S_d=\sum_{|\mb|=d} F(\mb)$, now allowing every nonnegative vector. Distinguish one occurrence of a deterministically chosen occupied cell $i$ in each vector. Pair it with a label in cell $j$. After removing those two positions the count vector is $\boldsymbol l$ of size $d-2$. Given $i,j,\boldsymbol l$ the original vector is determined and the number of possible partners is $l_j+1$, also for $j=i$. Discarding the requirement that $i$ be the selected cell can only increase the sum. Thus
+\begin{equation*}
+ S_d\le\sum_{|\boldsymbol l|=d-2}F(\boldsymbol l)
+   \sum_{i,j}(l_j+1)A_{ij}
+ \le C\frac{k+d}{B} S_{d-2}.
+\end{equation*}
+The degree-$d$ contribution is bounded by $[C(k+d)/B]^{d/2}$. Choose $\delta$ and $c$ in the theorem small enough that the base is at most $1/2$. Summing the bound using its first factor and the geometric decay of the remainder gives $O(k/B)$.
+
+For $d>\delta B$ there are at most $\binom{k+d-1}{k-1}\le(e(1+d/k))^k$ count vectors. For $k\le d$ this is at most $\exp(C\sqrt{kd})$. If $k/B$ is a small enough absolute constant depending on $\delta,c_1$, Lemma~\ref{lem:tail} therefore bounds the total contribution by
+\begin{equation*}
+ \sum_{d>\delta B}\left(e^{-d/2}+e^{-c_1\sqrt{Bd}/2}\right)
+ \le C e^{-c' B}.
+\end{equation*}
+The last inequality follows by integrating the decreasing functions, substituting $u=\sqrt{Bx}$ for the second. This proves \eqref{eq:counts}. The total variation claim follows by Cauchy--Schwarz twice.
+\end{proof}
+
+\section{Signs selected using the first system and additional noise}
+
+\begin{proof}[Proof of Theorem~\ref{th:noisy}]
+Use \eqref{eq:kraw} in one cell, conditional also on $\xi$, with $e_x=a_x\xi_x$. Write $D(S)=d_*(S)$. Integrating the auxiliary signs first gives a factor bounded in absolute value by $b^{|S\mathbin{\triangle}T|}$ for a term with sets $S,T$. Indeed an index appearing twice contributes one. By Cauchy--Schwarz and \eqref{eq:gauge}, the degree-$d$ contribution to the expected divergence is bounded, for even $d\ge2$, by
+\begin{equation}\label{eq:twosets}
+ \binom nd^{-1}\sum_{|S|=|T|=d}
+ b^{|S\mathbin{\triangle}T|} e^{-p(D(S)+D(T))},
+\end{equation}
+where a zeroth power of $b$ is taken as one.
+
+For $d>\delta B$ the matrix with entries $b^{|S\mathbin{\triangle}T|}$ has row sums at most
+\begin{equation*}
+ \sum_{j\ge0}\binom dj\binom{n-d}{j} b^{2j}
+ \le\sum_{j\ge0}\frac{(b\sqrt{dn})^{2j}}{(j!)^2}
+ \le e^{2b\sqrt{dn}} .
+\end{equation*}
+Using $2uv\le u^2+v^2$ on the symmetric sum \eqref{eq:twosets} and applying Lemma~\ref{lem:tail} gives
+\begin{equation*}
+ e^{2b\sqrt{dn}}\left(e^{-d}+e^{-c_1\sqrt{Bd}}\right).
+\end{equation*}
+Since $b\sqrt{dn}=(b/p)\sqrt{Bd}$, the total over this range is exponentially small in $B$ if $b/p$ is sufficiently small for the fixed $\delta$.
+
+We bound \eqref{eq:twosets} at $2\le d\le\delta B$ by counting two pairings simultaneously. Write
+\begin{equation*}
+ l=|S\setminus T|=|T\setminus S|,\qquad u=|S\cap T|=d-l.
+\end{equation*}
+Use $u$ common labels and $l$ additional labels for each set. Each pair of sets is represented by $u!(l!)^2$ injective assignments of the labels to sites. For each assignment replace each exponential in \eqref{eq:twosets} by the sum of the products of edge weights $e^{-p|x-y|_1}$ over the corresponding perfect matchings. The union of the two matchings has $l$ path components with endpoints among the $2l$ separate labels, and some number $h\le u/2$ of cycles among the common labels. Parallel edges give cycles of length two.
+
+For a fixed pair of matchings with $h$ cycles there are $d+l$ vertices and $l+h$ components. Ignore the distinctness restriction in summation over lattice positions. Delete one edge per cycle and sum along the remaining forest. Each root costs $n$ and each retained edge costs $C/p^2$ by summing its weight. This gives
+\begin{equation}\label{eq:forest}
+ n^{l+h}(C/p^2)^{d-h}.
+\end{equation}
+
+There are at most $C^d d^{d-h}$ pairs of matchings with $h$ cycles. Indeed the first matching has at most $d^{d/2}$ choices. Build the second in $d/2$ steps by taking the first unmatched label in a prescribed order and choosing its partner. At any step at most one possible partner would close a cycle, namely the other endpoint of the path containing the chosen label. An isolated vertex cannot close a cycle. Once closed, a cycle receives no further edges. Thus precisely $h$ steps close a cycle and there are at most $2^{d/2}d^{d/2-h}$ choices for the second matching including the set of closing steps.
+
+Since $\binom nd^{-1}\le e^d d!n^{-d}$ and
+\begin{equation*}
+ \frac{d!}{u!(l!)^2}=\binom dl\frac1{l!}\le C^d d^{-l}
+\end{equation*}
+by $d^l/l!\le e^d$, the total for any fixed $l,h$ is bounded using \eqref{eq:forest} by
+\begin{align*}
+ C^d d^{d-h-l} n^{-d+l+h}p^{-2(d-h)} b^{2l}
+ &= C^d(d/B)^{u-h}(b/p)^{2l}\\
+ &\le C^d (\sqrt{d/B})^u ((b/p)^2)^l .
+\end{align*}
+Here $u-h\ge u/2$ and $d/B\le1$. Since $u+l=d$, summing over $l,h$ and enlarging $C$ bounds \eqref{eq:twosets} by
+\begin{equation*}
+ \left[C(\sqrt{d/B}+(b/p)^2)\right]^d .
+\end{equation*}
+Choose $\delta$ and then the permitted $b/p$ sufficiently small so the bracket is at most $1/2$. Keeping its first two factors and summing the remaining geometric bound over $d$ gives $C(B^{-1}+(b/p)^4)$. Together with the large degrees this proves the theorem.
+\end{proof}
+
+\begin{corollary}[Using the first system on a sparse set]\label{cor:sparse}
+Let $W$ be one fixed cell of $n$ sites and $P\subseteq W$ a deterministic subset of $m$ sites. Let the $\cF$-measurable signs $a_x$ on $W$ be invariant under vertex gauge changes supported in $W\setminus P$. For $B=p^2n\ge C$ and $m\le c B$ the count $M=\#\{x\in W:a_x\tau_x=1\}$ satisfies
+\begin{equation}\label{eq:sparse}
+ \E\,\chi^2\big(\cL(M\mid\cF)\|\mathrm{Bin}(n,1/2)\big)
+ \le C\left(B^{-1}+(m/B)^2\right).
+\end{equation}
+Thus the signs may depend arbitrarily on the first spins in $P$ and the original couplings on bonds having no endpoint in $W\setminus P$. They may also depend on all gauge-invariant data.
+\end{corollary}
+\begin{proof}
+In \eqref{eq:kraw} a cross term for $S,T$ vanishes unless $S\mathbin{\triangle}T\subseteq P$, by a vertex flip at any point of the difference outside $P$. Use \eqref{eq:twosets} with this restriction in place of the bias factor. At $d>\delta B$ the matrix of allowed pairs has row sums at most $2^m$, since $T$ is determined by $S$ and a subset of $P$. This cost is absorbed in \eqref{eq:tail} when $c$ is small enough. For $2\le d\le\delta B$ root each path in the proof of \eqref{eq:forest} at an endpoint. The endpoint lies in $S\mathbin{\triangle}T$, so it has only $m$ choices. The forest sum is at most $m^l n^h(C/p^2)^{d-h}$, with $m^0=1$ also at $m=0$. Thus the bound for fixed $l,h$ becomes
+\begin{equation*}
+ C^d(d/B)^{u-h}(m/B)^l .
+\end{equation*}
+The preceding proof now applies with $m/B$ in place of $(b/p)^2$, giving \eqref{eq:sparse}.
+\end{proof}
+
+\section{Why the information restrictions matter}
+
+The following examples take the second system at zero temperature. They each use a different failure of the hypotheses.
+
+\begin{proposition}\label{prop:counter}
+Even with $p\to0$ and $rp\to\infty$, a cell of deterministic size of order $r^2$ chosen using only $|J|$ can have expected conditional total variation distance from the binomial law at least $1/2-o(1)$, with no signs applied to the second sample. Also, on a fixed square of even side $r$, deterministic rules for selecting signs from $J$ can keep this distance bounded away from zero as $r\to\infty$ for any $p\le1/2$.
+\end{proposition}
+\begin{proof}
+For the first example put $p=r^{-1/2}$. Pack a positive density of disjoint $5$ by $5$ squares in the box of side $r$. In each use a fixed central bond $xy$. Call it eligible when $|J_{xy}|\ge8$ and all three other bonds incident to $x$ have magnitude at most one. Independently across squares this occurs with a fixed positive probability. Thus with probability tending to one there are at least $q=\lfloor c r^2\rfloor$ eligible squares for some absolute $c>0$. Take the endpoints of the first $q$ eligible bonds in a fixed order as the cell, using a fixed fallback cell of size $2q$ on failure.
+
+With probability tending to one all $|K_e-J_e|\le1$, by the Gaussian variance $2p$ and a union bound. On this event each selected eligible bond forces $\tau_x\tau_y=\operatorname{sgn}J_{xy}$ by single-site optimization, since $7>3\cdot2$. The parity of the positive count in the selected cell of even size is therefore predicted by the product of those $J$ signs, with unconditional error $o(1)$. Given the first system this is a specified parity, while the binomial law assigns it probability $1/2$. This proves the first assertion. The cell rule is unchanged by gauge transformations, but its choice is correlated with the squared conditional spin expectations.
+
+For the second example partition the even square into horizontal dimers. For each ordered pair $x,y$ in this partition use $e_x=1$ and $e_y=\operatorname{sgn}J_{xy}$. Let $H=\sum_x e_x\tau_x$ and $n=r^2$. Under a simultaneous vertex gauge change of both systems with signs $a_x$, the contribution
+\begin{equation*}
+ \tau_x+(\operatorname{sgn}J_{xy})\tau_y
+\end{equation*}
+of an ordered dimer is multiplied by $a_x$. The joint law thus allows independent sign reversals of the dimer contributions. They have modulus at most two, so $\E H^4\le Cn^2$ by averaging over these signs. Also
+\begin{equation*}
+ \E H^2=n+2\sum_{xy\ \mathrm{dimer}}\E[(\operatorname{sgn}J_{xy})\tau_x\tau_y].
+\end{equation*}
+Each expectation is bounded below by an absolute positive constant. Indeed condition first on $K$. For $e=xy$, the conditional mean of $\operatorname{sgn}J_e$ is the odd increasing function
+\begin{equation*}
+ g(K_e)=2\Phi\big((1-p)K_e/\sqrt{p(2-p)}\big)-1,
+\end{equation*}
+where $\Phi$ is the standard normal distribution function. Holding all other second couplings fixed, separate the two maxima at prescribed edge products $\pm1$. Then $\tau_x\tau_y=\operatorname{sgn}(K_e-T_e)$ for a threshold depending only on $K_{-e}$. Flipping $x$ shows $|T_e|\le\sum_{f\ni x, f\ne e}|K_f|$. The conditional mean after integrating $K_e$ is $2\int_{|T_e|}^\infty g(v)\phi(v)\dd v$ with $\phi$ the normal density. It is nonnegative, and uniformly positive for $p\le1/2$ when $|T_e|\le3$, an event with probability uniformly bounded below.
+
+Thus $\E(H/\sqrt n)^2\ge1+c$, while independent fair signs give second moment one. Both fourth moments after normalization are bounded, so truncating the squared function at a sufficiently large fixed value retains a positive gap in means. Since $H$ is twice the positive count minus $n$, this bounds the unconditional total variation away from zero. Its conditional expectation is at least as large by convexity of the distance.
+\end{proof}
+
+These count laws concern the second sample after a specified choice of signs. No conclusion about a binomial distribution for the unmodified two-system overlap follows from them.
+\end{document}

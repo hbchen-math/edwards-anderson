@@ -1,0 +1,194 @@
+\documentclass[11pt]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,microtype}
+\usepackage[a4paper,margin=1.02in]{geometry}
+\usepackage[colorlinks=true,allcolors=blue]{hyperref}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{proposition}[theorem]{Proposition}
+\numberwithin{equation}{section}
+\newcommand{\E}{\mathbb E}
+\newcommand{\PP}{\mathbb P}
+\newcommand{\R}{\mathbb R}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\one}{\mathbf 1}
+\newcommand{\eps}{\varepsilon}
+\setlength{\emergencystretch}{1.5em}
+\newcommand{\op}{\mathrm{op}}
+\newcommand{\HS}{\mathrm{HS}}
+\title{Reversing a ground-state spin product by a Gaussian involution\\
+\large A common displacement bound in every predetermined direction}
+\author{EA project research note}
+\date{December 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+For probes at distance $d$ in a free nearest-neighbor Gaussian square we construct a measure-preserving involution of the disorder which reverses the optimizing spin product. Its expected squared displacement is at most $(\pi^2+o(1))/d$. In every deterministic unit direction the mean squared displacement under the same involution is $o(d^{-2})$. A variant moves any prescribed $O(d)$ coordinates by an exponentially small mean squared amount at the cost of a larger constant in the trace estimate. Consequently even exact observation of those coordinates together with linear Gaussian measurements of total squared signal coefficient $O(d^2)$ gives vanishing total variation between the two conditional output laws. The proof combines weighted Gaussian transport, dispersion of the odd Hermite path, and minimax.
+\end{abstract}
+
+\section{A simultaneous bound}
+
+In a finite free square with nearest-neighbor edge set $E$ let $J\sim\gamma$ have independent standard normal entries. For fixed probes $x,y$ at distance $d=|x-y|_1$ use $f(J)=\sigma_x\sigma_y$ in a maximizer of $\sum_{e=ij}J_e\sigma_i\sigma_j$. The optimizing bond products are unique almost surely. All limits below are uniform over the square and probes.
+
+\begin{theorem}\label{t:map}
+There is a measurable involution $T$ modulo null sets preserving $\gamma$, with $f(TJ)=-f(J)$ almost surely, such that for $\Delta=TJ-J$,
+\begin{equation}\label{e:map}
+    \E\|\Delta\|^2\le\frac{\pi^2+o(1)}d,\qquad
+          \|\E\Delta\Delta^{\mathsf T}\|_{\op}=o(d^{-2})
+               \qquad(d\to\infty).
+\end{equation}
+In particular every deterministic orthogonal projection of rank $O(d)$ sees expected squared displacement $o(1/d)$ under this same map.
+
+For a fixed $C<\infty$ and any predetermined $S\subset E$ with $|S|\le Cd$, one can instead choose an involution depending on $S$ with
+\begin{equation}\label{e:marked}
+     \E\|\Delta\|^2\le C'/d,\qquad
+     \|\E\Delta\Delta^{\mathsf T}\|_{\op}=o(d^{-2}),\qquad
+     \E\sum_{e\in S}\Delta_e^2\le e^{-c d}
+\end{equation}
+for large $d$, with constants depending on $C$.
+\end{theorem}
+
+\begin{corollary}\label{c:predict}
+Observe the exact vector $J_S$ together with $BJ+Z$, where $B$ is any fixed real matrix with $\|B\|_{\HS}^2\le C d^2$ and $Z$ is an independent standard Gaussian vector. The total variation distance between the output laws given $f=1$ and $f=-1$ tends to zero uniformly. In particular the best probability of predicting $f$ tends to $1/2$.
+\end{corollary}
+
+For example one may take $O(d)$ predetermined orthogonal directions, each measured with independent Gaussian noise of variance $c_0/d$ for fixed $c_0>0$, as well as the exact coordinates above. The innovation problem of \cite{linear} also supplies a correlated disorder to the observer and has a different precision budget.
+
+\section{Weighted transport}
+
+Use normalized product Hermites $H_\alpha$, the probabilities $\pi_f(\alpha)=(\E fH_\alpha)^2$, and a strictly positive diagonal cost vector $\lambda=(\lambda_e)$. Write
+\[
+   D_\lambda(\alpha)=\sum_e\alpha_e/\lambda_e,\qquad
+   \gamma_\pm=(1\pm f)\gamma .
+\]
+These are probability measures since a gauge reversing the probe product negates $f$. Write $W_\lambda^2$ for the minimum over couplings of the integral of $\sum_e\lambda_e(J'_e-J_e)^2$.
+
+\begin{lemma}\label{l:weighted}
+For every $\lambda$,
+\begin{equation}\label{e:weighted}
+     W_\lambda^2(\gamma_+,\gamma_-)
+                    \le \pi^2\E_{\pi_f} D_\lambda^{-1}.
+\end{equation}
+\end{lemma}
+\begin{proof}
+Use the positive Gaussian operator
+\[
+             A_\lambda=\sum_e \lambda_e^{-1}
+                          (J_e\partial_e-\partial_e^2)
+\]
+on the centered space, and let $h=A_\lambda^{-1}f$. Its weighted Dirichlet integral equals $\E_{\pi_f}D_\lambda^{-1}$ by diagonalization. Consider the path of densities $1+s f$ with $s=\sin\theta$, $-\pi/2\le\theta\le\pi/2$. In the interior set
+\[
+     v_e=\frac{\cos\theta}{1+s f}\lambda_e^{-1}\partial_e h.
+\]
+This satisfies the continuity equation by the weak identity for $A_\lambda h=f$. The action per unit parameter is
+\[
+       \int \frac{\cos^2\theta}{1+s f}
+             \sum_e\lambda_e^{-1}|\partial_e h|^2\,d\gamma
+       =\E_{\pi_f} D_\lambda^{-1}.
+\]
+Indeed $\cos^2\theta/(1+s f)=1-s f$, and the energy density is unchanged by a separating gauge since $A_\lambda$ commutes with coordinate signs. The integral is finite over the entire parameter interval and the densities converge at the endpoints with their second moments. The dynamic quadratic transport inequality \cite{bb,peyre}, applied after diagonal coordinate scaling, gives \eqref{e:weighted}.
+\end{proof}
+
+Gauge parity implies that the odd edges of every contributing Hermite index contain a simple path between the probes. In particular $\lambda_e=1$ gives $W_\lambda^2\le\pi^2/d$. We will retain this bound up to a vanishing relative error while adding a large extra cost in any prescribed group of coordinates.
+
+\section{Which coordinates may be charged?}
+
+First, \cite[Corollary 1.2]{network} gives, for every fixed $C_1,M,\eta>0$ and deterministic $B$ contained in a connected network of at most $C_1d$ bonds,
+\begin{equation}\label{e:disp}
+ \pi_f\left\{\#\{e\in B:\alpha_e>0\}\ge\eta d,\quad
+                        \sum_{e\in B}\alpha_e\le Md\right\}=o(1).
+\end{equation}
+Second, the good sections of \cite{window} give the following path avoidance property.
+
+\begin{lemma}\label{l:avoid}
+For every fixed $C$ there exist $\eta,b>0$ such that for any $|S|\le Cd$, except on a set of $\pi_f$ probability at most $e^{-bd}$, the odd support contains a simple probe path with at least $\eta d$ edges outside $S$. This holds for all sufficiently large $d$.
+\end{lemma}
+\begin{proof}
+Choose a coordinate with probe separation at least $d/2$. Among the separating column sections at least $d/4$ have at most $q=\max(1,\lceil4C\rceil)$ marked bonds of $S$ crossing. Retain at least $d/12$ mutually spaced by three. The side exceeds $q$ eventually. A section with no marked crossing is good. On any other retained section a forest of at most $3q$ edges bypasses all its marked crossings. Each maximal consecutive run of $j$ marked rows is adjacent to an unmarked row. Use the crossing there and the two vertical paths along the columns to join all the endpoints in that run, then take a spanning forest of the union. No marked crossing of this section is used.
+
+Declare this section good if every forest magnitude is at least one and every other incident bond has magnitude at most $1/(64q)$. At most $16q$ such other bonds are involved. All maximizing words satisfy every forest bond, regardless of signs, since satisfying the forest while fixing the exterior can only lose less than two on the remaining incident bonds. The products on the marked crossings are fixed by forest paths among these configurations. Thus on this event the optimizing word is insensitive to the signs of those marked crossings. The good events are independent across the retained sections and each has probability bounded below in terms of $C$. Except with probability $e^{-bd}$ at least $\eta d$ of them are good.
+
+Multiply $f$ by the indicator of this last success event to obtain $g$. Decompose $g$ by the exact set of good sections, using only magnitudes for the indicators. Each summand has the same gauge parity as $f$, and is even in each marked crossing of its good sections. Consequently every nonzero Hermite coefficient of a summand has an odd probe path using an unmarked edge at every such section. The same support assertion holds for $g$. Since $\|g-f\|_2^2\le e^{-bd}$, Parseval proves the claim.
+\end{proof}
+
+\begin{proposition}\label{p:inv}
+If $S=\varnothing$ use $\eta=1$ and any $b>0$. Otherwise take the constants of Lemma~\ref{l:avoid}. For each fixed $K>0$, uniformly over probability vectors $w$ on $E$, let
+\[
+       \lambda_e=1+Kd\,w_e+e^{bd/2}\one_{\{e\in S\}} .
+\]
+Then
+\begin{equation}\label{e:inv}
+               \limsup_{d\to\infty}\ \sup_w
+                     d\,\E_{\pi_f} D_\lambda^{-1}\le 1/\eta .
+\end{equation}
+\end{proposition}
+\begin{proof}
+On the exceptional event of Lemma~\ref{l:avoid}, use $D_\lambda\ge d/\max_e\lambda_e$ by parity. Its contribution vanishes. Otherwise select a simple odd path $P$ with $\ell\ge\eta d$ edges off $S$. Then
+\begin{equation}\label{e:cs}
+ D_\lambda\ge \sum_{e\in P\setminus S}(1+Kd\,w_e)^{-1}
+            \ge\frac{\ell^2}{\ell+Kd}
+            \ge\frac{\eta^2 d}{\eta+K}.
+\end{equation}
+For any $0<\epsilon<\eta$, suppose $D_\lambda<(\eta-\epsilon)d$. Then $\ell=O_K(d)$ by \eqref{e:cs}, and $|P|=O_{K,C}(d)$. Moreover
+\[
+       \sum_{e\in P\setminus S}
+              \frac{Kd\,w_e}{1+Kd\,w_e}
+                    \ge\epsilon d.
+\]
+Fix $M$ with $\ell\le Md$ on this event. The edges with $w_e<\epsilon/(4KMd)$ contribute at most $\epsilon d/4$, and those with $w_e>4/(\epsilon d)$ contribute at most $\epsilon d/4$ by counting. Thus at least $\epsilon d/2$ edges of $P$ are in the deterministic set
+\[
+       B=\{e\notin S:\epsilon/(4KMd)\le w_e\le 4/(\epsilon d)\}.
+\]
+It has size $O_{K,\epsilon,M}(d)$, and $\sum_{e\in B}\alpha_e\le (1+4K/\epsilon)d$.
+
+If this event had probability bounded below along a sequence, take two independent indices conditioned on it and select their paths $P_1,P_2$ by the same fixed rule. Then
+\[
+       \E|P_1\cap P_2\cap B|
+           =\sum_{e\in B}\PP(e\in P_1)^2
+           \ge\frac{(\epsilon d/2)^2}{|B|}\ge c_1d.
+\]
+Hence the intersection has at least $c_1 d/2$ members with probability bounded below. Conditional on $P_1$, however, \eqref{e:disp} applied to $P_1\cap B$ makes this probability $o(1)$, since the second index has degree $O(d)$ there and conditioning costs a bounded factor. This contradiction proves that the event has vanishing probability. Use \eqref{e:cs} for its contribution, then let $\epsilon\downarrow0$ to obtain \eqref{e:inv}.
+\end{proof}
+
+\section{One transport for all directions}
+
+\begin{proof}[Proof of Theorem~\ref{t:map}]
+By diagonal choice in Proposition~\ref{p:inv}, $K=K_d$ may increase sufficiently slowly to infinity. For the cost in that proposition, minimize its expectation over couplings of $\gamma_+,\gamma_-$ and maximize over $w$. The two extrema commute. Indeed the coupling set is convex and weakly compact and the probability simplex is compact and convex. The payoff is affine and continuous in both variables, since the fixed marginals with finite fourth moments ensure uniform integrability. Thus the minimax theorem applies, with a saddle point. By Lemma~\ref{l:weighted} and Proposition~\ref{p:inv} the minimizing coupling, with $\Delta=J'-J$, has
+\begin{equation}\label{e:saddle}
+  \E\|\Delta\|^2+K_dd\max_e\E\Delta_e^2+
+          e^{bd/2}\E\sum_{e\in S}\Delta_e^2
+                       \le (\pi^2/\eta+o(1))/d .
+\end{equation}
+
+At the maximizing $w$ this coupling is optimal for a fixed positive definite quadratic cost. By the quadratic transport map theorem \cite{brenier} after diagonal scaling, it is unique and is given by a map from $\gamma_+$ to $\gamma_-$ with an almost sure inverse. Both marginals have densities. Use that map on $f=1$ and its inverse on $f=-1$. The resulting involution preserves $\gamma$ and has the same displacement second moment matrix as the coupling.
+
+If $d>2$ every off-diagonal entry of this matrix vanishes. Indeed for distinct edges $e,g$ some site other than $x,y$ is incident to just one of them. Otherwise the boundary of the pair of edges would be empty or $\{x,y\}$, impossible in a simple graph at that distance. The gauge at this site preserves both conditional marginals and the diagonal cost, hence preserves the unique coupling. It negates the cross product of the two displacements. The operator norm is therefore the maximum diagonal entry. Equation \eqref{e:saddle} proves both conclusions.
+\end{proof}
+
+\begin{proof}[Proof of Corollary~\ref{c:predict}]
+The exact coordinates allow us to subtract their contributions from the second observation. Thus assume the columns of $B$ on $S$ vanish. Put $\tau=d^{-2}$ and first replace the exact coordinates by
+\[
+                 Y=\sqrt{1-\tau^2}J_S+\tau Z_S'
+\]
+with fresh independent standard Gaussian noise. Use the coupling of \eqref{e:marked} for the underlying inputs. Conditional on either paired input, the smoothed observations have a common Gaussian covariance. Convexity of total variation, the Gaussian shift bound and Cauchy--Schwarz give an upper bound on the distance between the two conditional output laws of
+\[
+        C_2\left(\tau^{-2}\E\|\Delta_S\|^2+
+                           \E\|B\Delta\|^2\right)^{1/2}=o(1).
+\]
+Here $\E\|B\Delta\|^2\le\|B\|_{\HS}^2\|\E\Delta\Delta^{\mathsf T}\|_{\op}$.
+
+Finally couple the unconditional observations by keeping $Y,BJ+Z$ fixed and comparing the labels $f(J)$ and $f(Y,J_{S^c})$. The latter outputs and label have exactly the original unsmoothed joint law, since $B$ ignores $S$. Replace the coordinates of $S$ in turn. At one coordinate $f$ is constant or a signed threshold function with the threshold independent of that coordinate. Its change probability is at most $C_3\tau$, uniformly in the threshold. Indeed the Gaussian difference and midpoint are independent and the midpoint has bounded density. Both labels are fair and their mismatch probability is at most $C_3|S|\tau=o(1)$. This changes the output law conditional on either label by $o(1)$ in total variation, proving the result.
+\end{proof}
+
+For a side-$r$ window, noisy observation of all order-$r^2$ window bonds at correlation deficit $z/r$ uses total squared signal coefficient of order $r^3$. This exceeds the precision budget in Corollary~\ref{c:predict}. Also \eqref{e:map} does not yield $o(1/d)$ for the full squared displacement. Thus the half-level question remains open.
+
+\begin{thebibliography}{9}\raggedright
+\bibitem{network} EA project, \emph{Noise stability on prescribed connected sets in the planar spin glass}, \texttt{EA\_network\_stability.tex}.
+\bibitem{window} EA project, \emph{The lowest excitations and the window-overlap threshold in the planar Gaussian Edwards--Anderson model}, \texttt{ea\_window\_threshold\_v1.tex}.
+\bibitem{linear} EA project, \emph{How many predetermined Gaussian observations can predict a spin product?}, \texttt{EA\_linear\_observations.tex}.
+\bibitem{bb} J.-D. Benamou and Y. Brenier, \emph{A computational fluid mechanics solution to the Monge--Kantorovich mass transfer problem}, Numer. Math. 84 (2000), 375--393.
+\bibitem{peyre} R. Peyre, \emph{Comparison between $W_2$ distance and $\dot H^{-1}$ norm, and localization of Wasserstein distance}, ESAIM COCV 24 (2018), 1489--1501, \href{https://doi.org/10.1051/cocv/2017050}{doi:10.1051/cocv/2017050}.
+\bibitem{brenier} Y. Brenier, \emph{Polar factorization and monotone rearrangement of vector-valued functions}, Comm. Pure Appl. Math. 44 (1991), 375--417, \href{https://doi.org/10.1002/cpa.3160440402}{doi:10.1002/cpa.3160440402}.
+\end{thebibliography}
+\end{document}

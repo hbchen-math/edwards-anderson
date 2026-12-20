@@ -1,0 +1,250 @@
+\documentclass[11pt]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,booktabs,microtype}
+\usepackage[a4paper,margin=1.08in]{geometry}
+\usepackage[colorlinks=true,allcolors=blue]{hyperref}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{proposition}[theorem]{Proposition}
+\newcommand{\E}{\mathbb E}
+\newcommand{\PP}{\mathbb P}
+\newcommand{\R}{\mathbb R}
+\newcommand{\Var}{\operatorname{Var}}
+\newcommand{\tr}{\operatorname{tr}}
+\newcommand{\op}{\mathrm{op}}
+\newcommand{\HS}{\mathrm{HS}}
+\newcommand{\one}{\mathbf 1}
+\newcommand{\av}[1]{\langle #1\rangle}
+\newcommand{\dd}{\,\mathrm d}
+\numberwithin{equation}{section}
+\setlength{\emergencystretch}{1em}
+\newcommand{\Cov}{\operatorname{Cov}}
+\newcommand{\pn}[1]{\|#1\|_{2,n}}
+\newcommand{\sech}{\operatorname{sech}}
+\newcommand{\KL}{\operatorname{KL}}
+\newcommand{\cG}{\mathcal G}
+\newcommand{\cW}{\mathcal W}
+\newcommand{\cL}{\mathcal L}
+\title{Weighted selection of the upper overlap endpoint\\
+\large A row sum argument and consequences for finitely many replicas}
+\author{EA project research draft}
+\date{December 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+Conditioning on a single bond sum makes the Gaussian factor test for the upper overlap endpoint applicable in any constant or Gaussian field. This supplies a lower bound using only one-sample and scalar inputs to the two-replica argument. We allow a fixed number of replicas and deterministic lists of inhomogeneous weights. It follows that under any pair law with sublinear expected entropy cost, every subexponential family of signed overlap tests obeys the upper endpoint bound. When a pair attains the upper endpoint globally, every deterministic projection of sublinear rank also sees this endpoint in normalized mean square.
+\end{abstract}
+
+\section{Statements}
+Following \cite{edge}, the $n$-site Ising Gibbs law $\cG$ has exponent
+$\beta\sum_{i<j}W_{ij}\sigma_i\sigma_j+\sum_i H_i\sigma_i$,
+where $H_i\sim N(h,v)$, $\beta>0$, $v\ge0$, and the bonds $W_{ij}$, $i<j$, are centered with variances $V_{ij}$. The inputs are independent. Extend bonds and variances by symmetry and zero diagonal. Assume
+\[
+ d_i=\sum_j V_{ij},\quad n^{-1}\sum_i|d_i-1|\to0,\quad
+ \frac1n\sum_{i<j}\E W_{ij}^2\one_{\{|W_{ij}|>\delta\}}\to0\quad(\delta>0).
+\]
+Use the trimmed profile $S_{ij}=V_{ij}/\max(1,d_i,d_j)$ and put $\Delta=\tr(S^2)/n$. Then $S\one\le\one$ and $\sum_{ij}(V_{ij}-S_{ij})\le2\sum_i(d_i-1)_+=o(n)$. The variance mass on $V_{ij}>2\delta^2$ is bounded by twice the corresponding second moment mass on $|W_{ij}|>\delta$. Hence $\sum_{ij}V_{ij}\min(1,\sqrt{V_{ij}})=o(n)$ and $\Delta\to0$.
+Let $\mu$ be the SK Parisi measure for these parameters, $a=\min\operatorname{supp}\mu$, $u=\max\operatorname{supp}\mu$, and $B=\beta^2$.
+Put $\pn z=|z|/\sqrt n$ for vectors of any dimension.
+Write $X^{ab}=\sigma^a\sigma^b$ entrywise, $X=X^{12}$ and $Q=n^{-1}\sum_i X_i$. Call a deterministic family $\cW_n\subset[-1,1]^n$ admissible if its covering numbers in $\pn\cdot$ at every fixed positive radius are $\exp(o(n))$.
+
+\begin{theorem}\label{t:probes}
+Let $\pi$ be any random pair law given the disorder with
+$\E\KL(\pi\|\cG^{\otimes2})=o(n)$. For each admissible family,
+\begin{equation}\label{e:upper}
+ \frac1n\E_\pi\sup_{w\in\cW_n}
+  \left(\sum_i (w_i X_i-u|w_i|)\right)_+\to0,
+\end{equation}
+where the expectation includes disorder. If $\E_\pi Q\to u$, then
+\begin{equation}\label{e:exact}
+ \frac1n\E_\pi\sup_{w\in\cW_n}\left|\sum_i w_i(X_i-u)\right|\to0 .
+\end{equation}
+For every deterministic matrix $P$ with $n$ columns, bounded operator norm and $\tr(P^\top P)=o(n)$,
+\[
+ \E_\pi\min_{z\in[-u,u]^n}\pn{P(X-z)}^2\to0 .
+\]
+When $\E_\pi Q\to u$, one can replace the minimum by evaluation at $z=u\one$. In particular for $P=S$ the first assertion implies $\E_\pi\pn{(|SX|-u\one)_+}^2\to0$.
+\end{theorem}
+
+Fix $k\ge2$, put $D=\binom k2$, and let $\mathcal V_n\subset[0,1]^n$ be a nonempty finite deterministic list of weights of cardinality $\exp(o(n))$. Take a uniform label $w$ from the list and $k$ independent Gibbs replicas, before tilting their joint law at fixed disorder. Write
+\begin{equation}\label{e:label}
+ L(w,\sigma)=\sum_i w_i\sum_{a<b\le k}(X_i^{ab}-u),\qquad
+ F_n(t)=n^{-1}\E\log\av{\exp(tL)} .
+\end{equation}
+Brackets include the uniform label. Use $\E_t$ for the normalized tilted law including disorder.
+
+\begin{theorem}\label{t:weights}
+For any $t_n>0$ tending to zero, $\limsup F_n'(t_n)\le0$. If $\Delta=o(t_n)$ then
+\[
+ F_n(t_n)/t_n\to0,\qquad F_n'(t_n)\to0 .
+\]
+If also $w_i\ge\kappa>0$ for every label and coordinate, then $\E_{t_n}Q\to u$ and, for each $P$ as in Theorem~\ref{t:probes},
+\[
+ \E_{t_n}\max_{a<b\le k}\pn{P(X^{ab}-u\one)}^2\to0.
+\]
+\end{theorem}
+In particular a singleton list $w=\one$ selects the upper endpoint for every pair of a fixed number of replicas. The proof uses the scalar and one-sample estimates of \cite{edge}, including the full joint row-sum version of the latter from \cite{univ,joint}. It uses no input about unperturbed pair overlap distributions.
+
+\section{Conditioning the scalar field on the bond sum}
+
+Let $\alpha(s)=\mu([0,s])$, let $\Phi_s=-B(\Phi_{xx}+\alpha\Phi_x^2)/2$ with $\Phi(1,x)=\log(2\cosh x)$, and put
+\[
+ dY_s=\sqrt B\,dW_s+B\alpha(s)\Phi_x(s,Y_s)\dd s,\qquad Y_0\sim N(h,v)
+\]
+for independent initial point and Brownian motion. Write $\rho_s=\cL(Y_s)$,
+$\bar m=\E\Phi_x(0,Y_0)$ and
+$K_c(x,dy)=e^{-c/2}(\cosh y/\cosh x)\gamma_c(dy-x)$
+where $\gamma_c=N(0,c)$. By \cite{tail}, $u<1$ and
+\[
+ \int\tanh^2 x\,\rho_u(dx)=u,\qquad
+ \int\tanh^2 x\,\rho_q(dx)<q\quad(q>u).
+\]
+In nonzero field $a>0$, $\bar m^2\le a$ and $\bar m\ne0$ if $h\ne0$. These follow from the heat equation up to $a$, scalar stationarity, and evenness and strict increase of $\Phi(0,\cdot)$ on the positive half-line. For the strict sign of $\bar m$, use oddness of $\Phi_x$ and reflection of the shifted Gaussian. Positivity of $\Phi_{xx}$ follows by the backward diffusion equation for this derivative with bounded potential $B\alpha\Phi_{xx}$ and strictly positive terminal data.
+
+The joint input of \cite{joint} uses $G\sim N(0,B)$ as the limiting bond sum. Conditional on $G=g$, start at time $a$ with the law
+\[
+ N(h+\bar m g,\ v+B(a-\bar m^2))
+\]
+and continue the scalar diffusion to time one. Call its terminal law $\rho_1^g$. Its mixture over $G$ is $\rho_1$. In zero field take $G=0$ and $\rho_1^0=\rho_1$.
+
+\begin{lemma}\label{l:factor}
+Fix $q\in[0,1]$. If for almost every $g$ under the law of $G$ there exists a probability $\nu_g$ satisfying
+\[
+ \nu_g K_{B(1-q)}=\rho_1^g,
+\]
+then $q\ge u$.
+\end{lemma}
+\begin{proof}
+Take the zero-field case directly from \cite[Theorem 3.1]{zero}. Otherwise set $g_*=-h/\bar m$ when $\bar m\ne0$ and $g_*=0$ when $\bar m=0$. For a probability $\rho$ let $T\rho$ be its reweighting by $\sech x$ normalized to mass one. Since $T(\nu K_c)=(T\nu)*\gamma_c$, for the indicated $g$,
+\[
+ \left|\widehat{T\rho_1^g}(r)\right|\le e^{-B(1-q)r^2/2}\qquad(r\in\R).
+\]
+Weak continuity of $\rho_1^g$ and full support of the law of $G$ give the same bound at $g_*$. Here the starting law at $a$ is centered. Put $B'=v+B(1-\bar m^2)>0$ and push $\mu$ forward by
+\[
+ s\longmapsto s'=\frac{v+B(s-\bar m^2)}{B'}\quad(a\le s\le1).
+\]
+The transformed law is supported in $[0,1]$ with last point $u'$. Brownian motion from zero at variance rate $B'$ reaches the required starting law at $a'$, since the new coefficient vanishes before $a'$. After $a'$, $B'\dd s'=B\dd s$ so the transformed equation and diffusion agree with the original ones. The zero-initial-point mixture theorem \cite[Theorem 3.1]{zero} applies to \emph{arbitrary} probability measures. Thus $T\rho_1^{g_*}$ is a centered Gaussian mixture whose variance support has lower endpoint $B'(1-u')=B(1-u)$. Its positive Fourier transform and positive mixture mass arbitrarily near this endpoint force $B(1-q)\le B(1-u)$.
+\end{proof}
+
+\section{The weighted response}
+Assume first $w_i\ge\kappa>0$ everywhere. Along any sequence $t=t_n>0$ such that
+\begin{equation}\label{e:good}
+ t\to0,\qquad \Delta F_n''(t)\to0 ,
+\end{equation}
+we prove $F_n'(t)\to0$. We detail the changes to the two-replica calculation of \cite{edge}.
+
+At fixed disorder, sample a label $w$ and a vector $y$ with joint density proportional to
+\[
+ e^{-tuD\sum_i w_i}
+ e^{-kt\sum_i w_i/2}\, Z_{w,y}^{\,k}
+\]
+relative to uniform labels and independent standard normals, where $Z_{w,y}$ is the single partition sum with field shift $\sqrt{t w_i}\,y_i$.
+Given the disorder, label and auxiliary field, sample infinitely many independent replicas with this shift. Completing the square proves the first $k$ and the label have the tilted law. Conditioned on these replicas, disorder and label, the auxiliary coordinates are independent normals of variance one and means $\sqrt{tw_i}\sum_{a\le k}\sigma_i^a$. Thus the field shift at a uniform site vanishes in mean square.
+
+Let $m_i,C_{ij}$ be the conditional one-sample means and covariances given the disorder, label and auxiliary field. The conditional variance of $L$ is
+\[
+ D\sum_{ij} w_iw_j C_{ij}^2 + k(k-1)^2 \sum_{ij} w_i m_i C_{ij}w_j m_j .
+\]
+Indeed, subtract the means inside each product. The linear terms occur $k-1$ times per replica, and the centered quadratic terms for distinct pairs are orthogonal. Thus $F_n''(t)\ge D\kappa^2 n^{-1}\E_t\tr C^2$. Set $q=S(m_i^2)_i$, $R^{ab}=SX^{ab}$. As in \cite{edge} we obtain, for distinct replicas $a,b$,
+\begin{equation}\label{e:con}
+ \E_t\pn{R^{ab}-q}^2+\E_t\pn{S((\sigma^1-\sigma^2)\tau)}^2=o(1),
+\end{equation}
+where $\tau$ is any vector bounded by one conditionally independent of replicas one and two given disorder, label and auxiliary field. Indeed the two quantities are bounded in sum by
+$5n^{-1}\sum_{ij}(S^2)_{ij}\E_t|C_{ij}|\le5\sqrt{\Delta \E_t\tr C^2/n}$.
+
+Put $b=S(q-u\one)_+$, $A_i^a=H_i+\beta\sum_j W_{ij}\sigma_j^a$ and, in nonzero field, $G_i=\beta\sum_j W_{ij}$. Set $G_i=0$ in zero field. Pass to a subsequential joint limit at a uniform independent site $I$ of the marks $(q_I,b_I,w_I)=M_I$, $G_I$ and $(A_I^a,\sigma_I^a)_{a\ge1}$, writing limits as $M=(q_0,b_0,w_0)$, $G$ and $(A_a,\eta_a)_{a\ge1}$. For each $a$ we have
+\begin{equation}\label{e:one}
+ \cL(G,A_a\mid M)=\cL(G)(\dd g)\,\rho_1^g(\dd x).
+\end{equation}
+Indeed the one-sample proof in \cite{edge} uses only a uniformly $\exp(o(n))$ bound on each marginal density ratio with the original law and subexponential nets for marks. The ratio bound follows from $|L|\le2Dn$, also after restricting one replica to the band in that proof. All replicas share a marginal. The ranges of $q,b$ are in $S[-1,1]^n$, admissible by singular value cutoff, and $w$ takes subexponentially many values. In nonzero field the same tilted log-sum bound in \cite[Section 2]{univ} applies to the full trigonometric test $e^{irG_i+isA_i^a}$ by taking the external-field factor $e^{isH_i}$. Its scalar center is precisely \eqref{e:one} by \cite{joint}. At zero field one uses the comparison at $S$ of \cite{edge}. Replacing Gaussian bonds of variances $S_{ij}$ by the given bonds in the log sums there has one additional second-order mismatch $O(\sum_{ij}(V_{ij}-S_{ij}))=o(n)$ by bounded second derivatives. These facts also give the required tightness.
+
+Conditionally on $M,G$ the limiting array of pairs is exchangeable. Write $\Gamma$ for its directing probability and $\Gamma_A$ for its field marginal. The spin law conditional on the field in $\Gamma$ has mean $\tanh A$ by conditioning off $I$ in one replica and using the vanishing shift. The site mean $m_I$ converges jointly to $\int\tanh x\,\Gamma_A(\dd x)$ by empirical averages across replicas. We claim
+\begin{equation}\label{e:stein}
+ \Gamma_A=K_{B(1-q_0)}(Z,\cdot)\quad\text{almost surely for some random }Z .
+\end{equation}
+Use tests $f$ of $M,G$, the first $\ell\ge\max(k,4)$ fields and spins $3,\ldots,\ell$ at the site, as in \cite{edge}, now including smooth bounded dependence on $G$ with bounded first and second derivatives. Replace $q,b$ inside the tests by $R^{34},S(R^{34}-u\one)_+$ via \eqref{e:con}. At fixed $w,y$ and all sampled spins these replacement marks have no explicit bond dependence. Differentiating the log density of the $\ell$ spins, label and auxiliary field in $W_{ij}$ gives $\beta$ times
+\[
+ \sum_{c\le\ell}\sigma_i^c\sigma_j^c+
+ (k-\ell)\av{\sigma_i\sigma_j}_{w,y}
+ -k\av{\sigma_i^1\sigma_j^1}_{t},
+\]
+where the last bracket uses a fresh label and auxiliary field at given disorder. The first two derivatives needed for the approximate integration by parts are bounded uniformly for fixed $\ell,k$ and fixed tests. The replacement error is $o(1)$ on averaging over sites, by the Taylor bound of \cite[Section 2]{univ}, costing at most a constant times
+\[
+ \frac1n\sum_{ij}\left(\E W_{ij}^2\min(1,|W_{ij}|)+V_{ij}\min(1,\sqrt{V_{ij}})+V_{ij}-S_{ij}\right).
+\]
+Here the last term lets us use $S_{ij}$ as the coefficient of the derivative.
+
+In the integration by parts for $(A_1-A_2)f$, the derivative in the new observation $G$ contributes in nonzero field
+$B(S(\sigma^1-\sigma^2))_I\,\partial_G f$, negligible by \eqref{e:con} with $\tau=\one$. All score terms beyond the first two labels and all extra field derivatives vanish for the same reason with the corresponding auxiliary spin vector as $\tau$. Thus
+\[
+ \E[(A_1-A_2)f]=
+ B\E[(1-q_0)((\partial_1-\partial_2)f+(\eta_1-\eta_2)f)] .
+\]
+Here one may initially impose compact cutoffs in $A_1,A_2$ for passage to the limit. Condition on $M,G,\Gamma$ by extra replica tests and take $f=\sech(A_1)\sech(A_2)e^{irA_1}$. The cutoffs can be removed by boundedness after multiplication by the hyperbolic secants. Spin means cancel the derivatives of the two weights, giving the Gaussian characteristic function equation for $T\Gamma_A$ with mean $Z=\int x\,T\Gamma_A(\dd x)$ and variance $B(1-q_0)$. This proves \eqref{e:stein}.
+
+Now \eqref{e:one} and \eqref{e:stein} imply
+\[
+ \cL(Z\mid M,G=g)K_{B(1-q_0)}=\rho_1^g
+\]
+for almost every $M$ and then almost every $g$. Lemma~\ref{l:factor} yields $q_0\ge u$. Integrate over $g$ to see $\cL(Z\mid M)=\rho_{q_0}$ by the terminal semigroup and injectivity of $K_c$ (divide by $\cosh$ and take Fourier transforms). As $K_c$ preserves $\tanh$, the limiting conditional second moment of $m_I$ given the limiting marks is $d(q_0)=\int\tanh^2 x\,\rho_{q_0}(\dd x)$. For $x=(q-u\one)_+$ and $x_0=(q_0-u)_+$ we have
+\[
+ \E x_0^2=\lim_n n^{-1}\E_t b^\top(m^2-u\one)
+ =\E b_0(d(q_0)-u)\le\E b_0 x_0\le\E x_0^2 .
+\]
+Indeed the row deficits vanish on average and $\pn b\le\pn x$. Equality forces $b_0=x_0$ and strict scalar inequality then forces $x_0=0$. Hence $q_0=u$ and
+$F_n'(t)\to D\E[w_0(d(u)-u)]=0$ along \eqref{e:good}.
+
+The integral of $F_n''$ over any interval is bounded by $4D$. Thus for $t_n\to0$ we may choose a larger point satisfying \eqref{e:good} in $[t_n+\sqrt\Delta,2(t_n+\sqrt\Delta)]$. When $\Delta=o(t_n)$ we can also choose a smaller one in $[t_n/2,t_n]$. Convexity proves the derivative claims, and integrating over $s t_n$, $0<s<1$, proves the quotient limit. To remove the lower bound on weights replace $w$ by $(1-\kappa)w+\kappa\one$. The quotient changes by at most $2D\kappa$. Thus its upper bound and limit hold without the floor. Use convexity at $2t_n,t_n$ for the derivative limit when $\Delta=o(t_n)$, then compare with a larger point $t_n+\sqrt\Delta$ for the general upper bound.
+
+\section{Signed tests and low rank}
+
+\begin{proof}[Proof of Theorem~\ref{t:probes}]
+First take a finite list $\cW_n$ of subexponential cardinality including zero. At fixed disorder, for each signed vector $w$ and $t>0$,
+\[
+ \av{e^{t\sum_i w_i X_i}}\le\av{e^{t\sum_i |w_i|X_i}}
+\]
+in the unperturbed product law. Indeed expand the product of $\cosh(tw_i)(1+X_i\tanh(tw_i))$. Each subset moment of $X$ is a square of a single-sample spin moment. For $Y=\max_{w\in\cW_n}\sum_i(w_i X_i-u|w_i|)$, bound the exponential of the maximum by the sum. The entropy inequality gives
+\[
+ n^{-1}\E_\pi Y\le
+ \frac{\E\KL(\pi\|\cG^{\otimes2})+\log|\cW_n|}{nt}
+ +\frac{F_n(t)}t
+\]
+for $k=2$ and the list of absolute weight vectors, preserving multiplicities. Choose $t=t_n\to0$ slowly enough that the first fraction tends to zero and $\Delta=o(t_n)$. The quotient limit just proved gives \eqref{e:upper}. Approximation by a finite net costs at most twice its radius after normalization, proving the general case. If $\E_\pi Q\to u$, apply \eqref{e:upper} to $(\one\pm w)/2$ for both signs. This bounds the expected absolute supremum in \eqref{e:exact} by $o(1)+u-\E_\pi Q$.
+
+By duality of distance to a closed convex set,
+\[
+ \min_{z\in[-u,u]^n}\pn{P(X-z)}
+ =\frac1n\sup_{\pn y\le1}
+ \left((P^\top y)^\top X-u\sum_i|(P^\top y)_i|\right).
+\]
+The image $\{P^\top y:\pn y\le1\}$ has subexponential nets by discarding singular values below half the target radius and covering the resulting bounded normalized ball of dimension $o(n)$. Clip coordinates to $[-K,K]$, at cost $O(\|P\|_{\op}^2/K)$ in the displayed normalized objective. Apply \eqref{e:upper} to the clipped image divided by $K$ and then send $K\to\infty$. Uniform boundedness gives the squared version. The asserted specialization at $\E_\pi Q\to u$ follows by the same argument from \eqref{e:exact}. For $P=S$, $S[-u,u]^n$ is contained in $[-u,u]^n$.
+\end{proof}
+
+\begin{proof}[Completion of Theorem~\ref{t:weights}]
+Every pair marginal under the tilt has expected entropy cost at most $4Dnt_n=o(n)$ by the pointwise density bound. By symmetry and the derivative limit, $\E_{t_n}\sum_i w_i(X_i-u)/n\to0$. Apply \eqref{e:upper} to the family of weights $w-\kappa\one$ to deduce $\liminf\E_{t_n} Q\ge u$. The matching upper bound follows by testing $\one$. Use the projection bound for each pair and sum over the finitely many pairs.
+\end{proof}
+
+\section{The conditional thermal field at the endpoint}
+
+\begin{corollary}
+Use the tilted law of \eqref{e:label} and its auxiliary construction at any $t_n>0$ tending to zero for which $\E_{t_n}Q\to u$. The site weights may vanish. At a uniform site, the array of fields and spins of the infinitely many shifted replicas has the following limit jointly with the observation $G$ of Section~2.
+In nonzero field draw $G$ as in Section~2, and given $G=g$ run the conditional scalar process there up to time $u$ to obtain $Z$. In zero field put $G=0$ and draw $Z\sim\rho_u$. Given this pair, draw the fields independently from $K_{B(1-u)}(Z,\cdot)$ and then the spins independently with means $\tanh A_a$. The limiting law of $(G,Z)$ is independent of any subsequential limit of the weight at the sampled site.
+\end{corollary}
+\begin{proof}
+Theorem~\ref{t:probes} with $P=S$ gives $\E_t\pn{R^{12}-u\one}^2\to0$ by the vanishing row deficits. This also holds with $q$ replacing $R^{12}$ by conditional expectation. Furthermore
+\[
+ \E_t\pn{R^{12}-q}^2
+ \ge n^{-1}\sum_{ij}(S^2)_{ij}\E_t C_{ij}^2 .
+\]
+The omitted term is nonnegative, being twice the average over rows $l$ of the conditional quadratic form of $C$ at $(S_{li}m_i)_i$, then averaged over the inputs. Since $\sum_{ij}(S^2)_{ij}\le n$, Cauchy--Schwarz now gives $n^{-1}\sum_{ij}(S^2)_{ij}\E_t|C_{ij}|\to0$. This proves \eqref{e:con} and hence the same conditional calculation \eqref{e:one}--\eqref{e:stein}, with $q_0=u$. Injectivity of $K_{B(1-u)}$ identifies the mixing law conditional on $M,G=g$ with that of $Z$ stated in the corollary, because the scalar evolution after $u$ is exactly this kernel.
+\end{proof}
+
+\begin{thebibliography}{9}
+\bibitem{edge} EA project. \texttt{EA\_upper\_endpoint.tex}. Selection of the upper Parisi endpoint by an infinitesimal coupling of two physical replicas.
+\bibitem{joint} EA project. \texttt{EA\_joint\_field.tex}. The physical field and the row sum.
+\bibitem{univ} EA project. \texttt{EA\_universal\_RPC.tex}. The local overlap array under a Lindeberg condition.
+\bibitem{zero} EA project. \texttt{EA\_zero\_tilt.tex}. Exponential tilting of a thermal field at zero field.
+\bibitem{tail} EA project. \texttt{EA\_scalar\_tail.tex}. A strict inequality above the last SK support point.
+\end{thebibliography}
+\end{document}

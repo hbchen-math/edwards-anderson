@@ -1,0 +1,389 @@
+\documentclass[11pt]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,microtype}
+\usepackage[a4paper,margin=1in]{geometry}
+\usepackage[colorlinks=true,allcolors=blue]{hyperref}
+\newcommand{\E}{\mathbb E}
+\newcommand{\R}{\mathbb R}
+\newcommand{\PP}{\mathbb P}
+\newcommand{\tr}{\operatorname{tr}}
+\newcommand{\Var}{\operatorname{Var}}
+\newcommand{\Cov}{\operatorname{Cov}}
+\newcommand{\av}[1]{\langle #1\rangle}
+\newcommand{\dd}{\,\mathrm d}
+\newcommand{\pn}[1]{\|#1\|_{2,n}}
+\newcommand{\bn}[1]{\|#1\|_{1,n}}
+\newcommand{\one}{\mathbf 1}
+\newcommand{\CC}{\mathcal C}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\setlength{\emergencystretch}{1em}
+\title{What do all the site fields predict?\\A conditional Parisi bound on diffuse graphs}
+\author{EA project research note}
+\date{17 December 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+Condition on every site field of a Gaussian spin glass and average only over the bonds. We obtain a pressure upper bound uniform under arbitrary bounded perturbations of the observed field vector. The proof varies the auxiliary Gaussian variances near the image of the variance matrix, a set that has subexponential covering numbers. Assuming equality in the unperturbed Parisi bound, the best prediction of a local magnetization from all fields is asymptotically a function of just that site's field. We compute overlaps when the bonds of two systems are independent and the fields have any coupling, including identical fields. These statements allow a nontrivial Parisi measure.
+\end{abstract}
+
+\section{Results}
+Let $S$ be symmetric with nonnegative entries, zero diagonal and row sums at most one. Assume
+\begin{equation*}
+ \frac1n\one^\top S\one\to1,\qquad n^{-1}\tr S^2\to0 .
+\end{equation*}
+Take independent standard Gaussians $J_{ij}$ on unordered edges, fixed $\beta>0$, $B=\beta^2$ and site fields $H_i=h+\sqrt v\,g_i$, with $v>0$, $h\in\R$ and independent standard normal $g_i$ independent of the bonds. For a deterministic field vector $b$, define
+\begin{equation*}
+ p_n(b)=\frac1n\E_J\log\sum_{\sigma\in\{-1,1\}^n}
+ \exp\left(\beta\sum_{i<j}\sqrt{S_{ij}}J_{ij}\sigma_i\sigma_j+b\cdot\sigma\right).
+\end{equation*}
+Thus $p_n(H)$ is random through the fields. Denote Gibbs means at the original field by $m_i$ and set $\widehat m_i(H)=\E_J m_i$. Use $\|x\|_{p,n}^p=n^{-1}\sum_i |x_i|^p$. For a probability measure $\mu$ on $[0,1]$ put
+\begin{align*}
+ \mathcal P(\mu)&=\E\Phi_\mu(0,H_1)-\frac B2\int_0^1 t\mu([0,t])\dd t,\qquad
+ f_\mu(x)=\partial_x\Phi_\mu(0,x),\\
+ \partial_t\Phi_\mu&=-\tfrac B2\left(\Phi_{\mu,xx}+\mu([0,t])\Phi_{\mu,x}^2\right),
+ \qquad \Phi_\mu(1,x)=\log(2\cosh x).
+\end{align*}
+
+
+\begin{theorem}\label{thm:upper}
+There is a finite $C=C(\beta,h,v)$ such that for every fixed $\mu$,
+\begin{equation}\label{eq:upper}
+ \limsup_{n\to\infty}\sup_{\|a\|_\infty\le1}
+ \left\{p_n(H+a)-\mathcal P(\mu)-n^{-1}a\cdot f_\mu(H)-C\pn a^2\right\}\le0
+\end{equation}
+almost surely, with positive part tending to zero in mean. Here the field arrays may be coupled arbitrarily across sizes.
+\end{theorem}
+
+\begin{theorem}\label{thm:prediction}
+Suppose $\E p_n(H)\to\mathcal P(\mu)$ for a fixed $\mu$. Then
+\begin{equation}\label{eq:prediction}
+ \E\pn{\widehat m(H)-f_\mu(H)}^2\longrightarrow0.
+\end{equation}
+Conditional on almost every sequence of fields, uniformly over $\|y\|_\infty\le1$ and $|\lambda|\le1$,
+\begin{equation}\label{eq:mgf}
+ \frac1n\log\E_J\av{e^{\lambda y\cdot(\sigma-f_\mu(H))}}\le C|\lambda|^{4/3}+o(1).
+\end{equation}
+The remainder can be chosen to converge to zero in mean. Thus for each fixed $\epsilon>0$ and all sufficiently large $n$,
+\begin{equation}\label{eq:cond}
+ \sup_{\|y\|_\infty\le1}
+ \PP\big(|n^{-1}y\cdot(\sigma-f_\mu(H))|>\epsilon\mid H\big)
+ \le e^{-c_\epsilon n}.
+\end{equation}
+The same bounds hold with $\sigma$ replaced by $m$. The supremum is outside the probability. The probe may be an arbitrary measurable function of the entire field vector and independent auxiliary randomness.
+\end{theorem}
+
+The upper bound uses the finite Gaussian recursion and link estimate of \cite[Sections~2--4]{upper}. Its proof does not require a lower bound or a support theorem. For the prediction result the equality hypothesis follows, for example, from the lower construction in \cite[Sections~4--8]{pressure} under the interval-support input specified there. In the replica symmetric regime the single-point proof in \cite[Section~2]{stars} suffices.
+
+
+\begin{corollary}\label{cor:copies}
+Consider two systems as above on the same sites, possibly with different parameters and variance matrices. Assume pressure equality for each, take the bond arrays independent of one another and of both field vectors, and couple the two field vectors arbitrarily subject to their respective marginal laws. Write $\sigma,\tau$ for independent thermal draws given these data, and $f,g$ for the respective scalar responses. For any deterministic nonnegative matrix $P$ with row and column sums at most one and $\tr(P^\top P)=o(n)$,
+\begin{equation}\label{eq:copies}
+ \E\pn{P\big(\sigma\tau-f(H)g(H')\big)}^2\to0
+\end{equation}
+with coordinatewise products. The same holds with either or both spins replaced by their Gibbs means. If the pairs $(H_i,H_i')$ are identically distributed and independent across sites, then $P(f(H)g(H'))$ can be replaced by $(P\one)\E f(H_1)g(H_1')$. This includes the case of one field shared exactly by both copies.
+\end{corollary}
+
+\section{Scalar estimates for the averaged initial value}
+Fix $K\ge1$, $w=1/(K+1)$, $\nu_j=jw$ and $\CC=\{0\le y_1\le\cdots\le y_K\}$. Use $(a,b)_w=w\sum_{j=1}^K a_jb_j$ and the associated norm $|\cdot|_w$. With $y_0=0$ set
+\begin{equation*}
+ \phi_K(x)=\log(2\cosh x),\qquad
+ \phi_{j-1}(x)=\nu_j^{-1}\log\E\exp\{\nu_j\phi_j(x+\sqrt{y_j-y_{j-1}}G)\},
+\end{equation*}
+where $G$ is standard normal. Write $\Psi_x(y)=y_K/2-\phi_0(x)$, $f_y(x)=\phi_0'(x)$, and $\bar\Psi(y)=\E\Psi_{H_1}(y)$. The path subscript on $f$ here refers to the finite recursion. Define $T_j(x)$ by the scalar derivative formula $\partial_{y_j}\Psi_x=w T_j(x)/2$. Under the tilted scalar Gaussian recursion from $x$ it is the expected square of the conditional spin mean at level $j$.
+
+\begin{lemma}\label{lem:strong}
+Fix $M>0$. At all paths with $y_K\le M$ and every $K$, put
+$d_j(y)=\E T_j(H_1)$, the $j$th component of twice the gradient of $\bar\Psi$ in the weighted inner product. For a constant $c=c(M,h,v)>0$ we have
+\begin{align}
+ d_1(y)&\ge c,\qquad
+ d_j(y)-d_{j-1}(y)\ge c(y_j-y_{j-1})\quad(2\le j\le K),\label{eq:strictd}\\
+ \bar\Psi(y)&\ge\bar\Psi(x)+
+ (d(x)\sqrt{v+x},\sqrt{v+y}-\sqrt{v+x})_w+c|y-x|_w^2,\label{eq:strictpsi}
+\end{align}
+for paths $x$ with $x_K\le M$. Here and below scalar addition, quotients, products and square roots on vectors are coordinatewise. Finally $|f_y(b)-f_x(b)|\le 2|y-x|_w$ for all real $b$.
+\end{lemma}
+\begin{proof}
+Write $X_j$ for the scalar chain, starting from $X_0=h+\sqrt v\,G$ and drawing $X_j$ conditionally from the Gaussian of variance $y_j-y_{j-1}$ about $X_{j-1}$, tilted by $\exp(\nu_j\phi_j(X_j))$. The conditional means $m^j=\phi'_j(X_j)$ are a martingale, $d_j(y)=\E(m^j)^2$, and
+\begin{equation*}
+ 1\ge\phi_j''(b)\ge\E(\operatorname{sech}^2 X_K\mid X_j=b)
+\end{equation*}
+by the scalar Hessian formula, or by differentiating the recursion successively. These facts are in \cite[Section~6]{upper}. The derivative of the log product of tilt densities up to level $j$ with respect to the starting field at fixed Gaussian increments equals $\sum_{\ell\le j}\nu_\ell(m^\ell-m^{\ell-1})$. It is bounded by two by summation by parts. Thus $|T_j'(b)|\le4$, giving the assertion on $f_y$ by $\partial_{y_j}f_y=-w T_j'/2$.
+
+The conditional exponential moment of each increment with variance parameter $r$ is bounded by $\exp(r(\theta^2/2+|\theta|))$ at argument $\theta$ by Gaussian shifting and $|\phi_j'|\le1$. Hence $X_j-h$ and the future displacement from any fixed $X_j$ have uniformly bounded tails. In particular $\phi_j''(b)$ is uniformly positive on compact sets, and $d_1\ge\E(m^0)^2$ has a positive uniform lower bound, even with $h$ replaced by zero, since $v>0$ and $\phi_0'$ is odd. At each step of positive variance $r$ the events that the displacement divided by $\sqrt r$ lies in $[-2,-1]$ or in $[1,2]$ both have probabilities uniformly bounded below, again by $|\phi_j'|\le1$. On $|X_{j-1}|\le R$, the two ranges of $\phi'_j(X_j)$ on these events are separated by at least $c_R\sqrt r$. The conditional variance of $m^j$ is then at least $c'_R r$. Choosing $R$ large enough proves \eqref{eq:strictd} by averaging and martingale orthogonality.
+
+For \eqref{eq:strictpsi} we spell out the strictness obtained from \cite[Sections~6--7]{upper}. In that notation $\bar\Psi(y)$ equals the scalar function with full variance path $(v,v+y_1,\ldots,v+y_K)$ at shift $h$, less $v/2$. Write $s_j^2=v+y_j$, including $s_0^2=v$, and $D_j(h)$ for the full scalar response, so $D_j(h)=d_j(y)$ when $j\ge1$. The Hessian $A$ in $s$ has nonpositive off-diagonal entries and, with $r_j=1/s_j$, satisfies
+\begin{equation*}
+ (Ar)_j=w r_j\big(D_j(h)+s_j^2 D_j''(h)\big)
+ \ge w r_j (1-4e^{-3/2})D_j(0).
+\end{equation*}
+Indeed the curvature lemma there proves $D_j''(h)\ge -4e^{-3/2}D_j''(0)/2$ and $s_j^2D_j''(0)/2\le D_j(0)\le D_j(h)$. For $\eta_0=0$, expansion of squares gives
+\begin{equation*}
+ \eta^\top A\eta\ge\sum_{j=1}^K \eta_j^2(Ar)_j/r_j\ge c'|\eta_{1:K}|_w^2
+\end{equation*}
+by the preceding uniform positivity. Integrate along the segment in the square roots, whose initial coordinate is fixed. The gradient components at the base path are $w d_j(x)\sqrt{v+x_j}$, and the square roots have distances at least $|y-x|_w/(2\sqrt{v+M})$. This proves \eqref{eq:strictpsi}, also at zero increments by continuity.
+\end{proof}
+
+\section{Fields that vary from site to site}
+As in \cite{upper}, add the row deficits to the diagonal of $S$. This makes $S$ stochastic, preserves the vanishing normalized trace of the square, and adds only a centered Gaussian constant to the interaction when its covariance is written as $(\sigma\tau)^\top S(\sigma\tau)/2$ before multiplication by $B$. The average diagonal tends to zero.
+
+Take any deterministic path $q\in\CC$, $q_K\le1$. Write $y^*=Bq$, $d=d(y^*)$ and $a^*=d\sqrt{v+y^*}$. Set $L=\sqrt{1+B/v}$. For arrays of paths let $[x,y]=n^{-1}\sum_i(x_i,y_i)_w$, using constant extension for a single path or a scalar, and set $\|x\|^2=[x,x]$.
+
+\begin{lemma}[Variational trial]\label{lem:trial}
+For site paths $y_i\in\CC$, $0\le t\le1$, set
+\begin{align}
+ V(t,y)&=\bar\Psi(y^*)-(d,v+y^*)_w \notag\\
+ &\quad+\min_u\left\{\tfrac12[u,v+y]+\tfrac12[(a^*)^2/u,1]
+             +\tfrac{Bt}4[u,Su]\right\},\label{eq:trial}
+\end{align}
+over arrays of positive nondecreasing paths. The minimizer $u=u(t,y)$ is unique, with all entries at most $L$. Moreover
+\begin{align}
+ \nabla_y V&=u/2,\qquad \partial_t V=B[u,Su]/4,\label{eq:trialder}\\
+ V(1,0)&\ge\bar\Psi(y^*)-\tfrac B4(q,q)_w,\label{eq:terminal}\\
+ V(0,y)&\le n^{-1}\sum_i\bar\Psi(y_i)-c\|y-y^*\|^2
+ \quad\text{if } y_{iK}\le 2BL,\label{eq:trialinit}
+\end{align}
+where $c=c(B,h,v)>0$. The spatial gradient is Lipschitz in the array norm with a constant independent of $n,K$.
+\end{lemma}
+\begin{proof}
+In variables $\ell=\log u$ the constraint is convex, and each term in the minimized objective is a positive sum of exponentials of linear forms. The first two terms alone give a uniform lower Hessian bound in the array norm by $v>0$ and $\inf_j a_j^*>0$ from Lemma~\ref{lem:strong}. Coercivity for each fixed $n,K$ and strict convexity give existence and uniqueness. Truncation above $L$ preserves the order, decreases the first two terms together wherever an entry exceeds $L$, and never increases the last term. This proves the bound. Comparing two minima at $y,y'$ with fixed $t$, add the two strong convexity inequalities to obtain
+\begin{equation*}
+ c_0\|\ell-\ell'\|^2\le\tfrac12[u-u',y'-y]
+ \le\tfrac L2\|\ell-\ell'\|\|y-y'\|.
+\end{equation*}
+Here constrained optimality makes the first variation toward the other point nonnegative. This proves Lipschitz continuity. The derivative formulas follow by uniqueness and the envelope theorem, or by evaluating each objective at the other minimizer and using continuity.
+
+At $(1,0)$ replace $\ell_i$ by their site average, denoting the resulting common exponential by $z$. Jensen's inequality lowers all three terms, using both uniform marginals of $S_{il}/n$ for the interaction. Completing the square in $z$ gives
+\begin{equation*}
+ \tfrac12(z,v)_w+\tfrac12((a^*)^2/z,1)_w+\tfrac B4(z,z)_w
+ \ge (d,v+y^*)_w-\tfrac B4(q,q)_w+\tfrac B4(z-q,z-q)_w ,
+\end{equation*}
+by the arithmetic-geometric mean inequality applied to $z(v+y^*)$ and $(a^*)^2/z$. This gives \eqref{eq:terminal}.
+
+At time zero the minimization separates by sites. Suppress $i$ for one site and put
+\begin{equation*}
+ x_j=(a_j^*)^2/u_j^2-v .
+\end{equation*}
+The gradient in $u$ is $(y-x)/2$ in the weighted inner product. Increasing any final interval of $u$ is feasible, so all final interval sums of $y-x$ are nonnegative. At the first index of each constant block of $u$ those sums vanish, by also decreasing that final interval. Within a block $x$ is nondecreasing by the order of $a^*$. Its first value is at least the corresponding value of $y$, and its last value is at most the corresponding value of $y$, by the final interval conditions. Thus $x$ is globally nondecreasing with $0\le x_1\le x_K\le y_K$, and $(u,y-x)_w=0$.
+
+At the minimizer the single-site value of the trial including its constant term is therefore
+\begin{equation*}
+ \bar\Psi(y^*)+(a^*,\sqrt{v+x}-\sqrt{v+y^*})_w
+ \le\bar\Psi(x)-c_1|x-y^*|_w^2
+\end{equation*}
+by Lemma~\ref{lem:strong}. To compare $x$ to $y$, the vector $d(z)-c_2z$ is nondecreasing for $z=x+\theta(y-x)$, $0\le\theta\le1$, with $c_2>0$ independent of all paths in this bounded range by \eqref{eq:strictd}. Since $y-x$ has zero total sum and nonnegative final interval sums, its inner product with every nondecreasing vector is nonnegative. Hence
+\begin{equation*}
+ \bar\Psi(y)-\bar\Psi(x)
+ =\tfrac12\int_0^1(d(z),y-x)_w\dd\theta\ge
+ \tfrac{c_2}2\int_0^1(z,y-x)_w\dd\theta
+ \ge \tfrac{c_2}4|y-x|_w^2.
+\end{equation*}
+These bounds give \eqref{eq:trialinit} after summing over sites.
+\end{proof}
+
+\section{Uniform initial comparison}
+Write $z=(z_i)_i$ for arrays of paths in $\CC$ with $z_{iK}\le L$.
+For each fixed $K$, almost surely,
+\begin{equation}\label{eq:ulln}
+ \sup_z\left|\frac1n\sum_i\left(\Psi_{H_i}((2BSz)_i)-\bar\Psi((2BSz)_i)\right)\right|\to0 .
+\end{equation}
+Indeed $S[0,L]^n$ admits nets at every fixed positive radius in $\|\cdot\|_{2,n}$ of size $\exp(o(n))$, by retaining singular values above a fixed small cutoff and covering the resulting ball of radius $L$ of dimension $o(n)$. Taking $K$ copies and moving centers into the set if needed gives the same estimate in the array norm. At each point Gaussian concentration applies with Lipschitz constant $\sqrt{v/n}$ and the functions are uniformly Lipschitz in the path norm since $0\le T_j\le1$. A union bound and summability give the claim at a sequence of radii decreasing to zero.
+
+
+For any $a$ with $\|a\|_\infty\le1$ we deduce, uniformly in $y=2BSz$,
+\begin{equation}\label{eq:initial}
+ \frac1n\sum_i\Psi_{H_i+a_i}(y_i)
+ \ge V(0,y)
+ -n^{-1}a\cdot f_{y^*}(H)-C\pn a^2-o(1).
+\end{equation}
+Indeed Taylor expansion in the scalar field has linear term $-a_i f_{y_i}(H_i)$ and remainder bounded by $a_i^2/2$. By Lemma~\ref{lem:strong}, replacing $f_{y_i}$ with $f_{y^*}$ costs at most $2\pn a\|y-y^*\|$, absorbed by the quadratic remainder in \eqref{eq:trialinit} after applying \eqref{eq:ulln} and $C\pn a^2$. The constant $C$ is independent of $K,q$. This absorption is the reason for keeping a strictly positive initial field variance.
+
+\section{Comparison near the image of the cone}
+We give the changes to the finite Gaussian comparison in \cite{upper}. Conditional on the realized fields, replace the constant site field of that note by $H_i+a_i$. Use $t\in[0,1]$, site paths $y_i\in\CC$, $y_{i0}=0$, and increments $r_{ij}=y_{ij}-y_{i,j-1}$. Take fresh independent standard normal level variables $G_{ij}$ and an independent centered Gaussian interaction $\mathcal L(\sigma)$ with covariance $(\sigma\tau)^\top S(\sigma\tau)/2$. Set
+\begin{align*}
+ X_K&=\log\sum_\sigma\exp\left(\sqrt{Bt}\mathcal L(\sigma)+\sum_i
+      \big(H_i+a_i+\sum_j\sqrt{r_{ij}}G_{ij}\big)\sigma_i\right),\\
+ X_{j-1}&=\nu_j^{-1}\log \E_j e^{\nu_j X_j},
+ \qquad F(t,y)=Bt/4+(2n)^{-1}\sum_i y_{iK}-X_0/n .
+\end{align*}
+Integrate level-$j$ variables at step $j$, attaching the interaction to level one. Then $F(1,0)\le B/4-p_n(H+a)$ by Jensen, while $F(0,y)$ is the left side of \eqref{eq:initial}.
+
+We use the following facts of \cite[Sections~2--4, Proposition~4.1]{upper}. In array inner product notation the spatial gradient of $F$ is $p/2$, with rows $p_i\in\CC$, $p_{iK}\le1$, the mean squared conditional magnetizations at the levels. At deterministic points with all $r_{ij}$ bounded below by a fixed positive number, if for each $j$ the increase of $X_0/n$ under changing $(r_{ij})_i$ by $\delta S b$, $\|b\|_\infty\le1$, is at most its first variation plus $C'\delta^2$ for sufficiently small $\delta$, then
+\begin{equation}\label{eq:link}
+ \partial_t F\ge \tfrac B4([p,Sp]-e_K-o(1)),\qquad
+ e_K=4\sqrt w(1+\log(K+1)).
+\end{equation}
+These facts hold for the present arbitrary base field vector. The Gaussian differentiations treat that vector as fixed. Concentration at the comparison point uses the convexity of $X_j$ in the accumulated fields, the bound one on each magnetization and the stated deterministic first variation estimate. The two tilted integrations by parts use the same bounded observables. None of these estimates requires the base fields to agree or to be bounded. All errors at fixed $K$ are uniform when the lower increment bound and $C'$ are fixed.
+
+
+Let
+\begin{align*}
+ D(t,y,z)&=\tfrac1{2\lambda}\|y-(2-t)BSz\|^2,\qquad
+ R(y)=\tfrac\gamma n\sum_i y_{iK}-\tfrac\gamma{2Kn}\sum_{i,j}\log r_{ij},
+\end{align*}
+with $\lambda,\gamma>0$. The quadratic penalty follows the moving-set argument of \cite[Section~2]{post}. For $\epsilon>0$ minimize
+\begin{equation}\label{eq:min}
+ F(t,y)-V(t,y)+D(t,y,z)+R(y)+\tau t ,
+ \qquad \tau=Be_K/4+BL\gamma+\epsilon ,
+\end{equation}
+over $t\in[0,1]$, all positive increments and all allowed $z$. A minimum exists by quadratic coercivity and divergence of the logarithmic penalty at the boundary. At any minimum $\nabla_y D=\lambda^{-1}(y-(2-t)BSz)$ and
+\begin{equation}\label{eq:grad}
+ (p-u)/2=-\nabla_y D-\nabla R
+\end{equation}
+in the array inner product. The increments are bounded below uniformly in $n$. Indeed take the inner product of the row $i$ equation with $y_i$. Since the path $(2-t)B(Sz)_i$ is bounded by $2BL$, we get
+\begin{equation*}
+ \lambda^{-1}|y_i|_w^2\le(2BL/\lambda+L)|y_i|_w+\gamma/2 .
+\end{equation*}
+Now the derivative in $r_{ij}$ gives
+\begin{equation*}
+ \frac{\gamma}{2K r_{ij}}=\gamma+
+  \sum_{k\ge j} w\big((p_{ik}-u_{ik})/2+(\nabla_y D)_{ik}\big).
+\end{equation*}
+The right side is bounded by the preceding estimate. The contact hypothesis for \eqref{eq:link} holds, since at fixed $t,z$ the minimum bounds the change in $X_0/n$ by that of $(2n)^{-1}\sum_i y_{iK}-V+D+R$. Their first variations agree, and the latter function has Lipschitz first derivative along the prescribed directions by the increment bound and Lemma~\ref{lem:trial}.
+
+For $a'=(p+u)/2$ every row is a permitted path for $z$. The derivative of $D$ toward $a'$ in the $z$ variable is nonnegative by minimality. Therefore
+\begin{equation*}
+ \partial_tD=B[Sz,\nabla_y D]\ge B[Sa',\nabla_y D].
+\end{equation*}
+Also $[Sa',\nabla R]\le L\gamma$ since every row of $Sa'$ is nondecreasing in $[0,L]$ and the logarithmic term has nonpositive directional derivative there. Using symmetry, \eqref{eq:link} and \eqref{eq:grad} now yield
+\begin{align*}
+ \partial_t(F-V+D)
+ &\ge \tfrac B4[p-u,S(p+u)]+B[Sa',\nabla_y D]-Be_K/4-o(1)\\
+ &=-B[Sa',\nabla R]-Be_K/4-o(1)\ge-\tau+\epsilon-o(1).
+\end{align*}
+A minimum at $t>0$ is thus impossible for sufficiently large $n$, including the right endpoint by the left derivative.
+
+
+At time zero, replacing $y$ by $2BSz$ in $F-V$ costs at most $L\|y-2BSz\|$, absorbed by $D+L^2\lambda/2$. Since $R\ge0$, \eqref{eq:initial} bounds the minimum below by
+\begin{equation*}
+ -n^{-1} a\cdot f_{y^*}(H)-C\pn a^2-L^2\lambda/2-o(1).
+\end{equation*}
+Evaluate \eqref{eq:min} at $t=1,z=0,y_{ij}=\delta j$ for fixed $\delta>0$. First take $n\to\infty$, then $\gamma,\epsilon\downarrow0$, then $\delta\downarrow0$ at fixed $\lambda$, and finally $\lambda\downarrow0$. Continuity in $y$ is uniform by the gradient bounds. Together with \eqref{eq:terminal} this proves, with a remainder of vanishing upper limit uniformly over the field perturbations,
+\begin{equation*}
+ p_n(H+a)\le \tfrac B4-\bar\Psi(Bq)+\tfrac B4(q,q)_w
+       +n^{-1}a\cdot f_{Bq}(H)+C\pn a^2+Be_K/4+o(1).
+\end{equation*}
+
+\begin{proof}[Conclusion of Theorem~\ref{thm:upper}]
+Use $\mu_q=w\sum_{j=0}^K\delta_{q_j}$ with $q_0=0$. The first three terms on the right equal $\mathcal P(\mu_q)$ and $f_{Bq}=f_{\mu_q}$ by the finite recursion, integrating the interval above $q_K$ with mass one. Take weak quantile approximations $\mu_q\to\mu$ as $K\to\infty$. Continuity of the scalar functional follows from the control representation of \cite[Section~9]{upper}, which gives uniform convergence of $\Phi_{\mu_q}(0,\cdot)$ to $\Phi_\mu(0,\cdot)$ since the distribution functions converge in $L^1$. The finite approximations have spatial second derivatives between zero and one, so the first derivatives converge uniformly as well by difference quotients. Since $e_K\to0$ this proves \eqref{eq:upper}. The positive parts are uniformly integrable, bounded by a constant plus $n^{-1}\sum_i |H_i|$ by Jensen over the bonds.
+\end{proof}
+
+
+\section{Prediction and two systems}
+\begin{proof}[Proof of Theorem~\ref{thm:prediction}]
+Gaussian concentration gives $p_n(H)-\E p_n(H)\to0$ almost surely and in mean, since the Lipschitz constant is at most $\sqrt{v/n}$. By convexity in the site field vector and Theorem~\ref{thm:upper}, uniformly for $\|a\|_\infty\le1$,
+\begin{equation*}
+ n^{-1}a\cdot(\widehat m(H)-f_\mu(H))\le C\pn a^2+o(1).
+\end{equation*}
+Taking $a$ to be a sufficiently small fixed multiple of the difference proves \eqref{eq:prediction}.
+
+For $0<|\lambda|\le1$ let $u=|\lambda|^{2/3}$ and $\delta=\lambda/u$. Write $\mathcal Z_J$ for the partition sum at fixed bonds. Conditional Jensen in the thermal measure gives
+\begin{equation*}
+ \av{\exp(\lambda y\cdot\sigma)}
+ \le\exp\{u(\log\mathcal Z_J(H+\delta y)-\log\mathcal Z_J(H))\}.
+\end{equation*}
+The log partition difference has Gaussian Lipschitz constant at most $\beta\sqrt{2n}$ in $J$. The exponential concentration inequality and \eqref{eq:upper} bound the left side of \eqref{eq:mgf} by $Cu\delta^2+Bu^2+o(1)$, proving the assertion. Take both signs of a sufficiently small fixed $\lambda$ in the exponential Markov inequality. Conditional Jensen allows replacement by $m$.
+\end{proof}
+
+\begin{proof}[Proof of Corollary~\ref{cor:copies}]
+Condition on both field vectors and the complete second experiment. In \eqref{eq:cond} use $y_i=\tau_i(P^\top z)_i$ for $z\in[-1,1]^n$. An internal net of the image of this cube under $P^\top$ at any fixed accuracy has size $\exp(o(n))$ by the singular-value argument for \eqref{eq:ulln}. A union bound and duality give $\bn{P(\tau(\sigma-f(H)))}\to0$ in probability. Apply the second conditional bound to $y_i=f(H_i)(P^\top z)_i$ with the roles exchanged. Boundedness converts the two conclusions to the stated mean squared norm estimate. For independent pairs across sites the variance of the average with $P$ of the scalar products is bounded, on averaging over rows, by $n^{-1}\tr(P^\top P)$.
+\end{proof}
+
+\section{A quadratic overlap estimate for interpolation}\label{sec:pair}
+
+For two copies with independent bonds we can improve the estimate on the quenched logarithmic moment of the overlap. The order of the logarithm and disorder expectation matters here. The following result supplies an initial condition for a coupled Gaussian interpolation starting at zero bond correlation.
+
+\begin{theorem}\label{thm:quadratic}
+Take two copies of the same system with the same $\beta,h,v,S$, independent bonds and fields coupled as in Corollary~\ref{cor:copies}. Suppose $\E p_n(H)\to\mathcal P(\mu)$. Write $X_i=\sigma_i\tau_i$ for the product of spins from independent Gibbs draws, use brackets for their joint thermal law, and put $b_i=f_\mu(H_i) f_\mu(H_i')$. For every fixed $R<\infty$,
+\begin{equation}\label{eq:pair}
+ \limsup_{n\to\infty}\sup_{\pn a\le R}
+ \left\{\frac1n\E_{J,J'}\log\av{e^{a\cdot(X-b)}}-C\pn a^2\right\}\le0
+\end{equation}
+almost surely in the two field sequences, with positive part tending to zero in mean. Here $C$ depends only on $\beta,h,v$.
+
+Let $0\preceq M=M_n\preceq 3I$ be deterministic with $\tr M=o(n)$. For a fixed $\lambda_0=\lambda_0(\beta,h,v)>0$,
+\begin{equation}\label{eq:start}
+ \frac1n\E\log\av{\exp\{\lambda_0(X-r)^\top M(X-r)\}}\longrightarrow0
+\end{equation}
+with $r=b$. More generally one can take any field-measurable $r\in[-1,1]^n$ with $\E(b-r)^\top M(b-r)=o(n)$. In particular if the field pairs are independent across sites with common joint law, take $r=\one\E f_\mu(H_1)f_\mu(H_1')$. These statements hold also for field couplings varying arbitrarily with $n$, including perfectly correlated Gaussian fields.
+\end{theorem}
+
+\begin{proof}
+Fix the fields and consider the two-spin interaction $\sum_i a_i\sigma_i\tau_i$ added to the exponent of the product model. Use the comparison above on $2n$ sites with block diagonal variance matrix $S\oplus S$, normalizing by $2n$ and writing the two sets of paths as $y_i,y'_i$. The added interaction is part of the deterministic spin potential and contains no Gaussian inputs of the comparison. We verify the two points in this change.
+
+First, all Gaussian derivatives and the contact estimate \eqref{eq:link} are unchanged. Indeed the terminal derivative with respect to an added site field is still a spin mean, and its Hessian is still the spin covariance. The conditional recursion averages this Hessian and adds $\nu_j$ times the covariance of the corresponding conditional means at each step. Thus it preserves convexity, the gradient bound one and the same conditional covariance identities of \cite[Section~2]{upper}. The proof of concentration in \cite[Section~3]{upper} uses these properties for the field derivatives, the uniform lower increment bound and the deterministic contact estimate. The tilted integrations by parts of \cite[Section~4]{upper} involve only Gaussian derivatives of those conditional moments. The deterministic potential has zero derivative throughout. The observables remain signs or products of signs, and the normalized trace of the squared variance matrix is unchanged. Thus the comparison errors at fixed regularization parameters are uniform even when $\max_i|a_i|$ grows. In particular, the gradient equations and lower increment bounds in the minimization do not use the size of the potential.
+
+Second, at time zero the scalar recursions factorize by pairs of sites. Write $U_i(c)$ for the single pair level-zero log sum as a function of its coefficient $c$ multiplying $\sigma_i\tau_i$. At $c=0$ the two recursions are independent and
+\[
+ U_i(0)=\phi_{0,y_i}(H_i)+\phi_{0,y'_i}(H'_i),\qquad
+ U'_i(0)=f_{y_i}(H_i)f_{y'_i}(H'_i).
+\]
+For every $c$ we have $0\le U_i''(c)\le1$. In fact the terminal Hessian in this variable is the variance of $\sigma_i\tau_i$. At each preceding step the second derivative averages the next derivative of order two and adds the tilt parameter times the variance of the first derivative. By the law of total variance and $\nu_j\le1$, this is at most the conditional variance of $\sigma_i\tau_i$ under the remaining tilted levels and Gibbs draw. This proves the bound by induction.
+
+At $y,y'$ in the respective images appearing in \eqref{eq:initial}, the quadratic remainder \eqref{eq:trialinit} is available separately for each block. The uniform law \eqref{eq:ulln} holds for each marginal field sequence. No independence of these two sequences is used. By Lemma~\ref{lem:strong},
+\[
+ \left|U'_i(0)-f_{y^*}(H_i)f_{y^*}(H'_i)\right|
+ \le 2|y_i-y^*|_w+2|y'_i-y^*|_w .
+\]
+Absorb the product of this error and $|a_i|$ in the two quadratic remainders and $C a_i^2$. Thus \eqref{eq:initial} holds for the pair system with linear term
+$-(2n)^{-1}\sum_i a_i f_{y^*}(H_i) f_{y^*}(H'_i)$ and error $C\pn a^2+o(1)$, uniformly over all $a\in\R^n$. The trial in \eqref{eq:trial} separates into the average of the two individual trials because the matrix is block diagonal. It satisfies precisely the same bounds as before.
+
+The remainder of the minimum comparison now applies verbatim. After multiplying the pressure by two, the upper bound has constant term $2\mathcal P(\mu)$ and linear term $a\cdot b/n$. In passing to quantile approximations of $\mu$, the linear term incurs an error at most $2R\sup_x|f_{Bq}(x)-f_\mu(x)|$ on the indicated ball. Subtract $p_n(H)+p_n(H')$, which tends to $2\mathcal P(\mu)$ almost surely and in mean. This proves \eqref{eq:pair} with $C$ independent of $R$. The positive parts are bounded by $2R$ since $|X_i-b_i|\le2$.
+
+To prove \eqref{eq:start}, fix $\lambda>0$ and put
+$\mathcal U=M^{1/2}[-2,2]^n$. For $z=M^{1/2}(X-r)\in\mathcal U$ and an internal $\epsilon$-net $\mathcal N$ of $\mathcal U$ in empirical Euclidean norm,
+\begin{equation*}
+ \lambda\|z\|_2^2\le\lambda n\epsilon^2+
+ \max_{u\in\mathcal N}\big(2\lambda\,u\cdot z-\lambda\|u\|_2^2\big).
+\end{equation*}
+For every fixed $\epsilon>0$ we may take $\log|\mathcal N|=o(n)$ since $\tr M=o(n)$, by the singular-value argument for \eqref{eq:ulln} with $M^{1/2}$ in place of $S$. Let $a_u=2\lambda M^{1/2}u$, so $\pn{a_u}\le12\lambda$. Conditional on the fields, each
+$Y_u=\log\av{e^{a_u\cdot(X-b)}}$ is a difference of log partition functions and is $2\beta\sqrt n$-Lipschitz in the two bond arrays together. Hence
+\[
+ \E_{J,J'}\max_{u\in\mathcal N}(Y_u-\E_{J,J'}Y_u)
+ \le 2\beta\sqrt{2n\log|\mathcal N|}=o(n).
+\]
+Bounding the thermal exponential of the maximum by the sum and using \eqref{eq:pair}, its expected logarithm after the subtraction of the net penalties is bounded by
+\[
+ \log|\mathcal N|+o(n)
+ +\max_{u\in\mathcal N}\big(12C\lambda^2-\lambda\big)\|u\|_2^2
+ +4\sqrt{3n}\lambda\,\E\|M^{1/2}(b-r)\|_2.
+\]
+The last term is $o(n)$ by assumption. Choose $\lambda=\lambda_0>0$ so that $12C\lambda_0\le1$. Including the approximation cost, the upper limit of the normalized expected logarithm in \eqref{eq:start} is at most $\lambda_0\epsilon^2$. Let $\epsilon\downarrow0$. Nonnegativity gives equality. For independent identically distributed field pairs the required second moment for the constant $r$ is at most $\tr M$, completing the proof.
+\end{proof}
+
+\section{Conditional distribution of the magnetization}
+\begin{corollary}\label{cor:cavity}
+Under the assumptions of Theorem~\ref{thm:prediction}, let
+$\xi_i=\operatorname{atanh}m_i-H_i$ and $I$ be a uniformly sampled site independent of everything else. There is a unique probability law $\rho$ on $\R$ satisfying
+\begin{equation}\label{eq:cavity}
+  f_\mu(x)=\int \tanh(x+s)\,\rho(\dd s)\qquad (x\in\R).
+\end{equation}
+The conditional law of $\xi_I$ over the bonds given $(I,H)$ converges weakly in probability to $\rho$. In particular for every integer $k\ge1$,
+\begin{equation*}
+ \frac1n\sum_i \E_H\left|\E_J m_i^k-F_k(H_i)\right|^2\to0,\qquad
+ F_0=1,\quad F_1=f_\mu,\quad F_{k+1}=F_{k-1}-F'_k/k.
+\end{equation*}
+\end{corollary}
+\begin{proof}
+The half log ratio of the two partition functions restricted to $\sigma_i=\pm1$ with field $H_i$ removed equals $\xi_i$. It is independent of $H_i$ and is odd in the incident bonds, with Lipschitz constant at most $\beta$ in their standard normal variables, by differentiating the two log sums. Hence it has uniform Gaussian tails conditional on all other variables except these bonds.
+
+Let $\eta_i$ be the conditional law over $J$ of $\tanh\xi_i$ given $H_{-i}$. For probability measures $\eta$ on $[-1,1]$ define
+\begin{equation*}
+ G_\eta(x)=\int\frac{c+\tanh x}{1+c\tanh x}\,\eta(\dd c).
+\end{equation*}
+By \eqref{eq:prediction} and independence of the removed field,
+\begin{equation*}
+ \E_{I,H_{-I}}\int |G_{\eta_I}(x)-f_\mu(x)|^2\,\mathcal N(h,v)(\dd x)\to0.
+\end{equation*}
+The integral is continuous in $\eta$ by bounded convergence on the compact space of probability laws on $[-1,1]$. Its zero set is nonempty and has at most one element. Indeed continuity and full Gaussian support identify $G_\eta$ at all real points. For $t=\tanh x$, the function $(1-tG_\eta(x))/(1-t^2)$ equals $\int(1+ct)^{-1}\eta(\dd c)$ and determines all moments at $t=0$. Thus $\eta_I$ converges weakly in probability to this unique zero. The tail estimate excludes mass at either endpoint in the limit, proving the assertion for the inverse hyperbolic tangent and \eqref{eq:cavity}. Applying the same argument with the $k$th power of the integrand in $G_\eta$ yields the moment convergence with $F_k(x)=\int\tanh^k(x+s)\rho(\dd s)$. Differentiation gives the recursion.
+\end{proof}
+
+\begin{thebibliography}{9}
+\bibitem{upper} EA project, \emph{A direct Parisi upper bound by Gaussian differentiation on diffuse variance profiles}, companion paper.
+\bibitem{post} EA project, \emph{A posterior variational proof of the Onsager lower bound for adaptive Gaussian queries}, companion paper.
+\bibitem{pressure} EA project, \emph{A criterion for the Sherrington--Kirkpatrick pressure and a bound for estimating the magnetization}, companion paper.
+\bibitem{stars} EA project, \emph{From edges to neighborhoods in the Edwards--Anderson model and the transition in shifted Gaussian fields}, companion paper.
+\end{thebibliography}
+\end{document}

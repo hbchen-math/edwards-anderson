@@ -1,0 +1,351 @@
+\documentclass[11pt]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,microtype}
+\usepackage[a4paper,margin=1.04in]{geometry}
+\usepackage[colorlinks=true,allcolors=blue]{hyperref}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{proposition}[theorem]{Proposition}
+\newcommand{\E}{\mathbb E}
+\newcommand{\PP}{\mathbb P}
+\newcommand{\R}{\mathbb R}
+\newcommand{\C}{\mathbb C}
+\newcommand{\one}{\mathbf 1}
+\newcommand{\av}[1]{\langle #1\rangle}
+\newcommand{\dd}{\,\mathrm d}
+\newcommand{\op}{\mathrm{op}}
+\newcommand{\HS}{\mathrm{HS}}
+\newcommand{\tr}{\operatorname{tr}}
+\newcommand{\dist}{\operatorname{dist}}
+\newcommand{\Lip}{\operatorname{Lip}}
+\newcommand{\GG}{\mathsf{GG}}
+\newcommand{\pn}[1]{\|#1\|_{2,n}}
+\newcommand{\sgn}{\operatorname{sgn}}
+\numberwithin{equation}{section}
+\setlength{\emergencystretch}{1em}
+\newcommand{\sech}{\operatorname{sech}}
+\title{Sparse spin observations select TAP states in the ordinary Gibbs law\\
+\large Conditional local limits and entropy for zero-field Gaussian EA}
+\author{EA project research draft}
+\date{19 December 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+For high-dimensional products of cycles at zero field, we reveal a deterministic sparse subset of an ordinary Gibbs sample and consider its conditional magnetizations. At bounded side lengths, including the hypercube, $n^{o(1)}$ observed spins suffice for $n$ vertices. We prove the TAP equations in mean square, the TAP free energy identity, a product limit for conditional thermal fields on fixed lists of sites under spatial averaging, and an explicit relative entropy cost for replacing each conditional state by independent spins. The cost per site in either direction tends to $\beta^2(1-q_*)^2/4$, where $q_*$ is the upper endpoint of the SK Parisi measure. A mixture with at most $\exp(n^{o(1)})$ components for bounded sides recovers every prescribed finite spin marginal and the ordinary volume overlap law. This leaves open whether that overlap law agrees with SK.
+\end{abstract}
+
+\section{The model and observations}
+Use the product of $d$ cycles of lengths at least two, with $n$ vertices and degree $m\in[d,2d]$. Write $S$ for simple random walk. The Gibbs exponent is
+\begin{equation*}
+ \mathcal H_w(\sigma)=\sum_{i<j}w_{ij}\sigma_i\sigma_j,\quad
+ w_{ij}=w_{ji}\sim N(0,B S_{ij}),\quad B=\beta^2,\quad\beta>1 ,
+\end{equation*}
+with independent coefficients above the diagonal and $w_{ii}=0$. Let $G_w$ be the Gibbs probability and $Z_w$ the partition sum. Let $\mu$ be the SK Parisi measure, $u=q_*=\max\operatorname{supp}\mu$ and $c=B(1-u)$. Write
+\begin{equation*}
+ H_i^a=\sum_j w_{ij}\sigma_j^a,\qquad
+ X_j^{ab}=\sigma_j^a\sigma_j^b,\qquad R_i^{ab}=(S X^{ab})_i .
+\end{equation*}
+For a deterministic set $T$, observe the spins $\omega=\sigma_T$ of one ordinary Gibbs sample. Write
+\begin{equation*}
+ G^\omega=G_w(\cdot\mid\sigma_T=\omega),\qquad
+ v_i=G^\omega(\sigma_i),\qquad A_i=G^\omega(H_i)=(wv)_i.
+\end{equation*}
+
+Here $\E$ includes the disorder and observed values, and further samples when indicated. We call a sequence $T=T_d$ sufficient here if
+\begin{equation}\label{e:sufficient}
+ |T|=o(n),\qquad
+ \frac1n\sum_i\E v_i^2\longrightarrow u .
+\end{equation}
+This definition concerns one specific second moment. We will prove that deterministic sufficient sets exist.
+
+Use the SK scalar diffusion $Y_t$ and its laws $\rho_t$ specified below. Define $y_i=\operatorname{arctanh} v_i$ for $i\notin T$ and $y_i=0$ on $T$. For $y\in\R$ define the probability kernel
+\begin{equation*}
+ K_c(y,\dd z)=e^{-c/2}\frac{\cosh z}{\cosh y}\,\gamma_c(\dd z-y)
+\end{equation*}
+where $\gamma_c$ is the centered normal of variance $c$. Let $\mathcal K_y$ be the joint law of a field with this kernel and a spin of conditional mean $\tanh z$ given the field $z$. Write $h(s)$ for the entropy in natural units of a sign with mean $s$, setting $h(\pm1)=0$.
+
+\begin{theorem}\label{t:main}
+Assume the inputs in Section~\ref{s:inputs}. There are deterministic sufficient sets with $|T|\le n e^{-c_0d}$ for a numerical $c_0>0$ at all large $d$. If the side lengths are uniformly bounded one can take $|T|=\exp(o(d))=n^{o(1)}$.
+
+For every deterministic sufficient sequence the following hold.
+\begin{enumerate}
+ \item For a fixed number $k$ of distinct random sites $(i_1,\ldots,i_k)$ independent of the disorder and samples, assume each marginal has maximum mass at most $C/n$. The conditional law under $G^\omega$ of the pairs $(H_{i_j},\sigma_{i_j})_{j=1}^k$ differs from $\bigotimes_{j=1}^k\mathcal K_{y_{i_j}}$ by a quantity tending to zero in expected bounded Lipschitz distance. This includes a uniform translate of any prescribed list of distinct sites.
+
+ \item The empirical measure of the $y_i$ converges weakly in probability to $\rho_u$. The TAP equations and the TAP free energy formula hold in the following senses,
+ \begin{align}
+ \frac1n\sum_i\E\big|A_i-y_i-cv_i\big|^2
+ &\longrightarrow0,\label{e:tap}\\
+ \frac1n\left(\log Z_w-\frac12 v^\top wv-\sum_i h(v_i)\right)
+ &\longrightarrow \frac B4(1-u)^2\quad\text{in }L^1.
+ \label{e:free}
+ \end{align}
+ In these statements $c$ can be replaced sitewise by $B(1-(Sv^2)_i)$, with $v^2$ denoting entrywise squares. In the free energy correction this means replacing $(1-u)^2$ by $n^{-1}\sum_i(1-v_i^2)(1-(Sv^2)_i)$.
+ \item For the product probability $\Pi^\omega$ with means $v_i$, including the fixed spins on $T$,
+ \begin{equation}\label{e:kl}
+ \frac1n D(G^\omega\Vert\Pi^\omega),\quad
+ \frac1n D(\Pi^\omega\Vert G^\omega)
+ \quad\longrightarrow\quad \frac B4(1-u)^2
+ \qquad\text{in }L^1,
+ \end{equation}
+ where $D$ denotes relative entropy. The same limits hold for the two directions between $G_w$ and the mixture $\sum_\omega G_w\{\sigma_T=\omega\}\Pi^\omega$.
+\end{enumerate}
+\end{theorem}
+
+\section{Inputs from the project}\label{s:inputs}
+We specify the earlier results used here.
+\begin{enumerate}
+ \item At a uniform site the ordinary local overlap array converges after disorder averaging to the signed SK cascade of \cite{local}. In particular $|R^{12}|$ has limiting distribution $\mu$. The signed arrays have the edge agreement
+ \begin{equation}\label{e:edge}
+ \E\av{\frac1n\sum_{ij}S_{ij}(R_i^{12}-R_j^{12})^2}\longrightarrow0
+ \end{equation}
+ under ordinary independent samples. We use that $\mu$ has support $[0,u]$, $0<u<1$, as in \cite[Theorem B.1]{lop} and \cite{edge}.
+ \item By \cite[Theorem 1.1]{weighted}, for any joint pair law given $w$ with expected relative entropy $o(n)$ against $G_w^{\otimes2}$,
+ \begin{equation}\label{e:upper}
+ \limsup \E\,\frac1n\sum_i X_i^{12}\le u .
+ \end{equation}
+ If the expected mean in this formula tends to $u$, then
+ \begin{equation}\label{e:local}
+ \E\,\frac1n\sum_i(R_i^{12}-u)^2\longrightarrow0 .
+ \end{equation}
+ The latter is the assertion for the matrix $S$, whose squared Hilbert--Schmidt norm is $n/m=o(n)$.
+ \item We use the ordinary one-sample field law in \cite{joint,edge} and the limiting pressure of \cite{activation,paths}. In our notation $\alpha(t)=\mu([0,t])$,
+ \begin{align*}
+ \Phi_t&=-\frac B2(\Phi_{xx}+\alpha(t)\Phi_x^2),
+ &\Phi(1,z)&=\log(2\cosh z),\\
+ \dd Y_t&=\sqrt B\,\dd W_t+B\alpha(t)\Phi_x(t,Y_t)\dd t,
+ &Y_0&=0,
+ \end{align*}
+ with $W$ standard Brownian motion and $\rho_t$ the law of $Y_t$. Then at a uniform independent site $I$ the ordinary field $H_I$ converges in law to $\rho_1$, and
+
+ \begin{equation}\label{e:pressure}
+ n^{-1}\E\log Z_w\longrightarrow
+ \mathcal P=\Phi(0,0)-\frac B2\int_0^1 t\alpha(t)\dd t.
+ \end{equation}
+ Scalar stationarity gives $\E\Phi_x(t,Y_t)^2=t$ on the support, hence throughout $[0,u]$. Above $u$ one has $\Phi(t,z)=\log(2\cosh z)+B(1-t)/2$ and $\rho_1=\rho_u K_c$.
+\end{enumerate}
+The signed local array is used to construct sparse observations. The conclusions conditional on \eqref{e:sufficient} use only the second and third inputs and scalar stationarity on the interval.
+
+\section{A deterministic set of observations}
+
+We adapt the sparse observation method of \cite{global} to the signed local array. Write $\|a\|_n^2=n^{-1}\sum_i a_i^2$ and $(a,b)_n=n^{-1}\sum_i a_i b_i$. For $X=X^{12}$ under ordinary samples, $R=SX$, \eqref{e:edge} gives
+\begin{equation*}
+ e_d=\E\av{(R,(I-S)R)_n}\longrightarrow0 .
+\end{equation*}
+Take $\eta_d\downarrow0$ so slowly that $e_d/\eta_d\to0$ and set $P=\one_{\{S\ge1-\eta_d\}}$. The spectral theorem gives
+\begin{equation}\label{e:spectral}
+ \E\av{\|PX-R\|_n^2}\le\eta_d^2+e_d/\eta_d .
+\end{equation}
+Write $r=\operatorname{rank}P$. A uniform eigenvalue of $S$ is a weighted average of independent centered cosines at uniform frequencies on the cycles, with weights at most $2/d$ summing to one. Length two contributes a uniform sign with weight $1/m$. Thus $r/n\le e^{-c_1d}$ for a numerical constant by Hoeffding's inequality. With bounded side lengths the gap between one and every nonconstant one-axis mode is bounded below. To be retained at most $O(\eta_d d)$ coordinates can be nonconstant, so summing the corresponding binomial counts gives $r=\exp(o(d))$.
+
+First observe each spin of an ordinary sample $\sigma^0$ with independent probability $p=dr/n$, with indicator vector $D$, independently of the disorder and samples. For $K$ further ordinary samples independent given the disorder, the estimators
+\begin{equation*}
+ \widehat R^a=p^{-1}P(D X^{0a}),\qquad 1\le a\le K,
+\end{equation*}
+use only the observations, the disorder and independent auxiliary randomness. Conditional on the samples their mean squared error for $PX^{0a}$ in $\|\cdot\|_n$ is $(1-p)r/(np)\le1/d$ by the projector trace. By \eqref{e:spectral} they estimate $R^{0a}$ with vanishing error.
+
+Fix $0<t<u$ at a continuity point of $\mu$. At site $i$ let $J_i$ comprise those labels $a\le K$ with $|\widehat R_i^a|>t$ and use
+\begin{equation*}
+ Z_i=\frac1{|J_i|}\sum_{a\in J_i}\sgn(\widehat R_i^a)\sigma_i^a
+\end{equation*}
+when $J_i$ is nonempty and zero otherwise. If $v$ is the vector of conditional means given the observations and disorder, conditional independence of the auxiliary samples gives
+\begin{equation}\label{e:risk}
+ \E\|v\|_n^2\ge \E\big[2(\sigma^0,Z)_n-\|Z\|_n^2\big].
+\end{equation}
+For fixed $K,t$ we may use $R_i^{0a}$ instead of its estimate in the right side up to $o(1)$ by the mean-square estimate and continuity at $\pm t$ in the limiting law. After expanding, each term with distinct labels has the form of a site average of $X_i^{ab}$ times a bounded function $f_i$ of the local overlaps to label zero. Its indicators and signs are determined by the threshold tests at $\pm t$. By \eqref{e:edge} and the same continuity, $\E n^{-1}\sum_{ij}S_{ij}|f_i-f_j|\to0$. Hence $(f,X^{ab})_n$ can be replaced in mean by $(f,R^{ab})_n$ using symmetry of $S$.
+
+In the limiting law at a uniform site, on a nonempty selection the first term with factor two is at least $2t$, and the squared-norm term is at most $u+1/|J|$, where $J$ is the limiting set of selected labels. Indeed all off-diagonal magnitudes are at most $u$ and the diagonal spin products are one. The limiting count tends to infinity almost surely with $K$ since the class of label zero at any threshold $t<u$ has positive frequency. To see this directly, the cascade prediction gives joining probability $(l-\alpha)/N$ for a class of size $l$ among $N$ old labels, where $\alpha=\mu([0,t))\in(0,1)$. Thus the distinguished class and its complement follow a two-color P\'olya rule with initial weights $1-\alpha,\alpha$, giving positive limiting fraction almost surely by the beta mixture formula. Consequently \eqref{e:risk} gives a lower limit $2t-u$, and then $u$ on letting $t\uparrow u$.
+
+Since $\E|T|=dr$, the probability of $|T|>d^2r$ vanishes. We may therefore choose deterministic sets of size at most $d^2r$ whose expected squared norm of the conditional mean has lower limit at least $u$. For example maximize this norm in expectation over disorder and observations among the allowed sets. For any such set, draw two independent samples from $G^\omega$ at the common observed values, then integrate those values. Relative to ordinary independent samples, the pair density at fixed disorder is
+\begin{equation*}
+ \frac{\one_{\{\sigma^1_T=\sigma^2_T\}}}
+      {G_w\{\sigma_T=\sigma^1_T\}} .
+\end{equation*}
+Its expected relative entropy is at most $|T|\log2=o(n)$ and its expected overlap is $\E\|v\|_n^2$. Thus \eqref{e:upper} gives the reverse bound. The chosen sets satisfy \eqref{e:sufficient} with the stated sizes.
+
+\section{Cancellation in the conditional field equations}
+Fix any deterministic sufficient sequence. All superscripts $a\ge1$ now denote samples conditionally independent under $G^\omega$ at common observed values and disorder. Let $\sigma^0$ denote an ordinary sample independent of the others given $w$, sampled from $G_w$ without the observation.
+
+\begin{lemma}\label{l:cancel}
+At any independent random site $I$ with probabilities bounded by $C/n$,
+\begin{equation}\label{e:cancel}
+ \E|R_I^{ab}-u|^2\to0\quad(1\le a<b),\qquad
+ \E|R_I^{10}-R_I^{20}|^2\to0.
+\end{equation}
+Also $\E\|Sv^2-u\one\|_n^2\to0$.
+\end{lemma}
+\begin{proof}
+The first estimate follows from the pair entropy calculation, sufficiency and \eqref{e:local}. The last follows immediately by conditional expectation. For the second estimate fix $I=i,w,\omega$ and consider the vector $b(\sigma)=(\sqrt{S_{ij}}\sigma_j)_j$ of norm one. Write $z$ for its conditional mean and $\Sigma$ for its conditional covariance under $G^\omega$. Direct expansion for two independent copies gives
+\begin{equation*}
+ \operatorname{Var}_{(G^\omega)^{\otimes2}}(R_i^{12})
+ =\tr(\Sigma^2)+2z^\top\Sigma z .
+\end{equation*}
+Given also $\sigma^0$, the conditional second moment of $R_i^{10}-R_i^{20}$ is $2b(\sigma^0)^\top\Sigma b(\sigma^0)\le2\sqrt{\tr(\Sigma^2)}$. Average and use the first estimate.
+\end{proof}
+
+Let $I=(i_1,\ldots,i_k)$ be a site list as in Theorem~\ref{t:main} and write $H^a=(H_{i_j}^a)_{j\le k}$. We use $F=f(H^1,\ldots,H^l)$ with $l\ge2$ and $f$ bounded smooth with bounded first derivatives, denoting the derivative at label $a$ and coordinate $j$ by $\partial_{aj}f$.
+
+\begin{lemma}\label{l:stein}
+For each coordinate $j$ as above,
+\begin{equation}\label{e:stein}
+ \E[(H_{i_j}^1-H_{i_j}^2)F]
+ =
+ c\,\E\big[(\partial_{1j}-\partial_{2j})f
+         +(\tanh H_{i_j}^1-\tanh H_{i_j}^2)F\big]+o(1).
+\end{equation}
+\end{lemma}
+\begin{proof}
+Put $i=i_j$ and $Z_\omega=\sum_{\sigma:\sigma_T=\omega}e^{\mathcal H_w(\sigma)}$. At fixed disorder the joint probability of $\omega,\sigma^1,\ldots,\sigma^l$ is
+\begin{equation*}
+ \one_{\{\sigma_T^1=\cdots=\sigma_T^l=\omega\}}
+ \frac{\exp(\sum_{a=1}^l\mathcal H_w(\sigma^a))}
+      {Z_w Z_\omega^{\,l-1}}.
+\end{equation*}
+This identity uses the Gibbs law of the observed values. In particular the indicators are independent of the Gaussian coefficients at fixed spin arguments. Gaussian integration by parts on the edges incident to $i$ gives
+\begin{align*}
+ B^{-1}\E[(H_i^1-H_i^2)F]
+ &=\E\sum_{a=1}^l(R_i^{1a}-R_i^{2a})
+                   (\partial_{aj} f+\sigma_i^a F)\\
+ &\quad-(l-1)\E (R_i^{1,l+1}-R_i^{2,l+1})\sigma_i^{l+1} F\\
+ &\quad-\E(R_i^{10}-R_i^{20})\sigma_i^0 F + O_{f,l,k}(1/m).
+\end{align*}
+The error accounts for derivatives of fields at distinct listed sites sharing an edge with $i$. For each such site there is at most one common edge, and its normalized variance is $1/m$. All signs have modulus one. The second and third lines come respectively from $Z_\omega$ and $Z_w$.
+
+By Lemma~\ref{l:cancel}, only $a=1,2$ in the first line survive, with coefficients $1-u$ and $-(1-u)$ since $R_i^{aa}=1$. In these remaining terms replace $\sigma_i^a$ by $\tanh H_i^a$ inside the expectation. Indeed $i\in T$ has probability $o(1)$. Otherwise the conditional mean given all other spins at this label is exact. To remove the dependence of $F$ on this spin through the other tested sites, set its contribution to those fields to zero temporarily. The expected change is $O_{f,k}(m^{-1/2})$ by the ordinary disorder marginal and the Gaussian first moments of the relevant bonds. This proves \eqref{e:stein}.
+\end{proof}
+
+\section{Identification of the conditional field law}
+Each sample has the ordinary marginal after averaging the observation. In particular for every fixed $a_0>0$,
+\begin{equation}\label{e:tails}
+ \sup_{d,i}\E G^\omega(e^{a_0|H_i|})<\infty .
+\end{equation}
+Indeed in the ordinary system remove site $i$ and then restore it. The exterior sample is reweighted by $\cosh H_i$ divided by its exterior average, at least one. The field at a fixed exterior configuration has centered normal law of variance $B$ before reweighting. This gives \eqref{e:tails}. It also gives uniform moment bounds of every fixed order for $A_i$ and $y_i$ by Jensen, since outside $T$,
+\begin{equation*}
+ |y_i|=\operatorname{arctanh}|G^\omega(\tanh H_i)|
+ \le G^\omega(|H_i|)
+\end{equation*}
+by convexity on nonnegative arguments.
+
+Let $\Gamma_d$ be the random probability law of the $k$ fields and spins at $I$ given $w,\omega,I$. These probability measures are tight in distribution by \eqref{e:tails}. For example Markov's inequality bounds the probability of a large integral of a fixed coercive continuous function of the fields. Along a limit write $\Gamma$ for the random law, and $\Gamma_H$ for its field marginal. The joint laws of any finite number of labels converge to independent samples given $\Gamma$, by consistency of weak convergence with fixed tensor products.
+
+Almost surely under the limiting random law, conditional on its field vector the spins are independent with means $\tanh H_{i_j}$. To see this first use any bounded Lipschitz field function and any spin pattern under $G^\omega$. The chance that some test site belongs to $T$ is $o(1)$. Otherwise condition on the exterior of the $k$ sites, ignoring the internal bonds for the tested fields and conditional spin probabilities. The error in the test integral is bounded in absolute value by a test-dependent constant times the sum of the absolute internal couplings, since their effects on the exponent and fields are uniformly so bounded. This costs $O_k(m^{-1/2})$ in expectation. The conditional spin probabilities with the internal bonds ignored factor exactly, with the indicated field means using the exterior fields. Restoring the actual fields in the factorized test costs the same bound. The resulting identities pass in mean absolute error to the limiting random law, and a countable determining family suffices.
+
+For the field marginal, \eqref{e:stein} passes to the limit by \eqref{e:tails}. Moreover the two-label formula holds conditionally on $\Gamma_H$, since one may multiply the two-label test by smooth bounded functions of further field labels and then use the fact that the empirical law of these further labels recovers $\Gamma_H$. In more detail, the conditional difference of the two sides is orthogonal to all finite products of integrals of bounded smooth field functions against $\Gamma_H$. A countable determining algebra and bounded monotone approximation give the assertion.
+
+Write $D(z)=\prod_{j\le k}\sech z_j$ and let $\nu$ be the probability obtained by weighting $\Gamma_H$ by $D$ and renormalizing. In the conditional formula take $f(z,z')=D(z)D(z')e^{it\cdot z}$ for $t\in\R^k$, with real and imaginary parts separately. The derivatives of the hyperbolic secants cancel both $\tanh$ terms. Thus the characteristic function $\varphi$ of $\nu$ solves
+\begin{equation*}
+ \partial_{t_j}\varphi(t)=(i a_j-c t_j)\varphi(t),
+ \qquad a_j=\int z_j\,\nu(\dd z).
+\end{equation*}
+
+Use rational $t$ first, then continuity. The equations with $\varphi(0)=1$ give the Gaussian law of mean $a$ and covariance $cI_k$. Undoing the weighting gives
+\begin{equation}\label{e:prod}
+ \Gamma_H=\bigotimes_{j\le k} K_c(a_j,\cdot).
+\end{equation}
+For this kernel the spin and field means are
+\begin{equation*}
+ \int\tanh z\,K_c(a,\dd z)=\tanh a,\qquad
+ \int z\,K_c(a,\dd z)=a+c\tanh a,
+\end{equation*}
+by the Gaussian exponential formula. Consequently $y_{i_j}$ tends jointly in the limiting representation to $a_j$, by the spin expectation and continuity of $\operatorname{arctanh}$ at the limiting value strictly between $-1$ and $1$. Similarly $A_{i_j}$ tends to $a_j+c\tanh a_j$, using truncation and \eqref{e:tails}. This proves the first conclusion of Theorem~\ref{t:main} by compactness and boundedness of the distance, and proves \eqref{e:tap} by taking a uniform single site and using uniform integrability. The replacement of $c$ follows from Lemma~\ref{l:cancel} and $|v_i|\le1$, and gives also the stated replacement in \eqref{e:free} once the latter is established.
+
+\section{Spatial empirical law}
+The ordinary empirical field law converges weakly in probability to $\rho_1$. We give the concentration step for this deduction from the one-site input. In the joint law of the disorder and an ordinary sample $\sigma$, gauge by $J_{ij}=w_{ij}\sigma_i\sigma_j$. Then the sample signs are independent fair signs independent of $J$. The law of $J$ has density proportional to its original centered Gaussian density times $\exp(\sum_{i<j}J_{ij})/Z_J$, and $H_i=\sigma_i\sum_j J_{ij}$. In standardized variables the negative log density has Hessian at least the identity by convexity of $\log Z_J$.
+
+For a fixed bounded Lipschitz function $f$, conditional on $J$ the variance of $n^{-1}\sum_i f(H_i)$ is $O_f(1/n)$ by independence. Its conditional mean as a function of the standardized Gaussian coordinates has Lipschitz constant at most $\sqrt{2B/n}\operatorname{Lip} f$ by Cauchy--Schwarz over neighbors. Thus its variance is $O_{f,B}(1/n)$ by the Poincar\'e inequality for strongly log-concave measures. Together with input three this proves convergence in mean square on each such test.
+
+Taking conditional expectation given the disorder and observations preserves this convergence. Applying the first conclusion of the theorem at a uniform site gives
+\begin{equation*}
+ \frac1n\sum_i K_c f(y_i)\longrightarrow\int f\dd\rho_1
+ \qquad\text{in probability}.
+\end{equation*}
+The empirical measures of the $y_i$ are tight in distribution by \eqref{e:tails}. In any limit a random measure $\lambda$ satisfies $\lambda K_c=\rho_1$ almost surely by continuity of $K_cf$ and a countable determining class. This equation has the unique probability solution $\rho_u$. Indeed $\rho_u K_c=\rho_1$, and dividing the output measure by $\cosh$ gives $e^{-c/2}$ times the Gaussian convolution of the input divided by $\cosh$. Gaussian convolution is injective by Fourier transforms. Thus the empirical law converges in probability to $\rho_u$, and convergence on continuous tests of fixed polynomial growth holds in $L^1$ by the uniform moment bounds.
+
+\section{Energy and entropy}
+Set
+\begin{equation*}
+ A=\int z\tanh z\,\rho_u(\dd z),\qquad
+ s_*=\int h(\tanh z)\,\rho_u(\dd z),\qquad
+ J=\int_0^u t\alpha(t)\dd t.
+\end{equation*}
+By \eqref{e:tap}, the empirical convergence and $\int\tanh^2 z\,\rho_u(\dd z)=u$,
+\begin{equation}\label{e:energy}
+ \frac1{2n} v^\top wv\longrightarrow\frac{A+cu}2,\qquad
+ \frac1n\sum_i h(v_i)\longrightarrow s_*
+ \qquad\text{in }L^1.
+\end{equation}
+
+The average of $H_i\sigma_i$ under $G^\omega$ converges in $L^1$ to $\int z\tanh z\,\rho_1(\dd z)$ by the conditional field law, truncation and the spatial limit. This integral is $A+c$ by $\rho_1=\rho_u K_c$ and direct integration of $z\sinh z$ against the shifted Gaussian. Thus
+\begin{equation}\label{e:trueenergy}
+ n^{-1}G^\omega(\mathcal H_w)\longrightarrow(A+c)/2
+ \qquad\text{in }L^1 .
+\end{equation}
+Also $n^{-1}\log Z_w\to\mathcal P$ in $L^1$ by \eqref{e:pressure} and Gaussian concentration, since the squared gradient bound in standardized coordinates is $B/(2n)$ after dividing by $n$. The difference $\log Z_w-\log Z_\omega$ is the negative log probability of the observation, nonnegative with mean at most $|T|\log2=o(n)$. Hence $n^{-1}\log Z_\omega$ has the same limit.
+
+We give the scalar calculation for the constants. The scalar diffusion and stationarity on $[0,u]$ yield
+\begin{align}
+ \E\log(2\cosh Y_u)&=\Phi(0,0)-c/2+BJ/2,\label{e:scalar1}\\
+ A&=B\big(u(1-u)+2J\big).\label{e:scalar2}
+\end{align}
+For the first, apply It\^o's formula to $\Phi(t,Y_t)$ whose drift is $B\alpha(t)\Phi_x(t,Y_t)^2/2$. For the second let $M_t=\Phi_x(t,Y_t)$ and $D_t=\Phi_{xx}(t,Y_t)$. The scalar derivative identities are
+\begin{equation*}
+ \dd M_t=\sqrt B\,D_t\,\dd W_t,\qquad
+ \dd D_t=\sqrt B\,\Phi_{xxx}(t,Y_t)\dd W_t
+                  -B\alpha(t)D_t^2\dd t .
+\end{equation*}
+
+These are the Parisi diffusion identities used in \cite{edge}, obtained by spatial differentiation of the equation and It\^o's formula, with the terminal values at $u$ from the explicit solution above $u$. They can also be integrated first for step coefficients, then passed to the limit by scalar stability. In detail on finite time intervals the heat-kernel mild equation for $\Phi_x$ has drift term $\tfrac B2\alpha\partial_x(\Phi_x^2)$. Its heat convolution can put this derivative on the kernel at cost $C(t-s)^{-1/2}$. With $|\Phi_x|\le1$, differentiating the two factors through order two gives successively uniform derivative bounds by absorption on short intervals. The same estimates for differences give convergence through order two for bounded coefficients converging in $L^1$, since the integral of their absolute difference against the singular kernel tends to zero uniformly by splitting off a short interval. The coupled diffusion paths then converge by the Lipschitz bound on the drift. This justifies the integrated identities also at nonsmooth time coefficients.
+
+Since $\E M_t^2=t$ on $[0,u]$, $B\E D_t^2=1$ almost everywhere there. Therefore $\E D_t=1-u+\int_t^u\alpha(s)\dd s$. Integrating the drift of $Y_t M_t$ gives
+\begin{equation*}
+ A=B\int_0^u(\alpha(t)t+\E D_t)\dd t ,
+\end{equation*}
+which proves \eqref{e:scalar2}. Since $h(\tanh z)=\log(2\cosh z)-z\tanh z$, substitution of \eqref{e:scalar1}--\eqref{e:scalar2} into the pressure formula gives
+\begin{equation}\label{e:gap}
+ s_*-\left(\mathcal P-\frac{A+c}2\right)
+ =
+ \mathcal P-s_*-\frac{A+cu}2
+ =
+ \frac B4(1-u)^2 .
+\end{equation}
+
+Equations \eqref{e:energy} and \eqref{e:gap} give \eqref{e:free}. The entropy of $G^\omega$ is $\log Z_\omega-G^\omega(\mathcal H_w)$. Its relative entropy against the product of its marginals is the sum of the marginal entropies minus this entropy. In reverse order the relative entropy equals $\log Z_\omega-\sum_i h(v_i)-v^\top wv/2$ by independence and the zero diagonal. Both limits in \eqref{e:kl} now follow from \eqref{e:energy}--\eqref{e:gap}. Finally, the product measures for distinct observations have disjoint supports and are mixed with exactly the same probabilities as their corresponding conditional Gibbs laws. The relative entropies of the mixtures in either direction therefore equal the conditional relative entropies averaged over the observation, proving the final assertion of Theorem~\ref{t:main}.
+
+\section{Product mixtures and actual overlap prediction}
+Here are consequences for the ordinary system, requiring no spatial synchronization on the scale of the entire graph. Write
+\begin{equation*}
+ Q^{ab}=\frac1n\sum_i \sigma_i^a\sigma_i^b .
+\end{equation*}
+For any deterministic sufficient sequence take two independent ordinary samples and compute $v^a$ by conditioning on each sample's own observations on $T$. Then
+\begin{equation}\label{e:predict}
+ \E\left|Q^{12}-(v^1,v^2)_n\right|^2\longrightarrow0 .
+\end{equation}
+To verify this, use $D_i=\sigma_i^1\sigma_i^2-v_i^1v_i^2$. For a uniform ordered distinct pair $(i,j)$ the expectation of $D_iD_j$ tends to zero by the first conclusion of Theorem~\ref{t:main}. Indeed for each label condition on its own observation and disorder. Its two-spin marginal has vanishing expected total variation distance from the product of signs with the indicated means. This follows on the finite sign space from the kernel conclusion, with the negligible event of hitting $T$ omitted. Under the two independent product approximations the conditional mean of $D_iD_j$ is zero. The diagonal contribution to the square is bounded by $4/n$. The proof also applies to overlaps averaged with deterministic site weights bounded by $C/n$.
+
+\begin{corollary}\label{c:mix}
+There is a mixture $\widetilde G_w$ of at most $n 2^{|T|}$ product distributions such that for every fixed $k$,
+\begin{equation*}
+ \sup_{U\subset V,\ |U|\le k}
+ \E\|\widetilde G_w|_U-G_w|_U\|_{\rm TV}\longrightarrow0 .
+\end{equation*}
+The ordinary and mixture quenched volume overlap array laws approach one another in expected bounded Lipschitz distance on each fixed number of labels. With bounded side lengths the mixture has at most $\exp(n^{o(1)})$ components.
+\end{corollary}
+\begin{proof}
+Use the mixture of Theorem~\ref{t:main} averaged over all translates of $T$, translating the conditioning rule as well. For any deterministic list of distinct sites, averaging over translates of the rule is equivalent after disorder averaging to a uniform translation of the tested list, by stationarity. Apply the conditional spin approximation and convexity of the total variation norm. The estimate is uniform by the arbitrary-list version of Theorem~\ref{t:main}.
+
+For the overlap assertion the ordinary and mixture moments of bounded products of a fixed number of overlap entries differ by $o(1)$ in expected absolute value. Indeed expand each entry into its site average and use the marginal assertion on the resulting finite lists, with independent labels at the same disorder. Polynomial approximation on the compact overlap cube and finite uniform nets for the bounded Lipschitz tests give the desired metric convergence. The component count follows by counting observed patterns and translates.
+\end{proof}
+
+The positive entropy difference in \eqref{e:kl} explains the scope of this marginal approximation. At a fixed sufficient observation set the independent-spin law misses a contribution of order $n$ to the conditional Gibbs entropy and energy. The TAP correction accounts for that difference in the free energy. The results identify the global overlaps with inner products of the random conditional magnetizations, without identifying the joint distribution of those inner products.
+
+\begin{thebibliography}{9}\small
+\bibitem{local} EA project. \texttt{EA\_zero\_RPC.tex}.
+\bibitem{lop} P.~Lopatto. \emph{Parisi measure of the Sherrington--Kirkpatrick model with external field}. \href{https://arxiv.org/abs/2610.00127}{arXiv:2610.00127}, Appendix B.
+\bibitem{weighted} EA project. \texttt{EA\_weighted\_endpoint.tex}.
+\bibitem{edge} EA project. \texttt{EA\_upper\_endpoint.tex}.
+\bibitem{joint} EA project. \texttt{EA\_joint\_field.tex}.
+\bibitem{activation} EA project. \texttt{EA\_activation\_v2.tex}.
+\bibitem{paths} EA project. \texttt{EA\_bond\_paths\_v3.tex}.
+\bibitem{global} EA project. \texttt{EA\_global\_overlap\_v2.tex}.
+\end{thebibliography}
+\end{document}

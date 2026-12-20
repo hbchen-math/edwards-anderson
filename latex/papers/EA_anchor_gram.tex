@@ -1,0 +1,205 @@
+\documentclass[11pt]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,microtype}
+\usepackage[a4paper,margin=1.05in]{geometry}
+\usepackage[colorlinks=true,allcolors=blue]{hyperref}
+\newcommand{\E}{\mathbb E}
+\newcommand{\PP}{\mathbb P}
+\newcommand{\R}{\mathbb R}
+\newcommand{\dd}{\,\mathrm d}
+\newcommand{\one}{\mathbf 1}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\Lip}{\operatorname{Lip}}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\numberwithin{equation}{section}
+\setlength{\emergencystretch}{1.5em}
+\title{Two rounds of geometric duplication for spatial overlaps\\
+\large A linear tolerance and one specified family of labels}
+\author{EA project research draft}
+\date{19 December 2026}
+\begin{document}
+\maketitle
+
+\begin{abstract}
+We give a finite-error comparison of two overlaps using the geometric averaging identity of the EA project. A first duplication of the common label uses a weighted sum of the overlaps. The resulting means have small squared norm in at least one of the two Gram representations. We keep that representation and discard the other witness. A second duplication then contradicts nonnegativity of the squared distance between the two means. To exclude disagreement of size $s$ with probability $e^{-H}$, the terminal accuracy is a constant times $s$ and the required logarithm of the inverse error is $O(H/s)$. Only one family of duplicated labels needs to be specified in advance.
+\end{abstract}
+
+\section{The two overlap pairs}
+
+Work with conditionally independent labels sampled from a random probability measure. Each pair $i,j$ of distinct labels has two pairs of symmetric statistics in $[-1,1]^2$,
+\[
+ P_{ij}=(P^X_{ij},P^Y_{ij}),\qquad W_{ij}=(W^X_{ij},W^Y_{ij}).
+\]
+They are functions of the two sampled objects and their environment. The projected statistics $P$ are used in the old tests. The terminal statistics $W$ are used in the new tests. Both $W^X$ and $W^Y$ form positive semidefinite arrays with diagonal one. We impose no such condition on $P$. Set its diagonal to $(1,1)$ by convention.
+
+Fix $a_0\in[-1,1)$, $0<\eps\le1$ and $0<\alpha<1/2$. We assume
+\begin{equation}\label{e:low}
+ \PP\{W^i_{12}\le a_0+\eps/4\}\ge\alpha\qquad(i=X,Y).
+\end{equation}
+Use the parameters
+\begin{equation}\label{e:parameters}
+ \lambda=\eps/16,\qquad 0<s\le1,\qquad
+ \tau=\lambda s/200,\qquad N=\lceil1/\tau\rceil .
+\end{equation}
+Let $H\to\infty$ with $\log N=o(H)$. The following hypotheses use a constant $C_*$ depending only on $\alpha$. Put $e_0=e^{-C_*NH}$ and assume
+\begin{equation}\label{e:term}
+ \PP(\|W_{12}-P_{12}\|_\infty>\tau)\le e_0 .
+\end{equation}
+For $2\le r\le N+1$ distinguished labels including label one, let $F_0\in[0,1]$ be a function of their projected statistics. Take $h:[-1,1]^2\to[0,1]$. Both $F_0,h$ may have Lipschitz constants up to $100/\tau$ in maximum norm. Write
+\[
+ F_j=F_0\prod_{i=r+1}^{r+j}(1-h(P_{1i})),\qquad f_i=f(W_{1i}),
+\]
+where $f$ is a measurable function with values in $[0,1]$. Assume the prediction estimate
+\begin{equation}\label{e:gg}
+ \left|\E F_j\left((r+j)f_{r+j+1}-\sum_{i=2}^{r+j}f_i\right)
+       -\E F_j\,\E f_2\right|\le e_0
+ \qquad (r+j\le e^{C_*NH}).
+\end{equation}
+Only the tests in the proof are needed.
+
+\begin{theorem}\label{t:main}
+For $C_*$ sufficiently large depending only on $\alpha$, under \eqref{e:low}--\eqref{e:gg} the following holds for all sufficiently large indices. If
+\begin{equation}\label{e:targets}
+ -1\le y<x\le1,\qquad x\ge a_0+\eps,\qquad x-y\ge s,
+\end{equation}
+the two closed boxes of radius $\tau$ in maximum norm centered at $(x,y)$ and $(y,x)$ cannot both have $P_{12}$-probability at least $e^{-H}$.
+\end{theorem}
+
+For use with exponent budgets, different constants can be used for the two occurrences of $C_*$ in \eqref{e:gg}. In the proof the needed logarithm of the label count is bounded by a fixed multiple of $NH$. The required negative logarithm of the error is then a larger fixed multiple of $NH$.
+
+\section{Geometric averaging}
+
+We give the needed estimate, including its dependence on the number of witnesses. It is a variant of the geometric count in \cite{geo}. The $r-1$ distinguished labels besides label one are called witnesses. Let $T\ge1$ and $L=\lceil T^2\rceil$. Assume \eqref{e:gg} for $0\le j\le L$ and that
+\begin{equation}\label{e:conditions}
+ \E f_2\le1-\alpha,\qquad
+ \E[h(P_{12})(1-f_2)]\le e_0,\qquad
+ \E[F_0 f_i]\le e_0\quad (2\le i\le r).
+\end{equation}
+The last two bounds hold for separated cutoffs by \eqref{e:term}. The next lemma allows arbitrary $r\ge2$ provided the prediction estimate is available for this $r$. In particular $r$ may exceed $N+1$.
+
+\begin{lemma}\label{l:geom}
+Suppose $\E F_0\ge e^{-BJ}$ for fixed $B>0$, where $J\to\infty$, $\log(r+N)=o(J)$. Take $M=(B+5)/\alpha$, $T=e^{MJ}$, and assume $e_0\le e^{-10(M+B+1)J}$. Then for a deterministic $j\le L$ the following event has probability at least $e^{-3MJ}$. Among $j+1$ candidates with the same witnesses, at least $N$ of them have $F_0>0$ when taken as the distinguished label, with $h(P_{uv})<1$ on each pair of the selected candidates. For $N$ specified candidates these properties have probability at least $e^{-6MNJ}$.
+\end{lemma}
+\begin{proof}
+Given the environment and label one, write $p,p_f,p_{hf}$ for the expectations of $h(P_{12}), f_2, h(P_{12})f_2$ against a fresh label. For $0\le t\le T$ put $R=(1+tp)^{-1}$ and $\phi(t)=\E F_0R$. Average \eqref{e:gg} against $t^j/(1+t)^{j+1}$. Extending the resulting sums beyond $L$ costs at most
+\[
+ C(r+L+T+1)e^{-L/(1+T)}
+\]
+by the geometric tail and its conditional mean. Conditional independence gives the following contribution of the new term minus the repeated labels, with $F_0$ factored out:
+\begin{align*}
+ rR p_f+tR^2\big((1-p)p_f-(p_f-p_{hf})\big)
+   =(r-1+R)R p_f+tR^2 p_{hf}\ge tR^2p_{hf}.
+\end{align*}
+In this computation one uses $\sum_j t^j(1-p)^j/(1+t)^{j+1}=R$ and its derivative in $p$. By \eqref{e:conditions} we can replace $p_{hf}$ by $p$ in the lower bound after averaging with loss at most $te_0$. The witnesses together cost at most $(r-1)e_0$. Therefore
+\[
+ -t\phi'(t)\le(1-\alpha)\phi(t)+e_1,\qquad
+ e_1=C\big((r+T+1)e_0+(r+L+T+1)e^{-L/(1+T)}\big).
+\]
+Integrating from one to $T$, using $\phi(1)\ge\E F_0/2$, gives
+\[
+ \phi(T)\ge \tfrac12 T^{-(1-\alpha)}\E F_0-e_1/(1-\alpha).
+\]
+For an independent geometric variable $G$ with mean $T$ on the nonnegative integers,
+\[
+ \E[(G+1)F_G]=(1+T)(\phi(T)+T\phi'(T))
+ \ge(1+T)(\alpha\phi(T)-e_1).
+\]
+This grows at least as a positive constant times $T^\alpha e^{-BJ}=e^{5J}$. The tail $G>L$ is negligible. Hence for some $j\le L$, $(j+1)\E F_j>2N$. Each candidate counted with $F_j>0$ has the required witness event and satisfies $h<1$ against every other candidate. By exchangeability the expected number of such candidates exceeds $2N$. Their number is bounded by $j+1$, so at least $N$ occur with probability at least $1/(j+1)\ge e^{-3MJ}$. A union bound over subsets and exchangeability give at least $(j+1)^{-N-1}\ge e^{-6MNJ}$ for specified candidates.
+\end{proof}
+
+\section{Duplicating the common label}
+
+\begin{proof}[Proof of Theorem~\ref{t:main}]
+Suppose both box probabilities are at least $e^{-H}$. Use a cutoff in the distance to $(x,y)$ equal to one up to $\tau$ and zero from $2\tau$ on, with linear interpolation. Take this as $F_0$ on $P_{12}$ in \eqref{e:gg} for $r=2,j=0$. Let $f$ be the indicator of the box of radius $2\tau$ around $(y,x)$. By \eqref{e:term}, $\E f_2\ge e^{-H}-e_0$, and the old-label term in \eqref{e:gg} is nonnegative. It follows that the joint event
+\[
+ \|P_{12}-(x,y)\|_\infty\le 2\tau,\qquad
+ \|P_{13}-(y,x)\|_\infty\le3\tau
+\]
+has probability at least $e^{-2H}/4$ for large indices, using \eqref{e:term} again.
+
+For the first duplication let $F_0$ on the three labels equal one when these two distances are at most $3\tau$, decrease linearly in their maximum and vanish from $4\tau$ on. Let
+\[
+ Z(u,v)=(1-\lambda)u+\lambda v,\qquad c=Z(x,y)=x-\lambda(x-y).
+\]
+As $Z(y,x)\le c$, both witness values of $Z(P)$ are at most $c+4\tau$ on $F_0>0$. Use
+\[
+ h(P)=\left[\frac{Z(P)-c-7\tau}{\tau}\right]_{[0,1]},
+ \qquad f(W)=\one_{\{Z(W)>c+6\tau\}},
+\]
+where brackets denote clipping. If $W^X\le a_0+\eps/4$, then $Z(W)\le a_0+\eps/4+2\lambda<c$ since $c\ge a_0+\eps-2\lambda$. This proves the first condition in \eqref{e:conditions}, while \eqref{e:term} gives the other two. Apply Lemma~\ref{l:geom} with $J=H$, $B=3$, $M_1=8/\alpha$. We obtain an event with probability at least $e^{-6M_1 NH}$ for $N$ specified common labels, denoted by a set $I$, and two witnesses $u,v$. On this event
+\begin{align}
+ &\|P_{iu}-(x,y)\|_\infty<4\tau,\qquad
+ \|P_{iv}-(y,x)\|_\infty<4\tau \quad(i\in I),\label{e:two}\\
+ &Z(P_{ii'})<c+8\tau \quad(i,i'\in I,\ i\ne i').\label{e:cap}
+\end{align}
+
+Define the two projected means
+\[
+ M_b(I)=\frac1{N^2}\sum_{i,i'\in I}P^b_{ii'}\qquad(b=X,Y).
+\]
+The diagonal contributes at most $2/N$ over the cap in \eqref{e:cap}, so
+\[
+ (1-\lambda)M_X(I)+\lambda M_Y(I)
+ \le c+10\tau\le x-190\tau.
+\]
+At least one mean is at most $x-190\tau$. On an event of probability at least $e^{-6M_1 NH}/2$ the same choice $b$ works. Retain the witness $w=u$ if $b=X$ or $w=v$ if $b=Y$, and discard the other witness. Then
+\begin{equation}\label{e:retained}
+ M_b(I)\le x-190\tau,\qquad
+ |P^b_{iw}-x|<4\tau\quad(i\in I).
+\end{equation}
+These requirements on $N+1$ specified labels retain the probability lower bound. No conditioning is imposed on the discarded label.
+
+\medskip\noindent\emph{The second duplication and the Gram estimate.}
+
+Now distinguish $w$ as label one and take $I$ as the witnesses, using exchangeability. On these labels let $F_0$ equal one under \eqref{e:retained}, and vanish if $M_b(I)\ge x-189\tau$ or if some $|P^b_{iw}-x|\ge5\tau$. For example, take the minimum of the corresponding linearly decreasing cutoffs. The Lipschitz constant is at most $1/\tau$ independently of $N$. Use
+\[
+ h(P)=\left[\frac{P^b-x-8\tau}{\tau}\right]_{[0,1]},
+ \qquad f(W)=\one_{\{W^b>x+7\tau\}} .
+\]
+By \eqref{e:low} and \eqref{e:term} all conditions in \eqref{e:conditions} hold. Apply Lemma~\ref{l:geom} with $J=NH$, $B=6M_1+1$ and $M_2=(B+5)/\alpha$. Take $C_*$ larger than $20(M_2+B+M_1+5)$, which suffices for both rounds. Among at most $1+\lceil e^{2M_2 NH}\rceil$ candidates, a set $I'$ of size $N$ exists with probability at least $e^{-3M_2 NH}$, satisfying
+\begin{align*}
+ &M_b(I)<x-189\tau,\qquad P^b_{ij}>x-5\tau\qquad(i\in I,\ j\in I'),\\
+ &P^b_{jj'}<x+9\tau\qquad(j,j'\in I',\ j\ne j').
+\end{align*}
+This time we use the existence assertion in Lemma~\ref{l:geom}. We can require every pair among the witnesses and the candidate pool to satisfy \eqref{e:term} within tolerance, since the union bound costs at most $(N+1+\lceil e^{2M_2 NH}\rceil)^2e_0<e^{-3M_2 NH}$.
+
+Take Gram vectors for $W^b$ and write $z,z'$ for their means on $I,I'$. We have
+\[
+ \|z\|^2\le x-188\tau,\qquad
+ \|z'\|^2\le x+12\tau,\qquad
+ z\cdot z'\ge x-6\tau .
+\]
+Here the diagonal correction for the second mean is at most $2/N$. The resulting upper bound on $\|z-z'\|^2$ is negative, proving the theorem.
+\end{proof}
+
+\section{Transfer to an ordinary spatial field}
+
+We record one convenient use of the abstract estimate. In the deleted model of the EA application the statistics $W^X,W^Y$ are averages of the spin product over two lists of terminals, with nonnegative weights summing to one on each list. Thus they are Gram arrays, including when a list has repeated terminals. In this section $\E_D$ denotes the expectation used in Sections 1--3, and $\E_0$ denotes the ordinary expectation.
+
+\begin{corollary}\label{c:ordinary}
+Assume the hypotheses of Theorem~\ref{t:main}. Suppose the ordinary law of $P_{12}$ is invariant under exchange of the two coordinates, and for projected tests $F(P_{12})$ bounded by one with $\Lip(F)\le100/\tau$,
+\[
+ |\E_D F(P_{12})-\E_0 F(P_{12})|\le e_0 .
+\]
+Then for all sufficiently large indices, with $g(t)=(t-a_0-\eps)_+$,
+\[
+ \PP_0\left\{|g(P^X_{12})-g(P^Y_{12})|>s\right\}<e^{-H/2}.
+\]
+If symmetry is known instead for the ordinary $W$ pair, and the ordinary error probability in \eqref{e:term} is at most $e_0$ at tolerance $\tau/4$, the same conclusion holds for $g(W)$.
+\end{corollary}
+\begin{proof}
+If the first assertion failed, with probability at least $e^{-H/2}/2$ the first coordinate exceeds $a_0+\eps$ and exceeds the other coordinate by more than $s$. Cover the square by $O(\tau^{-2})$ boxes of side $\tau/4$. For some such box the portion of this event in the box has probability at least $c\tau^2 e^{-H/2}$. Choose its center for the next test to be a point $(x,y)$ of the event in that box. By symmetry the box of radius $\tau/4$ about $(y,x)$ has the same lower bound. Take a projected cutoff equal to one through radius $\tau/2$, vanishing from $\tau$ onwards, with linear interpolation. Transferring both cutoffs gives the two forbidden box probabilities since $\log(1/\tau)=o(H)$.
+
+For the assertion with ordinary symmetry of $W$, it suffices that the ordinary error probability be at most $e_0$ at tolerance $\tau/4$, keeping the deleted tolerance at $\tau$. Indeed repeat the box argument on $W$ instead. On the good event the ordinary projected pair lies within $\tau/2$ of the respective center, so both cutoffs transfer as before.
+\end{proof}
+
+\paragraph{Scale of the input.}
+If the pair error in \eqref{e:term} is bounded by $C e^{-c m\tau^2}$ for a list of length $m$, the comparison requires $H$ at most a sufficiently small constant times $m s^3$, for fixed $\eps,\alpha,c$. This follows from $N=O_\eps(1/s)$. The bridge estimate \eqref{e:gg} and the low mass in \eqref{e:low} are separate inputs. In particular, this comparison by itself gives no bound on the admissible list length in the spatial model.
+
+\begin{thebibliography}{9}
+\bibitem{geo} EA project. A geometric number of replicas and the global overlap law. \texttt{EA\_geometric.tex}.
+\end{thebibliography}
+\end{document}

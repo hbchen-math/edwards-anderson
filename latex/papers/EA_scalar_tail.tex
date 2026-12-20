@@ -1,0 +1,118 @@
+\documentclass[11pt]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,booktabs,microtype}
+\usepackage[a4paper,margin=1.08in]{geometry}
+\usepackage[colorlinks=true,allcolors=blue]{hyperref}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{proposition}[theorem]{Proposition}
+\newcommand{\E}{\mathbb E}
+\newcommand{\PP}{\mathbb P}
+\newcommand{\R}{\mathbb R}
+\newcommand{\Var}{\operatorname{Var}}
+\newcommand{\tr}{\operatorname{tr}}
+\newcommand{\op}{\mathrm{op}}
+\newcommand{\HS}{\mathrm{HS}}
+\newcommand{\one}{\mathbf 1}
+\newcommand{\av}[1]{\langle #1\rangle}
+\newcommand{\dd}{\,\mathrm d}
+\numberwithin{equation}{section}
+\setlength{\emergencystretch}{1em}
+\newcommand{\Cov}{\operatorname{Cov}}
+\newcommand{\sech}{\operatorname{sech}}
+\newcommand{\supp}{\operatorname{supp}}
+\title{A strict inequality above the last SK support point\\
+\large A heat kernel proof for any mean and variance of the field}
+\author{EA project research draft}
+\date{December 2026}
+\begin{document}
+\maketitle
+
+For $B=\beta^2>0$, use the SK covariance $Bq^2/2$ and external field $H=h+\sqrt v\,g$, $g$ standard Gaussian, $h\in\R$, $v\ge0$. Let $\mu$ be the Parisi minimizer, $q_*=\max\supp\mu$ and $\alpha(t)=\mu([0,t])$. Write $\Phi$ for the solution of
+\[
+ \Phi_t=-\tfrac B2(\Phi_{xx}+\alpha\Phi_x^2),\qquad
+ \Phi(1,x)=\log(2\cosh x).
+\]
+Let $W$ be standard Brownian motion independent of $H$, and put
+\[
+ dY_t=\sqrt B\,dW_t+B\alpha(t)\Phi_x(t,Y_t)\dd t,\qquad Y_0=H,
+ \qquad d(t)=\E \Phi_x(t,Y_t)^2 .
+\]
+
+\begin{theorem}\label{th:edge}
+One has $q_*<1$, $d(q_*)=q_*$, and
+\[
+ d'(t)<1,\qquad d(t)<t,\qquad q_*<t\le1 .
+\]
+The derivative at one is from the left. More precisely, if $|h|\le v+Bq_*$ then $d'$ is strictly decreasing on $[q_*,1]$. If $|h|\ge v+Bq_*$ then $B(1-q_*)\le1$.
+\end{theorem}
+
+For moderate means we compare two laws of the absolute value of a Brownian path, using the monotone likelihood ratio of the heat kernel on the half-line. An elementary variance bound handles larger means.
+
+\section{Scalar facts}
+The martingale $\Phi_x(t,Y_t)$ gives $d'(t)=B\E\Phi_{xx}(t,Y_t)^2$. The first variation of the scalar Parisi functional along $\nu-\mu$ is
+\[
+ \frac B2\int_0^1(\nu([0,t])-\alpha(t))(d(t)-t)\dd t .
+\]
+Indeed, differentiation of the equation in the distribution function direction gives the linear transport and diffusion terms of $Y$ and the source $B(\nu([0,t])-\alpha(t))\Phi_x^2/2$, integrated backwards. The deterministic correction is $-B\int t\alpha(t)\dd t/2$. Equivalently, subtract the two equations and use the diffusion with the averaged spatial derivatives in the drift before taking the difference quotient. The usual scalar bounds $|\Phi_x|,\Phi_{xx}\le1$ and convexity follow by the tilted heat recursion, and the solutions and first spatial derivatives converge uniformly under $L^1$ approximation of $\alpha$. For the values use the bounded source in the subtracted equation and for the spatial derivatives use difference quotients. The martingale and derivative formulas follow by It\^o's formula, first at finite depth and then by approximation. To see continuity of the second derivatives under this approximation, the third spatial derivative is bounded uniformly. On step paths, differentiating the PDE three times gives the backward diffusion with drift $B\alpha\Phi_x$ and potential $3B\alpha\Phi_{xx}$ applied to the bounded third terminal derivative. Thus the bound passes through every step with total factor at most $e^{3B}$.
+
+It follows that $s\mapsto\int_s^1(d(t)-t)\dd t$ is minimized on the support. Its derivative at one is strictly positive. At $q_*<1$ the derivative vanishes, since even at zero the one-sided minimum requires $-d(0)\ge0$. The second derivative test gives $d'(q_*)\le1$. For $t\ge q_*$ one has $\Phi_x(t,x)=\tanh x$, so
+\begin{equation}\label{e:d}
+ d(t)=\E\tanh^2 Y_t,\qquad d'(t)=B\E\sech^4 Y_t>0.
+\end{equation}
+
+\section{The folded heat kernel}
+Let $\rho_t$ denote the law of $Y_t$, set $w=v+Bq_*$, and write $P_u$ for convolution by the centered Gaussian of variance $u$ acting on functions or measures. Define $\xi(\dd x)=\sech(x)\rho_{q_*}(\dd x)$.
+
+\begin{lemma}\label{l:filter}
+For any $u>0$ let $g_u$ be the density of the symmetrization of $P_u\xi$, and let $k_u$ be the density of the equally weighted mixture of $\mathcal N(\pm h,w+u)$. Then $g_u/k_u$ is nonincreasing on $[0,\infty)$.
+\end{lemma}
+\begin{proof}
+First take a finitely supported measure on $[0,q_*]$ in the scalar PDE and diffusion, keeping the same horizon $q_*$ throughout. Write its atoms and masses as $t_j,p_j$, with the corresponding solution again denoted by $\Phi$. Set $Z_t=H+\sqrt B W_t$. Up to normalization the endpoint law multiplied by $\sech$ is the law of $Z_{q_*}$ weighted by
+\[
+ \prod_j\exp\{-p_j(\Phi(t_j,Z_{t_j})-\Phi(t_j,0))\}.
+\]
+Indeed, each constant-depth transition multiplies the Gaussian transition density by the exponential of that depth times the change in $\Phi$. Telescoping through the last step gives the endpoint factor $e^{\Phi(q_*,Z_{q_*})}$, proportional to $\cosh Z_{q_*}$, and the negative logarithmic factors at all atoms, including any at zero or $q_*$. The initial law of $H$ itself is unchanged before this multiplication.
+
+Each displayed factor is even and nonincreasing in the absolute value of the position by convexity and symmetry. Consider the absolute values of $Z$ with and without these weights. During a variance increment $a>0$ their transition kernel on $[0,\infty)$ has density
+\[
+ K_a(x,y)=\frac{2}{\sqrt{2\pi a}}e^{-(x^2+y^2)/(2a)}\cosh(xy/a).
+\]
+For $0\le y<z$, $K_a(x,z)/K_a(x,y)$ increases with $x\ge0$ since its log derivative is $(z\tanh(xz/a)-y\tanh(xy/a))/a$. Thus, if one measure has nonincreasing density $r$ with respect to a second measure $\eta$, then the same holds after applying the kernel. In fact their new density ratio at $y$ is the average of $r(x)$ under the probability proportional to $K_a(x,y)\eta(\dd x)$. Replacing $y$ by $z$ tilts this probability by an increasing function, so its average of $r$ cannot increase.
+
+Initially the ratio is one, even for a deterministic field. Multiplying by any of the displayed factors preserves monotonicity. Alternate the heat steps and weights, and include the final variance increment $u$. The comparison law is the absolute value of $\mathcal N(h,w+u)$, giving the assertion for the finite approximation. Finally approximate $\mu$ weakly by finitely supported laws on $[0,q_*]$. The corresponding distributions at $q_*$ converge by coupling the diffusions using the same noise and the scalar bounds of Section~1. Convolution with the final positive variance gives pointwise convergence of the densities. The asserted monotonicity follows.
+\end{proof}
+
+\section{Two ranges of the mean}
+\begin{proof}[Proof of Theorem~\ref{th:edge}]
+Assume first $|h|\le w$. Put $f=\sech^3$. The transition at depth one is Gaussian times the quotient of hyperbolic cosines and a normalizing factor. Thus with $u=B(t-q_*)$,
+\begin{equation}\label{e:heat}
+ d'(t)=B e^{-u/2}\int f(x)(P_u\xi)(\dd x).
+\end{equation}
+For $u>0$ replace $P_u\xi$ by its symmetrization in this formula. On $x>0$, with $s=w+u$ we have
+\[
+ \frac{g_u'(x)}{g_u(x)}
+ \le\frac{k_u'(x)}{k_u(x)}
+ =-x/s+(h/s)\tanh(hx/s)<\tanh x
+\]
+by Lemma~\ref{l:filter} and $|h|\le s$. Consequently $(g_u/\cosh)'(x)<0$ on this half-line. Since $\cosh(x)(f''-f)(x)=(\cosh^2(x)(f/\cosh)'(x))'$, integration by parts gives
+\[
+ \int (f''-f)g_u\,\dd x
+ =-\int \cosh^2(x)(f/\cosh)'(x)(g_u/\cosh)'(x)\dd x<0 .
+\]
+The integrals are justified by exponential decay of $f,f^\prime$ and boundedness of $g_u,g_u^\prime$ at each $u>0$, and both derivatives have the same strict sign away from zero. The derivative of \eqref{e:heat} with respect to $u$ therefore is strictly negative. Continuity and $d'(q_*)\le1$ prove both strict claims.
+
+Now suppose $|h|\ge w$. The drift of $Y_t$ points away from zero by evenness and convexity of $\Phi$. The heat semigroup preserves the property of being even and increasing on $[0,\infty)$, as seen from the distribution of the absolute value of a translated normal. Apply It\^o's formula to $P_{B(q_*-t)}(\tanh^2)(Y_t)$ and use the sign of its drift to obtain
+\[
+ q_*\ge \E\tanh^2(h+\sqrt w\,g)\ge
+ \E\tanh^2(w+\sqrt w\,g)\ge\frac{w}{1+w}.
+\]
+For the last inequality let $A$ be a fair sign and observe $T=\sqrt w A+g$. The posterior mean is $\tanh(\sqrt w T)$, whose squared norm in $L^2$ is at least the squared norm of the linear projection onto $T$, namely $w/(1+w)$. By symmetry its second moment is the one displayed. If $q_*>0$, $w\ge Bq_*$ now yields $B(1-q_*)\le1$. If $q_*=0$, the inequalities force $v=h=0$ and $d'(0)=B\le1$. Finally \eqref{e:d} gives
+\[
+ d'(t)\le B(1-d(t))<B(1-q_*)\le1\qquad(t>q_*).
+\]
+Integration finishes the proof.
+\end{proof}
+
+\end{document}

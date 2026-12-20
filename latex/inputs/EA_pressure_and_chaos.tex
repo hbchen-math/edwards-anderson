@@ -1,0 +1,609 @@
+\documentclass[11pt]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,microtype}
+\usepackage[margin=1.035in]{geometry}
+\usepackage[hidelinks]{hyperref}
+\newcommand{\E}{\mathbb E}
+\newcommand{\Pp}{\mathbb P}
+\newcommand{\R}{\mathbb R}
+\newcommand{\one}{\mathbf 1}
+\newcommand{\Var}{\operatorname{Var}}
+\newcommand{\KL}{\operatorname{KL}}
+\newcommand{\Cov}{\operatorname{Cov}}
+\newcommand{\tr}{\operatorname{tr}}
+\newcommand{\sech}{\operatorname{sech}}
+\newcommand{\av}[1]{\langle #1\rangle}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\title{High-dimensional limits and disorder perturbations\\in the Gaussian Edwards--Anderson model}
+\author{Research notes}
+\date{12 December 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+We identify the endpoint of the high-dimensional annealed pressure regime. In the normalization with bond variance $1/(2d)$ it is $\beta=1$. For fixed $0<\beta\le1$, the difference between the tree pressure and the quenched pressure is of order $d^{-2}$. Above it we obtain a positive gap from the annealed pressure by testing for a hidden spin configuration. For every fixed $b>1$ and every sufficiently large fixed $d$, this forces an exponential lower bound in $d$ for the susceptibility throughout an interval in $(1,b)$ of uniformly positive length. We also derive a Gaussian site-overlap limit at high temperature, a one-sided comparison with the SK ground-state energy, and bounds for the bond overlap and for the number of low-energy configurations. A final result concerns changes of constrained interfaces in two dimensions. The critical exponents at fixed dimension and the half-site threshold in the square remain open.
+\end{abstract}
+
+\section{Pressure and dimension}
+Let $G$ be the free box $[L]^d$, $L\ge2$, with $n=L^d$ vertices, $D=2d$ and $m=nD(1-1/L)/2$ nearest-neighbor edges. Let $(J_e)$ be independent standard normal variables. For $\sigma\in\{-1,1\}^n$ put $\sigma_e=\sigma_i\sigma_j$ on $e=ij$. We use
+\begin{equation*}
+ H_J(\sigma)=D^{-1/2}\sum_e J_e\sigma_e,\qquad Z=\sum_\sigma e^{\beta H_J(\sigma)},\qquad P_{d,L}=\frac1n\E\log Z.
+\end{equation*}
+Write $A_{d,L}=n^{-1}\log\E Z=\log2+(1-1/L)\beta^2/4$ and $T_{d,L}=\log2+(m/n)\E\log\cosh(\beta g/\sqrt D)$ for $g$ standard normal. The latter is the pressure obtained by retaining only the individual bond factors, which is exact on forests.
+
+\begin{theorem}\label{pressure}
+For fixed $0<\beta<1$, uniformly in $L\ge2$ as $d\to\infty$,
+\begin{equation}
+ c_\beta D^{-2}\le T_{d,L}-P_{d,L}\le C_\beta D^{-2},\qquad
+ P_{d,L}=A_{d,L}-(1-1/L)\frac{\beta^4}{8D}+O_\beta(D^{-2}).
+ \label{eq:tree}
+\end{equation}
+The appendix establishes the same estimates at $\beta=1$ and identifies the leading cycle correction for $\beta<1$. For each fixed $\beta>1$ there are $c_\beta>0$, $d_\beta$ and $L_\beta$ such that
+\begin{equation}
+ A_{d,L}-P_{d,L}\ge c_\beta\qquad(d\ge d_\beta,\ L\ge L_\beta).
+ \label{eq:gap}
+\end{equation}
+\end{theorem}
+
+Thus, in any joint limit $d,L\to\infty$, the gap tends to zero precisely up to $\beta=1$. At each fixed dimension the pressure already differs from the annealed value at every positive temperature parameter by the strict single-bond Jensen inequality. Theorem~\ref{pressure} concerns the endpoint of a limiting equality. It leaves open the existence and nature of a thermodynamic singularity for a fixed $d$.
+
+\subsection{A sign inequality and cycles}
+For magnitudes $a_e=|J_e|/\sqrt D$, put $t_e=\tanh(\beta a_e)$ and let $\epsilon_e$ be the independent signs. The normalized partition function is
+\begin{equation*}
+ R_t(\epsilon)=2^{-n}\sum_\sigma\prod_e(1+t_e\epsilon_e\sigma_e)
+ =\sum_{F:\ \partial F=\varnothing}\prod_{e\in F} t_e\epsilon_e ,
+ \qquad n(T_{d,L}-P_{d,L})=-\E\log R_t .
+\end{equation*}
+Here $\partial F$ consists of the odd-degree vertices. In particular $\E_\epsilon R_t=1$.
+
+We give the noise inequality used below. Let $T_\tau$ independently transmit signs with correlation $0<\tau<1$, and set $a=1-\tau^2$. For positive functions $f$ on the uniform sign cube,
+\begin{equation}
+ \E\log T_\tau f\ \ge\ a^{-1}\log\E f^a .
+ \label{eq:borell}
+\end{equation}
+For one bit rescale the values to $e^{u},e^{-u}$. The inequality reduces to $\cosh(au)^{2/a}\le 1+a\sinh^2u$. For $u\ge0$, comparison of logarithmic derivatives follows from $\tanh((1-a)u)\ge(1-a)\tanh u$ by the subtraction formula. For the product use induction, treating one coordinate first. The interchange of the outer geometric mean and the inner power mean follows from convexity of $(v_i)\mapsto\log\sum_i e^{a v_i}$. This proves \eqref{eq:borell}. For $\E f=1$, log convexity of moments at $a,1,2$ implies $-\E\log T_\tau f\le (1-a)a^{-1}\log\E f^2$.
+
+Cap $t_e$ at $1/2$, denoting the result by $u_e$. The resulting change of $\E\log R_t$ is bounded by $2m\E(\beta |g|/\sqrt D-\operatorname{arctanh}(1/2))_+=O_\beta(ne^{-c_\beta D})$, by differentiating in the absolute bond strength. Choose $\tau\in(1/2,1)$, so $R_u=T_\tau R_{u/\tau}$. Applying \eqref{eq:borell}, Jensen's inequality and orthogonality of the sign characters gives
+\begin{equation*}
+ -\E\log R_u\le \frac{\tau^2}{1-\tau^2}\log\sum_{\partial F=\varnothing} w^{|F|},\qquad
+ w=\E u_e^2/\tau^2.
+\end{equation*}
+Each even subgraph decomposes into edge-disjoint simple cycles. Bounding the sum by the product of $1+w^{|\gamma|}$ over all simple cycles $\gamma$ bounds its logarithm by $\sum_\gamma w^{|\gamma|}$. Write $P$ for adjacency divided by $D$. The number of length-$j$ cycles is at most $D^j\tr(P^j)/(2j)$. There are only even lengths $j\ge4$. The normalized traces for $j=4,6$ are bounded by $C_jD^{-j/2}$, since in a closed walk each used axis occurs at least twice. For even $j\ge6$ use $\tr P^j\le\tr P^6$.
+
+For $\beta<1$ choose fixed $\tau>\max(\beta,1/2)$, giving $Dw\le\beta^2/\tau^2<1$. At $\beta=1$ take $\tau^2=1-1/D$. Taylor expansion with bounded derivatives gives $D\E\tanh^2(g/\sqrt D)=1-2/D+O(D^{-2})$, so $Dw\le1-c/D$. In both cases the cycle sum is $O_\beta(n/D^2)$, using a geometric sum from length six. The prefactor in the last display costs $O(D)$ at the endpoint. Finally $\E\log\cosh(\beta g/\sqrt D)=\beta^2/(2D)-\beta^4/(4D^2)+O_\beta(D^{-3})$, proving the stated upper estimates for the gaps.
+
+\subsection{Why the cycle correction has this order}
+Write $M_e$ for the thermal mean of $\sigma_e$ with bond $e$ removed. Partial differentiation in each bond magnitude and averaging its sign gives
+\begin{equation}
+ \frac{d}{d\beta}(T_{d,L}-P_{d,L})=
+ \frac1n\sum_e \E\frac{a_e t_e(1-t_e^2)M_e^2}{1-t_e^2 M_e^2}.
+ \label{eq:loopder}
+\end{equation}
+Indeed the additional factor is $1+\epsilon_e t_eM_e$ when the remaining bonds are fixed. This also proves monotonicity. For $\beta$ in any compact subinterval of $(0,1/2]$ the factor outside $M_e^2$ after expectation in $a_e$ is bounded below by $c/D$, by restricting $|g|$ to $[1,2]$.
+
+We use the following elementary estimate on any subgraph, with the same normalization. If $\beta\le1/2$, the expected square of the Gibbs mean of any nonempty spin product with distinct sites is at most $C/D$. Indeed delete a marked vertex $x$, let $\mu$ be the deleted Gibbs law and $h=\beta\sum_{i\sim x}J_{xi}\sigma_i/\sqrt D$. For the product on the remaining marks $S$ the desired mean is $\mu(\sigma_S\sinh h)/\mu(\cosh h)$. Drop the denominator in the square and integrate the star Gaussians. With $c=\beta^2/D$ and $v=c\deg(x)$ the resulting expression is
+\begin{equation*}
+ e^v\sum_{j\ {\rm odd}}\frac{c^j}{j!}
+ \sum_{i_1,\ldots,i_j\sim x}\mu(\sigma_{S\triangle\partial\mathbf i})^2 ,
+\end{equation*}
+where $\partial\mathbf i$ is the odd-multiplicity set of the tuple. The weight is at most $e^{1/4}\sinh(1/4)<1$. Reaching the empty product requires hitting a specified site of the nonempty $S$, at cost $C/D$. Odd starting products vanish. Taking the supremum proves the claim.
+
+Every edge admits at least $d-1$ three-edge detours around elementary squares. For one such path $(f_1,f_2,f_3)$ Gaussian integration by parts gives
+\begin{equation*}
+ \E M_e J_{f_1}J_{f_2}J_{f_3}=(\beta/\sqrt D)^3\E\operatorname{cum}_{G-e}(\sigma_e,\sigma_{f_1},\sigma_{f_2},\sigma_{f_3}).
+\end{equation*}
+The full product is one, while every nonempty proper subproduct has nonempty odd boundary. Each other term in the cumulant expansion has expectation $O(D^{-1})$ by Cauchy--Schwarz on two factors and boundedness on the others. The detour monomials are orthonormal, giving $\E M_e^2\ge c_\beta/D^2$ by projection. Integrate \eqref{eq:loopder} over $[\min(\beta,1/2)/2,\min(\beta,1/2)]$ to obtain the lower estimate in \eqref{eq:tree}.
+
+
+\section{Polynomial iterations and the upper side of the transition}
+We now work on an arbitrary simple $D$-regular graph with $D\to\infty$, $n$ unrestricted. Write $W_{ij}=J_{ij}/\sqrt D$ on edges and zero otherwise, and $P_{ij}=1/D$ on edges and zero otherwise. Norms $\|x\|_{s,n}$ use uniform probability on the vertices. We compare this pair to $(W_*,P_*)$, where $W_*$ is GOE with variances $1/n$ off the diagonal and $2/n$ on it, and $P_*=\one\one^\top/n$.
+
+\begin{lemma}\label{tree}
+Start from independent identically distributed vertex marks with all moments finite, independent of the edges. Perform a fixed finite number of multiplications by $W,P$ and coordinatewise polynomial operations with fixed coefficients. The expected empirical mean of any resulting vector differs by $o(1)$ from its GOE counterpart. Its variance is $O(1/n)$. Also
+\begin{equation}
+ C_W=\sup_{\|x\|_{2,n}\le1}\|Wx\|_{1,n}
+ \quad\text{satisfies}\quad \Pp(C_W>C+t)\le C e^{-cn(1+t^2)}\qquad(t\ge0).
+ \label{eq:norm}
+\end{equation}
+\end{lemma}
+\begin{proof}
+Matrix multiplication adds an edge to a rooted tree and pointwise multiplication identifies roots. Expand the statistic and group labelings of each fixed tree by equality of vertex labels. For $v$ distinct labels, $b$ occurrences of random edges and $l$ deterministic ones, the connected quotient contributes $O(D^{v-1-b/2-l})$ by labeling along a spanning tree. Every distinct random edge needs multiplicity at least two. Equality $v-1=b/2+l$ requires a tree with every random edge doubled, every deterministic edge single, and no edge of both kinds. Its injective label count lies between $n(D-v)^{v-1}$ and $nD^{v-1}$ for $D>v$. The GOE calculation uses $n$ in place of $D$ and has identical leading terms. Loops force strict loss. In the covariance of two empirical means disjoint vertex sets cancel. Every remaining quotient is connected and pays another $1/n$ from the normalization. All constants depend only on the fixed operations and mark moments.
+
+For $\|x\|_{2,n}\le1$, $\|y\|_\infty\le1$, $\Var(y^\top Wx)\le2n$ by summing the squared edge coefficients. Take $1/4$-nets in the respective norms with sizes at most $9^n$ each. Approximating both arguments costs at most $C_W/2$ after division by $n$. A Gaussian union bound proves \eqref{eq:norm}, also for GOE.
+\end{proof}
+
+\subsection{A test for a hidden spin configuration}
+Let $Q$ be independent standard normal edge observations, and let $R$ be their law after adding $\beta\sigma_i\sigma_j/\sqrt D$ on each edge for an independent uniform spin configuration. Directly computing the likelihood ratio gives
+\begin{equation*}
+ n^{-1}\KL(Q\Vert R)=\log2+\beta^2/4-n^{-1}\E\log Z.
+\end{equation*}
+Take $1<\lambda<\beta$ and $\nu=\sqrt{\beta^2-\lambda^2}$. Adjoin one independent noise array and rotate the two arrays to obtain training and validation observations with independent noise and respective signal strengths $\lambda,\nu$ given the spin configuration. This preserves the divergence.
+
+Fix $T\ge1$, $\delta=\lambda^{-2T}$ and a seed set $S$ of size at most $2\delta n$ to be chosen. Enumerate its possible spin assignments. Initialize $x_{-1}=0$, $x_0$ equal to the assignment divided by $\sqrt\delta$ on $S$, zero elsewhere. Apply the training matrix (observations divided by $\sqrt D$) to $x_t$, subtract $x_{t-1}$ and clip to $[-K_{t+1},K_{t+1}]$ coordinatewise to get $x_{t+1}$. For the true assignment, multiplying each coordinate by the hidden spin turns the matrix into $W+\lambda P$ in law, and the initial vector into $\one_S/\sqrt\delta$. Clipping is odd.
+
+\begin{lemma}\label{seed}
+For each fixed $T$ and all sufficiently large $D$, one can choose $S$ and the radii so the gauged true output $y=x_T$ satisfies
+\begin{equation*}
+ \Pp\{y^\top P y/n<1/2\}\le e^{-c_{\lambda,T}n}.
+\end{equation*}
+The final radius $K_T=K(\lambda)$ is independent of $T$.
+\end{lemma}
+\begin{proof}
+Use independent Bernoulli$(\delta)$ seeds temporarily. Write $u=\one$, $v=\one_S/\sqrt\delta$, and $a_t$ for the unclipped gauged iteration. We claim
+\begin{equation}
+ a_T^\top P a_T/n\longrightarrow1\quad\text{in probability},\qquad
+ \limsup_{D\to\infty}\E\|a_T\|_{4,n}^4\le C_\lambda.
+ \label{eq:training}
+\end{equation}
+By Lemma~\ref{tree} it suffices to compute the GOE expectations. Let $Q_{-1}=0,Q_0=1,Q_{j+1}(x)=xQ_j(x)-Q_{j-1}(x)$. For $b,c\in\{u,v\}$,
+\begin{equation*}
+ n^{-1} b^\top Q_j(W_*)Q_k(W_*)c-\one_{\{j=k\}} n^{-1} b^\top c\longrightarrow0
+\end{equation*}
+in every fixed finite mean. Indeed orthogonal invariance makes the matrix expectation scalar, and the limiting normalized trace is the semicircle integral. For completeness, the surviving closed walks of length $2l$ in the tree expansion traverse each edge twice, with distance from the root a Dyck path, giving the Catalan moments. Odd moments vanish. The polynomials are orthonormal for that law by $Q_j(2\cos t)=\sin((j+1)t)/\sin t$. The variance bound and the higher empirical moments from Lemma~\ref{tree} give the stated convergence.
+
+With $m_j=u^\top a_j/n$, iteration on the complete matrix gives
+\begin{equation*}
+ a_t=Q_t(W_*)v+\lambda\sum_{j<t}m_j Q_{t-1-j}(W_*)u .
+\end{equation*}
+Hence $m_j\to\lambda^j\sqrt\delta$, $m_T\to1$, $v^\top a_T/n\to\sqrt\delta$ and $\|a_T\|_{2,n}^2\to 1+\delta\sum_{j=1}^T\lambda^{2j}\le1+(1-\lambda^{-2})^{-1}$. These limits hold in all finite means for fixed $T$. The projection onto $\operatorname{span}(u,v)$ thus tends to $u$ in empirical fourth mean since the limiting Gram matrix has diagonal one and off-diagonal $\sqrt\delta<1$. On the exponentially unlikely event that the seed density leaves $[\delta/2,(1+\delta)/2]$, use $\|z\|_{4,n}^4\le n\|z\|_{2,n}^4$ and the higher moment bounds. Given the seeds, projection and residual length, the residual is uniform on a sphere in a subspace of dimension at least $n-2$, by orthogonal invariance. Its expected empirical fourth power is bounded by $3n^2\E\|a_T\|_{2,n}^4/((n-2)n)$. This proves \eqref{eq:training}.
+
+With probability at least $3/4$ jointly in marks and noise, require $a_T^\top P a_T/n\ge7/8$, $\|a_t\|_{4,n}^4\le M_t$ for every $t$, $C_W+\lambda\le C_\lambda'$ and $|S|\le2\delta n$. Here $M_T$ is chosen first independently of $T$ by \eqref{eq:training}, then the earlier bounds by finite moments. On this event the errors $e_t=\|x_t-a_t\|_{2,n}$ obey
+\begin{equation*}
+ e_{t+1}\le \sqrt{M_{t+1}}/K_{t+1}
+      +\sqrt{2K_{t+1}(C_\lambda'e_t+e_{t-1})}.
+\end{equation*}
+The terms bound the raw tail and the difference of clipped outputs using the Lipschitz property and the bound $2K_{t+1}$. Choose the final tolerance $\varepsilon$ so $\varepsilon(2M_T^{1/4}+\varepsilon)<1/8$. Choose the final radius to halve the tolerance, then work backwards imposing small enough preceding errors and choosing radii in the same way. Since $e_{-1}=e_0=0$, the quadratic statistic is at least $3/4$ by $\|P\|_{2\to2}\le1$. Averaging fixes a deterministic admissible seed set with this success probability and the norm bound.
+
+Finally, perturb a good noise array by $h$ with $\|h\|_2\le r\sqrt n$. The induced matrix change $B$ satisfies $\|Bx\|_{1,n}\le\sqrt2 K_t r$ for $|x_i|\le K_t$ by Cauchy--Schwarz on the edges. The errors between the clipped trajectories satisfy $e_{t+1}^2\le 2K_{t+1}(C_\lambda'e_t+e_{t-1}+\sqrt2 K_t r)$ with $K_0=\delta^{-1/2}$. A fixed sufficiently small $r=r_{\lambda,T}>0$ preserves the bound $1/2$. Gaussian isoperimetry for the neighborhood of a set of measure at least $3/4$ gives the claim.
+\end{proof}
+
+For each ungauged output $y$ test $\sum_e Y^{\rm val}_e y_i y_j/(n\sqrt D)$ against $\nu/8$. Conditionally on training and the hidden spins its variance is at most $K^4/(2n)$. Its null mean is zero and the planted mean for the true candidate is at least $\nu/4$ on the success event. The null error is at most $\exp\{n(2\delta\log2-\nu^2/(64K^4))\}$ by the union bound. Choose $T$ making this exponent strictly negative. The planted error is exponentially small by Lemma~\ref{seed}. For the event $E$ of declaring the null, $\KL(Q\Vert R)\ge Q(E)\log(1/R(E))-\log2$, proving a positive uniform gap on all such regular graphs. On a torus of side $L\ge3$ remove the wrap edges. Adding each independent Gaussian bond increases expected log partition function by between zero and $\beta^2/(2D)$ by Gaussian integration by parts. The gap changes by at most $\beta^2/(4L)$, proving \eqref{eq:gap}.
+
+\subsection{A consequence at fixed large dimension}
+Define the susceptibility and the mean thermal bond overlap in a free box by
+\begin{equation*}
+ \chi_{d,L}(t)=\frac1n\sum_{x,y}\E\av{\sigma_x\sigma_y}_t^2,\qquad
+ \ell_{d,L}(t)=\frac1m\sum_e\E\av{\sigma_e}_t^2 ,
+\end{equation*}
+where $t$ denotes the inverse temperature in the normalization of Section 1.
+
+\begin{corollary}\label{exponential}
+For every $b>1$ there are $c_b>0$ and $d_b<\infty$ such that for each fixed $d\ge d_b$ there is a closed interval $I_d\subset(1,b)$ of length at least $c_b$ with
+\begin{equation}
+ \liminf_{L\to\infty}\ \inf_{t\in I_d}\chi_{d,L}(t)\ge \exp(c_b d).
+ \label{eq:exp}
+\end{equation}
+For any $b>2\sqrt{\log 2}$ the bound holds uniformly for all $t\ge b$, with constants depending on $b$.
+\end{corollary}
+\begin{proof}
+At fixed $d$, $P_{d,L}(t)$ converges to a convex function $P_d(t)$. Indeed partition into disjoint boxes of a fixed side $k$ and leftover singletons. Dropping the connections and the bonds in the remainder costs $O_d(t^2(1/k+k/L))$ per vertex by the single-edge comparison. Sending $L$ and then $k$ to infinity proves convergence. At every differentiability point of the limit the derivatives converge by the two secant bounds. Gaussian integration by parts gives
+\begin{equation*}
+ P'_{d,L}(t)=\frac{t}2(1-1/L)(1-\ell_{d,L}(t)).
+\end{equation*}
+Write $\ell_d(t)=1-2P_d'(t)/t$ at those points. By Theorem~\ref{pressure}, for all sufficiently large $d$,
+\begin{equation*}
+ \int_1^b \frac t2\ell_d(t)\,dt=
+ [\,\log2+t^2/4-P_d(t)\,]_{1}^{b}\ge c'_b>0.
+\end{equation*}
+Choose $\delta\in(0,b-1)$ with $b\delta/2<c'_b/4$. Since $0\le\ell_d\le1$, there is a differentiability point $t_0\in(1+\delta,b)$ with $t_0\ell_d(t_0)/2\ge u=c'_b/(2(b-1))$. Put $g_L(t)=A_{d,L}(t)-P_{d,L}(t)$. For all large $L$ we have $g'_L(t_0)\ge3u/4$. Convexity of the pressure yields $g'_L(t)\ge g'_L(t_0)-(t_0-t)/2$ for $t\le t_0$. Thus throughout $I_d=[t_0-\min(\delta/2,u/2),t_0]$ we have $(1-1/L)\ell_{d,L}(t)=2g'_L(t)/t\ge u/b$. For the last assertion use instead the finite-volume bound $P'_{d,L}\le \E\max H_J/n\le\sqrt{(1-1/L)\log 2}$, obtained by the Gaussian maximum estimate.
+
+For the spectral step let $C=(\E\av{\sigma_x\sigma_y}_t^2)_{x,y}$. This is the second moment matrix of the sitewise product of two independent Gibbs replicas in the same environment, averaged over disorder. It is positive semidefinite with trace $n$, and its entries lie in $[0,1]$. Put $a=\tr(PC)/n=(1-1/L)\ell_{d,L}$. For $s\ge0$ Jensen's inequality in the eigenbasis of $P$ with weights given by the diagonal of $C/n$ gives
+\begin{equation*}
+ e^{sda}\le n^{-1}\tr(e^{sdP} C)\le I_0(s)^d\chi_{d,L},\qquad
+ I_0(s)=\frac1{2\pi}\int_{-\pi}^\pi e^{s\cos u}\,du .
+\end{equation*}
+Indeed each matrix entry of $e^{sdP}$ is bounded by its infinite-lattice counterpart by the nonnegative walk expansion. Fourier inversion bounds every such entry by the full-lattice diagonal $I_0(s)^d$. Since $I_0(s)=\sum_{k\ge0}(s^2/4)^k/(k!)^2\le e^{s^2/4}$, taking $s=2a$ proves the finite-volume inequality
+\begin{equation*}
+ \chi_{d,L}(t)\ge \exp\!\left(d(1-1/L)^2\ell_{d,L}(t)^2\right).
+\end{equation*}
+The uniform lower bounds on $a$ give the two assertions on decreasing $c_b$ if necessary.
+\end{proof}
+The intervals may depend on $d$. By compactness a single positive-length subinterval works along a subsequence of dimensions. The estimate grows with dimension. It does not assert divergence in $L$ at any single fixed dimension.
+
+
+\section{Optimization by a fixed number of matrix multiplications}
+Let $\mathsf P$ be the SK limiting expected maximum per spin for covariance function $\xi(t)=t^2/2$. We give a one-sided comparison for the unrestricted maximum and an equality for a class of algorithms. Each site receives an independent finite-dimensional standard Gaussian mark $U_i$. Starting from $x^0=F_0(U)$, set
+\begin{equation*}
+ x^t=F_t(U,Wx^0,\ldots,Wx^{t-1})
+\end{equation*}
+coordinatewise for finitely many fixed bounded continuous functions. The last output lies in $[-1,1]$ and we independently round to signs with these conditional means.
+
+\begin{theorem}\label{amp}
+Every fixed algorithm above has the same limiting expected energy per spin on all diverging-degree regular graphs as on GOE. The supremum over algorithms of these limits equals $\mathsf P$. In particular
+\begin{equation*}
+ \liminf_{d,L\to\infty}\frac1n\E\max_\sigma H_J(\sigma)\ge\mathsf P .
+\end{equation*}
+The equality for the algorithm class also holds on the free boxes in this joint limit. The identification with $\mathsf P$ uses the zero-temperature full-support theorem \cite{full,oa}.
+\end{theorem}
+
+\begin{proof}
+We supply the transfer details because a uniform bound on the spectral norm may fail when the volume grows arbitrarily fast. On a scalar space with marks $U$ and additional independent standard normals $Z_j$, take an orthonormal system $h_a(U,Z_1,\ldots,Z_a)$, $0\le a\le k$. First take polynomials. Put
+\begin{equation*}
+ u^a=h_a(U,z^1,\ldots,z^a),\qquad
+ z^{a+1}=Wu^a-\sum_{j=1}^a b_{aj}u^{j-1},\qquad b_{aj}=\E[h_a Z_j].
+\end{equation*}
+On GOE, the marks and fields have empirical limit $(U,Z_1,\ldots,Z_{k+1})$ with all polynomial moments. To see this, expose the products on the previous inputs and let $\Pi$ project onto their input span. Conditional on the observations, $(I-\Pi)W_*(I-\Pi)$ is a fresh GOE compressed to that complement. This follows by taking each successive residual input direction as the first coordinate of the remaining block and exposing its column. The direction is determined by previous observations. For $v=(I-\Pi)u^a$, the new residual product has conditional law
+\begin{equation*}
+ (I-\Pi)W_*v\ \stackrel{\rm law}{=}\ \|v\|_{2,n}(I-\Pi)g+g_0 v/\sqrt n,
+\end{equation*}
+with fresh standard normal vector $g$ and scalar $g_0$. Inductively, the inputs have empirical Gram matrix tending to the identity. Thus $\|v\|_{2,n}\to1$, $W_*\Pi u^a$ is negligible, and the coefficients of $\Pi W_* v$ tend to $b_{a,j+1}$ at input $u^j$, $0\le j<a$, by symmetry and the preceding recursions. The discarded projection $\Pi g$ has coefficients $O_{\Pp}(n^{-1/2})$. These errors vanish in every fixed empirical $L^s$ norm in probability by the induction bound on moments. This proves the induction, including the initial case with empty span. Lemma~\ref{tree} gives uniform integrability and transfers every empirical polynomial moment to the graph in probability. Gaussian moment determinacy then gives weak convergence, also for continuous tests of polynomial growth by higher moments.
+
+For bounded continuous $h_a$, approximate in Gaussian $L^2$ by polynomials, orthonormalized in increasing order. This preserves the allowed arguments and the coefficients converge. Inductively the empirical $L^2$ errors of $u^a$ and $L^1$ errors of $z^a$ tend to zero in probability in the successive limits of large degree and then accurate approximation. Indeed, first evaluate the function error on the polynomial fields, using their empirical convergence. The error from evaluating the bounded continuous function at the two sets of fields is small by uniform continuity on compact sets, tightness and the previous $L^1$ bounds. Apply \eqref{eq:norm} to propagate to the next field. This proves the claim, including convergence of empirical averages of continuous tests of at most linear growth: approximate the field tails in empirical $L^1$ by those of a fixed polynomial approximation. For bounded inputs \eqref{eq:norm} also gives uniform integrability of the resulting averages.
+
+For a general algorithm construct its scalar outputs in order. Project the current output $X_t=F_t(U,V_0,\ldots,V_{t-1})$ onto the existing system $h_0,\ldots,h_{a-1}$. Append the normalized residual as $h_a$ if it has positive norm, and otherwise append nothing. Write $X_t=\sum_j d_{tj}h_j$ and define
+\begin{equation*}
+ V_t=\sum_j d_{tj}\left(Z_{j+1}+\sum_{l=1}^j b_{jl}h_{l-1}\right).
+\end{equation*}
+Only the first $a$ Gaussian coordinates besides the marks are needed for the new residual. Identities between continuous functions under a full-support law hold pointwise. Substitution therefore gives exactly $x^t=\sum_j d_{tj}u^j$ and $Wx^t=V_t(U,z)$ on the graph. The limiting energy is $\E X_t V_t/2$ at the last step. Independent rounding preserves expected energy on the graph. On GOE the diagonal costs $O(n^{-1/2})$ per site, so the limiting value is at most $\mathsf P$.
+
+For the lower bound we recall the scalar SK input. By the ground-state formula \cite{ac}, full support \cite{full,oa} and \cite[Lemma 6.15]{ams}, there is a Brownian martingale $M_t$ with $|M_1|=1$, $\E M_t^2=t$ and $\E M_1 B_1=\mathsf P$, where $B$ is its driving Brownian motion. More explicitly, let $\gamma$ be the zero-temperature minimizer, $\Phi_t=-(\Phi_{xx}+\gamma\Phi_x^2)/2$ with terminal data $|x|$, and $dX_t=dB_t+\gamma(t)M_t\,dt$, $X_0=0$, $M_t=\Phi_x(t,X_t)$. Strict increase of $\gamma$ gives the displayed second moments. The bounded martingale extends to time one, with terminal absolute value one. Since $0\le\Phi(t,x)-x\Phi_x(t,x)\le\Phi(t,0)\to0$, we have $M_1 X_1=|X_1|$. It\^o's formula up to $t<1$ and then integrability of $\gamma$ give
+\begin{equation*}
+ \E M_1B_1=\E|X_1|-\int_0^1 t\gamma(t)\,dt
+ =\Phi(0,0)-\frac12\int_0^1 t\gamma(t)\,dt=\mathsf P .
+\end{equation*}
+
+Take $\delta=1/T$ and let $Z_j$ be normalized Brownian increments on this mesh. Include finitely many independent Gaussian coordinates of each interval's Brownian bridge in $U$. Approximate $(M_{j\delta}-M_{(j-1)\delta})/\sqrt\delta$ in $L^2$ by bounded continuous functions of the first $j$ intervals, using density and then centering conditionally on the previous intervals and normalizing. Conditional integration preserves continuity. For fixed $T$, clipping the initial approximations to the increment bound keeps their suprema uniformly bounded throughout approximation. With $h_0=1$ these functions $h_j$ are orthonormal and $b_{jl}=0$ for $l<j$. For $y=\sqrt\delta\sum_{j=1}^T u^j$ the recursion gives
+\begin{equation*}
+ \lim \frac1{2n}\E y^\top Wy=\delta\sum_{j=2}^T \E h_j Z_j
+ \ \longrightarrow\ \E M_1B_1-\E M_\delta B_\delta .
+\end{equation*}
+Indeed only adjacent input indices survive by conditional centering. The last arrow improves the approximation, and $|\E M_\delta B_\delta|\le\delta$. Clipping $y$ to $[-1,1]$ costs vanishing energy since its scalar version tends in $L^2$ to $M_1$, the suprema are bounded for fixed $T$, and \eqref{eq:norm} bounds the product on the error. These recursions are admissible by substituting the corrections into the continuous functions. Send $T\to\infty$.
+
+For free boxes, couple to the torus by removing the wrap edges. For the removed matrix $R$, $\E\sup_{\|v\|_\infty\le1}\|Rv\|_{1,n}^2\le C/L$ by the Gaussian maximum over pairs of sign vectors, each bilinear form having variance at most $2n/L$. The same bounded-continuous induction using \eqref{eq:norm} shows the outputs differ by $o_{\Pp}(1)$ in empirical $L^2$ and matrix products by $o_{\Pp}(1)$ in $L^1$. The expected energies agree in the limit by symmetry and uniform integrability.
+\end{proof}
+
+
+\section{Thermal site overlaps}
+Take $K=\rho J+\sqrt{1-\rho^2}Z'$ with $Z'$ independent standard normal bonds and $0\le\rho\le1$. Draw independent thermal configurations $\sigma,\tau$ given $J,K$ and put $q=n^{-1}\sum_i\sigma_i\tau_i$. A quenched statement refers to their conditional law. We use site deletion as in Pei \cite[Section 9.4]{pei}, keeping part of the normalization in the estimates.
+
+\begin{theorem}\label{clt}
+Let $\lambda=\beta^2\le0.618$. On any finite simple graph of maximum degree at most $D$ write $P$ for adjacency divided by $D$, $m_J(x,y)=\av{\sigma_x\sigma_y}_J$, and $G=(I-\rho\lambda P)^{-1}$. Then
+\begin{equation*}
+ \sup_x\sum_y|\E m_J(x,y)m_K(x,y)-G_{xy}|\le C D^{-1/2}.
+\end{equation*}
+Along sequences with $n\ge D\to\infty$ and $n^{-1}\one^\top G\one\to v$, the conditional law of $\sqrt n q$ converges in probability to $N(0,v)$, with every conditional moment converging in disorder $L^1$. On regular graphs of degree $D$, and on free boxes as $d,L\to\infty$, $v=(1-\rho\beta^2)^{-1}$.
+\end{theorem}
+\begin{proof}
+Write $c=\lambda/D$. All estimates below are uniform in induced subgraphs $H$ and use the original $D,n$. Write $m_H(T)$ for the mean of the product on $T$, and $m_H(\varnothing)=1$. For $w\in H$, let $U$ be its neighbors, $v_0=c|U|$, $\mu$ the law on $H-w$, $h=\sqrt c\sum_{i\in U}g_i\sigma_i$ with the independent star variables $g_i=J_{wi}$. Define $F=e^{-v_0/2}\mu(\cosh h)$. Multiplying $m_H(T)$ by $F$ gives the normalized numerator
+\begin{equation*}
+ e^{-v_0/2}\mu(\sigma_{T\setminus\{w\}}f(h)),\qquad
+ f=\sinh\ \text{if }w\in T,\quad f=\cosh\ \text{otherwise}.
+\end{equation*}
+For $S=T\setminus\{w\}$, the squared norm of the $j$th star chaos of this expression is
+\begin{equation}
+ \frac{c^j}{j!}\sum_{\mathbf i\in U^j}\mu(\sigma_{S\triangle\partial\mathbf i})^2
+ \label{eq:chaos}
+\end{equation}
+at the corresponding parity. This follows by taking two stars of correlation $t$, integrating the exponentials and comparing coefficients of $t^j$.
+
+\smallskip
+\noindent\emph{Contraction.}
+Let $B$ denote multiplication by $\mu(\cosh h)^{-2}$ on Gaussian star space and $\Pi$ projection onto linear functions. For $b=1.7$ set
+\begin{equation*}
+ s(v)=\E (b\cosh^2(\sqrt v\,g)-1)^{-1},\qquad a(v)=b s(v)/(1+s(v)).
+\end{equation*}
+Then $B\le a(v_0)\Pi+b(I-\Pi)$. Indeed convexity of $(b-u^{-2})^{-1}$ on $u\ge1$ and Jensen give $\Pi(b-B)^{-1}\Pi\le (1+s(v_0))\Pi/b$. For each fixed spin this uses that the conditional square of a linear form given $h$ is increasing in $h^2$ and hence has nonpositive covariance with $(b\cosh^2 h-1)^{-1}$. Conjugating by $(b-B)^{-1/2}$, or taking the norm of $(b-B)^{-1/2}\Pi$, proves the operator bound.
+
+When $w\in T$ the conditional second moment is thus bounded by the sum in \eqref{eq:chaos} with factors $e^{v_0}a(v_0)$ at $j=1$ and $e^{v_0}b$ at odd $j\ge3$. The total weight is
+\begin{equation*}
+ e^{v_0}\{v_0 a(v_0)+b(\sinh v_0-v_0)\}<0.997.
+\end{equation*}
+Indeed $s(v)$ decreases and $vs(v)$ increases by a change of variable. For an explicit check of $s(.618)<.807$, take $x_i=i/200$, $r_i=.618x_i^2$, $p(r)=1+r+r^2/3+2r^3/45+r^4/315$. The following finite sum uses rational numbers only:
+\begin{equation*}
+ \sum_{i=0}^{1199}\left\lceil
+ \frac{10^7\cdot .798}{(1.7p(r_i)-1)\sum_{j=0}^9(x_i^2/2)^j/j!}\right\rceil=1612608229 .
+\end{equation*}
+Divide by $200\cdot10^7$ and add $10^{-6}$ for the Gaussian tail beyond six. This is an upper left sum by the positive Taylor series and decreasing integrand.
+
+Gaussian hypercontractivity gives an upper bound on the squared conditional $L^4$ norm by \eqref{eq:chaos} with factors $e^{v_0}3^j$, since $F^{-1}\le e^{v_0/2}$. Interpolate with weight $1/2000$ on this bound and use the arithmetic-geometric mean inequality. Its total is at most $e^{.618}\sinh(3\cdot.618)<5.78$ before interpolation. Thus for $s_*=8000/3999>2$, Minkowski in the other variables gives for $X_H(T)=\|m_H(T)\|_{s_*}^2$
+\begin{equation}
+ X_H(T)\le\sum_{j\ {\rm odd}}\sum_{\mathbf i\in U^j}\omega_j X_{H-w}(S\triangle\partial\mathbf i),\qquad
+ \sum_j |U|^j\omega_j\le\kappa<1,\quad \omega_j\le C(3c)^j/j!.
+ \label{eq:del}
+\end{equation}
+
+\smallskip
+\noindent\emph{Uniform estimates.}
+For even $|T|\ge2a$ we have $X_H(T)\le C_a D^{-a}$. Induct on $a$ from zero. For $t=|T|\ge2a$, transition to $2l<2a$ requires at least $t-1-2l$ hits on the $t-1$ remaining sites. The weight of such transitions is at most $C_a D^{-(a-l)}$: the weighted falling factorial of order $a-l$ of the hit count is at most $C_a(t/D)^{a-l}$ by specifying the draws, and on these transitions it is at least $c_a t^{a-l}$. Use the induction bounds and absorb $\kappa$ times the remaining supremum. This proves the estimate. For every fixed $s\ge2$ it implies
+\begin{equation}
+ \|F-1\|_s\le C_s D^{-1/2}.
+ \label{eq:f}
+\end{equation}
+In fact conditional hypercontractivity and \eqref{eq:chaos} bound the squared conditional norm by $\mu^{\otimes2}[\cosh((s-1)cQ)-1]\le C_s c^2\mu^{\otimes2}Q^2$, $Q=\sum_{i\in U}\sigma_i^1\sigma_i^2$. For integer $a\ge s/2$, $\E\mu^{\otimes2}Q^{2a}\le C_a D^a$: tuples with $2l$ odd sites have at most $a+l$ distinct sites and cost $C_lD^{-l}$. Apply Jensen.
+
+For $|T|\equiv l\bmod 2$ put $R_l(H,T)=\sum_{Y\in H^l}X_H(T\triangle\partial Y)$. Then
+\begin{equation}
+ R_l(H,T)\le C_l n^{\lfloor l/2\rfloor},
+ \qquad R_l(H,T)\le C_l n^{\lfloor l/2\rfloor}/D
+ \quad\text{if } |T|\ge2+(l\bmod2).
+ \label{eq:targets}
+\end{equation}
+For $l=0$ this was proved above. At higher levels, if $T$ is empty first sum the estimate at level $l-1$ over the first coordinate. Otherwise choose $w\in T$. Tuples with $j\ge1$ occurrences of $w$ cost at most $\binom lj R_{l-j}(H,T\triangle B_j)$ with $B_j$ equal to $\{w\}$ for odd $j$ and empty for even $j$. This saves a factor $1/n$ except for odd $l$ and $j=1$, where the sharper induction bound applies whenever needed. On tuples avoiding $w$, sum \eqref{eq:del} to obtain the same recursion with $R_l$ on the right. Absorb the supremum for the basic bound. For the sharper bound a transition to a set of size $l\bmod2$ costs $O(1/D)$ by the hit estimate, using at least $|T|-1-(l\bmod2)$ hits. Absorb the rest. For the row bound $l=1$ the same proof works if $n<D$.
+
+\smallskip
+\noindent\emph{Removal of a second vertex.}
+Fix $l=2k-1$ and put $a_n=n^{(k-1)/2}$. Define a vector indexed by ordered $l$-tuples, extended by zero off $H^l$, by $f_{H,i}(Y)=m_H(\{i\}\triangle\partial Y)/a_n$. Its Euclidean norm is bounded in disorder $L^{s_*}$ by \eqref{eq:targets}. Multiplying this vector by any star normalization $F$ costs $O_k(D^{-1/2})$ in $L^2(\ell^2)$ by \eqref{eq:f} and H\"older. We claim, for $i\ne w$,
+\begin{equation}
+ \E\|f_{H,i}-f_{H-w,i}\|_2^2\le C_k/D,\qquad
+ \E\|\one_{\{w\notin Y\}} f_{H,w}-L_{H,w}\|_2^2\le C_k/D,
+ \quad L_{H,w}=\sqrt c\sum_{j\sim_H w}g_j f_{H-w,j}.
+ \label{eq:remove}
+\end{equation}
+In the first comparison tuples containing $w$ once cost $l R_{l-1}(H,\{i,w\})/a_n^2$ and multiple occurrences cost $O_k(1/n)$. On the rest multiply by $F$ and keep the constant even chaos. In the second comparison keep the linear odd chaos. In both cases the discarded terms in \eqref{eq:chaos} with a repeated draw or, for the even expansion, a hit on $i$, have total weight $O(1/D)$ by factorial summation. Other discarded terms leave at least three odd source sites, giving $O_k(1/D)$ by \eqref{eq:targets}. This proves \eqref{eq:remove}.
+
+For $k=1$, replacing the two rows away from $w$ by their linear terms costs $O(D^{-1/2})$ in the sum of absolute errors of the expected products by Cauchy--Schwarz. Integrating the stars gives $\rho c$ times the sum of the deleted rows of expected products over the neighbors. Restore $w$ by the first estimate in \eqref{eq:remove}, and add the diagonal one. Multiplication by $(I-\rho\lambda P)^{-1}$ with row sums at most $(1-\lambda)^{-1}$ proves the row assertion.
+
+\smallskip
+\noindent\emph{Conditional moments.}
+Write $M_j=\av{(\sum_i\sigma_i\tau_i)^j}$ with both disorders fixed on the full graph. Put $z_w=\langle f^J_{H,w},f^K_{H,w}\rangle_{\ell^2}$ for this graph. Let $Z_w$ be the inner product of the two linear terms in \eqref{eq:remove} minus its conditional expectation over the two stars. Then, uniformly in $w$ in disorder $L^1$,
+\begin{equation}
+ z_w=l M_{l-1}/n^{k-1}+\rho c\sum_{i\sim w}z_i+Z_w+O_k(D^{-1/2}).
+ \label{eq:z}
+\end{equation}
+Indeed tuples with one occurrence of $w$ give the first term. Allowing more occurrences in that term, or counting tuples with multiple occurrences separately, costs $O_k(1/n)$ by the lower levels of \eqref{eq:targets} and Cauchy--Schwarz. The rest follows by both estimates in \eqref{eq:remove}, integrating the stars and restoring the deleted vertex.
+
+The variables $Z_w$ are bounded in $L^{s_*/2}$ by conditional Gaussian moments and Minkowski applied to $L_{H,w}$. Deleting any $u\ne w$ changes $Z_w$ by $O_k(D^{-1/2})$ in $L^1$. Indeed integrating the star bounds the squared error for $L_{H,w}$ by $c$ times the sum of at most $D$ deletion errors from \eqref{eq:remove} and one omitted bounded term. Use Cauchy--Schwarz and conditional contraction. Clip $Z_w$ at $\pm B$ and recenter over its star. This costs $O_k(B^{1-s_*/2})$ in $L^1$ and preserves the deletion estimate up to a constant. The clipped, recentered variable after deleting $u$ is orthogonal to the recentered variable at $u$, since it uses no $u$-edges. Their original off-diagonal covariance is thus $O_k(BD^{-1/2})$. For every uniformly bounded deterministic array $t_w$ this proves $n^{-1}\sum_w t_wZ_w\to0$ in $L^1$ by first sending $D$ and then $B$ to infinity.
+
+Multiply \eqref{eq:z} by $\one^\top G/n$. Since $\sum_w z_w=M_{2k}/n^{k-1}$ we get
+\begin{equation*}
+ M_{2k}/n^k=(2k-1)(\one^\top G\one/n)M_{2k-2}/n^{k-1}+o_{L^1}(1).
+\end{equation*}
+Odd moments vanish by spin reversal. Induction and the moment criterion along almost surely converging subsequences prove the conditional limit. The resolvent row sum is exact on regular graphs. On a free box a walk begun uniformly and killed at exit loses at most $1/L$ mass per step by symmetry and substochasticity. Thus the average row sum differs from $(1-\rho\lambda)^{-1}$ by at most $\lambda/[L(1-\lambda)^2]$.
+\end{proof}
+
+\subsection{A fixed-dimensional limit}
+For each fixed $d$ we give a separate thermodynamic argument. For clarity we use a range admitting a closed-form contraction.
+
+\begin{theorem}\label{fixed}
+Suppose $\beta^2(2d-1)/(2d)<\log((1+\sqrt5)/2)$. As $L\to\infty$, almost surely in the disorder, the conditional law of $\sqrt n q$ converges to $N(0,V_d)$, with
+\begin{equation*}
+ V_d=\sum_{z\in\mathbb Z^d}\E m_J(0,z)m_K(0,z)\ge1.
+\end{equation*}
+The correlations here are limits of free boxes. For fixed $\beta^2<\log((1+\sqrt5)/2)$, $V_d=(1-\rho\beta^2)^{-1}+O(d^{-1/2})$.
+\end{theorem}
+\begin{proof}
+Let $D_H(A,B)$ be the thermal covariance of spin products on two sets. For $w\in A$ away from $B$, use the deletion notation above with $Z_0=\mu(\cosh h)$. Put $N_c=\Cov_\mu(\sigma_{A\setminus\{w\}}\sinh h,\sigma_B)$ and $C_c=\Cov_\mu(\cosh h,\sigma_B)$. Direct subtraction gives
+\begin{equation*}
+ D_H(A,B)=(N_c-m_H(A) C_c)/Z_0,\qquad D_H(A,B)^2\le N_c^2+C_c^2.
+\end{equation*}
+Indeed $|m_H(A)|^2\le1-Z_0^{-2}$ by concavity of $\sqrt{x^2-1}$ for $x\ge1$. Integrating the two squares gives the recursion \eqref{eq:chaos} with covariances in place of moments and factor $e^{v_0}$. The odd terms propagate $A\setminus\{w\}$ toggled by the drawn neighbors, the even terms propagate just the drawn parity set, and the constant term vanishes. The total weight is $e^{v_0}(e^{v_0}-1)$. The same bound holds if some edge variances are reduced, with $v_0$ the sum of incident variances in the exponent. Newly introduced vertices each lost an edge, so except at most $|A|$ original vertices the weight is bounded by a common $\kappa<1$. Before reaching $B$ at least $\operatorname{dist}(A,B)$ steps are needed unless the covariance vanishes. Bounding the terminal covariance by one gives
+\begin{equation*}
+ \|D_H(A,B)\|_2\le C_{|A|}e^{-c\operatorname{dist}(A,B)}.
+\end{equation*}
+This remains true in every fixed finite $L^s$ with adjusted constants by boundedness.
+
+In particular two-point means decay exponentially. Cutting the bonds at distance $R$ about a site changes a correlation with both endpoints within $R/2$ by $O_s(e^{-c_s R})$ in disorder $L^s$: interpolate the crossing bonds to zero, differentiate to obtain a bond covariance times its Gaussian coupling, and sum by H\"older over polynomially many bonds. Thus local correlations have limits and each row sum of products, also with absolute values, admits an approximation using only bonds within radius $R$ with the same exponential error. The expectation of the spatial average converges by fixed-radius bulk convergence followed by $R\to\infty$. The signed limit is at least one by nonnegativity of each expected product from the Hermite expansion. For almost sure convergence choose $R=C\log n$ sufficiently large. The truncated rows are bounded by $C_d R^d$ and are independent within each residue class modulo $2R+3$. The fourth norm of their centered average is $O_d(R^{3d/2}/\sqrt n)$ by the independent fourth moment bound and Cauchy--Schwarz over classes. Its fourth power is summable in $L$, and the truncation errors are summable too.
+
+For every fixed $k\ge3$, split any tuple of diameter $r>0$ into two groups separated by at least $r/(k-1)$ by considering edges of length strictly less than this value. Every mixed moment of the overlap spins differs in disorder $L^s$ from the product over this split by $O_{k,s}(e^{-c_{k,s}r})$ by the covariance estimate in each replica. Replacing the moments in the joint cumulant by these factorizations makes it zero by independence. Thus summing the cumulants over tuples costs $O_{k,s}(n)$ in $L^s$, since for fixed $d,k$ the number of tuples per root grows polynomially in the diameter. Normalizing gives $O_{k,s}(n^{1-k/2})$, almost surely vanishing by choosing $s$ large. The first cumulant is zero and the second converges by the row argument. Moment determinacy proves the limit, and Theorem~\ref{clt} gives the stated estimate for $V_d$.
+\end{proof}
+
+
+\section{The bond overlap at all temperatures}
+In the setting of Section 4 allow also ground states, which maximize $H_J$ and are almost surely unique up to global reversal. Write $p=1-\rho$ and
+\begin{equation*}
+ B=\frac1m\sum_{e\in G}\sigma_e\tau_e.
+\end{equation*}
+The next upper bounds use only the covariance of the conditional spin law under vertex sign changes. The lower bounds use the optimizing or Gibbs property.
+
+\begin{theorem}\label{link}
+Uniformly in $L,d,\beta$, for every even $q\ge2$,
+\begin{equation*}
+ \|B\|_q\le\min(1,Cq/(1+dp)),\qquad
+ \frac{c\rho}{d}\min(1,\beta^2)\le\E B\le\frac{C\rho}{1+dp}.
+\end{equation*}
+For the ground score $F=\max_\sigma H_J(\sigma)$ one has
+\begin{equation*}
+ c n/d\le \Var F\le C n\log(1+d)/d.
+\end{equation*}
+\end{theorem}
+\begin{proof}
+For a tuple of bonds $\mathbf e$ write $f_{\mathbf e}$ for the conditional mean of their spin product in one sample. Its expected product between environments is the sum of squared Hermite coefficients weighted by $\rho^k$ at degree $k$. If a set of directions other than the tuple directions is independently erased with probability $p$ per direction, the average squared norm of the conditional expectation given the remaining bonds bounds this product from above. In fact a monomial survives with probability $\rho^h$ where $h\le k$ counts its distinct eligible directions.
+
+For one bond, take the erased directions together with its own direction as a set $S$. Given $S$, the tested edge is uniform among edges with direction in $S$. In a fixed slice with $N=L^{|S|}$ vertices, let $u_e$ be the predictor erasing all directions in $S$ except the tested direction $i$. Its vector over slice edges has the law obtained by multiplying entries by independent fair signs. Indeed for an edge from level $t$ to $t+1$ in direction $i$ with other $S$-coordinates $a$, reverse all $i$-couplings with the same projection over arbitrary outside translates. On the retained bonds for that direction this is the vertex gauge negative precisely when $x_i>t$ and $x_{S\setminus\{i\}}=a$. It flips only that projected edge. Predictors for other directions ignore all $i$-couplings. These transformations preserve the joint law. Thus for $U=\sum_e\E u_e^2$ on the slice,
+\begin{equation*}
+ U=\E\sum_e u_e\sigma_e\le\E\max_{s\in\{-1,1\}^N}\sum_e u_e s_e\le\sqrt{2N\log2}\sqrt U
+\end{equation*}
+by the conditional sign moment generating function. There are at least $|S|N/2$ edges. Averaging with $|S|\sim1+\operatorname{Bin}(d-1,p)$ gives $\E B\le C/(1+dp)$. Every such conditional mean has zero constant Hermite coefficient by the vertex gauge. Applying the estimate at correlation $(1+\rho)/2$ therefore gains a factor at most $2\rho$ at the original correlation, with adjusted constants.
+
+Here are details extending the sign argument to powers. Put $x=dp$ and assume $x\ge8q$, the remaining case being trivial. Sample $q$ independent uniform edges. Fix the partition of the positions by common direction, ordered by first occurrence, with $g$ classes of sizes $q_b$. Its probability is at most $d^{g-q}$. For these distinct directions assign each other axis independently to one of the $g$ groups with probability $p/g$ each, or to none. Let $S_b$ consist of class $b$'s direction and its assigned axes. Erase the assigned axes. Conditional on all groups, the class directions are independent uniform in their respective groups by symmetry.
+
+Set $a=\lfloor x/(4g)\rfloor$. Call a group small if it has size less than $a$. For $h$ specified groups to be small, their total assigned count, binomial with mean $(d-g)hp/g$, must be below $ha$, an event of probability at most $e^{-chx/g}\le(C/a)^h$. Fix all choices for the small groups. In each other group choose a uniform $a$-subset and then a uniform direction therein, a disintegration of the original conditional law. Keep the full erasure outside the chosen directions within the original groups. Fix an independent uniform slice for each such subset. There are $N=L^a$ vertices and $M=(L-1)L^{a-1}\ge\max(N/2,a)$ edges per direction in each slice. For each possible direction in class $b$, preselect the other $q_b-1$ edges independently over the full box in this direction. The representative is uniform among the $aM$ projected edges in the slice. At most a fraction $(q_b-1)/M$ of labels coincide with projections of preselected extras in that direction.
+
+Separate the classes with these coincidences and fix their choices. For the remaining $r$ classes, the array of projected conditional means, zero on forbidden labels, is invariant under multiplication by independent signs per label in each class, multiplied across the classes. The preceding gauge on the selected subset acts on just one representative, since the extra edges avoid this projected label and all other classes have directions outside the subset. Entries with another chosen direction in this group ignore the reversed couplings.
+
+Write $U$ for the expected squared Euclidean norm of this array. Projection again expresses $U$ as the expected score against the actual spin products. Bound its absolute value by maximizing over at most $2^{r(N+a)}$ choices: $N$ vertex signs per slice and one extra product sign per candidate direction. The fixed classes contribute only a common sign. For a deterministic array $v$ the random sign sum has $L^s$ norm at most $(C\sqrt s)^r\|v\|_2$ by iterating the single-family Rademacher bound and Minkowski for $s/2\ge1$. Taking $s=N+a$ absorbs the maximum at cost $2^r$. Thus $U\le(C\sqrt N)^r\sqrt U$, and division by $(aM)^r$ gives at most $(C/a)^r$ for the averaged square. For $r=0$ use one. Summing over coincidences and small groups now costs
+\begin{equation*}
+ \frac{\prod_{b=1}^g(C+q_b)}{a^g}\le (Cq/(ga))^g\le(Cq/x)^g ,
+\end{equation*}
+by the arithmetic-geometric mean inequality. There are at most $\binom qg g^{q-g}$ such partitions by designating first occurrences. Summing against $d^{g-q}$ proves $\E B^q\le(Cq/x)^q$.
+
+For the lower bound keep the coefficient at $J_e$ in each bond mean. Then $\E B\ge\rho(\sqrt D\,\E\av{H_J}/m)^2$. At zero temperature, setting the even sublattice to plus and optimizing the odd sites gives $\E F\ge c n$. At positive temperature average the even spins uniformly after summing the odd ones, and apply Jensen. This gives
+\begin{equation*}
+ \E\log(2^{-n} Z)\ge\sum_{i\ {\rm odd}}\E\log\cosh(\beta\sqrt{\deg(i)/D}\,g)
+ \ge cn\min(\beta^2,\beta).
+\end{equation*}
+Convexity gives the lower bound on the derivative. Finally the Gaussian variance identity, obtained by integrating the Hermite expansion of the gradient of the Lipschitz maximum, gives $\Var F=(m/D)\int_0^1\E B(p)\,dp$. Integration proves the claim.
+\end{proof}
+
+\begin{corollary}
+Let $0<\epsilon\le1/2$ and $d\epsilon^2\to\infty$. With probability tending to one there are at least $\lfloor\exp(c d\epsilon^2)\rfloor$ configurations within $C\epsilon n$ of the ground score with every pair having both absolute site overlap and absolute bond overlap at most $\epsilon$.
+\end{corollary}
+\begin{proof}
+Draw that many daughter environments $J^a=\sqrt{1-\epsilon}\,J+\sqrt\epsilon Z^a$ with independent innovations. Theorem~\ref{link} and Markov with an even moment comparable to a sufficiently small multiple of $d\epsilon^2$ give failure probability $Ce^{-c d\epsilon^2}$ per pair for the bonds. For sites, the nonzero Hermite monomials of a spin pair have odd-edge boundary equal to the two terminals by the vertex gauge. Their degree is at least the distance. Thus the expected squared site overlap is at most $(1-\epsilon/2)^d$ by averaging over two uniform vertices. The energy estimate follows by writing $J=\sqrt{1-\epsilon}\,J^a+\sqrt\epsilon\,\widetilde Z^a$ with an independent residual for each fixed $a$. Gaussian concentration of both maxima and the residual score gives failure at most $Ce^{-c n\epsilon^2}$, using $\E F\le Cn$ by the Gaussian maximum bound. A union bound proves the result.
+\end{proof}
+
+\section{Low-energy words and interfaces in every window}
+For a cube $W$ of side $r\ge2$ in a free box let $N=r^d$ and let $B_W$ count internal edges on which the two maximizing bond words differ. Here $B_W$ is a count, whereas $B$ in Section 5 was an overlap.
+
+\begin{theorem}\label{count}
+On $W$ let $H$ have the normalized internal Gaussian couplings and an arbitrary independent additive potential $\Phi(\sigma)$, and write $\Delta_\sigma=\max(H+\Phi)-(H+\Phi)(\sigma)$. Counting both global signs,
+\begin{equation}
+ \E\sum_\sigma e^{-\beta\Delta_\sigma}\le2e^{CN/\beta},\qquad
+ \E\#\{\sigma:\Delta_\sigma\le b\}\le2e^{C\sqrt{Nb}} .
+ \label{eq:list}
+\end{equation}
+In the original two environments on the ambient free box, uniformly in dimensions and deterministic placements,
+\begin{equation}
+ \Pp(B_W<cNd\sqrt p)\le C e^{-c Np}.
+ \label{eq:window}
+\end{equation}
+In particular the order of this lower bound survives arbitrary edits of at most $c'\sqrt p\,N$ relative spins. For $d=2$, $p=z/r$, this gives at least $c_z r^{3/2}$ disagreement bonds with high probability even after $c'_z r^{3/2}$ site edits.
+\end{theorem}
+\begin{proof}
+Condition on the potential. Order the sites lexicographically. For $i>1$ the number $k_i$ of earlier neighbors equals the number of coordinates exceeding one, so $\sum_{i>1}d/k_i\le4N$ by the binomial law at a uniform vertex and $1/k\le2/(k+1)$. For a fixed prefix $u$ of length $i-1$ let $F_u$ be the best full score extending it, $F$ the unrestricted maximum, and $w_u=e^{-\beta(F-F_u)}$. Condition on the orthogonal complement of
+\begin{equation*}
+ g=g_i(u)=k_i^{-1/2}\sum_{j<i:\,j\sim i}J_{ji}u_j .
+\end{equation*}
+Then $F_{u\pm}=A_\pm\pm\sqrt{k_i/D}\,g$. With crossing point $t$ and $a=\beta\sqrt{k_i/D}$, the sum of child weights is $w_u(g)(1+e^{-2a|g-t|})$. Since the slopes of $F$ are at most $\sqrt{k_i/D}$ in absolute value, $w_u$ increases moving out from $t$ on either side. For standard normal density $\phi$,
+\begin{equation*}
+ \int e^{-(1+|g|)/a}(w_{u+}+w_{u-})\phi(g)\,dg\le\int w_u(g)\phi(g)\,dg .
+\end{equation*}
+For $a<1$ use $2/e<1$. Otherwise substitute $T(g)=g+\operatorname{sgn}(g-t)(1-e^{-2a|g-t|})/(2a)$ on the right. Its derivative is the child multiplier and $\phi(T(g))\ge e^{-(1+|g|)/a}\phi(g)$.
+
+Earlier penalties use only earlier rows for each fixed prefix. Iterating backwards and bounding the two first-site weights by one gives $W(1/\beta)\le2$ with
+\begin{equation*}
+ W(s)=\E\sum_\sigma e^{-\beta\Delta_\sigma-sP(\sigma)},\qquad
+ P(\sigma)=\sum_{i>1}\sqrt{D/k_i}(1+|g_i(\sigma)|).
+\end{equation*}
+For fixed $\sigma$ the coordinates $g_i$ use disjoint rows, hence are independent normals. Using $\E e^{t|g|}\le2e^{t^2/2}$ gives $W(-1)\le e^{CN}$. Log convexity yields the first bound of \eqref{eq:list}. Optimize $e^{\beta b}W(0)$ for the second.
+
+First consider two correlated interiors with the \emph{same} exterior, including crossing bonds. Eliminating the exterior by maximization gives a common potential $\Phi$. For clarity multiply all scores in the remainder of the proof by $\sqrt D$, so $H_J$ below is the raw internal sum. Conditional on the disorder strictly outside $W$ we claim the internal score of the maximizing word $u$ satisfies
+\begin{equation}
+ cN\sqrt d\le H_J(u)\le CN\sqrt d
+ \label{eq:internal}
+\end{equation}
+except with probability $Ce^{-cN}$ over the interior and crossing bonds. The upper bound is a Gaussian union bound. For the lower bound put $F(t)=\max(tH_J+\Phi)$. It suffices to bound $F(1)-F(0)$ from below. Its Lipschitz constant in the remaining Gaussian inputs is at most $C\sqrt{Nd}$, because at most $2dN$ bonds cross the boundary.
+
+For an internal edge $e=xy$ delete its term and let $T$ be the signed half-difference between the two constrained maxima with $\sigma_e=\pm1$. The maximizing product after restoration is $\operatorname{sgn}(tJ_e+T)$. For $1/2\le t\le1$, condition on all other variables except the remaining incident star at $x$ and $J_e$. As a function of this star $T$ is odd by flipping $x$, and $\sqrt{2d}$-Lipschitz. For $f=\operatorname{clip}_{[-1,1]}(2T)$ and independent standard star vectors $X,Y$, write $b=\Pp(|T|\le1/2)$. Then
+\begin{equation*}
+ 1-b\le\E|f(X)|\le\E|f(X)-f(Y)|\le C\sqrt d\, b .
+\end{equation*}
+For the last bound integrate along the quarter-circle Gaussian rotation, whose velocity is independent standard normal at each position. The gradient vanishes off the band. Hence $\E J_e\operatorname{sgn}(tJ_e+T)=2\E\phi(T/t)\ge c/\sqrt d$. At smaller positive $t$ the expectation is nonnegative. Integrating $F'(t)$ and summing the internal edges proves the desired mean lower bound and concentration proves \eqref{eq:internal}.
+
+Write $v$ for the new maximizing word and $s=\sqrt{2p-p^2}$. The score loss of $u$ in the new environment is
+\begin{equation*}
+ \max(H_K+\Phi)-\max(H_J+\Phi)+pH_J(u)-sH_{Z'}(u).
+\end{equation*}
+The difference of maxima has sub-Gaussian variance proxy $\theta^2 |E(W)|$, $\theta=\arccos(1-p)$, by integrating along the rotation and applying Jensen to the exponential of the average velocity. The velocity of the score conditional on the current disorder is Gaussian of variance $|E(W)|$ at almost every point. The residual term before multiplication by $s$ has the same variance. By \eqref{eq:internal} and exchangeability, both directed losses lie in $[c p N\sqrt d,C p N\sqrt d]$ except with probability $Ce^{-cNp}$.
+
+Thus $v$ belongs to the old list of raw deficit at most $CpN\sqrt d$, of expected size at most $2e^{C N\sqrt p}$ by \eqref{eq:list}. Simultaneously all pairs differing on at most $k$ bonds have internal raw score difference at most $C\sqrt{kN}$ except with probability $e^{-cN}$, by the union bound over $4^N$ pairs. For $k=c' Nd\sqrt p$ and $c'$ sufficiently small, $p$ times this bound absorbs at most half the required gain. Old optimality for the total score then forces $s(H_{Z'}(v)-H_{Z'}(u))\ge cpN\sqrt d$. For each listed competitor with at most $k$ differences this Gaussian has conditional variance at most $8pk$. The expected list size times $\exp(-cpN^2d/k)$ is at most $Ce^{-cN\sqrt p}$ on decreasing $c'$. This proves the common-exterior bound.
+
+Finally condition on the original entire disorder and on the fresh exterior and crossing bonds. Draw two independent fresh interiors conditionally. If one draw has probability $b$ unconditionally of at most $k$ differences from the original, the two draws succeed together with probability at least $b^2$. Their interiors have correlation $\rho^2$, independent of their common exterior, and the two words then differ on at most $2k$ internal bonds. Use $1-\rho^2\ge p$ to conclude \eqref{eq:window}. Every site edit affects at most $2d$ internal bonds.
+\end{proof}
+
+
+\section{Constrained interfaces in the square}
+Return to $d=2$. For a distinct site pair $i$, let $I_i(J)$ be the set of bonds on which the two optimizing words under the two prescribed pair products differ. Let $\mathcal D$ be the set on which the unconstrained old and fresh products differ. Put $s=\sqrt{1-\rho^2}$.
+
+\begin{theorem}
+For $m_0\ge1$, except with probability at most $CL^6 e^{-c m_0}+CL^4 e^{-c s m_0}$, simultaneously for all $i$ with $k=|I_i(J)|\ge m_0$ and all fresh probe pairs $j$,
+\begin{equation*}
+ |I_i(J)\setminus(I_j(K)\cup\mathcal D)|\ge c s k-2 .
+\end{equation*}
+\end{theorem}
+\begin{proof}
+Write $I=I_i(J)$. It is a minimal cut separating the probes. Indeed a nonempty subcut preserving the pair sign could be flipped at both optimizers, forcing a zero signed sum because their products are opposite on that subcut. A proper separating subcut would leave a preserving cut. Thus the two shores are connected. By plane cut-cycle duality the interface is a simple circuit or, after splitting the outer dual vertex, an arc with two boundary tips. In particular no plaquette has four crossed edges.
+
+Call an interior site $w$ suitable if three incident edges cross, or if two consecutive edges cross and the diagonal between the two uncrossed neighbors belongs to the shore of $w$. Within the $3$ by $3$ patch about $w$, its same-shore neighbors $A$ can be joined by a tree on their shore avoiding $w$, and its opposite neighbors $B$ by a tree on theirs. For consecutive opposite neighbors the intervening diagonal is opposite by the four-crossing exclusion. At consecutive neighbors of opposite types attach their common diagonal to the tree of its shore, using the other edge to form a crossing bond $g$ between the trees. Denote the tree bonds, $g$ and the star at $w$ by $H$, with vertex set $V$.
+
+A turn of the dual curve has two crossed bonds at a common vertex. Apart from a singleton shore ($k\le4$) or a boundary tip, this vertex is suitable or the diagonal between its uncrossed neighbors lies across the cut. In the latter case that diagonal has two crossed edges pointing back to those neighbors. If it too is unsuitable, the same diagonal step repeats. Thus a turn leads to a suitable site or a straight diagonal chain of prescribed crossed bonds. A boundary turn uses a boundary bond and is at a tip.
+
+We justify the availability of a positive fraction of bounded patches. A prescribed run of $R$ distinct crossed bonds can be obstructed by at least $cR-C$ disjoint stars centered away from the probes, chosen deterministically. At each, a designated bond in $[5,6]$ with all others below $1/4$ in absolute value forces its product by flipping that site in either sector. These independent events each have constant probability. Tile the plaquette lattice by boxes of a large fixed side $R$ allowing partial boxes. The curve visits a connected set of $a\ge(k-1)/R^2$ such boxes. Exclude the bounded number within $6R$ of a tip or probe. At a visited plaquette elsewhere follow the curve for $R$ steps or to the first turn. Use the diagonal procedure for up to $R$ steps at that turn. Failure to find a suitable site within $4R$ requires a prescribed straight or diagonal run, with at most $CR^2$ possible starting points and directions.
+
+Declare a box bad if one candidate run escapes all the designated obstructions or any $J,Z'$ magnitude within $5R$ exceeds $M$. This local event has probability at most $CR^2(e^{-cR}+e^{-M^2/2})$. Color boxes periodically in a fixed number of colors so the enlargements of any one color are disjoint. The number of connected sets of size $a$ is at most $CL^2 C_0^a$ by a traversal of a spanning tree. If half the boxes are bad, one color contains at least a fixed fraction of $a$ bad boxes, with probability bounded by a constant times $2^a$ times the single-box bound to that fraction of $a$. Choose $R$ and then $M$ sufficiently large. Summing gives failure at most $CL^2 e^{-c m_0}$ for this pair. Now take a deterministic maximal $10$-separated family of suitable sites of $I$ away from the probes, using only the two sector words. Each good visited box outside the exclusions lies within $4R+10$ of such a site, and a site serves at most a bounded number of boxes. Consequently at least $ck$ selected patches have bounded incident data. Small $k$ are absorbed in the prefactor.
+
+Condition on the two old sector words and which wins, with winning products $u_e$. In signed coordinates $j_e=u_eJ_e$, $\zeta_e=u_e Z'_e$, condition further on the data off the selected $H$'s and on
+\begin{equation*}
+ t=j_g+\sum_{b\in B}j_{wb}
+\end{equation*}
+in each patch. Use patches with $|t|\le5M$ and all external data incident on $V$ bounded by $M$. These conditions are now measurable, and the previous estimate ensures at least $ck$ such patches with the stated probability. Before imposing optimality of the fixed words the patch laws are independent Gaussian slices and independent innovations. The following event has conditional probability at least $cs$ on each available slice.
+
+Require the two trees' signed couplings in both inputs to lie in $[D_0,D_0+1]$ with $D_0$ a large constant. For $U=\sum_A j_{wa}$ and $V'=\sum_B j_{wb}$ require $2\le U\le3$ and $s/4\le U-V'\le s/2$. Take bounded deviations from the group means and set $j_g=t-V'$. For the innovations take the corresponding sums in $[0,1]$ and $[3,4]$ with bounded deviations and $|\zeta_g|\le1$. The slice density on these bounded sets is bounded below uniformly, and only one coordinate has width of order $s$.
+
+For every feasible realization of the other data this event preserves both specified old optimizers. Tree breaks can be improved by aligning the trees in the winning gauge because all remaining incident terms are bounded independently of $D_0$ and the probes are outside. For tree signs $\alpha,\beta'$ the center must follow $A$ since $U>|V'|$. The original two words already have this form. For all words of this form the patch score is the tree total plus $U+t\alpha\beta'$, so its change is a common constant. The fresh trees are equally forced since $\rho+s\ge1$, while the fresh $B$ sum exceeds the $A$ sum in absolute value and is positive. Thus the center follows $B$ and those bonds have their old winning product for every fresh constraint avoiding this patch.
+
+Conditioning on old optimality only increases the indicated probability lower bound because each feasible fiber contains the entire forcing event. The bound also holds under sequential exposure by the tower property. Iterating conditional expectations of the exponential of minus the success count gives failure at most $Ce^{-csk}$ for fewer than $c'sk$ successes. A fresh pair can spoil at most two disjoint patches. Take a union over the at most $L^4$ old pairs.
+\end{proof}
+
+At $p=z/L$ this excludes whole-interface coincidence for lengths above $C_{z,A}\sqrt L\log L$ with failure $O(L^{-A})$. The signed common contributions from different interfaces can still be large. For the original normalized site response $S=(\E q^2-1/n)/(1-1/n)$ in the square, the previously established bracket for $S(p_{1/2})=1/2$ remains $L^3p_{1/2}\to\infty$ and $p_{1/2}=O(1/L)$. Neither the bond counts nor the high-temperature site laws determine this threshold.
+
+
+\appendix
+\section{The plaquette correction at and below one}
+We sharpen Theorem~\ref{pressure}. In the same free boxes,
+\begin{equation}
+ T_{d,L}-P_{d,L}=O(D^{-2})\quad(0\le\beta\le1),\qquad
+ T_{d,L}-P_{d,L}=\frac{(1-1/L)^2\beta^8}{16D^2}+O_\beta(D^{-5/2})\quad(0\le\beta<1).
+ \label{eq:plaq}
+\end{equation}
+In particular the first correction in \eqref{eq:tree} extends to $\beta=1$. We include the details because the direct noise inequality loses a power of $D$ there.
+
+Truncate the absolute Gaussians at $\sqrt{30\log D}$, changing $\E\log R_t$ by $o(nD^{-3})$ as in Section 1. At $\beta=1$ choose $\tau^2=1-1/D$ and for fixed $\beta<1$ choose $\tau^2=1-D^{-1/2}$. In this appendix set $u_e=t_e/\tau$, $a=\E u_e^2$, $r=(1-\tau^2)/2$. Thus $u_e\le C\sqrt{\log D/D}$, and $Da\le1-c/D$ in both cases by the expansion in Section 1. The letter $C$ in a subscript or sum below denotes an elementary square. Write $u_C,\epsilon_C$ for the products around it and put
+\begin{equation*}
+ V=\sum_C u_C\epsilon_C,\qquad X=R_u e^{-V},\qquad A_0=\sum_C a^4 .
+\end{equation*}
+Cauchy--Schwarz gives $\log T_\tau R_u\ge2\log T_\tau\sqrt X-\log T_\tau e^{-V}$. By \eqref{eq:borell} on $\sqrt X$ and log convexity of the moments of $X$ at $r,1,2$,
+\begin{equation}
+ \E_\epsilon\log R_t\ge L_1-\frac{1-r}{r}(L_2-2L_1)-\E_\epsilon\log T_\tau e^{-V},\qquad L_j=\log\E_\epsilon X^j .
+ \label{eq:compensate}
+\end{equation}
+We will prove
+\begin{align}
+ \E L_1&=-A_0/2+O(nD^{-3}),&
+ \E L_2&\le -A_0+O(nD^{-3}),\label{eq:moms}\\
+ \E\log T_\tau e^{-V}&=(1-\tau^8)A_0/2+O(nD^{-3}).\label{eq:last}
+\end{align}
+
+\subsection{Local expansion}
+For independent signs of means $m_e$ satisfying $|m_e|\le2u_e$, and $|z|\le2$, we have
+\begin{equation}
+ \log\E_m e^{zV}=z\sum_C u_C\prod_{e\in C}m_e+\frac{z^2}2\sum_C u_C^2
+ +O(nD^{-3}+B_4),\qquad
+ B_4=\sum_{C_1,\ldots,C_4\ \mathrm{connected}}\prod_i u_{C_i}.
+ \label{eq:cumul}
+\end{equation}
+Repetitions are allowed and adjacency means sharing an edge. There are $O(nD^2)$ plaquettes and each has $O(D)$ neighbors. Set $M=C_0\log^2 D/D^2$ bounding every $u_C$. For any independent sign laws the log moment generating function is analytic on $|z|\le c/(DM)$ and bounded there by $O(nD^2|z|M)$. Indeed write $Z(S)=\E_m\prod_{C\in S}(1+Y_C)$ with $Y_C=e^{zu_C\epsilon_C}-1$. Expanding and grouping the connected component containing $i\in S$ gives
+\begin{equation*}
+ \frac{Z(S)}{Z(S\setminus\{i\})}
+ =1+\sum_{\substack{i\in B\subseteq S\\ B\ \mathrm{connected}}}
+ \E_m\prod_{j\in B}Y_j\,\frac{Z(S\setminus N[B])}{Z(S\setminus\{i\})},
+\end{equation*}
+where $N[B]$ is the closed neighborhood. By induction the left ratios differ from one by at most $8|z|M$. In fact, telescoping the smaller ratios bounds the last quotient by $\exp(CD|z|M |B|)$. There are at most $(CD)^{k-1}$ connected sets of size $k$ through $i$ by recording a rooted plane spanning tree and choosing each child among the neighbors. Use $|Y_j|\le2|z|M$ and sum a geometric series for small $c$. This proves the induction, nonvanishing and the log bound by telescoping. Cauchy's estimate gives a tail from order five bounded by $O(nD(DM)^5)=O(nD^{-3})$ at $|z|\le2$.
+
+Only connected tuples contribute to cumulants. The fourth term costs $O(B_4)$. A distinct adjacent pair of plaquettes shares only one edge, so the covariance of their sign products is $O((\max u_e)^6)$ and the single variance differs from one by $O((\max u_e)^8)$. For three plaquettes, every product of block moments in the cumulant has at least four odd-edge factors: three distinct squares have at least six odd edges and repetitions leave at least four. Splitting into blocks can only increase the total. Counting $O(nD^{j+1})$ connected ordered $j$-tuples, the quadratic error and cubic terms together are $O(nD^{-4}\log^8D)$. This proves \eqref{eq:cumul}. Under any independent magnitude laws with moments of orders $j\le16$ bounded by $C_jD^{-j/2}$, $\E B_4=O(nD^{-3})$ by counting the $O(nD^5)$ tuples.
+
+Under sign density $R_u$, a gauge-invariant test has the same expectation as under independent signs of means $u_e$, by conditioning on the spin and gauging it to all plus. Use \eqref{eq:cumul} at $z=-1$ to obtain the first identity in \eqref{eq:moms}. For \eqref{eq:last} condition on the input signs of the noise operator. The output signs have means $\tau\epsilon_e$. The analytic tail and fourth-term estimates above apply without the small-mean restriction. Upon averaging the input signs, every tuple with nonempty symmetric difference of edges contributes zero in each cumulant partition. Thus the linear, mixed quadratic and cubic terms vanish, and the single variance is $1-\tau^8$.
+
+\subsection{The second moment}
+By Jensen it suffices to bound $\log\E X^2$. Expand the two spin sums, gauge away the first spin and write $q$ for their pointwise product. Then
+\begin{equation*}
+ \E X^2=\E_{q,u}\left[\prod_e(1+u_e^2q_e)\ \E_{m(q)}e^{-2V}\right],\qquad
+ m_e(q)=\frac{u_e(1+q_e)}{1+u_e^2q_e},
+\end{equation*}
+with $q$ uniform. Factor out $\prod_e(1+a q_e)$ and tilt the magnitude distributions independently by $(1+u_e^2 q_e)/(1+a q_e)$. Moment bounds persist. For the vertices $V_C$ of a plaquette, $\prod_{e\in C}(1+q_e)=2\sum_{B\subseteq V_C,\ |B|\ {\rm even}}q_B$. By \eqref{eq:cumul} the conditional log moment at $-2$ is bounded above by
+\begin{equation*}
+ 2\sum_C u_C^2-4\sum_C u_C^2\sum_{\substack{B\subseteq V_C\\|B|\ {\rm even}}}q_B
+ +C_1\left(nD^{-3}+B_4+\sum_C u_C^2\sum_{e\in C}u_e^2\right).
+\end{equation*}
+Under the tilted laws the log exponential moment of this polynomial is at most its mean plus $O(nD^{-3})$. Indeed one magnitude changes it by $O(DM^2+D^4M^4)$, since at most $O(D^4)$ connected quadruples use a prescribed edge. The sum of squared changes is $o(nD^{-3})$ and the bounded-differences exponential inequality applies. The error terms have mean $O(nD^{-3})$, and the tilted mean of $u_e^2$ is $a+O(D^{-2})$. Thus
+\begin{equation*}
+ \E X^2\le e^{-2A_0+O(nD^{-3})}\E_q\left[\prod_e(1+a q_e)
+ \exp\left(-4a^4\sum_C\sum_{\substack{\varnothing\ne B\subseteq V_C\\|B|\ {\rm even}}}q_B\right)\right].
+\end{equation*}
+Changing minus to plus increases this upper bound by expansion in monomials whose uniform means are zero or one. With no extra interactions the log expectation is at most $A_0+O(nD^{-3})$ by the cycle argument in Section 1: squares contribute $A_0$, length six costs $O(nD^{-3})$, and at lengths at least eight use $\tr P^8/n=O(D^{-4})$ and $\sum_j(Da)^j=O(D)$.
+
+Interpolate the positive extra interactions from zero. Their total strength incident to a vertex is $O(D^{-2})$. At every time, the expectation of a product on two or four distinct marked sites is $O(1/D)$. To see this, expand the pair factors and each extra exponential as a constant times $1+w_Bq_B$, $0\le w_B\le4a^4$. A contributing term in the numerator must use an interaction incident to the first mark. Removing one such interaction and allowing all interactions in the remainder bounds the correlation by the sum of their weights times correlations with the corresponding sites toggled. Follow the moving mark along ordinary edges up to hitting another mark or using an extra interaction, then bound by one. The total extra contribution is $O(D^{-2})\sum_j(Da)^j=O(1/D)$. For each of at most three targets the one-, two- and three-step probabilities are at most $1/D$, and subsequent probabilities are bounded by the full lattice four-step return $O(D^{-2})$ by Cauchy--Schwarz. The tail tends to zero since $Da<1$. Integrating the derivative of the log expectation now costs $O(nD^{-3})$. This proves \eqref{eq:moms}.
+
+Insert \eqref{eq:moms}--\eqref{eq:last} into \eqref{eq:compensate}. At one this costs $O(nD^{-2})$. For fixed $\beta<1$ the result is $-\E\log R_t\le A_0/2+O_\beta(nD^{-5/2})$. Conversely Jensen applied to $R_t e^{-V}$ with $u=t$ and $\E V=0$ gives the reverse estimate using the first identity of \eqref{eq:moms}. Removing the rescaling changes $A_0$ by $O_\beta(nD^{-5/2})$. Since there are $n\binom d2(1-1/L)^2$ plaquettes, \eqref{eq:plaq} follows.
+
+\small
+\begin{thebibliography}{9}
+\setlength{\itemsep}{2pt}
+\bibitem{ac} A. Auffinger and W.-K. Chen. Parisi formula for the ground state energy in the mixed $p$-spin model. \href{https://arxiv.org/abs/1606.05335}{arXiv:1606.05335}.
+\bibitem{full} H.-B. Chen. FRSB in the SK spin glass: convergence to full-interval support at zero temperature. \href{https://arxiv.org/abs/2607.18032}{arXiv:2607.18032}.
+\bibitem{oa} OpenAI. Full support of the zero-temperature Sherrington--Kirkpatrick order parameter. \href{https://github.com/openai/math/tree/main/preprints/Full-support-of-the-zero-temperature-Sherrington-Kirkpatrick-order-parameter-September-27-2026}{Preprint, 2026}.
+\bibitem{ams} A. El Alaoui, A. Montanari and M. Sellke. Optimization of mean-field spin glasses. \href{https://arxiv.org/pdf/2001.00904}{arXiv:2001.00904}, Lemma 6.15.
+\bibitem{pei} Y. R. Pei. Dancing with frustration: short-range Ising spin glasses, what is proved, what is believed, and where proofs break. \href{https://peabrane.github.io/files/pei-2026-dancing-with-frustration.pdf}{Section 9.4, 2026}.
+\end{thebibliography}
+\end{document}

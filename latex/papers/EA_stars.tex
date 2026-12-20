@@ -1,0 +1,247 @@
+\documentclass[11pt]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,booktabs,microtype}
+\usepackage[a4paper,margin=1.08in]{geometry}
+\usepackage[colorlinks=true,allcolors=blue]{hyperref}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{proposition}[theorem]{Proposition}
+\newcommand{\E}{\mathbb E}
+\newcommand{\PP}{\mathbb P}
+\newcommand{\R}{\mathbb R}
+\newcommand{\Var}{\operatorname{Var}}
+\newcommand{\tr}{\operatorname{tr}}
+\newcommand{\op}{\mathrm{op}}
+\newcommand{\HS}{\mathrm{HS}}
+\newcommand{\one}{\mathbf 1}
+\newcommand{\av}[1]{\langle #1\rangle}
+\newcommand{\dd}{\,\mathrm d}
+\numberwithin{equation}{section}
+\setlength{\emergencystretch}{1em}
+\newcommand{\Del}{\mathcal D}
+\newcommand{\spn}{\sigma^{1}\sigma^{2}}
+
+\newcommand{\sech}{\operatorname{sech}}
+\newcommand{\calV}{\mathcal V}
+\title{From edges to neighborhoods in the Edwards--Anderson model\\and the transition in shifted Gaussian fields}
+\author{Research note}
+\date{17 December 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+A gradient estimate in the Gaussian variables incident to a single vertex makes small mean squared edge covariance equivalent to small covariance between two random neighbors. Combined with a pressure contact argument it yields an overlap characterization of the de Almeida--Thouless line in a shifted Gaussian field, including a nonzero constant field. The finite-volume covariance estimate is independent of the pressure results and requires neither symmetry of the field nor a high-degree hypothesis.
+\end{abstract}
+
+\section{Comparing the two covariances}
+Fix $\beta>0$ and a finite symmetric nonnegative matrix $S$ with zero diagonal and row sums at most one. Use the Gibbs weight
+\[
+ \exp\left(\sum_{i<j}\beta\sqrt{S_{ij}} J_{ij}\sigma_i\sigma_j+
+ \sum_i H_i\sigma_i\right),\qquad\sigma\in\{-1,1\}^n,
+\]
+with independent standard Gaussians $J_{ij}$ and independent Gaussian fields $H_i$ of uniformly bounded means and variances. Write $M=\sup_i\E e^{8|H_i|}<\infty$. Define
+\[
+ m_i=\av{\sigma_i},\quad C_{ij}=\av{\sigma_i\sigma_j}-m_i m_j,\qquad
+ \calV_A=\frac1n\sum_{ij}A_{ij}\E C_{ij}^2.
+\]
+\begin{theorem}\label{t:star}
+There is a constant $K(\beta,M)<\infty$, independent of $S$ and $n$, such that
+\[
+ K(\beta,M)^{-1}\calV_S\le\calV_{S^2}\le K(\beta,M)\calV_S.
+\]
+The fields may have any distribution with this moment bound, independent across vertices and independent of the bonds.
+\end{theorem}
+\begin{proof}
+The weaker bound $\calV_S^2\le\calV_{S^2}$ follows from Cauchy--Schwarz in the spectral measure of $S$ weighted by the positive semidefinite matrix $\E[C\circ C]/n$, of trace at most one. The notation $\circ$ means entrywise product.
+
+
+Fix $i$ and condition on the system with $i$ removed. Denote the remaining Gibbs law by $\pi$, its covariance by $C^0$, and expectation over the independent row $G=(J_{ik})_{k\ne i}$ and $H_i$ by $\E_i$. Put
+\[
+ B(\sigma)=\beta\sum_{k\ne i}\sqrt{S_{ik}}G_k\sigma_k,\qquad
+ Z_\pm=\pi(e^{\pm B}),\quad R_\pm=e^{\pm B}/Z_\pm .
+\]
+The laws conditional on $\sigma_i=\pm1$ have densities $R_\pm$ with respect to $\pi$. Denote their means and covariances by $m^\pm,C^\pm$. The full marginal law on the remaining spins has density
+$R=\cosh(H_i+B)/\pi(\cosh(H_i+B))$. For any of these three densities $D$ and any four fixed configurations,
+\begin{equation}\label{e:ratio}
+ c_\beta\le\E_i\prod_{\ell=1}^4 D(\sigma^\ell)\le C_\beta .
+\end{equation}
+Indeed $D(\sigma)\ge e^{-|B(\sigma)|}/\pi(e^{|B|})$ and $D(\sigma)\le e^{|B(\sigma)|}\pi(e^{|B|})$, by the unit Lipschitz property of $\log\cosh$ and Jensen. Uniform moment bounds for both the product and its inverse follow from H\"older and the variance bound $\beta^2$ for each fixed $B(\sigma)$. This proves \eqref{e:ratio}, also for two configurations.
+
+For a covariance matrix $A$ on the remaining spins put $N(A)=\sum_{j,k} S_{ij}S_{ik}A_{jk}^2$. Under any product of four independent replicas from a common spin law, the expected value of
+\[
+ \tfrac14\left(\sum_j S_{ij}(\sigma_j^1-\sigma_j^2)(\sigma_j^3-\sigma_j^4)\right)^2
+\]
+is $N(A)$ for that law's covariance. Thus
+\begin{equation}\label{e:four}
+ c_\beta N(C^0)\le \E_i N(A)\le C_\beta N(C^0)
+ \qquad(A=C^+,C^-,C).
+\end{equation}
+Here $C$ is restricted off $i$. Applying the two-replica bound to the squared difference of any linear statistic gives $\E_i C^+\succeq c_\beta C^0$ in positive semidefinite order.
+
+
+Let $F_j=m_j^+-m_j^-$. Then
+\[
+ C_{ij}=\tfrac12(1-m_i^2)F_j,\qquad
+ \partial_{G_k}F_j=\beta\sqrt{S_{ik}}(C^+_{jk}+C^-_{jk}).
+\]
+The first Gaussian projection of $F_j$ gives by integration by parts and sign symmetry of $G$
+\begin{equation}\label{e:linear}
+ \sum_k(\E_i G_k F_j)^2=4\beta^2\sum_k S_{ik}(\E_i C^+_{jk})^2
+ \le K_1\E_i C_{ij}^2 .
+\end{equation}
+For the inequality, test $\E_i G F_j$ against any unit vector $u$ and apply Cauchy--Schwarz to $2(u\cdot G) C_{ij}/(1-m_i^2)$. The remaining factor is uniformly bounded since
+\[
+ (1-m_i^2)^{-1}=(2+e^{2H_i}Z_+/Z_-+e^{-2H_i}Z_-/Z_+)/4 .
+\]
+Its fourth moment is bounded by $K_2(\beta,M)$ by independence, Jensen on $\pi$ for positive and negative powers, and the Gaussian moment bounds.
+
+Multiplying \eqref{e:linear} by $S_{ij}$ and summing gives control of $N(\E_i C^+)$. This dominates $c_\beta^2 N(C^0)$ by the positive semidefinite order above, applied after conjugating by $\operatorname{diag}(\sqrt{S_{ij}})_j$ and using monotonicity of the sum of squared eigenvalues. By \eqref{e:four},
+\[
+ \E_i N(C)\le K_3\sum_j S_{ij}\E_i C_{ij}^2 .
+\]
+For the reverse bound $\E_i F_j=0$ by symmetry, so Gaussian Poincar\'e gives
+\[
+ \sum_j S_{ij}\E_i C_{ij}^2
+ \le \tfrac14\sum_j S_{ij}\E_i|\nabla_G F_j|^2
+ \le \tfrac{\beta^2}{2}\E_i\{N(C^+)+N(C^-)\}
+ \le K_4\E_i N(C) .
+\]
+Average over the remaining variables and over $i$, using symmetry of $S$. This proves both linear inequalities.
+\end{proof}
+
+
+\section{The transition in a shifted Gaussian field}
+
+Let $S$ as above satisfy
+\[
+ \frac1n\sum_{ij} S_{ij}\to1,\qquad
+ \frac1n\tr S^2\to0 .
+\]
+Let $H_i=h+\sqrt v\,g_i$ with $h\in\R$, $v\ge0$, $h^2+v>0$ and standard Gaussian $g_i$. Let $p_n$ be the expected log partition function per spin, using counting measure. Write $B=\beta^2$,
+\[
+ Y=h+\sqrt{v+Bq}\,G,\quad q=\E\tanh^2 Y,\,
+ A=B\E\sech^4Y,\quad
+ p_*=\E\log(2\cosh Y)+B(1-q)^2/4 ,
+\]
+where $G$ is standard Gaussian. Uniqueness of $q$ follows from the scaling calculation in \cite[Section 1]{entropy}. Put $X_i=\sigma_i^1\sigma_i^2$ for two independent Gibbs draws at the given disorder.
+
+\begin{theorem}\label{t:shift}
+Using the companion estimates specified in the proof, the following conditions are equivalent.
+\begin{enumerate}
+\item $A\le1$.
+\item $p_n\to p_*$.
+\item $\calV_S\to0$.
+\item $\calV_{S^2}\to0$.
+\item $n^{-1}\E\av{|SX-q\one|^2}\to0$.
+\end{enumerate}
+If $A>1$, then $\liminf\calV_S>0$, $\liminf\calV_{S^2}>0$ and $\limsup p_n<p_*$. On the other side, the conclusions include the equality case $A=1$.
+\end{theorem}
+
+\begin{proof}
+The direct Gaussian comparison and its equality case in \cite[Theorems 1.1 and 4.1]{upper} give $\limsup p_n\le p_*$ and the implication from (2) to (3) for $v>0$. At $v=0$, $h\ne0$, the upper bound is unchanged and we use the variance extraction argument of \cite[Theorem 1.1]{det} for (2) implies (3). Theorem~\ref{t:star} identifies (3) and (4). The conditional variance of $(SX)_i$ equals
+\[
+ \sum_{jk}S_{ij}S_{ik}C_{jk}^2+
+ 2\sum_{jk}S_{ij}S_{ik}m_j m_k C_{jk},
+\]
+whose second term is nonnegative, so (5) implies (4). Under (4), \cite[Sections 1--6]{entropy} gives (5) and $p_n\to p_*+\Delta$ with $\Delta>0$ if $A>1$. Replacing rows by their normalizations there changes the bounded tests by at most a constant times the mean row deficit. This proves (4) implies (1). Applying these implications on subsequences gives the strict separations.
+
+For clarity, we spell out the lower bound for (1) implies (2). It uses only the single-overlap construction in \cite[Sections 4--6 and 8]{press} and the finite-dimensional entropy comparison in \cite{post}. Write $\|\cdot\|_{2,n}$ for empirical norm. By spin reversal we can take $h\ge0$. Start the iteration with $x_i^0=\sqrt q$ if $h>0$, or with $\sqrt q\tanh(g_i)/\|\tanh G\|_{L^2}$ if $h=0$. Use
+\[
+ u^1=Wx^0,\qquad x^k=\tanh(H+\beta u^k),\qquad
+ u^{k+1}=Wx^k-\beta(1-q)x^{k-1},
+\]
+where $W_{ij}=\sqrt{S_{ij}}J_{ij}$ and $W$ is symmetric.
+
+
+The scalar state evolution at each positive depth gives output law $\mu=\mathcal L(\tanh Y)$. The successive correlations obey
+\[
+ c_{j+1}=\E[\tanh(H+\beta U)\tanh(H+\beta U')],
+\]
+where $H=h+\sqrt v\,g$, $(U,U')$ is independent of $H$ with centered Gaussian law, variances $q$ and covariance $c_j$. Here $c_0=\E[x^0\tanh(H+\beta U)]\ge0$ with $x^0$ the corresponding initialization at field $H$. The map fixes $q$, with derivative $A$ there, and its derivative at $0\le c<q$ is strictly smaller by Cauchy--Schwarz. Thus $c_j\uparrow q$, also at $A=1$.
+
+At fixed depth approximate the updates by polynomials, with final output the bounded $\tanh$ function of the polynomial history. Take $n\to\infty$, then the polynomial approximation error to zero and then depth to infinity. Lemmas 4.1 and 5.1 and the energy calculation in Section 8 of \cite{press} give for these centers $z$
+\begin{align*}
+ \frac{\beta}{2n}\E z^\top W z&\longrightarrow B(1-q)q,\\
+ \frac1n\E\sum_i \{\mathrm{ent}(z_i)+H_i z_i\}
+ &\longrightarrow \E\log(2\cosh Y)-Bq(1-q),\\
+ \frac B{4n}\E\sum_{ij} S_{ij}(1-z_i^2)(1-z_j^2)&\longrightarrow B(1-q)^2/4 ,
+\end{align*}
+where $\mathrm{ent}$ denotes the entropy of a sign with the stated mean. The energy uses the limiting response coefficient $\beta(1-q)$ multiplied by $\beta c_{k-1}$ at depth $k$. The second identity is scalar Gaussian integration by parts. The third follows from concentration of the bounded profile $S(z^2)$ around $q\one$ in empirical mean. Indeed test $z^2-q\one$ against every $Sy$ with $0\le y\le\one$ in Lemma 5.1 there, using symmetry and duality for the empirical $L^1$ norm. The limits add to $p_*$.
+
+
+Theorems 1 and 2 of \cite{post} give a lower bound by this sum up to vanishing errors provided
+\begin{equation}\label{e:scalar}
+ \sup_{0\le s\le1}\left\{\E\psi_{\tanh Y}(Bs)-Bs^2/4\right\}=0.
+\end{equation}
+Here $\psi_m(a)$ is the relative entropy of $\sqrt a\,(\xi-m)+G'$ with respect to a standard Gaussian, for a sign $\xi$ of mean $m$ and an independent standard Gaussian $G'$. The observation rank cost is negligible at each fixed depth by Cauchy--Schwarz and $n^{-1}\tr S^2\to0$. The matrix-dependent error in Theorem 2 of \cite{post} vanishes by Lemma 5.1 of \cite{press}. For \eqref{e:scalar}, write
+\[
+ g(a)=1-q-e^{-a/2}\E[\sech Y\,\sech(Y+\sqrt a\,G')].
+\]
+By the one-dimensional Gaussian channel calculation in \cite{entropy}, twice the derivative in $a$ of $\E\psi_{\tanh Y}(a)$ is $g(a)$, the mean squared change in the posterior mean. The scalar estimate there gives $Bg'(a)\le1$ when $A\le1$. As $g(0)=0$, the function being maximized in \eqref{e:scalar} has derivative $B(g(Bs)-s)/2\le0$ and vanishes at zero. Thus $\liminf p_n\ge p_*$ as required.
+\end{proof}
+
+The equivalence here concerns concentration in a neighborhood of a uniform site. For instance, on disjoint unions a global average can concentrate by averaging over independent components even when neighborhood concentration fails.
+
+
+\section{Bond noise with a constant or shifted field}\label{sec:det_noise}
+
+A consequence of the transition is a quantitative loss of magnetization stability. The positive field variance used in the two-spin step of \cite{noise} can be dispensed with even for noise of the bonds alone.
+
+\begin{lemma}\label{l:four}
+Fix $h^2+v>0$. Let
+\[
+ D_{i;jk}=\operatorname{Cov}_{\rm Gibbs}(\sigma_i,\sigma_j\sigma_k),\qquad
+ L=\frac1n\sum_{i,j,k}(S^2)_{ij}S_{jk}\E D_{i;jk}^2 .
+\]
+If $\liminf\calV_{S^2}>0$, then $\liminf L>0$.
+\end{lemma}
+
+\begin{proof}
+Fix $j\ne k$. By symmetry of the bonds we can replace $H_j,H_k$ by independent random signs times $|H_j|,|H_k|$ when computing either squared covariance in expectation. Indeed, flipping one local field and its incident bonds is equivalent to changing the sign of that spin. Both squared covariances are unchanged. This applies also when $i$ is among $j,k$.
+
+With these two fields set to zero, write $p_{ab}$ for the probabilities of $(\sigma_j,\sigma_k)=(a,b)$ and $r_{ab}$ for the conditional mean of $\sigma_i$. These four means are unchanged when the fields are changed. At fields $x,y$ the probabilities become proportional to $p_{ab}e^{ax+by}$. Suppose $D_{i;jk}$ vanishes at all four choices $x=\pm u,y=\pm w$ with $u,w>0$. Multiplying by half the squared normalizer, this is the vanishing of
+\[
+ A e^{2x}+B e^{-2x}+C e^{2y}+D e^{-2y},
+\]
+where
+\begin{align*}
+ A&=p_{++}p_{+-}(r_{++}-r_{+-}),&
+ B&=p_{--}p_{-+}(r_{--}-r_{-+}),\\
+ C&=p_{++}p_{-+}(r_{++}-r_{-+}),&
+ D&=p_{--}p_{+-}(r_{--}-r_{+-}).
+\end{align*}
+Subtracting the equations gives $A=B$, $C=D$, $A\cosh(2u)+C\cosh(2w)=0$. Opposite strict signs are impossible. For instance $A>0>C$ forces
+$r_{++}>r_{+-}>r_{--}>r_{-+}>r_{++}$. Thus all coefficients vanish. Strict positivity of $p_{ab}$ makes $r$ constant, and $C_{ij}$ vanishes at the four choices as well.
+
+
+For fixed $\delta>0$, restrict to $\min p_{ab}\ge\delta$, $u,w\in[\delta,1/\delta]$. The two squared covariances averaged over the four signs are continuous on this compact set of probabilities, means and magnitudes. Thus a lower bound $\epsilon>0$ on the average for $C_{ij}$ forces a strictly positive lower bound for $D_{i;jk}$. The discarded probability tends to zero uniformly as $\delta\downarrow0$. For the fields this uses $\PP(H_j=0)=0$. For the probabilities, delete both sites and express each unnormalized weight relative to the deleted partition sum. The weight and its inverse have expectations at most $e^{\beta^2}$ by Jensen and the incident Gaussian variance bound $2\beta^2$. Thus each of the four weights lies between $\delta^{1/4}$ and $\delta^{-1/4}$ with probability tending to one. Averaging with the weights of the lemma finishes, since summing over $k$ changes the mean for $C_{ij}$ by at most the mean row deficit.
+\end{proof}
+
+\begin{corollary}\label{c:noise}
+Let $h^2+v>0$ and keep the assumptions of Theorem~\ref{t:shift}. Couple the bonds at correlation $1-p$, leaving the fields fixed, and write $m'$ for the new magnetization vector. In the region $A>1$ there are constants $c,\delta>0$ such that
+\[
+ \frac1n\E|m-m'|^2\ \ge\
+ c\min\left\{1,\frac{p}{n^{-1}\#\{j:|\lambda_j(S)|>\delta\}}\right\}
+\]
+for all $0\le p\le1$ and sufficiently large $n$. In particular on hypercubes, tori and growing free boxes this is bounded below by $c'\min(1,pe^{\kappa d})$ for some $\kappa>0$. In the region $A\le1$ the loss vanishes for every $p_n\to0$.
+\end{corollary}
+\begin{proof}
+In the first case apply Lemma~\ref{l:four} and the spectral theorem in \cite[Section 2]{noise}. The Hermite proof there involves no restriction on the fields in the bond experiment once $L$ is bounded below. The row bound $S\one\le\one$ suffices for that estimate, since each bond column in its tensor factorization has norm at most the row sum and the total weight in the derivative bound is at most one. In the second case use the two-copy conclusion of \cite{cavity} after Theorem~\ref{t:shift}. For each fixed $p$ the limiting overlap is the solution $R\in[0,q]$ of
+\[
+ R=F(v+(1-p)\beta^2 R),\quad
+ F(c)=\E\tanh(Y_1)\tanh(Y_2),
+\]
+where the two normals have the law of $Y$ and covariance $c$. Uniqueness follows by Gaussian differentiation, as $F'(c)<F'(v+\beta^2q)$ at any smaller nonnegative covariance. Consequently $R\to q$ as $p\downarrow0$. Monotonicity of the finite losses follows from the Hermite expansion conditional on the fields, so this also handles arbitrary $p_n\to0$.
+\end{proof}
+
+
+\begin{thebibliography}{9}
+\bibitem{det} EA project, \emph{From pressure equality to vanishing edge correlations in a deterministic external field}.
+\bibitem{noise} EA project, \emph{Magnetization, disorder noise and neighborhood overlaps at the de Almeida--Thouless line}.
+\bibitem{cavity} EA project, \emph{From local covariance to magnetization estimation in a shifted Gaussian field}.
+\bibitem{upper} EA project, \emph{A direct replica symmetric upper bound for diffuse Gaussian spin glasses}.
+\bibitem{entropy} EA project, \emph{Gaussian observations, entropy and the necessity of the de Almeida--Thouless condition}.
+\bibitem{post} EA project, \emph{A posterior variational proof of the Onsager lower bound for adaptive Gaussian queries}.
+\bibitem{press} EA project, \emph{A criterion for the Sherrington--Kirkpatrick pressure and a bound for estimating the magnetization}.
+\end{thebibliography}
+\end{document}

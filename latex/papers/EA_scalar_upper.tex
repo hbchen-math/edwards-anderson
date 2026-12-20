@@ -1,0 +1,242 @@
+\documentclass[11pt]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,microtype}
+\usepackage[margin=1in]{geometry}
+\usepackage[colorlinks=true,allcolors=blue]{hyperref}
+\newcommand{\E}{\mathbb E}
+\newcommand{\Var}{\operatorname{Var}}
+\newcommand{\Cov}{\operatorname{Cov}}
+\newcommand{\av}[1]{\langle #1\rangle}
+\newcommand{\dd}{\,\mathrm d}
+\newcommand{\one}{\mathbf 1}
+\newcommand{\sech}{\operatorname{sech}}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\title{A scalar interpolation for the replica symmetric upper bound\\on graphs of diverging degree}
+\author{Research draft}
+\date{}
+\begin{document}
+\maketitle
+
+\begin{abstract}
+We prove a replica symmetric upper bound for Ising spin glasses with diffuse stochastic variance matrices, including bipartite graphs. We use an independent scalar field variance at each vertex and minimize a discrepancy over the variances and the interpolation time. A small sample of rows suffices to synchronize the local overlaps. The proof uses Panchenko's synchronization theorem. It is inspired by the enriched comparison of Aronow and Lopatto, and uses none of its technical estimates as inputs.
+\end{abstract}
+
+\section{Statement}
+
+Let $S$ be a symmetric nonnegative $n\times n$ matrix with row sums at most one and zero diagonal. Assume
+\begin{equation}\label{e:ass}
+ \frac1n\sum_i\Big(1-\sum_j S_{ij}\Big)\longrightarrow0
+ \quad\text{and}\quad
+ \frac1n\sum_{i,j}S_{ij}^2\longrightarrow0.
+\end{equation}
+Take independent standard Gaussian variables $J_{ij},g_i$ and spins in $\{-1,1\}^n$. For $\beta,\lambda\ge0$, $h\in\mathbb R$ and $B=\beta^2$ let
+\begin{equation*}
+ p_S=\frac1n\E\log\sum_\sigma\exp\left(\beta\sum_{i<j}\sqrt{S_{ij}}J_{ij}\sigma_i\sigma_j+
+             \sum_i(h+\lambda g_i)\sigma_i\right).
+\end{equation*}
+
+\begin{theorem}\label{t:rs}
+For every $q\in[0,1]$, with $G$ standard Gaussian,
+\begin{equation*}
+ \limsup_{n\to\infty}p_S
+ \le \E\log(2\cosh(h+\sqrt{\lambda^2+Bq}\,G))+\frac B4(1-q)^2.
+\end{equation*}
+\end{theorem}
+
+Together with the entropy identity of \cite{entropy}, this bound implies failure of neighborhood overlap concentration whenever the de Almeida--Thouless factor exceeds one. The Gaussian comparison in Section~6 of that note transfers this implication to independent centered bonds with uniformly integrable squares and to profiles with exceptional rows.
+
+Our use of a common cascade, local overlap perturbations, and a square-root average of the field parameters follows the strategy of \cite[Section~4]{al}. We work with a single variance per site. The cascade is used to synchronize the row overlaps. A pointwise comparison at the minimum suffices. The only spin-glass theorem invoked below is the synchronization theorem of Panchenko \cite[Theorem~4]{panchenko}.
+
+For the proof add $1-\sum_j S_{ij}$ to each diagonal entry, keeping the name $S$. Thus $S$ is stochastic and $a=n^{-1}\sum_{ij}S_{ij}^2\to0$. Take a centered Gaussian process $H$ with covariance
+\begin{equation*}
+ \E H(\sigma)H(\tau)=\frac12(\sigma\tau)^\top S(\sigma\tau)
+\end{equation*}
+where products are coordinatewise. The change from the off-diagonal Hamiltonian inside the $\beta$ term is an independent centered Gaussian constant of variance $\frac12\sum_i S_{ii}$. It does not affect the expected log partition sum.
+
+\section{A small sample of rows}\label{s:rows}
+
+There exists a deterministic list $i_1,\ldots,i_m$, allowing repetitions, with $m=\lceil n\sqrt a\rceil$, such that
+\begin{equation}\label{e:rows}
+ \sup_{x\in[-1,1]^n}\left|\frac1n\|Sx\|_2^2-\frac1m\sum_{b=1}^m(Sx)_{i_b}^2\right|\le 8 a^{1/4}.
+\end{equation}
+Indeed for independent uniform indices, symmetrization and the Rademacher contraction inequality for $z^2$ on $[-1,1]$ bound the expected supremum by
+\begin{equation*}
+ \frac8m\E\sup_{x\in[-1,1]^n}\left|\sum_b\epsilon_b(Sx)_{i_b}\right|
+ =\frac8m\E\left\|\sum_b\epsilon_b S_{i_b,\cdot}\right\|_1
+ \le8\sqrt{na/m},
+\end{equation*}
+where $\epsilon_b$ are independent uniform signs. The last step uses Cauchy--Schwarz and the second moment of the Euclidean norm. Fix one such list for each $n$.
+
+\section{A marked cascade}\label{s:marks}
+
+We recall the facts needed about the cascade, including the conditioning of spins on the depth of a common ancestor. Fix integer $K\ge2$. Set $\zeta_j=(j+1)/(K+1)$ for $0\le j<K$ and $w=\zeta_0$. At each vertex of depth $j<K$ on the tree with countably many children place an independent Poisson point process on $(0,\infty)$ with intensity $\zeta_j u^{-1-\zeta_j}\dd u$. Its atoms are the edge weights to the children. Each non-root vertex receives additionally a random mark, independent of all edge weights and conditionally independent of other branches given ancestor marks, with the same transition rule at each depth. The root is deterministic. For a leaf $\alpha\in\mathbb N^K$, write $W_\alpha$ for the product of its edge weights and $\pi_\alpha=W_\alpha/\sum_\gamma W_\gamma$.
+
+Let $Z_\alpha>0$ be a function of marks along a path, with all positive moments finite as will be the case for our finite Gaussian partition sums. The leaf sampling weights are proportional to $\pi_\alpha Z_\alpha$. Write $X_K=\log Z_\alpha$ and, recursively using the mark at level $j+1$,
+\begin{equation}\label{e:markrec}
+ X_j=\zeta_j^{-1}\log \E_{j+1} e^{\zeta_j X_{j+1}} .
+\end{equation}
+The following facts will be used.
+\begin{enumerate}
+\item For $L=\log\sum_\alpha\pi_\alpha Z_\alpha$, one has $\E L=X_0$ and $\Var L\le C_K$ independently of the marks and system size.
+\item Draw two leaves independently from the sampling weights conditionally on the tree and marks. Their common prefix length $k$ is uniform on $\{0,\ldots,K\}$ after averaging. Conditional on $k$, the two mark paths share the first $k$ transitions and are independent thereafter, with each transition law tilted by $e^{\zeta_j(X_{j+1}-X_j)}$.
+\end{enumerate}
+
+Here are the details. The sum of the atoms of a Poisson process of intensity $c\gamma u^{-1-\gamma}\dd u$ for $0<\gamma<1$ has Laplace transform $e^{-c\Gamma(1-\gamma)t^\gamma}$. It is almost surely positive and finite, has finite moments of all positive orders below $\gamma$ and finite second log moment. The moment assertions follow by integrating $1-\E e^{-tX}$ against $t^{-1-p}\dd t$ for $0<p<\gamma$ and $\E e^{-tX}$ against $t^{p-1}\dd t$ for negative moments of order $-p$. Multiplying its atoms by independent copies of a positive variable $V$ with finite $\gamma$ moment multiplies $c$ by $\E V^\gamma$, by the Poisson mapping theorem. Applying this observation from the bottom up proves that $W=\sum W_\alpha$ is such a stable sum of index $\zeta_0$, since the indices increase strictly.
+
+Multiply each edge weight from level $j$ by $e^{X_{j+1}-X_j}$. Conditional on ancestor marks the transformed weights have unchanged intensity and carry independent marks with the tilted transition law by \eqref{e:markrec}. Reordering children by these weights recursively gives an ordinary cascade independent of the reindexed tilted mark tree. The transformed total weight $\widetilde W$ then has the law of $W$ and $L=X_0+\log\widetilde W-\log W$, proving the expectation and variance bounds. Sampling uses the transformed weights alone. For $1\le j\le K$, the total weights below all prefixes at level $j$ are conditionally a Poisson process of index $\zeta_{j-1}$ given earlier edge weights. This follows by multiplying by the subtree weights and superposing the processes of the parents. The scale is finite almost surely since the sum of the $\zeta_{j-1}$ powers of the parent weights is finite by the same stable sum argument with indices $\zeta_\ell/\zeta_{j-1}$ for $\ell<j-1$. For an atom sum $X=\sum u$ of index $\gamma$, the expected sum of normalized squares is
+\begin{equation*}
+ \E\sum_u (u/X)^2
+ =\int_0^\infty t e^{-c\Gamma(1-\gamma)t^\gamma}
+     c\gamma\Gamma(2-\gamma)t^{\gamma-2}\dd t=1-\gamma
+\end{equation*}
+by the Poisson integration formula. Thus $\mathbb P(k\ge j)=1-\zeta_{j-1}$. The probabilities and the conditional mark laws follow.
+
+\section{Perturbation and common depth}\label{s:pert}
+
+For two pairs $(\alpha,\sigma),(\alpha',\sigma')$, let $k$ be their common prefix length for the leaves, $\theta=k/K$ and
+\begin{equation*}
+ U_i=\one_{\{k\ge1\}}\sigma_i\sigma_i'
+ \quad\text{and}\quad R_b=(SU)_{i_b}\qquad(1\le b\le m).
+\end{equation*}
+Enumerate the monomials $M_l(x,y)=x^{p_l}y^{d_l}$ with $p_l,d_l$ nonnegative integers of positive total degree. For each $b$ and $1\le l\le K$ take independent centered Gaussian processes $G_{bl}(\alpha,\sigma)$ of covariance $M_l(\theta,R_b)$. These kernels are positive semidefinite with diagonal one and can be realized using the marks in Section~\ref{s:marks}. Indeed for $d=d_l>0$ use the unit vector $v_b(\sigma)=(\sqrt{S_{i_bj}}\sigma_j)_j$ and its $d$-fold tensor power, and for $d=0$ use the scalar one. Multiply their inner product by the depth factor $c(k)=(k/K)^{p_l}\one_{\{k\ge1\}}$, with the zeroth power equal to one. At each depth $j\ge1$ use an independent standard Gaussian vector per vertex, project it onto the tensor at $\sigma$, multiply by $\sqrt{c(j)-c(j-1)}$ and sum along the path.
+
+For $t\in[0,1]$ and $y_i\ge0$, attach independent copies $H^\ell,g^\ell$ of the interaction process and independent standard site Gaussians to the first level. Set $s=a^{-1/8}$, take coefficients $z_{bl}\in[1/2,3/2]$, and use the exponent
+\begin{equation*}
+ A(\alpha,\sigma)=\sqrt{Bt}\,H^{\alpha_1}(\sigma)+
+ \sum_i(h+\sqrt{2y_i}\,g_i^{\alpha_1})\sigma_i+
+ s\sum_{b=1}^m\sum_{l=1}^K z_{bl}G_{bl}(\alpha,\sigma).
+\end{equation*}
+Let $Z_\alpha=\sum_\sigma e^{A(\alpha,\sigma)}$ and $L=\log\sum_\alpha\pi_\alpha Z_\alpha$. Use $\av{\cdot}$ for independent replicas sampled with weights proportional to $\pi_\alpha e^{A(\alpha,\sigma)}$. With $\bar y=n^{-1}\sum_i y_i$ define
+\begin{equation*}
+ F(t,y,z)=\frac{Bt}4+\bar y-\frac1n\E L+\frac{8s^2}n\sum_{b,l}(z_{bl}-1)^2 .
+\end{equation*}
+Write $F^0$ for the expression with both perturbation and penalty omitted. The following formulas use $U$ from replicas one and two and $\mathbb E\av{\cdot}$ for their averaged law.
+\begin{align}
+ \partial_t F&=\frac B{4n}\E\av{U^\top S U}
+ \quad\text{and}\quad n\partial_{y_i} F=\E\av{U_i},\label{e:der}\\
+ \partial_{z_{bl}}\E L&=s\,\E\av{G_{bl}}=s^2 z_{bl}(1-\E\av{M_l(\theta,R_b)}).\label{e:pertder}
+\end{align}
+These follow by Gaussian integration by parts. For example the two-replica covariance of the first term of $A$ is $Bt\, U^\top S U/2$ and its self covariance is $Btn/2$. Formula \eqref{e:der} includes one-sided derivatives at zero. One justification is to truncate the tree to finitely many children per vertex, indexing them by decreasing unmarked weights. For fixed parameters the normalized samples converge by finite total mass. The expected logarithms converge by bounding the log from below by the contribution of the first path, whose log has finite absolute mean, and from above by the full log, integrable by Section~\ref{s:marks}. The integrated identities pass by bounded convergence, with continuity of the replica expectations following from domination of all partition sums on compact parameter sets by the sum with absolute Gaussian coordinates and bounded amplitudes. This sum is finite almost surely by conditional expectation over the independent marks given the cascade weights. The same estimates apply to finite moments of $G_{bl}$ in the Gibbs law. For the latter one can also use Cauchy--Schwarz and Jensen on the inverse partition sum with the normalized unmarked sampling weights, giving bounds uniform in the truncation. In particular
+\begin{equation}\label{e:cost}
+ \sup_{t,y,z}|F(t,y,z)-F^0(t,y)|\le C s^2mK/n\longrightarrow0
+\end{equation}
+at fixed $K$ by \eqref{e:pertder}, since $a\ge1/n$.
+
+Write $\mathcal E$ for expectation under the averaged replica law $\E\av{\cdot}$.
+
+\begin{lemma}\label{l:gg}
+Uniformly in $t,y$ and every minimizing $z$ of $F(t,y,\cdot)$, we have
+\begin{equation}\label{e:gg}
+ \lim_{K\to\infty}\limsup_{n\to\infty}
+ \max_{b\le m}\mathcal E\big[(R_b-\mathcal E[R_b\mid\theta])^2\big]=0,
+\end{equation}
+where the inner conditional expectation always refers to the averaged replica law.
+\end{lemma}
+\begin{proof}
+Fix a coordinate $z_{bl}$ and denote displacement in this coordinate by $u$. Write $L(u)$ for the new random log partition sum and $\ell(u)=\E L(u)$. By \eqref{e:pertder}, its derivative in absolute value is at most $3s^2$ on the indicated box. The penalty thus forces the minimizer to be interior with $|z_{bl}-1|\le3/16$. Minimality and the vanishing first derivative give
+\begin{equation*}
+ \ell(u)-\ell(0)-u\ell'(0)\le 8s^2 u^2\qquad (|u|\le1/4).
+\end{equation*}
+For $s\ge4$ use $u=\pm1/s$. For either sign,
+\begin{equation*}
+ \log\av{\exp(u(sG_{bl}-\ell'(0)))}
+ =L(u)-L(0)-u\ell'(0).
+\end{equation*}
+The variance bound of Section~\ref{s:marks} controls the expected absolute centered fluctuations of the right side by $2\sqrt{C_K}$. Bounding the exponential of the absolute value by the sum for the two signs and using Jensen's inequality yields
+\begin{equation*}
+ \E\av{|G_{bl}-\E\av{G_{bl}}|}\le\log2+8+4\sqrt{C_K}.
+\end{equation*}
+Let $f$ be a function of the overlaps $(\theta,R_b)$ of the first $d\ge2$ replicas with $|f|\le1$. Write $M_{ij}$ for $M_l$ evaluated at this pair of overlaps of replicas $i,j$. Integration by parts in the process $G_{bl}$ gives
+\begin{equation*}
+ \E\av{fG_{bl}(\alpha^1,\sigma^1)}
+ =s z_{bl}\E\av{f(1+\textstyle\sum_{j=2}^d M_{1j}-dM_{1,d+1})}.
+\end{equation*}
+Subtracting the product of the means and using \eqref{e:pertder} proves
+\begin{equation}\label{e:ggbound}
+ \left|d\E\av{fM_{1,d+1}}-\E\av f\,\E\av{M_{12}}-\sum_{j=2}^d\E\av{fM_{1j}}\right|\le C'_K/s .
+\end{equation}
+
+If \eqref{e:gg} failed, choose $K\to\infty$ and for each $K$ choose $n$ sufficiently large that $C'_K/s\to0$ while that conditional variance stays bounded away from zero for some $b,t,y,z$. By compactness pass to a limit of the two infinite overlap arrays. Both are weakly exchangeable jointly, positive semidefinite, bounded and have diagonal one. Equation~\eqref{e:ggbound} gives the joint Ghirlanda--Guerra identities for all monomials and hence all continuous functions of the pair of overlaps, first for continuous $f$ and then for bounded measurable functions by measure uniqueness. The hypotheses of \cite[Theorem~4]{panchenko} hold with two species of equal weights. The arrays even admit approximation by ordinary spin overlaps. For the first species, each auxiliary coordinate chooses a uniform depth from $1,\ldots,K$ and independent random signs indexed by the prefixes at that depth. For the second, each coordinate chooses $j$ with probability $S_{i_b j}$ and multiplies $\sigma_j$ by an independent random sign indexed by the first branch. These choices are independent across coordinates and common to all replicas. Conditional laws of large numbers produce $\theta$ and $R_b$ respectively.
+
+Panchenko's theorem gives both limiting overlaps as nondecreasing functions of their arithmetic mean. The first has the continuous uniform distribution on $[0,1]$ by Section~\ref{s:marks}. Every value with more than one preimage under a nondecreasing function on an interval belongs to a countable set, since its preimage contains an interval of positive length. Consequently the second overlap is almost surely a measurable function of the first. Approximate this function in squared mean by a continuous function $g$. Along the sequence the conditional variance is bounded by $\E\av{(R_b-g(\theta))^2}$, whose limit can thus be made arbitrarily small. This is a contradiction.
+\end{proof}
+
+\begin{corollary}\label{c:der}
+At each minimizing $z$ of $F(t,y,\cdot)$ set $p_i=n\partial_{y_i} F$. Uniformly in $t,y$ and the choice of minimizer,
+\begin{equation}\label{e:ineq}
+ \partial_t F\ge\frac B{4n}p^\top S p-e_{n,K},
+ \qquad e_{n,K}\ge0,\qquad\lim_{K\to\infty}\limsup_{n\to\infty} e_{n,K}=0.
+\end{equation}
+\end{corollary}
+\begin{proof}
+Let $p_i(k)$ denote the conditional expectation of $U_i$ given common prefix length $k$ in the averaged law. For $k=0$ this equals zero. For $k\ge1$ let $m_i$ be the one-leaf mean of $\sigma_i$ as a function of the path marks. By Section~\ref{s:marks}, $p_i(k)$ equals the second moment of the conditional mean of $m_i$ given the first $k$ marks under the tilted path law. Thus $p_i(k)$ is nonnegative and increasing in $k$. In particular, since $S$ is entrywise nonnegative,
+\begin{equation*}
+ \E\av{p(k)^\top S p(k)}\ge p^\top S p
+\end{equation*}
+by nonnegative covariance of two increasing functions of the same random variable.
+
+Put $V=U-p(k)$. Its conditional mean given $k$ vanishes and $\|V\|_2\le 2\sqrt n$. By \eqref{e:rows} with $x=V/2$,
+\begin{equation*}
+ \frac1n\E\av{\|SV\|_2^2}
+ \le 32 a^{1/4}+\frac1m\sum_b\E\av{(R_b-(S p(k))_{i_b})^2}.
+\end{equation*}
+This vanishes in the iterated limit by Lemma~\ref{l:gg}. The term $n^{-1}\E\av{V^\top S V}$ therefore vanishes by Cauchy--Schwarz. Expanding the time derivative in \eqref{e:der} finishes the proof.
+\end{proof}
+
+\section{Comparison at a minimum}\label{s:minimum}
+
+Define $\phi(x)=x-\E\log(2\cosh(h+\sqrt{2x}\,G))$ for $x\ge0$. Its derivative by the heat equation is $\phi'(x)=\E\tanh^2(h+\sqrt{2x}\,G)\in[0,1]$. The map $r\mapsto\phi(r^2)$ is convex for $r\ge0$. Indeed differentiating the density in the variance gives
+\begin{equation*}
+ \frac{\mathrm d^2}{\mathrm dr^2}\phi(r^2)=2\E G^2\tanh^2(h+\sqrt2\,rG)\ge0
+ \qquad(r>0).
+\end{equation*}
+At $t=0$ without perturbation only the first mark matters, so \eqref{e:markrec} gives
+\begin{equation}\label{e:at0}
+ F^0(0,y)=\frac1n\sum_i\left(y_i-\frac1w\log \E(2\cosh(h+\sqrt{2y_i}\,G))^w\right)
+ \ge\frac1n\sum_i\big(\phi(y_i)-w y_i\big).
+\end{equation}
+This is the Gaussian exponential concentration bound for a $\sqrt{2y_i}$-Lipschitz function of $G$.
+
+Fix $\delta>0$ and put $r_i=\sqrt{y_i+\delta}$, $\bar r=n^{-1}\sum_i r_i$ and $\gamma=1-2w>0$. Consider the smooth trial function
+\begin{equation*}
+ V(t,y)=\gamma\phi(\bar r^2+Btq/2)-Btq^2/4 .
+\end{equation*}
+At $t=0$, convexity and $\phi'\le1$ give $V(0,y)\le\gamma n^{-1}\sum_i\phi(y_i)+\delta$. Since $2\phi(x)-x\ge x/2-C_h$ for some constant $C_h$ by the linear growth of $\log(2\cosh x)$ in $|x|$, \eqref{e:at0} yields
+\begin{equation}\label{e:coerc}
+ F^0(0,y)-V(0,y)\ge w\bar y/2-C_h w-\delta.
+\end{equation}
+
+For $d=\gamma\phi'(\bar r^2+Btq/2)$ and $v_i=n\partial_{y_i}V=d\bar r/r_i$, one has
+\begin{equation}\label{e:trial}
+ \partial_t V=\frac B4(2qd-q^2)\le\frac B4d^2\le\frac B{4n}v^\top S v.
+\end{equation}
+To prove the last inequality, $(I,J)$ with probabilities $S_{ij}/n$ has uniform marginals. Jensen's inequality gives $\E(1/(r_Ir_J))\ge e^{-2\E\log r_I}\ge\bar r^{-2}$.
+
+For fixed $n,K$, minimize
+\begin{equation*}
+ F(t,y,z)-V(t,y)+(e_{n,K}+\varepsilon)t
+\end{equation*}
+over $t\in[0,1]$, $y\ge0$ and $z$ in its box, with $\varepsilon>0$. This is possible by \eqref{e:coerc}, \eqref{e:cost} and the uniform bounds on the time derivatives. If the minimum were attained at $t>0$, its time derivative would be nonpositive, including at $t=1$ by the left derivative. At this point $z$ minimizes $F(t,y,\cdot)$, and $p_i=n\partial_{y_i} F\ge v_i$ by the one-sided derivative test in each coordinate, with equality on interior coordinates. Since $v_i\ge0$ and $S$ has nonnegative entries, \eqref{e:ineq} and \eqref{e:trial} give
+\begin{equation*}
+ \partial_t F-\partial_t V+e_{n,K}+\varepsilon\ge \frac B{4n}(p^\top S p-v^\top S v)+\varepsilon>0 .
+\end{equation*}
+This contradiction places the minimum at time zero. Letting $\varepsilon\downarrow0$ and using \eqref{e:cost} at the two endpoints yields uniformly in $y$
+\begin{equation*}
+ F^0(1,y)\ge V(1,y)-C_h w-\delta-e_{n,K}-C s^2mK/n .
+\end{equation*}
+
+Finally set every $y_i=\lambda^2/2$. Jensen's inequality for the leaf weights gives $F^0(1,y)\le B/4+\lambda^2/2-p_S$ since each unperturbed leaf has the ordinary disorder law. Sending $n\to\infty$, then $K\to\infty$, then $\delta\downarrow0$, gives
+\begin{equation*}
+ \limsup_{n\to\infty}p_S
+ \le B/4+\lambda^2/2-\phi((\lambda^2+Bq)/2)+Bq^2/4.
+\end{equation*}
+Expanding $\phi$ yields Theorem~\ref{t:rs}.
+
+\begin{thebibliography}{9}
+\bibitem{al} P.~M. Aronow and P. Lopatto. \emph{The Parisi formula for the Edwards--Anderson model in the high-dimensional limit}. \href{https://hexagonmath.org/pdf/2610.00155v1}{Hexagon 2610.00155v1}.
+\bibitem{panchenko} D. Panchenko. \emph{The free energy in a multi-species Sherrington--Kirkpatrick model}. Annals of Probability \textbf{43} (2015), 3494--3513. \href{https://arxiv.org/abs/1310.6679}{arXiv:1310.6679}.
+\bibitem{entropy} \emph{Gaussian observations, entropy and the necessity of the de Almeida--Thouless condition}. Companion research draft, \texttt{EA\_AT\_entropy.tex}.
+\end{thebibliography}
+\end{document}

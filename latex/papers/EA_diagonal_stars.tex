@@ -1,0 +1,243 @@
+\documentclass[11pt]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,booktabs,microtype}
+\usepackage[a4paper,margin=1.08in]{geometry}
+\usepackage[colorlinks=true,allcolors=blue]{hyperref}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{proposition}[theorem]{Proposition}
+\newcommand{\E}{\mathbb E}
+\newcommand{\PP}{\mathbb P}
+\newcommand{\R}{\mathbb R}
+\newcommand{\Var}{\operatorname{Var}}
+\newcommand{\tr}{\operatorname{tr}}
+\newcommand{\op}{\mathrm{op}}
+\newcommand{\HS}{\mathrm{HS}}
+\newcommand{\one}{\mathbf 1}
+\newcommand{\av}[1]{\langle #1\rangle}
+\newcommand{\dd}{\,\mathrm d}
+\numberwithin{equation}{section}
+\setlength{\emergencystretch}{1em}
+\newcommand{\Cov}{\operatorname{Cov}}
+\title{Stars between consecutive diagonal cuts\\
+\large A lower cutoff for Hermite degree in planar Gaussian EA}
+\author{EA project research draft}
+\date{December 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+For the product of two ground-state spins in a free square at distance $d$, the squared Hermite mass below $1.066\,d$ is exponentially small. We refine the overlapping-star comparison by selecting only the vertices between two consecutive diagonal cuts crossed exactly once by the odd bonds. This restricts the possible sharing of a bond to two selected neighbors per vertex. Keeping successive discrete second differences in the angular bound also improves the upper constant for the overlap half-level. A finite interval calculation verifies the numerical inequalities.
+\end{abstract}
+
+\section{Statements}
+On the nearest-neighbor square $[L]^2$ with free boundary and independent standard Gaussian couplings $J_e$, take an Ising spin word $\sigma$ maximizing $\sum_{e=vw} J_e\sigma_v\sigma_w$. For $x\ne y$ put $f=\sigma_x\sigma_y$ and $d=|x-y|_1$. The product $f$ is almost surely unique. In the orthonormal Gaussian Hermite basis, sample $\alpha$ from $\pi(\alpha)=\widehat f(\alpha)^2$. Put
+\[
+ A=\{e:\alpha_e\text{ odd}\},\qquad
+ \mu_e=\alpha_e-\one_{\{e\in A\}},\qquad D=\sum_e\alpha_e,\qquad
+ H_j=\sum_e(\mu_e-2j)_+ \quad(j\ge1).
+\]
+For a square window $W$ of side $r\ge2$ and $0\le p\le1$, let $C_W(p)$ be the mean of $\E_\pi(1-p)^D$ over ordered distinct pairs in $W$. This equals the mean correlation of their spin products between disorders of correlation $1-p$ by Mehler's identity. Write $p_{1/2}(W)$ for the value giving $C_W(p)=1/2$.
+
+\begin{theorem}
+There are constants $a,B>0$ independent of the sites and size such that
+\[
+ \pi\{D\le 1.066\,d\}\le B e^{-ad}.
+\]
+Moreover $\limsup_{r\to\infty}\sup_{L,W}r p_{1/2}(W)< 0.5635$.
+\end{theorem}
+
+We use the local ray test of \cite{star,overlap}. Section~2 improves the assignment of the excess degrees among stars and Section~4 uses a sum of penalties for larger exponents. The auxiliary file \texttt{verify\_diagonal\_stars.py} supplies the interval checks in Sections~3 and 4.
+
+\section{Choosing centers}
+
+Fix a finite sequence of nonnegative numbers $c_j$, and define
+\[
+ b(m)=m+\sum_j c_j(m-2j)_+,\qquad
+ 0<q<1/5 .
+\]
+For a four-vector $\mu$ of nonnegative even integers let $o(\mu)$ count positive entries among the first two coordinates, and let $\chi(\mu)$ equal one if exactly one entry is positive and this entry is among the first two, and zero otherwise. For $\mu\ne0$ set
+\begin{equation}\label{w}
+ \omega(\mu)=\frac{\sum_i b(\mu_i)-(3+o(\mu))q}{1+\chi(\mu)} .
+\end{equation}
+
+Let $X$ be a four-dimensional standard normal, $\gamma_*=(1,1,0,0)$, and $R_i=\{|X_i|>\sum_{j\ne i}|X_j|\}$. Call $g$ admissible if $g\in L^2$, it is odd in each of the first two coordinates and even in the other two, and for $i=1,2$ it is constant on each of the two rays of $R_i$ in coordinate $i$ at almost every fixed other triple.
+
+\begin{lemma}\label{lem:charge}
+Suppose for every admissible $g$ we have
+\begin{equation}\label{local}
+ \sum_{\mu\ne0}\omega(\mu)|\widehat g(\gamma_*+\mu)|^2
+ \ge q|\widehat g(\gamma_*)|^2 .
+\end{equation}
+Then for any $q'<q$ there are constants $a,B>0$ such that
+\[
+ \pi\left\{D+\sum_j c_jH_j\le(1+q')d\right\}\le Be^{-ad}.
+\]
+\end{lemma}
+\begin{proof}
+Gauge reversal at a vertex shows that the odd-degree vertices of $A$ are exactly $x,y$. Choose a diagonal height $h(z)=\pm z_1\pm z_2+\mathrm{const}$ with $h(x)=0$ and $h(y)=d$. Every bond connects consecutive layers. For $0\le i<d$, the cut between heights $i$ and $i+1$ has odd intersection with $A$. At most $(|A|-d)/2$ of these cuts have more than one odd bond.
+
+For $1\le i<d$ select a center at height $i$ whenever both cuts immediately before and after that layer have a single odd bond. By parity those two bonds share their vertex in this layer. Take this vertex as center. It has exactly two incident odd bonds. The number $N$ of centers satisfies
+\begin{equation}\label{n}
+ N\ge d-1-(|A|-d).
+\end{equation}
+There is at most one center per layer. Every pair of neighboring centers is joined by the unique odd bond of their shared cut. In particular the graph on centers consists of chains, and even bonds cannot be shared.
+
+Order the two odd bonds first in each selected star, padding lower degree vertices with ignored Gaussian coordinates. Fix $A$ with positive probability and condition also on the exterior Hermite indices at a star. Then the conditional law inside is proportional to squared Hermite coefficients of an admissible function. Indeed if a bond dominates the sum of all others at the vertex it must be satisfied, and varying its magnitude along the ray adds a common increment to all satisfying spin words. Parity projection and taking exterior coefficients preserve this restriction \cite{overlap}.
+
+Call a bond excited when $\mu_e>0$. Write $\mu_v$ for the excess vector at $v$. Set $I_v=1$ when every neighboring \emph{selected} center has no excited bond outside the star at $v$, and set $I_v=0$ otherwise. Write $\omega(0)=0$. For each fixed $\epsilon>0$ choose $M<\infty$ sufficiently large, and put
+\[
+ Z_v=I_v\big(\min(M,\omega(\mu_v))-q\one_{\{\mu_v=0\}}\big).
+\]
+By \eqref{local}, the conditional mean given the exterior and $A$ is at least $-\epsilon$. For the truncation, a sequence of counterexamples of unit norm as $M\to\infty$ would have tight squared Hermite masses since $\omega$ grows at least linearly. Take a strongly convergent subsequence. The ray conditions are closed by measurability with respect to the clipped coordinate and the other three coordinates. Exhausting the coefficients in the limit would contradict \eqref{local}.
+
+We claim the deterministic inequality
+\begin{equation}\label{bound}
+ \sum_v Z_v\le\sum_e b(\mu_e)-qN .
+\end{equation}
+A center is touched if it has an excited incident bond. The centers with no negative contribution are exactly the touched centers and their neighbors among the centers. We must pay $q$ for each of these centers in addition to all positive terms in the sum. Group excited bonds as follows.
+\begin{itemize}
+\item At each touched center $v$ with $I_v=1$ and at least two excited bonds, group all its excited incident bonds. No other contributing center uses any of these bonds, since a neighbor sharing such a bond fails its exterior test. The selected endpoints of the group and their selected neighbors number at most $3+o(\mu_v)$. Indeed the center and its two neighbors account for at most three, and each shared excited odd bond adds at most one more. Formula \eqref{w} therefore pays both the term at $v$ and the required charges from this group.
+\item Take all remaining excited bonds singly. An odd bond touches at most two consecutive centers, hence covers at most four centers including their neighbors. Any contributing endpoint has just this one excitation and receives at most $(b(\mu_e)-4q)/2$. An even bond touches at most one center and covers at most three. Its sole possible contribution is at most $b(\mu_e)-3q$.
+\end{itemize}
+All charges fit since $b(m)\ge2$ for positive even $m$. The covered sets may overlap, which can only lower the cost. This proves \eqref{bound}.
+
+Partition the centers into four residue classes of their height modulo four. Within a class, every other $Z_w$ is measurable outside the star at $v$. Exposing the variables in each class in sequence gives conditional means at least $-\epsilon$. The bounded-increment martingale inequality, at deviation $\epsilon N/4$ in each class, gives $\sum_v Z_v\ge -2\epsilon N$ except with probability at most $4e^{-a_\epsilon N}$ conditional on $A$. If $N\ge d/2$, then outside this exceptional event
+\[
+ D+\sum_j c_j H_j\ge |A|+(q-2\epsilon)N
+ \ge d+(q-2\epsilon)(d-1)
+\]
+by \eqref{n}. If $N<d/2$, already $|A|>3d/2-1$. Choose $2\epsilon<q-q'$ and average over $A$, increasing the constant for bounded $d$.
+\end{proof}
+
+\section{Local test and the finite bounds}
+
+For reproducibility we give the precise changes to the projected gradient estimate of \cite{overlap}. Use the two polynomials specified by the integer table \texttt{probes} in \texttt{verify\_diagonal\_stars.py}. Each row $(i,j,k,l,p_0,p_1)$ adds to polynomial $P_\nu$ the term
+\[
+ p_\nu X_1^{2i}X_2^{2j+1}\left(X_3^{2k} X_4^{2l}
+       +\one_{\{k\ne l\}} X_3^{2l}X_4^{2k}\right)\qquad(\nu=0,1).
+\]
+Take $P=P_0$ for the unweighted degree and $P=P_1$ for the angular estimates.
+
+Set $V_1=P\one_{R_1}$, $V_2$ by swapping coordinates one and two, $V_3=V_4=0$. Put $v_{i,\alpha}=\E V_i H_\alpha(X)$ with $H_\alpha$ the normalized multivariate Hermite polynomial, and
+\[
+ u=\E X_2V_1,\qquad d_\gamma=\sum_{i:\gamma_i>0}\sqrt{\gamma_i}\,v_{i,\gamma-\mathbf e_i}.
+\]
+If the left side of \eqref{local} is finite, $g$ has square-integrable Gaussian gradient. The ray restriction gives $\langle V,\nabla g\rangle=0$. As $d_{\gamma_*}=2u$, Cauchy--Schwarz reduces \eqref{local} to
+\begin{equation}\label{test}
+ 4u^2>q \sum_{\mu\ne0} d_{\gamma_*+\mu}^2/\omega(\mu).
+\end{equation}
+
+Set $R=129$, $T=\|V\|_2^2-\sum_{|\alpha|\le R,i}v_{i,\alpha}^2$. The computation through $|\mu|\le R-1$ uses the denominator in \eqref{w} with
+\[
+ \sum_i b(\mu_i)\ge m+\sum_{j=1}^{64}c_j(m-2j h)_+,\qquad
+ m=|\mu|,\quad h=\#\{i:\mu_i>0\}.
+\]
+All later $c_j$ are zero. Call this upper bound on the finite sum $B_0$. For the remaining terms write
+\[
+ D_h(m)=m+\sum_{j=1}^{64} c_j(m-2jh)_+.
+\]
+The ordinary part of the tail, corresponding to the one in $1+\chi$, is bounded by
+\[
+ B_1=\frac{R+3}{D_4(R+1)-5q}T .
+\]
+Indeed $(m+2)/(D_4(m)-5q)$ decreases, and the normalized gradients $\nabla H_\gamma/\sqrt{|\gamma|}$ are orthonormal and supported in vector degrees above $R$ on this tail.
+
+Only a single odd excitation contributes to the extra copy. For $\mu=(m,0,0,0)$ its numerator before squaring is
+\[
+ \sqrt{m+1}\,v_{1,(m,1,0,0)}+v_{2,(m+1,0,0,0)}
+\]
+and the other case follows by symmetry. Define $U=X_2P$, $\mathcal L=\partial_2-X_2$ and
+\[
+ C_2=\left(
+ \|\one_{R_1}(\partial_1^2+\mathcal L^2)U\|_2+
+ 2\|\one_{R_1}\partial_1\mathcal L U\|_2
+ \right)^2 .
+\]
+Then $\sum_{m\ge2}m(m-1)v_{1,(m,1,0,0)}^2\le C_2$ as in \cite[Section 3]{overlap}. In detail, twice differentiate the partial average $\E_{234}X_2V_1$ for $X_1>0$ using positive half-normal variables for the last three coordinates. Each upper boundary term is the integral of $\mathcal L$ on the polynomial. Both lower terms vanish because $X_2^2$ divides $U$. The average and its first derivative vanish at zero. Thus the squared norm of its second derivative is at most $C_2$ by Jensen and the triangle inequality, using separate evenness of each squared polynomial. The Hermite derivative formula gives the sum. In weight $1/m$, the second terms in the two numerators have total squared norm at most $T/(R+1)$, since every coefficient there occurs once. The triangle inequality therefore gives the remaining bound
+\[
+ B_2=\frac{R+1}{D_1(R+1)-4q}
+ \left(\sqrt{\frac{2(R+2)C_2}{(R+1)^2R}}+\sqrt{\frac{T}{R+1}}\right)^2 ,
+\]
+using monotonicity of $m/(D_1(m)-4q)$.
+
+The verifier uses interval arithmetic with common denominator $10^{200}$, the even moments of $\one_{R_1}$ by the orthant recurrence in \cite[Section 5]{overlap}, and the ordinary integer-coefficient Hermite polynomials, postponing factorial normalization to the squares. For $P_0$ some intermediate checks are
+\[
+ 3.40075<10^{-12}4u^2<3.40076,\
+ 9.04506<10^{-12}T<9.04507,\
+ 1.39749<10^{-15}C_2<1.39750 .
+\]
+With $c_j=0$ and $q=0.06605$ the calculation gives $4u^2/(B_0+B_1+B_2)>q$. Lemma~\ref{lem:charge} proves the first theorem assertion.
+
+\section{Successive angular remainders}
+
+Put $\eta=.066$. For fixed $a\in(\eta,1/5)$ and $s>0$ define
+\[
+ z=e^{-2s},\qquad w=\frac{2e^{-as}-az}{2-a},\qquad
+ \tau=-\tfrac12\log w,\qquad \xi=z/w.
+\]
+Then $w'=-a(w-z)$ and $z<w<1$. Suppose Lemma~\ref{lem:charge} applies for some $q>a$ and nonnegative coefficients satisfying
+\begin{equation}\label{angular}
+ c_j\le C(a,s)\xi^{j-1},\qquad
+ C(a,s)=\frac{a(w-z)^2}{2w(1-w)(1-\eta/2)}.
+\end{equation}
+We claim that uniformly over such $s$ for these fixed parameters,
+\begin{equation}\label{boundangular}
+ \E_\pi e^{-sD/d}\le F_a(s)+o(1),\qquad
+ F_a(s)=\frac2\pi w^{3/2}\arcsin\!\left(\frac{e^{-s}}{\sqrt w}\right).
+\end{equation}
+
+Use the $d$ disjoint separating cuts parallel to the two coordinate axes, with cut degrees $N_i$. Put $O=D-\sum_i N_i$. Each $N_i$ is odd by parity and, with all other bonds fixed, the spin product is balanced under reversal of the cut. Borell's Gaussian noise stability bound gives $\E_\pi e^{-vN_i}\le (2/\pi)\arcsin(e^{-v})$ for $v\ge0$ as in \cite[Section 4]{overlap}.
+
+Set
+\[
+ f_s(x)=e^{-3\tau-(s-\tau)x},\quad
+ k=\frac{f_s(1)-f_s(3)}2,\quad
+ \ell(x)=f_s(1)-(x-1)k,\quad B_s=\frac{(f_s(1)-f_s(3))^2}{2f_s(1)} .
+\]
+On odd positive integers the exact second-difference identity is
+\[
+ f_s(N)=\ell(N)+B_s\sum_{j\ge1}\xi^{j-1}(N-1-2j)_+.
+\]
+Indeed the functions agree at one and three and their second differences at consecutive odd arguments agree since $f_s(1+2l)=f_s(1)\xi^l$. Each $N_i-1$ dominates the sum of all excesses $\mu_e$ in that cut. The positive-part terms are superadditive in these excesses. Also $k=B_s/(1-\xi)$, so the $kO$ arising from summing $\ell$ suffices for all bonds outside the cuts. Hence, with $v=D/d$,
+\begin{equation}\label{hi}
+ \frac1d\sum_i f_s(N_i)\ge
+ \ell(v)+\frac{B_s}d\sum_{j\ge1}\xi^{j-1}H_j.
+\end{equation}
+
+For $v\ge3$, Jensen and monotonicity give $\sum_i f_s(N_i)/d\ge f_s(v)\ge e^{-sv}$. On $[1+a,3]$ the line $\ell$ interpolates $e^{-sx}$ at the endpoints, hence dominates it. On $[1+\eta,1+a]$, the shortfall is bounded by
+\[
+ e^{-sv}-\ell(v)\le (1+a-v)e^{-s}(1-\eta/2)\frac{1-w}{a}.
+\]
+Indeed writing $w_b=(2e^{-bs}-bz)/(2-b)$, at $1+\eta$ the shortfall equals $e^{-s}(1-\eta/2)(w_\eta-w_a)$. The function $b\mapsto w_b$ is convex, by
+\[
+ w_b=z+\int_0^s 2e^{-2t}e^{-b(s-t)}\dd t,
+\]
+so $(w_\eta-w_a)/(a-\eta)\le(1-w_a)/a$. Convexity in $v$ proves the bound on the interval. Except with exponentially small probability, $v\ge1+\eta$ and $1+a-v\le d^{-1}\sum_j c_j H_j$ by the unweighted result and Lemma~\ref{lem:charge}. Now \eqref{angular} and \eqref{hi} cover the shortfall. Take expectations and apply the cut bound to get \eqref{boundangular}.
+
+For fixed $a$ the right side in \eqref{angular} is decreasing in $s$. Indeed $\xi$ decreases since $(\log\xi)'=-2+a(w-z)/w<0$. Write $D_s=w-z$, $I_s=(1-w)/a$, and $U_s=D_s^2-4z I_s$. Then $U_0=0$ and
+\[
+ U_s'=2(1-a)D_s^2-2U_s,\qquad
+ \partial_s\log C(a,s)=-2a+\frac{a D_s}{w}-\frac{U_s}{D_s I_s}<0.
+\]
+Thus the check at any right endpoint suffices for the full preceding interval. The function $F_a$ is decreasing as well since $w$ and $\xi$ decrease. Put $F_a(0)=1$.
+
+For $K=1,\ldots,115$ take $a_K$ equal to entry $K$ of \texttt{VALUES} in the verifier divided by $10^6$, numbering from zero. For instance $a_1=.122765$, $a_{50}=.095635$, $a_{100}=.083310$. At $s=K/100$ choose each $c_j$ for $1\le j\le64$ by rounding the right side of \eqref{angular} down to a multiple of $10^{-6}$, with one additional unit of downward rounding and a minimum of zero. The verifier checks the upper constraint by interval arithmetic and gives
+\[
+ 4u^2/(B_0+B_1+B_2)>q=a_K+10^{-6}
+\]
+for every such row with $P_1$. This proves \eqref{boundangular} at $a_K$ for $0<s\le K/100$.
+
+To finish take $N=32768$ and $t=.5635$. For a uniform ordered pair of distinct sites in the window, $d/r$ converges to the sum of two independent variables with density $2(1-x)$ on $[0,1]$. The resulting distribution function is $G(x)=2x^2-4x^3/3+x^4/6$ on $[0,1]$ and $G(x)=1-(2-x)^4/6$ on $[1,2]$. For the interval $[i/N,(i+1)/N]$ use $K_i=\lceil100t(i+1)/N\rceil$ and $s=-d\log(1-t/r)$. Discarding $o(1)$ of the pairs within distance $r^{-1/2}$ of any interval endpoint ensures $s\le K_i/100$ for large $r$ and $d\to\infty$. Also $s\ge ti/N$. Thus
+\[
+ \limsup_{r\to\infty}\sup_{L,W} C_W(t/r)\le
+ \sum_{i=0}^{2N-1} F_{a_{K_i}}(ti/N)
+       \big(G((i+1)/N)-G(i/N)\big)<0.49999 .
+\]
+The verifier uses 32 decimal digits in \texttt{mpmath.iv}. For positive arguments here it evaluates the arcsine as $\arctan(e^{-s}/\sqrt{w-e^{-2s}})$ away from zero. The sum lies in $(.4999823604,.4999823605)$. By continuity the bound stays below $1/2$ at a slightly smaller $t$ with the same row choices. This proves the theorem.
+
+\begin{thebibliography}{3}
+\bibitem{overlap} EA project. \emph{Overlapping stars in the Hermite spectrum of a ground-state spin product}. Research draft \texttt{EA\_overlapping\_stars.tex}.
+\bibitem{star} EA project. \emph{Projecting the four-bond test onto Gaussian gradients}. Research draft \texttt{EA\_projected\_star.tex}.
+\end{thebibliography}
+\end{document}

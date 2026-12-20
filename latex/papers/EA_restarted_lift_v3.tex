@@ -1,0 +1,218 @@
+\documentclass[11pt]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,booktabs,microtype}
+\usepackage[a4paper,margin=1.08in]{geometry}
+\usepackage[colorlinks=true,allcolors=blue]{hyperref}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{proposition}[theorem]{Proposition}
+\newcommand{\E}{\mathbb E}
+\newcommand{\PP}{\mathbb P}
+\newcommand{\R}{\mathbb R}
+\newcommand{\Var}{\operatorname{Var}}
+\newcommand{\tr}{\operatorname{tr}}
+\newcommand{\op}{\mathrm{op}}
+\newcommand{\HS}{\mathrm{HS}}
+\newcommand{\one}{\mathbf 1}
+\newcommand{\av}[1]{\langle #1\rangle}
+\newcommand{\dd}{\,\mathrm d}
+\numberwithin{equation}{section}
+\setlength{\emergencystretch}{1em}
+\newcommand{\Cov}{\operatorname{Cov}}
+
+\newcommand{\T}{\mathsf T}
+\newcommand{\Lo}{\mathsf L}
+\newcommand{\Hi}{\mathsf H}
+\newcommand{\Df}{\mathsf D}
+\newcommand{\Er}{\mathsf E}
+\title{A second moment comparison for long random deletions}
+\author{EA project research notes}
+\date{December 2026}
+\begin{document}
+\maketitle
+
+\section{The comparison}
+
+Consider the nearest-neighbor Ising model on $\prod_{i=1}^d\mathbb Z/L_i\mathbb Z$, $L_i\ge3$, with exponent
+\begin{equation*}
+ \sum_{ij}w_{ij}\sigma_i\sigma_j+\sum_i H_i\sigma_i,
+ \qquad w_{ij}\sim N(0,\beta^2/(2d)),\qquad H_i\sim N(h,v).
+\end{equation*}
+Edges are unoriented and inputs are independent, with fixed $\beta,v>0$ and $h\in\mathbb R$. Write $\E_B$ for expectation over disorder and two independent thermal samples on the graph off $B$, with spins extended by plus there. Write $\E_0$ for full expectation.
+
+Fix exponents $\nu,\lambda>0$. Let $v_0,\ldots,v_k$ be a geodesic, $0\le k\le d^\nu$. Suppose at least $d/2$ axes are unused by this geodesic. Fix a pool of at least $d/2$ such axes. Take an integer $W$ fixed independently of $d$ as specified below. Split the pool into $W+1$ parts with sizes differing by at most one. Independently for $1\le r\le k+W$ draw a uniform axis $\alpha_r$ in the part indexed by $r\bmod(W+1)$. Then each consecutive list of $W+1$ draws consists of distinct axes. Write $[a,b]=\sum_{r=a}^b e_{\alpha_r}$. Start the list $B$ with $v_0+[1,W]$ and append in layer $j$, $1\le j\le k$, the three vertices
+\begin{equation*}
+ v_j+[j,j+W-1],\qquad v_j+[j,j+W],\qquad v_j+[j+1,j+W].
+\end{equation*}
+These form a simple path by projection onto the original axes and distinctness within each layer. Its ends have distance $W$ from the two poles. Let $\mathcal U$ be the union of all possible lists, so $|\mathcal U|\le (3k+1)d^{W+1}$.
+
+\begin{theorem}\label{t:lift}
+One may choose a fixed $W$ depending only on $\beta,v,h,\nu,\lambda$ so that for all sufficiently large $d$, uniformly in the data above, any real test $G$ of the two spin samples fixed before the lift satisfies
+\begin{equation}\label{e:conclusion}
+ \left|\E_{\rm lift}\E_B G-\E_0 G\right|\le d^{-\lambda}(\E_0 G^2)^{1/2}.
+\end{equation}
+\end{theorem}
+
+Equivalently the density of the averaged two-sample law relative to the original two-sample law is within $d^{-\lambda}$ of one in $L^2$. Indeed all pairs have positive probability in the original law, and one may take $G$ equal to the density minus one. For any event of probability $p$ in the original law, its probability after the averaged deletion is at most $p+d^{-\lambda}\sqrt p$. In particular the exponent $\lambda$ can be arbitrarily large with the width $W$ chosen accordingly. This freedom concerns a family of path distributions. The width stays fixed as $d$ tends to infinity for each choice of the exponents.
+
+We use the ordered insertion of \cite[Section~2]{long}. After a stop we bound the contribution of a bounded final segment by a nonnegative test on the preceding disorder, then start a fresh expansion farther along the path. For tests that use the sites of the segment, the bound involves every possible assignment on these sites. We handle all such assignments by a single comparison with the full law at the end.
+
+\section{A relative estimate at a stop}\label{s:stop}
+
+An absence $\T$ does nothing. For an insertion at $u$, sample ordinary bonds to every present neighbor $i$, subtract $w_{iu}$ from each such field $H_i$ and give $u$ a new field with the specified signed measure. Each operation is linear on measures. The relative spin multipliers after a common division are one at plus and
+\begin{equation*}
+ x_u\exp\left(-2\sum_{i\sim u,\ i\ {\rm present}}w_{iu}\sigma_i\right)
+ \quad\text{at minus},\qquad x_u=e^{-2H_u}.
+\end{equation*}
+At the last insertion absence is evaluation at zero. The zero evaluation will only be used when no further site is inserted in that calculation.
+
+For $m\ge1$ interpolate evaluation at zero on $x_j=e^{-C_*m}(1+j/m)u$, $0\le j\le m$, averaging $u$ against a smooth probability density supported inside $(1,2)$. The resulting field density $q_m$ has mass one and vanishing moments of $x$ at orders one through $m$. Its supremum and total variation are bounded by $e^{Cm}$ by the interpolation denominators $m^{-m}j!(m-j)!$ on the unscaled mesh and the smooth change of variables to $H$. The support lies in $|H-C_*m/2|\le1$. Fix $C_*$ sufficiently large depending only on $\beta$, and set
+\begin{equation*}
+ m_-=\lfloor a\sqrt{\log d}\rfloor,\quad m_+=\lfloor A\sqrt{\log d}\rfloor,\quad
+ \Lo=q_{m_-},\quad \Hi=q_{m_+},\quad \Df=\Hi-\Lo,\quad \Er=\T-\Hi
+\end{equation*}
+with fixed $0<a<A$.
+
+\begin{lemma}\label{l:relative}
+Given arbitrary disorder on a preceding graph, apply a bounded number of insertions at list sites absent from this graph, forming a segment $J$. Define the test on the preceding graph by
+\begin{equation}\label{e:sum}
+ G_J^\sharp(\sigma)=\sum_{\tau\in\{\pm1\}^{2|J|}} |G(\sigma_{J^c},\tau)|
+ \quad\text{and put}\quad g=\av{G_J^\sharp}.
+\end{equation}
+Here $\sigma$ denotes both spin samples and the bracket is the thermal expectation before the segment. Use letters $\Lo,\Df$, with possibly a last letter $\Er$ or $\T-\Lo$, then evaluate the thermal mean of $G$. The absolute value after integration over the new letters and bonds has the following bounds, for $b>0$ depending only on $\beta$ and $d$ large depending on all fixed constants.
+\begin{enumerate}
+ \item With only $\Lo,\Df$ and at least $p\ge1$ differences the bound is $g d^{-ba^2p}$.
+ \item With last letter $\Er$ or $\T-\Lo$ the respective bounds are $g d^{-bA^2}$ and $g d^{-ba^2}$.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+If $g=0$, strict positivity of Gibbs probabilities implies that $G$ is zero for every extension of the preceding spins on $J$. Suppose $g>0$. For real fugacities in $[0,1]$ let $f$ be the thermal mean of $G_J^\sharp$ after all insertions. It dominates the absolute thermal mean of $G$. Against the initial two-sample law weighted by $G_J^\sharp/g$, its numerator divided by $g$ and the all-positive spin factor is a sum over negative sets in the two samples. The corresponding one-sample denominator is at least one, and is squared in $f$. In particular with at most $M$ insertions
+\begin{equation}\label{e:finite}
+ \sup_{x\in[0,1]^M}\E_{\rm new\ bonds}(f/g)^2\le C_M .
+\end{equation}
+Indeed for each pair of negative sets, the two sums over inserted bonds in the exponent have coefficients of absolute value at most four when combined, and total variance at most $16\beta^2 M$. The weighted initial spin law is independent of these bonds, so Jensen's inequality, the Gaussian moment formula and the $4^M$ terms give \eqref{e:finite}. The same bound holds if any chosen set of spins is pinned positive by setting its fugacities to zero while retaining all bonds.
+
+Select $p$ differences in the first case, and just the final letter in the second. Write $m$ for $m_-$ in the first case and the order of the last letter in the second. In $x$ every selected measure annihilates degrees zero through $m$ with support in $[0,4e^{-C_*m}]$. The total variation of all letters is $d^{o(1)}$. The event that the sum of absolute internal bonds among the $M$ insertions exceeds one costs at most $g d^{o(1)} e^{-c_M d}$ by \eqref{e:finite} and Cauchy--Schwarz. Fix these internal bonds on the complementary event. Take unselected arguments in absolute variation and fix their bonds to the initial graph.
+
+For any remaining selected set $I$ with all other arguments and rows fixed, normalize the one-sample denominator by its value at zero on $I$. Normalize both two-sample numerators for $G_J^\sharp$ and $G$ by the value there of the numerator for $G_J^\sharp$. The denominator and the normalized numerator for $G_J^\sharp$ are polynomials of constant coefficient one. Every coefficient of the normalized numerator for $G$ is bounded in absolute value by the corresponding coefficient for $G_J^\sharp$, since the other arguments are real and nonnegative. For the denominator, write the coefficient of $\prod_{u\in S}x_u$ as $r_S$. For $G_J^\sharp$, keep separate terms $r_{S_1,S_2}$ for the two negative subsets of $I$, multiplying the monomial with these two sets of indices. Their supporting set is $S=S_1\cup S_2$. The reference laws on the other spins with $I$ positive are independent of the unresolved rows by compensation. For the dominating numerator this uses the same $G_J^\sharp$ for every spin assignment on $I$. The internal factor in the ratio costs at most $e^{16}$, and the remaining factors use only rows to the initial graph indexed by $S$. Jensen and Gaussian moments give, for either coefficient and $u\ge1$,
+\begin{equation*}
+ \E_{\rm free\ rows} r^u\le e^{C u^2 |S|},\qquad
+ \PP_{\rm free\ rows}(r>e^{C_1m|S|})\le e^{-b_1m^2|S|},\qquad S\ne\varnothing .
+\end{equation*}
+The constants are independent of $M$. A failing test uses only the indicated rows among the unresolved ones.
+
+If all tests pass, the normalized denominator and dominating numerator differ from one by at most $(1+3e^{-2m})^{|I|}-1=o(1)$ on the polydisc of radius $e^{-(C_1+2)m}$. Consequently the thermal mean of $G$ on this polydisc is bounded in modulus by ten times the thermal mean $f_I$ of $G_J^\sharp$ with $I$ pinned positive. For $C_*>C_1+5$, Cauchy's estimate and the geometric series over degrees greater than $m$ in every variable bound the signed integral by $d^{o(1)} f_I e^{-b_2m^2 |I|}$.
+
+Otherwise partition according to the first failing coefficient in a fixed order. Take absolute variation on its supporting set, retain the absolute value of the integral on the remaining variables, then drop the priority conditions in this nonnegative bound. Iterate. For fixed exposed arguments, any fixed ordered list of disjoint removed sets has joint failure probability bounded by $e^{-b_1m^2\sum |S|}$ by successive conditioning, since a retained test uses no later rows. There are boundedly many such lists with their coefficient choices at fixed $M$. At the end use Cauchy--Schwarz with \eqref{e:finite} for $f_I/g$ over all rows and internal bonds, after retaining just these failures. Thus each exposed variable gives half the stated tail exponent and each remaining variable gives the Cauchy exponent. The variation factors $d^{o(1)}$ and fixed constants are absorbed by decreasing $b$, proving the lemma.
+\end{proof}
+
+
+\section{Averaging the prefix between two omissions}\label{s:prefix}
+
+A new part starts either with the first vertex at layer zero or with the second vertex of a layer $s\ge1$. In the former case put $s=0,e=0$, and in the latter put $e=s+W-1$. The axes with indices at most $e$ are fixed. A prefix $U$ runs from this start either through the entire list, in which case put $c=k+W$, or through the second vertex of a layer $c\ge s+2W$. In the latter case the remaining suffix starts at the third vertex of layer $c$. Fix all axes of indices greater than $c$. All sites outside the prefix in the list are now fixed. In a part starting at $s\ge1$ the preceding first vertex of layer $s$ uses only indices up to $e$. In particular the unrevealed indices are precisely $e+1,\ldots,c$ and remain independent.
+
+Let $D$ be any fixed subset of the list outside $U$ left absent, containing the remaining suffix, with the other sites outside $U$ present. Start with ordinary disorder off $D\cup U$, then insert $U$ in order using a word of $\Lo,\Df$. Call a word allowed if it has at most $R$ differences in each interval of at most $W$ layers and obeys the following two restrictions. If $s\ge1$, its first $20W$ layers contain no differences. If the prefix ends at a proper cut, its last $20W$ layers contain no differences. Each restricted interval is intersected with the actual layer list. Here $R$ is a fixed positive integer.
+
+\begin{lemma}\label{l:prefix}
+Choose $a$ sufficiently small depending on $\beta,v,h$, then for any fixed $A>a,R$ choose $W$ sufficiently large. Sum the signed disorder measures for any subfamily of allowed words determined by positions, averaging over the unrevealed axes. The density $\Lambda$ relative to ordinary disorder off $D$ has $L^2$ norm at most $C_W$, uniformly in the fixed axes and all these choices. It uses only fields at distance at most one from possible prefix sites and bonds incident to possible prefix sites. Its dependence on absent sites is confined to those same neighborhoods. For a full prefix starting at layer zero, if the family contains the all-low word, we also have $\|\Lambda-1\|_2\le C_Wd^{-\lambda-1}$.
+\end{lemma}
+
+\begin{proof}
+Every support interval $[l,r]$ of a prefix site satisfies $l\le c$ and $r>e$. Thus each contains an unrevealed index. In fact one may assign an unrevealed index to each site with multiplicity at most six. Use $l$ when $l>e$, and otherwise use $r$, since in this case $r\le e+W\le c$ for a proper prefix and $r\le c$ for the full prefix. Each left or right endpoint occurs at most three times.
+
+Write $\phi_v$ for the centered Gaussian density of variance $v$. Given the bonds, a word has likelihood on the graph off $D$
+\begin{equation}\label{e:density}
+ \prod_{i\notin D}\frac{f_i(H_i+\xi_i)}{\phi_v(H_i-h)},\qquad
+ \xi_i=\sum_{\substack{u\sim i,\ u\in U\\ u\ {\rm inserted\ after}\ i}} w_{iu},
+\end{equation}
+where $f_i$ is the letter density on $U$ and $\phi_v(\cdot-h)$ elsewhere. Sites off $U$ count as earlier. Formula \eqref{e:density} proves the locality assertion. Each site has at most nine neighbors on a list by projection onto the old axes. Thus the shifts in a word are independent and have variances $O(1/d)$.
+
+Take a second conditional copy $U'$ and a second word, using the same reference disorder. Write $C$ for the total number of sites in both prefixes within distance two of the opposite prefix, $M$ for the number of coincidences counted once, and $p$ for the total number of differences in both words. The integral of the product of their likelihoods is zero unless every difference is at a contact. Otherwise its absolute value is bounded by
+\begin{equation}\label{e:pair}
+ \exp(C_2 C)d^{\eta M+B_0p},\qquad \eta=10^{-4},
+\end{equation}
+where $B_0$ can be fixed before $W$. We include the details. At a site on the first prefix alone the field integral is
+\begin{equation*}
+ \int f_i(u)\exp\left(-\frac{2(u-\xi_i-h)\xi_i'+(\xi_i')^2}{2v}\right)\dd u .
+\end{equation*}
+It equals the mass of the letter when $\xi'_i=0$. In general its absolute value is bounded by $\exp(d^{o(1)}(|\xi_i'|+\xi_i^2+(\xi'_i)^2))$ by subtracting the mass, using $|e^x-1|\le |x|e^{|x|}$ and $1+x e^y\le e^{x+y}$ for $x,y\ge0$. Here the support has $|u|=O(\sqrt{\log d})$ and variation $d^{o(1)}$. The other one-sided integrals have the exchanged bound. At a shared site the reciprocal Gaussian density and letter bounds give $d^{C_v C_*^2 a^2+o(1)}e^{C_v\xi_i^2}$ if both letters are low. Choose $a$ so the power is below $\eta$. Otherwise replace $a$ by $A$ and bound the power by $B_0$. By Cauchy--Schwarz between the lists and independence of the shifts within either list, the exponential factors involving shifts at contacts have joint second norm at most $\exp(C_2 C)$.
+
+Outside both lists the field integral is $e^{\xi_i\xi_i'/v}$. These pairs of shifts are independent across such exterior sites since each incoming edge has its other endpoint in a list. For a centered Gaussian pair of variances $r,r'$ and covariance $t$, the moment of $e^{uXY}$ is $((1-ut)^2-u^2rr')^{-1/2}$ near zero, valid at $u=2/v$ for $r,r'=O(1/d)$. Thus the log second norm of the exterior product is bounded by a constant times the sum of absolute covariances and variance products. The first sum is $O(M)$ by common edges. The second is $O(M/d+C/d^2)$. Indeed a common vertex has at most $2d$ neighbors and distinct vertices have at most two common neighbors. A contributing pair must have distance at most two, so it uses only contacts. Each contact site can belong to at most fifteen such pairs by projection onto the geodesic. This is the reason to include distance two in the definition of contact. Cauchy--Schwarz proves \eqref{e:pair}.
+
+Fix $U'$. Call an unrevealed index $i$ a hit if its axis appears in $U'$ at a layer of distance at most $W+2$ from $i$. For any $m$ distinct such indices the joint probability of hits is at most $(C_W/d)^m$ by independence and the pool sizes. Use as boundary the first $3W$ layers if $s\ge1$ and the last $3W$ layers if the prefix ends at a proper cut. The number of shared boundary sites is at most six times the number $S$ of hits among their assigned indices. A contact at an interior layer $j$ requires at least $W-2$ hits in $[j,j+W]$ because all its indices are unrevealed and at most two fresh coordinates can be missing. Partition the unrevealed indices into successive blocks of length $W$, allowing a shorter last block. The interval $[j,j+W]$ meets at most two blocks, so one has at least $W/3$ hits. Let $N_*$ count such blocks. A block can account for at most $2W$ successive first-list layers and the opposite layers within distance two. The opposite contacts with boundary sites lie within $3W+2$ layers of the same restricted end, where no differences are allowed. Thus
+\begin{equation*}
+ C\le C_W+18W N_*,\qquad M\le6S+18W N_*,\qquad p\le 20R N_* .
+\end{equation*}
+Summing over difference positions costs at most $2^C$. By expanding in prescribed subsets for $x\ge1$,
+\begin{equation*}
+ \E x^S\le (1+C_Wx/d)^{C_W}\quad\text{and}\quad
+ \E x^{N_*}\le (1+C_Wx d^{-W/3})^{k+W},
+\end{equation*}
+using disjointness of the blocks and at most $2^W$ possible choices of supporting hits in each. Cauchy--Schwarz with $x=d^{12\eta}$ in the first bound and $x=e^{C_W}d^{36W\eta+40B_0R}$ in the second proves a bounded second moment for $\Lambda$ when $W\ge 1000(1+B_0R+\nu+\lambda)$. This also covers overlapping boundary intervals on short prefixes.
+
+For the full list starting at layer zero, declare every layer interior since every support contains at least $W$ unrevealed indices. The same estimates hold with $S=0$ and $C\le18W N_*$. Now \eqref{e:pair} and summation over contacts give
+\begin{equation*}
+ \E\Lambda^2\le\left(1+C_W d^{-W/3+18W\eta+20B_0R}\right)^{k+W}\le1+C_Wd^{-2\lambda-2}.
+\end{equation*}
+The mass is one because every word containing a difference has mass zero. This proves the last assertion.
+\end{proof}
+
+\section{Repeated stops and final comparison}
+
+\begin{lemma}\label{l:holes}
+Fix any subset $D$ of the torus and a pair $\tau=(\tau^1,\tau^2)$ of prescribed spin assignments on it, possibly different. For any random variable $V$ depending only on disorder off $D$ and any test $G$ of two spin samples,
+\begin{equation}\label{e:holes}
+ \E_D\left|V G(\sigma_{D^c},\tau)\right|\le e^{C|D|}(\E_D V^2)^{1/2}(\E_0 G^2)^{1/2}.
+\end{equation}
+\end{lemma}
+\begin{proof}
+Write $Z,Z_D$ for the partition sums in the full graph and off $D$. Write $H_D(\sigma,\rho)$ for the terms in the exponent involving at least one site of $D$ when the exterior signs are $\sigma$ and the interior signs are $\rho$. The joint law with the ordinary exterior disorder, ordinary fresh inputs touching $D$ and exterior samples extended by $\tau$ has likelihood relative to the full law
+\begin{equation*}
+ Y=\one_{\{\sigma_D=\tau\}}(Z/Z_D)^2\exp\left(-\sum_{a=1}^2 H_D(\sigma^a_{D^c},\tau^a)\right).
+\end{equation*}
+Condition on the exterior disorder. Integrating $Y^2$ over the full thermal law leaves $(Z/Z_D)^2$ times the exterior bracket of the exponential in this formula. Expand each remaining factor $Z/Z_D$ as a sum of exterior brackets of $e^{H_D}$ over assignments on $D$. Hence the conditional second moment is
+\begin{equation*}
+ \sum_{\rho^3,\rho^4}\E_{\rm fresh}\av{\exp\left(\sum_{a=3}^4 H_D(\sigma^a,\rho^a)-\sum_{a=1}^2 H_D(\sigma^a,\tau^a)\right)}_D ,
+\end{equation*}
+where all four samples are exterior samples and $\E_{\rm fresh}$ integrates the independent fields and bonds involving $D$. Each exponent conditional on those samples is Gaussian with absolute mean at most $4|h||D|$ and variance at most $16(v+\beta^2)|D|$, since there are at most $2d|D|$ involved edges. The $4^{|D|}$ terms give $\E_0[Y^2\mid\text{exterior disorder}]\le e^{C|D|}$. Apply Cauchy--Schwarz to $\E_0|YVG|$, using this bound inside $\E_0 Y^2 V^2$, to obtain \eqref{e:holes}.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{t:lift}]
+Choose $a$ by Lemma~\ref{l:prefix}, then $A,R$ with $bA^2>\nu+\lambda+2$ and $ba^2 R>\nu+\lambda+2$ by Lemma~\ref{l:relative}, and finally choose $W$ by Lemma~\ref{l:prefix}. Put $N=40W(R+1)$. In a part starting at layer $s$ as in Section~\ref{s:prefix}, expand the all-absent word from its beginning. Only at a restart $s\ge1$, use $\T=\Lo+(\T-\Lo)$ in the first $20W$ layers and stop a term at the second letter, calling this a boundary stop. At all other positions, including every position when $s=0$, use $\T=\Lo+\Df+\Er$ and stop at $\Er$ or when a $\Df$ brings the difference count in its layer and the preceding $N-1$ layers to $R$. All later positions in that term remain absent. The words reaching the end with no stop are allowed. Their summed and averaged density is covered by Lemma~\ref{l:prefix}. At the initial start the all-low word survives. Thus this first contribution differs from $\E_0G$ by at most $C_Wd^{-\lambda-1}(\E_0G^2)^{1/2}$ using Cauchy--Schwarz. We bound all contributions having a stop in absolute value.
+
+Suppose a stop occurs in layer $t$. If $t-s<2N+2W$ take an empty prefix. Otherwise among the $N$ layers immediately preceding the last $N$ layers through $t$ there are fewer than $R$ differences. Choose the first clean block in reverse order among $R$ disjoint blocks of $20W$ layers there, using a deterministic placement. Write $c$ for its last layer. Cut after the second vertex of layer $c$. This gives a prefix as in Lemma~\ref{l:prefix}, since $c\ge s+2W$, and its last $20W$ layers are free of differences. Keep the third vertex of layer $c$ in the segment from the cut through the stop. That segment has bounded length and includes all the triggering differences for a count stop. Group terms by stop position, cut and letters in this segment. For each position there are at most $C_W$ groups, with constants allowed to depend on the other fixed choices. The compatible prefix words form a subfamily determined by positions alone.
+
+Condition on the axes after the cut, in addition to previously fixed axes. For an empty prefix retain all axes. The disorder graph with the suffix after the cut absent is now fixed. The operation of inserting the segment and evaluating $G$ is one function of its disorder, independent of the prefix choices, because new rows treat all present neighbors by the same rule. First sum and average the prefix to get $\Lambda$ from Lemma~\ref{l:prefix}, using $\Lambda=1$ for the empty prefix. Then apply Lemma~\ref{l:relative} to the segment $J$ at this disorder. The absolute contribution of the group is bounded by the ordinary disorder integral on this graph of
+\begin{equation}\label{e:restart}
+ \epsilon_t |\Lambda|\av{G_J^\sharp},\qquad
+ \epsilon_t=
+ \begin{cases}
+ d^{-ba^2} & \text{at a boundary stop},\\
+ d^{-\nu-\lambda-2} & \text{otherwise}.
+ \end{cases}
+\end{equation}
+Here the thermal bracket is on the graph before segment insertion. In each subsequent part we use the current test in place of $G$ in \eqref{e:sum}. In particular the segment itself and every later site are absent. The absolute value is taken on the already summed prefix density. Formula \eqref{e:restart} leaves a nonnegative thermal test with no unevaluated signed letter.
+
+Leave the segment and subsequent positions permanently absent up to and including the first vertex of layer $s'=t+W+4$, or through the end if $s'>k$. This omits at most $C_W$ sites. If $s'\le k$, start a fresh expansion at the second vertex of layer $s'$. In taking the average in \eqref{e:restart}, retain as fixed only the still available axes through $e'=s'+W-1$ and the already fixed earlier data. The remaining axes above $e'$ have their original independent laws. Indeed every permanently omitted site uses only indices at most $e'$, and $\Lambda$ only depends on possible prefix sites through layer $c$ and their neighbors. Among later sites only those up to layer $c+1$ can affect this density, so it is independent of the indices above $e'$. The previously averaged prefix axes are never used in a new part.
+
+All later insertion sites have projection at distance at least three from the support layers of this prefix. In particular no later operation changes a field or bond used by $|\Lambda|$. Thus the expansion of the remaining absent suffix in \eqref{e:restart} has $|\Lambda|$ as a passive nonnegative factor throughout, and its next application of Lemma~\ref{l:relative} once again involves just one bounded segment. These arguments apply inductively to every previous absolute density. This order avoids applying a signed operation to a preceding inequality.
+
+After $r\ge1$ stops and the final part without a stop, or termination in an omitted segment, condition on the retained axes. Write $D$ for all permanently omitted sites, $|D|\le C_W r$. The final test is a sum of $|G(\sigma_{D^c},\tau)|$ over assignments on the stopped segments, with the other omitted sites fixed to plus. Indeed successive applications of \eqref{e:sum} are on disjoint segments and each resulting test is nonnegative. There are at most $4^{|D|}$ terms. Let $V=\prod_j|\Lambda_j|$ include the absolute averaged density from each part, including the final one if present. The fields and bonds used by these densities are disjoint by projection and the omitted gaps. Hence their second norms multiply under ordinary disorder. The locality in Lemma~\ref{l:prefix} ensures that filling later sites does not change any of those second norms. Apart from $\prod_t\epsilon_t$ over the stops, Lemma~\ref{l:holes} therefore bounds the contribution by
+\begin{equation*}
+ 4^{|D|}e^{C|D|}(\E_D V^2)^{1/2}(\E_0 G^2)^{1/2}
+ \le C_W^{r+1}(\E_0 G^2)^{1/2}.
+\end{equation*}
+This bound is uniform over the retained choices. At every start there are $O_W(1)$ boundary stop groups and at most $O_W(d^\nu)$ other stop groups. The first expansion has no boundary stop, so it always contributes the stronger saving when it stops. Including the term with no stop, the total difference in \eqref{e:conclusion} is at most
+\begin{equation*}
+ C_W(\E_0G^2)^{1/2}\left(d^{-\lambda-1}+d^{-\lambda-2}\sum_{r\ge1}\left(C'_W(d^{-ba^2}+d^{-\lambda-2})\right)^{r-1}\right).
+\end{equation*}
+This proves \eqref{e:conclusion} for all sufficiently large $d$.
+\end{proof}
+
+\begin{thebibliography}{9}
+\raggedright
+\bibitem{long} EA project. Restoring a long deleted path in the ordinary Gaussian model. \texttt{EA\_long\_deletion.tex}.
+\end{thebibliography}
+\end{document}

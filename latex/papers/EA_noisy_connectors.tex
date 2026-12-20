@@ -1,0 +1,179 @@
+\documentclass[11pt]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,microtype}
+\usepackage[margin=1.04in]{geometry}
+\usepackage[hidelinks]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{proposition}[theorem]{Proposition}
+\newcommand{\E}{\mathbb E}
+\newcommand{\Prob}{\mathbb P}
+\newcommand{\N}{\mathbb N}
+\newcommand{\R}{\mathbb R}
+\newcommand{\1}{\mathbf 1}
+\newcommand{\dd}{\,\mathrm d}
+\newcommand{\dist}{\operatorname{dist}}
+\title{Positive costs between long components of a noisy planar spin-glass interface}
+\date{17 December 2026}
+\author{Research note}
+\begin{document}
+\maketitle
+\begin{abstract}
+Take the actual optimizing states in two free planar Gaussian Edwards--Anderson systems with coupling correlation $1-p$. On the dual disagreement graph keep components of at least $D$ bonds. At $p=z/r$ in a square of side $r$, one can take $D$ of order $p^{-1/3}$. At an edge sampled by expected incidence on those components, with exception of probability $O_z(p^{1/6})$, every off-interface connector starting at either endpoint, terminating on a kept component and having at most $p^{-1/12}$ steps has signed cost above $p^{1/6}$ in both disorders. The endpoints may belong to the same component. We prove a finite estimate for variable cutoffs. Averaging over binary cycles bounds negative costs, and conditioning on the first bond bounds the least cost over all possible paths without enumerating them.
+\end{abstract}
+
+\section{Statement}\label{sec:statement}
+Let $J,Z$ be independent standard Gaussian arrays on the internal nearest-neighbor edges of $\Lambda=\{1,\dots,r\}^2$, with $r\ge2$ and $n:=r^2$. Put $K=(1-p)J+\sqrt{p(2-p)}Z$ for $0<p\le1$. Write $u,v$ for the respective maximizers of $J\cdot u,K\cdot v$ among words $u_e=\sigma_x\sigma_y$ of adjacent spin products for $e=xy$ and $\sigma\in\{-1,1\}^\Lambda$. The boundary is free. The words are unique almost surely by continuity of every pairwise score difference.
+
+Let $I:=\{e:u_e\ne v_e\}$ in the dual graph. Use the usual interior dual vertices at elementary squares, but give each perimeter bond a separate degree-one tip outside the square. Thus components do not join merely by meeting the unbounded face. Write $I_D$ for the union of the edge sets of connected components of $I$ with at least $D$ edges and let $L_D:=|I_D|$ and $\lambda_D:=\E L_D$. Unless specified otherwise $D,h\in\N$. A vertex on $I_D$ means one incident to an edge in $I_D$.
+
+Consider a simple oriented dual path $P$ with the following properties.
+\begin{enumerate}
+\item Its length lies in $\{1,\dots,h\}$ and its two endpoints are on $I_D$.
+\item No interior vertex of $P$ is on $I_D$ and no edge of $P$ belongs to $I$.
+\end{enumerate}
+We call such a path a connector. It automatically avoids the tips. It may return to its starting component. It may also visit vertices of discarded components. Put
+\begin{equation*}
+ E^J(P):=\sum_{e\in P}J_e u_e,\qquad E^K(P):=\sum_{e\in P}K_e v_e,\qquad E^0(P):=\tfrac12(E^J(P)+E^K(P)).
+\end{equation*}
+Count the vertices $w$ on $I_D$ at which at least one connector starts with $\min(E^J(P),E^K(P))\le t$. Denote the resulting number by $B_D(t,h)$.
+
+\begin{theorem}\label{th:finite}
+For $0<t\le1$ and $r,p,D,h$ as above, there are absolute $c,C>0$ such that
+\begin{equation}\label{eq:finite}
+ \E B_D(t,h)\le C\left[\left(t+\frac{h^2\sqrt p}{t}\right)(\lambda_D+n e^{-D})+\frac{h^2}{D}\lambda_D+n\exp\left(Ch-\frac{ct^2}{ph}\right)\right].
+\end{equation}
+For the count using $E^0(P)$ alone in place of the minimum, the last term can be omitted. If only connectors returning to the same component are counted, the term $h^2\lambda_D/D$ can be omitted.
+\end{theorem}
+
+When $\lambda_D>0$, define a probability on disorders and one marked edge by
+\begin{equation}\label{eq:palm}
+ \Prob_D^*(A):=\frac{1}{\lambda_D}\E\sum_{e\in I_D}\1_{\{(J,K,e)\in A\}}.
+\end{equation}
+This weights the disorder by $L_D$ and then selects a uniform edge of $I_D$. In particular the following assertion is about incidence. It is distinct from conditioning on $L_D>0$ and giving each such disorder equal weight.
+
+\begin{corollary}\label{cor:scale}
+Suppose $p\to0$, $D\ge c_0p^{-1/3}$ and $\lambda_D\ge c_0 n p^A$ for some fixed $c_0,A>0$. Under \eqref{eq:palm}, except with probability at most $C_{c_0,A} p^{1/6}$, all connectors of length at most $\lfloor p^{-1/12}\rfloor$ from either endpoint of the marked edge satisfy
+\begin{equation}\label{eq:positive}
+ E^J(P)>p^{1/6}\qquad\text{and}\qquad E^K(P)>p^{1/6}.
+\end{equation}
+For $p=z/r$ with $z>0$ fixed, this conclusion holds unconditionally with $D=\lfloor c_z p^{-1/3}\rfloor$ for some $c_z>0$.
+\end{corollary}
+
+We give a direct lower bound for the last assertion. One can instead use the separate estimate of \cite[Theorem 1]{reentry} if the cutoff $D=\lfloor p^{-1/3}\rfloor$ is desired. The precise input is that at $p=z/r$ the expected number of changed bonds belonging to no cut of size below $D$ contained in $I$ is at least $c_z r^{4/3}$ for large $r$. Each such bond belongs to $I_D$ by the component property below. Only this optional choice of cutoff uses that result.
+
+\section{Negative signed costs}\label{sec:negative}
+Set
+\begin{equation*}
+ X:=(J+K)/2\qquad\text{and}\qquad Y:=(J-K)/2 .
+\end{equation*}
+These are independent Gaussian arrays of variances $1-p/2$ and $p/2$, respectively. An edge set is a cut in the original square exactly when its dual incidence is even at all interior dual vertices. Indeed this says its indicators sum to zero modulo two around every elementary square. The resulting site signs obtained by integrating the indicators from a fixed vertex are then path independent, since elementary squares span the primal cycle space. In the dual graph with the tips identified to one vertex the exterior incidence is automatically even by the degree sum. In particular $I$ is a cut by the pointwise product of the two spin configurations, and each of its connected components in the graph with separate tips is itself a cut. Every cut $C$ satisfies
+\begin{equation}\label{eq:optimal}
+ \sum_{e\in C}J_eu_e\ge0\qquad\text{and}\qquad \sum_{e\in C}K_ev_e\ge0
+\end{equation}
+by testing the two spin flips separately.
+
+\begin{lemma}\label{lem:negative}
+Let $P_1,\dots,P_a$ be vertex-disjoint connectors with $E^0(P_j)\le -t$. Write $c_D$ for the number of components in $I_D$ before identifying the tips. Then
+\begin{equation}\label{eq:cycle}
+ t(a-c_D)\le \sum_{e\in I_D}Y_e u_e .
+\end{equation}
+The right side is nonnegative. When all the connectors return to the same component as their start, one can replace $a-c_D$ by $a$.
+\end{lemma}
+\begin{proof}
+Identify all tips in the graph consisting of $I_D$ and the chosen paths. A uniform element of its binary cycle space is an even subgraph $C$. Every nonbridge edge occurs with probability $1/2$, by addition modulo two of a fixed cycle using it. A bridge never occurs. All edges of $I_D$ are nonbridges since $I_D$ itself is even after identification. Each selected path is present in its entirety or absent since its internal vertices have degree two. At most $c_D$ paths are bridges after contracting the components, since the bridges form a forest on at most $c_D$ vertices. Returning paths are never bridges.
+
+Add the two inequalities in \eqref{eq:optimal} and divide by two. On $I_D$ the summand is $Y_eu_e$, while on the connectors it is $X_eu_e$. Taking the uniform cycle average gives
+\begin{equation*}
+ 0\le\tfrac12\sum_{e\in I_D}Y_e u_e+\tfrac12\sum_{j:\,P_j\text{ nonbridge}} E^0(P_j).
+\end{equation*}
+This proves \eqref{eq:cycle}. Nonnegativity also follows from \eqref{eq:optimal} on $I_D$ alone.
+\end{proof}
+
+The following bound is useful since the selected components depend on both arrays. Write $V_D$ for the finite set of vertices on $I_D$.
+\begin{lemma}\label{lem:animal}
+For any array $G$ of independent centered Gaussian variables of variance at most one on the bonds, with arbitrary dependence on the two disorders,
+\begin{equation}\label{eq:animal}
+ \E\sum_{w\in V_D}\sum_{a\ni w}(1+|G_a|)\le C(\lambda_D+n e^{-D}).
+\end{equation}
+\end{lemma}
+\begin{proof}
+For each edge-connected set $T$ of $j$ dual edges in the graph with separate tips, consider the corresponding sum $Z_T$ over its incident vertices and all edges at those vertices. There are at most $8j$ summands, with each coordinate used at most twice. Thus $\E e^{Z_T}\le C_1^j$. There are at most $Cn\, C_2^j$ possible connected sets of this size by traversing a spanning tree on the bounded-degree graph of adjacent edges. For $C_3$ large enough,
+\begin{equation*}
+ \E \sum_{j\ge D}\sum_{T:\,|T|=j}(Z_T-C_3 j)_+\le Cn e^{-D},
+\end{equation*}
+where the sums use only connected sets. Indeed $(s)_+\le e^s$ and $C_1 C_2 e^{-C_3}\le e^{-1}$ suffices. Sum $C_3 j$ over the selected components and bound the residual by the preceding display.
+\end{proof}
+
+\begin{lemma}\label{lem:startsnegative}
+The expected number of starts of connectors with $E^0(P)\le-t$ is at most
+\begin{equation*}
+ C h^2\left(\frac{\lambda_D}{D}+\frac{\sqrt p}{t}(\lambda_D+n e^{-D})\right).
+\end{equation*}
+The first term can be omitted for returning paths only.
+\end{lemma}
+\begin{proof}
+Choose a maximal vertex-disjoint collection of these paths. Every other such start lies within $2h$ dual steps of a chosen start through finite square faces, since its path intersects one of the chosen paths. At most $Ch^2$ starts lie in each such ball. Apply Lemma~\ref{lem:negative}, $c_D\le L_D/D$ and Lemma~\ref{lem:animal} with $G=Y/\sqrt{p/2}$.
+\end{proof}
+
+\section{The minimum over paths with a common first edge}\label{sec:min}
+For an oriented first dual edge $a$ from a vertex $w$, let $m_a$ be the least $E^0(P)$ over all connectors starting with this edge. Use $+\infty$ when none exists.
+
+\begin{lemma}\label{lem:near}
+For $s>0$ the expected count of oriented first edges with $|m_a|\le s$ is at most $Cs(\lambda_D+n e^{-D})$. The assertion holds for any further restrictions on connectors determined by $I$ and their geometry.
+\end{lemma}
+\begin{proof}
+For fixed $a$ condition on $Y$ and all $X$ except $X_a$. For either common product $\epsilon=u_a=v_a$, the two words with those signs prescribed are fixed independently of $X_a$ and are almost surely unique. They both win in their respective systems precisely on a ray $\epsilon X_a>b$, up to its endpoint. This follows from the two linear sign-sector scores in each system. On that ray the disagreement, all components, and the list of permitted connectors through $a$ are fixed. If nonempty the minimum is $\epsilon X_a$ plus a constant, because every path uses $a$ exactly once.
+
+Write $\phi_\sigma$ for the normal density of variance $\sigma^2=1-p/2$. An interval of length $2s$ in this ray has probability at most
+\begin{equation*}
+ 2s\sup_{x\ge b}\phi_\sigma(x)\le4s\int_b^\infty (1+|x|)\phi_\sigma(x)\dd x .
+\end{equation*}
+For $b\ge0$ use $\int_b^\infty x\phi_\sigma(x)\dd x=\sigma^2\phi_\sigma(b)$, and for $b<0$ use $\sigma^2\ge1/2$. Requiring a nonempty list forces $w\in V_D$. Summing over the two signs and the oriented edges and applying Lemma~\ref{lem:animal} to $X$ proves the result.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{th:finite}]
+First count starts with a connector satisfying $E^0(P)\le 2t$. For its first edge, either $m_a<-t$ or $|m_a|\le2t$. Lemmas~\ref{lem:startsnegative} and~\ref{lem:near} give the first two terms of \eqref{eq:finite}. To pass to the two actual energies, any additional path must have $\sum_{e\in P}|Y_e|>t$. For a fixed path of at most $h$ edges a union over its sign assignments and the Gaussian tail give probability at most $2^h e^{-t^2/(ph)}$. There are at most $Cn4^{h+1}$ paths of positive length at most $h$ avoiding the tips. A union bound on the expected number of additional starts proves \eqref{eq:finite}, with no conditioning on the paths selected by either optimizer.
+\end{proof}
+
+\section{The size of the retained part}\label{sec:size}
+We give the promised lower bound using only a sign symmetry and the score cost of the short components. Write $Q:=n^{-1}\sum_{x\in\Lambda}\sigma_x\tau_x$ for spin representatives of the two optimizing words.
+\begin{lemma}\label{lem:lower}
+There are absolute constants $c,C>0$ such that, for $r\ge4$ and $D\ge1$,
+\begin{equation}\label{eq:lower}
+ c(1-e^{-cpr})\le1-\E Q^2\le C\left(\sqrt{pD^3}+\frac{\lambda_D}{r}\right).
+\end{equation}
+\end{lemma}
+\begin{proof}
+For a pair $x,y$, reversing all coupling signs incident to a vertex is the spin gauge at that vertex. The product $\sigma_x\sigma_y$ gains a minus sign exactly at $x,y$. In its standard Gaussian Hermite expansion, bonds with odd multi-index thus have odd incidence exactly at $x,y$, so the total degree is at least $|x-y|_1$. For completeness the normalized probabilists' Hermites are orthonormal by the generating function $e^{sx-s^2/2}$ and Gaussian integration, and completeness follows by uniqueness of the Gaussian-weighted Laplace transform. The generating function shows that coupling two standard normal variables with correlation $1-p$ multiplies the degree $j$ term by $(1-p)^j$ under conditional expectation. Therefore $\E[\sigma_x\sigma_y\tau_x\tau_y]\le e^{-p|x-y|_1}$. A positive fraction of ordered pairs are separated by at least $r/4$, proving the left inequality.
+
+For the upper bound, let $T$ run over the connected components of $I$ before identifying the tips. For each $T$ put $k_T:=|T|$ and $M(T):=\sum_{e\in T}J_e u_e>0$. We have
+\begin{equation*}
+ \E\sum_T M(T)=\tfrac12\E[J\cdot(u-v)]=\tfrac p2\E[J\cdot u]\le Cnp
+\end{equation*}
+by Gaussian regression. For each bond $e$, let $H_e$ be the minimum of $\sum_{f\in C}J_f u_f$ over cuts $C$ containing $e$. This is half the gap to the best contrary word, hence $|J_e-T_e|$ for the switching threshold $T_e$ determined by all other coordinates. Thus $\Prob(H_e\le b)\le C b$. A component with $M(T)\le b$ uses only such bonds. The remaining components with $k_T<D$ contribute at most $D\sum_T M(T)/b$ edges. Taking $b=\sqrt{pD}$ yields
+\begin{equation*}
+ \E\sum_{T:\,k_T<D} k_T\le Cn\sqrt{pD}.
+\end{equation*}
+
+For any cut of size $k<r$, its smaller shore has at most $k^2$ sites. Indeed at most $k$ rows and $k$ columns can be mixed. There is a constant row and a constant column, so all constant rows and columns have the same sign. The other sign is confined to intersections of mixed rows and columns. For $k\ge r$ the bound $n$ suffices. Consequently, a cut of size $k$ separates a fraction at most $2\min(k^2/n,k/r)$ of all ordered pairs. A pair separated by $I$ is separated by some component. Since $1-Q^2$ equals twice that separated fraction, its expectation is bounded by
+\begin{equation*}
+ 4D n^{-1}\E\sum_{T:\,k_T<D} k_T+4\lambda_D/r .
+\end{equation*}
+This proves \eqref{eq:lower}.
+\end{proof}
+
+\begin{proof}[Proof of Corollary~\ref{cor:scale}]
+In \eqref{eq:finite} use $h=\lfloor p^{-1/12}\rfloor$ and $t=p^{1/6}$. Both $t$ and $h^2\sqrt p/t$ are at most $p^{1/6}$, and $h^2/D\le c_0^{-1}p^{1/6}$. The exponential remainder is at most $n e^{-c' p^{-1/2}}$ for $p$ small. Under the lower bound on $\lambda_D$ both exponential errors are negligible relative to $\lambda_D p^{1/6}$. Each counted vertex has at most four incident edges in $I_D$. Divide by $\lambda_D$ to obtain the assertion for \eqref{eq:palm}.
+
+At $p=z/r$ choose $c_z>0$ so small that $C c_z^{3/2}\le c(1-e^{-cz})/2$ in \eqref{eq:lower}. Then $D=\lfloor c_z p^{-1/3}\rfloor$ gives $\lambda_D\ge c'_z r$, which is enough for the first assertion.
+\end{proof}
+
+The same estimate can control a neighborhood of the selected edge. For example, the probability that a start violating \eqref{eq:positive} lies within $\lfloor p^{-1/24}\rfloor$ steps of either endpoint through ordinary finite faces is $O_{c_0,A}(p^{1/12})$ by counting edges within that radius of each violating start. Neither the local estimate nor this neighborhood version establishes a lower bound on the spatial density of close approaches. They give no upper bound on $L_D$ or on the scale for a macroscopic site-overlap change.
+
+\begin{thebibliography}{1}
+\raggedright
+\bibitem{reentry} EA model project, \emph{Short cuts at a long ground-state tie in the free square}, \texttt{EA\_planar\_reentry\_v2.tex}, Theorem 1. The optional comparison in Section~\ref{sec:statement} is the only use of this companion note.
+\end{thebibliography}
+\end{document}

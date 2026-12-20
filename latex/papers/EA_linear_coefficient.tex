@@ -1,0 +1,181 @@
+\documentclass[11pt]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,microtype}
+\usepackage[margin=1.04in]{geometry}
+\usepackage[colorlinks=true,allcolors=blue]{hyperref}
+\newcommand{\E}{\mathbb E}
+\newcommand{\PP}{\mathbb P}
+\newcommand{\one}{\mathbf 1}
+\newcommand{\av}[1]{\langle #1\rangle}
+\newcommand{\dd}{\,\mathrm d}
+\newcommand{\R}{\mathbb R}
+\newcommand{\D}{\mathcal D}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\title{The linear coefficient in the second-order Edwards--Anderson pressure expansion}
+\author{Research note}
+\date{}
+\begin{document}
+\maketitle
+\begin{abstract}
+We identify the coefficient of the linear term in the first correction to the smoothed spin-mean equation. In the notation of the companion pressure expansion it equals $-43/3$. We differentiate the finite-volume spin products at zero field and control the resulting sums with the susceptibility matrix estimate. This argument does not differentiate an asymptotic remainder.
+\end{abstract}
+
+\section{The coefficient}
+Let $D=2d$, $\theta=D^{-1}$ and use a free box $[L]^d$ with $L\ge D^4$. The independent Gaussian coefficients in the spin exponent have variance $\theta+(3+\alpha)\theta^2$ on edges and $y\theta^2$ on sites. Write $m_y(T)$ for the spin product mean given these coefficients, using the symmetric difference convention for sums of vertex sets. Put $m(T)=m_0(T)$ and $\sigma_T=\prod_{v\in T}\sigma_v$. The brackets $[\,\cdot\,]$ average over all coefficients and a uniform center $x$ in the box. Functions are extended by zero at missing sites. The walk operator $P$ in the smoothing averages below is simple random walk on the full lattice.
+
+We use the polynomial $C$ of the companion pressure note \cite{pressure}. To specify the convention, the prior identity in its Proposition~3.3 uses
+\[
+ A_x=m_y(x)^2,\quad Q_x^0=D(P^m A)_x,\qquad
+ B_x^{00}=D^2\sum_{i,j}P^m(x,i)P^m(x,j)m_y(i)m_y(j)m_y(i+j)
+\]
+for a sufficiently large fixed even $m$. The letter $m$ without an argument denotes a walk time. The difference
+\begin{equation}\label{eq:input}
+ J_D(y)=[((I-P)A)_x]-\theta^2[y+\alpha Q_x^0-2B_x^{00}]
+\end{equation}
+is expanded through order three, using products of independent prior replicas. In the terms of order three replace each smoothed overlap by a common scalar $r$, divide by $\theta^3$ and substitute $y=2r^2-\alpha r$. This gives $C(\alpha,r)$. The same polynomial is obtained from the posterior identity there by identification of the replica types. At $\alpha=0$ the substitution has no linear term in $r$.
+
+\begin{theorem}\label{th:linear}
+With these conventions,
+\[
+ C(0,r)=-\frac{43}{3}r+O(r^2).
+\]
+\end{theorem}
+
+We need the prior expansion rules from \cite[Section 3]{pressure} and the zero-field results in \cite[Sections 6 and 7]{paths}. No result about the supercritical second-order regime is used. For the proof take $\alpha=0$. At $y=0$ this is exactly the parameter $t=0$ of Theorem~6.1 of \cite{paths}. In particular, for $X_{iv}=\E m(i+v)^2$,
+\begin{equation}\label{eq:chi}
+ \sup_i\sum_v X_{iv}\le C_1D^2,\qquad
+ \theta^2\chi=\theta^2 L^{-d}\sum_{i,v}X_{iv}\longrightarrow\frac{3}{43}.
+\end{equation}
+The first estimate is valid on all finite subgraphs including any needed deletions. We use $C_1,C_2,\ldots$ for positive constants which need not have the same value at every occurrence.
+
+\section{A bound with several squared moments}
+Write $W(T)=\sum_v m(T+v)^2$. For odd $T$ the estimates in \cite[Lemmas 6.3 and 7.2]{paths} give
+\begin{align}
+ \E W(T)&\le C_1^{|T|}D^2\theta^{\min((|T|-1)/2,8)},\label{eq:odd}\\
+ \E[W(T)\sum_v P^N(u,v)m(R+v)^2]&\le C_1^{|T|}D^2\theta^{12},\label{eq:smooth}\\
+ \sum_{v,w}P^N(u,v)P^N(z,w)\E W(R+v+w)&\le C_1^{1+|R|}\theta^{80}\label{eq:two}
+\end{align}
+for any $R$ and $N=200$. These smoothing estimates hold with any larger fixed time in place of $N$, by conditioning on the earlier steps of the unrestricted walks. Missing endpoints are omitted from sums. At every nonempty even set $S$ we have $\E m(S)^2\le C_1^{|S|}\theta$.
+
+\begin{lemma}\label{lem:many}
+For $k$ fixed, $T$ odd, and $S_1,\ldots,S_k$ even sets, possibly empty and allowing repetitions of sets, put $K=\sum_{a=1}^k|S_a|/2$. Then
+\begin{equation}\label{eq:many}
+ \E\left[W(T)\prod_{a=1}^k m(S_a)^2\right]
+ \le C_k^{1+|T|+2K}D^2\theta^{\min(K,6)} .
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+We extend the method of Lemma~7.3 in \cite{paths}. To move a mark in $S_1$, take as weight $\mathcal W$ a nonnegative combination of terms $W(T)\prod_{a=2}^k m(S_a)^2$. Let $L_u$ replace such a term by the sum over its $k$ indices (including $T$), and over neighbors $v$ of $u$, of the terms with that one index toggled at $u,v$, each with coefficient $D^{-1}$. Set $\mathcal W^+=\sum_{l\ge0}\rho^l L_u^l\mathcal W$ with $k\rho<1$. Thus $L_u\mathcal W^+\le\rho^{-1}\mathcal W^+$. For the unnormalized star partition ratio $F_u$ of \cite[Section 7]{paths}, with $a_0^2=\theta+3\theta^2$ and standard Gaussian bond variables $J_e$,
+\[
+ \partial_{J_{uv}}(F_u m(R))=a_0 F_u m(R+u+v).
+\]
+Differentiate each component of the vector whose norm is $F_u^k\sqrt{\mathcal W^+}$, using a product of $k$ numerators per component. By Cauchy--Schwarz on the $k$ derivative terms,
+\[
+ |\nabla_u(F_u^k\sqrt{\mathcal W^+})|^2
+ \le k D a_0^2 F_u^{2k} L_u\mathcal W^+ .
+\]
+Thus $\log\mathcal W^+-2\log F_u$ is even and Lipschitz in the star, with a constant depending only on $k,\rho$. One may add a positive multiple of $W(\{u\})$ with all other indices empty to the starting weight and pass to the limit. Applying the odd Gaussian inequality of \cite[Lemma 7.1]{paths} to $F_um(S_1)$ gives, at $u\in S_1$,
+\begin{equation}\label{eq:move}
+ \E[m(S_1)^2\mathcal W]\le
+ \frac{C_{k,\rho}}{D}\sum_{v\sim u}\E[m(S_1+u+v)^2\mathcal W^+].
+\end{equation}
+
+First prove \eqref{eq:many} for $k=1$ by induction on the desired power $j\le6$ in $\theta^{\min(K,j)}$. The case $j=0$ follows from \eqref{eq:odd}. For the step assume $K\ge1$. Iterate \eqref{eq:move}, moving one mark by uniform directions and killing at missing edges. At each step also choose $l\ge0$ auxiliary toggles with coefficient $\rho^l$, each at the current vertex and an independent uniform neighbor. Stop at contact of the moving mark with another mark of $S_1$, or after $B=48k$ steps with positive $l$, or after $N$ consecutive steps with $l=0$, giving priority to contact. There are at most $BN$ steps. If $s$ denotes the total number of auxiliary toggles, the size of every new row index is at most $|T|+2s$. All costs growing as $C^{2s}$ times a fixed polynomial in $s$ are summable by first choosing $\rho$ small enough, since the number of actual steps is bounded. Its associated constant $C_{k,\rho}^{BN}$ can then be absorbed.
+
+For $k=1$ a contact costs at most $C_1 |S_1|\theta$ by the bounded walk time and the maximum atom bound $1/D$ at each positive time. It removes a pair, so the induction at $j-1$ suffices. At a stretch of $N$ zero choices, fix all earlier choices, drop the walk restrictions and use \eqref{eq:smooth}. At $B$ positive steps, condition on the actual walk and all but one auxiliary neighbor at each of those steps. The final row index is the symmetric difference of a fixed set and $B$ independent uniform neighbors. If the fixed set has size greater than $B+12$, at least $13$ sites remain. Otherwise each random neighbor hits the running set with conditional probability at most $(2B+12)/D$, and ending below $13$ requires at least six hits. Its probability is $O(\theta^6)$, allowing us to drop missing-edge restrictions for this count. With at least $13$ sites use \eqref{eq:odd} to save six powers. This proves the assertion for one scalar square.
+
+For general fixed $k$ use the same induction on $j$, starting the move at any nonempty $S_1$ after relabeling. In the auxiliary choices also specify which of the $k$ indices is toggled, at total multiplicity at most $k^s$. All constants from preceding induction bounds and from the single-square case are fixed before reducing $\rho$. The stretch of $N$ unchanged steps uses \eqref{eq:smooth} after dropping the other scalar factors. At $B$ positive steps use the disjoint union of the $k$ index sets, retaining their individual tags. Leave one random neighbor per positive step as before. A fixed tagged size above $B+12k$ ensures a final size above $12k$. Otherwise each hit has conditional probability at most $(2B+12k)/D$, and reaching size at most $12k$ requires at least six hits. With final size above $12k$, one index has at least $13$ marks. Use \eqref{eq:odd} if it is the row index, or the already proved single-square case for that scalar factor, dropping the rest.
+
+Finally, at a contact within $S_1$ the moving pair disappears. A decrease by two in the size of any other scalar index at an auxiliary toggle requires the random neighbor to hit that index. Conditional on the actual path and choices of indices, the probability of at least $h$ such hits is bounded by
+\[
+ \binom{s}{h}\left(\frac{2K+2s}{D}\right)^h
+\]
+by exposing the auxiliary neighbors in order. Here only $h\le j-1$ is needed. The contact itself has probability at most $C_k |S_1|/D$ independently of those auxiliary choices in the unrestricted walk bound. With $h$ hits the new scalar half-size is at least $K-1-h$. If $h<j-1$ use the induction bound at $j-1$, gaining a further $\theta^{\min((K-1-h)_+,j-1)}$. If $h\ge j-1$ use the rough row bound. The resulting exponent is at least $\min(K,j)$ in both cases. Polynomial losses in $K$ and the exponential factors in the original sizes are absorbed in $C_k^{1+|T|+2K}$, and those in $s$ are summable as above. This completes the induction.
+\end{proof}
+
+\section{Differentiating the finite reductions}
+
+For a product $X_{\mathcal T}=\prod_{a=1}^k m_y(T_a)$ write $\D X_{\mathcal T}$ for the derivative at $y=0$ of its disorder average. When two designated labels $a,b$ have odd sets and all others have even sets, Gaussian variance differentiation gives exactly
+\begin{equation}\label{eq:diff}
+ \D X_{\mathcal T}
+ =\theta^2\E\sum_w m(T_a+w)m(T_b+w)\prod_{j\ne a,b}m(T_j).
+\end{equation}
+For an empty list or any other parity pattern the derivative is zero. Indeed the derivative in $y$ is $\theta^2/2$ times the sum of the second field derivatives. An even spin moment has vanishing first and second derivatives in any one field at zero, by global symmetry and $\sigma_w^2=1$. An odd moment vanishes and has first derivative $m(T+w)$. This proves the rule. All statements concern finite differentiable expressions, with right derivatives at zero variance.
+
+By Cauchy--Schwarz and \eqref{eq:odd}, the absolute value in \eqref{eq:diff} is at most a constant exponential in the total number of marks. More importantly, if that number is at least $28$, it is bounded by
+\begin{equation}\label{eq:large}
+ C_k^{1+\sum_j|T_j|}\theta^{5/2}.
+\end{equation}
+If either odd index has at least eleven marks use \eqref{eq:odd} on that row, dropping the scalar factors. Otherwise the two odd sizes sum to at most eighteen, leaving at least ten marks among even labels. Put all squared scalar factors with one row in Cauchy--Schwarz and use Lemma~\ref{lem:many} there. This proves \eqref{eq:large} in both cases. The same upper bounds hold with absolute values inside the sum and expectation in \eqref{eq:diff}.
+
+\begin{lemma}\label{lem:lift}
+For the prior calculation of \eqref{eq:input}, the derivative at zero field can be computed by the same finite incidence and inversion rules as in \cite[Section 3]{pressure}, with the following convention. For terms with exactly two odd labels retain the field-free rules through coefficient exponent two and up to $27$ marks. Retain also the explicit field source of order $\theta^2$. The omitted derivative is $o(\theta^2)$ uniformly in the local offsets.
+\end{lemma}
+
+\begin{proof}
+We describe the differentiation at an arbitrary incident expansion. This is needed since an untested field-free error estimate would not bound the derivative. Use the normalized partition factor $F$ and numerators $N_j$ at a site $i$ by removing the product of the individual hyperbolic cosines. In zero field let $\bar m$ refer to the graph with that star deleted. Writing $t_S=\prod_{v\in S}\tanh(a_0J_{iv})$ for sets of neighbors, the numerator of label $j$ is
+\[
+ N_j=\sum_{|S|\equiv \one_{\{i\in T_j\}}\ (2)}
+ t_S\,\bar m((T_j\setminus\{i\})+S).
+\]
+The denominator $F$ has the analogous even sum with empty old index. The product before differentiation is $F^{-k}\prod N_j$. For an odd label, every displayed coefficient is zero at zero field, but we have kept its set to indicate its derivative.
+
+For a derivative in a field at $w\ne i$, replace the coefficients in both odd numerators by $\bar m((T_j\setminus\{i\})+S+w)$. For the contribution at $w=i$, take in each odd numerator the opposite parity of $|S|$ with the original coefficient $\bar m((T_j\setminus\{i\})+S)$. Indeed this is the derivative of the single field tangent at the center. In either case all other factors are unchanged, since both odd numerators vanish at the expansion point. Multiply the result by $\theta^2$ and sum over fields as in \eqref{eq:diff}. For the first contribution the sum can include the deleted $w=i$ because that spin is isolated and all remaining indices exclude $i$. The first contribution is exactly the field-free expansion with \eqref{eq:diff} on the deleted products. The second is precisely differentiation of the explicit $y$ in the field coefficient, whose leading expectation is $y\theta^2$. In particular the first contribution preserves the two odd labels, since the parity of the number of new marks on each label is unchanged. Each denominator label is even.
+
+Here are uniform bounds justifying the truncations before evaluation of the coefficients. Expand $F^{-k}$ at one through degree $11$. The remainder is bounded by $C_k|F-1|^{12}(1+F^{-k-12})$ for $F>0$. The conditional fixed moments of $F^{-1}$ are bounded by those of the product of the individual hyperbolic cosines, uniformly since the total star variance is bounded. For the other factors use the conditional squared norm bound for each fixed even $p$ from \cite[Section 9]{paths},
+\[
+ \left\|\sum_S t_S u_S\right\|_{*,p}^2
+ \le \sum_S(C_p\theta)^{|S|}|u_S|^2.
+\]
+It holds for sums restricted to any prescribed family of subsets. Apply conditional H\"older in the star separately to all numerators and to the twelve factors $F-1$. For clarity, if $A_j(w)$ denotes the resulting sum of squared coefficients with weights for an odd numerator and $A_j$ the corresponding sum for an even factor, the bound for the nonlocal-field contribution is at most a constant times
+\begin{equation}\label{eq:cond}
+ \theta^2
+ \left(\E\sum_w A_a(w)\prod_{j\ne a,b} A_j\right)^{1/2}
+ \left(\E\sum_w A_b(w)\right)^{1/2}.
+\end{equation}
+Here even factors include all occurrences of $F-1$. This follows by a second Cauchy--Schwarz after the conditional estimates. Each $F-1$ supplies at least two distinct marks on an even factor. Lemma~\ref{lem:many} on the first square and \eqref{eq:odd} on the second therefore give $O(\theta^3)$ in \eqref{eq:cond}. All sums over selected sizes converge uniformly, since the sum of weights for length $h$ is at most $C_p^h/h!$, absorbing the constant exponential losses in the mark counts. The local-field term already has coefficient $\theta^2$ and needs only a positive gain. Use $\E\bar m(S)^2\le C_1^{|S|}\theta$ on one nonempty even factor, and bound the remaining moments by one.
+
+With fewer than twelve denominator factors, terms where any selected set is sufficiently large may also be dropped before expansion, for instance those of size at least $60$ when the old total is at most $27$. Use a telescoping difference of products with each large-size tail treated by the same conditional bound. The affected index after cancellation has at least $33$ marks. Thus for an even factor apply Lemma~\ref{lem:many} in \eqref{eq:cond}, and for an odd factor use \eqref{eq:odd} on its own row. For local-field terms use the same nonempty even-factor estimate as before. These arguments prove an $o(\theta^2)$ derivative bound for all the omitted tails.
+
+After the finite truncations the Gaussian integrations are the same tangent moment expansions as in \cite[Lemma 3.1]{pressure}. In particular, summing one ordinary neighbor costs one negative power of $\theta$ while its even tangent multiplicity pays at least one positive power. All coefficient exponents are nonnegative integers. Truncate these coefficients above exponent two using the uniform rough bound from \eqref{eq:diff}. For terms retained through exponent two, drop total mark counts of $28$ or greater by \eqref{eq:large}. An explicit differentiated field coefficient has exponent at least two and no odd labels left. If it has exponent two but any nonempty label remains, its expected product is $o(1)$ by the even moment bound, so it too is negligible at the claimed precision.
+
+These estimates apply at each forward and inverse substitution. Indeed the inverse at a site absent from the labels is obtained by moving the leading unchanged term to the other side and subtracting the other terms. As in \cite[Lemmas 3.1 and 3.2]{pressure}, the pair of total order and coefficient exponent is nondecreasing in lexicographic order, strictly increasing on all correction terms. Total order means the coefficient exponent plus $\sum_j(|T_j|-\mu(T_j))/2$ with $\mu(T_j)$ the maximum number of disjoint adjacent pairs in $T_j$. The remaining terms have bounded total order by the mark and exponent cutoffs. At unchanged order and exponent the ordinary moves reduce the number of adjacent pairs within labels, then the excess over two marks per occupied site, and at a regular configuration use a fixed number of steps for each pair. Thus the procedure terminates in a bounded number of operations. Empty even factors are removed, so all required constants depend on only a fixed number of labels. The averaged coefficients of the finite substitutions have bounded absolute sum at each step. At exceptional unrestricted walk endpoints the crude derivative bound in \eqref{eq:diff} suffices since the probability of coincident or nearby endpoints is $O_m(D^{-m+2})$. All operations may be performed on interior centers and the excluded fixed-width strip costs $O(D/L)=o(\theta^2)$ even for a term of derivative order one in size. This proves the assertion.
+\end{proof}
+
+\begin{lemma}\label{lem:terminal}
+Consider an unrestricted terminal product of $k\ge2$ smoothed overlaps in the prior calculation, with its factor $\theta^k$ included. Its derivative at zero field is $O(\theta^6)$ for $m\ge200$ fixed, uniformly for bounded $k$.
+\end{lemma}
+\begin{proof}
+After including $\theta^k$ the product is the average over independent $m$-step endpoints of products of spin moments, one moment per replica label. At each endpoint two distinct labels occur and a label occurring several times refers to the same replica. Only two odd labels $a,b$ can give a derivative. Count occurrences before any coincidences are canceled.
+
+If an odd label occurs at least three times, keep two of its independent endpoints free, fixing all others. In the first row of the Cauchy--Schwarz bound for \eqref{eq:diff} use \eqref{eq:two} for this label. The other row costs $O(D^2)$ by \eqref{eq:odd}, even if it depends on the same endpoints. After multiplication by $\theta^2$ this suffices. Otherwise each odd label occurs just once. There must be an even label with a positive number of occurrences. Select one such occurrence and let $v$ be its random endpoint. At least one odd label, say $a$, does not occur at that endpoint. Condition on all other endpoint choices. Put the square of the selected even moment with $W(T_a)$ in Cauchy--Schwarz, dropping the other scalar factors. The row index $T_a$ is independent of $v$, so \eqref{eq:smooth} saves $\theta^{12}$ on that side. This gives the result.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{th:linear}]
+Take $\alpha=0$ in \eqref{eq:input}. Its first term has derivative $O(D/L)$, since moving $I-P$ to the box indicator leaves only boundary terms and \eqref{eq:chi} bounds every derivative of $A_x$ by a constant. The term $\theta^2 B^{00}$ is an unscaled average at two independent endpoints with labels forming a chain of length two. Lemma~\ref{lem:terminal} applies. The explicit $y$ therefore gives
+\begin{equation}\label{eq:left}
+ J_D'(0)=-\theta^2+o(\theta^2),
+\end{equation}
+where the derivative at zero is taken from the right.
+
+Now perform the prior calculation in \cite[Proposition 3.3]{pressure} with Lemma~\ref{lem:lift}, using the same reductions through order three and continuing the higher-order terms until the derivative cutoffs apply. At $\alpha=0$ the terms below order three cancel in \eqref{eq:input} by that calculation. More explicitly the order-two field term is the direct $\theta^2 y$, the linear neighbor coefficient is $\alpha\theta$ on $(P A)_x$, and the ordered pair term is $-2\theta^2 B_x^{00}$ after the unrestricted walk substitution. The inverse correction for the common neighbor is included in the linear coefficient. At $\alpha=0$ no replacement of $P A$ by $P^m A$ in the vanishing $\alpha\theta$ term is needed. The subtraction of the explicit source cancels its derivative contribution as well.
+
+Any term of initial order greater than three retains that lower bound in every later substitution. It cannot end at a single pair with coefficient exponent at most two, or at a constant with exponent at most two. Its only other terminal possibility has at least two pairs and is negligible by Lemma~\ref{lem:terminal}. This explains why the higher truncation for derivatives does not alter the coefficient being extracted. At order three only a single pair with coefficient exponent two survives differentiation to precision $o(\theta^2)$. It contributes the derivative of a translated $A_i$, possibly averaged over a fixed walk, times its coefficient. Averaging over centers changes this derivative from $\theta^2\chi$ by $O(D/L)$ by \eqref{eq:chi}, uniformly in bounded offsets.
+
+In the scalar convention of \cite{pressure}, the same terms are precisely those with a single factor $r$ in the order-three expression, since a single pair contributes $\theta r$ before normalization. The substitution $y=2r^2$ at $\alpha=0$ cannot generate a linear term. Consequently the derivative of the reduced side is
+\[
+ \theta^2\,\partial_r C(0,0)\,(\theta^2\chi)+o(\theta^2).
+\]
+Comparing with \eqref{eq:left} and using \eqref{eq:chi} gives $\partial_r C(0,0)=-43/3$. Finally $C(0,0)=0$ because with $y=0$ each field-free substitution preserves the two odd prior labels, so a constant term without any overlap is impossible. This proves the theorem.
+\end{proof}
+
+\paragraph{Scope of the calculation.}
+The only susceptibility input is at $t=0$ on the proved side of the matrix estimate. The result identifies a coefficient of the finite pressure reduction. Applications elsewhere in the window require their own error bounds.
+
+\begin{thebibliography}{9}
+\bibitem{pressure} \emph{The next pressure term and local susceptibility mass in the high-dimensional Edwards--Anderson model}. Companion pressure note, version 2. See Section 3, including the prior identity in Proposition 3.3, and the definition of $C$ at the start of Section 5.
+\bibitem{paths} \emph{Pinned spins and the susceptibility matrix through second order in the Edwards--Anderson model}. Companion note. See Theorem 6.1, Lemma 6.3 and Section 7.
+\end{thebibliography}
+\end{document}

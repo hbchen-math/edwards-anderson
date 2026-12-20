@@ -1,0 +1,224 @@
+\documentclass[11pt]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,microtype}
+\usepackage[a4paper,margin=1.04in]{geometry}
+\usepackage[colorlinks=true,allcolors=blue]{hyperref}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{proposition}[theorem]{Proposition}
+\newcommand{\E}{\mathbb E}
+\newcommand{\PP}{\mathbb P}
+\newcommand{\R}{\mathbb R}
+\newcommand{\C}{\mathbb C}
+\newcommand{\one}{\mathbf 1}
+\newcommand{\av}[1]{\langle #1\rangle}
+\newcommand{\dd}{\,\mathrm d}
+\newcommand{\op}{\mathrm{op}}
+\newcommand{\HS}{\mathrm{HS}}
+\newcommand{\tr}{\operatorname{tr}}
+\newcommand{\dist}{\operatorname{dist}}
+\newcommand{\Lip}{\operatorname{Lip}}
+\newcommand{\GG}{\mathsf{GG}}
+\newcommand{\pn}[1]{\|#1\|_{2,n}}
+\newcommand{\sgn}{\operatorname{sgn}}
+\numberwithin{equation}{section}
+\setlength{\emergencystretch}{1em}
+\title{Polynomial bounds on rare signed disagreements at zero field\\
+\large Changing the distinguished pair in a biased overlap law}
+\author{EA project research draft}
+\date{19 December 2026}
+\begin{document}
+\maketitle
+
+\begin{abstract}
+We prove a relative version of a joint Ghirlanda--Guerra identity for rare events. In a limit biased towards an exceptional pair, the exceptional overlap repeats on a random graph of replica labels. Polynomial tests localize these repetitions more accurately than the scale of the bias. This permits changing the distinguished edge of the graph. We exclude triangles by duplicating any label while retaining an exceptional edge on the others. Without triangles the prediction rule forces two classes and violates positive semidefiniteness. On high-dimensional Gaussian tori at zero field this gives a $d^{-1+\epsilon}$ bound at any fixed positive threshold for discrepancies between smoothed overlaps clipped at the top of the SK support.
+\end{abstract}
+
+\section{Statement and scope}
+
+Use the setup of \cite{windows}. Thus the vertex set is a product of $d$ cycles of possibly unequal sides at least two, each undirected nearest-neighbor edge is counted once, $m_0\in[d,2d]$ is the degree, and the bonds in the exponent are independent $N(0,\beta^2/m_0)$ variables with no site fields. Let $S$ be simple random walk and
+\begin{equation*}
+ X_x^{ab}=\sigma_x^a\sigma_x^b,\qquad A_x^{ab}=(S^2 X^{ab})_x,\qquad
+ \pi(r)=\max(-q_*,\min(q_*,r)).
+\end{equation*}
+Here $q_*$ is the maximum of the support of the zero-field SK Parisi measure $\mu$ at this $\beta$. Expectation includes disorder and independent thermal replicas.
+
+\begin{theorem}\label{th:main}
+Use the local overlap input of \cite{local} and the estimates in \cite{windows}. Given $\epsilon\in(0,1)$ and $t>0$, for some $c>0$ depending on $\beta,\epsilon,t$,
+\begin{equation}\label{eq:result}
+ \sup_{\dist(x,y)\le c\log d}
+ \PP\big(|\pi(A_x^{12})-\pi(A_y^{12})|\ge t\big)=o(d^{-1+\epsilon}).
+\end{equation}
+\end{theorem}
+
+We use that $|A_x^{12}|$ converges to $\mu$, with support $[0,q_*]$, and that the signed entries at the two sites agree in mean square asymptotically. The support statement is the one used in \cite[Section 1]{local}. The one-site convergence follows for $A$ by the local spatial estimate of the same work. The two-site input holds in the range of \cite[Theorem 1.1]{windows}. If $q_*=0$ the conclusion is immediate. Assume henceforth $q_*>0$.
+
+Clipping is important. A pair of outlying magnitudes above the upper support point may have no limiting mass strictly between them. The proof concerns a fixed positive discrepancy and does not give a polynomial bound on a second moment. It also leaves open the accumulated discrepancies along $d$ steps.
+
+Set $U=A_x$, $V=A_y$ and, entrywise,
+\begin{equation*}
+ Z=(U^2,V^2,UV),\qquad
+ \mathcal K=\{(u^2,v^2,uv):-1\le u,v\le1\},\qquad
+ \mathcal L=\{(a,a,a):0\le a\le1\}.
+\end{equation*}
+All three coordinates are Gram arrays with diagonal one. Write $\nu$ for the law of $(r^2,r^2,r^2)$ under $r\sim\mu$. Then $Z_{12}$ converges to $\nu$, supported on $\mathcal L$ and charging every open subinterval from zero to $q_*^2$ along that line.
+
+\section{A relative identity}
+
+For $l\ge2$, an old mark $F$ of the first $l$ labels and a pair test $f$, write
+\begin{equation*}
+ {\cal D}(F,f)=\E F\left(l f(Z_{1,l+1})-\sum_{i=2}^l f(Z_{1i})-\E f(Z_{12})\right).
+\end{equation*}
+Any old label can be the anchor. The next lemma strengthens the proof of \cite[Theorem 5.1]{windows}. The integer $l$ is fixed in each application. The constants apply to all such $l$, allowing the starting dimension to depend on $l$.
+
+\begin{lemma}\label{lem:relative}
+Fix $0<\epsilon<1$ and let $0\le w_d\le1$ be functions on $\mathcal K$ with Lipschitz constants $O(\log d)$. Suppose
+\begin{equation}\label{eq:mass}
+ p=\E w_d(Z_{12})\ge d^{-1+\epsilon/2},\qquad \dist(x,y)\le c_0\log d .
+\end{equation}
+For sufficiently small $c_0=c_0(\epsilon,\beta)>0$ one has
+\begin{equation}\label{eq:rel}
+ |{\cal D}(w_d(Z_{12})G,\,f)|\le p d^{-c_0}
+\end{equation}
+for any old $G$ with $\|G\|_\infty+\Lip(G)\le1$ on the old $Z$ entries, and monomial $f$ on the three coordinates of degree at most $c_0\log d$.
+\end{lemma}
+
+\begin{proof}
+We make explicit the changes in the rank and deletion estimates. Put $\xi=\epsilon/100$ and use $P=\one_{\{|S|\ge d^{-1/2+\xi}\}}$, of relative rank at most $2e^{-c d^{2\xi}}$. By the concentration, continuation and constraint arguments of \cite[Sections 2--4]{windows}, projected marks can be restored and tested against an even product through a set of size $k\le\kappa_\xi\log d$ with error at most $e^{-d^{b_\xi}}$ for some $\kappa_\xi,b_\xi>0$.
+
+Here are details on the smaller exponents in those arguments. The net and concentration estimate gives $e^{-c d^{2\xi}}$ for probes of norm at most $\exp(d^{1.9\xi})$. Take bump width $\exp(-d^{1.7\xi})$ on the specified edges, and initial smallness $\exp(-d^{1.5\xi})$ on the same relative interval of length $d^{-1}$ as in the continuation lemma. Interpolate with $\lfloor d^{1.3\xi}\rfloor$ nodes to get the first disk bound $\exp(-d^{1.2\xi})$. The three circles steps keep the bound $\exp(-d^{0.9\xi})$ at $d^{-\theta}$ when $\kappa_\xi,\theta$ are small compared to $\xi$ and $\theta<\xi/10$. The real interpolation to zero and the mixed derivative and polynomial extraction arguments now apply with this $\theta$ unchanged.
+
+Substitute $Z=(u^2,v^2,uv)$ into $f$, yielding a monomial of even degree $r\le2c_0\log d$. Assume $r>0$. Use the terminals, constraint and averaging of the last step from \cite[Sections 4--5]{windows}. The deleted set has
+$k\le C(r+\dist(x,y)+1)$.
+The probability of a repeated terminal on the initial independent choice is $O(r^2/d)$. Omitting those choices costs $O_l(r^2/d)$. Write
+\begin{equation*}
+ R=SX,\qquad Y=[PSX]_{[-1,1]},\qquad \widehat A=[PS^2X]_{[-1,1]} .
+\end{equation*}
+Under the ordinary law, the one-entry $L^2$ errors of $Y$ relative to $R$ and $\widehat A$ relative to $A$ are bounded by $d^{-1/2+\xi}$ and $d^{-1+2\xi}$, respectively, by translation invariance and the cutoff.
+
+Let $F=w_d(Z_{12})G$, and use $\widehat F$ for the mark evaluated with $\widehat A$ in place of $A$. We have
+\begin{equation}\label{eq:F}
+ \E|\widehat F-F|\le C_l(\log d)d^{-1+2\xi},\qquad
+ \E\widehat F^2\le 2p .
+\end{equation}
+Indeed $F^2\le w_d(Z_{12})$, and \eqref{eq:mass} absorbs the replacement error. Under deletion the second moment is at most $3p$ by the projected-mark comparison applied to $\widehat F^2$, extending spins by plus. On the other hand for any terminal $v$, the two-sample comparison of \cite[Section 5]{windows} gives
+\begin{equation*}
+ \E_B|R_v^{12}-Y_v^{12}|^2\le C e^{Ck}d^{-1+2\xi}.
+\end{equation*}
+To see this directly, set spins on the deleted sites to plus in both variables at a cost at most $2k/d+2\sqrt{k\operatorname{rank}(P)/n}$ in absolute difference. For any nonnegative two-sample function ignoring these spins, the deleted expectation is at most $e^{\beta^2 k}$ times the ordinary one by Jensen's inequality on the inserted Gaussian bonds.
+
+The product of the averages on the final neighbors differs from the product of $R$ entries by at most $2rk/d$. In replacing each $R$ factor by $Y$ under the deleted law, Cauchy--Schwarz with $\widehat F$ now costs at most $C e^{Ck}\sqrt p\,d^{-1/2+\xi}$. For the separate marginal in the centering use $|\E_B\widehat F|\le C\sqrt p$. Restore the projected products and then the original entries as in \cite[Section 5]{windows}, using \eqref{eq:F}. The error, including averaging over the initial terminals, is at most
+\begin{equation*}
+ C_l(\log d)^3 e^{Ck}\big(\sqrt p\,d^{-1/2+\xi}+d^{-1+2\xi}\big).
+\end{equation*}
+The constant in the exponent of $e^{Ck}$ is independent of $l$. The ratio to $p$ is at most $d^{-c_0}$ by \eqref{eq:mass} for $c_0$ sufficiently small.
+\end{proof}
+
+\section{Changing the distinguished pair}
+
+Suppose the probability in \eqref{eq:result} is at least a positive constant times $d^{-1+\epsilon}$ along a sequence in the asserted range. Take the distance constant below that in Lemma~\ref{lem:relative} and in \cite[Theorem 1.1]{windows}. Write $\mathcal E$ for the image in $\mathcal K$ of $|\pi(u)-\pi(v)|\ge t$. This compact set is disjoint from
+\begin{equation*}
+ \mathcal B=\mathcal L\ \cup\
+ \{(a,b,c)\in\mathcal K:c\ge0,\ \min(a,b)\ge q_*^2\}.
+\end{equation*}
+Use the maximum norm and take $b_0>0$ small enough that the closed $b_0$-neighborhood of $\mathcal E$ misses $\mathcal B$. Put
+\begin{equation*}
+ w_d(z)=\exp\big(-3b_0^{-1}(\log d)\dist(z,\mathcal E)\big).
+\end{equation*}
+Then \eqref{eq:mass} holds. For every pair $i,j$ let $P_{ij}^{(d)}$ be the original law biased by $w_d(Z_{ij})/p$. Take a subsequential limit $P_{12}$ on infinite $Z$ arrays. By exchangeability all the other biased laws converge along this subsequence to relabelings $P_{ij}$. Under $P_{12}$ one has $\dist(Z_{12},\mathcal E)\le b_0$ almost surely, since the bias outside this neighborhood is at most $d^{-3}/p$. Call a pair exceptional if $Z_{ij}\notin\mathcal L$.
+
+\begin{lemma}\label{lem:predict}
+Under $P_{12}$, conditional on the first $l\ge2$ labels, for every $i\le l$ the law of $Z_{i,l+1}$ is
+\begin{equation}\label{eq:predict}
+ \frac{\nu+\sum_{j\le l,\ j\ne i}\delta_{Z_{ij}}}{l}.
+\end{equation}
+Consequently every exceptional edge has the same value $Z_{12}$, and every other edge has value $(r,r,r)$ with $0\le r\le q_*^2$. The labels other than $1,2$ are exchangeable. These statements hold with arbitrary finite order of arrival after the distinguished labels.
+\end{lemma}
+
+\begin{proof}
+Divide \eqref{eq:rel} by $p$, first using fixed polynomials in the new entry and bounded Lipschitz functions of old entries. The ordinary centering law tends to $\nu$. Approximation and uniqueness of conditional laws give \eqref{eq:predict}, and induction gives the support claim. The permutation statement follows directly from the finite biased laws.
+\end{proof}
+
+The following allows a distinguished label itself to be duplicated. Marginal predictions under a bias alone do not imply this change of labels.
+
+\begin{lemma}\label{lem:switch}
+For any fixed pair $i,j$, the laws $P_{12}$ and $P_{ij}$ agree on the event that both $12$ and $ij$ are exceptional.
+\end{lemma}
+
+\begin{proof}
+For $m=\lfloor\lambda\log d\rfloor$, with $\lambda>0$ small, use the polynomial kernel
+\begin{equation*}
+ k_m(u)=\frac{m+2\sum_{h=1}^{m-1}(m-h) T_h(1-u^2/2)}{m^2},
+ \qquad K_m(z,z')=\prod_{h=1}^3 k_m(z_h-z'_h),
+\end{equation*}
+where $T_h$ is the Chebyshev polynomial. On $|u|\le2$ with $\cos\alpha=1-u^2/2$, $0\le\alpha\le\pi$, one has
+$k_m(u)=(\sin(m\alpha/2)/(m\sin(\alpha/2)))^2$
+with value one at zero. Thus $0\le K_m\le1$ and it tends uniformly to zero away from equality. For every fixed $\eta>0$ it is bounded by $1-c_\eta$ on $\|z-z'\|_\infty\ge\eta/\log d$ for all sufficiently large $d$. Indeed if $m|u|\to\infty$ use $\sin(\alpha/2)=|u|/2$, while for $m|u|\to h\in(0,\infty)$ the limit is $(\sin(h/2)/(h/2))^2<1$.
+
+The absolute coefficient sum of $K_m$ as a polynomial in the six coordinates is at most $e^{Cm}$ by the Chebyshev recurrence. Its degree is at most $6m$. The old coordinate monomials on the unit cube have Lipschitz constants at most $6m$. Thus Lemma~\ref{lem:relative} after division by $p$ applies to $K_m(Z_{12},Z_{i,l+1})$ with total error $o(1)$ if $\lambda$ is sufficiently small. The independent centering term tends to zero because $Z_{12}$ under the bias stays separated from $\mathcal L$ in the limit and the ordinary marginal tends to $\nu$. Applying the identity at $l=2$ gives
+\begin{equation*}
+ \lim_d \E_{P_{12}^{(d)}} K_m(Z_{12},Z_{13})=1/2.
+\end{equation*}
+At $l=3$ with anchor three, the two old terms have limits $1/2$, giving limit $1/3$ for the kernel on $12,34$.
+
+These are exactly the limiting probabilities that the other edge is exceptional, by \eqref{eq:predict}. To make the comparison precise choose $a_0>0$ such that $\dist(Z_{12},\mathcal L)>3a_0$ almost surely under $P_{12}$. The same separation holds for every exceptional value under any of the biased limits. Write $E_{ij}$ for $\dist(Z_{ij},\mathcal L)>a_0$. Under $P_{12}^{(d)}$ the expectation of the kernel off $E_{ij}$ tends to zero, and $P_{12}^{(d)}(E_{ij})$ tends to the corresponding exceptional probability. The kernel bound therefore gives, for every $\eta>0$,
+\begin{equation}\label{eq:small}
+ P_{12}^{(d)}\left(E_{ij},\
+ (\log d)\|Z_{12}-Z_{ij}\|_\infty>\eta\right)\longrightarrow0 .
+\end{equation}
+The result also holds after switching the distinguished pairs. On $E_{12}\cap E_{ij}$ outside the exceptional sets in \eqref{eq:small}, the density ratio of the two biased laws is between $e^{-3\eta/b_0}$ and $e^{3\eta/b_0}$ by the definition of $w_d$. Test against bounded continuous functions, take the limit and then let $\eta$ decrease to zero. The two indicators are continuity sets for both limits. This proves the assertion.
+\end{proof}
+
+\section{Geometry of the exceptional graph}
+
+Each of the three scalar coordinates of $Z$ is a Gram array $R$ of diagonal one. The marginal of $\nu$ in that coordinate gives positive mass to $[0,q]$ for every $q>0$. We use this property to duplicate labels when an exceptional edge remains among their witnesses.
+
+\begin{lemma}\label{lem:geometry}
+Consider finitely many labels including $1,2$ under $P_{12}$. Restrict to the event that for each label there is an exceptional edge among the other labels. For any of the three scalar arrays $R$ set
+\begin{equation*}
+ M=\max(0,\max_{i\ne j}R_{ij})
+\end{equation*}
+on these labels. Almost surely on this event there are vectors $v_i$ with $\|v_i\|^2\le M$ and $\langle v_i,v_j\rangle=R_{ij}$ for $i\ne j$. Thus if $R_{ij}=M$ then $R_{ih}=R_{jh}$ for every third label $h$.
+\end{lemma}
+
+\begin{proof}
+We first give a duplication argument with an event of positive probability on finitely many labels. Choose an anchor with an exceptional edge on two other labels, specified in the event, and suppose all scalar overlaps of the anchor to the others are at most $q>0$. Change the distinguished pair to that edge by Lemma~\ref{lem:switch}. The original pair $12$ is also required to be exceptional in the event. Under the new law the anchor and further fresh labels are exchangeable conditional on all the other original labels.
+
+Let $w$ be the number of other original labels. Given the event on one anchor, require successively that $m-1$ further candidates each have scalar overlap at most $q$ with that anchor. The old overlaps of the anchor all obey this bound. At each stage \eqref{eq:predict} thus gives conditional probability $1-(1-\alpha)/l$, where $l$ is the current number of labels and $\alpha$ is the marginal mass in $[0,q]$. Consequently the expected number among the $m$ candidates satisfying the event with the witnesses and isolated above $q$ from all other candidates is at least
+\begin{equation*}
+ m\,P(\text{event})\prod_{l=w+1}^{w+m-1}(1-(1-\alpha)/l).
+\end{equation*}
+It diverges because $\alpha>0$. For every $N$ this gives positive probability of $N$ copies with the same constraints to the witnesses and all pairwise scalar overlaps at most $q$. Relabel one copy as the original anchor. The required exceptional edges of the original event are still present, so we may change back to $P_{12}$ by Lemma~\ref{lem:switch}.
+
+For the vector conclusion, fix an exceptional graph pattern on the labels with the stated property, and a point in the support of its restricted joint law. Impose small open neighborhoods of the target entries, retaining the pattern. Use $q=M+\delta$ for the target maximum and neighborhoods of radius less than $\delta$. Duplicate each original type to $N$ copies, one type at a time. At every step the witnesses include representatives giving an exceptional edge off the type being duplicated. Demand all earlier constraints with each such representative and each earlier copy. The preceding argument applies because every required scalar entry to these witnesses is at most $q$. After finitely many steps take averages of the $N$ Gram vectors in each type. Their squared norms are at most $q+1/N$ and every cross inner product is within $\delta$ of its target. Let $N$ grow and $\delta$ decrease to zero. Closedness of the finite positive semidefinite cone gives the claimed vectors. An inner product equal to $M$ forces equality of the vectors by the squared distance formula.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{th:main}]
+Write $Z_{12}=(a,b,c')$. Every exceptional edge has this value, which lies outside $\mathcal B$. We first show that no triangle of exceptional edges occurs. On any such triangle we may change the distinguished pair to one of its edges by Lemma~\ref{lem:switch} and relabel. We therefore consider the triangle $1,2,3$. If $c'<0$, the third-coordinate array has maximum $M=0$ in Lemma~\ref{lem:geometry} on these labels, impossible with a negative entry.
+
+Otherwise $a\ne b$ and $\min(a,b)<q_*^2$. Interchange the first two coordinates if necessary to treat $a>b$. By \eqref{eq:predict} and full support along the diagonal, with strictly positive conditional probability
+\begin{equation*}
+ Z_{14}=(r,r,r),\qquad b<r<\min(a,q_*^2).
+\end{equation*}
+On these four labels, every label leaves an exceptional edge on the others. If some ordinary edge from four has diagonal value greater than $a$, choose one of maximal value. It is maximal in the first-coordinate array. Its endpoint in the original triangle is different from one, so Lemma~\ref{lem:geometry} forces the first coordinate on $14$ to equal $a$, a contradiction. Thus $a$ is maximal in that array. The same lemma applied to the triangle now forces all three entries from four to equal $r$ in the first coordinate. They are therefore ordinary, with value $r$ also in the second coordinate. In the second array each of these three entries is maximal, so the exceptional triangle entries must equal $r$ too. This contradicts $b<r$. The positive conditional probability proves that the original triangle event is null.
+
+It remains to exclude an exceptional graph with no triangles. On any $l$ labels let the first label be linked exceptionally to all $l-1$ others, called leaves. Then every leaf pair is ordinary. By \eqref{eq:predict} the probability of a new link to the first label is $(l-1)/l$, and the probability of a new link to each particular leaf is $1/l$. These two events are disjoint by absence of triangles and therefore complementary for each leaf.
+
+On a positive probability event one of the first two scalar coordinates of $Z_{12}$ is at least some fixed $h>0$, since $Z_{12}$ is exceptional. Fix this coordinate $R$ and $0<q<h^2$. Starting with the two labels, require in addition that all leaf pairs in this coordinate have $R_{ij}\le q$. Write $\alpha=\nu\{R\le q\}>0$ for the corresponding coordinate marginal. For a specified old leaf, the conditional probability that its new edge is ordinary but exceeds $q$ in this coordinate is $(1-\alpha)/l$ by \eqref{eq:predict}. A union bound shows that the conditional probability of extending the star while meeting every leaf constraint is at least
+\begin{equation*}
+ (l-1)/l-(l-1)(1-\alpha)/l>0 .
+\end{equation*}
+Thus there are such stars with arbitrarily many leaves. The average of the leaf Gram vectors has squared norm at most $q+1/(l-1)$, yet inner product at least $h$ with the first unit vector. This is impossible for large $l$.
+
+The biased limiting law cannot exist. This contradicts the assumed lower bound and proves \eqref{eq:result}.
+\end{proof}
+
+\paragraph{A consequence for a list of pairs.}
+For every fixed $\gamma\in(0,1)$, all clipped discrepancies on any prescribed list of at most $d^{1-\gamma}$ pairs of distance at most $c\log d$ are smaller than $t$ with probability tending to one, using the constant from the theorem with $\epsilon=\gamma/2$. This is a union bound. The statement compares the listed endpoints directly and does not sum tolerances along a path.
+
+\begin{thebibliography}{9}\small
+\bibitem{windows} EA project. \emph{Signed overlap agreement in logarithmic windows at zero field}. \texttt{EA\_zero\_windows.tex}.
+\bibitem{local} EA project. \emph{The signed local overlap array at zero field}. \texttt{EA\_zero\_RPC.tex}.
+\end{thebibliography}
+\end{document}

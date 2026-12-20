@@ -1,0 +1,252 @@
+\documentclass[11pt]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,microtype}
+\usepackage[a4paper,margin=1.05in]{geometry}
+\usepackage[colorlinks=true,allcolors=blue]{hyperref}
+\newcommand{\E}{\mathbb E}
+\newcommand{\PP}{\mathbb P}
+\newcommand{\R}{\mathbb R}
+\newcommand{\dd}{\,\mathrm d}
+\newcommand{\one}{\mathbf 1}
+\newcommand{\eps}{\varepsilon}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{proposition}[theorem]{Proposition}
+\numberwithin{equation}{section}
+\setlength{\emergencystretch}{1.5em}
+\title{Persistence of a repeated overlap profile across a gap\\
+\large Localized energy, a tagged triangle and distant observations}
+\author{EA project research notes}
+\date{19 December 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+A large vector of centered differences distinguishes copies of an observed overlap profile in the positive-variance torus model. We estimate the probability that a new replica copies at one center and fails to copy at another, allowing a gap of arbitrary length between the centers. The cost contains the small probability of seeing a second large gradient. The argument reverses the roles of the observed and new edges in the marked prediction and uses a localized form of the rare profile estimate. We also show that two incidents of the same profile force the third overlap of the triangle to lie above the repeated value up to $d^{-1/2+\xi}$, improving the tolerance for this type of triangle.
+\end{abstract}
+
+\section{Setting}
+Work under the inputs of \cite{tag,rare,copy} for the positive-variance Gaussian torus model. On a product of $d$ cycles of lengths at least three, the independent bonds in the Ising exponent have law $N(0,\beta^2/(2d))$, the independent fields have law $N(h,v)$, $\beta,v>0$, $|h|\le4\sqrt v/3$, with other means allowed whenever covered by all the cited inputs. The expectation includes disorder and conditionally independent Gibbs replicas. Let $a_*$ be the bottom of the limiting one-pair support. Use the positive semidefinite pair field $Q$ of \cite{poly}, taking values in $[-1,1]$. Fix $e>a_*$ and a bounded smooth nondecreasing $\psi$ as in \cite{rare}, $1$-Lipschitz, zero through $e$ and strictly increasing up to one thereafter. Write $X^{ab}=\psi(Q^{ab})$.
+
+Take between $d/3$ and $2d/3$ active coordinates and $k=\lfloor d/\log^4 d\rfloor$. At every center $x$ in a prescribed polynomial list, take a deterministic subset of active axes and lengths $1\le h_i\le k/8$, allowing these choices to vary with the center. For a replica edge $U$ define
+\[
+ D_{x,i}(U)=X^U(x+h_i e_i)-X^U(x-h_i e_i),\qquad
+ E_x(U)=\sum_i D_{x,i}(U)^2.
+\]
+Fix $0<\gamma<1$, $r=d^{-\gamma}$. The tag comparison $C_x(U,V)$ is zero when
+\[
+ \frac{\sum_i D_{x,i}(U)D_{x,i}(V)}
+             {\max(E_x(U),r/100)}\le 1/3,
+\]
+one when the quotient is at least $2/3$ and linear between. Write $\mathcal E$ for any error that can be made smaller than any desired inverse power by choosing the field parameters appropriately.
+
+We use two properties established in \cite[Section 2]{tag}. Except on an event of probability $\mathcal E$, for $E_x(U)\ge r/2$ the comparison is zero or one. A match gives equality to any prescribed polynomial precision of the two profiles on the stencil, at the center and at any added polynomial list of sites that keep the total list within active diameter $k$. Sufficiently close profiles always match. In particular the tag is symmetric on matching edges with energy at least $r/2$, and the edges carrying one tag form a complete multipartite graph on the participating labels. For a polynomial list of old labels and a polynomially Lipschitz mark $F$ of the allowed form, supported where $E_x(U)\ge r/2$, the prediction at any old anchor $a$ is
+\begin{equation}\label{e:tag}
+ l\E F C_x(U,a(l+1))
+ =\sum_{i\le l,\ i\ne a}\E F C_x(U,ai)+\mathcal E .
+\end{equation}
+The old marks below may use spatially distant sites. As in \cite{tag} one may use polynomial products of factors in $[0,1]$ each involving boundedly many labels with polynomial Lipschitz constants. For smooth fresh scores we use the marked prediction with its usual additional marginal term. Derivatives through a sufficiently high fixed order $j$ may be bounded by $d^{C+\eta j}$ for any fixed $\eta<1/2$. This follows exactly as for the smooth scores in \cite[Section 2]{tag}, using the scale-dependent bounds of \cite[Theorem 1.1]{copy} in its Bernstein correction and the moment estimates of \cite[Section 4]{constraint} for the old products. In particular the $b$th remainder costs $O(d^{C+2\eta b}(\lfloor d/\log^6 d\rfloor)^{-b})$ before the fixed polynomial losses, so one may choose $b$ large enough.
+
+\section{A gap between two centers}
+
+\begin{lemma}\label{l:loc}
+For any $\delta>0$ and any interval $J$ of length $w$, uniformly over centers,
+\begin{equation}\label{e:loc}
+ \E E_x(12)\one_{\{X^{12}(x)\in J\}}
+ \le d^{-1/2+\delta}(w+d^{-1/2}).
+\end{equation}
+\end{lemma}
+\begin{proof}
+Use the counting proof in \cite[Section 4]{rare} with the same projected and positive semidefinite fields. We give the change in the number of intervals explicitly. Take $\xi>0$ sufficiently small compared with $\delta$, $\kappa=\gamma'=1-4\xi$, and $s=d^{-1/2+\xi}$. When there are $m\ge1$ tested directions, each energy up to the exceptional probability is at most $ms^2$, and each endpoint differs from the center by at most $s$. These statements hold for both fields by the short comparison, taking a slightly smaller exponent there. The two fields agree to any prescribed fixed polynomial precision in ordinary probability.
+
+For a dyadic energy shell $[t,2t)$ starting at $d^{-\gamma'}$, the proof cited above bounds the mass in each regularized interval of the mean of the $2m$ endpoints, of width $t/(1000ms)$, by $Cd^{-\kappa}$. The omitted boundary mass can be made smaller than any prescribed inverse power by choosing the grids as there. If the central value lies in $J$, at most $C(1+(w+3s)ms/t)$ intervals may contribute, using a negligible enlargement to pass between the two fields. Thus the energy contribution of the shell is at most $C d^{-\kappa}(t+(w+3s)ms)+\mathcal E$. Sum over $O(\log d)$ shells with $t\le ms^2$ and include the initial $d^{-\gamma'}$ to obtain \eqref{e:loc}. An empty list gives zero.
+\end{proof}
+
+\begin{theorem}\label{t:gap}
+Take $U=12$, $V=13$ or $23$. Let $x,y$ be centers on the same active slice and put $b=1+\lceil\operatorname{dist}(x,y)/k\rceil$. For every fixed $\delta>0$, uniformly for polynomially bounded $b$,
+\begin{align}
+ &\E\left[E_x(U) E_y(U)
+ \one_{\{\min(E_x(U),E_y(U))\ge r\}}
+ |C_x(U,V)-C_y(U,V)|\right]\nonumber\\
+ &\hspace{30mm}\le d^{-1+\delta}\min(1,b d^{-1/2}) .
+ \label{e:gap}
+\end{align}
+There is no condition on the energies at intermediate sites.
+\end{theorem}
+
+\begin{proof}
+Let $s=d^{-1/2+\xi}$ for $\xi>0$ sufficiently small compared with $\delta$, and write $G$ for a mark of the entire profile of $V$ on any polynomial list, with polynomial Lipschitz bound and $0\le G\le d^C$. For $s\le w\le2$ we first show
+\begin{align}
+ &\E G E_x(U)\one_{\{E_x(U)\ge r\}}
+    (1-C_x(U,V))\one_{\{|X^U(x)-X^V(x)|\le w\}}\nonumber\\
+ &\hspace{24mm}\le d^{-1/2+\delta/4}w\,\E G+\mathcal E .
+ \label{e:noncopy}
+\end{align}
+Take a smooth majorant of the last indicator equal to one at distances at most $w$, zero at distances at least $2w$, with derivatives of order $j$ bounded by $C_j w^{-j}$. Multiply it by the full $E_x(U)$ and denote this score by $f(U,V)$. Use $V$ as old edge and $U$ as the new edge. One may freeze $X^V(x)$ on a sufficiently fine polynomial grid using linear interpolation in the old argument. Each term of the resulting score uses at most three fresh sites in the stencil, and any prescribed polynomial accuracy is possible by the derivative bounds. The smooth prediction gives
+\[
+ \E G f(U,V)=\tfrac12\E G E_x(V)
+ +\tfrac12\E G\,\E_{U'} f(U',V)+\mathcal E,
+\]
+where $U'$ is independent with the ordinary marginal. By Lemma~\ref{l:loc}, the inner expectation is at most $d^{-1/2+\delta/5}w$ for large $d$.
+
+For the diagonal term, apply the tag comparison a second time at the smaller threshold $r'=d^{-\gamma''}$ where $\gamma''>\max(\gamma,1-\delta/10)$ and $\gamma''<1$. Write $C'_x$ for that comparison. Put a continuous cutoff $H=H(E_x(V))$ equal to one from $r'$ and zero through $r'/2$. On the event $H C'_x(V,U)>0$, except for the allowed exceptional probability, the whole stencil of $U$ agrees with that of $V$ to arbitrary polynomial precision. Hence
+\[
+ \E G f(U,V)H C'_x(V,U)
+ =\tfrac12\E G H E_x(V)+\mathcal E
+\]
+by \eqref{e:tag}. Also when $E_x(U)\ge r$, this subtracted part has $C_x(U,V)=1$ on the good event. By nonnegativity the left side of \eqref{e:noncopy} is bounded by the difference of the last two displays plus $\mathcal E$. The unused diagonal contribution is at most $r'\E G/2$. This proves \eqref{e:noncopy}.
+
+Now suppose the tag matches at $y$ and fails at $x$ under the energy restrictions of \eqref{e:gap}. The match permits replacing $E_y(U)$ by $E_y(V)$ and gives $|X^U(y)-X^V(y)|\le s$, with the usual error convention. A fixed path split into fewer than $b$ moves of length at most $k$ and the short estimate for both edges give $|X^U(x)-X^V(x)|\le 2bs$. Use \eqref{e:noncopy} with $G=E_y(V)$ and $w=\min(2,2bs)$, bounding the expectation of $G$ by $d^{-1/2+\delta/4}$ by \cite{rare}. This bounds the contribution of this orientation of mismatch. Interchange $x,y$ for the other one and absorb the fixed factors in the exponent. This proves \eqref{e:gap}.
+\end{proof}
+
+For example, when both energies are bounded below by a constant and $b\le d^{1/2}$, the mismatch probability is at most $b d^{-3/2+\delta}$. One can also use \eqref{e:noncopy} with a weight selecting a further event of the copied profile at $y$. The small threshold in the proof is essential because a residual diagonal of size $r$ at the original threshold need not be affordable.
+
+\section{Two edges carrying the same tag}
+
+\begin{theorem}\label{t:triangle}
+Let $s=d^{-1/2+\xi}$ for fixed $0<\xi<1/2$. At a center $x$, add a scalar observation at $z$ so that the entire stencil and $z$ have pairwise active displacements of length at most $k$. Write $q_{ij}=Q^{ij}(z)$. For fixed $\epsilon>0$, outside a set of probability $\mathcal E$, one has
+\begin{equation}\label{e:lower}
+ E_x(12)\ge r,\quad C_x(12,13)=1,\quad q_{12}\ge a_*+\epsilon
+ \quad\Longrightarrow\quad q_{23}\ge q_{12}-s.
+\end{equation}
+\end{theorem}
+
+\begin{proof}
+We adapt the counting argument of \cite[Sections 3--5]{tag}. The essential point is to force every candidate into a single part of the multipartite graph. The edge between two such candidates cannot have the distinguished tag, so a cutoff excluding every other high overlap now gives a genuine upper bound on the mutual overlap.
+
+Suppose the failure probability is at least an inverse power on a subsequence. Choose a target $u$ for $q_{12}$ on a grid of mesh $\tau=s/1000$ so the failure restricted to $|q_{12}-u|\le\tau$ still has probability at least an inverse power. Use $13$ as reference edge for the tag, with $c(ij)=C_x(13,ij)$. Then $|q_{13}-u|\le2\tau$, $E_x(13)\ge 9r/10$, $c(12)=1$ and $q_{23}\le u-0.99s$ on this event up to negligible exceptions.
+
+For integers $j=1,\ldots,9$, let $g_j$ increase smoothly from zero to one across $[u-(1-j/20)s,u-(1-(j+1)/20)s]$, staying constant outside. Set
+\[
+ f_j(ij')=g_j(q_{ij'})(1-c(ij')),\qquad h_j=f_{j+1}
+\]
+for indices where defined. All uses of the reference $13$ impose $|q_{13}-u|\le 3\tau$ and $E_x(13)\ge 3r/4$. A match implies $g_j=1$. Thus $h_j f_j=h_j$ outside the negligible exceptions, and subtracting \eqref{e:tag} from the smooth prediction shows that the marginal term for $f_j$ is $\E g_j(q_{12})\le1-\alpha$, for a fixed $0<\alpha<1/2$. Indeed the threshold exceeds $a_*+\epsilon/2$ for large $d$, and the one-point limit gives the required lower mass. We choose the tag precision sufficiently high compared with all polynomial tolerances.
+
+\paragraph{The first witnesses.}
+Recall the geometric estimate in Section 3 of \cite{tag}. With a candidate $w$ among $l_0$ initial labels let $G$ be a bounded nonnegative initial mark and suppose all the scores $f_j(wi)$ to the other initial labels vanish on $G>0$. If $J$ is independent geometric on the nonnegative integers of polynomial mean $T$, put $G_J=G\prod_{i=1}^J(1-h_j(wi'))$ on additional labels $i'$. Then
+\begin{equation}\label{e:geo}
+ \E[(1+J)G_J]\ge c_\alpha T^\alpha \E G-\mathcal E .
+\end{equation}
+Indeed for $R=(1+t\overline h_j)^{-1}$, where the bar averages a fresh label from $w$ at fixed disorder and old labels, the repeated terms give the nonnegative contribution $tR^2\overline{h_j f_j}$ and the fresh term has coefficient $(l_0-1+R)R$. With $\phi(t)=\E GR$ one obtains $-t\phi'(t)\le(1-\alpha)\phi(t)+\mathcal E$ for $1\le t\le T$. Integrate and use $(1+T)(\phi(T)+T\phi'(T))$ for the left side of \eqref{e:geo}. Truncation at $T^2$ has negligible cost throughout for means $T$ growing as a positive fixed power.
+
+Apply this to $w=2$, other labels $1,3$, and $j=1$. Use the mark requiring a match $c(12)$, the conditions on $13$ above and $q_{23}\le u-0.97s$, with continuous cutoffs on $q_{13}, E_x(13),q_{23}$ equal to one on the preceding smaller event. Both old scores vanish. By exchangeability among $J+1$ candidates, taking $T$ a sufficiently large power forces any fixed number of successes with probability at least an inverse power. A success means the initial mark at that candidate is positive and $h_1<1$ to every other candidate. More explicitly, some deterministic list of length at most $1+T^2$ has expected count at least $d$, and the count is bounded by that list length.
+
+Every success is in the same part as label $3$, since it matches the tag against $1$ and has entry below $u-0.97s$ against $3$. Thus mutual entries of the successes are below $u-0.85s$. Choose $p_0=100$ and $n\ge100(p_0+1)/\alpha$ fixed. By a union bound over subsets, we can prescribe $n-1$ successes at inverse polynomial cost. Together with $3$ they form a witness list $W$ of size $n$.
+
+\paragraph{A whole list in one part.}
+Let $F$ impose the reference conditions on $13$, the contacts $c(1i)=1$ for $i\in W\setminus\{3\}$ and the pair caps $q_{ij}\le u-0.81s$ within $W$. Use products of tag factors and continuous cutoffs, equal to one at caps $u-0.85s$. For the reference conditions arrange the first witnesses using support $|q_{13}-u|\le 5\tau/2$, $E_x(13)\ge 4r/5$, so the current cutoffs may equal one there. Thus $\E F$ is at least inverse polynomial.
+
+On a new label $i$ put $A_i=c(1i)(1-c(3i))$, and let $g$ be its conditional mean given the initial labels and disorder. On the good event, $A_i=1$ means $i$ participates in the tag and lies in the same part as $3$. With $m$ further labels required to have $A_i=1$, predict at anchors $1,3$ using \eqref{e:tag}. The first anchor has $n+m$ old matches and the second just one. Hence
+\[
+ \E F g^{m+1}\ge (1-2/(n+1+m))\E Fg^m-\mathcal E .
+\]
+Take
+\[
+ N=\lceil100/s\rceil,\quad N_0=\lceil dN\rceil,\quad
+ T=N_0^{10/\alpha},\quad L=\lceil T^2\rceil,\quad D=\lceil T^{20}\rceil .
+\]
+For
+\[
+ A(g)=\sum_{m=0}^{D^2}\binom{m+p_0-1}{p_0-1}
+ D^{-p_0}(1-1/D)^m g^m,\qquad I=\E F A(g),
+\]
+we have
+\[
+ I\ge c D^{-8}\E F,\quad
+ \E F A(g)(1-g)\le C D^{-1/2}I,\quad
+ (1-g)A'(g)\le p_0 A(g).
+\]
+For the first use the recurrence up to $D$ and the nonvanishing total coefficient weight on $[D/2,D]$. For the second, the full series is at most $C D^{-p_0/2}$ if $1-g>D^{-1/2}$. The third follows by coefficient comparison.
+
+In a prediction using this weight, extra labels contribute $A'(g)(g\bar f-\overline{A_i f})$ to the fresh term minus old terms. For any score in $[0,1]$ this is bounded below by $-p_0 A(g)\bar f$. All reference data for $f$ are among the original labels. Introduce a new candidate $w$ with mark
+\[
+ G=F A_w\prod_{i\in W}(1-h_4(iw)).
+\]
+Failure of $A_w$ costs $O(D^{-1/2})I$. Each $h_4(iw)$ costs at most $(1-\alpha)I/(n+1-p_0)+\mathcal E$ by predicting $f_4$ at $i$, because the old scores vanish. A union bound gives $\E G A(g)\ge\alpha I/2$.
+
+Use \eqref{e:geo} at $w$ with $j=6$ and weight $G A(g)$. The old scores vanish since $h_4(iw)<1$ for witnesses and $1w$ is tagged. The extra cost from $A$ is absorbed by $(n+1+R)R\overline f_6$ in the geometric calculation, so the lower bound is $c'_\alpha T^\alpha I-\mathcal E$. Thus some deterministic $\ell\le L+1$ candidates have expected success count, weighted by $F A(g)$, at least $4N_0 I$. Here each success requires $A_w=1$ and the other conditions of $G$, and $h_6<1$ to all other candidates. The part of the weighted count where any of the $\ell$ candidates fails $A_i=1$ costs at most $\ell^2\E F A(g)(1-g)+\mathcal E=o(I)$.
+
+With unweighted probability at least $I/\ell$ the entire list thus lies in the part of $3$, and at least $N_0$ labels have $q$-entries below $u-0.60s$ to every other list member. In fact those edges cannot be tagged and satisfy $h_6<1$. Discard the witnesses $W$ and the auxiliary labels.
+
+\paragraph{The opposite part.}
+For completeness, we give the final counting step used in \cite[Section 5]{tag}. With $a=1$ and $i_0$ the first of the $\ell$ labels, take $ai_0$ as new reference and denote its indicator again by $c$. Use a product mark $F_*$ imposing $E_x(ai_0)\ge r/2$ and $|q_{ai_0}-u|\le5\tau$ with cutoffs one at $2r/3$ and $4\tau$, all contacts from $a$ to the list tagged and none within the list tagged. Let
+\[
+ K=\sum_{i}\prod_{j\ne i}\chi(q_{ij}),
+\]
+where $i,j$ run over the list and $\chi$ decreases linearly from one at $u-0.60s$ to zero at $u-0.50s$, constant outside. The preceding event implies that for every fixed positive integer $p$,
+\[
+ I_p=\E F_* K^p\ge d^{-C_0}N_0^p
+\]
+with $C_0$ independent of $p$. Expand $K^p$ as a polynomial sum of allowed products.
+
+With a further label $w$, the mark
+\[
+ G_*=F_* K^p c(i_0w)(1-h_1(aw))
+\]
+has expectation at least $\alpha I_p/(\ell+1)-\mathcal E$. Indeed prediction of the tag from $i_0$ has one old match, while prediction of $f_1$ at $a$ has no old contribution. The scores here use the new reference. On $G_*>0$ the label $w$ contacts the entire list with this tag, since all list members belong to one part. The edge $aw$ is tagged or has value below $u-0.85s$.
+
+Apply \eqref{e:geo} at $w$ with $j=3$ and mean $T_*$, a sufficiently large fixed power. Each pair of successes has entry at most $u+6\tau$, and all entries from the successes to the list are at least $u-6\tau$. If $K\ge N$, choose $N$ list members having positive terms of $K$, hence mutual entries at most $u-0.50s$. If also $N$ successes existed, the two means of the corresponding unit Gram vectors at $z$ would have squared distance at most
+\[
+ (u-0.50s+2/N)+(u+6\tau+2/N)-2(u-6\tau)<0.
+\]
+Thus the upper bound from counting successes by exchangeability is $N I_p+(1+T_*)N^p+\mathcal E$, the second term coming from $K<N$. The lower bound is $c'_\alpha T_*^\alpha I_p/(\ell+1)-\mathcal E$. Choose $T_*$ large enough to make its main term exceed $4N I_p$, then $p$ fixed large enough that $(1+T_*)d^{C_0-p}=o(1)$. This is a contradiction. The geometric lists and the negative binomial list have polynomial truncations. All exponents in their lengths and in the marks are fixed before taking the initial errors sufficiently small. This proves \eqref{e:lower}.
+\end{proof}
+
+Theorem~\ref{t:triangle} concerns the lower bound when two edges already have the same tag. It imposes no such conclusion about the two other edges from a single observed tag. Likewise Theorem~\ref{t:gap} bounds a weighted probability at two centers and does not provide a union bound over every path in a torus.
+
+\section{A restriction on the marginal mass swept out across a gap}
+
+Let $\nu$ be the actual one-site law of $X^{12}(x)$ in the given dimension, shared by all centers. In this section $U=12$, $V=13$ and $W=23$. Fix $0<\xi<1/8$, put $s=d^{-1/2+\xi}$ and $u=d^{-1/4+\xi}$. For real $a,b$ write
+\[
+ B(a,b)=\big(\nu([a+8u,b-4s])-\nu([a-4u,a+4u])\big)_+ ,
+\]
+where an interval with reversed endpoints is empty.
+
+\begin{corollary}\label{c:swept}
+Under the same conditions as Theorem~\ref{t:gap}, with the ultrametric estimate of \cite[Section 2]{copy}, every $\delta>0$ allows the bound
+\begin{align*}
+ &\E\left[E_x(U) E_y(U)
+      \one_{\{\min(E_x(U),E_y(U))\ge r\}}
+      B(X^U(x),X^U(y))\right]\\
+ &\hspace{24mm}\le d^{-1+\delta}
+     \min\left(1,\left(1+\frac{\operatorname{dist}(x,y)}k\right)d^{-1/2}\right).
+\end{align*}
+In particular the bound applies to disconnected high-energy regions without any regularity hypothesis on $\nu$.
+\end{corollary}
+
+\begin{proof}
+The two smallest values among $X^U,X^V,X^W$ at $x$ differ by at most $u$ except on probability $\mathcal E$, by \cite[Section 2]{copy}, monotonicity and the Lipschitz bound. Use a nonnegative old mark $H$ of the profile of $U$ only, with polynomial bounds, supported where both energies are at least $r/2$ and
+\[
+ |X^U(x)-a|\le s/4,\qquad |X^U(y)-b|\le s/4,\qquad b>0.
+\]
+On these energy ranges we may use a slightly smaller threshold than $r$ for the tag comparisons and Theorem~\ref{t:gap}. The indicators are unchanged because the denominator is the energy itself. Write
+\[
+ M=\sum_{J=V,W}|C_x(U,J)-C_y(U,J)|.
+\]
+On the event $X^V(x)>a+5u$ the label $V$ does not copy at $x$, and $|X^W(x)-a|\le2u$. If $W$ copies there and $M=0$, then $W$ copies at $y$ while $V$ does not. By Theorem~\ref{t:triangle}, $X^V(y)\ge b-2s$ in this case. Indeed if $X^U(y)>0$, its raw entry exceeds $e$, permitting the theorem with any $\epsilon<e-a_*$. When $X^U(y)=0$ the inequality is automatic. All these implications omit events of probability $\mathcal E$.
+
+By smooth minorization the weighted probability of $X^V(x)>a+5u$ is at least $\tfrac12\E H\,\nu([a+6u,\infty))-\mathcal E$. On the other hand, the weighted probability of a noncopy within $2u$ at $x$ is at most $\tfrac12\E H\,\nu([a-3u,a+3u])+\mathcal E$, and that of a noncopy above $b-2s$ inclusively at $y$ is at most $\tfrac12\E H\,\nu([b-3s,\infty))+\mathcal E$. For each upper bound take a smooth majorant supported in the indicated larger interval and subtract the contribution of the tag. On a match the majorant is one except for negligible errors, so \eqref{e:tag} cancels exactly the diagonal term of the smooth prediction. The transition widths $s,u$ are permitted. We obtain
+\[
+ \E H\,\big(\nu([a+6u,b-3s))-\nu([a-3u,a+3u])\big)_+
+ \le 2\E HM+\mathcal E.
+\]
+Taking the positive part is valid by nonnegativity of the upper bound.
+
+Use a partition of unity in each of the two old entries, with linear hats of mesh $s/4$. On the indicated support for each pair of centers $a,b$, the expression in parentheses after taking the positive part dominates $B(X^U(x),X^U(y))$. For centers $b\le0$ this latter expression vanishes. Use $H$ equal to each product of hats times $E_x(U)E_y(U)$ and two linear energy cutoffs, vanishing through $r/2$ and one from $r$. After summation, each mismatch term has total weight bounded by $E_x(U)E_y(U)$ on the enlarged energy range. Apply Theorem~\ref{t:gap} with a slightly smaller $\delta$ and absorb the polynomial number of negligible errors. This proves the corollary.
+\end{proof}
+
+For example, suppose a list of at most $d^\rho$ centers has graph diameter at most $k d^\lambda$, with $\rho\ge0$ and $0\le\lambda<1/2$. For $\omega\ge0$ and $0<\eta\le\gamma$, the probability of any ordered pair of list sites with both energies at least $d^{-\eta}$ and $B\ge d^{-\omega}$ is bounded by
+\[
+ d^{-3/2+2\rho+\lambda+2\eta+\omega+\delta}.
+\]
+This follows by the union bound and Markov's inequality. The estimate controls the mass in an interior interval relative to the mass near one endpoint. It cannot bound oscillation inside an interval carrying much less marginal mass than its endpoints.
+
+\begin{thebibliography}{9}
+\raggedright
+\bibitem{tag} EA project. \texttt{EA\_tag\_order.tex}.
+\bibitem{rare} EA project. \texttt{EA\_rare\_tag\_count.tex}.
+\bibitem{copy} EA project. \texttt{EA\_copy.tex}.
+\bibitem{poly} EA project. \texttt{EA\_polynomial\_marks.tex}.
+\bibitem{constraint} EA project. \texttt{EA\_constraint\_marks.tex}.
+\end{thebibliography}
+\end{document}

@@ -1,0 +1,339 @@
+\documentclass[11pt]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,microtype}
+\usepackage[a4paper,margin=1.03in]{geometry}
+\usepackage[colorlinks=true,allcolors=blue]{hyperref}
+\newcommand{\E}{\mathbb E}
+\newcommand{\PP}{\mathbb P}
+\newcommand{\Var}{\operatorname{Var}}
+\newcommand{\tr}{\operatorname{tr}}
+\newcommand{\one}{\mathbf1}
+\newcommand{\av}[1]{\langle #1\rangle}
+\newcommand{\sech}{\operatorname{sech}}
+\newcommand{\pn}[1]{\|#1\|_{2,n}}
+\newcommand{\bn}[1]{\|#1\|_{1,n}}
+\newcommand{\R}{\mathbb R}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\numberwithin{equation}{section}
+\setlength{\emergencystretch}{1em}
+\title{From local covariance to magnetization estimation\\in a shifted Gaussian field}
+\author{EA project research note}
+\date{17 December 2026}
+\begin{document}
+\maketitle
+\vspace{-1.5em}
+\begin{abstract}
+For diffuse variance profiles we deduce fixed-depth magnetization estimation from vanishing mean squared covariance between two neighbors of a random vertex, up to and including the de Almeida--Thouless line. The field can have arbitrary mean and can be deterministic. We first couple the magnetization to recursively deleted messages through a common Gaussian star. A Gaussian divergence identity then recovers the Onsager correction in mean square. This argument needs no pressure formula, gauge symmetry of the fields, a bound on the random operator norm, or polynomial approximation. We obtain the exact error at each fixed depth, its critical decay in the depth, and the overlap law for two correlated disorders.
+\end{abstract}
+
+\section{Statement}
+
+Let $S$ be an $n$ by $n$ symmetric nonnegative matrix with zero diagonal. Throughout,
+\begin{equation}\label{profile}
+ d=S\one\le\one,\qquad
+ \frac1n\sum_i(1-d_i)\longrightarrow0,\qquad
+ \frac1n\tr S^2\longrightarrow0 .
+\end{equation}
+Set $W_{ij}=\sqrt{S_{ij}}J_{ij}$ for $i<j$, extended by symmetry with zero diagonal, and $H_i=h+\sqrt v\,g_i$. All $J_{ij},g_i$ are independent standard normals. Take $\beta>0$, $v\ge0$, $h\in\R$ with $h^2+v>0$. For the Gibbs law on signs proportional to $\exp(\beta\sigma^\top W\sigma/2+H\cdot\sigma)$, write
+\[
+ m_i=\av{\sigma_i},\qquad C_{ij}=\av{\sigma_i\sigma_j}-m_im_j,\qquad
+ \mathcal V_{S^2}=\frac1n\sum_{ij}(S^2)_{ij}\E C_{ij}^2 .
+\]
+Write $B=\beta^2$ and
+\begin{equation}\label{fixed}
+ f(x)=\E\tanh^2(h+\sqrt{v+Bx}\,Z),\quad q=f(q),\quad
+ r=v+Bq,\quad \alpha=B\E\sech^4(h+\sqrt r Z)
+\end{equation}
+for $Z$ standard normal. We verify uniqueness of $q$ below.
+
+Take a second copy $(W',H')$ with matching bonds of correlation $\rho$ and matching site Gaussians of correlation $\eta$, both in $[0,1]$. All pairs are jointly Gaussian and independent across inputs. Primes denote the second system. Allow independent auxiliary labels $\xi_i$ of any fixed common law. For a bounded measurable $G$ with $\E G(g'_i,\xi_i)^2=q$ use the following approximate message passing (AMP) iteration on the second system:
+\begin{equation}\label{amp}
+ x_i^0=G(g'_i,\xi_i),\quad x^{-1}=0,\qquad
+ x^{k+1}=\tanh\!\left(H'+\beta W'x^k-B(1-q)x^{k-1}\right).
+\end{equation}
+A constant $G=\sqrt q$ always works. Let $F(c)=\E\tanh(Y_1)\tanh(Y_2)$ for a Gaussian pair of means $h$, variances $r$, and covariance $c\in[-r,r]$. Define
+\begin{equation}\label{rec}
+ c_0=\E[\tanh(h+\sqrt v\,g+\beta\sqrt q\,Z)G(g',\xi)],
+ \qquad c_{k+1}=F(\eta v+\rho Bc_k)
+\end{equation}
+where $(g,g')$ has correlation $\eta$, independent of $Z,\xi$. Put $\|z\|_{p,n}^p=n^{-1}\sum_i|z_i|^p$. Squares and products of site vectors inside $S(\cdot)$ are coordinatewise.
+
+\begin{theorem}\label{th:main}
+Assume \eqref{profile} and $\mathcal V_{S^2}\to0$. For every fixed $k\ge0$,
+\begin{align}
+ \E\pn{S(mx^k)-c_k\one}^2&\longrightarrow0,\qquad
+ \E\pn{S((x^k)^2)-q\one}^2\longrightarrow0,\label{local}\\
+ \lim_{n\to\infty}\E\pn{m-x^k}^2&=2(q-c_k).\label{error}
+\end{align}
+If $\alpha\le1$, then at $\rho=\eta=1$,
+\begin{equation}\label{estimate}
+ \lim_{k\to\infty}\limsup_{n\to\infty}\E\pn{m-x^k}^2=0 .
+\end{equation}
+For these identical copies the right side in \eqref{error} decays geometrically if $\alpha<1$. If $\alpha=1$ it is asymptotic to $4/(B^2F''(r) k)$, where $F''(r)=4\E[\tanh^2(h+\sqrt r Z)\sech^4(h+\sqrt r Z)]>0$.
+
+For all $\rho,\eta\in[0,1]$ when $\alpha\le1$, let $c$ be the unique solution in $[-q,q]$ of $c=F(\eta v+\rho Bc)$. Then $c\in[0,q]$ and
+\[
+ \E\pn{S(mm')-c\one}^2\to0,\qquad
+ \E\av{\pn{S(\sigma\sigma')-c\one}^2}\to0 ,
+\]
+with conditionally independent Gibbs draws from the two systems. Both global overlaps converge in second mean to $c$ as well.
+\end{theorem}
+
+The hypothesis $\mathcal V_{S^2}\to0$ is an input. This note supplies the implication to AMP recovery, including for $h\ne0$ and $v=0$. To establish it at a particular parameter one must separately verify the hypothesis. When $h=v=0$, the finite-volume magnetization vanishes by symmetry and the zero initialization stays zero. The case $\beta=0$ needs only one update.
+
+\section{Deletion estimates for the Gibbs mean}
+
+We give the prior part of the cavity argument of \cite{entropy} here to specify all dependencies. Brackets $[D_i]$ mean expectation including a uniform vertex $i$. For any fixed integer $l\ge2$,
+\begin{equation}\label{trace}
+ 0\le n^{-1}\tr S^l\le n^{-1}\tr S^2\to0
+\end{equation}
+by nonnegativity of entries and the spectral bound $\|S\|_{2\to2}\le1$. All powers have row and column sums at most one.
+
+Delete the field at $i$ and its incident interactions, keeping a uniform independent spin there. Use superscript $(i)$ for this law, including means $m^{(i)}$ and covariance $C^{(i)}$. The data external to $i$ will exclude both systems' fields and labels at $i$ and both incident Gaussian stars. Expectations over the removed inputs conditional on the external data are denoted by $\E_i$. Write
+\[
+ L_i(z)=H_i+\beta\sum_j W_{ij}z_j.
+\]
+We need
+\begin{align}
+ \left[\sum_j(S^l)_{ij}|m_j-m_j^{(i)}|\right]&=o(1)
+                  \quad(l=1,2,3),\label{move}\\
+ [|m_i-\tanh L_i(m^{(i)})|^2]&=o(1).\label{cavity}
+\end{align}
+
+Indeed for $w_j=(S^l)_{ij}$ we have $[\sum_{j,k}w_jw_k C_{jk}^2]=o(1)$. At $l=1$ this is the hypothesis. For higher powers use convexity of the quadratic form with matrix $(C_{jk}^2)$, a Gram matrix of tensor squares, and average by the column sums. The same assertion holds for $C^{(i)}$. To see this, the bounded four-replica variable $\sum_j w_j(\sigma_j^1-\sigma_j^2)(\sigma_j^3-\sigma_j^4)$ has second moment $4\sum_{jk}w_jw_k C_{jk}^2$ conditionally on the disorder, and likewise under deletion. The density of one deleted replica relative to a full replica is $A e^{-\sigma_i L_i(\sigma)}$ with $A=\av{\cosh L_i(\sigma)}_{(i)}$. Its second moment is $A^2$, and every fixed moment of $A$ is bounded on average by Jensen and independence of the deleted spins from the star. Cauchy--Schwarz now transfers the vanishing second moment to deletion.
+
+To deduce \eqref{move}, at fixed data use $a_j=\operatorname{sign}(m_j-m_j^{(i)})$ for $j\ne i$, $a_i=0$. The full exterior law tilts the deleted law by $\cosh L_i(\sigma)$. The variance of $\sum_j w_ja_j\sigma_j$ under deletion is bounded by $\sum_{jk}w_jw_k|C^{(i)}_{jk}|$, vanishing on average. Cauchy--Schwarz bounds the change under the tilt using $A\ge1$ and the bounded average second moment of $\cosh L_i$. The omitted diagonal entry contributes $o(1)$ by \eqref{trace} and $S_{ii}=0$.
+
+For \eqref{cavity}, put $w_j=S_{ij}$, $(z,z')_i=\sum_jw_jz_j z'_j$, $b=m^{(i)}$. For either $s=\pm1$,
+\[
+ \av{e^{s L_i(\sigma)}}_{(i)}
+ =\exp\left(sL_i(b)+\tfrac B2(d_i-(b,b)_i)\right)+o_{L^2}(1)
+\]
+in the uniform-root law. Squaring the difference and integrating out the star gives
+\[
+ e^{2sh+2v+Bd_i}
+ \left(\av{e^{B(\sigma,\tau)_i}}_{(i)}-
+       2\av{e^{B(\sigma,b)_i}}_{(i)}+e^{B(b,b)_i}\right)
+\]
+with independent deleted spins $\sigma,\tau$. Both inner products have mean $(b,b)_i$ and variance bounded by $3\sum_{jk}w_jw_k|C^{(i)}_{jk}|$. The exponential is Lipschitz on this bounded range. Taking the ratio of the sinh and cosh averages proves \eqref{cavity}, since both exact and approximating cosh denominators are at least one and the ratios are bounded by one.
+
+\subsection{A useful test for spatial averaging}
+
+Suppose $Y_i$ is bounded and admits a version $Y_j^{(i)}$ for each deletion, measurable from external data, with
+\begin{equation}\label{test}
+ [|\E_i Y_i|]=o(1),\qquad
+ \left[\sum_j(S^2)_{ij}|Y_j-Y_j^{(i)}|\right]=o(1).
+\end{equation}
+Then
+\begin{equation}\label{testconcl}
+ \E\pn{SY}^2=[Y_i(S^2Y)_i]=o(1).
+\end{equation}
+Indeed replace the second factor by $(S^2Y^{(i)})_i$ and condition on external data. We use bounded versions throughout. No independence of the different deleted systems is required.
+
+Apply this to $Y=m^2-f(Sm^2)$. The first condition follows from \eqref{cavity}, the conditional Gaussian variance $v+B(S(m^{(i)})^2)_i$ and \eqref{move}. For the second use \eqref{move} with powers two and three and the bounded derivative of $f$, by the Gaussian heat equation. Thus $Q=Sm^2$ satisfies $\E\pn{Q-S f(Q)}^2\to0$.
+
+For completeness $f(0)>0$, $f(1)<1$, and
+\[
+ \kappa=\sup_{0<x\le1}|xf'(x)|/f(x)<1.
+\]
+Indeed put $\mathcal F(h,s)=\E\tanh^2(h+\sqrt s Z)$. For $s>0$, differentiating the Gaussian density gives $2s\mathcal F_s\ge-\mathcal F$, and $\mathcal F$ increases in $|h|$ by stochastic ordering. With $Y=h+\sqrt s Z$, scaling the mean and standard deviation simultaneously gives
+\[
+ 2s\mathcal F_s\le 2s\mathcal F_s+h\mathcal F_h
+ =2\E Y\tanh Y\sech^2Y<2\mathcal F .
+\]
+The strict inequality follows from $|y|\sech^2 y<|\tanh y|$ at $y\ne0$. Use $s=v+Bx$ and compactness, including continuity at zero. This proves uniqueness in \eqref{fixed} by strict decrease of $f(x)/x$. Also $|\log f(x)-\log q|\le\kappa|\log x-\log q|$. Since $f$ is positive and bounded, $Q_i$ has vanishing mean distance to $[qe^{-a},qe^a]$ for some finite $a$, by the approximation by $S f(Q)$ and the mean row deficit. If true at $a$, continuity and the log inequality give the same conclusion for $f(Q_i)$ at $\kappa a$. Averaging by $S$ preserves it by convexity of distance to an interval and \eqref{profile}, so it holds for $Q_i$ at $\kappa a$. Iterate and use boundedness to obtain
+\begin{equation}\label{Q}
+ \E\pn{Sm^2-q\one}^2\to0,\qquad [m_i^2]\to q .
+\end{equation}
+The second conclusion follows by the mean row deficit and symmetry.
+
+\section{Joint recursion with deleted messages}
+
+For $D$ a set of excluded vertices and $i\notin D$, set
+\begin{align}
+ X_i^{0,D}&=G(g'_i,\xi_i),\nonumber\\
+ X_i^{k+1,D}&=\tanh\!\left(H'_i+\beta\sum_{j\notin D\cup\{i\}}
+                  W'_{ij} X_j^{k,D\cup\{i\}}\right).\label{saw}
+\end{align}
+Use zero at excluded vertices. Omit $D$ when empty and write $(i)$ for deletion of $i$. All outputs are bounded by $M=\max(1,\|G\|_\infty)$. A message with exclusion $D$ uses no input at vertices of $D$ and no edge touching them. Hence each sum in \eqref{saw} uses coefficients independent of the Gaussian star of its central vertex.
+
+For every fixed $k,l$ with $l\ge1$,
+\begin{equation}\label{xmove}
+ \left[\sum_j (S^l)_{ij}|X_j^k-X_j^{k,(i)}|^2\right]=o(1).
+\end{equation}
+In fact for $a\notin D$,
+\begin{equation}\label{pointmove}
+ \E|X_j^{k,D}-X_j^{k,D\cup\{a\}}|^2
+ \le M^2\sum_{p=0}^k B^p(S^p)_{ja}.
+\end{equation}
+At $j=a$ use the zeroth term. At other sites apply the Lipschitz bound for $\tanh$ and integrate the common star at $j$, using independence of both lists of coefficients from that star. This gives the inductive step after multiplication by $BS$. Now \eqref{xmove} follows from \eqref{trace} and the zero diagonal.
+
+We claim
+\begin{equation}\label{Xlocal}
+ \E\pn{S((X^k)^2)-q\one}^2\to0,\qquad
+ \E\pn{S(mX^k)-c_k\one}^2\to0 .
+\end{equation}
+Use the test \eqref{test} in each case after subtracting the target constant from the site product. Its second condition follows at once from \eqref{move} and \eqref{xmove}. At depth zero the first condition for the square is exact. For the mixed product use \eqref{cavity} to replace $m_i$ and integrate the pair of site labels and the star. Its conditional variance parameter tends to $r$ by \eqref{move} and \eqref{Q}. The limiting expectation is $c_0$, including for bounded measurable $G$ by coupling the independent star sum with a single normal.
+
+In the inductive step use the same replacement for $m_i$. Given external data, the two inputs to $\tanh$ at site $i$ are now jointly Gaussian with means $h$ and respective variances and covariance
+\begin{align*}
+ &v+B\sum_j S_{ij}(m_j^{(i)})^2,\qquad
+ v+B\sum_j S_{ij}(X_j^{k,(i)})^2,\\
+ &\eta v+\rho B\sum_j S_{ij}m_j^{(i)}X_j^{k,(i)} .
+\end{align*}
+They tend to $r,r,\eta v+\rho Bc_k$ in first mean by \eqref{Q}, \eqref{Xlocal} at depth $k$, and \eqref{move}, \eqref{xmove}. The conditional expectations converge in first mean to $q,c_{k+1}$ by continuity of bounded Gaussian tests, including at singular covariance. Thus the first condition of \eqref{test} holds. Equation \eqref{testconcl} and the vanishing mean row deficit prove \eqref{Xlocal} at depth $k+1$.
+
+\section{Recovery of the Onsager correction}
+
+Here we pass from the deleted messages to the ordinary matrix iteration. All differentiations in this section are in the second system's independent Gaussian bond coordinates. For $a\ne b$, write $\partial_{ab}$ for the derivative in $J'_{ab}$. For every fixed $k\ge1$,
+\begin{equation}\label{influence}
+ \E|\partial_{ab} X_j^{k,D}|^2
+ \le M^2 S_{ab}\sum_{p=0}^{k-1}B^{p+1}
+ \big((S^p)_{ja}+(S^p)_{jb}\big).
+\end{equation}
+At an endpoint $j=a$ or $b$ the descendants exclude $j$, so the derivative involves only the explicit single occurrence of the edge in the sum, bounded by $\beta M\sqrt{S_{ab}}$. Away from the endpoints differentiate the descendants, bound the outside derivative of $\tanh$ by one, and integrate the star at $j$. As in \eqref{pointmove} this multiplies the bound by $BS$. The initialization uses no bonds. These facts prove \eqref{influence} by induction.
+
+For a fixed $i$ and $k\ge1$, define
+\[
+ y_j=\sqrt{S_{ij}}(X_j^k-X_j^{k,(i)})\quad (j\ne i),\qquad
+ \mathcal D_i=\sum_{j\ne i}(J'_{ij} y_j-\partial_{ij}y_j).
+\]
+Gaussian integration by parts twice gives
+\begin{equation}\label{div}
+ \E\mathcal D_i^2
+ =\sum_j\E y_j^2+\sum_{j,l}\E(\partial_{il}y_j)(\partial_{ij}y_l)
+ \le\sum_j\E y_j^2+\sum_{j,l}\E|\partial_{il}y_j|^2 .
+\end{equation}
+The sums omit $i$. Indeed the divergence is adjoint to the gradient, and $\partial_{ij}\mathcal D_i=y_j+\sum_l(J'_{il}\partial_{ij}y_l-\partial_{il}\partial_{ij}y_l)$. Conditional on labels all functions are smooth with derivatives of at most polynomial growth at fixed $n,k$.
+
+Averaged over $i$, the first term in \eqref{div} vanishes by \eqref{xmove}. Since $X_j^{k,(i)}$ uses no incident edge of $i$, the remaining term is bounded after averaging by
+\[
+ \frac{M^2}n\sum_{p=0}^{k-1}B^{p+1}
+ \big(\tr S^{p+1}+\tr S^{p+2}\big)=o(1)
+\]
+by \eqref{influence}. For the two terms use
+$\sum_{ijl}S_{ij}S_{il}(S^p)_{ji}\le\tr S^{p+1}$
+and $\sum_{ijl}S_{ij}S_{il}(S^p)_{jl}=\tr S^{p+2}$.
+
+Differentiating the root term gives the exact identity
+\begin{align*}
+ (W'X^k)_i-\sum_j W'_{ij}X_j^{k,(i)}
+ &=\mathcal D_i+\sum_{j\ne i}\partial_{ij}y_j\\
+ &=\mathcal D_i+\beta\sum_{j\ne i}
+ S_{ij}\big(1-(X_j^k)^2\big)X_i^{k-1,(j)}.
+\end{align*}
+Replace $X_i^{k-1,(j)}$ by $X_i^{k-1}$ at vanishing averaged squared cost by symmetry, Jensen and \eqref{xmove}. By \eqref{Xlocal} and \eqref{profile} the coefficient then tends to $\beta(1-q)$ in averaged mean square. Consequently, setting $X^{-1}=0$,
+\begin{equation}\label{residual}
+ \E\pn{\left(\sum_j W'_{ij}X_j^{k,(i)}\right)_i
+ -W'X^k+\beta(1-q)X^{k-1}}^2\to0.
+\end{equation}
+For $k=0$ the residual is exactly zero.
+
+For clarity we supply the norm estimate used to propagate this error through an arbitrary fixed number of steps. Let
+\[
+ K=\sup_{\|z\|_\infty\le1}\pn{W'z}.
+\]
+Then $\sup_n\E K^2<\infty$. For each sign vector $z$, $W'z$ is centered Gaussian with trace of its covariance at most $n$ and largest covariance eigenvalue at most two, since
+$\sum_{i<j}S_{ij}(a_i z_j+a_j z_i)^2\le2|a|^2$.
+Thus $\E\exp(|W'z|^2/8)\le e^{Cn}$ by diagonalization. The maximum over the cube is achieved at a sign vector by convexity. A union bound over $2^n$ choices gives the asserted moment bound.
+
+By symmetry and duality $\bn{W'z}\le K\pn z$ for every $z$. Since $\tanh$ is bounded and Lipschitz, the square of the difference of two outputs is at most twice the absolute difference of the inputs. Apply this coordinatewise, use \eqref{residual} and Cauchy--Schwarz, and induct from the identical starting vectors. This gives
+\[
+ \E\pn{X^k-x^k}^2\to0
+\]
+for each fixed depth. This proves \eqref{local} by \eqref{Xlocal} and the operator norm bound on $S$. Taking averages and using symmetry, bounded outputs and the mean row deficit proves \eqref{error} by \eqref{Q}.
+
+\section{The limit in depth}
+
+Gaussian differentiation gives $F'(z)=\E\sech^2(Y_1)\sech^2(Y_2)>0$ on $(-r,r)$, with continuous extension to the endpoints. Its maximum is $F'(r)$ by Cauchy--Schwarz, strictly so for $|z|<r$ by the nondegenerate density. Also $F''(r)$ is the square mean of the second derivative of $\tanh$ at $h+\sqrt r Z$, by the same differentiation and continuity. The map $D(c)=F(\eta v+\rho Bc)$ takes $[-q,q]$ to itself by Cauchy--Schwarz. When $\alpha\le1$ it is strictly distance decreasing on distinct points, even at equality, by integrating the derivative bound. It has a unique fixed point $c$, nonnegative since $D(0)\ge F(0)\ge0$. Iteration converges to it by monotonicity and boundedness.
+
+For identical copies the fixed point is $q$. The initial value satisfies $c_0<q$ by strict Cauchy--Schwarz, since the Gaussian star inside the first $\tanh$ has variance $Bq>0$ independently of the initialization. Thus at $\alpha=1$, $\delta_k=q-c_k$ decreases to zero through positive values. Taylor expansion yields
+\[
+ \delta_{k+1}=\delta_k-\tfrac12 B^2 F''(r)\delta_k^2+o(\delta_k^2).
+\]
+Taking reciprocal differences and averaging gives the claimed critical asymptotic. For $\alpha<1$ the bound $\delta_k\le\alpha^k\delta_0$ suffices. Equation \eqref{estimate} follows.
+
+Finally apply \eqref{estimate} to the second system, using its own copy of the initialization. Replacing $x^k$ by $m'$ in \eqref{local} therefore gives the mean product claim by the triangle inequality and the depth limit. For conditionally independent spins the covariance between $\sigma_i\sigma'_i$ and $\sigma_j\sigma'_j$ is
+\[
+ C_{ij}C'_{ij}+m_i m_j C'_{ij}+m'_i m'_j C_{ij}.
+\]
+The expected conditional variance of their neighborhood averages, averaged over sites, is at most $\mathcal V_{S^2}+2\sqrt{\mathcal V_{S^2}}$. This vanishes by hypothesis. Taking spatial averages proves the global assertions, completing the theorem.
+
+\section{Application without the covariance hypothesis}
+
+The same messages give a short route to the stable-side pressure lower bound. Drop the assumption $\mathcal V_{S^2}\to0$ and take a constant initialization $x^0_i=\sqrt q$. Use the unprimed system alone. Write $\mu=\mathcal L(\tanh(h+\sqrt r\,Z))$, and $\mathrm{ent}(z)$ for the entropy of a sign of mean $z$. For $s\ge0$ let $\psi_z(s)$ be the relative entropy of $\sqrt s\,(\tau-z)+Z$ against a standard normal, with $\tau$ a sign of mean $z$ independent of $Z$. Put $\psi_\mu=\int\psi_z\,d\mu(z)$.
+
+\begin{corollary}\label{lower}
+Assume \eqref{profile}, $\alpha\le1$ and
+\begin{equation}\label{scalar}
+ \sup_{0\le t\le1}\{\psi_\mu(Bt)-Bt^2/4\}=0 .
+\end{equation}
+Then the posterior variational bounds of \cite{post} imply
+\[
+ \liminf_n\frac1n\E\log\sum_\sigma
+ \exp(\beta\sigma^\top W\sigma/2+H\cdot\sigma)
+ \ \ge\ \E\log(2\cosh(h+\sqrt r\,Z))+\frac B4(1-q)^2 .
+\]
+\end{corollary}
+
+In the application the scalar inequality follows from the scalar gain estimate in \cite{entropy}. We state it explicitly to distinguish what is used from that analysis.
+
+\begin{proof}
+For the square of the messages alone, the proof of \eqref{Xlocal} uses no Gibbs variables. Likewise the argument for the mixed product applies to two successive depths by replacing $m_i$ with $X_i^{k+1}$ and applying \eqref{xmove} to both factors. Explicitly,
+\[
+ \E\pn{S(X^{k+1} X^k)-c_k\one}^2\longrightarrow0
+\]
+where $c_k$ is defined by \eqref{rec} at $\eta=\rho=1$. The base case follows from $X_i^0=\sqrt q$ and the conditional law of $X_i^1$ with variance parameter $v+Bq d_i$. At positive depths condition on the deleted system at $i$ and use the two conditional variances and covariance computed from $X_j^{k,(i)}, X_j^{k-1,(i)}$. The square limits and the previous mixed limit identify them, and \eqref{testconcl} gives the assertion. Section 4 therefore applies unchanged. For every continuous $\varphi$ on $[-1,1]$ and fixed $k\ge1$, integrating the last star gives
+\begin{equation}\label{site}
+ \frac1n\sum_i\left|\E\varphi(x_i^k)-\int\varphi\,d\mu\right|\to0 .
+\end{equation}
+Indeed the variance parameter tends to $r$ in first mean and the transfer from $X^k$ to $x^k$ is in averaged mean square. The same argument with the site field retained, using truncation of $H_i$, gives
+\[
+ \frac1n\E\sum_i\{\mathrm{ent}(x_i^k)+H_i x_i^k\}
+ \ \to\ \E\log(2\cosh(h+\sqrt r Z))-Bq(1-q)
+\]
+by $\mathrm{ent}(\tanh y)=\log(2\cosh y)-y\tanh y$ and Gaussian integration by parts in the independent star sum of variance $Bq$.
+
+In the interaction energy replace $x^k$ by $X^k$ at vanishing cost, by the bound on $K$ and Cauchy--Schwarz. Gaussian integration by parts at the two endpoints of each edge gives exactly
+\[
+ \frac{\beta}{2n}\E(X^k)^\top W X^k
+ =\frac Bn\sum_{ij}S_{ij}\E
+ \left[(1-(X_i^k)^2)X_j^k X_j^{k-1,(i)}\right].
+\]
+Indeed each input descendant at $i$ excludes that bond, as in Section 4. By \eqref{xmove} and the successive-depth limit the right side tends to $B(1-q)c_{k-1}$. By the square limit,
+\[
+ \frac{B}{4n}\sum_{ij}S_{ij}\E\left[(1-(x_i^k)^2)(1-(x_j^k)^2)\right]
+ \longrightarrow B(1-q)^2/4 .
+\]
+
+It remains to check the profile error in \cite[Theorem 2]{post}. We show, at each fixed $k\ge1$, that
+\begin{equation}\label{uniform}
+ \E\sup_{b\in S[0,1]^n}\left|\frac1n\sum_i
+ \big\{\psi_{x_i^k}(2B b_i)-\psi_\mu(2B b_i)\big\}\right|\to0 .
+\end{equation}
+The scalar entropies are jointly continuous on this compact domain by the finite Gaussian mixture formula and dominated convergence, including the degenerate signs at the endpoints. Hence \eqref{site} and a finite net in the scalar parameter give convergence of the absolute value of the expected average, uniformly over deterministic $b$.
+
+Here are the fluctuation details, following the modulus argument in \cite{align}. On $K\le K_0$ with $K_0$ a large fixed constant, the map from Gaussian inputs to $x^k$ has a common modulus of continuity in normalized Euclidean distances, using divisor $\sqrt n$ on both spaces. For fixed $\|z\|_\infty\le1$ the difference $\pn{(W-\widetilde W)z}$ is at most $\sqrt{2/n}\,|J-\widetilde J|$ by rowwise Cauchy--Schwarz. A change of iterate in a matrix product costs at most $K_0$ times its normalized Euclidean distance in output normalized $L^1$, by duality. Bounded Lipschitz updates turn convergence in that norm into convergence in normalized Euclidean norm. Induction gives the modulus. The complement has probability $O(e^{-cn})$ by Section 4.
+
+The averages inside \eqref{uniform} thus have a common modulus on this event by uniform continuity and boundedness. At every fixed positive tolerance they concentrate about their expectations with tails $O(e^{-c n})$ uniformly for deterministic $b$. Indeed intersect the lower and upper median sets separately with the good event. Each intersection has probability at least $1/3$ for large $n$. Points on the good event whose values deviate from the median by a fixed amount are at Euclidean distance at least $c'\sqrt n$ from the opposite intersection. Gaussian concentration of distance to a set of mass $1/3$ proves the assertion, and boundedness moves the center to the expectation.
+
+For each fixed $\delta>0$ the set $S[0,1]^n$ has an internal $\delta$-net in normalized Euclidean norm of size $\exp(o(n))$. Project onto eigenvectors of eigenvalues above $\delta/4$ in absolute value. The projection drops at most $\delta/4$ in norm and has dimension at most $16\tr(S^2)/\delta^2=o(n)$. Cover the projected unit ball at mesh $\delta/4$ and choose representatives from the original set for occupied balls. A union bound followed by uniform continuity as $\delta\downarrow0$ proves \eqref{uniform}.
+
+Now the $k$ matrix queries computing $x^k$ have total rank at most $kn$. The projection cost per site in \cite[Theorem 1]{post} vanishes by \eqref{profile} and Cauchy--Schwarz. By \eqref{scalar}, \eqref{uniform} and \cite[Theorem 2]{post} the planted relative entropy per site tends to zero. Combining the three value computations above with the resulting lower bound and taking $k\to\infty$ gives the conclusion since $c_{k-1}\to q$.
+\end{proof}
+
+
+\begin{thebibliography}{9}
+\bibitem{post} EA project,
+\emph{A posterior variational proof of the Onsager lower bound for adaptive Gaussian queries},
+\texttt{EA\_posterior\_lower\_bound.tex}.
+\bibitem{align} EA project,
+\emph{Magnetization, disorder noise and neighborhood overlaps at the de Almeida--Thouless line},
+\texttt{EA\_AT\_alignment.tex}.
+\bibitem{entropy} EA project,
+\emph{Gaussian observations, entropy and the necessity of the de Almeida--Thouless condition},
+prior deletion and scalar estimates in \texttt{EA\_AT\_entropy.tex}.
+\end{thebibliography}
+\end{document}

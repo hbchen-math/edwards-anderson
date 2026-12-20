@@ -1,0 +1,328 @@
+\documentclass[11pt]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,booktabs,microtype}
+\usepackage[a4paper,margin=1.08in]{geometry}
+\usepackage[colorlinks=true,allcolors=blue]{hyperref}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{proposition}[theorem]{Proposition}
+\newcommand{\E}{\mathbb E}
+\newcommand{\PP}{\mathbb P}
+\newcommand{\R}{\mathbb R}
+\newcommand{\Var}{\operatorname{Var}}
+\newcommand{\tr}{\operatorname{tr}}
+\newcommand{\op}{\mathrm{op}}
+\newcommand{\HS}{\mathrm{HS}}
+\newcommand{\one}{\mathbf 1}
+\newcommand{\av}[1]{\langle #1\rangle}
+\newcommand{\dd}{\,\mathrm d}
+\numberwithin{equation}{section}
+\setlength{\emergencystretch}{1em}
+
+\newcommand{\EE}{\mathcal E}
+\newcommand{\cU}{\mathcal U}
+\newcommand{\pn}[1]{\|#1\|_{2,n}}
+\title{A second-order estimate for the one-site comparison\\in the random activation method}
+\author{EA project research draft}
+\date{17 December 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+In the activation argument the covariance error made by replacing a star with a scalar field has small signed expectation once the site separates from its environment. A second interpolation reduces the averaged error to the second moment of a local overlap discrepancy. Keeping the activation density in the estimate for that moment and varying the regularization with the depth give a pressure lower bound of order $a^{1/6}$ below the limiting value, where $a$ is the mean squared row norm of the variance matrix.
+\end{abstract}
+
+\section{Statement}
+
+Let $S$ be symmetric and nonnegative with zero diagonal and row sums $s_i\le1$. Put $B=\beta^2$, $a_i=\sum_l S_{il}^2$, $a=n^{-1}\sum_i a_i$, and denote spatial averages by an overline. Take independent standard Gaussian variables $J_{il}$ for $i<l$ and $g_i$ for the sites, and suppose $v_i\ge0$ and $B+|h_i|+v_i\le M_0$. Define
+\[
+ p_S=\frac1n\E\log\sum_{\sigma\in\{-1,1\}^n}\exp\left(
+ \beta\sum_{i<l}\sqrt{S_{il}}J_{il}\sigma_i\sigma_l+
+ \sum_i(h_i+\sqrt{v_i}g_i)\sigma_i\right).
+\]
+Denote by $P(S)$ the variational value in Section 8 of \cite{activation}, equivalently the pressure in the limit of replicating each vertex with the corresponding normalization. For common fields let $P_*$ denote the scalar Parisi value.
+\begin{theorem}\label{t:main}
+With constants depending only on $M_0$,
+\[
+ |p_S-P(S)|\le C a^{1/6}.
+\]
+In the common-field case,
+\[
+ P_*-\frac B4(1-\bar s)-Ca^{1/6}\le p_S\le P_*+Ca^{1/6}.
+\]
+\end{theorem}
+In particular the difference from the scalar Parisi value on simple $D$-regular graphs of variance $1/D$ per bond is at most $C D^{-1/6}$. We give the modifications to the lower proof of \cite{activation}, using the global minimum argument in \cite{row}. The upper estimates are exactly those of \cite{activation}.
+
+\section{Choice of auxiliary fields}
+
+Use the marked cascade and notation of \cite[Sections 3--6]{activation}. In particular $w=1/(K+1)$, $\nu_j=jw$, $1\le j\le K$, and the activation parameter is $w\le t<1$. The first level contains independent Bernoulli indicators $\epsilon_i$ of mean $t$ and the Gaussian disorder. The exponent at a leaf is
+\[
+ \frac{\beta}{\sqrt t}\sum_{i<l}\sqrt{S_{il}}J_{il}\epsilon_i\epsilon_l\sigma_i\sigma_l
+ +\sum_i\big(\epsilon_i(h_i+\sqrt{v_i}g_i)\sigma_i-(1-\epsilon_i)\log2\big)
+ +\sum_{i,j}\sqrt{d_{ij}}z_{ij}\sigma_i,
+\]
+where independent standard normal marks $z_{ij}$ occur at level $j$. The path log partition sum is integrated backwards at the exponents $\nu_j$, giving $X_0(t,d)$ as in \cite{activation}. Define
+\begin{equation}\label{e:pen}
+ \ell_j=w^2/\sqrt{\nu_j},\qquad
+ F(t)=\max_{d\ge0}\left\{\frac{X_0(t,d)}n-
+ \frac1n\sum_{i,j}\left(\tfrac34 d_{ij}+\ell_j e^{-d_{ij}/\ell_j}\right)\right\}.
+\end{equation}
+Use any maximizer and keep this $d$ fixed in every comparison at the chosen $t$. Assume $a\le 64 w^6$.
+
+As in the stationarity argument of \cite[Theorem 1.1]{row}, the objective is coercive from above and all maximizers satisfy
+\[
+ \ell_j\log(4/3)\le d_{ij}\le\ell_j\log4.
+\]
+Indeed the derivative of $X_0$ in an increment lies in $[0,1/2]$, so the right derivative at zero excludes that boundary and the bounds follow by differentiation of the penalty. Since $\sum_j\ell_j\le2w$, all auxiliary variances at a site sum to at most $Cw$. In particular the endpoint argument of \cite[Section 6]{activation} gives $F(w)\ge-2w$ and $F(1)\le p_S+Cw$.
+
+Write $\EE$ for expectation including the weights, the marks and independent samples from the joint Gibbs distribution on leaves and spins. For two samples let $k$ denote their common depth, uniform on $\{0,\ldots,K\}$ after averaging, and set
+\[
+ U_l=\one_{\{k\ge1\}}\sigma_l^1\sigma_l^2,\qquad
+ V_l=\epsilon_l^1 U_l,\qquad L_i=\sum_l S_{il}\epsilon_l^1.
+\]
+Use $\EE^{i,b}$ for expectation with the mark at site $i$ forced to $b\in\{0,1\}$ at every first vertex, and define
+\[
+ \pi_i=\EE\epsilon_i^1,\quad q_i(j)=\EE^{i,1}[U_i\mid k=j],
+ \quad r_i=(Sq)_i,\quad
+ G_i=(SV)_i-t r_i(k),\quad \Lambda_i=L_i-ts_i .
+\]
+In particular $G_i=0$ at $k=0$. Both $G_i$ and $\Lambda_i$ only use the other sites since $S_{ii}=0$. The targets $r_i$ remain fixed throughout the site comparisons. We use
+\begin{equation}\label{e:target}
+ M(t)=w t^2+w^{3/2}\left(\sqrt t+t\sqrt{\log(e/w)}\right),\qquad
+ \eta(t)=M(t)/t^2 .
+\end{equation}
+The terms have been chosen so that $\int_w^1\eta(t)\dd t\le Cw$.
+
+\section{The local number of active sites}
+
+We consider the original system, either forced system, and both interpolations of \cite[Section 5]{activation}. The first adds to the inactive system the deterministic term, independent Gaussian site field of variance $v_i$, and incident bonds of the active site $i$, linearly in the deterministic term and the variances. The other replaces the incident bonds of the active site by an independent Gaussian field there with cumulative variances $B r_i(j)$ through levels $1\le j\le K$, linearly in the two covariance kernels. Both keep the auxiliary fields. Write $\EE_i$ for any one of these laws, with separate choices permitted at each site $i$.
+
+\begin{lemma}\label{l:load}
+We have
+\begin{align}
+ |\pi_i-t|&\le Cwt,\qquad
+ |\EE\epsilon_i^1\epsilon_l^1-t^2|\le C w t(t+S_{il})\quad(i\ne l),\label{e:coin}\\
+ \EE_i|\Lambda_i|&\le C(\sqrt{t a_i}+wt+w a_i),\qquad
+ \EE_i\Lambda_i^2\le C(t a_i+w^2),\label{e:load}\\
+ \EE_i(L_i-C_1t)_+&\le C a_i \label{e:excess}
+\end{align}
+for some fixed $C_1$. The bounds apply to the mark of any sample.
+\end{lemma}
+\begin{proof}
+Suppress the sample index and let $l$ be unforced. Write $L_l=\sum_r S_{lr}\epsilon_r$, counting the distinguished site $i$ as active for this upper estimate when forcing it or interpolating at it. Given all other indicators, the change of log recursion on flipping $l$ is bounded by $C(1+L_l/t)$ by Gaussian differentiation as in \cite[Section 4]{activation}. This uses that every incident bond to an active site has at most its original active variance. The odds ratio relative to the Bernoulli law is the exponential of $w$ times that change. Since $w\le t$ and $L_l\le1$, the conditional probability $p_l^{\rm cond}$ satisfies
+\[
+ p_l^{\rm cond}\le Ct,\qquad
+ |p_l^{\rm cond}-t|\le Cw(t+L_l).
+\]
+Hence $\EE_i L_l\le Ct+S_{li}$, with the last term omitted in the original system. This proves the first bound on $\pi_i$ in the original system. For the pair bound condition first at $i$ in that system and use
+\[
+ \EE\epsilon_l L_i\le C(t^2+t S_{il}),
+\]
+since every distinct pair of indicators has expectation at most $Ct^2$ by the conditional probability bound.
+
+Generate the unforced marks in any deterministic order, and let $p_l^{\rm seq}$ be the conditional chance given those already revealed. The same upper bound $Ct$ holds. By conditioning, $\EE_i|p_l^{\rm seq}-t|\le Cw(t+S_{li})$. The sum of the martingale differences $S_{il}(\epsilon_l-p_l^{\rm seq})$ has second moment at most $Ct a_i$, while
+\[
+ \EE_i\left|\sum_{l\ne i}S_{il}(p_l^{\rm seq}-t)\right|
+ \le Cw(t+a_i).
+\]
+This last sum is also bounded deterministically in absolute value by $Cw$. Together these estimates prove \eqref{e:load}. The sum $\sum_{l\ne i} S_{il}p_l^{\rm seq}$ is bounded by $(C_1-1)t$ for a sufficiently large $C_1$. For a real $x$ use $(x-t)_+\le x^2/t$ on the martingale sum to get \eqref{e:excess}.
+\end{proof}
+
+\section{Keeping the activation density in the overlap estimate}
+
+\begin{proposition}\label{p:row}
+At the global maximum of \eqref{e:pen} in the original system,
+\begin{equation}\label{e:G}
+ \frac1n\sum_i \EE G_i^2\le C M(t).
+\end{equation}
+\end{proposition}
+\begin{proof}
+The constant $C$ can change at each step. Use the single tilted path law and the notation of \cite[Sections 1--3]{row}, with conditional expectations $\EE_j$ given the first $j$ levels. Thus $m_i^j=\EE_j\sigma_i$, $P_{il}^j=\EE_j\sigma_i\sigma_l$, $p_i^j=\EE(m_i^j)^2$ and $x_i^j=(m_i^j)^2-p_i^j$. The sigma field at level zero is trivial. Write $\delta x^j=x^j-x^{j-1}$, $\Delta_j=\EE_j-\EE_{j-1}$, and $\pn{u}=|u|/\sqrt n$.
+
+Given the indicators on the first level, every inactive site separates with its own scalar auxiliary field. At an inactive site the fourth moment of $m_i^K$ is at most $Cw^2$ even conditionally on the indicators. In fact $m_i^K=\tanh Y_i$, and the original Gaussian field $Y_i$ has eighth moment $O(w^4)$. The product of the tilt densities for this site has bounded second moment since their successive conditional second moments are at most $e^{2\nu_j^2 d_{ij}}$, by Gaussian concentration as in \cite[Section 4]{activation}. Cauchy--Schwarz gives the assertion. The conditional mean at an inactive site averaged over all its marks is zero by symmetry. Consequently $|m_i^0|\le Ct$ and $p_i^K\le C(t+w)\le Ct$.
+
+\paragraph{The score estimates.}
+Write $Z_i^j=z_{ij}m_i^j/\sqrt{d_{ij}}-\EE(z_{ij}m_i^j/\sqrt{d_{ij}})$ and $Z^{K+1}=0$. By the proof of \cite[Proposition 4.1]{row},
+\begin{equation}\label{e:score}
+ \EE e^{\lambda b\cdot Z^j}\le e^{C\lambda^2 |b|^2/(w\ell_j)},\qquad
+ \EE (b\cdot\Delta_l Z^j)^2\le C|b|^2/(\nu_l\ell_j)
+ \quad (1\le l\le j)
+\end{equation}
+for $b\in\R^n$ and $\lambda\in\R$. Indeed the amplitude line in that proof varies only the current level $j$, whose regularization uses $\ell_j$, and other levels make no contribution to the second derivative of the deterministic penalty on the line.
+
+\paragraph{Variation restricted to active sites.}
+Put $v_{ij}=\EE_{j-1}(m_i^j-m_i^{j-1})^2$ and $\gamma_i^j=\EE_{j-1}\delta x_i^j=v_{ij}-\EE v_{ij}$. We claim
+\begin{align}
+ \EE\pn{Sx^K}^2+\sum_j\EE\pn{S\delta x^j}^2&\le Ct^2,\label{e:ch}\\
+ \frac1n\sum_i\EE\left(\sum_j |(S\gamma^j)_i|\right)^2&\le Ct^2 .\label{e:pred}
+\end{align}
+For the first estimate, centering reduces the expected squared norm. At $j=1$ we bound the centered term by the uncentered vector of squared means, and the same bound applies at $K$. Its active part after applying $S$ is bounded by $L_i$ at row $i$, with mean square at most $C(t^2+t a_i)$ by \eqref{e:load}. The inactive part has mean square at most $Cw^2$ by Jensen and the fourth moment estimate. For $j\ge2$ let $f_l^j=(m_l^j)^2-(m_l^{j-1})^2$. On active sites,
+\[
+ \sum_{j\ge2}\left|\sum_l S_{il}\epsilon_l f_l^j\right|^2
+ \le L_i\sum_l S_{il}\epsilon_l\sum_{j\ge2}|f_l^j|^2 .
+\]
+Conditionally on level one the expected final sum over $j$ for each $l$ is at most four by the martingale isometry. For inactive sites use the bound
+\[
+ \EE_1\sum_{j\ge2}|f_l^j|^2\le\EE_1 (m_l^K)^4 .
+\]
+Indeed $\EE_{j-1}[(m_l^j)^4-(m_l^{j-1})^4-|f_l^j|^2]=2(m_l^{j-1})^2v_{lj}\ge0$. Jensen with weights $S_{il}(1-\epsilon_l)$ and averaging proves a bound $Cw^2$ for the inactive contribution. This proves \eqref{e:ch} since $w\le t$ and $a\le64 w^6$.
+
+For \eqref{e:pred} the $j=1$ term is zero. It suffices by nonnegativity and Jensen to bound the square of the $S$ average of $\sum_{j\ge2} v_{lj}$. We have
+\[
+ \EE_1\Big(\sum_{j\ge2}v_{lj}\Big)^2\le4\EE_1(m_l^K)^4 .
+\]
+In fact, using $\EE_{j-1}\sum_{k\ge j}v_{lk}\le\EE_{j-1}(m_l^K)^2$, the left side is at most $2\EE_1[(\sum_{j\ge2}v_{lj})(m_l^K)^2]$. Apply Cauchy--Schwarz. This gives a bound of four on active sites and an average bound $Cw^2$ on inactive sites. Using $L_i$ for the active part as in \eqref{e:ch} proves \eqref{e:pred}.
+
+\paragraph{Centering.}
+Write $(u,v)_S=n^{-1}\EE(Su)\cdot(Sv)$. The summation by parts of \cite[Section 2]{row} gives
+\[
+ \sum_j w(x^j,x^j)_S
+ =\frac w2\left((x^K,x^K)_S+\sum_j(\delta x^j,\delta x^j)_S\right)
+   -\sum_{j<K}(Z^{j+1},\delta x^j)_S .
+\]
+The first term is $O(wt^2)$. In the final sum the martingale part of $\delta x^j$ only pairs with $\Delta_j Z^{j+1}$. Using $\sum_j\EE\pn{\delta x^j}^2\le 4\bar p^K\le Ct$ and \eqref{e:score}, we obtain
+\[
+ \left|\sum_{j<K}(Z^{j+1},\delta x^j-\gamma^j)_S\right|
+ \le C\sqrt{t\sum_{j<K}\frac{a}{\nu_j\ell_{j+1}}}
+ \le C\sqrt{ta/w^3}.
+\]
+Here $\nu_{j+1}\le2\nu_j$ and $\sum_j \nu_j^{-1/2}\le2/w$, which explains the chosen level scales. For the predictable part the first inequality in \eqref{e:score} with each row of $S$ as $b$ gives
+\[
+ \frac1n\sum_i\EE\max_j|(SZ^j)_i|^2\le C a\log(e/w)/w^3
+\]
+by integration of the union bound for the Gaussian tails, since $\ell_j\ge w^2$. Together with \eqref{e:pred} this bounds the remaining sum by $C t\sqrt{a\log(e/w)/w^3}$. Thus $\sum_j w\EE\pn{Sx^j}^2\le C M(t)$.
+
+\paragraph{The conditional covariance.}
+Put $T=S^2$. The diagonal of $T$ contributes at most $a$ to the averaged overlap variance, since the coordinates of $U$ are signs at positive depths. For $i\ne l$,
+\[
+ \EE(P_{il}^K)^2\le C(t^2+tw+w^2)\le Ct^2 .
+\]
+Indeed two active sites have probability at most $Ct^2$, and if a site is inactive the final conditional pair moment is a product, with the inactive factor independent of the remaining means given the indicators. The second moment of each inactive factor is $O(w)$.
+
+Apply the refinement of level $j$ from \cite[Section 3]{row}, with time $s\in[0,1]$, revealing the Hamiltonian and indicators before time zero if $j=1$. Denote the intermediate conditional means, pair moments and covariance by $m(s),P(s),C(s)$. Since $d_{ij}\ge c_0 w^2$ for an absolute $c_0>0$, the quadratic variation argument there gives
+\[
+ \int_0^1 \frac1n \EE\|C(s)\|_{\HS}^2\dd s
+ \le \frac{C D_j}{w^2\nu_j^2},\qquad
+ D_j=\frac1n\sum_i\EE|m_i^j-m_i^{j-1}|^2,\qquad\sum_jD_j\le Ct .
+\]
+For fixed $i\ne l$, in each step the difference $\EE(P_{il}^j)^2-\EE P_{il}(s)^2$ is at most the full expected squared martingale increment. Its sum is at most $Ct^2$. Also
+\[
+ \sum_j\int_0^1\EE\left[(m_i(s)m_l(s))^2-(m_i^jm_l^j)^2\right]\dd s
+ \le Ct^2 .
+\]
+To see this, condition on the indicators. If either site is inactive its conditional mean process from the start of the continuous refinement is independent of the other process by factorization, so the displayed difference has nonpositive expectation on that event. When both are active apply Taylor's estimate with the bounded Hessian of $(x,y)\mapsto x^2y^2$. Each expected difference is at most a constant times the expected sum of the squared increments of the two means from $s$ to the end of the step. These increments occupy disjoint intervals after the indicators have been revealed, so their total conditional variation is at most two. The event in question has probability at most $Ct^2$.
+
+As $P_{il}(s)^2-(m_i(s)m_l(s))^2\le2|C_{il}(s)|$ and $\tr(T^2)\le na$, expanding the local overlap variance now gives
+\begin{align*}
+ \frac1n\EE |S(U-p(k))|^2
+ &\le \sum_j w\EE\pn{Sx^j}^2+
+ C\left(a+wt^2+\sum_j\frac{\sqrt{aD_j}}{\nu_j}\right)
+ \le C M(t).
+\end{align*}
+Here $p(j)=p^j$ for $j\ge1$ and $p(0)=0$. The sum is bounded by $C\sqrt{at}/w$ by Cauchy--Schwarz.
+
+\paragraph{Removing the inactive spins.}
+At each positive depth $k=j$ the vector $U-V$ has conditionally independent inactive coordinates given the indicators, with means $(1-\epsilon_l)b_l(j)$ for deterministic $0\le b_l(j)\le Cw$. This follows from the same factorization and moment bounds. Their conditional variance contributes at most $a_i$ at row $i$. The mean fluctuation after applying $S$ is the fluctuation of $\sum_l S_{il}b_l(j)\epsilon_l$. By the sequential decomposition in Lemma~\ref{l:load} its variance is bounded by $Cw^2(t a_i+w^2)$. Finally the mean of $V_l$ given $k=j$ is $\pi_l q_l(j)$, differing from $tq_l(j)$ by at most $Cwt$. Combining the bounds and using $a+w^4+w^2t^2\le C M(t)$ proves \eqref{e:G}.
+\end{proof}
+
+\section{Second-order cancellation}
+
+\begin{lemma}\label{l:transfer}
+For any of the forced and interpolated systems of Section 3,
+\begin{equation}\label{e:all}
+ \frac1n\sum_i\EE_i G_i^2\le C M(t).
+\end{equation}
+\end{lemma}
+\begin{proof}
+Along either interpolation, the covariance derivative on samples $u,l$ is bounded by
+$C(1+(L_i^u-C_1 t)_+/t)$ with the constant $C_1$ in \eqref{e:excess}. This holds since the incident bonds only contribute on samples sharing the first mark. Applying the replica differentiation estimate of \cite[Section 3]{activation} to $G_i^2\le4$ yields
+\[
+ |\partial_x \EE_{i,x}G_i^2|\le C\EE_{i,x}G_i^2+C a_i/t .
+\]
+Here $x$ denotes the parameter on either segment. The unforced expectation is a mixture of the two forced expectations, since $G_i=0$ at depth zero and conditional indicator weights on positive depths are independent of depth. Integrate from the smaller of the two forced expectations along the two segments. Gronwall and \eqref{e:G} give the assertion, since $a/t\le C M(t)$.
+\end{proof}
+
+Let $x$ now run from zero in the replacement model with independent scalar field to one in the active model with bonds, and write $\EE_{i,x}$ for its expectation. When several samples are present, use superscripts $u,l$ for their labels. Write $G_i^{ul}$ for the same discrepancy as $G_i$ on the pair $u,l$ for $u\ne l$. Write $\Lambda_i^u$ for the load discrepancy of sample $u$. The covariance derivative satisfies
+\[
+ D_{uu}=B(s_i-r_i(K))+B\Lambda_i^u/t,\qquad
+ D_{ul}= B\sigma_i^u\sigma_i^l G_i^{ul}/t\quad (u\ne l).
+\]
+In a normalized replica expectation the constant part of $D_{uu}$ cancels identically. The distinction is between equal and distinct labels even if the sampled configurations happen to coincide.
+
+\begin{lemma}\label{l:signed}
+Fix a finite number $m\ge2$ of samples. Let $f_i$ be any function bounded by one of their common depths and of the $m$ spins at site $i$. For distinct sample labels $u,l\le m$,
+\begin{equation}\label{e:signed}
+ \frac1n\sum_i \sup_{0\le x\le1}\left|\EE_{i,x} f_i G_i^{ul}\right|
+ \le C_m M(t)/t .
+\end{equation}
+The choices of $f_i$ can be made separately for each site.
+\end{lemma}
+\begin{proof}
+At fixed leaf labels and spin values the kernels $G_i^{ul},\Lambda_i^u$ do not depend on the varied Gaussian inputs or the interpolation parameter. By the replica formula with the constant diagonal canceled, the absolute derivative of $\EE_{i,x}f_i G_i^{ul}$ is bounded by
+\[
+ \frac{C_m}t\EE_{i,x}\left[|G_i^{ul}|
+ \left(\sum_{b\le m+2}|\Lambda_i^b|
+       +\sum_{\substack{b,d\le m+2\\b\ne d}}|G_i^{bd}|\right)\right].
+\]
+Cauchy--Schwarz and \eqref{e:all}, \eqref{e:load} give
+\begin{equation}\label{e:transport}
+ \frac1n\sum_i\sup_{0\le x\le1}
+ \left|\EE_{i,x}f_iG_i^{ul}-\EE_{i,0}f_iG_i^{ul}\right|
+ \le C_m M(t)/t .
+\end{equation}
+Here one can bound each supremum by the integral of the absolute derivative. We used $ta+w^2\le C M(t)$.
+
+At $x=0$ the site and the remaining environment factor in the recursion. Given the full genealogy of the $m$ leaves, the tilted mark processes for the site and environment are independent. This follows by the reordering argument of \cite[Section 3]{activation} since the transformed weights are independent of the tilted mark tree and each tilted transition factors. The marginal of the two environment paths with labels $u,l$ depends only on their common depth, since every further branch has conditional mass one. Thus
+\[
+ |\EE_{i,0} f_i G_i^{ul}|
+ \le \sum_{j=1}^K w|\EE_{i,0}(G_i\mid k=j)|.
+\]
+The environment at $x=0$ equals that with the site forced inactive for each given depth. In particular for every function $b$ of depth with $|b|\le1$,
+\[
+ \EE b(k)G_i=(1-\pi_i)\EE_{i,0} b(k)G_i+
+                    \pi_i\EE_{i,1} b(k)G_i.
+\]
+Also $|\EE b(k)G_i|\le Cwt$ since the unforced mean of $V_l$ conditional on the depth is $\pi_l q_l(k)$. Take $b$ equal to the sign of $\EE_{i,0}(G_i\mid k)$ separately at each site. The mixture identity and \eqref{e:transport} show that the spatial average of the preceding sum of absolute conditional means is at most $Cwt+CM(t)/t\le CM(t)/t$. This and \eqref{e:transport} prove \eqref{e:signed}.
+\end{proof}
+
+\section{Proof of the pressure bounds}
+
+\begin{proof}[Proof of Theorem~\ref{t:main}]
+Use the scalar functions in \cite[Section 2]{activation}. For step paths of mesh $w$ write $[q,Sq]=n^{-1}\sum_i\int_0^1 q_i(Sq)_i$. The trial value is
+\[
+ \cU(q)=B\bar s/4+\bar v/2-\frac1n\sum_i\Psi_i(v_i+B r_i)+\frac B4[q,Sq].
+\]
+Set $\widehat A_i(0)=\widehat q_i(0)=0$ and, at positive depths, $\widehat A_i(j)=v_i+B r_i(j)$ and $\widehat q_i(j)=T_i(\widehat A_i)_j$. The replacement and density estimates of \cite[Sections 5--6]{activation} now hold with $\eta(t)$ from \eqref{e:target}. We detail the changes.
+
+Write $\Delta_i$ for the gain in $X_0$ between the forced active and forced inactive models. In the comparison from $x=0$ to $x=1$ the derivative of the log recursion is $\EE_{i,x}(D_{11}-D_{12})/2$. By \eqref{e:load} the diagonal error from the constant $B(s_i-r_i(K))$ in $D_{11}$ is at most $C(\sqrt{ta}+wt+wa)/t\le Cw$ in mean absolute value. The signed expectation of $D_{12}$ is at most $C M(t)/t^2$ after taking absolute values and averaging over sites, by Lemma~\ref{l:signed} with $f_i=\sigma_i^1\sigma_i^2$. The same bounds apply to the derivative of the normalized expectation of $b_i(k) U_i$ for $|b_i|\le1$. Indeed the exact derivative is a bounded linear combination of expectations of this test times $D_{ul}$ on up to four labels, with the constant diagonal terms canceled. For $u\ne l$ apply Lemma~\ref{l:signed} with $f_i=b_i(k)U_i\sigma_i^u\sigma_i^l$.
+
+Deleting the auxiliary field at site $i$ in the inactive and replacement models costs $Cw$ by $\sum_j d_{ij}\le Cw$. The resulting scalar gain is $(v_i+B r_i(K))/2-\Psi_i(\widehat A_i)$. Its tested overlap is the integral of $b_i\widehat q_i$ by the one-site recursion. Thus adding the constant diagonal correction for the gain, and taking $b_i$ to be the sign of $q_i-\widehat q_i$ for the overlap, gives
+\[
+ \frac1n\sum_i
+ \left\{\left|\Delta_i-\frac{v_i+B s_i}2+\Psi_i(\widehat A_i)\right|
+ +\int_0^1|q_i-\widehat q_i|\right\}\le C\eta(t).
+\]
+
+The contact differentiation in $t$ is unchanged since the penalty is independent of $t$ and the maximum is attained on a fixed compact box. The coin contribution uses $\Delta_i+O(w)$ at each site, by the boundedness of $\Delta_i$ in \cite[Section 4]{activation}. That proof only uses the tilted coin bounds, which hold here. The diagonal part of the bond derivative differs from $-B\bar s/4$ by at most $Cw(1+a/t)$ by \eqref{e:coin}. For the other part observe that
+\begin{align*}
+ \frac1n\sum_i|\EE V_i G_i|
+ &=\frac1n\sum_i\pi_i|\EE_{i,1}U_i G_i|
+ \le C M(t),\\
+ \frac1n\sum_i\EE V_i\,t r_i(k)&=t^2[q,Sq]+O(w t^2).
+\end{align*}
+The first bound uses the signed estimate with $f_i=U_i$ and $\pi_i\le Ct$. The second uses \eqref{e:coin}. Since the bond term involves division by $t^2$, this gives $|F'(t)-\cU(q)|\le C\eta(t)$ at differentiability points. As in \cite[Section 6]{activation}, the change of the initial scalar variance from zero to $v_i$ costs at most $wv_i/2$.
+
+The scalar supporting inequality and the defect estimate of \cite[Sections 7--8]{activation} now yield
+\[
+ F'(t)\ge P(S)-C\eta(t),\qquad
+ F'(t)\ge P_*-\tfrac B4(1-\bar s)-C\eta(t)
+ .
+\]
+The second inequality applies when all sites have the same field parameters. These steps require only the fixed-point discrepancy derived above and $\eta(t)\ge w$. Integrate from $w$ to one. Using the endpoint bounds and $\int_w^1\eta\le Cw$ gives lower errors $Cw$. For $a>0$ take $K+1=\max(2,\lceil a^{-1/6}\rceil)$, so $a\le64 w^6$ and $w\le a^{1/6}$. For $a=0$ take $K\to\infty$.
+\end{proof}
+
+\begin{thebibliography}{9}
+\bibitem{activation} EA project. \emph{A cavity lower bound by random activation of sites}. Companion research draft.
+\bibitem{row} EA project. \emph{Concentration of local overlaps in a finite Gaussian recursion}. Companion research draft.
+\end{thebibliography}
+\end{document}

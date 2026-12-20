@@ -1,0 +1,324 @@
+\documentclass[11pt]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,booktabs,microtype}
+\usepackage[a4paper,margin=1.08in]{geometry}
+\usepackage[colorlinks=true,allcolors=blue]{hyperref}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}{Lemma}[section]
+\newtheorem{corollary}{Corollary}[section]
+\newtheorem{proposition}{Proposition}[section]
+\newcommand{\E}{\mathbb E}
+\newcommand{\R}{\mathbb R}
+\newcommand{\one}{\mathbf 1}
+\newcommand{\av}[1]{\langle #1\rangle}
+\newcommand{\dd}{\,\mathrm d}
+\newcommand{\tr}{\operatorname{tr}}
+\newcommand{\nn}[1]{\|#1\|_{2,n}}
+\newcommand{\cut}[1]{\|#1\|_{\infty\to1}}
+\newcommand{\au}{\operatorname{aut}}
+\newcommand{\Ty}{\mathcal T}
+\newcommand{\Q}{\mathsf Q}
+\newcommand{\PX}{\mathsf P}
+\numberwithin{equation}{section}
+\setlength{\emergencystretch}{1em}
+
+\title{Universal tree coefficients and prediction\\from nonlinear observations}
+\author{EA project research draft}
+\date{17 December 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+We determine each fixed level in the orthogonal decomposition of the magnetization by the number of distinct bonds. The independent centered bonds may be asymmetric and need only obey an averaged Lindeberg condition. The proof couples a symmetric copy to Gaussian variables after conditioning on the magnitudes. A second coupling by subtraction of an independent copy removes the symmetry assumption. As an application, we give an explicit optimal predictor for independent site and bond channels, including spatially varying channels under uniform information loss. Each fixed approximation sums over rooted trees using the posterior means of the individual bonds and the posterior expectations of derivatives of one scalar function. Random colorings evaluate the sums in linear graph time for fixed mean square accuracy given these posterior statistics.
+\end{abstract}
+
+\section{The orthogonal decomposition}
+
+Let $W_e$ be independent centered real variables of finite variance indexed by unordered pairs $e=\{i,j\}$ of distinct sites in $[n]$. Use the symmetric variance matrix $C_{ij}=\E W_e^2$ with zero diagonal. With independent standard Gaussian $g_i$ independent of the bonds, set
+\[
+ H_i=h+\sqrt v\,g_i,\qquad
+ m_i=\E_{W,H}[\sigma_i],\qquad
+ \mathbb P_{W,H}(\sigma)\ \propto\
+ \exp\left(\beta\sum_{e=\{i,j\}} W_e\sigma_i\sigma_j+\sum_i H_i\sigma_i\right)
+\]
+on $\{-1,1\}^n$, where $\beta>0$, $v\ge0$ and $h^2+v>0$. For a symmetric nonnegative zero-diagonal reference $S$, assume
+\begin{align}
+ &S\one\le\one,\qquad \one^\top S\one=n+o(n),\qquad
+ \tr S^2=o(n),\label{eq:graph}\\
+ &\cut{C-S}=o(n),\qquad
+ \sum_e\E[W_e^2\min(1,|W_e|)]=o(n).\label{eq:lin}
+\end{align}
+Here $\cut{A}=\sup_{u,w\in[-1,1]^n}|u^\top A w|$. In particular \eqref{eq:lin} holds for $W_e=\sqrt{S_{ij}}X_e$ with independent copies of any fixed centered unit-variance variable by truncation. We use the pressure convergence supplied by the activation and replacement bounds in \cite{act,paths}.
+
+For the scalar SK Parisi minimizer $\mu$ at this parameter put
+\[
+ B=\beta^2,\quad a=\min\operatorname{supp}\mu>0,\quad
+ F(x)=\Phi_x(a,x),\quad L(x)=\Phi_x(0,x)=\E F(x+\sqrt{Ba}\,G),
+\]
+where $G$ is standard normal. The normalization is
+$\Phi_t=-B(\Phi_{xx}+\mu([0,t])\Phi_x^2)/2$ with terminal value $\log(2\cosh x)$. All fixed derivatives of $L$ are bounded.
+
+Write $E_e$ for conditional averaging in coordinate $W_e$ alone and keep all site fields fixed. Define the orthogonal projection
+\[
+ \Q_k=\sum_{|I|=k}\prod_{e\in I}(1-E_e)\prod_{e\notin I}E_e .
+\]
+Thus $\Q_k$ permits arbitrary centered dependence on each of $k$ bonds. Use $d_i=\sum_j C_{ij}$ and deterministic factors
+\[
+ b_{ij}=\max(1,d_i,d_j)^{-1/2},\qquad W^0_e=b_{ij} W_e .
+\]
+The factors all equal one for $C=S$. They keep tree sums square integrable with bounded norms even under exceptional large rows allowed in \eqref{eq:lin}.
+
+Let $\Ty_k$ consist of the isomorphism classes of rooted unordered trees with $k$ edges. Write $o$ for the root, $j_u$ for the number of children of vertex $u$, and $\au(T)$ for the order of the group of root-preserving automorphisms. For any bond array $X$ put
+\begin{equation}\label{eq:tree}
+ P_{k,i}(X,H)=\sum_{T\in\Ty_k}\frac{\beta^k}{\au(T)}
+ \sum_{\substack{\iota:V(T)\hookrightarrow[n]\\ \iota(o)=i}}
+ \prod_u L^{(j_u)}(H_{\iota(u)})
+ \prod_{uw\in E(T)} X_{\{\iota(u),\iota(w)\}} .
+\end{equation}
+For $H\sim N(h,v)$ define
+\[
+ c_k=\sum_{T\in\Ty_k}\frac{B^k}{\au(T)}
+          \prod_u\E\big[L^{(j_u)}(H)^2\big].
+\]
+Use $\nn x=|x|/\sqrt n$ for Euclidean norm divided by $\sqrt n$.
+
+\begin{theorem}\label{th:main}
+Under \eqref{eq:graph}--\eqref{eq:lin}, for every fixed $k\ge0$,
+\[
+ \E\nn{\Q_k m-P_k(W^0,H)}^2\longrightarrow0,\qquad
+ \E\nn{\Q_k m}^2\longrightarrow c_k.
+\]
+Moreover $\sum_k c_k=a$ and
+\[
+ \lim_{K\to\infty}\lim_{n\to\infty}
+ \E\Big\|m-\sum_{k=0}^K P_k(W^0,H)\Big\|_{2,n}^2
+ =\int t\,\mu(\dd t)-a .
+\]
+\end{theorem}
+
+The Gaussian tree result \cite[Theorem~1.1]{tree} identifies the projection onto each fixed Hermite degree. Passing directly to the number of coordinates would leave open a possible contribution from arbitrarily high Hermite multiplicities on a fixed number of bonds. We use mixed overlaps to exclude all such contributions.
+
+\section{The mixed overlap and the random variance profile}
+
+For $0\le t<1$ write
+\begin{equation}\label{eq:fixed}
+ r(t)=\E F(H+Z_1)F(H+Z_2),\quad
+ \E Z_i^2=Ba,\quad \E Z_1Z_2=Bt r(t),
+\end{equation}
+where the centered Gaussian pair is independent of $H$. The root is unique in $[0,a]$ by the scalar derivative inequality $B\E F'(H+\sqrt{Ba}\,G)^2\le1$. We use two results of \cite{paths,tree}:
+\begin{enumerate}
+\item If two arrays satisfy \eqref{eq:lin} with the same $S$, the bond pairs are independent across edges and independent of the shared fields, and their cross covariance profile differs from $tS$ by $o(n)$ in $\infty\to1$ norm, then
+\begin{equation}\label{eq:mix}
+ n^{-1}\E[m(W,H)\cdot m(W',H)]\to r(t).
+\end{equation}
+Indeed take the constant rank-one projection in \cite[Theorem~1.1]{paths} and average the spin overlap. The two-coordinate Lindeberg condition follows by bounding the norm by twice the largest absolute coordinate. The pressure assumptions hold by \cite{act} and \cite[Lemma~2.1]{paths}.
+\item The series for \eqref{eq:fixed} is $r(t)=\sum_k c_k t^k$ with $\sum_k c_k=a$, by \cite[Sections~3--4]{tree}.
+\end{enumerate}
+In each extraction below the series of correlations has sum of absolute coefficients at most one. Pointwise convergence on $[0,1)$ therefore gives coefficient convergence by subsequence extraction and uniqueness of power series.
+
+For example, resample every $W_e$ independently with probability $1-t$ to make $W'$, retaining all fields. Its mixed covariance is $tC$, and conditional expectation under this experiment is $\sum_k t^k\Q_k$. Consequently
+\begin{equation}\label{eq:mass}
+ \lim_n\E\nn{\Q_k m}^2=c_k .
+\end{equation}
+
+We also need norm computations for tree polynomials. For each nonnegative variance profile $A$ satisfying \eqref{eq:graph} in place of $S$ the total weight
+\begin{equation}\label{eq:maps}
+ \frac1n\sum_{\iota:V(T)\hookrightarrow[n]}
+       \prod_{uw\in E(T)} A_{\iota(u)\iota(w)}
+\end{equation}
+is at most one and tends to one. Indeed for unrestricted maps, removing a leaf replaces its factor by the row sum at the parent. Replacing that sum by one costs at most the mean row deficit by removing all other branches toward this parent. For an identification at distance $l\ge2$, deleting the branches off the connecting path gives an upper bound $\tr(A^l)/n\le\tr(A^2)/n$ by the spectral bound. Summing over pairs suffices. In \eqref{eq:tree}, orthogonality over injective edge images leaves exactly $\au(T)$ identical maps for each fixed root and edge image. Hence for independent centered bonds of profile $A$ independent of $H$ the squared norm of \eqref{eq:tree} in expectation tends to $c_k$. Boundedness in this argument uses only the row bound.
+
+For such a matrix $A$, let $\mathcal R(A)_{ij}=A_{ij}/\max(1,\sum_l A_{il},\sum_l A_{jl})$. The sum of entries removed is at most twice the sum of the excesses of row sums over one, by assigning each change to a larger endpoint. In particular $C^0=\mathcal R(C)$, the variance profile of $W^0$, loses $o(n)$ since $\|(C-S)\one\|_1=o(n)$. The last condition in \eqref{eq:lin} implies $\sum_{C_{ij}>\epsilon} C_{ij}=o(n)$ for each $\epsilon>0$, since at least half the second moment on such a bond is on $|W_e|\ge\sqrt{\epsilon/2}$. Truncating at $\epsilon$ and using $C^0_{ij}\le1$ proves $\tr((C^0)^2)=o(n)$. Thus $C^0$ satisfies \eqref{eq:graph}.
+
+\begin{lemma}\label{lem:trim}
+Put $R_{ij}=|W_e|$ and $A_{ij}=b_{ij}^2R_{ij}^2$ off the diagonal and take zero diagonals. Then, in probability, the matrices $A$ and $(R_{ij}^2)$ differ from $S$ by $o(n)$ in $\infty\to1$ norm. The matrix $\widehat S=\mathcal R(A)$ satisfies \eqref{eq:graph} in probability and differs from $(R_{ij}^2)$ by $o(n)$ in entrywise sum of absolute values.
+\end{lemma}
+\begin{proof}
+It suffices first to compare $(R_{ij}^2)$ with $C$. For a fixed small $d>0$, the sum of the variables $R_{ij}^2\one_{\{R_{ij}>d\}}$ has expectation $o(n)$ by \eqref{eq:lin}. In the remaining matrix, center the truncated entries. For each pair of sign vectors the bilinear form is a sum of independent centered terms indexed by unordered edges with absolute bound $2d^2$ and total variance at most $4d^2\sum_e\E W_e^2=O(nd^2)$. The last bound uses $\sum_{ij} C_{ij}=O(n)$ from \eqref{eq:lin}. At tolerance $\epsilon n$ Bernstein's inequality gives an exponent at least $c_\epsilon n/d^2$. Choose $d$ small enough for a union bound over the $4^n$ sign pairs. The supremum over the cubes is attained at such a pair. This proves the first comparison.
+
+The difference from $A$ in total absolute entries has expectation equal to the variance removed from $C$, hence $o(n)$. The row excess bound applied to $A$ gives the second trimming loss $o(n)$ in probability. Finally $\widehat S_{ij}\le\min(1,R_{ij}^2)$. Splitting at $R_{ij}=d$ as before gives $\tr(\widehat S^2)=o(n)$ in probability.
+\end{proof}
+
+\section{Two couplings}
+
+\begin{proof}[Proof of Theorem~\ref{th:main}]
+In view of \eqref{eq:mass} and the tree norm calculation for $C^0$, it remains to show
+\begin{equation}\label{eq:target}
+ \lim_n \frac1n\E[m(W,H)\cdot P_k(W^0,H)]=c_k .
+\end{equation}
+Since these polynomials use $k$ distinct bonds linearly, they belong to the range of $\Q_k$.
+
+\paragraph{Symmetric bonds.}
+Suppose first that all bonds are symmetric. Realize $W_e=R_e\operatorname{sgn}J_e$ with $J_e$ independent standard normals independent of the magnitudes and fields. With $J'_e$ fresh normals define
+\[
+ X_e(t)=\sqrt{\widehat S_{ij}}\big(tJ_e+\sqrt{1-t^2}J'_e\big),
+ \qquad c=\E|G|=\sqrt{2/\pi}.
+\]
+Given $R$, the pairs $(W_e,X_e(t))$ are independent across edges. Their marginal profiles are $(R_{ij}^2)$ and $\widehat S$, and their cross covariance is $ct(R_{ij}\sqrt{\widehat S_{ij}})$. As $0\le\widehat S_{ij}\le R_{ij}^2$, the profile in parentheses lies between the two marginal profiles entrywise. Lemma~\ref{lem:trim} verifies the covariance conditions in probability. The conditional Lindeberg sum for the first marginal is $\sum_e R_e^2\min(1,R_e)=o(n)$ in probability by Markov's inequality. The Gaussian marginal satisfies its condition by \eqref{eq:graph} for $\widehat S$. Thus
+\[
+ A_n(t):=\frac1n\E[m(W,H)\cdot m(X(t),H)]\longrightarrow r(ct).
+\]
+Indeed every subsequence has a further subsequence on which these profile conditions hold almost surely over $R$. On it use \eqref{eq:mix} conditionally with $\widehat S$ as the reference, then bounded convergence.
+
+The $t^k$ coefficient of $A_n$ is
+\[
+ \frac1n\E[m(W,H)\cdot \PX_k m(X(1),H)],
+\]
+where $\PX_k$ projects onto Hermite degree $k$ in $J$ with $R,H$ fixed. This follows by integrating $J'$ first in the Gaussian expansion. The absolute coefficient bound follows by projecting both factors and using Cauchy--Schwarz. By coefficient convergence this coefficient tends to $c^k c_k$. The Gaussian result \cite[Theorem~1.1]{tree} allows us to replace $\PX_k m(X(1),H)$ by $P_k(X(1),H)$ with vanishing error. For this conditional application use the same subsequence argument over $R$. The projection has expected squared norm at most one and the polynomial has expected squared norm bounded uniformly by the tree norm calculation.
+
+Now condition on $R,H$ and the signs of $J$. Injectivity of every tree image gives
+\[
+ \E[P_k(X(1),H)\mid R,H,\operatorname{sgn}J]
+ =c^k P_k(\widehat W,H),\qquad
+ \widehat W_e=\sqrt{\widehat S_{ij}}\operatorname{sgn}J_e.
+\]
+This conditioning also fixes $m(W,H)$. Hence the limit in \eqref{eq:target} holds with $\widehat W$ in place of $W^0$. To return to $W^0$, observe that $\widehat W_e$ has the same sign as $W^0_e$ whenever nonzero, and smaller or equal magnitude. By orthogonality in the signs and $(x-y)^2\le x^2-y^2$ for $0\le y\le x$,
+\[
+ \E\nn{P_k(W^0,H)-P_k(\widehat W,H)}^2
+ \le \E\nn{P_k(W^0,H)}^2-\E\nn{P_k(\widehat W,H)}^2 .
+\]
+Each squared norm tends to $c_k$. For the first use the deterministic profile $C^0$, for the second condition on $R$ and use $\widehat S$. This proves \eqref{eq:target} for symmetric bonds.
+
+\paragraph{Arbitrary centered bonds.}
+Take an independent copy $W'$ and set $Y_e=(W_e-W'_e)/\sqrt2$. These symmetric bonds have the original variance profile and satisfy the same Lindeberg condition by bounding the sum of two magnitudes by twice their maximum. Construct $Y(t)$ by independently retaining each $Y_e$ with probability $t$ and otherwise replacing it with a fresh independent draw of the same law. The cross covariance with $W$ is $t C/\sqrt2$. By \eqref{eq:mix},
+\[
+ n^{-1}\E[m(W,H)\cdot m(Y(t),H)]\longrightarrow r(t/\sqrt2).
+\]
+The coefficient of $t^k$ pairs $m(W,H)$ with $\Q_k m(Y,H)$, now using the coordinate projections in $Y$. The sum of absolute coefficients is at most one by conditioning the first factor on $Y,H$ and using Cauchy--Schwarz. The coefficient therefore tends to $2^{-k/2}c_k$. By the symmetric case replace the second factor by $P_k(Y^0,H)$ at vanishing cost. Since $Y^0_e=b_{ij}Y_e$ uses the very same deterministic factors, independent centering of $W'$ gives
+\[
+ \E[P_k(Y^0,H)\mid W,H]=2^{-k/2}P_k(W^0,H).
+\]
+This proves \eqref{eq:target} without symmetry.
+
+Finally the full squared norm of $m$ tends to $\int t\,\mu(\dd t)$ by \cite[Lemma~2.1]{channel}. Orthogonality and $\sum_k c_k=a$ give the iterated error formula.
+\end{proof}
+
+\section{An explicit predictor from independent observations}
+
+Observe labels $Y_i$ for $g_i$ and $A_e$ for $W_e$ in standard Borel spaces. The site pairs $(g_i,Y_i)$ have a common fixed law, and all site and edge pairs are mutually independent. Put
+\[
+ \mathcal O=\sigma((Y_i)_i,(A_e)_e),\qquad \widehat m=\E[m\mid\mathcal O],\qquad
+ D_{ij}=\E(\E[W_e\mid A_e])^2
+\]
+with zero diagonal. Write $\ell_j(Y)=\E[L^{(j)}(H)\mid Y]$ for a generic site. Form $\widehat P_k$ by making the replacements
+\begin{equation}\label{eq:predict}
+ L^{(j)}(H_i)\longmapsto \ell_j(Y_i),\qquad
+ X_e\longmapsto b_{ij}\E[W_e\mid A_e]
+\end{equation}
+in \eqref{eq:tree}. For $\tau\in[0,1]$ put
+\[
+ \widehat c_k=\sum_{T\in\Ty_k}\frac{(B\tau)^k}{\au(T)}
+               \prod_u \E[\ell_{j_u}(Y)^2],\qquad
+ \mathcal K(c)=\E\left[\E\left[F(H+\sqrt{Bc}\,G+\sqrt{B(a-c)}\,N)\mid Y,G\right]^2\right]
+\]
+for $0\le c\le a$ and independent standard normals $G,N$ independent of the site pair. Here $(B\tau)^0=1$.
+
+\begin{theorem}\label{th:predict}
+Assume \eqref{eq:graph}--\eqref{eq:lin} and $\cut{D-\tau S}=o(n)$ for fixed $\tau\in[0,1]$. For each fixed $K$,
+\[
+ \lim_n \E\Big\|m-\sum_{k=0}^K\widehat P_k\Big\|_{2,n}^2
+ =\int t\,\mu(\dd t)-\sum_{k=0}^K \widehat c_k .
+\]
+The series $\sum_k\widehat c_k$ equals the unique solution $r_\tau\in[0,a]$ of $r_\tau=\mathcal K(\tau r_\tau)$. If $\tau<1$ or $\E\operatorname{Var}(H\mid Y)>0$, then
+\begin{equation}\label{eq:predictlimit}
+ \lim_n \E\Big\|\widehat m-\sum_{k=0}^K\widehat P_k\Big\|_{2,n}^2
+ =r_\tau-\sum_{k=0}^K \widehat c_k .
+\end{equation}
+Thus these finite sums attain the optimal limiting risk as $K\to\infty$ in this case. They also attain it whenever $\mu$ is a point mass.
+\end{theorem}
+\begin{proof}
+Each summand of the coordinate projection $\Q_k m$ indexed by $I$ keeps its centering in every edge of $I$ under conditional expectation given $\mathcal O$. Indeed the result depends only on the site labels and $(A_e)_{e\in I}$, and averaging over any $A_e$ in this set integrates out $W_e$. These projected conditional means are therefore mutually orthogonal over distinct $I$. By independence and injectivity, $\widehat P_k=\E[P_k(W^0,H)\mid\mathcal O]$ belongs to the analogous level $k$ for the edge labels. Consequently
+\[
+ \E\nn{\E[\Q_k m\mid\mathcal O]-\widehat P_k}^2\to0
+\]
+by Theorem~\ref{th:main} and contraction, even without the assumption on $D$.
+
+Now use $D^0_{ij}=b_{ij}^2D_{ij}\le C^0_{ij}$. The total removed is $o(n)$ since $D\le C$ entrywise, so $\|(D^0-\tau S)\one\|_1=o(n)$. In the proof of \eqref{eq:maps} replace each row sum by $\tau$ with error bounded by $n^{-1}\|D^0\one-\tau\one\|_1=o(1)$. The collision error is still negligible by $\tr((D^0)^2)\le\tr((C^0)^2)$. Thus \eqref{eq:maps} for $D^0$ tends to $\tau^k$, giving $\E\nn{\widehat P_k}^2\to\widehat c_k$. Orthogonality gives the claimed risk for predicting $m$. Under the condition in \eqref{eq:predictlimit}, \cite[Theorem~1.1]{channel} gives $\E\nn{\widehat m}^2\to r_\tau$, proving \eqref{eq:predictlimit} by the same argument.
+
+For the series identity, expand $\E[F(H+\sqrt{Ba}\,G)\mid Y,G]$ in normalized Hermite polynomials in $G$ for fixed $Y$. The coefficient of degree $j$ is $(Ba)^{j/2}\ell_j(Y)/\sqrt{j!}$ by differentiation of the Gaussian convolution. Mehler's formula at correlation $c/a$ gives
+\[
+ \mathcal K(c)=\sum_{j\ge0}\E[\ell_j(Y)^2]\frac{(Bc)^j}{j!}.
+\]
+The series converges up to $a$ by Parseval, and $\mathcal K(a)\le a$ by conditional Jensen's inequality and the scalar support identity. Starting at zero, iterating $x\mapsto\mathcal K(\tau x)$ gives the partial sums over trees of strictly smaller height than the number of iterations. Indeed the $j$ subtrees have $j$ new connecting edges and the factor $1/j!$ removes all orderings, leaving the reciprocal factorials of the multiplicities of identical subtrees. These combine with the individual automorphism factors to give $1/\au(T)$. The iterates increase to a fixed point, which is unique by the strict interior derivative bound in \cite[Section~1]{channel}. If $\tau=1$ and $H$ is determined by $Y$, then $\mathcal K(a)=a$ so $r_1=a$. For a point mass $\mu$ the iterated risk for $m$ in this last case is zero.
+\end{proof}
+
+When all labels are exact and $\mu$ has more than one support point, the best predictor equals $m$ identically. The iterated risk of these tree sums is then strictly positive. Theorem~\ref{th:main} shows why this persists even when one allows arbitrary dependence on any fixed number of bonds in each summand.
+
+\section{Spatially varying channels}
+
+We now allow even the site channels to vary with $i,n$, retaining Gaussian field marginals, independent pairs, and \eqref{eq:graph}--\eqref{eq:lin}. Use $\ell_{i,j},\mathcal K_i$ at the individual sites in place of the common functions and put $D^0_{ij}=b_{ij}^2D_{ij}$. No spatial homogeneity condition on $D$ will be needed. Define $s\in[0,a]^n$ by
+\begin{equation}\label{eq:hetero}
+ s_i=\mathcal K_i((D^0s)_i).
+\end{equation}
+This system has a unique solution. Indeed the nonnegative power series imply monotonicity, and $D^0$ has row sums at most one. Iterating from zero gives a solution by continuity. For any two distinct solutions, at a site of maximal absolute difference the input difference is at most the same maximum. The strict interior derivative bound $\mathcal K_i'(c)<1$ would make the output difference strictly smaller.
+
+\begin{theorem}\label{th:spatial}
+Suppose at least one of the following holds.
+\begin{enumerate}
+ \item For some fixed $\tau<1$, $D_{ij}\le\tau C_{ij}$ at every pair.
+ \item The site pairs have a common fixed law with $\E\operatorname{Var}(H\mid Y)>0$.
+ \item The Parisi measure is a point mass.
+\end{enumerate}
+Then the predictor \eqref{eq:predict}, using the individual site functions, satisfies
+\begin{align}
+ \limsup_n\E\Big\|\widehat m-\sum_{k=0}^K\widehat P_k\Big\|_{2,n}^2
+ &\le \sum_{k>K} c_k ,\label{eq:bound}\\
+ \E\nn{m-\widehat m}^2&=\int t\,\mu(\dd t)-\frac1n\sum_i s_i+o(1).\label{eq:riskvary}
+\end{align}
+The same conclusions hold under the conditions for \eqref{eq:predictlimit}.
+\end{theorem}
+\begin{proof}
+First take the case of uniformly imperfect bond information. Augment the labels by revealing all fields and independently revealing each bond with probability
+\[
+ p_e=\frac{\tau C_{ij}-D_{ij}}{C_{ij}-D_{ij}},
+\]
+where $p_e=0$ for a zero bond. Record the reveal indicators. Each augmented bond observation explains variance $p_e C_{ij}+(1-p_e)D_{ij}=\tau C_{ij}$. Given the fields the original site observations can be dropped from this experiment without affecting the predictor or its tree sums. Hence \eqref{eq:predictlimit} applies to the augmented experiment. Project the error back onto $\mathcal O$. By the tower property and the posterior representation of the tree sums, this gives exactly the prediction error on the left of \eqref{eq:bound} with the original channels. Its norm can only decrease. The augmented limiting squared error is at most $\sum_{k>K}c_k$ by the coefficient formulas.
+
+In the second case reveal all bonds and use \eqref{eq:predictlimit} at $\tau=1$. The same projection argument and conditional Jensen's inequality on each site coefficient apply. In the third case reveal all inputs and use Theorem~\ref{th:main}. Under the original conditions of \eqref{eq:predictlimit} the bound is direct.
+
+To prove \eqref{eq:riskvary}, expand the iteration of \eqref{eq:hetero} starting at zero. The sum of all rooted trees of $k$ edges for the averaged solution is
+\[
+ a_{k,n}=\sum_{T\in\Ty_k}\frac{B^k}{n\,\au(T)}
+ \sum_{\iota:V(T)\to[n]}
+ \prod_u\E[\ell_{\iota(u),j_u}(Y_{\iota(u)})^2]
+ \prod_{uw\in E(T)}D^0_{\iota(u)\iota(w)} .
+\]
+Indeed each iteration adds one level of height as in Theorem~\ref{th:predict}, now summing the site assigned to each new child. Thus $\sum_k a_{k,n}=n^{-1}\sum_i s_i$. Conditional Jensen and the row bounds give $a_{k,n}\le c_k$ uniformly. Restricting to injective $\iota$ changes the expression by $o(1)$ for each fixed $k$ by the collision estimate for $D^0\le C^0$. This restricted expression equals $\E\nn{\widehat P_k}^2$ by independence and orthogonality. Using \eqref{eq:bound}, then $K\to\infty$, proves $\E\nn{\widehat m}^2=n^{-1}\sum_i s_i+o(1)$. The full squared norm limit gives \eqref{eq:riskvary}.
+\end{proof}
+
+\section{Evaluation by random colorings}
+
+For fixed precision the cost of evaluating the predictor can be made linear in the size of the graph, counting the scalar posterior statistics in \eqref{eq:predict} as available. We give the details since noninjective polynomial sums could require moments of the bonds beyond those assumed here.
+
+Let $M$ denote the number of edges of positive variance. For each $k$ independently assign the $n$ sites independent uniform colors from $[k+1]$. In $\widehat P_k$ keep only those maps using distinct colors and divide by
+\[
+ \pi_k=\frac{(k+1)!}{(k+1)^{k+1}} .
+\]
+Denote the resulting random vector by $T_k$. It is unbiased given the observations. Moreover
+\begin{equation}\label{eq:color}
+ \E\nn{T_k-\widehat P_k}^2=(\pi_k^{-1}-1)\E\nn{\widehat P_k}^2
+ \le(\pi_k^{-1}-1)c_k.
+\end{equation}
+Indeed the masks are independent of all labels, so orthogonality of distinct rooted edge images holds conditional on the colors. Identical images have the same mask with probability $\pi_k$ of retention. This gives the equality after averaging over the colors. The bound uses the unrestricted map estimate $a_{k,n}\le c_k$.
+
+Use the color-coding method of Alon, Yuster and Zwick \cite{color}. For a tree $T$ and a bijection $\theta:V(T)\to[k+1]$, compute from leaves to root the vectors
+\[
+ q_{u,i}=\one_{\{\operatorname{color}(i)=\theta(u)\}}\ell_{i,j_u}(Y_i)
+ \prod_{w\text{ child of }u}\left(\sum_{j\ne i}
+       b_{ij}\E[W_{\{i,j\}}\mid A_{\{i,j\}}]\,q_{w,j}\right).
+\]
+This costs $O_k(n+M)$ operations. Since colors are distinct across the tree, no collision is possible, and summing the root vectors over the bijections counts each retained map once. Summing over trees with the factors in \eqref{eq:tree} and dividing by $\pi_k$ evaluates $T_k$.
+
+Average $R$ independent copies at each level and sum through $K$ to obtain $\widetilde m_{K,R}$. By conditional unbiasedness, independence of the colors and \eqref{eq:color}, Theorem~\ref{th:spatial} gives
+\[
+ \limsup_n \E\nn{\widehat m-\widetilde m_{K,R}}^2
+ \le\sum_{k>K} c_k+\frac1R\sum_{k=0}^K(\pi_k^{-1}-1)c_k .
+\]
+Thus any fixed positive excess risk can be achieved in $O_{K,R}(n+M)$ arithmetic operations by first choosing $K$ and then $R$. The constants may grow rapidly as the desired error decreases. This cost excludes obtaining the Parisi function and evaluating individual posterior statistics. No model-specific computational assumptions on the observation channels are implicit.
+\begin{thebibliography}{9}
+\bibitem{act} EA project. \emph{A cavity lower bound by random activation of sites}. \texttt{EA\_activation\_v2.tex}.
+\bibitem{paths} EA project. \emph{Universal overlap tails and a functional central limit theorem for spin glasses with finite-variance bonds}. \texttt{EA\_bond\_paths\_v3.tex}.
+\bibitem{tree} EA project. \emph{The finite bond degrees of the magnetization. Tree coefficients by successive Gaussian observations}. \texttt{EA\_tree\_coefficients.tex}.
+\bibitem{channel} EA project. \emph{Predicting magnetizations with partial bond information and quantized fields}. \texttt{EA\_channel\_prediction\_v3.tex}.
+\bibitem{color} N.~Alon, R.~Yuster and U.~Zwick. Color-coding. \emph{Journal of the ACM} \textbf{42} (1995), 844--856.
+\end{thebibliography}
+\end{document}

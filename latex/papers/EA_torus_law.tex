@@ -1,0 +1,240 @@
+\documentclass[11pt]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,booktabs,microtype}
+\usepackage[a4paper,margin=1.08in]{geometry}
+\usepackage[colorlinks=true,allcolors=blue]{hyperref}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{proposition}[theorem]{Proposition}
+\newcommand{\E}{\mathbb E}
+\newcommand{\PP}{\mathbb P}
+\newcommand{\R}{\mathbb R}
+\newcommand{\Var}{\operatorname{Var}}
+\newcommand{\tr}{\operatorname{tr}}
+\newcommand{\op}{\mathrm{op}}
+\newcommand{\HS}{\mathrm{HS}}
+\newcommand{\one}{\mathbf 1}
+\newcommand{\av}[1]{\langle #1\rangle}
+\newcommand{\dd}{\,\mathrm d}
+\numberwithin{equation}{section}
+\setlength{\emergencystretch}{1em}
+\newcommand{\Cov}{\operatorname{Cov}}
+
+\newcommand{\pn}[1]{\|#1\|_{2,n}}
+\newcommand{\cR}{\mathcal R}
+\newcommand{\cL}{\mathcal L}
+\newcommand{\dist}{\operatorname{dist}}
+\title{The SK overlap array on high-dimensional Gaussian tori\\
+\large Global convergence, growing observation windows and the scale of disorder chaos}
+\author{EA project research draft}
+\date{December 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+We combine the local cascade law with estimates on two distant neighborhoods. For centered Gaussian bonds and independent fields $N(h,v)$ with $0<v$ and $h^2\le v$, the full ordinary overlap array converges to the SK cascade on nearest-neighbor tori of side up to a positive power of the dimension. The same array appears in growing windows inside arbitrarily large tori. In the global range we identify the inverse-volume crossover of mixed overlaps at correlated disorder. Its integrated excess above the limiting endpoint depends only on the mass of the lowest Parisi atom. This paper gives the deduction and records the precise inputs from the accompanying proofs.
+\end{abstract}
+
+\paragraph{Background.}
+Aronow and Lopatto \cite{al} study the high-dimensional limit of the free energy on tori and hypercubes. Our question concerns the law of the overlaps sampled directly at fixed disorder and then averaged over disorder. The field distribution matters in our proof. Its positive variance permits us to shift neighboring fields during a site insertion. The result below does not establish the same global conclusion at zero field or at a deterministic nonzero field.
+
+\section{Global and window arrays}
+
+Consider $V=(\mathbb Z/L\mathbb Z)^d$, $L=L_d\ge3$, $d\to\infty$, $n=L^d$. The exponent of the Gibbs weight on $\{-1,1\}^V$ is
+\[
+ \sum_{ij} w_{ij}\sigma_i\sigma_j+\sum_i H_i\sigma_i,
+ \quad w_{ij}\sim N(0,\beta^2/(2d)),\quad H_i\sim N(h,v)
+\]
+with independent inputs and each nearest-neighbor bond counted once. Fix $0<\beta<\infty$, $0<v<\infty$ and $|h|\le\sqrt v$. No extra term is added to the exponent. Let $\mu$ be the SK Parisi minimizer at covariance $\beta^2 q^2/2$ and the same field law, and $\cR$ its Ruelle probability cascade array, with diagonal one. Write
+\[
+ a=\min\operatorname{supp}\mu,\qquad b=\mu(\{a\}),\qquad
+ b_2=\int q^2\mu(\dd q).
+\]
+
+
+Use independent samples given disorder. With $S$ simple random walk and $T=(I+S)/2$, write
+\[
+ X_i^{ab}=\sigma_i^a\sigma_i^b,\quad R^{ab}=SX^{ab},\quad
+ Q_{ab}=n^{-1}\sum_i X_i^{ab},\qquad
+ \pn u^2=n^{-1}\sum_i|u_i|^2.
+\]
+Replica labels in superscripts or subscripts are independent of the endpoint notation above. Expectation includes the disorder and the samples. All array limits refer to finite restrictions.
+
+\begin{theorem}\label{t:window}
+Using the project inputs specified below, there is $\kappa_*>0$ depending on the fixed parameters such that for every $0<\kappa<\kappa_*$, uniformly in $L$,
+\begin{equation}\label{e:reach}
+ \sup_{\dist(i,j)\le d^{1+\kappa}}\E|R_i^{12}-R_j^{12}|^2\ \longrightarrow0.
+\end{equation}
+For deterministic probability weights $\nu$ supported on this ball about $i$, with $\max_x\nu_x\to0$,
+\begin{equation}\label{e:av}
+ \E\left|\sum_x\nu_x X_x^{12}-R_i^{12}\right|^2\to0,\qquad
+ \left(\sum_x\nu_x X_x^{ab}\right)_{a,b}\Longrightarrow\cR.
+\end{equation}
+In particular on $3\le L\le d^\kappa$,
+\begin{equation}\label{e:global}
+ \E\pn{R^{12}-Q_{12}\one}^2\to0,\qquad
+ (Q_{ab})_{a,b}\Longrightarrow\cR .
+\end{equation}
+\end{theorem}
+
+For example, the weighted statement permits any diverging number of deterministic sampling sites in the ball with their uniform weights. It also gives joint convergence of finitely many such averages about a common center to the \emph{same} cascade. For bounded side the dimension tends to infinity even though the side need never change.
+
+\paragraph{Inputs and order of proof.}
+The local input from \cite[Theorem~1.1 and the spatial averages corollary]{local} is
+\begin{equation}\label{e:local}
+ R_0\Longrightarrow\cR,\qquad
+ \E(R^{12},(I-S)R^{12})_n\to0,\qquad
+ \E\pn{P(X^{12}-R^{12})}^2\to0
+\end{equation}
+for any deterministic nonnegative substochastic $P$ in rows and columns with $n^{-1}\tr PP^\top\to0$. Here $(u,w)_n=n^{-1}u^\top w$.
+
+
+This is the earlier local theorem on diffuse variance graphs, applied by translation invariance and $n^{-1}\tr S^2=1/(2d)$. Its concentration step at $h^2=v$ is supplied in \cite[final section]{poly}. It uses earlier pressure, one-sample and edge results. We treat those proofs as inputs. The local theorem alone does not give \eqref{e:global}, since the spectral gap may vanish.
+
+We give the chain of quantitative estimates to distinguish two different uses of the path constructions.
+\begin{enumerate}
+ \item The connected-set identity \cite[Theorem~1.1]{bridge} tests an arbitrary product of boundary spins against projected old overlaps in a graph with a connected set removed. Its other conclusion returns the projected marks to the original model. The signed tree integral in that proof isolates the term in which the entire connected set changes in one replica.
+ \item In \cite[Theorem~1.1]{long} a geodesic of length at most $k=\lfloor d/\log^4 d\rfloor$ is lifted along fresh axes. Using the contact estimates of \cite{window}, an average over these lifts returns bounded two-replica tests to the full model with error $d^{-\lambda}$ for some $\lambda>0$. This estimate is used for one mean square error, independent of the lift.
+ \item For shorter paths the one-sided estimate \cite[Theorem~1.1]{rare} has multiplicative factor $1+o(1)$ and additive error $e^{-d^\rho}$ for some $\rho>0$, for total preliminary path cost up to $d^\delta$, $\delta>0$. It transfers a rare event for \emph{two} samples. This permits the duplication estimate with many old labels, by \cite[Sections~2--3]{sync} and \cite[Section~3]{two}. The shifted versions are detailed in \cite{shift,poly}.
+ \item Take any $0<\theta<10^{-5}\min(1,\lambda,\rho,\delta)$, $K=\lceil d^\theta\rceil$ and $J$ dyadic with $K^{4000}\le J<2K^{4000}$. In \cite[Sections~2--4]{poly} the short estimates control the dyadic spectral intervals through $J$. The long identity compares the two threshold partitions with at most $K+1$ labels.
+\end{enumerate}
+
+
+Specifically set $A=T^J X^{12}$. For fixed $0<\eta<1$ let $q_\eta$ be the lower $\eta$ quantile of $A_0$ for the model at hand and let $Z_i=(A_i-q_\eta)_+$. We use the two estimates of \cite{poly} before the side length restriction is imposed,
+\begin{equation}\label{e:two}
+ \E\pn{R^{12}-A}^2\to0,\qquad
+ \sup_{\dist(i,j)\le k}\E|Z_i-Z_j|\le C K^{-\eta}.
+\end{equation}
+Indeed the first follows from the dyadic estimate and the middle assertion of \eqref{e:local}. The second is the class count starting with the first two labels split in one partition and together in the other. Neither uses the gap of the full torus. The same paper proves $b>0$ by the first variation of the scalar Parisi functional. We can take $\kappa_*=\theta b$.
+
+\begin{proof}[Proof of Theorem~\ref{t:window}]
+Fix $\kappa/\theta<\eta<b$. By \eqref{e:local} and \eqref{e:two}, $A_0$ converges in law to $\mu$ and $q_\eta\to a$. Hence
+\[
+ \E |R_i^{12}-(Z_i+q_\eta)|^2=o(1)
+\]
+uniformly in $i$ by boundedness and translation invariance. Divide a shortest path of length at most $d^{1+\kappa}$ into pieces of length at most $k$. The second part of \eqref{e:two} and the triangle inequality give
+\[
+ \E |Z_i-Z_j|\le C(1+d^\kappa\log^4 d)K^{-\eta}=o(1).
+\]
+Only this quantitative estimate is summed. Boundedness gives the same conclusion in mean square, proving \eqref{e:reach}.
+
+
+Use the translates of $\nu$ centered at every vertex as the rows of $P$. Then $n^{-1}\tr PP^\top=\sum_x\nu_x^2\to0$. The last input of \eqref{e:local} and translation invariance allow the replacement of $X$ by $R$ in \eqref{e:av}. Jensen's inequality and \eqref{e:reach} complete the proof for a single pair. Replica exchangeability and a union bound apply to every finite restriction. For $L\le d^\kappa$ use the uniform weights, since the torus diameter is at most $dL/2$.
+\end{proof}
+
+\subsection*{The hypercube and unequal sides}
+
+Theorem~\ref{t:window} also holds on $\prod_{i=1}^d\mathbb Z/L_i\mathbb Z$ with $L_i\ge2$, counting each undirected edge once. Use bond variance $\beta^2/m$ where $m=\sum_i m_i$ and $m_i$ equals one for side two and two otherwise. The global conclusion holds when $\sum_i\lfloor L_i/2\rfloor\le d^{1+\kappa}$, in particular on the hypercube.
+
+Here are the changes to the inputs. We still have transitivity, and $n^{-1}\tr S^2=1/m\le1/d$. The simple-walk eigenvalue at product frequency $(t_i)$ is $\sum_i m_i\cos(t_i)/m$. For a uniform frequency these are independent centered summands of size at most $2/d$, giving the same exponential rank bound at the fixed cutoff $1/2$. The net proof in \cite{bridge} uses $n\ge2^d$, which suffices with its reduced choice of $\gamma$. All row variances are bounded by $\beta^2$, and each edge variance is between $\beta^2/(2d)$ and $\beta^2/d$. Use this edge variance in the polynomial probe and insertion rules. The fiber entropy estimate still holds since a vertex has at most two neighbors on each coordinate.
+
+A fresh direction needs only two distinct values, zero and one. Distances on the fresh coordinates in the window construction are exactly the number of differing membership bits, also on sides two. The projection onto the original geodesic, the disjoint connector blocks, the bound of two common neighbors for distinct vertices and the contact counting proof are unchanged. Hence the three deletion bounds and the dyadic and class count estimates all continue to hold, with possibly smaller constants. The spatial argument above uses only graph distance. This proves the stated extension. In the remainder we use equal sides $L\ge3$ again.
+
+\section{A spectral consequence for larger tori}
+
+\begin{corollary}\label{c:rank}
+For all side lengths and $0<\kappa<\kappa_*$ set $D=\lfloor d^\kappa\rfloor$ and
+\[
+ P=\one_{[1-1/(dD^2),1]}(S),\qquad r=\tr P/n .
+\]
+Then
+\[
+ \E\pn{(I-P)R^{12}}^2\to0,\qquad
+ r\le\left[C\left(\frac1L+\frac1{D\sqrt d}\right)\right]^d .
+\]
+In the centered case $h=0$ let $p_n(t)=n^{-1}\E\log\av{\exp(ntQ_{12})}$. Then
+\[
+ p_n''(0)\ge \frac{\Var_\mu(q)/3-o(1)}r .
+\]
+If $s\to0$ and $r=o(s)$, then $p_n'(s)\to\max\operatorname{supp}\mu$ and $p_n'(-s)\to a$. For either bond or field noise of size $s$ as in \cite{band}, the mixed site overlap tends to $a$ in mean square.
+\end{corollary}
+\begin{proof}
+Use as a displacement the difference of two independent vectors with independent uniform coordinates in $\{0,\ldots,D\}$, reduced modulo $L$. Its graph length is at most $dD$. For an angle $t\in[-\pi,\pi]$ the single-coordinate multiplier is
+\[
+ u(t)=\left|\frac1{D+1}\sum_{j=0}^D e^{\mathrm ijt}\right|^2
+ \le \exp\{-c\min(1,D^2t^2)\}.
+\]
+
+
+For $|t|\ge 2\pi/D$ use the geometric sum and $|\sin(t/2)|\ge |t|/\pi$. Otherwise use the pairs of indices differing by between $D/8$ and $D/4$ in the average of $1-\cos((i-j)t)$ for $1-u(t)$, for sufficiently large $D$. Outside $P$, the frequency vector satisfies $\sum_i(1-\cos t_i)>D^{-2}$, so $1-\prod_i u(t_i)$ is bounded below by an absolute positive constant. Use Parseval in the averaged squared difference in \eqref{e:reach}. This proves the first assertion.
+
+The rank fraction is bounded by
+\[
+ e^d\left(L^{-1}\sum_{m=0}^{L-1}
+ e^{-d D^2 (1-\cos(2\pi m/L))}\right)^d .
+\]
+Bound the one-dimensional sum by isolating zero and comparing the other terms to a Gaussian integral. The remaining claims are now \cite[Theorem~1.1]{band}, using that a spatial average preserves the site overlap.
+\end{proof}
+
+\section{The crossover in the global range}
+
+Assume throughout $3\le L\le d^\kappa$ for $0<\kappa<\kappa_*$. Use first the ordinary pair. The finite tilt and the susceptibility have limits
+\begin{align}
+ \E\log\av{e^{s Q_{12}}}&\longrightarrow
+ \lim_{M\to\infty}\E\log\left(\frac1M\sum_{j=1}^M
+             e^{s\cR_{2j-1,2j}}\right),\qquad s\in\mathbb R,\\
+ p_n''(0)/n&\longrightarrow \tfrac23\Var_\mu(q).
+\end{align}
+For the first statement approximate the thermal average by $M$ conditionally independent pairs. Their mean error is at most $e^{|s|}/\sqrt M$ and the logarithm is Lipschitz on the relevant interval. For the second statement write the left side as $\E(Q_{12}^2-Q_{12}Q_{34})$. In the cascade, the prediction rule gives $\E\cR_{12}\cR_{13}=(b_2+(\int q\dd\mu)^2)/2$, then $\E\cR_{12}\cR_{34}=(b_2+2(\int q\dd\mu)^2)/3$.
+
+
+Now keep the site fields fixed. For the second replica replace each bond independently by a fresh one with probability $t/(\beta^2 n)$ or use Gaussian rotation with correlation $1-t/(\beta^2 n)$. Write $Q(t)$ for the mixed overlap, and $F_n(t)=\E Q(t)^2$. With $\Theta$ the law of $q^2$ for $q\sim\mu$, define
+\[
+ F_\Theta(t)=\lim_{M\to\infty}
+ \E\frac{\sum_{j=1}^M\cR_{0j}^2 e^{\sqrt t\,Z_j}}
+          {\sum_{j=1}^M e^{\sqrt t\,Z_j}},\qquad
+ Z\mid\cR\sim N(0,(\cR_{ij}^2)_{i,j\ge1}).
+\]
+Here replica zero is an additional sample and $Z$ denotes a Gaussian sequence.
+
+\begin{corollary}\label{c:profile}
+For both perturbations $F_n(t)\to F_\Theta(t)$ locally uniformly in $t\ge0$. The same pointwise formula gives the limit of $\E g(Q(t))$ with $\cR_{0j}^2$ in the numerator replaced by $g(\cR_{0j})$ for bounded continuous $g$. Furthermore
+\begin{align}
+ F_\Theta(0)&=b_2,\qquad F_\Theta(\infty)=a^2,\qquad
+ F_\Theta'(0+)=-\tfrac16\Var_\mu(q^2),\\
+ \int_0^\infty (F_\Theta(t)-a^2)\dd t&=\frac{\pi^2}{3}(b^{-2}-1).
+\end{align}
+For every $a^2<y<b_2$, the first correlation deficit $s_n(y)$ at which the mixed second moment falls to $y$ satisfies
+\[
+ \beta^2 n s_n(y)\ \longrightarrow\ F_\Theta^{-1}(y).
+\]
+\end{corollary}
+
+
+\begin{proof}
+Write $L_{ij}=n^{-1}(X^{ij})^\top S X^{ij}$ for link overlap. By \eqref{e:global},
+\[
+ \E|L_{ij}-Q_{ij}^2|^2\le\E\pn{R^{ij}-Q_{ij}\one}^2\to0.
+\]
+Thus the ordinary joint limit of $(Q,L)$ is $(\cR,\cR^2)$ with entrywise squaring. Apply the empirical reweighting proof of \cite[Sections~2--3]{critical} with $c=t/\beta^2$. We detail the use of the site mark. Sample replica zero and $M$ candidates at the original disorder. If $\Delta_j$ is the exponent change for candidate $j$, the estimator is
+\[
+ \frac{\sum_{j=1}^M g(Q_{0j})e^{\Delta_j}}{\sum_{j=1}^M e^{\Delta_j}} .
+\]
+The mark need only be bounded in the empirical approximation. Conditional on both disorders and replica zero the numerator and denominator averages have squared errors $O_t(1/M)$ in expectation by the uniform second exponential moment from that proof. The exact denominator has bounded inverse second moment by Jensen and the corresponding negative exponential moment. Subtract the true ratio by multiplying through by the exact denominator and using boundedness of the empirical ratio for the term involving the difference of the denominators. This gives mean error $O_{t,g}(1/\sqrt M)$.
+
+At fixed $M$ the exponent changes, jointly with the arrays of ordinary spin tests, have limit $\sqrt t\, Z_j-t(1-b_2)/2$. Indeed their means are the common limiting energy drift and their covariance matrix tends to $t(\cR_{ij}^2)$. For rotation the conditional law is Gaussian. For replacement one uses the squared-bond concentration and the conditional Lindeberg calculation in \cite{critical}. These conditional computations allow the additional bounded mark unchanged. The common drift cancels. Sending $M$ to infinity gives the assertions about the pair law.
+
+
+For the second moment, conditional on the common site fields the finite response is an average of noise correlations of $\langle\sigma_i\sigma_j\rangle$. The Hermite expansion for rotations and the orthogonal subset expansion for replacements show monotonicity. The limit is continuous by uniform empirical approximation on compact intervals or by \cite{critical}, so convergence is locally uniform. The limit is the same one as for the link response. It is a Laplace transform of a positive measure with the stated slope by \cite[Theorem~1.1]{critical}, after the time conversion. The endpoint and integral are Theorem~1.1 of \cite{profiles} with bottom $a^2$ and mass $b$. In the nonconstant case the Laplace transform is strictly decreasing. Evaluate at fixed times on either side of its unique crossing to conclude the proof.
+\end{proof}
+
+The integrated formula concerns the limiting curve. It does not interchange an integral over unbounded times with a volume limit. Also, convergence of the ordinary link array verifies the hypothesis of \cite[Theorem~1.1]{dynamics} for the process of log partition sum increments. The zero-field scaling results there require a separate zero-field link limit, which is not supplied by the present theorem.
+
+\begin{thebibliography}{99}\raggedright
+\bibitem{local} EA project, \emph{The local overlap array at identical disorder}, \texttt{EA\_local\_RPC.tex}.
+\bibitem{bridge} \emph{Long paths as probes of joint overlaps}, \texttt{EA\_bridge.tex}.
+\bibitem{window} \emph{Intersections of paths lifted in fresh coordinates}, \texttt{EA\_window\_paths.tex}.
+\bibitem{long} \emph{Restoring a long deleted path in the ordinary Gaussian model}, \texttt{EA\_long\_deletion.tex}.
+\bibitem{rare} \emph{A comparison for rare two-replica events}, \texttt{EA\_rare\_deletion.tex}.
+\bibitem{sync} \emph{Quantitative synchronization of two overlap arrays}, \texttt{EA\_quantitative\_sync.tex}.
+\bibitem{two} \emph{Many old labels from a two-sample comparison}, \texttt{EA\_two\_sample\_sync.tex}.
+
+\bibitem{shift} \emph{Shifted Gaussian fields in the connected-set identities}, \texttt{EA\_shifted\_bridge.tex}.
+\bibitem{poly} \emph{Polynomial side lengths}, \texttt{EA\_polynomial\_torus.tex}.
+\bibitem{band} \emph{What a Fourier cutoff gives for the critical window}, \texttt{EA\_fourier\_gain.tex}.
+\bibitem{critical} EA project, ordinary link arrays and inverse-volume perturbations, \texttt{EA\_critical\_profile.tex}.
+\bibitem{profiles} EA project, cascade profiles, \texttt{EA\_cascade\_profiles.tex}.
+\bibitem{dynamics} EA project, cascade dynamics, \texttt{EA\_cascade\_dynamics.tex}.
+\bibitem{al} P.~M.~Aronow and P.~Lopatto, \emph{The Parisi Formula for the Edwards--Anderson Model in the High-Dimensional Limit}, \href{https://hexagonmath.org/pdf/2610.00155v1}{Hexagon 2610.00155v1}.
+\end{thebibliography}
+\end{document}

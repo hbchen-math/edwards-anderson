@@ -1,0 +1,602 @@
+\documentclass[11pt]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,booktabs,microtype}
+\usepackage[a4paper,margin=1.08in]{geometry}
+\usepackage[colorlinks=true,allcolors=blue]{hyperref}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{proposition}[theorem]{Proposition}
+\newcommand{\E}{\mathbb E}
+\newcommand{\PP}{\mathbb P}
+\newcommand{\R}{\mathbb R}
+\newcommand{\Var}{\operatorname{Var}}
+\newcommand{\tr}{\operatorname{tr}}
+\newcommand{\op}{\mathrm{op}}
+\newcommand{\HS}{\mathrm{HS}}
+\newcommand{\one}{\mathbf 1}
+\newcommand{\av}[1]{\langle #1\rangle}
+\newcommand{\dd}{\,\mathrm d}
+\numberwithin{equation}{section}
+\setlength{\emergencystretch}{1em}
+\title{A simultaneous lower bound for the site-overlap thresholds\\from the size of one critical cut}
+\author{EA project research note}
+\date{17 December 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+A single distribution in a finite free box controls its entire family of
+Gaussian site-overlap thresholds. The distribution is obtained by reversing
+one uniformly sampled coupling and recording the number of changed bonds.
+Grouping arbitrary windows by their mean gap density $D$, we bound the
+sum over dyadic groups of the largest normalized inverse threshold
+$(1-a)^2/(m D p_a)$, even when the level $a$ varies within each group.
+Here $m$ is the number of bonds. The bound is absolute. A size-weighted statistic from
+the same experiment localizes the estimate to low densities and tends
+to zero in the planar model by the earlier screening theorem.
+A positive loss at the scale $1/(mD)$ is equivalent to a positive chance
+that one sign reversal changes order $m/D$ bonds and a positive fraction
+of the window site pairs. A spanning-tree example separates this
+criterion from a half-level conclusion.
+\end{abstract}
+
+\section{The finite statement}
+
+Let $G=(V,E)$ be a finite connected simple graph with $m\ge1$ edges.
+Maximize $\sum_{e=uv}J_e\sigma_u\sigma_v$ over Ising spins, where
+$J$ has independent standard normal entries. The maximizing bond word
+$s_e=\sigma_u\sigma_v$ is unique almost surely. Its pair products
+$f_{xy}=\sigma_x\sigma_y$ are well defined. For $K=(1-p)J+\sqrt{2p-p^2}Z$
+with $Z$ an independent copy, let $W\subset V$ have $n\ge2$ vertices and put
+\[
+ C_W(p)=\frac1{n(n-1)}\sum_{x\ne y\in W}\E f_{xy}(J) f_{xy}(K),
+ \qquad \theta(p)=\arccos(1-p).
+\]
+Here and throughout, pairs are ordered. Thus $C_W$ is the squared site
+overlap in expectation, with the diagonal removed and the result normalized
+to one at $p=0$. Let $p_a(W)$ be its level $a\in(0,1)$.
+Indeed each $f_{xy}$ for $x\ne y$ is centered by the vertex gauge symmetry,
+and in the orthonormal Hermite expansion its covariance is a sum of
+nonnegative weights times $(1-p)^j$, with $j\ge1$ and total weight one.
+This also proves continuity and strict decrease.
+
+For each pair let $H_{xy}$ be half the absolute difference of the optimal scores
+under the constraints $\sigma_x\sigma_y=+1$ and $-1$. Define
+\[
+ D_W=\frac1{n(n-1)}\sum_{x\ne y\in W}
+ \lim_{t\downarrow0}\frac{\PP(H_{xy}\le t)}{t}.
+\]
+This uses the same distinct-pair normalization as $C_W$.
+
+The following experiment uses no window. Choose $e$ uniformly from $E$.
+Reverse $J_e$ while retaining all other scores. Let $I$ be the set of bonds
+on which the maximizing word changes and $k=|I|$. Give the outcome
+weight $|J_e|\one_{\{k>0\}}$. Write $\nu$ for this weighted law, with no
+normalization, and put
+\begin{equation}\label{eq:nu}
+ X=m/k,\qquad M=\nu(1)\le c_0:=\sqrt{2/\pi},
+ \qquad \chi=\int X^{-1}\,\dd\nu.
+\end{equation}
+When a window is specified, let $b_W$ be the fraction of its distinct pairs
+whose products change in the experiment. Equivalently, if a relative
+spin shore contains $l$ sites of $W$, then $b_W=2l(n-l)/(n(n-1))$.
+In particular $0\le b_W\le1$. Write $B_W=\int b_W\,\dd\nu$.
+Every integral is an expectation over $e,J$ including the stated weight.
+
+\begin{theorem}\label{th:main}
+For every $W$,
+\begin{align}
+ D_W&=\int X b_W\,\dd\nu,\label{eq:d}\\
+ T_W&:=\sup_{0<a<1}\frac{1-a}{c_0\sqrt m\,\theta(p_a(W))}
+       =\int\sqrt X\,b_W\,\dd\nu .\label{eq:t}
+\end{align}
+Define $g$ on the nonnegative half-line by
+\begin{equation}\label{eq:envelope}
+ g(s)=\inf_{\lambda\ge0}\left\{\lambda s+
+     \int (\sqrt X-\lambda X)_+\,\dd\nu\right\}.
+\end{equation}
+It uses only the weighted size distribution, common to all $W$.
+Then
+\begin{align}
+ T_W&\le g(D_W),\qquad
+ T_W^2\le D_W B_W, \qquad B_W\le\min(M,\sqrt{D_W\chi}),\label{eq:one}\\
+ \int_0^d \frac{g(s)^2}{s^2}\,\dd s
+   &\le4\min(M,\sqrt{d\chi})\qquad(0<d\le\infty).\label{eq:budget}
+\end{align}
+In particular, for every $a\in(0,1)$,
+\begin{equation}\label{eq:lower}
+ p_a(W)\ge\frac{2(1-a)^2}{\pi m}
+ \max\left\{\frac1{g(D_W)^2},\frac1{D_W B_W}\right\}.
+\end{equation}
+\end{theorem}
+
+The elementary bound $T_W^2\le M D_W$ recovers the order of the
+density-based stability estimate used in the earlier project
+\cite{finite}. Formula~\eqref{eq:budget} supplies one budget for all
+densities. For example define, with the supremum of an empty set equal to
+zero,
+\[
+ U_j=\sup_{\substack{W,\ 0<a<1\\ 2^j\le D_W<2^{j+1}}}
+             \frac{(1-a)^2}{m D_W p_a(W)},\qquad j\in\mathbb Z.
+\]
+
+\begin{corollary}\label{co:bins}
+One has
+\begin{equation}\label{eq:dyadic}
+ \sum_{j\le J}U_j\le
+   8\pi\min\{M,\sqrt{2^{J+2}\chi}\},
+ \qquad \sum_{j\in\mathbb Z} U_j\le8\pi M .
+\end{equation}
+In any collection of $N$ different density bins, at least
+$(1-\varepsilon)N$ bins satisfy simultaneously for every window and
+level therein
+\[
+ m D_W p_a(W)\ge \frac{\varepsilon N}{8\pi M}(1-a)^2.
+\]
+\end{corollary}
+\begin{proof}
+By \eqref{eq:lower} and monotonicity of $g$,
+\[
+ U_j\le\frac{\pi}{2}\frac{g(2^{j+1})^2}{2^j}
+ \le 2\pi\int_{2^{j+1}}^{2^{j+2}}\frac{g(s)^2}{s^2}\,\dd s .
+\]
+Sum and use \eqref{eq:budget}. The counting statement follows by
+bounding the number of terms larger than $8\pi M/(\varepsilon N)$.
+\end{proof}
+
+The earlier estimate S3 in \cite{record} organizes its windows by physical
+side and uses that side in the denominator in place of $D_W$.
+The present estimate is useful even at the much smaller scale $D_W$.
+Several physical sizes can be in the same density bin, so a count of
+bins and a count of sizes have different meanings. No nesting, model
+symmetry beyond the sign gauge, or relation between the windows is required.
+
+\section{Rotation and one-coordinate reversal}
+
+Consider a relatively open facet $F$ of the optimization fan where precisely
+two words are tied at the maximum. Let $I_F$ be their differing coordinates,
+$k_F=|I_F|$, and let $b_F$ be their fraction of changed distinct pairs in $W$.
+With $\phi_m$ the standard $m$-dimensional Gaussian density, set
+\[
+ w_F=\frac1{\sqrt{k_F}}\int_F\phi_m(z)\,\dd S(z).
+\]
+Each unordered pair of tied words is counted once. Three distinct sign
+words are affinely independent, so higher ties have codimension at least
+two. To obtain the right density of $H_{xy}$, fix the two sector
+optimizers. On their common cell the signed half-difference has gradient
+of norm $\sqrt{k_F}$ for the corresponding pair of words.
+Integrating in its normal coordinate on either side of zero gives $w_F$
+per side when the words give a facet, and zero for a lower-dimensional
+slice. Indeed the traces of the cell indicators converge at every point
+of the equality plane except on the other tie hyperplanes with either
+of these two words. These exceptional sets are null, and the Gaussian
+density along normal shifts is bounded by its value on the plane.
+Consequently
+\begin{equation}\label{eq:facet}
+ D_W=2\sum_F w_F b_F .
+\end{equation}
+
+Fix $e\in E$ and expose every coupling except $J_e$. The optimal words
+given the two values of $s_e$ do not use $J_e$ in their selection.
+There is a threshold $t_e$ between them. At the threshold the full
+optimizer gives a facet almost surely. Changing $J_e$ to $-J_e$ switches
+the words precisely if $|J_e|>|t_e|$, up to null sets. Writing
+$\phi$ for the one-dimensional standard Gaussian density, we have
+\[
+ \int_{|x|>|t_e|}|x|\phi(x)\,\dd x=2\phi(t_e).
+\]
+Projecting a facet with $e\in I_F$ off coordinate $e$ multiplies its
+area by $1/\sqrt{k_F}$ because its unit normal has that absolute component.
+Thus the weighted outcome corresponding to $F$ has mass
+\begin{equation}\label{eq:mass}
+ \frac{2 k_F}{m}w_F
+\end{equation}
+after averaging over the choice of $e$. Equation~\eqref{eq:d} follows.
+The same computation gives the useful identity
+$M=m^{-1}\E\max_\sigma\sum_{e=uv}J_e\sigma_u\sigma_v$,
+since $\E[J_e s_e\mid J_{E\setminus\{e\}}]=2\phi(t_e)$.
+
+Rotate $J\cos u+Z\sin u$ from $u=0$ to $\theta=\theta(p)$.
+For each facet the independent projection onto its unit normal has uniform
+phase, and hence a zero in the interval with probability $\theta/\pi$.
+At that zero the tangential coordinates have independent standard
+Gaussian law in the equality plane, independently of the normal process.
+The chance of crossing the facet is therefore
+$(\theta/\pi)\sqrt{2\pi k_F}\,w_F$.
+No higher tie occurs almost surely by the same normal conditioning.
+A pair product can change only if at least one of its separating
+facets is crossed. Taking a union bound gives
+\begin{equation}\label{eq:arc}
+ 1-C_W(p)\le c_0\theta\,2\sum_F\sqrt{k_F}\,w_F b_F
+      =c_0\theta\sqrt m\int\sqrt X\, b_W\,\dd\nu .
+\end{equation}
+The bound is exact to first order in $\theta$ in the fixed graph.
+Indeed two different equality planes with nonparallel normals are both
+crossed with probability $O_G(\theta^2)$ as $\theta\downarrow0$.
+Conditional on $Z$, both normal projections of $J$ must lie within
+$\|Z\|\tan\theta$ of zero and their joint density is bounded.
+Facets in the same plane cannot both be crossed at its unique hit.
+There are only finitely many facets. This proves \eqref{eq:t} by
+taking levels approaching one and proves positivity of $T_W$ and $D_W$
+by strict decrease.
+
+\section{The common bound}
+
+For every $\lambda\ge0$,
+$\sqrt X b_W\le\lambda X b_W+(\sqrt X-\lambda X)_+$.
+The first estimate in \eqref{eq:one} follows. The other two follow by
+Cauchy--Schwarz, first with $b_W\,\dd\nu$ and then with
+$\sqrt X$ and $1/\sqrt X$ under this same measure.
+Since $\theta(p)/\sqrt p\le\pi/2$ on $(0,1]$, \eqref{eq:arc} gives
+\eqref{eq:lower}. The angle estimate follows from the decrease of
+$\sin t/t$ for $0<t\le\pi/4$ with $t=\theta/2$.
+
+Let $f$ be the decreasing rearrangement of $X^{-1/2}$ under
+$X\,\dd\nu$, extended by zero to the rest of the positive half-line.
+Explicitly, for each possible $x$ in increasing order put the value
+$x^{-1/2}$ on an interval of length $x\nu\{X=x\}$,
+concatenating from the origin. Then
+\[
+ g(s)=\int_0^s f(u)\,\dd u,\qquad
+ \int_0^\infty f^2=M,\qquad \int_0^\infty f^4=\chi.
+\]
+For the first formula, choose $\lambda=f(s)$ in \eqref{eq:envelope}
+at a continuity point and use
+$\int(\sqrt X-\lambda X)_+\,\dd\nu=\int_0^\infty(f-\lambda)_+$.
+At jump points either one-sided value works.
+This argument also shows that $g(s)$ is the maximum of
+$\int\sqrt X b\,\dd\nu$ under $0\le b\le1$ and $\int Xb\,\dd\nu\le s$.
+Take all of the initial intervals and a fractional last interval if needed.
+There is no assertion that such a fraction comes from an actual spin window.
+
+For $0<d<\infty$ integration by parts, using $g(u)\le u$ at zero,
+gives
+\[
+ I_d:=\int_0^d \frac{g(s)^2}{s^2}\,\dd s
+ =-\frac{g(d)^2}d+2\int_0^d \frac{g(s)}s f(s)\,\dd s
+ \le 2\sqrt{I_d}\left(\int_0^d f(s)^2\,\dd s\right)^{1/2}.
+\]
+The last integral is bounded by both $M$ and $\sqrt{d\chi}$.
+This proves \eqref{eq:budget}, including the infinite endpoint by
+monotone convergence, and completes the proof of Theorem~\ref{th:main}.
+
+\section{Grouping by the physical threshold}
+
+The same budget can instead be indexed by the inverse threshold
+\[
+ y(W,a)=\frac{(1-a)^2}{m p_a(W)}.
+\]
+For a fixed choice $a=1/2$ this is precisely a constant times the reciprocal
+of the mean noise budget $m p_{1/2}$.
+
+\begin{proposition}\label{pr:inv}
+With levels and windows allowed to vary freely,
+\[
+ \sum_{j\in\mathbb Z}
+ \sup_{2^j\le y(W,a)<2^{j+1}}
+       \frac{y(W,a)}{D_W}
+ \le 8\pi M .
+\]
+If one restricts to windows with $D_W\le d$, the right side can be
+replaced by $8\pi\min(M,\sqrt{d\chi})$.
+\end{proposition}
+\begin{proof}
+Put $h(s)=(\pi/2)g(s)^2$. Then $y(W,a)\le h(D_W)$.
+For $v>0$ let $l(v)=\inf\{s\ge0:h(s)\ge v\}$, allowing infinity.
+For the unrestricted sum, the $j$th supremum is at most
+$2^{j+1}/l(2^j)\le4\int_{2^{j-1}}^{2^j}\dd v/l(v)$.
+By Tonelli,
+\[
+ \int_0^{h(d)}\frac{\dd v}{l(v)}
+ =\int_0^\infty \frac{\min(h(d),h(s))}{s^2}\,\dd s
+ =\int_0^d\frac{h(s)}{s^2}\,\dd s+\frac{h(d)}d .
+\]
+Only terms with $2^j\le h(d)$ need be kept for the restricted sum.
+The integration by parts in Section~3 actually gives
+$I_d+g(d)^2/d\le2\sqrt{I_d}\|f\|_{L^2(0,d)}\le4\|f\|_{L^2(0,d)}^2$.
+This proves both assertions.
+\end{proof}
+
+\section{Consequences in a free planar square}
+
+Take $G$ to be the nearest-neighbor side-$L$ square, with $m=2L(L-1)$.
+For an arbitrary square $W$ of side $r\ge2$ let $E_W$ consist of its
+internal bonds. Put
+\[
+ \chi_W=\int \frac{|I\cap E_W|}{|E_W|}\,\dd\nu .
+\]
+Thus $\chi$ in \eqref{eq:nu} equals $\chi_V$. These expressions are
+weighted mean fractions of changed bonds.
+
+\begin{proposition}\label{pr:local}
+For every placement,
+\begin{align}
+ D_W&\le \tfrac23 c_0 r,\qquad
+ B_W\le \frac{r^2}{r+1}\chi_W,\label{eq:pw}\\
+ m p_a(W)&\ge \frac{2(1-a)^2}{\pi}
+ \max\left\{\frac1{D_W^{3/2}\sqrt\chi},\frac{r+1}{r^2 D_W\chi_W}\right\}.
+ \label{eq:mp}
+\end{align}
+Under the planar screening result of \cite[Theorem~1]{screen},
+$\chi_W\to0$ uniformly as $r\to\infty$, including $W=V$.
+In particular $m D_W p_a(W)\to\infty$ whenever $D_W\chi\to0$
+and $a$ stays bounded away from one.
+\end{proposition}
+\begin{proof}
+For a pair $x,y$, every separating cut meets any specified path between
+them. Each edge accounts for mass at most $c_0$ in
+\eqref{eq:facet}, by the threshold projection.
+The mean Manhattan distance of an ordered distinct pair is $2r/3$.
+For each pair, route horizontally then vertically. Any edge on these
+routes is used by at most $r^3/2$ ordered pairs, since an edge at offset
+$i$ can be used by at most $2ri(r-i)$ such pairs. Hence
+\[
+ b_W\le\frac{r}{2(r^2-1)}|I\cap E_W|.
+\]
+Integrate and use $|E_W|=2r(r-1)$, and then
+\eqref{eq:one}--\eqref{eq:lower}.
+
+Let $I_f$ denote the cut between the two optimal sectors of the sign
+of bond $f$, irrespective of whether its sign reverses in the experiment.
+Equation~\eqref{eq:mass} implies the following symmetry by summing over
+facets marked at both $e$ and $f$:
+\[
+ \chi_W
+ =\frac1{m |E_W|}\sum_{f\in E_W}\sum_{e\in E}
+    \E\big[2\phi(t_f)\one_{\{e\in I_f\}}\big].
+\]
+Take the terms at bond distance less than $\sqrt L$ from $f$ first.
+Their contribution is $O(L/m)$. The remaining sum is bounded by
+$c_0$ times the mean over $f\in E_W$ of
+$\max_{e:\,d(e,f)\ge\sqrt L}\PP(e\in I_f)$.
+This tends to zero by the quoted screening result.
+The last assertion follows from the first term of \eqref{eq:mp}.
+\end{proof}
+
+\begin{corollary}\label{co:deep}
+Fix $a\in(0,1)$, including $a=1/2$. Let $W$ be uniformly placed in
+the side-$L$ square at fixed side $2\le r\le L$. There is an absolute
+constant $C$ such that
+\[
+ \E_{\rm placement}\frac{(1-a)^2}{m p_a(W)}\le C r^2\chi .
+\]
+In particular for $r^2\chi\to0$ one has $m p_a(W)\to\infty$
+in placement probability. For $r\to\infty$ with $r^2\chi=O(1)$,
+the same conclusion holds using the earlier $D_W=o(r)$ estimate
+of \cite[S13]{record}. These claims allow the side $r$ to
+depend on the deterministic one-edge statistic $\chi=\chi(L)$.
+\end{corollary}
+\begin{proof}
+Each bond belongs to at most $\min(r^2,(L-r+1)^2)$ placements.
+Consequently $\E_{\rm placement}\chi_W\le8\chi$.
+Apply the second term in \eqref{eq:mp} and
+$D_W\le 2c_0r/3$, or the stated uniform sublinearity.
+Markov's inequality proves the convergence in probability.
+\end{proof}
+
+There is also a converse necessary condition at the density scale. It uses
+an unconditioned one-edge experiment and does not require a shrinking
+gap cutoff.
+
+\begin{proposition}\label{pr:witness}
+Suppose $0<b\le1$ and $(1-a)^2/(m D_W p_a(W))\ge\pi b/2$.
+In the ordinary uniform sign-reversal experiment there is probability
+at least $b^2/256$ that a nonempty change has all three properties
+\[
+ \frac{b m}{16D_W}\le k\le\frac{16 m}{bD_W},
+ \qquad b_W\ge b/16.
+\]
+\end{proposition}
+\begin{proof}
+The assumption and \eqref{eq:lower} imply $T_W\ge\sqrt{b D_W}$.
+In the integral for $T_W$ the part with $X<bD_W/16$ is at most
+$\sqrt{bD_W}/4$ since $M\le1$. The part with $X>16D_W/b$ costs at
+most $\sqrt{bD_W}/4$ by \eqref{eq:d}. The part with $b_W<b/16$
+costs at most $\sqrt{bD_W}/4$ by Cauchy--Schwarz. On the remaining
+event $A$ we thus have
+$\sqrt{bD_W}/4\le\int_A\sqrt X b_W\,\dd\nu\le\sqrt{D_W\nu(A)}$.
+Thus $\nu(A)\ge b/16$. Finally,
+$\nu(A)=\E[|J_e|\one_A]\le\sqrt{\PP(A)}$, as required.
+\end{proof}
+
+\section{Equivalence at the measured density scale}
+
+The test of Proposition~\ref{pr:witness} has a converse for the
+\emph{onset of positive loss}. We prove it here on a general finite graph.
+This uses the first-weakening reflection of entries E33 and E92 of
+\cite{record}. Expressing its averaged lower bound in the one-coordinate
+experiment gives a test without a small-gap condition or a count of common
+roots. It also gives a lower response curve in terms of the two recorded
+observables $k,b_W$.
+
+\begin{theorem}\label{th:onset}
+For $\theta=\theta(p)$ put
+$q=\theta\sqrt{m D_W}$ and $z_W=T_W/\sqrt{D_W}$. Uniformly in the
+finite graph and $W$, for $0<p\le1$,
+\begin{align}
+ 1-C_W(p)&\ge c\int b_W\min\{1,\theta\sqrt{mX}\}\,\dd\nu,
+                 \label{eq:integral}\\
+ c\frac{q z_W^2}{z_W+q}
+ &\le 1-C_W(p)\le c_0 q z_W .\label{eq:sandwich}
+\end{align}
+Here $c>0$ is absolute. More precisely if $M\ge M_0>0$ and
+$\Psi(h)=\int_0^\infty e^{-u}2\Phi(-u/h)\,\dd u$
+with $\Phi$ the standard normal distribution function and $\Psi(\infty)=1$,
+then
+\begin{equation}\label{eq:psi}
+ 1-C_W(p)\ge
+ \frac1M\int b_W\Psi\big(M\tan\theta\sqrt{mX}\big)\,\dd\nu
+   -\frac{C_{M_0}}{\sqrt m}.
+\end{equation}
+The condition $M\ge M_0$ holds with an absolute positive constant on the
+free squares. In particular for $mp\to\infty$ there,
+$1-C_W(p)\ge B_W/M-o(1)$ uniformly in the window.
+\end{theorem}
+
+\begin{proof}
+Write $F_*(y)=\max_s y\cdot s$ for the optimal score.
+At $y$ in a facet $F$ with winners $s,s'$, and $v>0$, consider the two
+inputs
+\[
+ J=y+v s,\qquad J'=y+v s'.
+\]
+The change favors the indicated winner strictly at each input. The two
+maps together, from facets with an orientation and a distance $v$, are
+one-to-one off null sets. Indeed at the input $J$ subtract $u s$ from the
+couplings for $u\ge0$. For $u<v$ the winner remains strict, and at
+$u=v$ the first tie is reached. This recovers $v$, $y$ and the facet,
+with the same reasoning at $J'$. The volume factors on both sides are
+$\sqrt{k_F}$ since the normal component of each winning sign vector has
+that absolute value. Both densities are
+\[
+ \phi_m(y)\exp\{-vF_*(y)-mv^2/2\}.
+\]
+For a pair product that differs between the two inputs, any prediction
+based on $K$ has summed conditional error at least the common mass of
+the two Gaussian laws with means $J\cos\theta,J'\cos\theta$ and covariance
+$\sin^2\theta$ times the identity. Projecting on $s-s'$ gives this mass
+as $2\Phi(-v\sqrt{k_F}\cot\theta)$. Apply this to the prediction
+$f_{xy}(K)$ itself. Since $1-C_W$ is twice the mean error probability,
+integration, \eqref{eq:mass} and the substitution $t=mv$ give
+\begin{equation}\label{eq:kernel}
+ 1-C_W(p)\ge
+ \int b_W\int_0^\infty
+ e^{-t F_*(y)/m-t^2/(2m)}
+ 2\Phi\left(-\frac{t\cot\theta}{\sqrt{mX}}\right)\,\dd t\,\dd\nu .
+\end{equation}
+Here $y$ is determined in the sign-reversal experiment by replacing
+$J_e$ with its threshold $t_e$. Conditionally on the corresponding
+facet its law is the normalized Gaussian surface law by the same
+projection as in \eqref{eq:mass}.
+
+On a fixed facet the conditional mean of $F_*(y)/m$ is at most one.
+Indeed $F_*(y)\le\sqrt m\|y\|_2$ and the conditional mean squared norm
+is $m-1$, since the facet is a cone in its hyperplane. For $m=1$ the
+facet is just the origin. Jensen's inequality now bounds the conditional
+mean exponential from below by $e^{-t-t^2/2}$. Integrate up to
+$\min(1,\theta\sqrt{m X})$, using $\theta\cot\theta\le1$, to get
+\eqref{eq:integral}. With $Y=\theta\sqrt{mX}$, Cauchy--Schwarz gives
+\[
+ \left(\int Y b_W\,\dd\nu\right)^2
+ \le\int \min(1,Y)b_W\,\dd\nu\,
+      \int (Y+Y^2)b_W\,\dd\nu .
+\]
+The first moment of $Y$ under $b_W\,\dd\nu$ is $q z_W$ and the
+second is $q^2$. Together with \eqref{eq:arc} this proves
+\eqref{eq:sandwich}.
+
+For \eqref{eq:psi} note that on a successful sign reversal
+$|F_*(y)-F_*(J)|\le2|J_e|$.
+The Gaussian variance inequality gives
+$\operatorname{Var} F_*(J)\le m$, since the gradient is a sign
+word almost everywhere. Equivalently, expand in orthonormal Hermites
+and bound the squared coefficients at positive degrees by their
+degree-weighted sum, which is the squared gradient integral by
+Gaussian integration by parts. Since $\E F_*(J)=mM$, Cauchy--Schwarz
+yields
+\[
+ \int|F_*(y)/m-M|\,\dd\nu\le m^{-1/2}+2/m .
+\]
+In \eqref{eq:kernel} use the lower bound
+$e^{-tM}(1-t|F_*(y)/m-M|-t^2/(2m))$ for the exponential.
+The two error terms integrate to $O_{M_0}(m^{-1/2})$, and
+$u=tM$ gives the claimed formula. In the square choose a fixed spanning
+tree and satisfy its signs. The other terms have mean zero, so
+$M\ge c_0(|V|-1)/m\ge c_0/2$. Finally $X\ge1$ and
+$\tan\theta\ge\sqrt{2p}$, giving the last assertion by monotone
+convergence of $\Psi$.
+\end{proof}
+
+\begin{corollary}\label{co:onset}
+Along any sequence of finite connected graphs with $m\to\infty$ and
+arbitrary windows, the following statements are equivalent.
+\begin{enumerate}
+\item For at least one fixed $a\in(0,1)$ the quantities $mD_W p_a(W)$
+stay bounded.
+\item For every fixed $\lambda>0$ the losses at $p=\lambda/(mD_W)$
+have strictly positive lower limit.
+\item For some $\varepsilon>0$ and all sufficiently large indices,
+one uniformly sampled reversal under the ordinary unweighted law satisfies
+\[
+ \PP\left\{b_W\ge\varepsilon,\quad
+       \varepsilon m/D_W\le k\le m/(\varepsilon D_W)\right\}
+       \ge\varepsilon ,
+\]
+where $b_W$ is set to zero on failure.
+\end{enumerate}
+\end{corollary}
+\begin{proof}
+By \eqref{eq:t} at levels decreasing to zero,
+$T_W\ge 2/(c_0\pi\sqrt m)$. Since $X\ge1$, $D_W\ge T_W$,
+so $m D_W\to\infty$.
+The first condition implies the third by Proposition~\ref{pr:witness}
+with sufficiently small fixed $b$.
+Under the third condition intersect the event with
+$|J_e|\ge\varepsilon/(2c_0)$. This leaves probability at least
+$\varepsilon/2$ by the Gaussian density bound.
+In \eqref{eq:t} the retained event now gives $z_W\ge c(\varepsilon)>0$.
+For each fixed $\lambda$, $q\to\sqrt{2\lambda}$ and
+\eqref{eq:sandwich} gives the second condition. Finally take $\lambda=1$
+and choose a fixed $a<1$ sufficiently close to one.
+\end{proof}
+
+In particular, if the probability in the third condition tends to zero
+for each fixed $\varepsilon>0$, then $m D_W p_a(W)\to\infty$ for every
+fixed level $a$, by applying the equivalence on subsequences.
+Even when the third condition holds it yields no specific level such as
+$a=1/2$. The missing issue is how often large sign-reversal cuts actually
+occur with substantial site area, and how much additional loss can follow
+from multiple crossings at larger angles.
+
+\section{Why the level qualification matters}
+
+Consider a spanning tree of the side-$r$ square for $4\mid r$. This
+example deletes edges and serves only to test the graph criterion.
+Take as $W$ the entire vertex set. In the left $3r/4$ columns use all
+vertical edges and only the bottom row of horizontal edges. The remaining
+$r/4$ columns are traversed by one path, going up the first column,
+down the second, and so on with a horizontal step between columns.
+Join its first site to the bottom right corner of the left part by one
+edge. This is a nearest-neighbor planar graph of degree at most three.
+
+Every edge sign can be satisfied on a tree. Thus reversing one score
+always gives $k=1$, and on a fixed positive fraction of the path
+edges it separates two sets of sizes proportional to $r^2$. For each
+pair at tree distance $l$ the absolute half-gap is the minimum of $l$
+independent absolute normal variables, with density $c_0l$ at zero.
+A pair between the left part and the last half of the path has distance
+of order $r^2$. It follows that $D_W\asymp m$ with $m=r^2-1$. Corollary~\ref{co:onset} therefore gives
+$p_a(W)\asymp r^{-4}$ for some fixed $a<1$, using also
+\eqref{eq:lower} and $B_W\le M$.
+
+On the other hand, the sign of each edge changes with probability
+$\theta/\pi$, independently across edges. By the path product,
+$C_W$ is the average of $(1-2\theta/\pi)^l$.
+Pairs in the left part have limiting proportion $9/16$ and distance
+at most $3r$. Thus for $\theta=c/r$ with $c>0$ small enough the
+response is strictly above $1/2$ for all large $r$.
+For $\theta=C/r$, the tree distance is at least the horizontal
+separation. Averaging the geometric upper bound over the two
+horizontal coordinates gives
+\[
+ C_W\le \frac{r^2}{r^2-1}
+ \left(\frac1r+\frac2r\sum_{j\ge1} e^{-2Cj/(\pi r)}\right)
+ \le\frac{r^2}{r^2-1}\left(\frac1r+\frac\pi C\right).
+\]
+For large fixed $C$ this is below $1/2$ eventually. Hence
+$p_{1/2}(W)\asymp r^{-2}$. The factor $r^2$ between these two
+thresholds occurs despite the sign-reversal event of
+Corollary~\ref{co:onset}. This construction makes no assertion
+about the undeleted square.
+
+\begin{thebibliography}{9}
+\bibitem{finite} EA project, \emph{A finite test for uniform stability of
+Gaussian Edwards--Anderson ground states}, Section~2,
+\texttt{EA\_finite\_stability.tex}.
+\bibitem{screen} EA project, \emph{Screening of prescribed remote bonds
+in free planar Gaussian squares}, Theorem~1,
+\texttt{EA\_remote\_bonds.tex}.
+\bibitem{record} EA project, \emph{Notes on planar ground states},
+recorded on 2 December 2026, entries S3, S13, E33 and E92, \texttt{PLANAR\_NOTES.md}.
+\end{thebibliography}
+\end{document}

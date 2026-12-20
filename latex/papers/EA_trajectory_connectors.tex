@@ -1,0 +1,180 @@
+\documentclass[11pt]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,booktabs,microtype}
+\usepackage[a4paper,margin=1.08in]{geometry}
+\usepackage[colorlinks=true,allcolors=blue]{hyperref}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{proposition}[theorem]{Proposition}
+\newcommand{\E}{\mathbb E}
+\newcommand{\PP}{\mathbb P}
+\newcommand{\R}{\mathbb R}
+\newcommand{\Var}{\operatorname{Var}}
+\newcommand{\tr}{\operatorname{tr}}
+\newcommand{\op}{\mathrm{op}}
+\newcommand{\HS}{\mathrm{HS}}
+\newcommand{\one}{\mathbf 1}
+\newcommand{\av}[1]{\langle #1\rangle}
+\newcommand{\dd}{\,\mathrm d}
+\numberwithin{equation}{section}
+\setlength{\emergencystretch}{1em}
+\newcommand{\Cov}{\operatorname{Cov}}
+\title{Connecting and averaging a common walk on a Gaussian torus}
+\author{EA project research notes}
+\date{December 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+A single walk yields an empirical overlap at every site. We use both signs of its displacements, so each realized walk preserves the symmetry exchanging any two poles. A bounded local occupancy estimate allows simultaneous restoration of the attachments to all walk sites. The resulting comparison and the trajectory approximation give exponentially small errors for almost every walk in a fixed reflection-invariant ensemble. This distinction between fixed and random walk symmetries permits the product-grid argument for large spatial windows.
+\end{abstract}
+
+\section{One walk for all locations}
+
+Use the Gaussian nearest-neighbor model on
+$V=\prod_{i=1}^d\mathbb Z/L_i\mathbb Z$, $L_i\ge3$, with independent $N(0,\beta^2/(2d))$ edge couplings and independent $N(h,v)$ fields in the exponent. Fix $\beta,v>0$ and take the field range where the local and projected inputs of \cite{rect,path} hold. This includes $|h|\le4\sqrt v/3$. Write $\PP_D,\E_D$ for probability and expectation on the induced graph off $D$ in its ordinary disorder, including thermal samples with plus extension, and $\PP_0,\E_0$ for the full model. Let $X_i=\sigma_i^1\sigma_i^2$, $R=SX$, with $S$ simple walk, and $T=(I+S)/2$.
+
+Use integer scales
+\begin{equation}\label{eq:k}
+ \lfloor d/\log^4d\rfloor\le k=o(d/\log^2d),\qquad m=k .
+\end{equation}
+Take one $T$-walk $U=(U_i)_{i=0}^{m-1}$ from zero, independent of the disorder and samples. For any field $f$ put
+\begin{equation*}
+ (\mathcal A_U f)_x=\frac1{2m}\sum_{i=0}^{m-1}
+                \big(f(x+U_i)+f(x-U_i)\big).
+\end{equation*}
+Define $W_x=(\mathcal A_U X)_x$ and $Y_x=(\mathcal A_U h_X)_x$, where $h_X$ is the low-complexity approximation in \cite{path}. Use these definitions separately for every pair of replicas. We need the following properties of that result.
+\begin{enumerate}
+\item For unconditioned walk expectation $\mathbb E_U$,
+\begin{equation}\label{eq:path}
+ \mathbb E_U\PP_0(|W_x-Y_x|>u)\le C e^{-c m u^2},\qquad 0<u\le1 .
+\end{equation}
+\item For a fixed walk, changing spins on polynomially many sites changes $Y_x$ uniformly by at most $e^{-cd}$. The repeated-test bridge of \cite{mixed} applies to the allowed marks in these $Y$ coordinates.
+\end{enumerate}
+
+\begin{theorem}\label{thm:transfer}
+There is an event $\mathcal T$ depending only on $U$, invariant under independent reflections of the coordinate cycles about zero, with $\PP_U(\mathcal T)\to1$. Let $\mathbb P_*,\mathbb E_*$ denote the law and expectation of $U$ conditioned on $\mathcal T$. The following assertions hold.
+\begin{enumerate}
+\item Uniformly over all fixed $U\in\mathcal T$ and all $x$,
+\begin{equation}\label{eq:local}
+ \E_0|W_x-R_x|^2\longrightarrow0 .
+\end{equation}
+The law of the entire $W$ array under $\PP_0$ for any such fixed $U$ is invariant under $x\mapsto b-x$, for every $b\in V$.
+\item Suppose $0<u\le1$, $m u^2\to\infty$, and
+\begin{equation}\label{eq:precision}
+ d^{-p}=o(u^2)\quad\text{for some}\quad
+ 0<p<\frac{1}{1+\beta^2/v}.
+\end{equation}
+Fix distinct $x,z$ at distance at most $k$. Except on a set of $\mathbb P_*$-probability at most $e^{-c m u^2}$, there exists a connected deletion $D=D(U,x,z)$ of size $O(k)$ with all sites $x\pm U_i,z\pm U_i$ exterior and adjacent, for which
+\begin{equation}\label{eq:error}
+ \max_{\mathsf P\in\{\PP_0,\PP_D\}}
+ \mathsf P\left(\max_{y=x,z}|W_y-Y_y|>u\right)
+ \le e^{-c m u^2}.
+\end{equation}
+Here $c>0$ is uniform over the poles. This is a separate exceptional set for each pair.
+\end{enumerate}
+\end{theorem}
+
+For $u=d^{-\sigma}$ the requirement is $2\sigma<1/(1+\beta^2/v)$. The number of terminal occurrences is $4m$ and repeats are allowed. A bounded mark of the terminal overlaps of one pair has Walsh coefficient sum at most $2^{4m}$. Thus under the projected bridge input each such use costs $e^{o(d)}$ in the error. Indeed for polynomially many distinguished labels $r$ the budget $|D|\log^2(dr)+4m\log d=o(d)$ holds. This does not require a union bound over all possible walks.
+
+\section{The walk event}
+
+Delete holding steps from the walk to obtain its skeleton of at most $m$ sites in order, retaining the first site. Require any two skeleton positions separated by at least $40$ steps to have graph distance greater than four. Require also that each run at one site before a new move has length at most $\lceil10\log d\rceil$, including the final run. These requirements define $\mathcal T$.
+
+Condition on the holding indicators. The skeleton increments have independent uniform axes and independent signs. For an interval of $l\ge40$ increments, if fewer than $l/4$ increments repeat axes used earlier in the interval, more than $l/2$ axes occur exactly once. Each contributes one to the displacement distance, including on cycles of length three. The probability of at least $l/4$ repeats is at most $2^l(l/d)^{l/4}$ by successive conditioning. For $l\le\sqrt d$ sum the bounds $m(2d^{-1/8})^l$. For $\sqrt d<l\le m$ sum $m(2(m/d)^{1/4})^l$. Both sums tend to zero. The run condition fails with probability at most $2m\,2^{-\lceil10\log d\rceil}$. This proves the probability and invariance claims.
+
+In particular a ball of radius two contains at most $40$ distinct vertices from one translated or reflected walk. The maximum weight of any vertex in $\mathcal A_U$ is at most $40\lceil10\log d\rceil/m$. Also every site receiving weight at $x$ is within distance $m$ of $x$. Thus \eqref{eq:local} follows from the earlier window result \cite[Theorem 1.1]{rect}. To check the scales there, take any admitted fixed positive exponents $\xi_0,\zeta_0$ from that theorem and its scale $k_0=\lfloor d/\log^4d\rfloor$. For pairs in this support together with $x$, the spatial cost there is bounded by
+\begin{equation*}
+ d^{-2\zeta_0}\left(1+\frac{2m}{k_0d^{\xi_0}}+
+                             \frac{4m^2}{k_0^2}\right)=o(1).
+\end{equation*}
+Uniformity follows by taking a sequence of worst fixed walks if needed. Finally the two signs in $\mathcal A_U$ are interchanged by point reflection, so the ordinary spin symmetry proves the fixed-walk assertion. Separate coordinate reflections may change the walk, but preserve its law under $\mathbb P_*$.
+
+\section{Connecting the sites}
+
+\begin{proof}[Proof of Theorem~\ref{thm:transfer}, part 2]
+Fix $U\in\mathcal T$. Choose a geodesic from $x$ to $z$ and apply the restarted lift of \cite{restart} with fixed width $W_0$. Exclude the axes used by the geodesic and the walk, together numbering at most $k+m=o(d)$. This leaves at least $d/2$ available axes. Write $B$ for the lifted path. Its two ends are each offset from their poles by $W_0$ unit steps in distinct available axes. It misses every terminal, since at all its vertices the displacement includes at least $W_0$ such offsets.
+
+Condition on the lift. As a preliminary graph take all four walk trajectories $x\pm U_i,z\pm U_i$ with their nonholding edges, together with the descents from the two lifted ends to their respective poles, removing one offset at a time. Identify repeated vertices and edges. This graph has $O(m+1)$ vertices and edges, and its union with $B$ is connected. Every radius-two ball meets at most $160+2(W_0+1)$ preliminary vertices by the walk event. Thus degrees and the number of nearby objects are uniformly bounded, where an object is a vertex or an edge with its one or two supporting vertices.
+
+Color the vertices and edges separately, using different colors for the two types. Objects of the same color have supporting sets at distance at least three. Greedy coloring works with a bounded number of colors by the preceding ball bound. For each color reserve a private pool of at least $c_0d$ fresh axes, excluding the axes used by the geodesic, walk and realized lift, still only $O_{W_0}(k+m)=o(d)$ in total. Use independent uniform choices for the objects in their respective pools. As in \cite[Section 3]{sep}, for each vertex $y$ put a junction at $y+e_{\alpha_y}$. For an edge $yy'$ with choice $\gamma$ put a block at
+\begin{equation*}
+ y+e_{\alpha_y}+e_\gamma,\quad y+e_\gamma,\quad
+ y'+e_\gamma,\quad y'+e_{\alpha_{y'}}+e_\gamma .
+\end{equation*}
+The union of all these objects with $B$ is the desired connected set $D$ of size $O(k+m)$. Every terminal is adjacent to its junction and outside $D$ by the fresh coordinates.
+
+Choose $a,b>0$ with
+\begin{equation*}
+ p<b<a^2v/(2\beta^2),\qquad p<1-a^2/2 ,
+\end{equation*}
+which is possible by \eqref{eq:precision}. Restore edge blocks first and then junctions, one color at a time. For the edges the junctions remain fixed. The hypotheses of \cite[Lemma 2.1]{sep} hold at each step. Indeed different object supports in a color stay at distance at least three by projection off all the new pools. Alternatives for the same object differ in two fresh coordinate values and are nonadjacent. The axis pools of different colors are disjoint. In the junction stage all edge blocks have already been restored. Thus all alternatives at a step are present in the graph with the later choices still deleted.
+
+There are only $O(m+1)$ objects. The simultaneous insertion bound for a color of $q$ objects costs a factor at most
+\begin{equation*}
+ \exp\left(Cq(d^{-b}+d^{-1+a^2/2+o(1)})\right)
+\end{equation*}
+and takes a square root of the restored event probability. By Jensen, the composition of the bounded number of color estimates gives
+\begin{equation}\label{eq:color}
+ \E_{\rm choices}\PP_D(G)\le
+        \exp(C m d^{-p})\,\PP_B(G)^{c_1}
+\end{equation}
+for a fixed $c_1>0$ and any event of two samples ignoring the possible new sites. This is the argument of \cite[Corollary 3.2]{sep} with the actual number of objects.
+
+Let $E_u$ denote the event in \eqref{eq:error}. At fixed lift the possible new sites form a set of size $O((m+1)d^2)$ disjoint from the terminals. Setting spins to plus there in $Y$ changes the statistic by $e^{-cd}=o(u)$ and leaves $W$ unchanged. Apply \eqref{eq:color} with this convention and threshold $3u/4$, then remove the convention to bound the right side by the expression with $G=E_{u/2}$. This last event is a fixed function of full spins before drawing the lift. Jensen and \cite[Theorem 1.1]{restart} give
+\begin{equation*}
+ \E_{\rm lift,choices}\PP_D(E_u)
+      \le C\exp(C m d^{-p})\,\PP_0(E_{u/2})^{c_1/2}.
+\end{equation*}
+The lift theorem uses plus extension and permits a fixed test involving possible lift sites.
+
+Now average in $\mathbb P_*$. This conditioning costs a factor at most two in \eqref{eq:path}. Concavity and the union bound at the two poles yield
+\begin{equation*}
+ \mathbb E_*\big[\PP_0(E_u)+
+             \E_{\rm lift,choices}\PP_D(E_u)\big]
+ \le C'\exp(C m d^{-p}-c_2m u^2)\le e^{-c_3 m u^2}
+\end{equation*}
+for large $d$, by \eqref{eq:precision}. Markov's inequality over walks, followed by selection of a deletion with conditional error at most the conditional average, proves \eqref{eq:error}.
+\end{proof}
+
+\section{A spatial consequence}\label{sec:spatial}
+
+We state the form needed when a duplication argument supplies a short-distance estimate. Let $\mu$ be the local limiting SK Parisi measure and $a_*=\min\operatorname{supp}\mu$.
+
+\begin{proposition}\label{prop:spatial}
+Take $s\downarrow0$ with $s^{-1}\le d^C$ for some fixed $C$, and $H/\log d\to\infty$, $H=o(k)$. Assume for each fixed $\epsilon>0$ and every pair at distance at most $k$ that, except on an event of $\mathbb P_*$-probability at most $e^{-c H}$ which may depend on the pair,
+\begin{equation}\label{eq:short}
+ \PP_0\left(|W_x-W_z|>C_0s,\quad
+          \max(W_x,W_z)\ge a_*+\epsilon\right)\le e^{-c H}.
+\end{equation}
+The constants may depend on $\epsilon$ but are uniform over the pair. For the vector $u(x,z)$ of circular coordinate distances put
+\begin{equation*}
+ D_s(u)=s^2\left(1+\frac{\sum_i u_i}{kH}+
+                            \frac{\sum_i u_i^2}{k^2}\right).
+\end{equation*}
+Then $\E_0|R_x-R_z|^2\to0$ uniformly whenever $D_s(u(x,z))\to0$. The weighted overlap and prescribed-site conclusions of \cite[Theorem 1.1]{rect} hold on windows with this cost diameter tending to zero. In particular for $s=d^{-\zeta}$, $H=d^\xi$ with $\zeta,\xi>0$, the global conclusions on equal sides $L=O(d^\kappa)$ hold whenever
+\begin{equation*}
+ \kappa<\min\{\xi+2\zeta,\ 1/2+\zeta\}.
+\end{equation*}
+\end{proposition}
+
+\begin{proof}
+Use the common random walk under $\mathbb P_*$ for every root of the field $F_x=(W_x-a_*-\epsilon)_+$. Integrating \eqref{eq:short} gives the short comparison with error at most $2e^{-cH}$ at each fixed pair. The joint law under $\mathbb P_*\PP_0$ is invariant under translations and separate coordinate reflections by Section~2. These are the only symmetries required in the product-grid proof of \cite[Section 2]{rect}. That proof uses the short comparison at deterministic pairs and does not require a single exceptional set for all of them. With grid jump radius a sufficiently small fixed multiple of $H$ and physical block size $\lfloor k/(4\,\text{jump radius})\rfloor$, it gives
+\begin{equation*}
+ (\mathbb P_*\PP_0)(|F_x-F_z|>C_1s+t)
+       \le4\exp(-c_1t^2/D_s(u(x,z)))+e^{-c_1 H},\qquad 0<t\le2 ,
+\end{equation*}
+for pairs with $D_s\to0$. In fact their grid sides are polynomially bounded since $s^{-1}$ is at most polynomial. The grid hypotheses follow from $H/\log d\to\infty$ and $H=o(k)$.
+
+For $D_s\to0$ boundedness gives mean square agreement of the two positive parts. By \eqref{eq:local} and the local law, the limiting mean square difference between $W_x$ and $F_x+a_*+\epsilon$ is at most $\epsilon^2$, and likewise at $z$. Letting $\epsilon\downarrow0$ proves the claim for $R$. The deterministic window and prescribed-site statements now follow from \cite[Sections 2 and 4]{rect}. In the finite-site insertion one can use the original projected approximations there, since the only enlarged input required is agreement of the neighborhood overlaps at the prescribed sites. For equal sides the two nonconstant cost terms are bounded by $s^2 dL/(kH)$ and $s^2dL^2/k^2$, respectively, giving the displayed range.
+\end{proof}
+
+\begin{thebibliography}{9}
+\raggedright
+\bibitem{path} EA project. \texttt{EA\_path\_projection.tex}.
+\bibitem{rect} EA project. Anisotropic windows and prescribed spins on high-dimensional tori. \texttt{EA\_rectangular\_tori.tex}.
+\bibitem{mixed} EA project. A simultaneous estimate for all interpolation orders in connected Gaussian deletions. \texttt{EA\_mixed\_grid\_v1.tex}.
+\bibitem{restart} EA project. A second moment comparison for long random deletions. \texttt{EA\_restarted\_lift\_v3.tex}.
+\bibitem{sep} EA project. A second moment estimate for separated connectors. \texttt{EA\_separated\_connectors.tex}.
+\end{thebibliography}
+\end{document}

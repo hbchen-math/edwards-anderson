@@ -1,0 +1,143 @@
+\documentclass[11pt]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,microtype}
+\usepackage[a4paper,margin=1.02in]{geometry}
+\usepackage[colorlinks=true,allcolors=blue]{hyperref}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{proposition}[theorem]{Proposition}
+\numberwithin{equation}{section}
+\newcommand{\E}{\mathbb E}
+\newcommand{\PP}{\mathbb P}
+\newcommand{\R}{\mathbb R}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\one}{\mathbf 1}
+\newcommand{\eps}{\varepsilon}
+\setlength{\emergencystretch}{1.5em}
+\title{A necessary balance of the three line states\\
+\large Comparison of nested Gaussian perturbations in the planar spin glass}
+\author{EA project research note}
+\date{December 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+Consider a long prescribed interior line of $n$ bonds. Assume a correlation deficit $1/n$ on the line changes a positive expected fraction of its optimizing signs. We find nested intervals where perturbing only the larger interval outside the smaller one produces a conditional distribution on entire words of the smaller interval concentrated on three words. With probability bounded below two disjoint groups of these words must have nearly equal positive masses, to arbitrary precision. The proof uses a bounded submartingale of the Hermite degrees of the score. It yields agreement of the relevant degree densities on successive scales. A Gaussian width estimate then rules out recovery of the three words from a stable conditional mean unless some subset sums of their weights coincide in the limit.
+\end{abstract}
+
+\section{The statement}
+
+In a free Gaussian square maximize $F(J)=\sum_{e=xy}J_e\sigma_x\sigma_y$ over spins in $\{\pm1\}$, writing $F$ for the maximum and $u$ for the optimizing bond field. Let $A_0$ be $n$ consecutive horizontal bonds on one row, all at distances tending to infinity from the rim. For any deterministic interval $B$ write $d_B$ for the expected Hamming fraction changed on $B$ by replacing the Gaussian disorder on $B$ at correlation $1-1/|B|$, independently over bonds and fixing the exterior.
+
+\begin{theorem}\label{t:result}
+Suppose $n\to\infty$ and $\liminf d_{A_0}>0$. Along a subsequence there are deterministic subintervals $B\subset A\subseteq A_0$ of sizes $m,N$ with $m\to\infty$ and $m/N\to0$, and numbers $Q\to\infty$ with $Q/N\to0$, with the following properties.
+\begin{enumerate}
+\item The responses $d_B$ are bounded below by a positive constant.
+\item Given the original iid Gaussian disorder, replace the couplings on $A\setminus B$ at correlation $\sqrt{1-Q/N}$ with the originals, using independent Gaussian innovations. Denote by $p_1\ge p_2\ge p_3$ the three largest probabilities of words of the new optimizer on $B$ conditional on the original disorder, padding with zero if necessary. Then
+\[
+                      \E(1-p_1-p_2-p_3)\longrightarrow0 .
+\]
+\item Along a further subsequence the three probabilities converge in law to $(P_1,P_2,P_3)$. With probability bounded below by a positive constant depending only on the assumed lower bound, two disjoint sets of indices have the same total mass bounded below by a positive constant. Equivalently on this event either two positive masses agree or $P_1=1/2$.
+\end{enumerate}
+\end{theorem}
+
+This tests instability of a line of bonds. A low-degree relative-spin sample occupying a positive fraction of a prescribed line with nonvanishing probability would imply the hypothesis by \cite[Section 4]{width}. The theorem does not assume that all low-degree samples have this localization.
+
+\section{How to choose two successive scales}
+
+Use nested interval partitions of $A_0$ with any fixed number $k$ of refinement steps, beginning with the one-part partition. For a uniform $e\in A_0$ let $A_j(e)$ be its part at depth $0\le j\le k$. Parts and levels will always be chosen independently of the disorder. Write $\widehat F_\alpha$ for the coefficients in the normalized product Hermites, and $D_C(\alpha)=\sum_{f\in C}\alpha_f$.
+
+Recall the sampler from \cite{critical}. After choosing $e$, draw $\beta$ according to the squared Hermite coefficients of $u_e$ and put $\alpha=\beta+\mathbf e$ with one unit added at $e$. Then $\alpha$ has law $D_{A_0}(\alpha)\widehat F_\alpha^2/n$, and given $\alpha$ the chance of $e$ is proportional to $\alpha_e$ on $A_0$. This follows by Gaussian integration by parts from $\partial_e F=u_e$ almost everywhere.
+
+Put
+\[
+   \lambda_j=\frac{D_{A_j(e)}(\alpha)}{|A_j(e)|},\qquad
+   R_j=\frac{\lambda_j}{1+\lambda_j}.
+\]
+Given $\alpha$ and the containing parts through depth $j$, the child is sampled proportionately to its degree. Thus $1/\lambda_j$ is a nonnegative supermartingale. The conditional expectation at the next step equals the total length of the children of positive degree divided by the current degree. The convex decreasing function $v\mapsto1/(1+v)$ makes $R_j$ a bounded submartingale. Consequently
+\begin{equation}\label{e:mart}
+   \sum_{j=0}^{k-1}\E|R_{j+1}-R_j|^2\le1,
+       \qquad \E R_j\ge \E R_0\ge d_{A_0}.
+\end{equation}
+The square estimate follows by expanding successive squares. For the last bound use the response identity $2d_{A_0}=\E[1-(1-1/n)^{D_{A_0}(\beta)}]$ and $\min(1,\lambda_0)\le 2 R_0$.
+
+The variables $\lambda_j$ are uniformly tight over all partitions and sizes. Indeed given $\alpha$ and $A_j$, if $\lambda_j>2L$ then more than half the degree there lies on coordinates with $\alpha_f>L$. The conditional law of $e$ therefore gives
+\[
+          \PP(\lambda_j>2L)\le 2\PP(\beta_e+1>L)\le C/\sqrt L
+          \quad (L\ge2).
+\]
+For the last inequality condition off $e$ and change only that coordinate at deficit $1/L$. The sign $u_e$ is a single threshold there, so the disagreement probability is $O(L^{-1/2})$ uniformly in the threshold. For instance rotate a standard Gaussian pair through angle $\arccos(1-1/L)$ and bound crossings of the threshold by their expected count, as in \cite{critical}, or condition on the independent midpoint and difference. The Hermite correlation formula bounds the indicated tail by a constant times this probability.
+
+Choose a step $j$ for which the summand of \eqref{e:mart} is at most $1/k$. With $A=A_j(e)$, $B=A_{j+1}(e)$, $N=|A|$ and $m=|B|$, the response identity gives
+\[
+     2\E_e d_B=\E\big[1-(1-1/m)^{D_B(\beta)}\big].
+\]
+Here and below $\E_e$ averages over the choice of parts by a uniform bond. If all part lengths tend to infinity, the integrand differs by $o(1)$ in mean from $1-e^{-\lambda_{j+1}}$, uniformly in the level, since $D_B(\beta)=m\lambda_{j+1}-1$. This last function is at least $R_{j+1}$. We obtain
+\begin{equation}\label{e:lower}
+            \liminf \E_e d_B\ \ge\ \tfrac12\liminf d_{A_0}.
+\end{equation}
+
+\section{The conditional mean and the three words}
+
+Fix constants $T\ge1$ and $Q>0$, taking the sizes sufficiently large. Use standard Gaussian arrays $G,X,Y$ independent of one another. On $A\setminus B$ use $\sqrt{1-Q/N}\,G+\sqrt{Q/N}\,X$, on $B$ use $\sqrt{1-T/m}\,G+\sqrt{T/m}\,Y$, and elsewhere use $G$. Write $W=u_B$ at these inputs and
+\[
+          M(G,Y)=\E_X W,\qquad M_0(G)=\E_Y M(G,Y).
+\]
+The conditional law of $W$ given $(G,Y)$ is precisely the random kernel of the theorem in distribution, since the original couplings on $B$ are themselves standard Gaussians. Hermite multipliers give
+\begin{align}
+ \E_e\frac1m\E\|M-M_0\|^2
+    =\E\left[(1-Q/N)^{D_{A\setminus B}(\beta)}
+              \left(1-(1-T/m)^{D_B(\beta)}\right)\right].\label{e:ms}
+\end{align}
+The exponents divided by $N$ and $m$, respectively, are $\lambda_j-(m/N)\lambda_{j+1}$ and $\lambda_{j+1}-1/m$. For fixed $Q,T$ take $k$ sufficiently large, then the minimum part length sufficiently large and all child-to-parent length ratios sufficiently small. Equation \eqref{e:mart}, tightness and bounded continuity show that the right side is at most
+\begin{equation}\label{e:small}
+       \sup_{v\ge0}e^{-Qv}(1-e^{-Tv})+o(1)
+                \ \le\ T/(e_{\rm c} Q)+o(1),
+\end{equation}
+where $e_{\rm c}=\exp(1)$. The error can be made arbitrarily small in this order. Indeed on a fixed bounded interval of densities the inverse of $v\mapsto v/(1+v)$ is uniformly Lipschitz on its image. The probability of the complementary event is uniformly small by the tail estimate.
+
+For the same partitions we can arrange that the conditional output probabilities obey
+\begin{equation}\label{e:three}
+                  \E_e\E(1-p_1-p_2-p_3)=o(1).
+\end{equation}
+Here is the choice in detail. For fixed $Q$ and fixed child length bound $l$, first perturb the entire parent interval at correlation $\sqrt{1-Q/N}$. At a uniform parent root the chance that four independent daughters conditional on the parent realize four distinct words on a fixed radius-$l$ neighborhood tends to zero by \cite[Theorem 1.1]{line}. This holds uniformly for all sufficiently long deep intervals by the sequential statement there. The same bound controls distinct words on the particular child containing the root. Removing the perturbation on the child changes this probability by $o(1)$ for fixed $l$. Each incident child coupling before and after removal differs in mean absolute value by $O(\sqrt{Q/N})$, and the optimizer has a single Gaussian threshold in that coordinate. More explicitly change the couplings one at a time. The midpoint of the two possible values is independent of their difference and of the threshold and has density bounded by a numerical constant. The total chance of any change in a daughter is $O(l\sqrt{Q/N})$.
+
+For fixed $k$, choose the target smallest length large, then the successive larger lengths going up the tree, and finally take $n$ and the depth of the original line sufficiently large. At each split into target child length $l_0$ divide into lengths between $l_0$ and $2l_0$, so the preceding estimates apply with $l=2l_0$. This gives any desired uniform average bound for the four-draw test at every level. For a discrete law the probability of four different independent draws is at least the cube of the mass outside the three largest atoms, by exposing them successively. This proves \eqref{e:three}.
+
+Take $Q\to\infty$ and $T\to\infty$ with $T/Q\to0$. For each fixed pair of these parameters choose $k$, the length hierarchy and the subsequence as above so both \eqref{e:ms} and \eqref{e:three} tend to zero, while \eqref{e:lower} holds. By boundedness and Markov's inequality we may choose deterministic nested parts along this subsequence on which $d_B\ge\eta>0$, $\E\|M-M_0\|^2/m\to0$ and $\E(1-p_1-p_2-p_3)\to0$. All required scale ratios can be imposed in these choices.
+
+\section{Decoding by subset sums}
+
+For a vector $p=(p_1,p_2,p_3)$ write $p(I)=\sum_{i\in I}p_i$. Given $0<\alpha<1$ and $0<\gamma<\alpha/4$, let $\mathcal E_{\alpha,\gamma}$ be the event that there are two disjoint index sets $I,J$ such that
+\[
+    p(I)\ge\alpha/2,\qquad p(J)\ge\alpha/2,\qquad
+                  |p(I)-p(J)|\le\gamma .
+\]
+On its complement, two subsets with masses differing by at most $\gamma$ cannot disagree on any index with $p_i\ge\alpha$. Indeed cancel the common indices. If one remaining group has mass at least $\alpha$, the other has mass at least $\alpha-\gamma$.
+
+Use a finite list of words determined by $G$ only. For each vector $q$ in a fixed grid on $[0,1]^3$ of mesh at most $\gamma/100$, and for each coordinate $f\in B$, choose the subset $I_f$ of indices whose $q$-mass is closest to $(1+(M_0)_f)/2$. Take three words with $i$th word positive at $f$ precisely if $i\in I_f$, breaking ties deterministically. Include all three for each grid point. The list size $L_\gamma$ depends only on $\gamma$.
+
+For the grid point nearest the true $p$, compare with the subset of the three actual words positive at $f$. Its $p$-mass differs from $(1+M_f)/2$ by at most $1-\sum_i p_i$. Thus if this missing mass is at most $\gamma/10$ and $|M_f-(M_0)_f|\le\gamma/5$, the chosen subset and the actual subset have $p$-masses within $\gamma$. On $\mathcal E_{\alpha,\gamma}^c$ they agree at every index of weight at least $\alpha$. The expected fraction of coordinates failing either approximation tends to zero, by the deterministic choices in the preceding section. Hence for this list $\mathcal C(G)$,
+\[
+    \frac1m\E\min_{v\in\mathcal C(G)}d_{\rm H}(W,v)
+             \le \PP(\mathcal E_{\alpha,\gamma})+3\alpha+o(1).
+\]
+Here the three small atoms have total mass at most $3\alpha$, and the remaining unlisted mass tends to zero in mean.
+
+Finally condition on $(G,X)$, so the maximizing score divided by $\sqrt{T/m}$ is a convex function of $Y$ with gradient $W$ of norm $\sqrt m$. Perturb $Y$ at deficit $1/T$ to obtain disorder of deficit $1/m$ on $B$ alone. The Gaussian width estimate \cite[Theorem 1.1]{width}, using the fixed list and $\|W-v\|^2=4d_{\rm H}(W,v)$, gives
+\[
+     \eta\le d_B
+      \le \frac2m\E\min_{v\in\mathcal C(G)}d_{\rm H}(W,v)
+           +\arcsin(T^{-1/2})\sqrt{2\log L_\gamma}.
+\]
+Take $\alpha=\eta/24$. For every fixed $0<\gamma<\alpha/4$ we get $\liminf\PP(\mathcal E_{\alpha,\gamma})\ge 3\eta/8$. Pass to a weakly convergent subsequence of the three probabilities. The events are closed sets of probability vectors, so the lower bound passes to their probabilities in the limit. Sending $\gamma\downarrow0$ proves Theorem~\ref{t:result}.
+
+\paragraph{Remaining possibility.}
+An approximately fair choice between two very different words can have a mean which gives little information about either word. Such a choice survives the argument. The theorem forces an equality of subset sums somewhere in the limiting law. It does not force uniformity almost surely, and it does not exclude positive line response.
+
+\begin{thebibliography}{9}\raggedright
+\bibitem{critical} EA project, \emph{Critical cut classes and instability on an arbitrary set of bonds}, \texttt{EA\_critical\_classes.tex}.
+\bibitem{line} EA project, \emph{At most three local states under bounded total Gaussian noise}, \texttt{EA\_line\_support.tex}.
+\bibitem{width} EA project, \emph{Gaussian noise stability from a short list of possible gradients}, \texttt{EA\_convex\_information.tex}.
+\end{thebibliography}
+\end{document}

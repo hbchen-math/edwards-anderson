@@ -1,0 +1,469 @@
+\documentclass[11pt]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,microtype}
+\usepackage[a4paper,margin=1.05in]{geometry}
+\usepackage[colorlinks=true,allcolors=blue]{hyperref}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\newcommand{\E}{\mathbb E}
+\newcommand{\PP}{\mathbb P}
+\newcommand{\R}{\mathbb R}
+\newcommand{\Var}{\operatorname{Var}}
+\newcommand{\one}{\mathbf 1}
+\newcommand{\av}[1]{\langle #1\rangle}
+\newcommand{\dd}{\,\mathrm d}
+\newcommand{\eps}{\varepsilon}
+\numberwithin{equation}{section}
+\setlength{\emergencystretch}{1em}
+\title{Anisotropic windows and prescribed spins\\on high-dimensional tori}
+\author{EA project research notes}
+\date{December 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+A comparison for one short displacement with exceptional probability $e^{-H}$ yields a gain of order $H$ over separate coordinate resampling. We use an auxiliary product grid on which an antipodal change gives the prescribed physical displacement up to coordinate reflections. Sequential maximal couplings to two quantile events give concentration on the grid while accounting for the exceptional displacements. Applied to the Gaussian Edwards--Anderson model, this proves the SK overlap and prescribed-site laws for anisotropic windows and rectangular tori, using the deletion estimates in the companion papers. A change in the duplication argument allows separate exponents for the precision and for the logarithm of the exceptional probability. We also give an extension to finite abelian quotients.
+\end{abstract}
+
+\section{The spatial estimate and its consequences}
+
+On $V=\prod_{i=1}^d\mathbb Z/L_i\mathbb Z$ with $L_i\ge3$, $n=|V|$, take the Ising exponent
+\begin{equation*}
+ \sum_{\{i,j\}}w_{ij}\sigma_i\sigma_j+\sum_i H_i\sigma_i,\qquad
+ w_{ij}\sim N(0,\beta^2/(2d))\quad\text{and}\quad H_i\sim N(h,v)
+\end{equation*}
+with independent inputs on nearest-neighbor edges and sites. Fix $\beta,v>0$. We take $h=0$ or any mean satisfying the criterion of \cite[Theorem 1.1]{field}, which includes $|h|\le(4/3)\sqrt v$. Expectations include the disorder and independent Gibbs replicas at that disorder. Write $S$ for the simple random walk matrix, $T=(I+S)/2$, and set
+\begin{equation*}
+ X_i^{ab}=\sigma_i^a\sigma_i^b,\qquad R^{ab}=SX^{ab},\qquad
+ A^{ab}=T^JX^{ab}\quad\text{and}\quad Q^{ab}=\frac1n\sum_i X_i^{ab}.
+\end{equation*}
+Use the SK Parisi measure $\mu$ at $(\beta^2,h,v)$, $a_*=\min\operatorname{supp}\mu$, and the Ruelle cascade overlap array $\mathcal R_\mu$ with diagonal one.
+
+Take any path cost and error exponents $\delta_0,\rho>0$ in the short extension comparison specified in Section~\ref{sec:inputs}, for instance those of \cite[Theorem 1.1]{short}. Choose $\xi,\zeta>0$ such that
+\begin{equation}\label{eq:parameters}
+ 4\xi+40\zeta<\min(1,\delta_0)\quad\text{and}\quad \xi+8\zeta<\rho .
+\end{equation}
+Let $k=\lfloor d/\log^4 d\rfloor$, $s=d^{-\zeta}$ and $H=d^\xi$. Take $J$ dyadic in $(d^{\xi+9\zeta}/2,d^{\xi+9\zeta}]$. Section~\ref{sec:inputs} strengthens the estimate of \cite[Theorem 1.1]{align} using the repeated-test bridge of that paper. The properties used below are
+\begin{align}
+ \E|R_x^{12}-A_x^{12}|^2&\longrightarrow0,\qquad J\longrightarrow\infty, \label{eq:approx}\\
+ \sup_{\operatorname{dist}(x,y)\le k}
+ \PP\big(|F_x-F_y|>C_0s\big)&\le e^{-c_0 H},\qquad
+ F_x=(A_x^{12}-a_*-\eps)_+ . \label{eq:short}
+\end{align}
+Here $\eps>0$ is fixed, and $c_0,C_0>0$ may depend on $\eps$. Indeed the law of $R_x^{12}$ converges to $\mu$ by \cite[Theorem 1.1]{local} with the concentration argument of \cite{field}. Thus $\liminf\PP(A_x^{12}<a_*+\eps/2)>0$ by \eqref{eq:approx}. A comparison applying above this level suffices in \eqref{eq:short}. The argument works for general $H/\log d\to\infty$ and $H=o(k)$ if \eqref{eq:short} holds with this $H$.
+
+For $u=(u_i)_{1\le i\le d}$ of nonnegative integers put
+\begin{equation}\label{eq:cost}
+ D(u)=s^2\left(1+\frac1{kH}\sum_i u_i
+                       +\frac1{k^2}\sum_i u_i^2\right).
+\end{equation}
+Write $u(x,y)$ for the vector of circular coordinate distances. All convergence assertions are as $d\to\infty$.
+\begin{theorem}\label{thm:main}
+Under \eqref{eq:approx}--\eqref{eq:short}, for all deterministic $x,y\in V$ and $0<t\le2$,
+\begin{equation}\label{eq:tail}
+ \PP\big(|F_x-F_y|>Cs+t\big)
+ \le 4\exp\left(-\frac{ct^2}{D(u(x,y))}\right)+e^{-cH}.
+\end{equation}
+If $D(u(x,y))\to0$, then $\E|R_x^{12}-R_y^{12}|^2\to0$. The following conclusions hold.
+\begin{enumerate}
+\item If $W\subset V$ is deterministic and $\sup_{x,y\in W}D(u(x,y))\to0$, every deterministic probability $p$ on $W$ with $\sum_i p_i^2\to0$ satisfies
+\begin{equation}\label{eq:window}
+ \sup_{x\in W}\E\left|\sum_{i\in W}p_i X_i^{12}-R_x^{12}\right|^2\longrightarrow0 .
+\end{equation}
+Consequently the weighted overlap array converges to $\mathcal R_\mu$.
+\item For $W=V$ the condition holds if
+\begin{equation}\label{eq:sides}
+ \sum_i L_i=o(d^{1+\xi+2\zeta}/\log^4d)
+ \quad\text{and}\quad
+ \sum_i L_i^2=o(d^{2+2\zeta}/\log^8d).
+\end{equation}
+In particular the global array $Q$ converges to $\mathcal R_\mu$ for equal sides $L=o(d^{\xi+2\zeta}/\log^4d)$. Every side bound $L=O(d^\kappa)$ with $\kappa<\min(\delta_0/4,\rho,1/4)$ is covered by choosing $\xi>\kappa$ and then $\zeta$ sufficiently small. A bounded number of sides may reach $o(d^{1+\zeta}/\log^4d)$ when all other sides stay bounded.
+\item For any fixed number of distinct prescribed sites in $W$ as in part 1, their replicated spins, external fields and incident interaction fields converge jointly with the array at any base point of $W$ to the corresponding complete-graph limit.
+\end{enumerate}
+\end{theorem}
+
+Part 1 applies on tori of arbitrary size to every growing deterministic set in a ball of radius $o(d^{1+\zeta}/\log^4d)$. The lengths in \eqref{eq:sides} can also be used as side lengths of a rectangular window in any larger torus. There is no lower bound on the density of the sites sampled in such a window.
+
+\section{Concentration on an auxiliary grid}
+
+The next argument uses no Gibbs structure. Let $F$ be a random field on a metric space satisfying \eqref{eq:short} with $C_0s$ replaced by $\delta>0$. Set $r=\lfloor c_0 H/32\rfloor$. We use a product of integer intervals
+\begin{equation*}
+ \mathcal I=\prod_{j=1}^p\{1,\ldots,N_j\},\qquad
+ 1\le p\le d,\qquad 2\le N_j\le d^6
+\end{equation*}
+with an arbitrary product probability $\pi$ and the integer $\ell^1$ metric. Suppose $\phi$ maps $\mathcal I$ into the physical space and maps each unit edge to distance at most $k/r$. The map may be random, independently of $F$.
+\begin{lemma}\label{lem:grid}
+Let $(Z,Z')$ be independent of $(F,\phi)$, both indices with law $\pi$, with any coupling between them. Then for $t>0$,
+\begin{equation}\label{eq:grid}
+ \PP\left(\left|F_{\phi(Z)}-F_{\phi(Z')}\right|>C\delta+t\right)
+ \le4\exp\left(-\frac{ct^2r^2}{\delta^2\sum_j N_j^2}\right)+e^{-cH}
+\end{equation}
+for all sufficiently large $d$.
+\end{lemma}
+\begin{proof}
+Condition on the map. Write $f(z)=F_{\phi(z)}$ and $V_2=\sum_jN_j^2$. At each fixed pair of indices of distance at most $r$ the probability of an oscillation larger than $\delta$ is at most $e^{-c_0H}$. A union bound over all moves of length $r$ would lose a logarithm. We instead couple $\pi$ to its conditioning on a level set, retaining the small probability of a mismatch at each coordinate.
+
+\emph{Step 1. A coupling to a level set.}
+Fix $1\le T_0\le r$ and let $B$ be any set chosen from $f$ with $\pi(B)\ge e^{-T_0}$. Given $f$, write $\eta=\pi(\cdot\mid B)$. Construct a pair $X,Y$ with respective laws $\pi,\eta$ by drawing their coordinates in order. At step $j$ couple $\pi_j$ and $\eta_j(\cdot\mid Y_{<j})$ with the largest possible probability of agreement, independently of the earlier $X$ given $Y_{<j}$. This is achieved by placing the common part of the two probabilities on the diagonal and coupling the two disjoint remainders. Denote the conditional probability of mismatch by $d_j$. The entropy chain rule gives
+\begin{equation}\label{eq:entropy}
+ 2\sum_j\E[d_j^2\mid f]
+ \le \sum_j \E\left[\operatorname{Ent}\big(\eta_j(\cdot\mid Y_{<j})\mid\pi_j\big)\mid f\right]
+ =-\log\pi(B)\le T_0 .
+\end{equation}
+Indeed summing the logarithms of the conditional density ratios gives the entropy equality. For the inequality, grouping the outcomes where the conditional probability exceeds $\pi_j$ and their complement can only decrease relative entropy by Jensen's inequality. For the resulting Bernoulli laws, the entropy as a function of the first success probability has second derivative at least four and vanishes with its derivative at the second success probability.
+
+Put $q=\min(1,\sqrt{T_0/p})$. At each mismatch charge the amount
+\begin{equation*}
+ a_j=N_j+\log_+(d_j/q),\qquad \log_+ u=\max(0,\log u),
+\end{equation*}
+with $\log_+0=0$. By Cauchy--Schwarz and \eqref{eq:entropy},
+\begin{equation}\label{eq:charge}
+ \E\left[\sum_{j:X_j\ne Y_j}a_j\mid f\right]
+ \le \sqrt{V_2 T_0/2}+\one_{\{q<1\}}T_0/(2q)
+ \le C\sqrt{V_2 T_0}.
+\end{equation}
+The logarithmic term uses $d_j\log_+(d_j/q)\le d_j^2/q$ when $q<1$.
+
+\emph{Step 2. Changing coordinates in groups.}
+Partition the ordered coordinates into consecutive intervals of length $\lfloor r/q\rfloor$ with a possible shorter last interval. Their number is at most $1+2\sqrt{pT_0}/r$. Starting at $X$, replace coordinates by those of $Y$ in order. In each interval group successive mismatches greedily as long as the total charge of a group stays at most $r$. A mismatch of charge greater than $r$ is treated separately and breaks the group. For an ordinary group jump directly from the vector before its first change to the one after its last change. This is a move of length at most $r$. For a separate mismatch travel along that coordinate in moves of length at most $r$. The total number of jumps is bounded by
+\begin{equation}\label{eq:count}
+ C\left(1+\frac{\sqrt{pT_0}}r+\frac1r\sum_{j:X_j\ne Y_j}a_j\right).
+\end{equation}
+Indeed each two consecutive ordinary groups in an uninterrupted run have combined charge exceeding $r$. Each separate mismatch costs at most $1+N_j/r\le2a_j/r$ jumps.
+
+\emph{Step 3. Summing exceptional probabilities.}
+Fix a segment $[u,v]$ within one interval, and a subset $I\subset [u,v]$. Consider the jump from $(Y_{<u},X_{u:p})$ to $(Y_{\le v},X_{v+1:p})$ on the event that exactly the coordinates in $I$ mismatch on the segment and their total charge is at most $r$. We claim that the probability of this event together with an oscillation larger than $\delta$ is at most
+\begin{equation}\label{eq:onejump}
+ e^{T_0+r-c_0 H}q^{|I|}.
+\end{equation}
+
+To see this, use a reference law for the two endpoints independent of $f$. Outside $I$ take identical values with law $\pi_j$ and on $I$ take two independent uniform values in the $j$th interval, independently across coordinates. Given $f$, the law of the prefix $Y_{<u}$ is dominated by $e^{T_0}$ times its product law. The suffix $X_{v+1:p}$ has its product law independently of all the earlier pairs. On a matched coordinate the conditional probability of the prescribed pair of equal values is at most its $\pi_j$ mass. On a mismatch the conditional probability of a prescribed pair is at most $d_j$, hence at most $N_j^2d_j$ times the reference probability. On the event under consideration,
+\begin{equation*}
+ \prod_{j\in I}N_j^2d_j\le q^{|I|}\exp\left(\sum_{j\in I}a_j\right)\le q^{|I|}e^r
+\end{equation*}
+because $2\log N_j\le N_j$. The endpoints on this event are at distance at most $r$. The resulting domination by a fixed reference law, restricted to this distance bound, proves \eqref{eq:onejump} after averaging over $f$. In particular we have imposed no condition of maximality on the chosen group.
+
+Summing over $I$ costs a factor at most $(1+q)^{\lfloor r/q\rfloor}\le e^r$ in place of $q^{|I|}$. There are at most $p^2$ possible segments. For a separate mismatch at coordinate $j$, the prefix bound is still $e^{T_0}$ and the suffix remains independent with its product law. Take a union bound over the at most $N_j^2$ pairs of values at that coordinate and the at most $N_j$ intermediate jumps for each pair. Thus the total probability that any jump used has oscillation larger than $\delta$ is at most
+\begin{equation*}
+ p^2 e^{T_0+2r-c_0H}+\sum_j N_j^3 e^{T_0-c_0H}\le e^{-c_0H/2}
+\end{equation*}
+since $H/\log d\to\infty$.
+
+\emph{Step 4. Two quantiles.}
+Given $f$, take lower and upper quantiles cutting off probability $e^{-T_0}$ at each end of the law of $f(Z)$ under $\pi$. Use inclusive lower and upper sets, each of mass at least $e^{-T_0}$ with the corresponding strict tail of mass at most $e^{-T_0}$. Construct both couplings with the same $X$ by sampling their conditional laws given $X$ and $f$. Equations \eqref{eq:charge} and \eqref{eq:count} show that conditionally on every $f$ the combined number of jumps is at most $C(1+\sqrt{V_2T_0}/r)$ with probability at least $3/4$, for a sufficiently large constant $C$. If the two quantiles are farther apart than $C\delta(1+\sqrt{V_2T_0}/r)$, the conditional probability of a failed jump in the two paths is therefore at least $3/4$. Step 3 bounds the probability over $f$ of this separation by $3e^{-c_0H/2}$. Except on this event, both $f(Z)$ and $f(Z')$ lie between the quantiles with probability at least $1-4e^{-T_0}$. This proves \eqref{eq:grid} by taking $T_0=\min(r,t^2r^2/(C^2\delta^2 V_2))$ when this is at least one. If it is smaller than one the bound is trivial, and when $T_0=r$ the term $4e^{-r}$ can be absorbed into $e^{-cH}$ by decreasing $c$.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:main}, except for part 3]
+Fix $x,y$, write $u=u(x,y)$ and discard zero coordinates. If all coordinates vanish the result is immediate. If some $u_i>d^4$, the right side of \eqref{eq:tail} exceeds one for $d$ large, so assume $u_i\le d^4$. Set $b=\lfloor k/(4r)\rfloor$, which tends to infinity. Group the coordinates with $u_i\le b$ by filling successive groups greedily to total at most $b$. Any pair of consecutive groups has total greater than $b$. Each group uses one two-point index. On its first value put the group coordinates at $x$ and on the other at $y$. Opposite index values then cause the prescribed moves up to signs.
+
+For $u_i>b$, put $m_i=\lceil u_i/b\rceil$ and use an index $j\in\{0,\ldots,2m_i-1\}$. Along the chosen shortest direction from $x_i$ to $y_i$ use the point reached after $\lfloor j u_i/m_i\rfloor$ steps, continuing in that direction past $y_i$ as needed. Consecutive indices cost at most $b$ in graph distance. Changing $j$ to $j+m_i$ modulo $2m_i$ changes the physical point by exactly $u_i$ steps in one direction or the other. The grid has
+\begin{equation}\label{eq:gridcost}
+ \sum_j N_j^2 \le C\left(1+b^{-1}\sum_i u_i+b^{-2}\sum_i u_i^2\right),
+\end{equation}
+by the bound on the number of groups and $m_i\le 2u_i/b$ on the large coordinates.
+
+Take $Z$ uniform on this grid and $Z'$ its coordinatewise opposite. Both are uniform. For every index pair produced this way the two physical points are equivalent to $x,y$ by translation and independent reflections of the coordinate cycles. The law of the field is invariant under these maps since the disorder has that symmetry and $T$ commutes with them. Thus the left side of \eqref{eq:grid} is the desired probability at the fixed pair. Use $\delta=C_0s$ with \eqref{eq:gridcost} and $b\ge k/(8r)$ to obtain \eqref{eq:tail}.
+
+When $D(u)\to0$, boundedness and \eqref{eq:tail} give $\E|F_x-F_y|^2\to0$ at every fixed $\eps>0$. For either pole,
+\begin{equation*}
+ \limsup_d\E|A_x^{12}-a_*-\eps-F_x|^2
+ =\int(a_*+\eps-q)_+^2\,\mu(\mathrm d q)\le\eps^2 .
+\end{equation*}
+Let $\eps\downarrow0$ and use \eqref{eq:approx}. The conclusion is uniform over pairs in $W$ by selecting a worst pair in each dimension.
+
+For the raw spins, the matrix $M_{ij}=p_{j-i}$ on the torus, with $p$ extended by zero, is doubly stochastic and has squared Hilbert--Schmidt norm $n\sum_i p_i^2=o(n)$. Consequently \cite[the corollary in Section 6 on spatial averages]{local} gives $\E\|M(X^{12}-R^{12})\|_2^2=o(n)$. All output sites have identical second moments by translation invariance, so the mean square at the origin tends to zero. Jensen's inequality and the uniform pair estimate prove \eqref{eq:window}. Apply this to each pair among finitely many replicas and use the local array theorem. Part 2 follows by inserting $u_i\le L_i$ in \eqref{eq:cost}. For equal sides the square sum is admissible since $\xi+\zeta<1/2$.
+\end{proof}
+
+\subsection{Dependence on the side lengths}
+
+The two terms in \eqref{eq:cost} involving $u$ are both necessary for a result based only on \eqref{eq:short} and the symmetries used in the grid proof. We verify this for bounded random fields. These examples make no assertion about Gibbs realizability.
+
+\begin{proposition}\label{prop:sharp}
+Suppose either $s^2\sum_i L_i/(kH)$ or $s^2\sum_i L_i^2/k^2$ stays bounded away from zero along a subsequence. There are $[0,2]$-valued random fields invariant in law under translations and coordinate reflections, satisfying \eqref{eq:short} with $c_0=C_0=1$, for which the expected spatial variance stays bounded away from zero on that subsequence.
+\end{proposition}
+\begin{proof}
+Let $\theta_1,\ldots,\theta_d$ be independent uniform angles. For coefficients $b_i\ge0$ set
+\begin{equation*}
+ g(x)=\sum_{i=1}^d b_i\sin(2\pi x_i/L_i+\theta_i).
+\end{equation*}
+In the first case start with $b_i=c s\sqrt{L_i/(kH)}$. The difference $g(x)-g(y)$ is a sum of independent centered variables bounded in absolute value by $2\pi b_i u_i(x,y)/L_i$. When $\sum_i u_i(x,y)\le k$, the sum of the squares of these bounds is at most $4\pi^2 c^2 s^2/H$ since $u_i\le L_i$. Hoeffding's inequality yields the required bound for sufficiently small $c$ and large $H$. In the second case start with $b_i=cs L_i/k$. The same difference is deterministically bounded by $2\pi cs$ at the prescribed distances. Either conclusion persists under multiplying all coefficients by any common factor in $[0,1]$.
+
+Reduce the coefficients proportionally, if needed, to ensure $B=\sum_i b_i^2\le 1/24$. The resulting $B$ stays bounded below. Put $f=1+[g]_{[-1,1]}$. The desired symmetries and short estimate are preserved. In normalized counting measure, $\bar g=0$ and $\|g\|_2^2=B/2$ for every realization, since each $L_i\ge3$. By independence of angles $\E\|g\|_4^4\le 3B^2$. Thus the squared $L^2$ error of clipping, averaged over the angles, is at most $3B^2\le B/8$. Projection away from constants is a contraction. The triangle inequality in the product $L^2$ space gives $\E\|f-\bar f\|_2^2\ge(\sqrt{B/2}-\sqrt{B/8})^2=B/8$.
+\end{proof}
+
+\section{The short comparison with two separate exponents}\label{sec:inputs}
+
+We give the parameter improvement of \cite{align} used here. The inputs are its repeated-test bridge \cite[Lemma 2.1]{align}, the short extension comparison of \cite[Theorem 1.1]{short}, the restarted comparison of \cite[Theorem 1.1]{lift}, and the local theorem \cite[Theorem 1.1]{local}. We use only the following form of the short comparison. For the preliminary paths of total cost at most $d^{\delta_0}$ and an admissible fixed core, one may average over connected extensions meeting all the terminals. For a two-sample event ignoring the possible extension vertices its averaged probability is at most twice the corresponding core probability plus $e^{-c d^\rho}$. The extension has size of order the cost, and the union of possible extension vertices is polynomial in $d$. All constants are independent of the preliminary paths.
+
+Here are the spatial details when side lengths differ.
+\begin{enumerate}
+\item The eigenvalue of $S$ at uniform frequency is an average of independent centered cosines bounded by one. With $P=\one_{[3/4,1]}(T)$ this gives $\operatorname{rank}P\le ne^{-\gamma d}$ for fixed $\gamma>0$. Translation invariance and spectral contraction give, at any depth $j$,
+\begin{equation}\label{eq:proj}
+ Y_x^{ab}=[(PT^j X^{ab})_x]_{[-1,1]}
+ \quad\text{and}\quad
+ \E|Y_x^{ab}-(T^jX^{ab})_x|^2\le (3/4)^{2j}.
+\end{equation}
+The translated lists in the bridge concentration proof have unchanged multiplicity bounds. The shifted field argument in \cite[Section 3]{shift} uses the one-sample gauge and the concentration of \cite{field}.
+\item The lifts in \cite{lift} and the short extensions in \cite{short} use unused axes. The coordinates of a geodesic of length at most $k$ use at most $k$ axes. On every remaining axis the offsets zero and one are distinct and at distance one. Distances of the lifts are sums of the distance on the old axes and the number of different offset coordinates. Distinct vertices have at most two common neighbors, including for sides three and four. These facts give the contact and row bounds of those papers. The internal edge estimate for the bridge also persists. For a uniform vertex of a set of size $p$, the conditional entropy in bits of a coordinate given all other coordinates dominates the probability that its fiber contains at least two points. The number of induced edges in that coordinate is at most $p$ times this probability. Sum over coordinates and apply the entropy chain rule to bound the total by $p\log_2p$.
+\item The variance matrix has row sums one and $n^{-1}\operatorname{tr}S^2=1/(2d)$. Thus the local hypotheses in \cite{local} hold. Their concentration step uses \cite[the proof of the corollary on the product torus]{field}, where the only graph estimate needed for the local theorem is the row sum bound.
+\end{enumerate}
+
+For this section let $D_0$ be a real scale tending to infinity with $D_0\le d$. Temporarily set
+\begin{equation*}
+ s=D_0^{-\zeta},\qquad H=D_0^\xi,\qquad B_i=Hs^{-i}
+ \quad\text{and}\quad B_9/2\le j\le B_9 .
+\end{equation*}
+The subscript $i$ on $B_i$ may be real. Use two poles $x,z$ at distance at most $k$, writing $A=(T^jX)_x$ and $B=(T^jX)_z$ for the two arrays, with replica indices below the line. The symbols $B_i$ with a single subscript denote only the scales above.
+
+\begin{proposition}\label{prop:rare}
+For every $q\in[-1,1]$ with $\PP(A_{12}\le q)\ge u_0=s^{1/10}$, for all sufficiently large $D_0$,
+\begin{equation}\label{eq:strong}
+ \PP\big(|A_{12}-B_{12}|>s,\ \max(A_{12},B_{12})\ge q+u_0\big)
+ \le e^{-H}.
+\end{equation}
+\end{proposition}
+
+\begin{proof}
+\emph{Step 1. Choosing a common list of terminals.}
+Take $m=\lceil H^3s^{-29}\rceil$ independent lazy walks of length $j$ from each pole, and let $W_x,W_z$ be the empirical means of the spin products at their endpoints. We claim there are fixed lists and a connected deletion $D$ of size $O(k)$ with all endpoints on its exterior vertex boundary such that, using plus extension on the deletion,
+\begin{equation}\label{eq:terminal}
+ \PP_D\left(\max_{y=x,z}|W_y^{12}-Y_y^{12}|>\tau\right)\le e^{-B_8},
+ \qquad \tau=H^{-1}s^{10}.
+\end{equation}
+For the ordinary law, at tolerance $\tau/4$, the average over lists is bounded by
+\begin{equation*}
+ C e^{-c m \tau^2}+C\tau^{-2}(3/4)^{2j}\le e^{-c' B_9}
+\end{equation*}
+by conditional Hoeffding and \eqref{eq:proj}. The total path cost is $O(mj)=O(D_0^{4\xi+38\zeta})=o(\min(d,d^{\delta_0}))$ by \eqref{eq:parameters}. With the lists fixed, take the restarted lift along a geodesic from $x$ to $z$, excluding the geodesic and walk axes from the auxiliary pool. At least $d/2$ axes remain. The core misses all walks, has size at most $3k+1$ and reaches bounded distance from each pole. Extend to the terminals by the short comparison with preliminary paths descending from the two core ends and following the walks. Their total cost is still $O(mj)$. The test for this comparison uses tolerance $3\tau/4$ and sets spins to plus in $Y$ on all possible extension vertices. This changes $Y$ by $o(\tau)$ deterministically by the row norm bound used in \eqref{eq:proj}. It leaves the terminals unchanged. The resulting conditional upper bound is twice the core probability at tolerance $\tau/2$ plus $e^{-cd^\rho}$.
+
+The core event at this reduced tolerance now uses the ordinary definition of $Y$ and is fixed before drawing the lift. Its average is bounded by twice the square root of the ordinary probability by \cite[Theorem 1.1]{lift}. Jensen's inequality in the lists and $B_8=o(d^\rho)$ give \eqref{eq:terminal} by averaging.
+
+\emph{Step 2. An upper prediction.}
+Let $Z$ be a convex combination of $A,B$ and take a logistic function
+\begin{equation*}
+ f(y)=\frac{a e^{b(y-u)}}{1+a e^{b(y-u)}},\qquad
+ a>0,\quad 0<b\le B_{8.5},\quad u\in\mathbb R.
+\end{equation*}
+For $2\le l\le 2e^{B_6}$ take an old mark $F$ of the form
+\begin{equation*}
+ F=F_0\prod_{i=r_0+1}^l(1-h_0(A_{1i},B_{1i})),\qquad
+ 2\le r_0\le\min(l,s^{-4}),
+\end{equation*}
+where $F_0$ depends on the two arrays on the first $r_0$ labels. Both functions $F_0,h_0$ take values in $[0,1]$ and have Lipschitz constants at most $e^{B_6}$ for the maximum norm. We have
+\begin{equation}\label{eq:prediction}
+ l\E[Ff(Z_{1,l+1})]\le(1+s)\left(\E F\,\E f(Z_{12})+
+       \sum_{i=2}^l\E[Ff(Z_{1i})]\right)+e^{-B_7}.
+\end{equation}
+Indeed apply \cite[Lemma 2.1]{align} with the projected old mark and the corresponding terminal statistic in the logistic. The Walsh coefficient sum is at most $2^{2m}$. The bridge budget holds since $\log l=O(B_6)=o(d/\log d)$ and
+\begin{equation*}
+ |D|\log^2(d(r_0+1))+2m\log d=o(d/\log d) .
+\end{equation*}
+The Walsh cost is absorbed by the error $e^{-cd/\log d}$. Replacing the terminal statistic by the projected one in both directions costs a factor at most $e^{2b\tau}\le1+s$ and an additive $O(l)e^{-B_8}$ by \eqref{eq:terminal}, exchangeability and $|(\log f)'|\le b$. Restore all projected products by the same lemma, allowing the distinguished label of any extra factor among the first $r_0+1$ labels. Replacing projected arrays by ordinary ones costs $O(l^4(e^{B_6}+B_{8.5})(3/4)^j)$ by \eqref{eq:proj}. These errors are smaller than $e^{-B_7}$ in total.
+
+\emph{Step 3. Duplication with a slower change of the logistic.}
+Put $t=su_0/1000$ and $\Delta=t^2/10^4$. For all $v_0$ with $\PP(Z_{12}\le v_0)\ge u_0$, we show
+\begin{equation}\label{eq:ultra}
+ \PP\big(Z_{23}<\min(Z_{12},Z_{13})-t,\ \max(Z_{12},Z_{13})\ge v_0\big)
+ \le e^{-B_1}.
+\end{equation}
+Assume the contrary. Order the last two labels and bin the three entries at mesh $\Delta$. Choose targets from the event in a most probable bin, denoted by $c\ge b'>a'+t$ with $c\ge v_0$. All three entries lie within $\Delta$ of the targets with probability at least $p_0=e^{-2B_1}$. Put
+\begin{equation*}
+ N=\lceil1/\Delta\rceil,\qquad
+ M_i=\left\lceil(100N/p_{i-1})^{2/u_0}\right\rceil
+ \quad\text{and}\quad p_i=M_i^{-N-1},\qquad i=1,2,3 .
+\end{equation*}
+As $N=O(s^{-2.2})$, the three logarithms of $M_i$ are respectively $O(B_{1.1})$, $O(B_{3.4})$ and $O(B_{5.7})$. In particular each is $o(B_6)$.
+
+In round $i$ replace the single label of type $i$ by $N$ labels. Keep all cross-type entries within $(1+2i)\Delta$ of their targets and all within-type entries at most $c+(1+2i)\Delta$. Suppose the preceding constraints hold with probability at least $p_{i-1}$. Use $w\le2N$ witnesses of the other types. Let $F_0$ be one on the preceding constraints and decrease linearly to zero at distance $\Delta$ in the maximum norm. On its positive set all anchor-to-witness entries are at most $u=c+2i\Delta$. Set $M=M_i$, $L=w+M$, $l_0=w+1$ and use anchor label one. Take logistic functions $f_l$ as in Step 2 with common threshold $u$ and
+\begin{equation*}
+ b=\Delta^{-1}(8B_6+100(1+\log L)),\qquad
+ a_L=e^{3B_6-b\Delta}\quad\text{and}\quad a_l=a_{l+1}e^{100/l}.
+\end{equation*}
+Thus $b\le B_{8.5}$ for large $D_0$. With $\epsilon=e^{-3B_6}$ we have $f_l(y)\le\epsilon$ for $y\le u$ and $1-f_L(y)\le\epsilon$ for $y\ge u+\Delta$.
+
+Write $V_l=\prod_{l_0<j\le l}(1-f_l(Z_{1j}))$, let $\bar V_l$ have $f_{l+1}$ in place of $f_l$, and set $v_l=\sum_{l_0<j\le l}f_{l+1}(Z_{1j})$. Applying \eqref{eq:prediction} to $F_0\bar V_l$ gives, with $m_l=\E F_0V_l$,
+\begin{equation}\label{eq:step}
+ m_{l+1}\ge\E\left[F_0\bar V_l
+ \left(1-\frac{(1+s)(1-u_0+(w+1)\epsilon+v_l)}l\right)\right]-\epsilon .
+\end{equation}
+Here $\PP(Z_{12}\le u)\ge u_0$ and the $w$ witnesses each contribute at most $\epsilon$. Put $p_*=1-u_0/2$. The numerator of the fraction in \eqref{eq:step} is bounded by $p_*+(1+s)v_l$, and for $l\le100$ it is bounded by $p_*+v_l$. The logarithmic gain from changing the logistic satisfies
+\begin{equation*}
+ \log(\bar V_l/V_l)=\sum_{l_0<j\le l}\log\left(1+(e^{100/l}-1)f_{l+1}(Z_{1j})\right)
+ \ge100v_l/l
+\end{equation*}
+by concavity. For $l\le100$ this is at least $-\log(1-v_l/(l-p_*))$. Indeed $0\le v_l\le l-2$, and convexity bounds the last quantity by $v_l\log(l)/(l-2)$ when $l\ge3$. For $l>100$ and $v_l\le(l-p_*)/2$ the gain is at least $-\log(1-(1+s)v_l/(l-p_*))$, by $-\log(1-z)\le z/(1-z)$ for $0\le z<1$. On the remaining event $\bar V_l\le e^{-v_l}\le e^{-(l-1)/2}$ and $V_l\le\bar V_l$. Hence
+\begin{equation}\label{eq:improved}
+ m_{l+1}\ge (1-p_*/l)m_l-\epsilon-
+      3\one_{\{l>100\}}e^{-(l-1)/2}\E F_0 .
+\end{equation}
+The factor $\E F_0$ is essential. It permits the slower change $e^{100/l}$, so that $b\Delta$ only needs to be of order $B_6+\log L$.
+
+The product from $l_0$ through $l-1$ of $1-p_*/j$ is at least $((l_0-1)/(l-1))^{p_*}$ by concavity of $\log$. Divide \eqref{eq:improved} by this product through index $l$. The total losses after division are bounded by
+\begin{equation*}
+ L^2\epsilon+3\E F_0\sum_{l>100}l e^{-(l-1)/2}\le \tfrac12\E F_0,
+\end{equation*}
+since $m_{l_0}=\E F_0\ge p_{i-1}$ and $\log(L^2/p_{i-1})=o(B_6)$. As $(l_0-1)/(L-1)\ge1/M$, this gives $m_L\ge p_{i-1} M^{-p_*}/2$.
+
+By exchangeability, among the $M$ candidate labels the expected number with positive $F_0$ relative to the witnesses and no entry above $u+\Delta$ with any other candidate is at least $M(m_L-\epsilon)>2N$. The subtraction uses $V_L\le\epsilon$ if a prohibited entry occurs at the anchor. The count is at most $M$, so with probability at least $1/M$ there are $N$ such labels. A union bound over at most $M^N$ subsets and permutation symmetry give probability at least $p_i$ for a fixed group of $N$ labels satisfying the desired constraints. This completes the three rounds.
+
+The array $Z$ is Gram with diagonal one. Let $v_1,v_2,v_3$ be the average Gram vectors of the three groups, with target $c$ between the first two. Their squared norms are at most $c+7\Delta+2/N$ and $v_1\cdot v_2\ge c-7\Delta$. Thus
+\begin{equation*}
+ b'-a'\le14\Delta+|(v_1-v_2)\cdot v_3|
+ \le14\Delta+\sqrt{28\Delta+4/N}<t ,
+\end{equation*}
+a contradiction proving \eqref{eq:ultra}.
+
+\emph{Step 4. Comparing the poles.}
+If \eqref{eq:strong} fails, exchange the poles by reflection and bin the two values at width $s/32$. There are $a_1>a_2+s$ with $a_1\ge q+u_0$ such that the two boxes of radius $s/32$ about $(a_1,a_2)$ and $(a_2,a_1)$ each have probability at least $p=e^{-2H}$ under $(A_{12},B_{12})$. As in \cite[Section 5]{align}, use a projected cutoff on the first box and a terminal indicator on the second in the two-label bridge. The cutoff equals one through radius $s/16$ and vanishes beyond $3s/32$. The indicator uses radius $s/16$. Each marginal mean under deletion is at least $p-o(p^2)$ by \eqref{eq:terminal}, \eqref{eq:proj} and projected restoration, using a projected lower cutoff with radii $5s/128,6s/128$ for the terminal mean. The old pair term is nonnegative, so the joint mean on pairs $12,13$ is at least $p^2/2-o(p^2)$. Upper bound the indicator on the good event by a projected cutoff with radii $3s/32,7s/64$ and restore the product. All cutoff Lipschitz constants are $O(1/s)$ and all bridge and substitution errors are $o(p^2)$. Thus with probability at least $p^2/4$, pair $12$ is in the first box and pair $13$ in the second with radii expanded to $s/8$.
+
+On that event $A_{12}-A_{13}$ and $B_{13}-B_{12}$ are at least $3s/4$, and both $A_{12},B_{13}$ are at least $q+u_0-s/8$. By \eqref{eq:ultra} for each pole at level $q$, except with probability $2e^{-B_1}$ we have $A_{23}\le A_{13}+t$ and $B_{23}\le B_{12}+t$. Put $\lambda=u_0/16$ and $Z=(1-\lambda)A+\lambda B$. Then $Z_{23}<\min(Z_{12},Z_{13})-t$ by $3\lambda s/4>2t$. Since $|Z_{12}-A_{12}|\le2\lambda$, the level $v_0=q+2\lambda$ has lower mass at least $u_0$ for $Z$ and $Z_{12}\ge v_0$ on the event. Applying \eqref{eq:ultra} again yields $p^2/4\le3e^{-B_1}$, a contradiction.
+\end{proof}
+
+\begin{proof}[Verification of \eqref{eq:approx} and \eqref{eq:short}]
+At depth $j\to\infty$ with $j\le J$, apply Proposition~\ref{prop:rare} with $D_0=j^{1/(\xi+9\zeta)}\le d$. Choose the lower $u_0$ quantile $q$ of $A_{12}$. Neither entry is strictly less than $q$ except on a set of probability at most $2u_0$. If both lie in $[q,q+u_0)$ their difference is bounded by $u_0$. Otherwise \eqref{eq:strong} applies. Thus
+\begin{equation*}
+ \sup_{\operatorname{dist}(x,y)\le j}
+ \E\left|(T^jX^{12})_x-(T^jX^{12})_y\right|^2
+ \le C j^{-\zeta/(10(\xi+9\zeta))},
+\end{equation*}
+since $j\le k$ for all large $d$. Jensen's inequality bounds the squared $L^2$ distance of $(T^{2j}X^{12})_x$ from $(T^jX^{12})_x$ by the same quantity. The sum of the square roots over dyadic depths $j$ starting at any large dyadic $j_0$ tends to zero as $j_0\to\infty$, uniformly in $d$. For each fixed positive $m$, $(S^mX^{12})_x-R_x^{12}\to0$ in $L^2$ by \cite[Theorem 1.1]{local} and translation invariance. Expanding $T^{j_0}$ binomially, the term with $m=0$ costs at most $2^{1-j_0}$ in $L^2$. Let $d\to\infty$ and then $j_0\to\infty$ to prove \eqref{eq:approx}.
+
+Finally use $D_0=d$ and $j=J$ in Proposition~\ref{prop:rare}. When $a_*+\eps\le1$ take $q=a_*+\eps/2$. The quantile condition holds by the local law and \eqref{eq:approx}, giving \eqref{eq:short} with $C_0=c_0=1$. Otherwise $F$ is identically zero.
+\end{proof}
+
+\section{Deleting and restoring finitely many sites}\label{sec:sites}
+
+We give a cavity proof of part 3 of Theorem~\ref{thm:main}. It also gives the assertion for any transitive abelian quotient below once the neighborhood arrays at the prescribed sites have a common limit. The limit at bounded separations on equal-sided tori was described explicitly in \cite[Theorem 1.1]{sites}.
+
+Fix distinct sites $x_1,\ldots,x_m$ in $W$ and an arbitrary base point $x_0$ in $W$. Put $B=\{x_1,\ldots,x_m\}$ and write $\E_B$ for the law on the graph with $B$ absent, with spins extended by plus there. Couplings and fields off $B$ retain their original laws. Write $\E_0$ for the full law.
+\begin{lemma}\label{lem:cavity}
+Under $\E_B$, the joint arrays $R_{x_j}$ for $0\le j\le m$ converge to copies of the same realization of $\mathcal R_\mu$.
+\end{lemma}
+\begin{proof}
+We first transfer $L^2$ approximations under deletion. Given a spin configuration $\omega$ off $B$ and $e\in\{-1,1\}^B$, define
+\begin{equation*}
+ U_i(\omega)=\sum_{j\notin B:j\sim i}w_{ij}\omega_j,\qquad
+ L(e,\omega)=\sum_{i\in B} e_i(H_i+U_i(\omega))
+                  +\sum_{\{i,j\}\subset B:i\sim j}w_{ij}e_i e_j .
+\end{equation*}
+Let $z(\omega)=2^{-m}\sum_e e^{L(e,\omega)}$ and $Z=\av{z}_B$, where brackets indicate the Gibbs average on the deleted graph. Jensen's inequality over signs gives $z(\omega)\ge1$. For every fixed $p\ge1$, $\E Z^p\le C_{p,m}$, by Jensen's inequality and Gaussian moments since each $L(e,\omega)$ has bounded mean and variance over the independent added disorder. Thus for $0\le G\le1$ on $l$ exterior samples,
+\begin{equation}\label{eq:reverse}
+ \E_B G\le \E\big[ Z^l\av G_0\big]\le C_{2l,m}^{1/2}(\E_0G)^{1/2}.
+\end{equation}
+The first inequality uses $\av G_0=Z^{-l}\av{G\prod_{b=1}^l z(\omega^b)}_B$.
+
+Changing spins on $B$ affects an entry of $R$ by at most $m/d$ and one of $Y$ by at most $2\sqrt{m\,\operatorname{rank}P/n}$ by Cauchy--Schwarz. Apply \eqref{eq:reverse} with the spins on $B$ set to plus in the test. Equations \eqref{eq:approx} and \eqref{eq:proj} give $\E_B|R_{x_j}^{12}-Y_{x_j}^{12}|^2\to0$, and likewise for every fixed pair of replicas.
+
+We next verify that deletion preserves the law of all the $Y$ marks, even for disconnected $B$. Let $F$ be a bounded Lipschitz function of a fixed finite list of these marks. For $t>0$ change the fields on $B$ to independent draws of a fixed smooth probability density translated to $(t,t+1)$. For $j\notin B$, write $\xi_j=\sum_{i\in B:i\sim j}w_{ij}$ and set $H_j=H'_j-\xi_j$ with independent $H'_j\sim N(h,v)$. Keep all bonds independent with their original laws. The density ratio with respect to the original disorder is
+\begin{equation*}
+ D_t=\prod_{i\in B}\frac{q_t(H_i)}{\phi_v(H_i-h)}
+       \prod_{j\notin B}\exp\left(-\frac{2(H_j-h)\xi_j+\xi_j^2}{2v}\right),
+\end{equation*}
+where $q_t$ denotes the translated density and $\phi_v$ the centered normal density of variance $v$. At each fixed $t$, $\E D_t^2\le C_{t,m}$ for all large $d$. Indeed the exterior second moment equals $\E\exp(\sum_j \xi_j^2/v)$ with independent $\xi_j$ of maximum variance $O_m(1/d)$ and sum of variances at most $m\beta^2$.
+
+The local concentration estimate of \cite[Lemma 2.1]{bridge}, with the shifted modification in \cite{field}, gives
+\begin{equation}\label{eq:change}
+ \E_0[(F-\E_0 F)D_t]\longrightarrow0 .
+\end{equation}
+To detail the use of this estimate, first clip the exterior exponential factor of $D_t$ at a fixed $M$ and apply a Lipschitz cutoff on its $O_m(d)$ standardized coordinates at absolute value $d$. The cutoff error vanishes by the Gaussian tails, and the clipping error is $O_{t,m}(1/M)$. On the cutoff region the clipped function has Lipschitz constant polynomial in $d$ for fixed $t,M$. In the gauge of the first sample the signs, given the gauged inputs, are independent of the relative samples and have means $\tanh(hz_i/\sqrt v)$ for gauged standard field coordinates $z_i$. Average the cutoff ratio in these signs. This gives a local gauged test of polynomial Lipschitz norm, since the sign probabilities are uniformly Lipschitz and only $O_m(d)$ signs are used. The mark is gauge invariant. The concentration estimate applies by the rank and multiplicity bounds in Section~\ref{sec:inputs}. Take $d\to\infty$ and then $M\to\infty$.
+
+Under this altered disorder the Gibbs law conditional on all spins in $B$ being positive is the deleted Gibbs law on the exterior with fields $H'$. The relative mass of a nonempty negative set $I\subset B$ compared with the all-positive configuration has expectation at most $e^{-2t|I|+C_m}$, since the crossing bonds against the exterior spins have bounded total variance and the internal bonds have bounded Gaussian moments. More explicitly the relative weight is the exterior Gibbs mean of
+\begin{equation*}
+ \exp\left(-2\sum_{i\in I}H_i
+      -2\sum_{i\in I,j\notin B:i\sim j}w_{ij}\omega_j
+      -2\sum_{i\in I,j\in B\setminus I:i\sim j}w_{ij}\right)
+\end{equation*}
+and the averaging law is independent of these bonds. A union bound over subsets and replicas shows that $|\E_0 D_tF-\E_B F|\le C_{m,l}\|F\|_\infty e^{-2t}$. Use \eqref{eq:change} and let $t\to\infty$. The lemma follows from the original common limit, the approximation by $Y$ at each root, and the deleted approximation proved above.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:main}, part 3]
+For each prescribed site $i\in B$ the incident interaction field in sample $b$ is
+\begin{equation*}
+ U_i(\omega^b)+\sum_{j\in B:j\sim i}w_{ij}e_j^b .
+\end{equation*}
+Take a bounded continuous test $\Psi$ of these fields, the selected external fields, signs and base overlap array on $l$ replicas. Use $R_{x_0}$ with plus extension in $\Psi$, at vanishing cost by the uniform change bound above and tightness, which also follows from the moment estimates below. The expectation on the full graph is then
+\begin{equation}\label{eq:insertion}
+ \E\left[ Z^{-l}\left\langle 2^{-ml}
+       \sum_{e^1,\ldots,e^l}\exp\left(\sum_{b=1}^l L(e^b,\omega^b)\right)
+       \Psi\right\rangle_B\right].
+\end{equation}
+Replace $Z$ by $Z_M=M^{-1}\sum_{b=l+1}^{l+M}z(\omega^b)$ inside the brackets, using additional independent exterior samples. Since both denominators are at least one and $\E\av{|Z_M-Z|^2}_B\le C_m/M$, the error is $O_{m,l,\Psi}(M^{-1/2})$ by the Lipschitz bound $l$ for $u^{-l}$ on $[1,\infty)$ and Cauchy--Schwarz. The second moments of the exponential weights are uniformly bounded by Gaussian integration conditional on the exterior samples. This also gives uniform integrability and tightness of the selected fields after reweighting.
+
+At fixed $M$, conditional on the exterior samples, the rows $(U_i(\omega^b))_{b\le l+M}$ are independent centered Gaussian vectors, independent of the internal bonds and selected external fields, with covariance entries
+\begin{equation*}
+ \frac{\beta^2}{2d}\sum_{j\notin B:j\sim i}\omega_j^b\omega_j^{b'}
+ =\beta^2 R_i^{bb'}+O_m(d^{-1}).
+\end{equation*}
+Internal bonds vanish in $L^2$. Lemma~\ref{lem:cavity} and continuity of the nonnegative matrix square root therefore give a limit in \eqref{eq:insertion} with $Z_M$ in place of $Z$. All rows in this limit use the same random covariance $\beta^2\mathcal R_\mu$.
+
+On a complete graph of size $N$ take couplings of variance $\beta^2/(N-1)$. After deleting $m$ sites the variance matrix off the diagonal is $1/(N-1)$ in the normalization used in \cite{local}. The row sums tend to one and the normalized trace of its square vanishes. The local theorem there applies, and every row overlap differs from the full exterior overlap by $O_m(1/N)$. Thus the complete graph gives exactly the same limiting fixed-$M$ expression. The denominator approximation is uniform in $N$ by the same moment bounds. Letting $M\to\infty$ proves convergence and equality with the complete-graph limit. The latter has the explicit conditional description in \cite[Theorem 1.1]{sites}. In particular the random Gibbs probability table on the prescribed sites has this same limiting law, since its mixed moments are probabilities of replica patterns and its range is compact.
+\end{proof}
+
+\section{An extension to abelian quotients}\label{sec:quotient}
+
+Let $G$ be a finite abelian group generated by $g_1,\ldots,g_d$, with the simple undirected Cayley graph given by steps $\pm g_i$. Assume that for a fixed $\alpha_0>0$ every nonzero $z\in\mathbb Z^d$ with $\sum_i z_i g_i=0$ satisfies $\sum_i|z_i|>\alpha_0d$. Use the same Gaussian model with edge variance $\beta^2/(2d)$. Let $\nu$ be the law of $\sum_i U_i g_i$ where the $U_i$ are independent and uniform on $\{0,\ldots,m_i-1\}$ for positive integers $m_i$. Write $\widehat\nu(\chi)=\sum_{x\in G}\nu(x)\chi(x)$ for a character $\chi$ of $G$.
+
+\begin{theorem}\label{thm:quotient}
+Assume the comparison inputs used in Section~\ref{sec:inputs}. If $D((m_i)_{i\le d})\to0$ and
+\begin{equation}\label{eq:gap}
+ \limsup_d\max_{\chi\ne 1}|\widehat\nu(\chi)|<1 ,
+\end{equation}
+the global overlap array converges to $\mathcal R_\mu$ and the conclusion of part 3 of Theorem~\ref{thm:main} holds at arbitrary distinct prescribed sites.
+\end{theorem}
+\begin{proof}
+First we verify the spatial inputs. All balls of radius $o(d)$ are isomorphic as rooted graphs to their counterparts in $\mathbb Z^d$ for large $d$, since any extra vertex identification or edge would give a relation of length $o(d)$. Thus the lifts, extensions and short paths of Section~\ref{sec:inputs} have the same coordinate bounds. All connected deletions used there have size $o(d)$ and their internal edge bound is the same by this embedding. The involution $u\mapsto x+y-u$ still interchanges the poles and preserves the edge law. Left translations act transitively, so the concentration and local arguments apply with unchanged multiplicities.
+
+For the spectral projection choose $m=\lfloor c_1d\rfloor$ with $0<c_1<\min(\alpha_0/2,1/16)$. The normalized trace of $S^{2m}$ equals the return probability of the walk on $\mathbb Z^d$, by the relation hypothesis. It equals $\E Y^{2m}$ for $Y$ the average of $d$ independent cosines of uniform angles in $[0,2\pi]$, by Fourier inversion. Integrating $\PP(|Y|\ge t)\le 2e^{-dt^2/2}$ gives
+\begin{equation*}
+ \operatorname{rank}P/|G|\le 4^m\E Y^{2m}\le 2(8/d)^m m!\le 2(8c_1)^m .
+\end{equation*}
+This supplies the required exponential rank estimate. We therefore have \eqref{eq:approx} and \eqref{eq:short} on $G$.
+
+Independent coordinate reflections need not descend to this quotient. We use a grid with random representatives. Keep $b=\lfloor k/(4r)\rfloor$ and form small coordinate groups as in the preceding grid construction with $m_i$ in place of $u_i$. A small group has one bin consisting of its full coefficient box. Every large coordinate is divided into consecutive bins of length $b$, except possibly for a shorter final bin. For each bin in each group or coordinate draw two independent uniform representatives, independently across bins and groups. Index a group or coordinate by the ordered pairs of indices for its successive bins. The map to $G$ sums the generator multiples specified by the selected representatives. A unit edge changes the physical point by distance at most $2b$, since the two relevant bins coincide or are consecutive. The estimate \eqref{eq:gridcost} holds with $u_i=m_i$. The grid size bounds follow from $D((m_i))\to0$.
+
+Choose two indices with independent bins drawn with probabilities proportional to bin cardinalities. Use opposite fair coins to select the two representatives within their respective bins. Take the choices independent across groups. Both grid indices have the same product law. Given the bins and coin choices, different representatives are always used, even for coincident bins. Thus after averaging over the representatives the two physical points are independent with law $\nu$. By Lemma~\ref{lem:grid} their squared field difference tends to zero in expectation. The same statement holds after any common translation of the points.
+
+Let $Kf(x)=\sum_y \nu(y)f(x+y)$, use normalized counting measure for $\|\cdot\|_2$, and let $\bar F$ denote the spatial mean of $F$. Averaging the last estimate over the common translation gives
+\begin{equation*}
+ o(1)=2\E(\|F\|_2^2-\|KF\|_2^2)
+ \ge 2\left(1-\max_{\chi\ne1}|\widehat\nu(\chi)|^2\right)
+          \E\|F-\bar F\|_2^2 .
+\end{equation*}
+Use \eqref{eq:gap}, remove the lower clipping as in Theorem~\ref{thm:main} and apply \eqref{eq:approx}. The spatial mean of $R^{12}$ is $Q^{12}$. Translation invariance now gives $\E|R_x^{12}-Q^{12}|^2\to0$ at every prescribed site, uniformly in $x$. The local theorem and Section~\ref{sec:sites} complete the proof.
+\end{proof}
+
+\begin{corollary}
+Let $G=\mathbb Z/N\mathbb Z$ for primes $N$ with $\log N/(d\log d)\to\alpha\in(0,\xi+2\zeta)$. Choose the $d$ generators independently and uniformly in $G$. With probability tending to one over the generators, the hypotheses of Theorem~\ref{thm:quotient} hold with uniform bounds.
+\end{corollary}
+\begin{proof}
+There are at most $2^d\binom{2d}{d}$ vectors of $\ell^1$ norm at most $d$ by counting absolute values and signs. Each nonzero vector gives a relation with probability $1/N$ since $N$ is prime and eventually $N>d$. This proves the first hypothesis with $\alpha_0=1$ except on an event of vanishing probability. In particular all steps are distinct and every nonzero generator generates $G$.
+
+Fix $\alpha<\alpha'<\xi+2\zeta$ and take all $m_i=m=\lceil d^{\alpha'}\rceil$. Then $D((m_i))\to0$. For every nontrivial character the expectations of the absolute values of the single-coordinate Fourier coefficients equal
+\begin{equation*}
+ \frac1N\sum_{j=0}^{N-1}\left|\frac1m\sum_{l=0}^{m-1}e^{2\pi \mathrm i jl/N}\right|
+ \le \frac1N+\frac2N\sum_{j=1}^{\lfloor N/2\rfloor}
+                 \min\left(1,\frac{N}{2mj}\right)
+ \le \frac{C\log(2m)}m .
+\end{equation*}
+We used the geometric sum and $\sin(\pi j/N)\ge2j/N$ on the indicated range. Independence and Markov's inequality give
+\begin{equation*}
+ \PP\left(\max_{\chi\ne1}|\widehat\nu(\chi)|>\frac12\right)
+ \le 2N\left(\frac{C\log(2m)}m\right)^d=o(1) ,
+\end{equation*}
+as required.
+\end{proof}
+
+\begin{thebibliography}{9}
+\raggedright
+\bibitem{align} EA project. Rare disagreements of smoothed overlap arrays on high-dimensional tori. \texttt{EA\_rare\_alignment.tex}.
+\bibitem{field} EA project. A change of variables for the gauged Gaussian field. \texttt{EA\_field\_transport.tex}.
+\bibitem{local} EA project. The local overlap array at identical disorder. \texttt{EA\_local\_RPC.tex}.
+\bibitem{sites} EA project. Prescribed sites in a high-dimensional torus. \texttt{EA\_fixed\_sites\_v2.tex}.
+\bibitem{bridge} EA project. Long paths as probes of joint overlaps. \texttt{EA\_bridge.tex}.
+\bibitem{shift} EA project. Shifted Gaussian fields in the connected-set identities. \texttt{EA\_shifted\_bridge.tex}.
+\bibitem{short} EA project. A comparison for rare two-replica events. \texttt{EA\_rare\_deletion.tex}.
+\bibitem{lift} EA project. A second moment comparison for long random deletions. \texttt{EA\_restarted\_lift\_v3.tex}.
+
+\end{thebibliography}
+\end{document}

@@ -1,0 +1,191 @@
+\documentclass[11pt]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,microtype}
+\usepackage[a4paper,margin=1.07in]{geometry}
+\usepackage[colorlinks=true,allcolors=blue]{hyperref}
+\newcommand{\E}{\mathbb E}
+\newcommand{\PP}{\mathbb P}
+\newcommand{\Var}{\operatorname{Var}}
+\newcommand{\Cov}{\operatorname{Cov}}
+\newcommand{\tr}{\operatorname{tr}}
+\newcommand{\sech}{\operatorname{sech}}
+\newcommand{\one}{\mathbf 1}
+\newcommand{\av}[1]{\langle #1\rangle}
+\newcommand{\dd}{\,\mathrm d}
+\newcommand{\pn}[1]{\|#1\|_{2,n}}
+\newcommand{\mV}{\mathcal V}
+\newcommand{\osc}{\mathrm{osc}}
+\newcommand{\R}{\mathbb R}
+\newcommand{\fg}{\mathfrak g}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{proposition}[theorem]{Proposition}
+\numberwithin{equation}{section}
+\setlength{\emergencystretch}{1.3em}
+\title{Exponential overlap tails from analytic continuation of high moments}
+\author{EA project research note}
+\date{17 December 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+The small shared field estimate in the companion disorder-chaos manuscript implies exponential concentration against arbitrary deterministic Euclidean probes at every interior pair of correlations. This yields the projected overlap law for all deterministic contractions of sublinear squared Hilbert--Schmidt norm, including signed projections with large absolute row sums. A separate pressure input extends the result to shifted or deterministic nonzero fields, including field correlations equal to either endpoint.
+\end{abstract}
+
+\section{Statement}
+Use the notation of \cite{curve}. On symmetric nonnegative profiles $S$ with zero diagonal, row sums at most one, mean row deficit tending to zero and $\tr(S^2)=o(n)$, take two Gaussian Ising systems at fixed inverse temperature $\beta>0$ and centered Gaussian site fields of variance $v>0$. The bond and field correlations are $\rho,\eta$. Given the two disorders let $X=\sigma\tau$ be the product of two independent Gibbs draws. Let $r(\rho,\eta)$ be the scalar solution in \cite[Section 1]{curve}. We impose the one-system and scalar assumptions in that theorem. We need only the following properties.
+\begin{enumerate}
+ \item $r$ is real analytic on $(-1,1)^2$ and bounded there by one.
+ \item For each subset $I$ of sites, $\E\av{\prod_{i\in I}X_i}$ has a series in $\rho,\eta$ whose coefficients are nonnegative and sum to at most one. This follows by Hermite expansion of the single-system Gibbs expectation of the spin monomial.
+ \item For $0<\rho<t_*$ fixed and all sufficiently small $\eta>0$, for every deterministic sequence $\|y\|_2\le\sqrt n$,
+ \begin{equation}\label{flat}
+  \limsup_n n^{-1}\E\log\av{\exp\{\lambda n Z_y^2\}}
+       \le C e^{-c/\eta},\qquad
+  Z_y=n^{-1}y\cdot(X-r(\rho,\eta)\one),
+ \end{equation}
+ with $\lambda>0$ fixed. The sample log moment divided by $n$ has Gaussian Lipschitz constant at most $C/\sqrt n$.
+\end{enumerate}
+For the last property take $M=|S|+yy^\top/n$ in Sections 2--3 of \cite{curve}. These sections require only a positive semidefinite majorant of $\pm S$ of bounded operator norm and trace $o(n)$. At the end of the interpolation the exponential moment bound holds before the final use of Jensen, at $\lambda=\lambda_0/2$. The variable $u$ there satisfies $\eta=u-\rho\beta^2 K(vu)/v$, so $\eta\ge(1-\rho)u$. All sufficiently small $\eta$ are reached by continuity and strict monotonicity. The sample log moment bound on derivatives follows by subtracting two log partition sums, each with exponent having Gaussian Lipschitz constant $O(\sqrt n)$, then dividing by $n$.
+
+\begin{theorem}\label{t:main}
+For every $(\rho,\eta)\in(-1,1)^2$ and $\epsilon>0$ there is a $c_\epsilon>0$ such that for all sufficiently large $n$,
+\begin{equation}\label{tail}
+ \sup_{\|y\|_2\le\sqrt n}
+ \E\av{\one_{\{|Z_y|>\epsilon\}}}\le e^{-c_\epsilon n}.
+\end{equation}
+For every deterministic real matrix $P$ with $n$ columns, $\|P\|_{\rm op}\le1$ and $\tr(P^\top P)=o(n)$,
+\begin{equation}\label{proj}
+ \E\av{\one_{\{\|P(X-r\one)\|_2>\epsilon\sqrt n\}}}\le e^{-c'_\epsilon n}
+\end{equation}
+for all sufficiently large $n$. Consequently the normalized second moment tends to zero.
+\end{theorem}
+
+There is no assumption on the sum of the absolute values of the entries of $P^\top P$. A direct power-series bound on the quadratic form would encounter precisely this quantity. We work with higher moments of a linear statistic before taking a net.
+\section{A propagation lemma}
+\begin{lemma}\label{prop}
+Let $k_n\to\infty$ be positive integers and let $H_n$ be holomorphic on a complex neighborhood of the real interval $(-1,1)$ with $|H_n|^{1/k_n}$ uniformly bounded on compact subsets. Suppose for all small enough $t>0$,
+\[
+ \limsup_n |H_n(t)|^{1/k_n}\le C e^{-c/t}.
+\]
+Then $|H_n(t)|^{1/k_n}\to0$ for all $-1<t<1$. The same conclusion holds when the limsup is zero on any nonempty open subinterval.
+\end{lemma}
+
+\begin{proof}
+Choose $R>0$ with the closed disk of radius $R$ about zero inside the domain and with $|H_n|\le M^{k_n}$ there. Fix $0<\delta<R/16$ small. For large $n$ there is a subset $A_n$ of $[\delta,2\delta]$ of length at least $\delta/2$ on which $|H_n|^{1/k_n}\le C' e^{-c/(2\delta)}$. Indeed the exceptional indicator tends pointwise to zero if $C'>C$, so use dominated convergence at this fixed $\delta$.
+
+Put $m=\lceil k_n/\sqrt\delta\rceil$. Choose $m$ real nodes $t_j$ in $A_n$ of mutual spacing at least $\delta/(5m)$, by greedily deleting intervals of total length at most $2\delta/5$. Order them increasingly. For $|z|\le R/8$ the sum of absolute Lagrange interpolation weights at $z$ is at most $(C_R/\delta)^m$. In fact the denominator at node $j$ is bounded below by
+\[
+ (\delta/(5m))^{m-1}(j-1)!(m-j)! ,
+\]
+and the numerator is bounded by $(R/4)^{m-1}$. Summing gives the claim by the factorial bound. The remainder is the contour integral on $|\xi|=R$ of
+\[
+ \frac{H_n(\xi)}{2\pi\mathrm i(\xi-z)}
+   \prod_{j=1}^m\frac{z-t_j}{\xi-t_j}\,\mathrm d\xi ,
+\]
+with absolute value at most $2M^{k_n} 2^{-m}$. Therefore
+\[
+ \limsup_n\ \sup_{|z|\le R/8}|H_n(z)|^{1/k_n}
+ \le C'e^{-c/(2\delta)}(C_R/\delta)^{1/\sqrt\delta}
+       +M 2^{-1/\sqrt\delta}.
+\]
+Sending $\delta$ to zero gives zero. Hadamard's three-circles theorem, taking $k_n$-th roots, propagates the conclusion along a finite chain of overlapping disks to any given point of the interval. If the initial limsup is zero on an open interval, translate the center to an interior point there and apply the same argument.
+\end{proof}
+
+\section{Proof of the theorem}
+Take arbitrary deterministic probes $\|y\|_2\le\sqrt n$ and arbitrary even integers $k=k_n\to\infty$ with $k=o(n)$. Define
+\[
+ H_n(\rho,\eta)=\E\av{Z_y^k}.
+\]
+These functions extend holomorphically in either variable near every interior real point while the other variable is real and fixed. They satisfy
+\begin{equation}\label{bound}
+ |H_n(\rho,\eta)|\le (1+|r(\rho,\eta)|)^k
+\end{equation}
+on any such neighborhood in the unit bidisk where $r$ is analytically extended. Indeed expand the product into spin monomials, reduce repeated indices modulo two and use property 2. The sum of the absolute values of the scalar coefficients $y_i/n$ is at most one. The resulting bound \eqref{bound} has no dimension-dependent factor.
+
+Fix $0<\rho<t_*$. At every sufficiently small fixed $\eta>0$, let $b=C_0e^{-c/\eta}$ with $C_0$ large enough that the expected normalized log moment in \eqref{flat} is at most $b$ eventually. By Gaussian concentration its sample value is at most $2b$ outside an event of probability at most $2\exp(-c_1nb^2)$. On that event of good concentration, the conditional Gibbs probability of $|Z_y|>\sqrt{3b/\lambda}$ is at most $\exp(-nb)$. The bound $|Z_y|\le2$ and $k=o(n)$ imply
+\[
+ \limsup_n H_n(\rho,\eta)^{1/k_n}\le\sqrt{3b/\lambda}.
+\]
+Apply Lemma~\ref{prop} first in $\eta$ for fixed $0<\rho<t_*$, then in $\rho$ for fixed $\eta\in(-1,1)$. The one-variable complex neighborhoods exist by the real analytic scalar implicit function and can be chosen consistently along the real interval by uniqueness on intersections. We obtain
+\[
+ \big(\E\av{|Z_y|^{k_n}}\big)^{1/k_n}\longrightarrow0
+\]
+at every interior pair, for every such sequence of probes and exponents.
+
+This implies \eqref{tail}. Otherwise, along a subsequence some probes would give probabilities $\ge e^{-r_n}$ with $r_n=o(n)$. Choose an even $k_n\to\infty$, $k_n=o(n)$ and $r_n/k_n\to0$, for example the next even integer above $\sqrt{n(1+r_n)}$. Then the moment root is bounded below by $\epsilon e^{-r_n/k_n}$, a contradiction. The proof works on any subsequence.
+
+Finally retain only the singular values of $P$ exceeding $\epsilon/4$. Their number is $o(n)$ and the discarded part contributes at most $(\epsilon/2)\sqrt n$ in norm. A half-net on the unit sphere of the retained right singular subspace has size at most $5^{o(n)}$. If the event in \eqref{proj} holds, there is a net point $u$ with $|u\cdot(X-r\one)|>(\epsilon/4)\sqrt n$. Apply \eqref{tail} with $y=\sqrt n\,u$ and take a union bound. The normalized squared norm is bounded by four, giving the last assertion.
+\section{Shifted fields and the two field-correlation endpoints}
+
+The pair estimate of \cite[Theorem 7.1]{fields} gives a second initial condition for the high-moment argument. It allows any shift and includes two systems with exactly the same fields. It assumes pressure equality for a one-system trial measure.
+
+\begin{corollary}\label{edge}
+Use the graph and bond model above at $B=\beta^2>0$, now with fields $H_i=h+\sqrt v\,g_i$ for $h\in\R$ and $v>0$. Assume that the mean pressure converges to $\mathcal P(\mu)$ as in \cite{fields}. Put $f_\mu(x)=\partial_x\Phi_\mu(0,x)$. Suppose that for some $a\in(0,1]$ and bounded smooth $F$ with bounded first derivative, with $D=v+Ba$,
+\[
+ f_\mu(x)=\E F(x+\sqrt{Ba}\,G),\qquad
+ \E F(h+\sqrt D\,G)^2=a,\qquad B\E F'(h+\sqrt D\,G)^2\le1 .
+\]
+Here $G$ is standard normal. Define $K(c)=\E F(Y_1)F(Y_2)$ for Gaussian inputs with means $h$, variances $D$ and covariance $c$. For every
+\[
+ |\rho|<1,\qquad |\eta|\le1
+\]
+the conclusions \eqref{tail} and \eqref{proj} hold with $r$ the unique solution in $[-a,a]$ of
+\[
+ r=K(v\eta+B\rho r).
+\]
+\end{corollary}
+
+\begin{proof}
+Cauchy--Schwarz and Gaussian differentiation give $|K|\le a$ and $|K'|\le1/B$. The scalar map is a contraction. Its argument is strictly inside $(-D,D)$, so the solution is analytic in $\rho$ for each fixed $\eta\in[-1,1]$, by Hermite expansion and the analytic implicit function theorem. We work at that fixed $\eta$ throughout. For the spin monomials, the absolute coefficient sum bound as a series in $\rho$ still holds when $\eta=\pm1$, because the original bivariate coefficients have total mass at most one.
+
+For sufficiently small bond correlation $\rho$ of a suitable sign we can take
+\[
+ u=\eta+(B/v)\rho r\ \in [-1,1].
+\]
+For $|\eta|<1$ either sign works near zero. At $\eta=\pm1$ with $K(v\eta)\ne0$, choose the sign such that $\eta\rho K(v\eta)<0$. By continuity $r$ retains the sign of $K(v\eta)$ near zero. If $K(v\eta)=0$ then $r=0$ and $u=\eta$. Thus there is always a nonempty open interval of admissible $\rho$ on one side of zero.
+
+Fix such $\rho$, write $\epsilon_0=\operatorname{sign}\rho$ and take
+\[
+ M=|S|+yy^\top/n,\qquad A(X)=(X-r\one)^\top M(X-r\one).
+\]
+Here $|S|=(S^2)^{1/2}$ and $\|y\|_2\le\sqrt n$. At independent bonds and field correlation $u$, the field pairs are independent across sites with the same joint law. The product of the two scalar field responses has mean $K(vu)=r$ by adding independent Gaussian noises of variance $Ba$. Since $\tr M=o(n)$ and $0\preceq M\preceq2I$, \cite[Theorem 7.1]{fields} implies
+\[
+ \frac1n\E\log\av{\exp\{\lambda_0 A(X)\}}_{0,u}\longrightarrow0
+\]
+for some fixed $\lambda_0>0$.
+
+Interpolate for $0\le t\le|\rho|$ at correlations $\rho(t)=\epsilon_0 t$ and $\eta(t)=u-\epsilon_0 tBr/v$. The admissible field correlations lie on the segment from $u$ to $\eta$. Let $L(t,\lambda)$ be the normalized expected logarithmic moment of $\lambda A$ at these correlations. As in \cite[Section 3]{curve}, Gaussian differentiation gives
+\[
+ \partial_t L\le B\partial_\lambda L+2B(1-\one^\top S\one/n).
+\]
+Indeed the sign $\epsilon_0$ multiplies both quadratics and each sign is dominated by $M$ after centering. The law of a mixed pair from two tilted draws has relative entropy against the original product bounded by that of one tilted pair, so its expectation of $A$ is at most the same-pair expectation. At a singular endpoint use continuity. If the field correlation stays identically $\pm1$, only the bond covariance varies and $r=0$, giving the same computation conditional on the common field.
+
+Restrict $|\rho|<\lambda_0/(2B)$ and integrate along $\lambda=\lambda_0-Bt$. As $A\ge n Z_y^2$, the limit in \eqref{flat} at this target pair is zero for $\lambda=\lambda_0/2$. The Gaussian Lipschitz constant used there is unchanged up to a fixed factor, also at singular field correlation. It follows that for any even $k_n\to\infty$ with $k_n=o(n)$ the $k_n$-th root of $\E\av{Z_y^{k_n}}$ tends to zero on this open interval of $\rho$. Indeed use the argument of Section 3 with arbitrary fixed $b>0$ and then let $b$ decrease to zero.
+
+Apply the open-interval part of Lemma~\ref{prop} in $\rho$ alone, including for $\eta=\pm1$. This gives the moment conclusion everywhere on $(-1,1)$. The same contradiction and net arguments prove both exponential bounds.
+\end{proof}
+
+The sign choice in this proof matters when both systems see identical fields. For $\eta=1$ the initial interval has negative bond correlation. Analyticity propagates the conclusion to positive bond correlations even arbitrarily close to one, with the pair fixed during the size limit. No claim of a uniform exponent as $|\rho|$ tends to one is made.
+
+\section{An alternative input including deterministic fields}
+
+\begin{corollary}\label{det}
+Suppose $v\ge0$, $h^2+v>0$ and the hypotheses of the coupled upper bound \cite[Theorem 1.1]{coupled} hold for a fixed measure $\mu$ with $a=\min\operatorname{supp}\mu>0$. Assume also that the marginal normalized expected log partition sum converges to $\mathcal P(\mu)$. Then the exponential bounds \eqref{tail} and \eqref{proj} hold for all $|\rho|<1$, $|\eta|\le1$ with $F(x)=\Phi_{\mu,x}(a,x)$ and the scalar solution of Corollary~\ref{edge}. They include $v=0$ and $h\ne0$.
+\end{corollary}
+
+\begin{proof}
+Only the small-correlation pressure upper bound of \cite[Theorem 1.1]{coupled} is used. Fix $\eta$, take an arbitrary deterministic sequence $\|y\|_2\le\sqrt n$, and put $M=|S|+yy^\top/n$. This majorizes both signs of $S$, has operator norm at most two and has trace $o(n)$. Subtracting the two marginal log partition sums from the coupled upper bound gives, on a fixed open interval of $\rho$ containing zero,
+\[
+ 0\le\frac1n\E\log\av{e^{\lambda_* n Z_y^2}}
+ \le\frac1n\E\log\av{\exp\{\lambda_*(X-r\one)^\top M(X-r\one)\}}
+ \longrightarrow0 .
+\]
+This replaces the initial interpolation of Section 4. The Gaussian Lipschitz bound and the Hermite expansion are unchanged when the field is deterministic. The argument $v\eta+B\rho r$ stays strictly inside $(-D,D)$ since $a>0$ and $|\rho|<1$, so the scalar solution remains analytic in $\rho$. Apply Section 3 with arbitrary fixed $b>0$, let $b$ tend to zero and then use the open-interval version of Lemma~\ref{prop} in $\rho$ alone. The high-moment conclusion and the final net argument give the two assertions.
+\end{proof}
+
+\begin{thebibliography}{9}
+\bibitem{coupled} EA project, \emph{A coupled Parisi upper bound on diffuse graphs with a constant or Gaussian external field}, \texttt{EA\_coupled\_trial.tex}, Theorem 1.1 only.
+\bibitem{fields} EA project, \emph{What do all the site fields predict? A conditional Parisi bound on diffuse graphs}, companion research draft, \texttt{EA\_field\_only.tex}.
+\bibitem{curve} EA project, \emph{The overlap at correlated disorder on diffuse graphs in a centered Gaussian field}, companion research draft, \texttt{EA\_chaos\_curve.tex}.
+\end{thebibliography}
+\end{document}

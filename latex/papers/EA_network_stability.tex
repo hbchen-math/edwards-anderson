@@ -1,0 +1,190 @@
+\documentclass[11pt]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,microtype}
+\usepackage[a4paper,margin=1.02in]{geometry}
+\usepackage[colorlinks=true,allcolors=blue]{hyperref}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{proposition}[theorem]{Proposition}
+\numberwithin{equation}{section}
+\newcommand{\E}{\mathbb E}
+\newcommand{\PP}{\mathbb P}
+\newcommand{\R}{\mathbb R}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\one}{\mathbf 1}
+\newcommand{\eps}{\varepsilon}
+\setlength{\emergencystretch}{1.5em}
+\title{Noise stability on prescribed connected sets in the planar spin glass\\
+\large Arbitrary routes, boundary effects and a consequence for relative spins}
+\author{EA project research note}
+\date{December 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+For a deterministic connected set of $n$ bonds in a free Gaussian square, the expected fraction of changed optimizing signs tends to zero under any independent Gaussian perturbation with bounded sum of correlation deficits. The set may touch the rim and the perturbation may act anywhere. The proof extends the three-state argument for a straight line. We take local limits along a bounded-step ordering, estimate the disagreement leaving a thickened section of the ordering, and count witnesses using the areas of the resulting tubes. For the relative-spin Hermite expansion no prescribed connected network of size $O(r)$ can capture a positive fraction of $r$ occupied bonds at linear degree with nonvanishing probability. This applies to each individual pair of probes and each individual prescribed route.
+\end{abstract}
+
+\section{Results}
+
+Write $u_e(J)=\sigma_i\sigma_j$ for the bond signs maximizing $\sum_{e=ij}J_e\sigma_i\sigma_j$ on a free nearest-neighbor square $\Lambda$. The $J_e$ are independent standard normals. For a deterministic profile $p_e\in[0,1]$ set
+\[
+         J'_e=(1-p_e)J_e+\sqrt{2p_e-p_e^2}\, Z_e
+\]
+with independent standard normals $Z_e$ independent of $J$. A set of bonds is connected if its edges and incident vertices form a connected graph.
+
+\begin{theorem}\label{t:main}
+Let $A$ be any deterministic connected set of $n$ bonds of $\Lambda$. As $n\to\infty$,
+\begin{equation}\label{e:stability}
+          \frac1n\sum_{e\in A}\PP(u_e(J)\ne u_e(J'))\longrightarrow0
+          \qquad\text{whenever}\qquad \sup_n\sum_g p_g<\infty .
+\end{equation}
+The result is uniform in the containing square, the location and geometry of the set, and the profile with a fixed total bound. It also holds for subsets of growing size contained in connected sets of at most a constant times their own size.
+\end{theorem}
+
+For $f=\sigma_x\sigma_y$ with any two distinct prescribed sites write $\pi_f(\alpha)=(\E f H_\alpha)^2$ for its law on the normalized product Hermite indices. For an edge set $S$ define
+\[
+          S^*(\alpha)=\#\{e\in S:\alpha_e>0\},\qquad
+          D_S(\alpha)=\sum_{e\in S}\alpha_e .
+\]
+\begin{corollary}\label{c:main}
+As $r\to\infty$, uniformly over probes and deterministic $S$ contained in a connected network of at most $C r$ edges, for every fixed $C,M,\varepsilon>0$,
+\begin{equation}\label{e:mass}
+       \pi_f\{S^*\ge\varepsilon r,\ D_S\le Mr\}\longrightarrow0 .
+\end{equation}
+\end{corollary}
+\begin{proof}
+There is nothing to prove unless $\varepsilon r\le |S|\le Cr$. Use Theorem~\ref{t:main} on $S$ with $p_e=1/|S|$ there and zero elsewhere. The one-coordinate estimate of \cite[Section 4]{width} then proves the assertion, since the degree and occupation bounds can be rewritten with constants at the $|S|$ scale.
+\end{proof}
+
+\section{Observation along an ordered list}
+
+Use the lexicographically first endpoint of a bond as its base. A list of distinct bonds is called a bounded-step list if the sup norm distances of consecutive bases are at most some fixed $L$. We start with lists deep inside the square, meaning the minimum distance from their edges to the rim tends to infinity.
+
+\begin{lemma}\label{l:list}
+Let the root be the base of a uniform index of a growing deep bounded-step list. Start with common iid Gaussian disorder $G$, and make four copies using deterministic profiles with bounded total deficit as in Theorem~\ref{t:main} and innovations independent of the parent. Then for every fixed radius the probability of four different bond words on that neighborhood tends to zero.
+\end{lemma}
+
+This is the geometric input of the straight-line argument \cite{support}. We give the changes needed to its proof. In particular an ordering may turn, revisit a neighborhood, or fill a region of positive area. A horizontal-stationarity argument without a mark for the ordering would not apply.
+
+\begin{proof}
+Translate to the root and pass to joint local limits, including the two-sided sequence of list bonds at every fixed index offset. Denote their bases in the limit by $x_i$, $i\in\Z$, with $x_0=0$. They stay within distance $L|i|$ of the origin. Every bond appears at most once and a site can be the base of at most two list bonds. The law is invariant under increasing the index by one and recentering the fields at the new base. This follows from the uniform finite index by ignoring end effects. It provides equality of probabilities of the same test around the successive bases, with fixed offsets allowed.
+
+The independent root and bounded overlap show that all four disorders converge locally to the same iid disorder. Indeed the expected total squared difference of any copy from $G$ is at most twice the total deficit. The four optimizing fields are ground states. As in \cite[Section 2]{support}, their expected score losses in the parent are bounded by a constant, by Gaussian regression. Let $D$ be the union of their pairwise disagreements on the dual lattice. We use dual vertices indexed by a fixed translate of $\Z^2$.
+
+\paragraph{Boundary counts for tubes.}
+For $N,H\ge1$ and integer $h\in[H,2H]$ let $V_h$ consist of dual vertices within sup norm distance $h$ of some $x_i$, $1\le i\le N$, using the fixed identification with $\Z^2$. Let $b(V_h)$ be the number of edges of $D$ having exactly one endpoint there. We claim that for $N\ge H$ one has
+\begin{equation}\label{e:tubes}
+        \frac1{H+1}\sum_{h=H}^{2H}\E b(V_h)
+                        \le C_L N\,\varepsilon_H,\qquad
+                         \varepsilon_H\longrightarrow0 .
+\end{equation}
+All expectations here are for the list-rooted limit.
+
+To prove the claim uniformly before taking the limit, the area principle \cite[Section 2]{remote} implies that the expected number of incident disagreement edges in any deterministic square window of side, say, $10H$ is at most $\varepsilon_H H^2$, with $\varepsilon_H\to0$ uniformly. One may count both directions and use a fixed enlargement for dual indexing. Indeed every marginal is iid Gaussian, score losses in the parent are tight and the mean squared local differences at the independent uniform window root tend to zero. If uniformity failed, choose deterministic violating windows along a sequence and apply that principle there. This applies separately to each copy versus the parent, which suffices by a union bound.
+
+For each placement of the initial root, cover $V_{2H}$ and its nearest neighbors by at most $C_L(1+N/H)$ such squares. This can be done by grouping successive list indices in runs of at most $\max(1,\lfloor H/(1+L)\rfloor)$ steps. The centers and covering squares are deterministic given the root index, independent of the disorder. For fixed $N,H$ they fit eventually by depth, with missing list ends negligible. A dual edge leaves at most one of the integer neighborhoods $V_h$ since distance to the set of bases changes by at most one across an edge. Sum the area estimates, divide by $H+1$ and pass to the limit at fixed $H,N$ to get \eqref{e:tubes}. Thus along $H\to\infty$, $N\ge H$ tending to infinity we can choose deterministic radii $h\in[H,2H]$ such that
+\[
+                       \E b(V_h)=o(N).
+\]
+All fixed-radius neighborhoods of the $N$ indicated bases are eventually inside these sets.
+
+\paragraph{One wall and the tree representation.}
+The proof of \cite[Lemma 3.1]{support} applies with $V_h$ instead of a rectangle. Test a fixed vertex offset from the root at all $x_i$, $1\le i\le N$, at multiplicity at most two. The expected count is $N$ times the probability at the root. The number of degree-four vertices of a pair discrepancy in $V_h$ is at most $b(V_h)$ by the forest count including boundary half-edges. This excludes branch points at each fixed offset. The number of walls meeting $V_h$ is also bounded by $b(V_h)$. Hence the same count excludes extreme marks on walls. For extreme endpoints of rungs between a pair of walls, first impose a fixed length bound. Rungs from the tested offsets then fit inside $V_h$ for all large $H$. Retain a fixed fraction mutually disjoint and representing different wall pairs. Contracting the wall segments joining endpoints gives a simple planar graph on the walls meeting $V_h$, so the expected count is $o(N)$. The length bound may then grow. These two recurrence facts, the positive flexibilities and the finite parent shifts in \cite[Lemma 3.1]{support} exclude two different walls. The shifts are permitted since the root is independent of the parent and every fixed neighborhood has coupling multipliers tending to one in probability by bounded overlap. Thus each pair discrepancy is empty or a single double ray.
+
+The tree of tight odd cuts from \cite[Lemma 4.1]{support} uses only bounded score losses, bounded overlap at the uniform root and local convergence to a common disorder. It therefore supplies exactly the same representation here. In the deterministic contraction and witness counts \cite[Sections 4--5]{support}, the finite vertex set called $V$ there may be any finite set of dual vertices. Indeed each component is taken from the internal variable edges, and vertices with outgoing variable edges are marked. Each internal segment of a discrepancy path still has two distinct marked ends. The proof uses only this fact, the tree representation and the specified boxes and connecting paths inside $V$.
+
+\paragraph{Counting witnesses along the list.}
+Recall that a witness is a finite connected graph of variable edges distinguishing the four labels pairwise. If four distinct fields occur with positive probability, the single-wall property gives a positive probability $p_0$ of finding such a witness in some fixed box of radius $R$ around the root, as in \cite[Section 6]{support}. Choose one when present by a translated deterministic rule at each of the $N$ bases. Their expected number of successes is $p_0N$. Greedily retain vertex-disjoint witnesses. No radius-$R$ box meets the boxes of more than a constant $C_R$ other indices, by bounded multiplicity of bases, so the expected retained number is at least $c_Rp_0N$.
+
+Consider any subcollection of the retained witnesses and a choice of subtrees containing the marked-leaf skeletons with at most one member of the subcollection inside each branch off a chosen subtree. Suppose the expected total number $s_*$ of terminal nodes of the chosen subtrees is $o(N)$. Then the expected size of the subcollection is $o(N)$. To see this group the indices into blocks of fixed length $k$. Their candidate boxes fit in a common finite radius about the first base of the block. By the single-wall property, for any $\varepsilon>0$ one can choose a larger fixed inner radius so the first path condition of \cite[Proposition 5.1]{support} holds except with probability at most $\varepsilon$. It suffices to join the successful candidates for each pair. A still larger fixed outer radius ensures that all edges of each pair discrepancy in the inner box are joined within the outer box except with probability at most $\varepsilon$, on blocks with successes. These choices apply to all blocks by stationarity under shifts of the index, before retaining a subcollection. The resulting boxes fit for large $H$.
+
+Omit failed blocks at expected cost at most $2\varepsilon N$ and a remainder of at most $k$ indices. Color the blocks so that outer boxes within each color are disjoint. A deterministic finite number $M$ of colors suffices since the first bases have bounded multiplicity, even if the coloring itself depends on the marked sequence. Apply the deterministic count of \cite[Proposition 5.1]{support} to each color with the same subtrees. The number of boxes summed across colors is at most $N/k$. The expected subcollection size divided by $N$ has upper limit at most
+\[
+                 2\varepsilon+C/k+\limsup C k M\,\E s_*/N
+                      =2\varepsilon+C/k .
+\]
+This proves the assertion by sending $k$ to infinity and $\varepsilon$ to zero.
+
+Apply it first to one representative witness per occupied branch off the original skeletons, whose total terminal count is at most $b(V_h)$. The expected number of occupied branches is $o(N)$. Enlarge the skeletons along the chains of good splits of those branches as in \cite[Section 6]{support}. The same argument now applies to every retained witness, since no such witness remains in a branch off the enlarged skeletons. This contradicts their positive expected density. The proof of Lemma~\ref{l:list} is complete.
+\end{proof}
+
+\section{From lists to connected sets}
+
+For any growing deep bounded-step list use an interval to mean a consecutive range of its indices. The proof of \cite[Theorem 1.1]{stable} now gives
+\begin{equation}\label{e:list}
+   \frac1n\sum_{e\text{ in list}}\PP(u_e(J)\ne u_e(J'))\longrightarrow0
+\end{equation}
+for $p_e=1/n$ on the list and zero elsewhere. Here is why this substitution is valid. Each sublist has the same step bound and depth bound. The only geometric input in the nested-interval construction is the estimate on four different words for a child of fixed maximum length $l$ inside a long parent, averaged over the child containing a uniform parent index. This child lies in the radius-$Ll+2$ neighborhood of the chosen base, so Lemma~\ref{l:list} supplies that estimate. Turning off the perturbation on the child costs at most $O(l\sqrt{Q/N})$ for parent length $N$ and fixed total parameter $Q$ as before. The score sampler uses uniform bonds on the list, which are uniform indices by distinctness. All remaining steps, including the conditioning, the threshold rotation and the list of predictors, concern only sets of independent coordinates and their cardinalities.
+
+Every finite connected set of bonds can be listed with a numerical step bound. Take a spanning tree of its line graph, in which bonds are adjacent if they share an endpoint. Traverse this rooted tree in depth-first order, recording vertices of even depth upon entry and of odd depth upon final departure. Every vertex is recorded once. The distance in the tree between successive records is at most three. Indeed during a descent every even depth records an entry, during an ascent every odd depth records a departure, and each leaf supplies a record. At a turn from ascent to descent through a parent with another child, either the child just completed or the child being entered supplies a record next to the turn. These observations bound every gap by three steps of the traversal. Consecutive bases in the resulting list therefore have bounded distance. This proves \eqref{e:list} for all deep connected sets.
+
+\paragraph{Class probabilities.}
+Let $C_e$ be the cut of edges on which the two optimizing words constrained at $e$ differ. Use the notation
+\[
+     \Gamma_A=\frac1{|A|^2}\sum_{e,f\in A}\PP(C_e=C_f).
+\]
+Equation \eqref{e:list} and the lower bound of \cite[Theorem 1.1]{critical} give $\Gamma_A\to0$ for deep connected sets. We next remove the depth requirement.
+
+\paragraph{The rim.}
+Fix $d\ge1$. Let $A_{\rm near}$ be the edges of $A$ at distance below $d$ from a side of the square. We claim
+\begin{equation}\label{e:near}
+   \frac1{n^2}\sum_{e,f\in A_{\rm near}}\PP(C_e=C_f)\longrightarrow0 .
+\end{equation}
+It suffices to treat subsequences on which $|A_{\rm near}|\ge c n$ with $c>0$. Perturb these edges at deficit $1/|A_{\rm near}|$. For each bond the probability of a changed sign is bounded by that under perturbing \emph{all} bonds at this same deficit, by the nonnegative squared Hermite coefficients. On each side and for each of the finitely many depths and orientations in question the relevant bonds are contained in a fitting deterministic interval of length at most $n+2$, by connectivity of the original set.
+
+We use the boundary comparison in the section on two deep windows in \cite{rim}, based on the half-plane theorem \cite{adns}. It states that at a uniform anchor on any deterministic fitting side interval of growing length the word at fixed depth agrees with a fixed measurable function of the iid half-plane extension, with error tending to zero. Couple the two extensions at the same deficit on all bonds. The two outputs of that fixed function agree with probability tending to one, by continuity of Gaussian noise on a fixed $L^2$ function, also on a countable product by finite-coordinate approximation. Comparing each finite output to its extension proves vanishing mean disagreement on every interval of growing length. Intervals of bounded length contribute $o(n)$ sites. Thus the mean over $A_{\rm near}$ vanishes. The lower bound of \cite[Theorem 1.1]{critical} proves \eqref{e:near}.
+
+Now allow $d=d_n\to\infty$ sufficiently slowly by a diagonal choice, keeping the inner square at depth $d_n$ nonempty. Clip the two coordinates of each vertex of $A$ to that inner square, keeping all noncollapsed image edges. This gives a connected set with at most $n$ edges containing all remaining edges $A_{\rm deep}=A\setminus A_{\rm near}$. Its size is either negligible compared with $n$ or we can apply the deep-set result along a subsequence. Thus
+\[
+      n^{-2}\sum_{e,f\in A_{\rm deep}}\PP(C_e=C_f)\to0 .
+\]
+For each class its total size squared is at most twice the sum of the two partial sizes squared. We conclude $\Gamma_A\to0$ with no depth restriction.
+
+\section{An arbitrary noise profile}
+
+\begin{proof}[Proof of Theorem~\ref{t:main}]
+Let $P=\sum_g p_g$, assuming $P>0$, and $\mu_g=p_g/P$. Write $T_e$ for the switching threshold of $u_e$ in its own coupling, $\phi$ for the standard normal density. As in \cite[Lemma 2.1]{critical},
+\begin{equation}\label{e:two}
+        U_{eg}:=\E[\phi(T_e)\one_{\{g\in C_e\}}]
+                    \le\phi(0)\sqrt{\PP(C_e=C_g)}.
+\end{equation}
+Rotate each coupling through angle $\theta_g=\arccos(1-p_g)$, running all rotations simultaneously over time $[0,1]$. The crossing argument of \cite[Section 2]{critical} gives
+\[
+  \PP(u_e(J)\ne u_e(J'))\le
+       \sqrt{2/\pi}\,\E\bigg[\phi(T_e)
+                     \bigg(\sum_{g\in C_e}\theta_g^2\bigg)^{1/2}\bigg].
+\]
+Indeed at each fixed time the coordinate velocities are independent of the current disorder and have variances $\theta_g^2$. The gradient of $J_e-T_e$ is supported on $C_e$ with absolute entries one there. Integrating its absolute time derivative near zero and conditioning off the current $J_e$ gives the displayed bound.
+
+Use $\theta_g^2\le\pi^2p_g/2$, Cauchy--Schwarz and \eqref{e:two}. Then
+\begin{align*}
+ \frac1n\sum_{e\in A}\PP(u_e(J)\ne u_e(J'))
+    &\le C\sqrt P\left(\frac1n\sum_{e\in A,g}\mu_g U_{eg}\right)^{1/2}\\
+    &\le C\sqrt P\left(\frac1n\sum_{e\in A,g}\mu_g\PP(C_e=C_g)\right)^{1/4}
+     \le C\sqrt P\,\Gamma_A^{1/8}.
+\end{align*}
+For the last step, in each realization take the scalar product of the class fractions for the uniform distribution on $A$ and for $\mu$ on the entire graph. The second vector has Euclidean norm at most one. Apply Cauchy--Schwarz and average. The vanishing of $\Gamma_A$ now proves \eqref{e:stability}. Subsets of comparable size follow by enlarging the observation set and keeping the same profile.
+\end{proof}
+
+\section{What a linear-degree sample would have to do}
+
+Take probes at lattice distance at least $\xi r$ with fixed $\xi>0$. For each Hermite index of the relative spin with nonzero coefficient, the odd-order edges have boundary the two probes by gauge symmetry. They contain a simple connecting path. On the event $|\alpha|\le Mr$ this path has length between $\xi r$ and $Mr$. Let $P(\alpha)$ be any choice of such a path. If $\alpha,\beta$ are independent with law $\pi_f$, Corollary~\ref{c:main} implies
+\[
+ \PP\big\{|\alpha|,|\beta|\le Mr,\quad
+      \#\{e\in P(\alpha):\beta_e>0\}\ge\varepsilon r\big\}\to0 .
+\]
+Indeed condition on the first sample. The same conclusion holds for occupancy within any fixed lattice distance of the first path since this thickening fits in a connected set of $O(r)$ edges. More generally one may use the full connected component of a probe in the occupied support of the first sample. If the low-degree event has probability bounded below, the conditional conclusions hold even after sampling both indices from that event.
+
+In the ordinary overlap problem one must exclude enough mass at linear total degree to force $r p_{1/2}\to0$. The result rules out concentration of such mass along any bounded number of prescribed routes, with no averaging condition on their placement. It does not exclude many mutually dispersed routes. In particular the path selected from a sample cannot be regarded as fixed when testing that same sample.
+
+\begin{thebibliography}{9}\raggedright
+\bibitem{support} EA project, \emph{At most three local states under bounded total Gaussian noise}, \texttt{EA\_line\_support.tex}.
+\bibitem{stable} EA project, \emph{Stability under bounded total Gaussian noise along a prescribed line}, \texttt{EA\_line\_stability.tex}.
+\bibitem{remote} EA project, \emph{Screening of prescribed remote bonds in free planar Gaussian squares}, \texttt{EA\_remote\_bonds.tex}.
+\bibitem{critical} EA project, \emph{Critical cut classes and instability on an arbitrary set of bonds}, \texttt{EA\_critical\_classes.tex}.
+\bibitem{width} EA project, \emph{Gaussian noise stability from a short list of possible gradients}, \texttt{EA\_convex\_information.tex}.
+\bibitem{rim} EA project, \emph{Growing square reversals and the window-overlap threshold in the planar Gaussian Edwards--Anderson model}, \texttt{ea\_square\_progress\_dec10.tex}.
+\bibitem{adns} L.-P. Arguin, M. Damron, C. M. Newman and D. L. Stein, \emph{Uniqueness of ground states for short-range spin glasses in the half-plane}, \href{https://arxiv.org/abs/0911.4201}{arXiv:0911.4201}.
+\end{thebibliography}
+\end{document}

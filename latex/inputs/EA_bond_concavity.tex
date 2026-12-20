@@ -1,0 +1,350 @@
+\documentclass[11pt]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,microtype}
+\usepackage[margin=1.035in]{geometry}
+\usepackage[hidelinks]{hyperref}
+\newcommand{\E}{\mathbb E}
+\newcommand{\Pp}{\mathbb P}
+\newcommand{\R}{\mathbb R}
+\newcommand{\one}{\mathbf 1}
+\newcommand{\Var}{\operatorname{Var}}
+\newcommand{\KL}{\operatorname{KL}}
+\newcommand{\Cov}{\operatorname{Cov}}
+\newcommand{\tr}{\operatorname{tr}}
+\newcommand{\sech}{\operatorname{sech}}
+\newcommand{\av}[1]{\langle #1\rangle}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{remark}[theorem]{Remark}
+\title{Concavity and the bond overlap in Gaussian spin glasses}
+\author{Research note}
+\date{12 December 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+For any finite family of Gaussian interactions on Ising spins we prove strict temperature monotonicity of the mean overlap of the interaction variables, provided some interaction is nonzero. We obtain a variance inequality for the entropy and strict concavity of the expected log partition function in the common variance parameter. For the nearest-neighbor Edwards--Anderson model we also obtain a uniform lower bound on the negative Hessian in all individual variance directions in a rectangle containing the high-dimensional susceptibility window. These conclusions concern the bond overlap. A separate inequality exhibits the extra term for site correlations.
+\end{abstract}
+\section{Temperature monotonicity of the bond overlap}\label{sec:diff10}
+
+There is a direct way to exploit the Gaussian law after applying a random spin reversal. It gives a bound on the temperature derivative for the bonds used in the Hamiltonian. We first allow arbitrary strengths on an arbitrary family of spin products.
+
+Let $V$ be a nonempty finite set and $E$ a nonempty finite list of nonempty subsets of $V$, with repetitions allowed. For $e\in E$ let $w_e$ be real and write
+\begin{equation*}
+ X_e(\sigma)=w_e\prod_{i\in e}\sigma_i,\qquad
+ H_J(\sigma)=J\cdot X(\sigma),\qquad
+ Z=\sum_{\sigma\in\{-1,1\}^V}\exp(\sqrt t H_J(\sigma)),\qquad
+ p(t)=\E\log Z ,
+\end{equation*}
+where $t>0$, $J$ is standard Gaussian on $\mathbb R^E$ and the spin measure has weights $\exp(\sqrt t H_J)/Z$. Set
+\begin{gather*}
+ m=\av X,\qquad K=\Cov_G(X,X),\qquad B=(I+tK)^{-1},\\
+ W=\sum_e w_e^2,\qquad
+ U(t)=\E |m|^2,\qquad
+ \mathcal S=\log Z-\sqrt t\,J\cdot m .
+\end{gather*}
+Here $\mathcal S$ is the entropy of the Gibbs measure and $U$ is the expected overlap of the two vectors $X$ in two replicas. In this section the covariance subscript denotes this Gibbs measure.
+
+\begin{theorem}\label{thm:diff10}
+For every $t>0$,
+\begin{align}
+ 2p'(t)&=W-U(t)=\E\tr K,\notag\\
+ \frac12\E\tr(K^2 B)+\frac{\Var\mathcal S}{2t^2}
+ &\le U'(t)=-2p''(t)
+ \le\frac{W-U(t)}{2t} .
+ \label{eq:diff10-main}
+\end{align}
+In particular if $W>0$, then $U$ is strictly increasing and $p$ is strictly concave. Writing $b=|E|$, one also has
+\begin{equation}
+ U'(t)\ge\frac{(W-U(t))^2}{2(b+t(W-U(t)))} .
+ \label{eq:diff10-scalar}
+\end{equation}
+\end{theorem}
+
+\begin{proof}
+\emph{Step 1. The variance of the energy.}
+The identities $\nabla\log Z=\sqrt t\,m$ and $\nabla m=\sqrt t\,K$ give
+\begin{equation*}
+ 2p'(t)=t^{-1/2}\E J\cdot m=\E\tr K=W-U(t).
+\end{equation*}
+All differentiations are justified by the bounds on the spins and the finite moments of $J$, locally uniformly in $t>0$. Differentiating the first expression once more gives
+\begin{equation}
+ 2t U'(t)=\E\tr K-\E J^\top KJ
+          =\E\tr K-\E\Var_G H_J .
+ \label{eq:diff10-energy}
+\end{equation}
+In particular the upper bound in \eqref{eq:diff10-main} holds.
+
+\smallskip
+\noindent\emph{Step 2. Fixing one replica.}
+Given $J$, sample $\tau$ from the Gibbs measure and write $R_\tau$ for the diagonal matrix with entries $\prod_{i\in e}\tau_i$. The change $\sigma_i\mapsto\sigma_i\tau_i$ gives
+\begin{equation*}
+ Z(R_\tau J)=Z(J),\qquad
+ m(R_\tau J)=R_\tau m(J),\qquad K(R_\tau J)=R_\tau K(J)R_\tau .
+\end{equation*}
+Let $\nu$ be the law of $R_\tau J$. Changing variables separately for each $\tau$ gives
+\begin{equation}
+ d\nu(z)=2^{|V|}\frac{\exp(\sqrt t\,w\cdot z)}{Z(z)}d\gamma(z),
+ \qquad \nabla^2\left(-\log\frac{d\nu}{dz}\right)=I+tK(z),
+ \label{eq:diff10-gauge}
+\end{equation}
+where $\gamma$ is standard Gaussian measure. This is a probability identity, with the factor $2^{|V|}$ counting all spin assignments including any that act identically on the bonds.
+
+Apply the Brascamp--Lieb variance inequality \cite[Equation (1.3)]{bl} in $\nu$ to $f(z)=w\cdot z-t^{-1/2}\log Z(z)$. The function grows at most linearly, its derivatives of first order are bounded and the Hessian in \eqref{eq:diff10-gauge} is bounded below by the identity. Consequently
+\begin{equation*}
+ \Var_\nu f\le \nu\big((w-m)^\top B(w-m)\big).
+\end{equation*}
+At $z=R_\tau J$ the right hand integrand becomes
+$(X(\tau)-m(J))^\top B(J)(X(\tau)-m(J))$. Its conditional mean given $J$ is $\tr(KB)$. Also $f(R_\tau J)=H_J(\tau)-t^{-1/2}\log Z(J)$, with conditional mean $-t^{-1/2}\mathcal S$ and conditional variance $J^\top KJ$. Thus
+\begin{equation}
+ \E J^\top KJ+t^{-1}\Var\mathcal S\le \E\tr(KB).
+ \label{eq:diff10-bl}
+\end{equation}
+Subtract this bound in \eqref{eq:diff10-energy} and use $I-B=tKB$. Finally $x\mapsto x^2/(1+tx)$ is convex on $[0,\infty)$. Apply Jensen's inequality over the eigenvalues of $K$ and over $J$ to obtain \eqref{eq:diff10-scalar}. With $W>0$ at least one nonconstant spin product has positive variance by full support.
+\end{proof}
+
+\begin{corollary}\label{cor:diff10-volume}
+For the nearest-neighbor Gaussian model in a free box take $w_e=1/\sqrt D$, $t=\lambda=\beta^2$. Let $b$ be the number of bonds and
+\begin{equation*}
+ q_{d,L}(\lambda)=b^{-1}\sum_{e=ij}\E\av{\sigma_i\sigma_j}^2,\qquad L\ge2.
+\end{equation*}
+Locally uniformly for $\lambda>0$ as $L\to\infty$ at fixed $d$, $q_{d,L}$ converges to a locally Lipschitz and strictly increasing function $q_d$, and $n^{-1}p(\lambda)$ converges to a continuously differentiable function $p_d$ with $p_d'=(1-q_d)/4$. For almost every $\lambda>0$,
+\begin{equation}
+ \frac{(1-q_d)^2}{2(D+\lambda(1-q_d))}
+ \le q_d'\le \frac{1-q_d}{2\lambda}.
+ \label{eq:diff10-limit}
+\end{equation}
+In particular $p_d'$ is strictly decreasing and locally Lipschitz on $(0,\infty)$.
+\end{corollary}
+\begin{proof}
+The finite-volume bounds in \eqref{eq:diff10-limit} follow directly from $U=(b/D)q_{d,L}$. For the pressure limit, partition the box into cubes of side $l$ and leave the sites in the remainder isolated. Adding a bond changes the expected log partition function by an amount between zero and $\lambda/(2D)$, by Gaussian differentiation of its variance. At most $dn/l+O_d(lL^{d-1})$ bonds were omitted, by counting the separating hyperplanes and the remainder. First send $L$ to infinity for fixed $l$, then $l$ to infinity. The difference between the upper and lower limits of $n^{-1}p$ is zero. The pressure convergence is locally uniform by the derivative bound. The functions $q_{d,L}$ are locally equicontinuous on $(0,\infty)$ by \eqref{eq:diff10-main}. Since $b/(2Dn)\to1/4$, integration of the pressure derivative identifies every subsequential limit with $1-4p_d'$. Integrating the two bounds for $q_{d,L}'$ and passing to the limit proves \eqref{eq:diff10-limit}.
+
+For $e=ij$, conditioning on all spins except $\sigma_i$ gives
+\begin{equation*}
+ 1-\av{\sigma_i\sigma_j}^2
+ \ge \av{\Var_G(\sigma_i\sigma_j\mid(\sigma_z)_{z\ne i})}
+ \ge \operatorname{sech}^2\left(\sqrt{\lambda/D}\sum_{z\sim i}|J_{iz}|\right).
+\end{equation*}
+The expectation on the right has a strictly positive lower bound for fixed $d$ and $\lambda$ in a compact interval, uniformly in $L$ and the choice of bond. Therefore $1-q_d$ has the same property and \eqref{eq:diff10-limit} gives strict increase.
+\end{proof}
+
+\subsection{A sharper lower bound and the spectrum of bond correlations}
+
+There is an additional contribution of the same order as the first term in \eqref{eq:diff10-main} at small $t$. With $b=|E|$ set $R=\E J^\top KJ=W-U-2tU'$. Then
+\begin{equation}
+ 2U'(t)\ge \E\tr(K^2B)+\frac{R^2}{b}.
+ \label{eq:diff10-sharp}
+\end{equation}
+In particular when $K(0)=I$, the lower bound is exact in the limit $t\downarrow0$ since $U'(0)=b$ by the first-order expansion of $m$ in $\sqrt t$.
+
+To prove \eqref{eq:diff10-sharp}, let $h(z)=|z|^2/2$. Since $h(R_\tau J)=h(J)$, its variance under $\nu$ is $b/2$. Also $\E_\nu(\nabla h)^\top B\nabla h\le b$, where $\E_\nu$ denotes integration in $\nu$. For the function $f$ in Step~2, $\E_\nu(\nabla h)^\top B\nabla f=0$, by conditional centering of $X(\tau)-m$. Since $\nabla\mathcal S=-tKJ$, Gaussian integration by parts gives
+\begin{equation*}
+ \Cov(\mathcal S,h)=-tR/2,\qquad
+ \Cov_\nu(f,h)=\sqrt t R/2.
+\end{equation*}
+Thus $\Var\mathcal S\ge t^2 R^2/(2b)$. Apply Brascamp--Lieb to $f+c h$ for $c=\sqrt t R/b$. Expanding the two sides improves \eqref{eq:diff10-bl} by adding $t R^2/(2b)$ on the left. Together with the variance bound just obtained and \eqref{eq:diff10-energy}, this proves \eqref{eq:diff10-sharp}.
+
+\subsection{A comparison for spin products absent from the Hamiltonian}
+
+Use again the general normalization of Theorem~\ref{thm:diff10}. Let $Y(\sigma)$ be any finite list of spin products, let $u=\av Y$, $C=\Cov_G(Y,Y)$, $T=\Cov_G(Y,X)$, and $P(t)=\E |u|^2$. Then
+\begin{align}
+ \left|P'(t)-\E\tr(TBT^\top)\right|^2
+ &\le \left(2U'(t)-\E\tr(K^2B)\right)
+       \left(t\E\tr(CTBT^\top)-\E u^\top C u\right).
+ \label{eq:diff10-absent}
+\end{align}
+Both factors are nonnegative. In particular one can take all ordered pairs for $Y$, so that $P=n\chi$. A bound on the second factor is still required for a lower bound on the temperature derivative in that case.
+
+For the proof put $g(z)=\sum_j (u_j(z)-u_j(z)^2/2)$. Evaluated at $R_\tau J$ this is $Y(\tau)\cdot u-|u|^2/2$, of conditional mean $|u|^2/2$. Its gradient, multiplied by $R_\tau$, is $\sqrt t\,T^\top(Y(\tau)-u)$, since $\nabla u=\sqrt t\,T$ in the convention where its rows index products. Similarly the centered conditional value of $f$ from Step~2 is $J\cdot(X(\tau)-m)$ and its transformed gradient is $X(\tau)-m$. Apply Brascamp--Lieb to every linear combination of $f,g$, dropping the variance of its conditional mean. The difference between the gradient bound and the expected conditional variance is a positive semidefinite quadratic form. Its diagonal entries are
+\begin{equation*}
+ t\big(2U'-\E\tr(K^2B)\big),\qquad
+ t\E\tr(CTBT^\top)-\E u^\top C u .
+\end{equation*}
+The off-diagonal entry is $\sqrt t\,\E\tr(TBT^\top)-\E u^\top TJ$. Now $P'=t^{-1/2}\E u^\top TJ$ by differentiation. The determinant inequality proves \eqref{eq:diff10-absent}.
+
+\section{Concavity in the individual bond variances}\label{sec:hess10}
+
+We allow the interaction strength to change separately at each edge. The lower curvature bound below is uniform in the volume and applies to variations of arbitrary sign. It uses the thermal covariance of bond products and imposes no summability condition on spin correlations.
+
+For $G$ a finite nearest-neighbor subgraph, $t=(t_e)_{e\in E(G)}$ with positive entries, and independent standard Gaussian variables $J_e$, set
+\begin{equation*}
+ Z_t=\sum_\sigma \exp\bigg(\sum_{e=ij}\sqrt{t_e}J_e\sigma_i\sigma_j\bigg),
+ \quad p_G(t)=\E\log Z_t,\quad
+ M_e=\av{\sigma_e},\quad K_{ef}=\Cov_G(\sigma_e,\sigma_f).
+\end{equation*}
+Here $\sigma_{ij}=\sigma_i\sigma_j$ and the Gibbs law uses the indicated strengths. In the homogeneous model $t_e=\lambda/D$.
+
+\begin{theorem}\label{thm:hess10}
+There is an absolute $c>0$ with the following property. For any fixed $0<r<1$, there is $\kappa_r>0$ such that for all sufficiently large $D$ depending only on $r$,
+\begin{equation}\label{eq:hess10}
+ \frac{r}{D}\le t_e\le \frac{1+\kappa_r/\sqrt D}{D}\quad(e\in E(G))
+ \qquad\Longrightarrow\qquad -\nabla^2 p_G(t)\ \ge\ c I .
+\end{equation}
+In particular for any $t,t'$ in this rectangle,
+\begin{equation}\label{eq:hess10-mono}
+ \sum_e(t_e'-t_e)\big(\E M_e(t')^2-\E M_e(t)^2\big)
+ \ge 2c\sum_e(t_e'-t_e)^2 .
+\end{equation}
+\end{theorem}
+
+The theorem concerns the pressure without division by the volume. It gives simultaneous monotonicity in the scalar product of \eqref{eq:hess10-mono}. It does not give the sign of a mixed partial derivative or monotonicity of the site susceptibility.
+
+\subsection{A comparison involving the inverse covariance}
+
+The next estimate holds on any finite simple graph of maximum degree $D$ when $0<t_e\le 2/D$. Let $A=\operatorname{diag}(\sqrt{t_e})$. For a direction $u$ in the space of variances put $V=\operatorname{diag}(u_e)$ and $B=(I+AKA)^{-1}$.
+
+\begin{lemma}\label{lem:hess10}
+For an absolute $c_1>0$,
+\begin{align}
+ -4u^\top\nabla^2 p_G(t)u
+ &\ge \E\tr\big(V K V(K^{-1}+A^2)^{-1}\big)
+       -\sum_e\frac{u_e^2}{t_e}\E(M_e-\sqrt{t_e}J_e)^2,\label{eq:hess10-bl}\\
+ \E\tr\big(V K V(K^{-1}+A^2)^{-1}\big)
+ &\ge c_1\sum_e u_e^2.\label{eq:hess10-rank}
+\end{align}
+\end{lemma}
+
+\begin{proof}
+\emph{Step 1. A choice of the function in the variance inequality.}
+The matrix $K$ is positive definite since distinct bond products and the constant function are linearly independent under uniform spins and the Gibbs measure has full support. Let $W=VA^{-1}$. Differentiating twice in the direction $u$ and using Gaussian integration by parts gives
+\begin{equation*}
+ 4u^\top\nabla^2 p_G(t)u
+ =\E J^\top W K W J-\E\tr(W^2K).
+\end{equation*}
+In fact the first term comes from the Gibbs variance of the first derivative of the exponent. The second uses $\E J_e M_e=\sqrt{t_e}\E K_{ee}$. All derivatives on compact subsets of positive variances are dominated by polynomials in the finite Gaussian array.
+
+Sample $\tau$ from the Gibbs law at $J$ and put $z_e=J_e\tau_e$. Its density relative to product Gaussian is proportional to $\exp(\sum_e\sqrt{t_e}z_e)/Z_t(z)$ by changing signs in the integral for each $\tau$. The negative log density with respect to Lebesgue measure has Hessian $I+A K(z) A$. Apply the Brascamp--Lieb variance inequality \cite[Equation (1.3)]{bl} to
+\begin{equation*}
+ f(z)=\sum_e W_{ee}\left(z_e-\tfrac12\sqrt{t_e}z_e^2\right).
+\end{equation*}
+The Hessian bound by $I$ from below and the Gaussian tails justify the inequality for this quadratic function by truncation. The variance of $f$ is at least $\E J^\top W K W J$ by conditioning on $J$. When we conjugate the inverse Hessian by $\operatorname{diag}(\tau_e)$ it becomes $B$ computed at $J$, and the gradient becomes $W(\tau-AJ)$, with $\tau$ denoting the array of bond products. Taking the conditional expectation gives
+\begin{equation*}
+ \E J^\top W K W J
+ \le \E\tr(W B W K)+\E (M-AJ)^\top W B W(M-AJ).
+\end{equation*}
+Use $0<B\le I$ in the last term and $I-B=A(K^{-1}+A^2)^{-1}A$ in the trace difference. This proves \eqref{eq:hess10-bl}.
+
+\smallskip
+\noindent\emph{Step 2. A local dual family.}
+For $e=ij$ define the random function on spin configurations
+\begin{equation*}
+ \psi_e(\sigma)=\frac{\sigma_i\sigma_j}
+ {4\,\mathbb P_G\big((\sigma_i,\sigma_j)\mid\sigma_{V(G)\setminus\{i,j\}}\big)},
+ \qquad R_{ef}=\av{\psi_e\psi_f}.
+\end{equation*}
+In the denominator the conditional probability is evaluated at the sampled values. For any spin function $h$,
+\begin{equation*}
+ \av{\psi_e h}
+ =\av{\tfrac14\sum_{\alpha,\gamma=\pm1}\alpha\gamma\, h(\sigma^{i=\alpha,j=\gamma})}.
+\end{equation*}
+Consequently $\av{\psi_e}=0$ and $\av{\psi_e(\sigma_f-M_f)}=\one_{\{e=f\}}$. The Gram matrix of the two families is positive semidefinite, so $K^{-1}\le R$ by taking the Schur complement. We claim the uniform bound
+\begin{equation}\label{eq:hess10-dual}
+ \sup_e\sum_f\E R_{ef}^2\le C .
+\end{equation}
+
+Fix $f=kl$ and let $T_f$ consist of all bonds incident to $k$ or $l$. Write $B_f$ for the vertices other than $k,l$ incident to these bonds, and $b_i=\sum_{g\in T_f:\,g\ni i}\sqrt{t_g}|J_g|$ for $i\in B_f$. The reciprocal conditional probability used for $\psi_f$ is
+\begin{equation*}
+ \sum_{A'\subseteq\{k,l\}}
+    \exp\bigg(-2\sum_{g\in\delta A'}\sqrt{t_g}J_g\sigma_g\bigg),
+\end{equation*}
+where $\delta A'$ is the cut of $A'$. If an endpoint of $e$ is outside $\{k,l\}\cup B_f$ then $R_{ef}=0$. Otherwise set $I=e\setminus\{k,l\}$, viewing $e$ as a two-element set. For fixed spins at $k,l$, each exponent depends linearly on the spins in $I$, with coefficients of absolute value at most $2b_i$. A uniform signed average over a coordinate with coefficient $b$ gives $\sinh b$, whose absolute value is at most $|b|\cosh b$. Thus the mixed signed average at $e$ of $\psi_f$ is bounded in absolute value by
+\begin{equation*}
+ C\prod_{i\in I} b_i
+ \sum_{A'\subseteq\{k,l\}}
+ \sum_{H\subseteq e}
+    \exp\bigg(-2\sum_{g\in\delta A'}\sqrt{t_g}J_g\sigma_g^H\bigg),
+\end{equation*}
+where $\sigma^H$ reverses all spins in $H$. For coordinates shared by $e,f$ we have simply taken absolute values. The $L^p$ norms of $b_i$ are at most $C_p D^{-1/2}$ since at most two bonds enter each sum. The exponentials have bounded moments of every fixed order under the joint law of $J,\sigma$: each uses at most $2D$ variables $J_g\sigma_g$ with deterministic coefficients of either sign. Their law has Hessian of the negative log density at least $I$ as in Step~1. Therefore the logarithmic moment of a linear form with coefficient vector $h$ is at most its mean plus $|h|^2/2$, by applying the variance inequality also after each linear tilt and integrating twice. Here $|\E J_g\sigma_g|\le\sqrt{t_g}$ and $\sum_{g\in T_f} t_g\le4$. Jensen and H\"older now give $\E R_{ef}^2\le C D^{-|I|}$.
+
+For fixed $e$ there is one $f$ with $|I|=0$, at most $2D$ with $|I|=1$, and at most $2D^2$ with $|I|=2$ and $R_{ef}$ possibly nonzero. In the last case both endpoints of $f$ belong to the two endpoints of $e$ and their neighbors by interchanging $e,f$ in the support condition. This proves \eqref{eq:hess10-dual}.
+
+\smallskip
+\noindent\emph{Step 3. Using both Gram matrices.}
+Set $P=(K^{-1}+A^2)^{-1}$. Cauchy--Schwarz between $K^{1/2}V P^{1/2}$ and $K^{-1/2} V P^{-1/2}$ gives
+\begin{equation*}
+ (\tr V^2)^2\le \tr(V K V P)\,\tr(V K^{-1}V P^{-1}).
+\end{equation*}
+Each factor of the second trace can be enlarged in positive semidefinite order, since conjugation by $V$ preserves that order even for signed directions. Its expectation is therefore bounded by
+\begin{equation*}
+ \E\tr(V R V(R+A^2))
+ \le \sum_e u_e^2\bigg(\sum_f\E R_{ef}^2+t_e\E R_{ee}\bigg)
+ \le C\tr V^2 ,
+\end{equation*}
+using $2|u_e u_f|\le u_e^2+u_f^2$. Taking square roots in the preceding Cauchy--Schwarz inequality and applying Cauchy--Schwarz in the disorder proves \eqref{eq:hess10-rank}.
+\end{proof}
+
+\subsection{A local estimate for unequal strengths}
+
+\begin{lemma}\label{lem:hess10-local}
+Let $G$ be a finite nearest-neighbor subgraph. Suppose $\max_e t_e\le (1+\delta)/D$, $0\le\delta\le 1/\sqrt D$. For every $e$ and all sufficiently large $D$,
+\begin{equation}\label{eq:hess10-local}
+ \E\big(M_e-\sqrt{t_e}J_e\big)^2\le C(D^{-2}+\delta^2)
+\end{equation}
+with an absolute constant.
+\end{lemma}
+
+\begin{proof}
+\emph{Step 1. A local prediction inequality.}
+Let $B$ be a set of observation sites and write $b_i=\av{\sigma_i\mid\sigma_B}$, where conditioning and the distribution of the observations both use the Gibbs law. We prove for each $x\notin B$ and every nonnegative weight $v$ depending only on $\sigma_B$ and the bonds not incident to $x$,
+\begin{equation}\label{eq:hess10-pin}
+ H_x+c_0 H_x^2\le\sum_{i\sim x}t_{xi} H_i,\qquad
+ H_i=\frac{\E\av{v b_i^2}}{\E\av v},
+\end{equation}
+assuming $0<\E\av v<\infty$.
+
+Freeze the other bonds and denote the incident Gaussian variables by $z$, with law $\gamma$. Let $\mu$ be the spin law upon deleting the incident edges, $p_h=\mu(\sigma_B=h)$ and $\mu_h$ its conditional law at this observation. Set $\xi_i=\sqrt{t_{xi}}\sigma_i$ for $i\sim x$, so $\|\xi\|^2\le2$, and put
+\begin{equation*}
+ F=\mu(\cosh(z\cdot\xi)),\qquad F_h=\mu_h(\cosh(z\cdot\xi)),\qquad N=\mu_h(\sinh(z\cdot\xi)).
+\end{equation*}
+The deleted spin at $x$ is independent and fair. Restoring the edges gives probability $p_h F_h/F$ to $h$, and at this observation $N=F_h b_x$ and $\partial_{z_i}N=\sqrt{t_{xi}} F_h b_i$.
+
+For fixed $h$ use $d\nu=Z_0^{-1}(F F_h)^{-1}d\gamma$ with normalizer $Z_0\ge e^{-2}$ by Jensen and $\gamma F,\gamma F_h\le e$. Put $V=\log F+\log F_h$, $H=\nabla^2\log F_h$ and $w=\nabla\log F_h$. We claim that with $A_0=\nu(N^2)$ and $\Delta_0=\nu(|\nabla N|^2)-A_0$,
+\begin{equation}\label{eq:hess10-def}
+ \Delta_0\ge c_0 A_0^2 .
+\end{equation}
+Indeed $\nu$ has potential $|z|^2/2+V$ with $0\le H\le2I$ and $H\le\nabla^2 V\le4I$, so it satisfies the Poincar\'e inequality with constant one. For $u=\nu(\nabla N)$, one has
+\begin{equation*}
+ \nu|\nabla N-u|^2+\nu(u^\top H u)+\nu((u\cdot w)^2)\le C\Delta_0 .
+\end{equation*}
+We give the argument. For the generator $\mathcal L=\Delta-(z+\nabla V)\cdot\nabla$ and any smooth $p$ with derivatives of at most exponential growth, integration by parts gives
+\begin{align*}
+ \nu\big(|\nabla N-\nabla p|^2+\|\nabla^2p\|_{\rm HS}^2+
+     \nabla p^\top\nabla^2 V\nabla p\big)
+ =\Delta_0+\nu\big((N+\mathcal L p)^2\big).
+\end{align*}
+Here the squared generator identity follows by differentiating $\mathcal L p$ once before the second integration by parts. Take $p=\int_0^T e^{s\mathcal L}N\,\mathrm ds$. Then $N+\mathcal L p=e^{T\mathcal L}N$ tends to zero in $L^2(\nu)$ by the Poincar\'e inequality and oddness. At each fixed $T$ the integrations are valid since all derivatives of $V$ of positive order are bounded and $N$ and its derivatives grow at most exponentially. Indeed the diffusion is an Ornstein--Uhlenbeck process plus a bounded drift integral, and its derivatives in the initial point through order three are bounded on compact time intervals by the differentiated flow equations. Apply Poincar\'e to the components of $\nabla p$ to control their variances by $\nu\|\nabla^2p\|_{\rm HS}^2$. The squared distances of $\nabla N$ and $\nabla p$ to $u$ are thus bounded in the limit by $C\Delta_0$, yielding the first two terms by $H\le2I$. For the last term apply Poincar\'e to the odd function $u\cdot w$ and use $H^2\le2H$.
+
+Under the conditional spin law at observation $h$, $N=F_h\av{\sigma_x\mid h}$ and $w,H$ are the mean and covariance of $\sigma_x\xi$. Differentiation gives
+\begin{equation*}
+ |u\cdot\nabla N|\le F_h\big(\sqrt{u^\top H u}+|u\cdot w|\big)
+\end{equation*}
+by conditional Cauchy--Schwarz. Since $\nu(F_h^2)\le e^3$, integration gives $|u|^4\le C\Delta_0$. We have $A_0\le e^3$ and $A_0\le\nu|\nabla N|^2\le |u|^2+C\Delta_0$, which proves \eqref{eq:hess10-def} by separating $\Delta_0\le1$ from $\Delta_0>1$.
+
+Multiply \eqref{eq:hess10-def} by $p_h v(h)Z_0$, sum over $h$ and average the other bonds. The weight of $A_0$ yields $\E\av{v b_x^2}$ and the gradient term yields $\sum_{i\sim x}t_{xi}\E\av{v b_i^2}$. The total mass of the weights is at most $\E\av v$ since $1/F_h\le F_h$. This proves \eqref{eq:hess10-pin} by Cauchy--Schwarz.
+
+\smallskip
+\noindent\emph{Step 2. Applying the inequality at the two ends.}
+If $v$ uses only the observed spins and bonds not touching the ball of graph radius $R-1$ about $x$, and $B$ is at distance at least $R$ from $x$, it follows that $H_x\le C((R+1)^{-1}+\delta)$. Indeed let $a_l$ be the maximum of $H_i$ over vertices at distance at most $R-l$ from $x$. Then $a_0\le1$ and $a_l+c_0a_l^2\le(1+\delta)a_{l-1}$. While $a_l\ge2\delta/c_0$ we have $a_{l-1}\ge a_l+c_0a_l^2/4$, which suffices by summing differences of reciprocals.
+
+Put $R=\lfloor(\delta+1/D)^{-1}\rfloor$. When two vertices have lattice distance greater than $2R+1$, observe the complement of the two balls of graph radius $R-1$. The two interior samples are conditionally independent, so the two-spin mean is $\av{b_x b_y}$. Apply the preceding bound first with weight $b_y^2$ and then at $y$ with unit weight, obtaining $\E\av{\sigma_x\sigma_y}^2\le \E\av{b_x^2 b_y^2}\le C R^{-2}$. The first weight depends only on the observations and bonds touching the second interior. The case of vanishing denominator gives a zero bound directly.
+
+With $B=\{y\}$ and $v=1$, spin reversal gives $H_z=\E\av{\sigma_z\sigma_y}^2$. Thus \eqref{eq:hess10-pin} implies $H_z\le \sum_{i\sim z}t_{zi}H_i$ for $z\ne y$. Let $e=xy$ and delete $e$. Iterate this comparison from $x$ up to $m=2\lceil T R\rceil$ steps, stopping on a visit to $y$ and killing at missing edges. This is a simple random walk on the full lattice with weights bounded by $(1+\delta)^m\le e^{2T+2}$. The visit probability is $O_T(D^{-2})$. Indeed the direct step is absent, the two-step displacement is impossible, and in three steps the atom at $y$ is $O(D^{-2})$ by specifying the needed step and pairing the others. From step four onward, the maximum atom at time $2j$ is bounded by the return probability by Cauchy--Schwarz, which is at most $(2j/D)^j$ by pairing opposite steps. The maximum atom is nonincreasing in time. Sum the bounds for $2\le j\le D/16$ by the ratio test, then use exponentially small bounds up to $m\le (2T+2)D$.
+
+Choose $T$ a sufficiently large absolute constant. The probability of ending within lattice distance $2R+1$ of $y$ is $O(D^{-2})$ uniformly in $R$ here. To see this, if $R\ge\epsilon D$ for fixed small $\epsilon>0$, the maximum atom at time $m$ is at most $2(C/\sqrt{T\epsilon})^d$. Indeed by Fourier inversion integrate the $m$-th absolute power of $d^{-1}\sum_i\cos u_i$ over normalized Haar measure on the torus. On the positive part bound the power by $\exp(-m\sum_i(1-\cos u_i)/d)$ and shift all angles by $\pi$ for the negative part. Each integral in a single coordinate is at most $C\sqrt{d/m}$ by the quadratic lower bound on $1-\cos u$ for $|u|\le\pi$. The ball has at most $C_2^d$ sites by counting signs and compositions. For $R<\epsilon D$ the number of sites is at most $(C_3D/R)^{3R}$. Bound the atom using time $20R$ and contraction, giving $(20R/D)^{10R}$ by pairing. Choose $\epsilon$ small first and then $T$ large. The bounds are exponentially small in $R$, which is at least $\sqrt D/2$ for large $D$.
+
+Consequently the deleted correlation $r_0$ satisfies $\E r_0^2\le C(D^{-2}+\delta^2)$. On restoring the edge with $z=\tanh(\sqrt{t_e}J_e)$ one has $M_e=(z+r_0)/(1+zr_0)$, so $|M_e-z|\le2|r_0|$. The squared error of linearizing the hyperbolic tangent has expectation $O(D^{-3})$.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:hess10}]
+Take $\delta=\kappa_r/\sqrt D$ with $\kappa_r\le1$. The last sum in \eqref{eq:hess10-bl} is bounded by
+\begin{equation*}
+ (C/r)(D^{-1}+\kappa_r^2)\sum_e u_e^2
+\end{equation*}
+by Lemma~\ref{lem:hess10-local}. Choose $\kappa_r$ small and then $D$ large so that the coefficient is at most $c_1/2$. The result follows by \eqref{eq:hess10-rank}. Integrating the Hessian along the line segment from $t$ to $t'$ and using $\partial_{t_e}p_G=\tfrac12(1-\E M_e^2)$ proves \eqref{eq:hess10-mono}.
+\end{proof}
+
+\begin{thebibliography}{9}
+\bibitem{bl} E.~A.~Carlen, D.~Cordero-Erausquin and E.~H.~Lieb. Asymmetric covariance estimates of Brascamp--Lieb type and related inequalities for log-concave measures. \href{https://arxiv.org/pdf/1106.0709}{arXiv:1106.0709}, 2011.
+\end{thebibliography}
+\end{document}

@@ -1,0 +1,294 @@
+\documentclass[11pt]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,microtype}
+\usepackage[a4paper,margin=1.04in]{geometry}
+\usepackage[colorlinks=true,allcolors=blue]{hyperref}
+\newcommand{\E}{\mathbb E}
+\newcommand{\R}{\mathbb R}
+\newcommand{\PP}{\mathbb P}
+\newcommand{\tr}{\operatorname{tr}}
+\newcommand{\av}[1]{\langle #1\rangle}
+\newcommand{\dd}{\,\mathrm d}
+\newcommand{\pn}[1]{\|#1\|_{2,n}}
+\newcommand{\one}{\mathbf 1}
+\newcommand{\cP}{\mathcal P}
+\newcommand{\cL}{\mathcal L}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\numberwithin{equation}{section}
+\setlength{\emergencystretch}{1.5em}
+\newcommand{\sgn}{\operatorname{sgn}}
+\newcommand{\op}{\mathrm{op}}
+\title{Uniform spatial averaging at zero field under a Lindeberg condition}
+\author{EA project research draft}
+\date{17 December 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+We prove the spatial projection estimate for independent bonds satisfying an averaged Lindeberg condition. The proof gives uniformity over subexponential lists of site weights. A weight can be selected from such a list by a small exponential tilt depending on two old replicas. In an integration by parts at one site its selection law changes by vanishing total variation when the site is omitted. Only bounded tests are used in the original model. We pass to exponential tests after the single-sample comparison in the limit.
+\end{abstract}
+
+\section{Statement}
+Take independent centered real bonds $J_{ij}$ of finite variance $C_{ij}$ for $1\le i<j\le n$, extended symmetrically and with zero diagonal. Let $B=\beta^2$, $0<\beta<\infty$, $w_{ij}=\beta J_{ij}$. Write $d_i=\sum_j C_{ij}$. Assume
+\begin{equation}\label{e:ass}
+ \frac1n\sum_i |d_i-1|\to0,\qquad
+ \frac1n\sum_{i<j}\E J_{ij}^2\one_{\{|J_{ij}|>\epsilon\}}\to0
+       \quad(\epsilon>0).
+\end{equation}
+The Ising exponent is $\sum_{i<j}w_{ij}\sigma_i\sigma_j$. For conditionally independent thermal samples at the same bonds put
+\[
+ S_{ij}=\frac{C_{ij}}{\max(1,d_i,d_j)},\quad
+ X_i^{ab}=\sigma_i^a\sigma_i^b,\quad R^{ab}=SX^{ab},\quad
+ U_i^a=\sum_j w_{ij}\sigma_j^a,\quad
+ \pn x^2=n^{-1}\sum_i x_i^2 .
+\]
+Write $X=X^{12},\,R'=R^{12}$ and let $\E$ include the samples and bonds. Call a deterministic set $\mathcal D_n\subset[-1,1]^n$ admissible if for each fixed positive radius it has a net of size $\exp(o(n))$ in $\|\cdot\|_{2,n}$. We take sets nonempty. A random vector is admissible when its range lies in such a set.
+\begin{theorem}\label{t:main}
+Under \eqref{e:ass} and the inputs specified below, every admissible family satisfies
+\begin{equation}\label{e:uniform}
+ \E\sup_{x\in\mathcal D_n}\left|\frac1n x^\top(X-R')\right|\to0 .
+\end{equation}
+In particular, for every deterministic nonnegative $n$ by $n$ matrix $P$ with row and column sums at most one and $\tr(P^\top P)=o(n)$,
+\begin{equation}\label{e:proj}
+ \E\pn{P(X-R')}^2\to0 .
+\end{equation}
+\end{theorem}
+
+To deduce \eqref{e:proj}, take $\mathcal D_n=P^\top[-1,1]^n$. It is admissible by cutting off singular values at half the net radius and using $\|P\|_{\op}\le1$. The supremum is $n^{-1}\|P(X-R')\|_1$, and the coordinates are bounded by two. The two conclusions also hold for overlaps averaged with normalized rows of $C$, zero on empty rows, by the average row distance estimate below.
+
+Our inputs are the Gaussian probe estimates of \cite{zero,proj}, and the single-sample transfer, local signed cascade and edge synchronization in \cite{lind}. We give the precise forms used below. In particular they rely on the scalar zero-field result of \cite[Theorem B.1]{lop}. The SK Parisi marginal $\mu$ is $\delta_0$ when $\beta\le1$. For $\beta>1$ it has support $[0,q_*]$ and no atoms except possibly at $q_*$. In both cases the absolute array of $R$ at a uniform vertex converges to the Ruelle cascade with marginal $\mu$ and diagonal one. The off-diagonal signs are obtained by multiplying by independent fair signs indexed by the two replica labels. Also
+\begin{equation}\label{e:edge}
+ n^{-1}\sum_{ij} S_{ij}\E(R'_i-R'_j)^2\to0.
+\end{equation}
+
+By \eqref{e:ass}, $S\one\le\one$ and $\sum_{ij}(C_{ij}-S_{ij})\le 2\sum_i(d_i-1)_+=o(n)$. Normalizing the rows of $C$ costs another $o(n)$ in total absolute difference. Also
+\[
+ \sum_{ij} C_{ij}\min(1,\sqrt{C_{ij}})=o(n),\qquad
+ \tr S^2=o(n),
+\]
+since the total variance on $C_{ij}>2\epsilon^2$ is at most twice the second moment mass from $|J_{ij}|>\epsilon$. In particular $S$ maps the unit cube into an admissible set. Products of admissible vectors and fixed continuous functions of finitely many such vectors are admissible after rescaling, by uniform continuity.
+
+Write $\E_G$ for the Gaussian comparison with independent $w_{ij}$ of variance $BS_{ij}$. For any sequence of smooth functions of the bonds whose first three derivatives in each bond separately are bounded uniformly in $n$ and the input, the difference of the two expectations is $o(n)$. Indeed Taylor expansion in one coordinate at zero has second-order remainder after subtraction of the quadratic polynomial bounded by $C w_{ij}^2\min(1,|w_{ij}|)$ by using also the second derivative bound. Sum over coordinates using \eqref{e:ass}, its Gaussian analogue by the preceding variance bound, and the total variance mismatch.
+
+\section{A modulus for the random matrix}
+\begin{lemma}\label{l:mod}
+For $0<\delta\le1$,
+\[
+ \limsup_n \E\sup_{|x_i|\le2,\ \pn x\le\delta}
+        n^{-1}\|w x\|_1\le C_B\delta .
+\]
+\end{lemma}
+\begin{proof}
+Use a coordinate grid of mesh $\delta$, including the endpoints $-2,2$ by shortening the end intervals if necessary. Round each input coordinate at random to one of its two bounding grid points with the probabilities giving its original mean. Every rounded vector lies in the grid set $\mathcal N$ of normalized norm at most $2\delta$, and Jensen gives the deterministic upper bound
+\[
+ \frac1n\max_{x\in\mathcal N,\, y\in\{-1,1\}^n} y^\top w x .
+\]
+There are at most $\exp(C_\delta n)$ terms with $C_\delta$ independent of $n$. For fixed $a>0$, use $a^{-1}\log\sum_{x,y}\exp(a y^\top w x)$ in place of the unnormalized maximum, at cost at most $C_\delta n/a$. Each coefficient of an independent coordinate $w_{ij}$ in any linear form has absolute value at most four. Thus the log sum has bounded first three derivatives in each such coordinate with constants depending only on $a$. The preceding Taylor comparison transfers its expectation. In the Gaussian model the normalized maximum is bounded by
+$2\delta\,\|w\|_{\infty\to2}/\sqrt n$ by symmetry and duality. The expectation of this matrix norm is at most $C_B\sqrt n$ by the Gaussian union bound over signs of \cite[Section~2]{zero}. Let $n\to\infty$ and then $a\to\infty$.
+\end{proof}
+
+\section{Single-sample transfer with an adaptive coefficient}
+For a bounded function $f(p,\sigma)$ odd under simultaneous sign reversal, smooth with bounded derivatives through order four in $p$, and fixed $u\in\R$, use the first sample and define for $x\in[0,1]^n$
+\begin{align*}
+ p_{ij}(x)&=f(U_j^1-w_{ij}\sigma_i^1,\sigma_j^1)+u x_j\sigma_j^1,
+ & Z_i(x)&=\sum_j w_{ij}p_{ij}(x),\\
+ a_i(x)&=\sum_j S_{ij}p_{ij}(x)^2,
+ & c_{ib}(x)&=\sum_j S_{ij}p_{ij}(x)\sigma_j^b.
+\end{align*}
+For deterministic $x$ let $\nu_i(x)$ be the law of $Z_i(x)$ in the Gaussian comparison, and let $\bar a_i(x)=\E_G a_i(x)$ and $\bar c_i(x)=\E_G c_{i1}(x)$. These functions of $x$ always keep the input fixed inside the Gaussian expectation.
+
+By deleting the incident Gaussian row first, $\nu_i(x)$ has uniformly bounded exponential moments of every fixed order. For two deterministic inputs $x,y$ the $L^p(\E_G)$ norm of $Z_i(x)-Z_i(y)$ is bounded by $C_p\sqrt{(S(x-y)^2)_i}$, where the square inside $S$ is coordinatewise. This follows by conditioning on the off-root spins before reinstating the row and then using Cauchy--Schwarz for the change of measure bounded by $\cosh U_i^1$. See \cite[Section~2]{proj}. Thus the vectors of Gaussian expectations of bounded Lipschitz tests of $Z_i(x)$ are uniformly Lipschitz in normalized Euclidean norm as $x$ varies. The same holds for $\bar a,\bar c$ by boundedness of the coefficients. Hence these vectors at any admissible random input are admissible after rescaling.
+
+\begin{proposition}\label{p:transfer}
+Let $\chi$ be any random vector in an admissible subset of $[0,1]^n$, possibly depending on several replicas. For bounded continuous $\psi$ and any admissible $F$,
+\begin{equation}\label{e:transfer}
+ \E\left|\frac1n\sum_i F_i
+    \left(\psi(Z_i(\chi))-\int\psi\,\dd\nu_i(\chi)\right)\right|\to0 .
+\end{equation}
+Also
+\begin{equation}\label{e:coeff}
+ \frac1n\sum_i\E\big(|a_i(\chi)-\bar a_i(\chi)|
+                   +|c_{i1}(\chi)-\bar c_i(\chi)|\big)\to0 .
+\end{equation}
+\end{proposition}
+\begin{proof}
+For \eqref{e:coeff}, replacing the deleted fields by the full fields costs vanishing mean absolute error in both systems, by $n^{-1}\sum_{ij}S_{ij}\E\min(1,|w_{ij}|)\to0$ and the analogous Gaussian bound. After expansion it suffices to estimate $n^{-1}\E\|S\operatorname{diag}(\chi^k)(b-\E_G b)\|_1$ for $k=0,1,2$ and bounded continuous $b_j=b(U_j^1,\sigma_j^1)$. Apply the transfer of \cite[Section~2]{lind} to this single-sample test with admissible multiplier
+\[
+ \operatorname{diag}(\chi^k) S\sgn\big(S\operatorname{diag}(\chi^k)(b-\E_G b)\big).
+\]
+Symmetry gives the desired estimate.
+
+We prove \eqref{e:transfer} for smooth bounded $\psi$ with bounded first three derivatives. First use finite deterministic lists $\mathcal N$ of coefficients $x\in[0,1]^n$ and $\mathcal M$ of multipliers $y\in[-1,1]^n$, both of size $\exp(o(n))$, and bound the expected maximum of the absolute tested averages. Include both signs and zero in the multiplier list. For each $x$, use the approximation
+\[
+ \bar Z_i(x)=\sum_j w_{ij}\big(f(U_j^1,\sigma_j^1)+u x_j\sigma_j^1\big)
+         -B\sigma_i^1\sum_j S_{ij}\partial_1 f(U_j^1,\sigma_j^1).
+\]
+The difference from $Z_i(x)$ does not depend on $x$ and its averaged absolute expectation vanishes by \cite[Lemma~2.1]{lind} under either model. Use the Gaussian centers $b_i(x)=\E_G\psi(\bar Z_i(x))$ at this step.
+
+Choose $M>1+\sup|f|$. Given the first sample and disorder, draw independent signs $\tau_{jk}$, $1\le k\le m$, with means $f(U_j^1,\sigma_j^1)/M$. In $\bar Z_i(x)$ replace only the first sum involving $f$ by $M m^{-1}\sum_{jk}w_{ij}\tau_{jk}$, keeping the term linear in $x$ and the correction unchanged. Write $\widehat Z_i(x)$ for the result. Again the error relative to $\bar Z_i(x)$ is identical for all $x$. Its expected normalized squared norm is at most $M^2 B(1+o(1))/m$ by conditional variance in either model.
+
+In the Gaussian comparison, for every $\epsilon>0$ and sufficiently large fixed $m$ we have
+\[
+ \PP_G\left\{\max_{x\in\mathcal N,y\in\mathcal M}
+   \sum_i y_i(\psi(\widehat Z_i(x))-b_i(x))>n\epsilon\right\}
+ \le C_\epsilon e^{-c_\epsilon n}.
+\]
+Indeed for $\bar Z$ use the gauge concentration of \cite[Section~2]{zero} and a union bound. The additional linear term in $x$ changes the Gaussian Lipschitz constant of the normalized average by at most $C/\sqrt n$ because $|x_j|\le1$ and the term in gauged coordinates is the corresponding gauged row sum against $x$, times the root sign. For the auxiliary-sign error use the Gaussian bound $\|w\|_{\infty\to2}\le K\sqrt n$ off an exponentially unlikely event. Testing its $\ell^1$ norm against all signs and using conditional Hoeffding with summed squared coefficients at most $M^2 K^2 n/m$ gives the required exponential estimate, uniformly over the list since the error is common.
+
+For small enough fixed $t>0$ this gives
+\[
+ \limsup_n\frac1n\E_G\log\left\langle
+   \sum_{x\in\mathcal N,y\in\mathcal M}
+       \exp\Big(t\sum_i y_i(\psi(\widehat Z_i(x))-b_i(x))\Big)
+                         \right\rangle_{\sigma^1,\tau}\le t\epsilon .
+\]
+Use Jensen, boundedness and the list sizes. For fixed $m,t$ the logarithm is a difference of two log sums with bounded derivatives through order three in each bond coordinate. At fixed spins and auxiliary signs a bond affects only its endpoint fields and the two endpoint entries of the linear sums. Derivatives in the correction term have summable absolute values by the column sums of $S$. Include the conditional log probabilities of the signs, whose affected terms number at most $2m$ and have bounded derivatives since $\sup|f|/M<1$. The derivatives of the log sums are bounded by the corresponding cumulant formulas. Thus the Taylor comparison transfers this estimate. Jensen in the thermal and auxiliary draws now bounds the limiting expected normalized maximum by $\epsilon$. Reversing the common auxiliary error costs $O(m^{-1/2})$, so taking arbitrarily large fixed $m$ and then $\epsilon\downarrow0$ proves the claim for the lists.
+
+Use radius-$\delta$ nets for the two admissible input sets. The multiplier error costs $O(\delta)$ by boundedness. Replacing $\chi$ by a closest net point $x$ in the random probe costs at most
+\[
+ |u|\operatorname{Lip}(\psi)n^{-1}\|w\operatorname{diag}(\sigma^1)(\chi-x)\|_1
+\]
+and in the Gaussian centers costs $O(\delta)$ by the earlier Lipschitz estimate. Apply Lemma~\ref{l:mod} to the random error and let $\delta\downarrow0$. Finally smooth cutoff tests first give tightness of $Z_i(\chi)$ at a uniform root because of the Gaussian bounds. Approximation on compact sets gives the result for all bounded continuous $\psi$.
+\end{proof}
+
+\section{Conditional identities for a selected coefficient}
+Suppose now that $\chi$ is selected by a probability kernel on an admissible subset of $[0,1]^n$ depending only on $X=X^{12}$. Suppose the total variation change in its law when any one entry of $X$ is set to zero is bounded uniformly by $\eta_n\to0$. Include the kernel draw in expectations. Put
+\[
+ \lambda_i=(S\chi)_i,\quad W_i^{ab}=(S(\chi X^{ab}))_i,\qquad
+ C_i^{ab}(f)=\sum_j S_{ij}f(U_j^a,\sigma_j^a)\sigma_j^b .
+\]
+Here $W^{ab}$ is a weighted overlap, distinct from the physical bond matrix $w$. For fixed $f,u$, put $M_i(t,x)=\int e^{tz}\nu_i(x)(\dd z)$, and use the scalar function $L_f(r)$ of \cite[Section~1]{zero}, the expectation of $f(Y_1^1,\xi^1)\xi^2$ for the pair of Parisi diffusions started at zero, splitting at time $r$, with conditionally independent signs of means $\tanh Y_1^a$.
+
+Our Gaussian input from \cite[Section~2]{proj} is the following estimate for every fixed $t>0$.
+\begin{gather}
+ D_i(t,x)=|\bar c_i(x)|+t\bar a_i(x)-
+         \frac{\partial_t M_i(t,x)}{B M_i(t,x)},\qquad
+ A(y)=\int |L_f(r)+uyr|\,\mu(\dd r),\nonumber\\
+ \limsup_n\ \sup_{x\in[0,1]^n}
+ \frac1n\sum_i |D_i(t,x)-A((Sx)_i)|\le 2K_B/t .\label{e:prior}
+\end{gather}
+This uses deterministic $x$ in the comparison and the same vector in all rows. It therefore applies also to the averaged error at $x=\chi$ by first conditioning on the selected vector in the original model. The Gaussian expectation defining $D_i$ is still at a fixed argument.
+
+At an independent uniform root pass to a joint subsequential limit of $\lambda,W,R$, the root signs and fields, the arrays $C(f)$, and the observations $Z(\chi),a(\chi),c_b(\chi),\bar a(\chi),\bar c(\chi),\nu(\chi)$ for countably many $f,u$ as needed below. Omit the site indices and the argument $\chi$ in the limit. The variables $\nu_i(\chi)$ are probability measures with the weak topology. They lie in a set of compact closure with uniform exponential moments of every fixed order by the Gaussian bounds. The remaining tightness follows from Proposition~\ref{p:transfer} and the field transfer in \cite{lind}. Put
+\[
+ \mathcal A_l=\sigma(\lambda,W^{[l]},R^{[l]}),\qquad l\ge2 ,
+\]
+where $[l]$ restricts to the first $l$ labels. Enlarge these sigma fields to $\mathcal B_l$ by including the old $C(f)$ and all the Gaussian center marks $\bar a,\bar c,\nu$. In fixed finite tests the latter mark may be used via bounded Lipschitz integrals from a countable determining family.
+
+For a fixed probe, Proposition~\ref{p:transfer} gives
+\begin{equation}\label{e:match}
+ \operatorname{Law}(Z\mid\mathcal B_l)=\nu,\quad a=\bar a,\quad
+ c_1=\bar c,\quad c_b=C^{1b}(f)+uW^{1b}.
+\end{equation}
+Indeed test \eqref{e:transfer} with bounded continuous products of the indicated marks, whose vectors are admissible up to rescaling, and use \eqref{e:coeff} and the deleted-field error there. In particular $Z$ has exponential moments in this limit, as do the root fields separately by \cite{lind}. Write $M(t)=\int e^{tz}\nu(\dd z)$ and put $D(t)=|c_1|+ta-M'(t)/(BM(t))$. Uniform exponential moments of the Gaussian centers and Jensen's inequality give continuity of these expressions on their compact range and a positive lower bound for $M(t)$ at fixed $t$. Hence
+\begin{equation}\label{e:avg}
+ \E|D(t)-A(\lambda)|\le2 K_B/t .
+\end{equation}
+
+\begin{lemma}\label{l:abs}
+For $l\ge2$ and each probe,
+\[
+ l\,\E[|c_{l+1}|\mid\mathcal A_l]=
+ A(\lambda)+\sum_{b=2}^l\E[|c_b|\mid\mathcal A_l] .
+\]
+\end{lemma}
+\begin{proof}
+For $G=G(Z,U^1,\ldots,U^l)$ smooth and compactly supported the limiting integration by parts gives
+\begin{align*}
+ \E[ZG/B\mid\mathcal B_l]
+ &=\E\left[a\partial_ZG+\sum_{b\le l} c_b\partial_bG
+   +G\Big(\sum_{b\le l}c_b\tanh U^b-lc_{l+1}\tanh U^{l+1}\Big)
+      \,\middle|\,\mathcal B_l\right],\\
+ \E[U^jG/B\mid\mathcal B_l]
+ &=\E\left[c_j\partial_ZG+\sum_{b\le l} R^{jb}\partial_bG
+   +G\Big(\sum_{b\le l}R^{jb}\tanh U^b-lR^{j,l+1}\tanh U^{l+1}\Big)
+      \,\middle|\,\mathcal B_l\right]
+\end{align*}
+for $j\le l$. We justify these equations before using any unbounded tests.
+
+Test at finite $i$ by bounded continuous functions of the indicated old marks. Before expanding the left sides, replace the selection law by the one ignoring $X_i$. This costs $O(\eta_n)$ because $ZG$ and $U^jG$ are bounded, even though $Z$ may change arbitrarily in this replacement. Also remove the incident input and root spin from all $C(f)$ by the earlier deletion estimate. The other marks, including the functions of the Gaussian comparison, are independent of the incident inputs and the root spins when the selected argument and off-root spins are held fixed. Expand $Z$ or $U^j$ in the incident row. For a coordinate $w$ and smooth bounded test $F$ with two uniformly bounded derivatives use
+\[
+ |\E[wF(w)]-\E[w^2]\E F'(w)|
+ \le C_F\big(\E[w^2\min(1,|w|)]
+       +\E[w^2]\min(1,\sqrt{\E[w^2]})\big),
+\]
+by expanding at zero. Here $F$ includes the normalized thermal expectation and the kernel draw. At fixed spins the kernel does not depend on any bonds. The differentiated row observations are linear with bounded coefficients and the first two derivatives of the Gibbs expectation are controlled by bounded spin scores, uniformly in the selected argument. The errors sum to $o(n)$ by \eqref{e:ass}, as does replacing the variance by $B S_{ij}$. Differentiation of $G$ gives the derivative terms. Differentiation of Gibbs weights gives the other terms with root signs in place of the hyperbolic tangents. All other factors exclude these signs, including the modified kernel, so replace by conditional means. The right sides are again bounded and we can now return to the original selection law and marks at vanishing cost. This proves the equations by passage to the limit.
+
+Remove the cutoffs in this limit only, using \eqref{e:match} and H\"older for the field moments. The tilt with density $e^{tZ}/M(t)$ preserves every $\mathcal B_l$ by \eqref{e:match}. Use the second equation with $G=e^{tZ+zU^j}$ to see, by integration of the logarithmic derivative in $z$, that under this tilt
+\[
+ \E_t[e^{z(U^j-Btc_j)}\mid\mathcal B_l]\le
+     \exp(Bz^2/2+2lB|z|).
+\]
+The resulting error in replacing $\E_t[c_j\tanh U^j\mid\mathcal B_l]$ by $|c_j|$ is at most $C_{B,l}|c_j|e^{-2Bt|c_j|}\le C'_{B,l}/t$. For replica $l+1$ use the estimate first with $\mathcal B_{l+1}$. Applying the first equation to $G=e^{tZ}$ and dividing by $M(t)$ therefore gives
+\[
+ \left|l\,\E[|c_{l+1}|\mid\mathcal B_l]
+       -\sum_{b=2}^l|c_b|-D(t)\right|\le C''_{B,l}/t .
+\]
+Use \eqref{e:avg}, project onto $\mathcal A_l$, and let $t\to\infty$.
+\end{proof}
+
+\section{Determination of the weighted overlap}
+
+We claim for every selection kernel as above that
+\begin{equation}\label{e:key}
+ \frac1n\sum_i\E|W_i^{12}-\lambda_i R_i^{12}|\to0 .
+\end{equation}
+By $0\le\chi\le1$ each limiting pair satisfies $0\preceq W\preceq R$ in positive semidefinite order on all finite sets. Labels beyond the first two are exchangeable. When $\beta\le1$, $R$ is the identity and $\sum_{j\ge3}(W^{1j})^2\le1$ by the operator bound. Thus $W^{13}=0$ by exchangeability. Applying Lemma~\ref{l:abs} at $l=2$ with $f=0,u=1$ gives $W^{12}=0$ since the prior is then zero.
+
+Suppose $\beta>1$ and write
+\[
+ r_{ab}=|R^{ab}|,\qquad y_{ab}=(\sgn R^{ab})W^{ab},
+ \qquad V_{ab}=(r_{ab},y_{ab}).
+\]
+For $a=1,2$ and bounded continuous $h$ we obtain
+\begin{equation}\label{e:weighted}
+ 2\,\E[h(V_{a3})\mid\mathcal A_2]
+   =\int h(r,\lambda r)\,\mu(\dd r)+h(V_{12}).
+\end{equation}
+Here are the details of the passage from absolute values. Use the spin probe and smooth odd bounded truncations of $f_z(p)=\sinh(zp)/\E e^{zY_1}$ for positive integers $z$, with $Y_1$ the scalar Parisi endpoint at zero field. Use all required rational linear combinations. In the limit, \cite[Section~4]{lind} identifies the limiting marked overlaps after removing these truncations as
+\[
+ C_z^{ab}=(\sgn R^{ab})L_{f_z}(r_{ab}),\qquad a\ne b.
+\]
+This is an assertion on the unselected marginal array, so it still holds when the new marks are retained. In particular truncation errors in the limiting array are controlled by the scalar $L^1$ errors. No unbounded probe is needed on a finite non-Gaussian row. Apply Lemma~\ref{l:abs} at $l=2$ to $f=b\sigma-c f_z$ by this truncation procedure and let $z\to\infty$. We have $L_\sigma(r)=r$ on the scalar support, $|L_{f_z}|\le1$, $L_{f_z}(r)\to1$ for every $r>0$ by \cite[Section~4]{zero}, and $\mu(\{0\})=0$. Thus we get \eqref{e:weighted} for $a=1$ with $h(x,y)=|bx+uy-c|$. These functions determine the law by continuity in the coefficients, taking right derivatives in $c$ and using Cram\'er--Wold. The selection rule is symmetric in the two replicas since it depends only on $X^{12}$, giving the other case.
+
+For completeness we spell out the geometric implication of \eqref{e:weighted} from \cite[Section~4]{proj}. Orient unit Gram vectors $v_j$ of $R$ by the coherent signs to have inner products $r_{jk}$. There is a positive contraction $K$ on their closed linear span with $\langle v_j,Kv_k\rangle=y_{jk}$ since $0\preceq W\preceq R$ before applying the same orientation to both arrays. Write $s=r_{12}>0$. The conditional law in \eqref{e:weighted}, the absence of interior atoms of $\mu$ and exchangeability give simultaneously for $j\ge3$ and $a=1,2$,
+\[
+ r_{aj}\ne s\ \Longrightarrow\ y_{aj}=\lambda r_{aj},\qquad
+ r_{aj}=s<q_*\ \Longrightarrow\ y_{aj}=y_{12}.
+\]
+If $s<q_*$, choose labels $j$ with $r_{1j}$ approaching $s$ strictly from each side. Their existence follows from the full support and cascade identities, as in \cite[Section~5]{zero}. The vectors along both sequences converge weakly to the same point. Indeed all weak subsequential limits have squared norm and mutual inner product $s$, by successive limits of the inner products $\min(r_{1j},r_{1k})$ for unequal radii, using ultrametricity. Above $s$ we have $r_{2j}=s$, giving $y_{2j}=y_{12}$. Below $s$ we have $r_{2j}=r_{1j}$, giving $y_{2j}\to\lambda s$. Test the common weak limit against $Kv_2$ to conclude $y_{12}=\lambda s$.
+
+If $s=q_*$, the lower sequence still has a weak limit $v$ and $\langle v,Kv_1\rangle=\lambda q_*$. Every infinite sequence of distinct labels with $r_{1j}=q_*$ converges weakly to $v$ by the same successive limits, since mutual overlaps are $q_*$ and overlaps with the lower sequence are its radii. Hence $\one_{\{s=q_*,\,r_{1j}=q_*\}}|y_{1j}-\lambda q_*|\to0$ almost surely as $j\to\infty$, including when there are only finitely many such labels. By exchangeability its expectation for $j=3$ vanishes. Use \eqref{e:weighted} for this test on $\{s=q_*\}$, allowing the indicator and $\lambda$ by the conditional law. The prior contributes zero, so $y_{12}=\lambda q_*$ on this event. This proves \eqref{e:key} by arbitrary subsequence extraction.
+
+\section{Selecting from a list}
+\begin{proof}[Proof of Theorem~\ref{t:main}]
+For every such kernel, symmetry of $S$, the row deficits and \eqref{e:edge} give
+\begin{align*}
+ o(1)&=\frac1n\E\sum_i(W_i^{12}-\lambda_i R_i^{12})\\
+     &=\frac1n\E\,\chi^\top(X-SR')+o(1)
+       =\frac1n\E\,\chi^\top(X-R')+o(1).
+\end{align*}
+The last replacement uses Jensen and the bound on $\chi$. For an admissible family use a symmetric finite list $\mathcal N_n\subset[-1,1]^n$ from a net at fixed radius $\delta>0$, including the negatives, so $\log|\mathcal N_n|=o(n)$. Put $\chi(x)=(\one+x)/2$. Given $X$, choose $\chi=\chi(x)$ with probabilities proportional to
+\[
+ \exp\big(\tau_n\,\chi(x)^\top (I-S)X\big),\qquad x\in\mathcal N_n ,
+\]
+where $\tau_n\downarrow0$ sufficiently slowly that $\log|\mathcal N_n|/(n\tau_n)\to0$. This uses an admissible family. Omitting one entry of $X$ changes each log weight by at most $2\tau_n$ by the column sums. Thus the total variation distance is at most $e^{4\tau_n}-1$, as required. By the entropy bound for a finite list,
+\[
+ \frac1n\E \max_{x\in\mathcal N_n}\chi(x)^\top(X-R')
+ \le \frac1n \E\,\chi^\top(X-R')+\frac{\log|\mathcal N_n|}{n\tau_n}\to0 .
+\]
+The common term $\one^\top(X-R')$ has mean zero by spin reversal. By symmetry of the list its remaining maximum is half the maximum of the absolute signed tests. The net error in \eqref{e:uniform} costs at most $2\delta$ by Cauchy--Schwarz. Let $\delta\downarrow0$.
+\end{proof}
+
+Consequently the spatial conclusions of \cite{proj} extend to \eqref{e:ass}. For a regular $S$ with a uniform spectral gap below the constant vector one obtains the signed global cascade by taking $P=\one\one^\top/n$ and applying the gap to \eqref{e:edge}. For homogeneous nearest-neighbor tori with an invariant bond law, any growing set with maximal distance $\ell$ to a base point and $\ell^2\E(R'_0-R'_{e_1})^2\to0$ has the same limit. Use $P$ given by translation averaging over the set relative to the base point, followed by the triangle inequality along shortest paths.
+
+\begin{thebibliography}{99}
+\raggedright
+\bibitem{lind} EA project. Zero-field universality of the signed cascade. \texttt{EA\_signed\_Lindeberg.tex}.
+\bibitem{proj} EA project. Projection of the zero-field overlap onto diffuse spatial averages. \texttt{EA\_zero\_projection.tex}.
+\bibitem{zero} EA project. The signed local overlap array at zero field. \texttt{EA\_zero\_RPC.tex}.
+\bibitem{lop} P. Lopatto. Parisi measure of the Sherrington--Kirkpatrick model with external field. \href{https://arxiv.org/abs/2610.00127}{arXiv:2610.00127}, Appendix B.
+\end{thebibliography}
+\end{document}

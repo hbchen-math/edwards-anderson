@@ -1,0 +1,802 @@
+\documentclass[11pt]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,booktabs,microtype}
+\usepackage[a4paper,margin=1.08in]{geometry}
+\usepackage[colorlinks=true,allcolors=blue]{hyperref}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{proposition}[theorem]{Proposition}
+\newcommand{\E}{\mathbb E}
+\newcommand{\PP}{\mathbb P}
+\newcommand{\R}{\mathbb R}
+\newcommand{\Var}{\operatorname{Var}}
+\newcommand{\tr}{\operatorname{tr}}
+\newcommand{\op}{\mathrm{op}}
+\newcommand{\HS}{\mathrm{HS}}
+\newcommand{\one}{\mathbf 1}
+\newcommand{\av}[1]{\langle #1\rangle}
+\newcommand{\dd}{\,\mathrm d}
+\numberwithin{equation}{section}
+\setlength{\emergencystretch}{1em}
+\newcommand{\Cov}{\operatorname{Cov}}
+\newcommand{\sgn}{\operatorname{sgn}}
+\newcommand{\cA}{\mathcal A}
+\newcommand{\cI}{\mathcal I}
+\title{Predicting site agreement at a common active bond\\from two exact signed gaps}
+\author{EA project research draft}
+\date{17 December 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+Consider a uniformly sampled pair of sites in a free Gaussian square
+of side $r$. Count bonds for which optimizing under the opposite bond
+sign changes the tested site product in each of two correlated
+environments. We ask how accurately their site agreement can be
+predicted from the common Gaussian input, the marks and both exact
+signed half-gaps. At a correlation deficit of order $1/r$, persistence
+of the site correlation forces a count times optimal prediction
+advantage of order $r$, even on suitable separated bands with opposite
+bond signs. Restricting the arithmetic mean of the two couplings to a single
+interval gives an excess of order $r$ of site reversals over
+agreements on opposite-sign bands. A superlinear count forces loss of conditional
+predictability in the common-input experiment. For the same band on both copies, if a fixed-level
+site threshold is $o(r^{-9/4})$, the count must be superlinear
+and this conditional prediction advantage must vanish. The same
+method gives a test at the square root of an unknown threshold, with
+exponent $12/5$. We do not know which alternative holds on growing
+squares.
+\end{abstract}
+
+\section{The prediction experiment}
+
+Let $V=\{1,\ldots,r\}^2$, $r\ge2$, have its $m=2r(r-1)$ nearest-neighbor
+bonds $E$ and free boundary. Take independent standard Gaussian arrays
+$W,Z_1,Z_2$. For $0<p\le1/2$ put
+\[
+ \rho=1-p,\qquad b=\sqrt\rho,\qquad J^{(l)}=bW+\sqrt p\, Z_l
+ \quad(l=1,2).
+\]
+For an input $J$, maximize $\sum_{e=xy}J_e\sigma_x\sigma_y$ over
+Ising spins. Its bond word $u_e=\sigma_x\sigma_y$ is almost surely
+unique. For a uniform ordered distinct pair $i=(x,y)$ independent of
+the scores put $f_i=\sigma_x\sigma_y$ and
+\[
+ Y=f_i(J^{(1)}) f_i(J^{(2)}),\qquad
+ C(p)=\E Y,\qquad C(p_a)=a\quad(0<a<1).
+\]
+Here $C$ is the normalized squared site overlap with the diagonal
+removed. It extends to $0\le p\le1$. It decreases strictly and
+continuously from one to zero since $f_i$ is centered by vertex
+sign symmetry, and its Hermite covariance is a sum of positive powers
+of $1-p$ with nonnegative weights summing to one.
+
+At a bond $e$, optimize off $e$ under each prescribed value
+$u_e=\pm1$. Write $M^\pm$ for the two optimal off-mark scores and
+$f_i^\pm$ for the two site products. Define
+\[
+ t_e=(M^--M^+)/2,\quad
+ h_e=J_e-t_e,\quad
+ o_{ei}=(f_i^+-f_i^-)/2 .
+\]
+Then $h_e$ is the signed half-gap, with $u_e=\sgn h_e$.
+Call the mark active if $o_{ei}\ne0$. On activity $o_{ei}=u_e f_i$
+is its orientation. Both $o_{ei}$ and $t_e$ depend only on the
+off-mark scores.
+
+Take bounded intervals $I,J$ of positive lengths in $\R$. In formulas
+that include both a score array and these intervals we label the
+array by its copy number. Let $\cA_e(I,J)$ require activity in both
+copies, $h_e^{(1)}\in I$ and $h_e^{(2)}\in J$. Define
+\begin{align}
+ N_{I,J}(p;R)&=\E\sum_{e\in E}\one_{\{|W_e|\le R\}}\one_{\cA_e(I,J)},\label{e:n}\\
+ S_{I,J}(p;R)&=\sup_{|g|\le1}
+ \E\sum_{e\in E}\one_{\{|W_e|\le R\}}\one_{\cA_e(I,J)}Y
+       g(i,e,W,h_e^{(1)},h_e^{(2)}),\label{e:s}\\
+ A_{I,J}(p;R)&=S_{I,J}(p;R)/N_{I,J}(p;R).\label{e:a}
+\end{align}
+Ratios with zero denominator are zero. The supremum is over measurable
+predictions. Equivalently, sample $e$ uniformly, condition on the
+selection in \eqref{e:n} and predict $Y$. Its best probability of
+success is $(1+A_{I,J})/2$. The two signed gaps already reveal both
+bond signs. Thus predicting $Y$ is equivalent to predicting the
+product of the two orientations. The observer knows all of $W$.
+The restriction to a bounded $W_e$ ensures that all scalar density
+comparisons below have constant cost.
+
+\begin{theorem}[A dichotomy at the upper endpoint]\label{t:upper}
+Fix $z,a_0>0$ and $p=z/r$. For all large $r$ and any fixed
+bounded $I,J$ and $R<\infty$,
+\[
+ S_{I,J}(p;R)\le C_{I,J,R,z}\,r.
+\]
+Suppose in addition $C(p)\ge a_0$.
+\begin{enumerate}
+\item For any fixed bounded interval $I$ of positive length and
+all sufficiently large fixed $R$,
+$S_{I,I}(p;R)\ge c_{I,R,z,a_0}r$.
+\item For any fixed integer $k\ge1$ there is a finite collection
+of lists, each consisting of $k$ positive and $k$ negative intervals.
+Their absolute values are contained in $[\delta,\delta^{-1}]$
+and pairwise separated by at least $\delta$ for some fixed $\delta>0$.
+For some list in this collection and every ordered choice $I,J$
+from that list, including distinct intervals of opposite signs,
+\begin{equation}\label{e:equiv}
+ c r\le N_{I,J}(p;R) A_{I,J}(p;R)\le C r
+\end{equation}
+for a common fixed $R$. Constants and lists can depend on $z,a_0,k$.
+The lower bound still holds counting only pairs of distance
+$d\ge c r$ and marks on distance shells $d/8$ through $d/4$
+around the first site.
+\end{enumerate}
+\end{theorem}
+
+In particular, on the indicated separated bands a count of order
+$r$ is equivalent to an advantage bounded below, and a count growing
+faster than $r$ is equivalent to a vanishing advantage. For opposite
+signs these are actual bond disagreements with separated positive
+absolute gaps. The statement concerns a conditional sampling law
+weighted by the number of marks on the two actual endpoints.
+It does not assert a count of order $r$ with positive probability
+on a single pair of endpoints.
+
+\begin{theorem}[A lower scale from a same-band measurement]\label{t:lower}
+For a fixed bounded interval $I$ of positive length and sufficiently
+large fixed $R$, there are constants depending only on $I,R$ such
+that for all $0<p\le1/2$ and all $0<a<1$,
+\begin{align}
+ N_{I,I}(p;R)&\ge c r^2
+       \left(\frac{(1-a)^2}{r^3 p_a}\right)^{4/3},\label{e:mass}\\
+ p_a &\ge c(1-a)^2 r^{-3/2}
+                  \big(p A_{I,I}(p;R)\big)^{3/4}.\label{e:power}
+\end{align}
+The factor $pA_{I,I}(p;R)$ in the second line can also be replaced by
+$\int_0^{1/2}A_{I,I}(v;R)\dd v$ or by
+$\sum_{j\ge1}2^{-j}A_{I,I}(2^{-j};R)$.
+\end{theorem}
+
+\begin{corollary}\label{c:recursive}
+For fixed $a\in(0,1)$ the following statements hold.
+\begin{enumerate}
+\item If $p_a=o(r^{-9/4})$, then at any fixed $p=z/r$ one has
+$N_{I,I}(p;R)/r\to\infty$ and $A_{I,I}(p;R)\to0$.
+These conclusions do not require the persistence hypothesis.
+If also $C(z/r)\ge a_0>0$, the advantage has order
+$r/N_{I,I}(p;R)$.
+\item For $0<\gamma<2/3$ suppose along a sequence that
+$A_{I,I}(p_a^\gamma;R)$ stays bounded below by a positive constant.
+Then $p_a\ge c r^{-6/(4-3\gamma)}$ along that sequence. In
+particular, if $r^{12/5}p_a\to0$ along any subsequence,
+the same-band advantage at the test deficit $\sqrt{p_a}$ tends
+to zero along that subsequence.
+\end{enumerate}
+\end{corollary}
+\begin{proof}
+Use \eqref{e:mass} and \eqref{e:power} together with
+Theorem~\ref{t:upper}. In the second assertion substitute
+$p=p_a^\gamma$ and divide by $p_a^{3\gamma/4}$. The thresholds
+tend to zero by the distance bound recalled below.
+\end{proof}
+
+\section{Exact conditional signed densities}
+
+For each $i$ let $g_i(w)=\E[f_i(J^{(1)})\mid W=w]$.
+With $e$ and $i$ fixed, condition on $W_{-e}$, the full array
+except coordinate $e$. Using either copy put
+\[
+ X=\frac{t_e-\sqrt p Z_e}{b},\qquad
+ G(x)=g_i(W_{-e},x).
+\]
+Then $h_e=b(W_e-X)$. The signed measure
+$\E[o_{ei}\one_{\{X\in\dd x\}}\mid W_{-e}]$ has a continuous
+density $D(x)$ because of the independent $Z_e$.
+In this conditioning $G$ is the mean of functions of $x$ which
+are either constant or $o_{ei}\sgn(x-X)$. Thus
+\begin{equation}\label{e:deriv}
+ G'(x)=2D(x).
+\end{equation}
+For $W_e=w$ define
+\[
+ U_I(w)=\frac12\int_{w-I/b}|G'(x)|\dd x .
+\]
+The conditional signed density of the orientation as a function of
+the gap $h$ is $G'(w-h/b)/(2b)$. Conditional on the full $W$, the two
+copies are independent. In \eqref{e:s} the best prediction takes
+the sign of the product of the two signed densities multiplied
+by $\sgn(h_e^{(1)}h_e^{(2)})$. Therefore
+\begin{equation}\label{e:exact}
+ S_{I,J}(p;R)=
+ \E_i\sum_e\E\big[\one_{\{|W_e|\le R\}} U_I(W_e) U_J(W_e)\big].
+\end{equation}
+The unrestricted signed increments of a profile could cancel.
+The two exact gaps in the prediction problem allow us to use
+its total variation in each interval.
+
+Write $\widehat f_i(\alpha)$ for the orthonormal Hermite coefficients,
+$n=|\alpha|$ and $w_\alpha=\E_i\widehat f_i(\alpha)^2$. The Hermite
+formula and $g_i=P_b f_i$, where $P_b$ averages a Gaussian at correlation
+$b$, give
+\[
+ C(p)=\sum_\alpha \rho^n w_\alpha,\qquad
+ H(p):=\E_i\E\|\nabla g_i\|^2
+     =\sum_\alpha n\rho^n w_\alpha=-\rho C'(p)\le1/p .
+\]
+For completeness, multiplying the scores in a cut by $-1$ acts on
+the optimizing spins by reversing the corresponding shore. For a
+pair at distance $d$ this makes $f_i$ odd under simultaneous sign
+reversal at each of the disjoint shells at distances $0$ through
+$d-1$ from $x$. Each nonzero Hermite coefficient has odd degree
+in each such shell, hence $n\ge d$. Thus the pair covariance is
+at most $(1-p)^d$. At fixed $p>0$ this implies $C(p)\to0$ by
+averaging, as the fraction at bounded distance tends to zero.
+
+Cauchy--Schwarz in each integral defining $U_I$ and comparison of
+Gaussian densities on a fixed compact interval give
+\begin{equation}\label{e:bound}
+ S_{I,J}(p;R)\le C_{I,J,R} H(p).
+\end{equation}
+Indeed, when $|w|\le R$, every interval of integration is in
+$[-R-\sqrt2 M,R+\sqrt2 M]$ if the bands are in $[-M,M]$.
+This proves the upper endpoint estimate. Also $H(p)$ decreases in
+$p$, and
+\begin{equation}\label{e:sum}
+ \sum_{j\ge1}2^{-j} H(2^{-j})
+ \le 2\int_0^{1/2} H(p)\dd p\le 2.
+\end{equation}
+
+\section{Expected signed excess on separated bands}
+
+We give an expectation version of the profile argument of
+\cite{gap}. It suffices here because \eqref{e:exact} already optimizes
+over all measurable predictions.
+
+First, a positive fraction of ordered pairs have $d\ge c_0 r$ and
+$\E g_i^2\ge a_0/2$ under the hypothesis of Theorem~\ref{t:upper}.
+This follows by deleting the $O(c_0^2)$ fraction of shorter pairs
+and using $0\le\E g_i^2\le1$. For each retained pair, let $F_i$
+be the union of the shells in the theorem. A shell consists of
+all bonds between layers of distances $j$ and $j+1$ from $x$.
+For $e\in F_i$ define
+\[
+ v_e=\Var_{W_e}G(W_e),\qquad b_e=\E_{W_e}|G'(W_e)|^2.
+\]
+Both depend on $i$ and $W_{-e}$. Oddness in each shell implies
+that $g_i$ has zero conditional mean on the shell. Thus the
+sum of $\E v_e$ over that shell is at least $\E g_i^2$ by
+the product variance inequality, or directly by counting
+occupied coordinates in each Hermite index. Since
+$\sum_e\E b_e\le1/p=r/z$ also holds for a fixed pair,
+\begin{equation}\label{e:good}
+ \sum_{e\in F_i}\E\big[v_e\one_{\{v_e\ge c_1/r,\ b_e\le B_0 v_e\}}\big]
+       \ge c_2 r
+\end{equation}
+for a sufficiently large $B_0$ and small $c_1>0$ depending only
+on $z,a_0$. Terms failing the two tests cost at most $mc_1/r$
+and $r/(zB_0)$.
+
+On the event in \eqref{e:good} the centered profile
+$G_0=(G-\E_{W_e}G)/\sqrt{v_e}$ has unit Gaussian second moment
+and Gaussian derivative energy at most $B_0$. The family of all
+such centered profiles with weak derivative is compact for locally
+uniform convergence on taking their continuous representatives.
+Indeed the Gaussian norm and derivative bounds imply uniform
+bounds and equicontinuity on each compact interval by the
+one-dimensional Sobolev estimate. In Gaussian $L^2$ the squared
+Hermite tail above degree $n$ is at most $B_0/(n+1)$, so the
+locally uniform limit retains the two moments. The derivative
+bound passes by lower semicontinuity.
+
+Fix one member $F_0$ of this family. Since it is nonconstant, after
+possibly reversing its sign, choose $2k$ increasing intermediate levels
+between the values at two ordered points of strict increase. Take
+the first hits of these levels after the first point. They are
+strictly ordered, with smaller values arbitrarily close on the left.
+Choose $w_0$ between the two middle hits, avoiding the finitely many
+midpoints of pairs of hits. All $2k$ distances to $w_0$ are then
+strictly positive and distinct. Around each hit choose a short open
+interval on which the total increment between two interior points
+is strictly positive. Their images under $x\mapsto w_0-x$ can be
+taken to have disjoint closures in absolute value, away from zero.
+Use the closures of these images as the signed gap intervals.
+For all $w$ in a fixed neighborhood of $w_0$ and $b$ sufficiently
+close to one, $w-I/b$ contains the indicated interior points for
+each listed $I$. In a locally uniform neighborhood of $F_0$ all
+these increments still have absolute value bounded below. Therefore
+for the original profile $G$,
+\begin{equation}\label{e:labels}
+ U_I(w)\ge c_3\sqrt{v_e}
+       \quad\text{for all intervals in this list}.
+\end{equation}
+Compactness gives finitely many lists with uniform constants, a
+positive lower bound on the Gaussian masses of the neighborhoods
+of the corresponding centers $w_0$, and a common finite $R$
+containing these neighborhoods. The list for any given $G_0$ can
+be selected measurably without $W_e$ by taking the first covering
+neighborhood.
+
+On averaging \eqref{e:good} over the retained pairs, one deterministic
+list retains at least $c_4 r$ in the sum. Integrating over $W_e$
+in the associated neighborhood in \eqref{e:exact}, use
+\eqref{e:labels} for both factors. This proves \eqref{e:equiv}
+for every two intervals in that list. For the assertion with an
+arbitrary single interval $I$, for each $F_0$ choose two points
+of different value at distance less than $|I|/2$. Translate
+$w_0-I$ so that both points are interior. Apply the same compactness
+argument to this one prescribed interval. This completes the proof
+of Theorem~\ref{t:upper}.
+
+\section{A common mark in the same band}
+
+The following intensity uses a single ordinary input. Write $\phi$
+for the standard normal density and set
+\[
+ B=\frac1m\E_i\sum_e \E[2\phi(t_e)|o_{ei}|].
+\]
+Equivalently, choose a uniform bond, reverse its coupling and count
+the fraction of site pairs changed, giving the sample weight $|J_e|$.
+Indeed reversal succeeds exactly for $|J_e|>|t_e|$ and then
+the pair changes exactly on activity. The integral of $|J_e|$
+over this event is $2\phi(t_e)$.
+
+\begin{lemma}\label{l:mass}
+For any bounded interval $I$ of positive length, for sufficiently
+large fixed $R$ and $0<p\le1/2$,
+\[
+ N_{I,I}(p;R)\ge c_I m B^2 .
+\]
+\end{lemma}
+\begin{proof}
+We first check the uniform estimate
+\begin{equation}\label{e:tail}
+ \E[\phi(t_e)|o_{ei}|\one_{\{|t_e|\le2\}}]
+       \ge\tfrac34\E[\phi(t_e)|o_{ei}|].
+\end{equation}
+A maximizing facet consists of the inputs where two specified distinct
+bond words tie at the maximum and all other words score strictly less.
+Its Gaussian surface law in the tie hyperplane is a Gaussian restricted
+to a convex cone. For a facet changing the marked bond, multiplication
+of the scores by the coordinatewise ratio of the two words permutes
+all bond words and exchanges the two tied words. It preserves the
+facet, reverses the marked coordinate and is orthogonal. Hence
+that coordinate under the surface law has mean zero and second
+moment at most one.
+
+Here is a direct verification of the moment bound. Project the
+coordinate vector to the hyperplane, obtaining $v$ with
+$\|v\|\le1$. The conditional moment generating function at $s$
+is $e^{s^2\|v\|^2/2}$ times the ratio of the Gaussian masses of the
+cone translated by $-sv$ and of the original cone. The translated
+mass is log-concave in $s$ by Gaussian log-concavity and the
+Prékopa--Leindler inequality, and even by the symmetry just described.
+The ratio is at most one. Taking the second derivative at zero gives
+the bound.
+
+If the words differ on $k$ bonds, projection off $e$ multiplies
+surface area by $1/\sqrt k$ since that is the absolute normal
+component. The marked coordinate at the facet equals $t_e$, and
+$|o_{ei}|$ is constant there. For almost every off-mark input
+there is exactly one such facet at the switch, by uniqueness of
+the two optimizers in their respective sectors. Thus the two
+expectations in \eqref{e:tail} are sums over the same facets with
+the same projection factors. Apply the second moment bound to each
+one.
+
+Now for an ordinary input conditioned off $e$ with $|t_e|\le2$,
+the chance that $J_e-t_e\in I$ is at least $c_I\phi(t_e)$
+and on this event $|J_e|\le 2+\sup_{h\in I}|h|$.
+Given the whole input $J^{(1)}$, the common coordinate $W_e$
+has law $N(b J_e^{(1)},p)$, so the extra requirement $|W_e|\le R$
+retains a constant fraction for large fixed $R$. By
+\eqref{e:tail} the mean probability of one active copy in this
+band with the common coordinate restriction is at least $c_I' B$,
+averaging over $i,e$. Conditional on $i,e,W$ the copies are independent.
+Jensen's inequality gives the result.
+\end{proof}
+
+For clarity we recall the one-reversal slope bound proved in
+\cite{annular}. It is specific here to the entire free square.
+\begin{lemma}\label{l:slope}
+$1-C(v)\le C_0\sqrt v\,r^{3/2} B^{3/4}$ for $0<v\le1$.
+\end{lemma}
+\begin{proof}
+Give a maximizing facet $G$ with $k$ changed bonds weight
+$w_G=k^{-1/2}\int_G\phi_m(x)\dd S(x)$, with $\phi_m$ standard
+Gaussian density. Under uniform reversal with weight $|J_e|$
+and restricted to success, its mass is $2kw_G/m$ by projection
+off the mark as above. Denote this finite measure by $\nu$.
+Writing $l$ for the fraction of changed ordered distinct site pairs
+on a facet gives $\int l\dd\nu=B$ and $\nu(1)\le1$.
+
+The changed bonds form an inclusion-minimal nonempty cut. A proper
+nonempty subcut and its complement within the cut would have
+nonnegative costs summing to zero, producing a third winner.
+They are therefore connected under adjacency by a shared unit face.
+Otherwise each connected component would still meet each face
+boundary evenly, hence would be a cut by the cycle space criterion.
+All their endpoints fit in a rectangle of sides at most $k+2$.
+If both sides in sites are smaller than $r$, the complement of the
+rectangle is connected and has constant relative spins. Otherwise
+$k+2\ge r$. In either case $l\le C k^2/r^2$.
+
+Rotate the scores from an ordinary Gaussian input toward an
+independent one by angle $\theta=\arccos(1-v)$. The normal
+projection on the facet hyperplane has a zero on this arc with
+probability $\theta/\pi$ by uniform phase. Tangential coordinates
+there have the ordinary hyperplane Gaussian law by independence.
+Thus $G$ is crossed with probability
+$(\theta/\pi)\sqrt{2\pi k}\,w_G$. Higher ties have probability
+zero since three distinct sign words are affinely independent.
+Every change of the pair requires a separating crossing. Therefore
+\[
+ 1-C(v)\le \sqrt{2/\pi}\,\theta m\int \frac{l}{\sqrt{k}}\dd\nu
+    \le C\sqrt v\, r^{3/2} \int l^{3/4}\dd\nu
+    \le C\sqrt v\, r^{3/2} B^{3/4},
+\]
+using the geometric bound on $l$ and Hölder's inequality.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{t:lower}]
+Apply Lemma~\ref{l:slope} at $v=p_a$ to get
+$B\ge c((1-a)^2/(r^3p_a))^{2/3}$. Lemma~\ref{l:mass}
+now proves \eqref{e:mass}. Moreover
+$A_{I,I}(p;R)\le C H(p)/(mB^2)$ by \eqref{e:bound}.
+Use either $pH(p)\le1$ or \eqref{e:sum}, then solve the resulting
+inequality for $p_a$.
+\end{proof}
+
+\section{A signed excess using only the two actual couplings}
+
+The absolute variation calculation allowed a prediction using the
+whole common input. A signed excess on separated bands can also be certified
+by a scalar selection using the two actual couplings at the mark. It compares the numbers of observed pair agreements and
+disagreements directly.
+
+For sites at distance $d$ let $F_i$ again be the intermediate shells,
+using the empty set when $d<c_0r$. Put
+\[
+ T_{I,J}(K)=\E\sum_{e\in F_i} K(J_e^{(1)}+J_e^{(2)})
+       \one_{\cA_e(I,J)}\sgn(h_e^{(1)} h_e^{(2)})Y.
+\]
+Write $M_{I,J}(K)$ for the same expression without the last two
+sign factors, that is, the weighted expected count.
+\begin{theorem}\label{t:scalar}
+Under the persistence hypothesis of Theorem~\ref{t:upper}, for
+each fixed $k$ there is a finite collection of lists with the
+separations stated there. One list and one common scalar weight
+$0\le K\le1$ satisfy simultaneously for every ordered choice
+$I,J$ in that list
+\begin{equation}\label{e:scalar}
+ cr\le T_{I,J}(K)\le Cr .
+\end{equation}
+The weight is the indicator
+\begin{equation}\label{e:scalarK}
+ K(t)=\one_{\{t/2\in U_0\}},
+\end{equation}
+where $U_0$ is one interval from a fixed finite collection.
+In particular the test uses only the two actual endpoints.
+
+Sample according to the count $M_{I,J}(K)$. The rule predicting
+$Y$ by the sign of $h_e^{(1)}h_e^{(2)}$ has advantage of order
+$r/M_{I,J}(K)$. The optimal rule given $i,e,W_{-e}$, both marked
+couplings and the two band labels has advantage of the same order.
+Thus for opposite bond signs the expected number of pair
+reversals exceeds that of pair agreements by order $r$.
+\end{theorem}
+
+\begin{proof}
+Only pairs with $\E g_i^2\ge a_0/2$ were needed to prove
+\eqref{e:good}. Below we include all the pairs in the definition of
+$F_i$, since squared norms are nonnegative. For fixed $w$ and a
+signed interval $I$ consider the vector
+\[
+ V(I,w)_{i,e}(W_{-e})
+ =\frac1{2|I|}\int_{w-I/b}G'(x)\dd x\qquad(e\in F_i).
+\]
+Use the real Hilbert norm given by taking the sum of squares over
+$F_i$ and averaging over $i,W_{-e}$. Each coordinate times $|I|$
+is the conditional mean of $o_{ei}\one_{\{h_e\in I\}}$ at $W_e=w$.
+For intervals and $w$ in any fixed compact set, by Cauchy--Schwarz,
+\begin{equation}\label{e:norm}
+ \|V(I,w)\|^2\le C r/|I|.
+\end{equation}
+This follows by the compact Gaussian density comparison in
+\eqref{e:bound}, using $H(p)\le r/z$.
+
+There is a deterministic interval $I_0$ from a fixed finite family
+with
+\begin{equation}\label{e:big}
+ \|V(I_0,0)\|^2\ge c r.
+\end{equation}
+To see this, use the normalized centered profiles on
+\eqref{e:good}. For each profile take two points of different value.
+The absolute increment between those points remains bounded below
+in a locally uniform neighborhood. Reflect the interval between the
+points about zero to obtain an interval $I_0$. The increment between
+the endpoints of $-I_0/b$ still has the lower bound up to a fixed
+factor for $b$ sufficiently close to one, by the same local uniform
+control. A finite subcover and \eqref{e:good} prove \eqref{e:big}.
+Unlike total variation this uses the signed increment itself.
+
+Divide $I_0$ into $n$ equal consecutive intervals $I_j$ of width $l$,
+where $n$ is a large fixed integer to be chosen. Set
+$v_j=r^{-1/2}V(I_j,0)$. By additivity and Cauchy--Schwarz on the
+disjoint intervals,
+\begin{equation}\label{e:gram}
+ \left\|n^{-1}\sum_jv_j\right\|\ge a_1>0,\qquad
+ n^{-1}\sum_j\|v_j\|^2\le C_1.
+\end{equation}
+For the second inequality sum the integrals of $|G'|^2$ over
+$-I_j/b$ before using the compact density comparison. In particular
+$C_1$ is independent of $n$.
+
+We record the extraction from \eqref{e:gram}. Let $v$ be the unit
+vector along the mean. Discarding vectors of norm above
+$L=4C_1/a_1$ costs at most $a_1/4$ in the mean projection on $v$.
+Thus at least a fixed fraction have norm at most $L$ and projection
+at least $a_1/2$. In one residue class of $j$ modulo eight there
+are still at least $c n$ of them. Color a pair red when its inner
+product is at least $a_1^2/8$ and blue otherwise. A blue clique
+of size $q$ would give
+\[
+ q^2a_1^2/4\le\left\|\sum_{j\text{ in the clique}}v_j\right\|^2
+       \le qL^2+q(q-1)a_1^2/8.
+\]
+Thus blue cliques have bounded size. Taking $n$ sufficiently large
+in the finite two-color Ramsey theorem gives a red clique of size
+$2k$. This elementary finite theorem follows by induction from
+$R(s,t)\le R(s-1,t)+R(s,t-1)$, splitting the neighbors of a chosen
+vertex by color, with $R(1,t)=R(s,1)=1$.
+
+Order the selected intervals by center. Translate all of them by
+the same number $q_0$ so that the $k$th center becomes $-2l$.
+Since centers differ by multiples of $8l$, all selected intervals
+are separated in absolute value, with $k$ of each sign. There are
+only finitely many possible lists. Translate $w$ to $w_*=q_0/b$.
+The vectors are unchanged since
+$w_*-(I_j+q_0)/b=-I_j/b$. The inner products of the new vectors
+are at least $c r$, including the diagonal, and at most $Cr$ by
+\eqref{e:norm} and the fixed width. These estimates persist in
+a uniform neighborhood $U$ of $w_*$. Indeed, shifting $w$ by
+$h$ changes the intervals of integration on a set of length
+at most $2|h|$. Cauchy--Schwarz on this set and the gradient
+bound give a change of at most $C_l\sqrt{r|h|}$ in Hilbert norm.
+
+We now replace the common coordinate by a test on the two actual
+couplings. Put
+\[
+ W_*=(J_e^{(1)}+J_e^{(2)})/(2b),\qquad
+ J_e^{(1)}=bW_*+\sqrt p\,\eta,\qquad
+ J_e^{(2)}=bW_*-\sqrt p\,\eta.
+\]
+Here $W_*$ and $\eta$ are independent centered normals with variances
+$(1+\rho)/(2\rho)$ and $1/2$. They are independent of $W_{-e}$.
+Write $G^0(x)$ for the conditional mean of $f_i$ given $W_{-e}$
+when the actual coupling at $e$ is fixed to $x$. Thus
+$G(w)=\E_Z G^0(bw+\sqrt p Z)$ with $Z$ standard normal.
+If $I=[a_1,a_2]$, put
+\[
+ V^0(I,x)_{i,e}=
+      \frac{G^0(x-a_1)-G^0(x-a_2)}{2|I|}.
+\]
+This is the conditional signed activity in the band, divided by
+$|I|$, when $J_e=x$. Endpoint conventions do not affect the integrals.
+Its Gaussian average in the coupling is precisely $V(I,w)$.
+
+A useful bound on the cost of exposing that coupling is
+\begin{equation}\label{e:expose}
+ \sum_e\E\left|G^0(bW_e+\sqrt p Z)-G(W_e)\right|^2
+   =\sum_\alpha |\widehat f_i(\alpha)|^2
+       \sum_e(1-\rho^{\alpha_e})\rho^{|\alpha|-\alpha_e}\le1 .
+\end{equation}
+This holds for every fixed $i$, with all bonds in the sum.
+The squared difference is the difference of conditional second
+moments. Gaussian averaging off $e$ and on all bonds gives the
+two terms of the expansion. The inner sum is the probability of
+exactly one failure among independent trials with success
+probabilities $\rho^{\alpha_e}$.
+
+Consequently for each of the fixed intervals $I$,
+\begin{equation}\label{e:exposeV}
+ \E_i\sum_{e\in F_i}\E\left[
+  \one_{\{W_*\in U\}}
+  \left| V^0(I,bW_*\pm\sqrt p\,\eta)_{i,e}
+         -V(I,W_*)_{i,e}\right|^2\right]\le C .
+\end{equation}
+In fact apply \eqref{e:expose} to both endpoints $a_j$. On
+$W_*\in U$ the density of $W_*-a_j/b$ is bounded by a constant times
+standard Gaussian density since it ranges in a fixed compact set.
+The density of $\pm\eta$ is at most $\sqrt2$ times standard Gaussian
+density everywhere. These two comparisons give \eqref{e:exposeV}.
+
+Conditional on $W_{-e}$ and both actual couplings, the remaining
+inputs of the two copies are independent. Thus with
+$K(t)=\one_{\{t/(2b)\in U\}}$, $T_{I,J}(K)$ is the sum of
+the expectations of products of the two actual $V^0$ coordinates,
+restricted to $W_*\in U$, multiplied by $l^2$. Replacing both
+by the $V$ coordinates incurs an error at most $C\sqrt r$ by
+\eqref{e:norm}, \eqref{e:exposeV} and Cauchy--Schwarz. The new sum
+is the integral over $U$ of the Hilbert inner product at $w$
+against the density of $W_*$. This density is bounded below on $U$,
+so the integral has order $r$. The interval for
+$(J_e^{(1)}+J_e^{(2)})/2$ may be taken to have center $q_0$
+and fixed small positive radius since $b\ge1/\sqrt2$ and
+$w_*=q_0/b$. This gives a finite menu of ordinary intervals and proves
+\eqref{e:scalar}.
+
+Finally, for a predictor knowing $i,e,W_{-e}$ and both actual
+couplings, its unnormalized advantage is at most the same sum of
+products of $V^0$ coordinates with absolute values, multiplied by
+$l^2$. Here the signs of the two gaps are fixed by the two bands.
+The sum is $O(r)$ by the same second moment bounds.
+The rule using just the two bond signs realizes the lower bound
+in \eqref{e:scalar}. Divide by the selected count to conclude.
+\end{proof}
+
+The two prediction statements permit different information.
+Theorem~\ref{t:upper} gives the full common array and both exact
+gaps. Theorem~\ref{t:scalar} gives the common coordinates off the
+mark and both actual marked couplings, with the two bands specified.
+In the latter experiment, knowing both exact gaps as well would
+reveal the two thresholds, and the last upper bound is not claimed
+with that additional information.
+
+\begin{corollary}[Same-band test with the two actual couplings]
+\label{c:actual}
+For sufficiently large fixed $R$ in Theorem~\ref{t:lower}
+and Corollary~\ref{c:recursive}, replace
+the selection $|W_e|\le R$ by
+\[
+ \left|(J_e^{(1)}+J_e^{(2)})/2\right|\le R .
+\]
+Give the predictor $i,e,W_{-e}$ and both actual couplings, with
+the common band $I$ known. Average over all pairs and bonds.
+The estimates \eqref{e:mass} and \eqref{e:power}, including the
+summed versions, still hold for the resulting count and advantage.
+Consequently the vanishing-advantage conclusions hold too.
+In the additional persistence assertion about the order of the
+advantage, take $I$ to be any interval of the successful list of
+Theorem~\ref{t:scalar}. For these intervals always predicting
+agreement already achieves the stated order.
+\end{corollary}
+\begin{proof}
+For the lower count require each actual marked coupling separately
+to have absolute value at most $R$. As in Lemma~\ref{l:mass},
+one copy has mean probability at least $c B$ of activity in the
+band with this extra restriction, by \eqref{e:tail}. Conditional
+independence given $i,e,W$ and Jensen's inequality give a count
+of at least $c^2mB^2$. For the upper advantage use
+\eqref{e:exposeV} on the fixed compact range of $W_*$.
+At a general $p$ the squared norm bound in \eqref{e:norm} is
+$C H(p)/|I|$. Thus the unnormalized advantage is bounded by
+$C(1+H(p))$ using Cauchy--Schwarz, and the proof of
+Theorem~\ref{t:lower} applies unchanged up to constants. Under
+persistence, for the same band in both copies, the signed
+comparison after substitution of $V$ for $V^0$ integrates a
+squared norm. Its integrand is nonnegative and the interval
+from Theorem~\ref{t:scalar} already supplies order $r$.
+Including all pairs, all bonds and the larger compact interval
+therefore preserves this lower bound, up to the $O(\sqrt r)$
+substitution error.
+\end{proof}
+
+\section{A shift of the bands that preserves the weighted counts}
+
+There is a normalization without clipping which gives estimates at
+all noise levels in terms of both total Hermite degree and the number
+of occupied coordinates. In \eqref{e:n} and \eqref{e:s} replace the
+indicator of $|W_e|\le R$ by
+\begin{equation}\label{e:weight}
+ \prod_{l=1}^2
+  \left(\frac{\phi(W_e-h_e^{(l)}/b)}{\phi(W_e)}\right)^{1/2}.
+\end{equation}
+Denote the resulting count, signed optimum and ratio by
+$\widetilde N_{I,J}$, $\widetilde S_{I,J}$ and $\widetilde A_{I,J}$.
+This is a different weighting of the two actual copies by observable
+quantities. For $I=J$ we can index all three quantities by
+$\ell=|I|$ alone.
+
+\begin{theorem}\label{t:weighted}
+A common translation of $I,J$ leaves both weighted quantities
+$\widetilde N_{I,J}$ and $\widetilde S_{I,J}$ unchanged. For every
+fixed $\ell>0$ and $0<p\le1/2$,
+\begin{align}
+ c_\ell\sum_\alpha |\operatorname{supp}\alpha|\rho^{|\alpha|} w_\alpha
+ &\le \widetilde S_\ell(p)\le C_\ell H(p),\label{e:sandwich}\\
+ c_\ell m B^2&\le \widetilde N_\ell(p)\le C_\ell m B.
+ \label{e:N}
+\end{align}
+In particular, whenever $C(p)\ge a_0>0$ and $r$ is sufficiently
+large, $\widetilde S_\ell(p)\ge c_{\ell,a_0}r$. The stability tests
+of Theorem~\ref{t:lower} hold also for this normalization.
+\end{theorem}
+
+\begin{proof}
+Given $W_{-e}$ let $Q(\dd x)$ be the conditional law of $X$ restricted
+to activity, with no normalization. In the integral over the common
+coordinate $W_e=w$, its Gaussian density cancels the two denominators
+in \eqref{e:weight}. Tonelli's theorem yields the following contribution
+to $\widetilde N_{I,J}$ when we integrate over $w$.
+\[
+ \iint |(x+I/b)\cap(y+J/b)|
+        \sqrt{\phi(x)\phi(y)}\,Q(\dd x)Q(\dd y).
+\]
+Here the vertical bars denote length. For $\widetilde S_{I,J}$ the
+same expression applies with $Q(\dd x)$ replaced by
+$|D(x)|\dd x=|G'(x)|\dd x/2$ in both factors, by the optimal
+prediction calculation. Translation invariance follows. In the
+equal-interval case the intersection length is
+$K_L(x-y)=(L-|x-y|)_+$ for $L=\ell/b$.
+
+For the upper bound on $\widetilde S_\ell$, the kernel $K_L$ has
+integral $L^2$. Use $2uv\le u^2+v^2$ on the factors
+$|G'(x)|\sqrt{\phi(x)}$ and $|G'(y)|\sqrt{\phi(y)}$.
+This gives an upper bound $L^2\E_{W_e}G'(W_e)^2/4$ per term.
+For the lower bound we show that the same contribution dominates
+a constant times $\Var_{W_e}G(W_e)$.
+For independent standard normals $U,V$, integrate $G'$ between
+$U$ and $V$ in $\E(G(U)-G(V))^2/2$. This bounds the variance
+by
+\[
+ \iint |G'(x)G'(y)|
+     \Phi(\min(x,y))\big(1-\Phi(\max(x,y))\big)\dd x\dd y ,
+\]
+where $\Phi$ is the standard normal distribution function.
+For $x\le y$, the last two factors are at most
+$C e^{-c(y-x)^2}\sqrt{\phi(x)\phi(y)}$.
+Indeed if $0\le x\le y$ bound the second factor by $e^{-y^2/2}$
+and use $y^2-x^2\ge(y-x)^2$. Use symmetry when $x\le y\le0$,
+and the two Gaussian tail bounds when $x\le0\le y$.
+
+Partition the line into successive intervals of length $\ell/2$.
+Let $a_j$ be the integral of $|G'|\sqrt\phi$ on interval $j$.
+The variance is bounded above by
+$C_\ell\sum_{j,k}e^{-c_\ell(j-k)^2}a_j a_k
+\le C'_\ell\sum_j a_j^2$. On the same interval
+$K_L(x-y)\ge\ell/2$, which proves the claimed lower bound.
+Now sum over the coordinates, using the Hermite expression for the
+sum of one-coordinate variances. This proves \eqref{e:sandwich}.
+The support meets every separating shell of a tested pair. The
+positive-correlation assertion follows by discarding pairs at
+distance below a sufficiently small constant times $r$.
+
+For the unsigned upper bound use
+\[
+ \iint K_L(x-y)\sqrt{\phi(x)\phi(y)}Q(\dd x)Q(\dd y)
+    \le L\int\phi(x)Q(\dd x).
+\]
+Averaging over $W_{-e}$, the right side is
+$Lb\E[|o_{ei}|\phi(t_e)]$. This follows by integrating
+$\phi((t_e-\sqrt p Z_e)/b)$ in $Z_e$. Summation gives the upper
+bound in \eqref{e:N}. For the lower bound take, by translation,
+$I=[0,\ell]$. On the restriction $|W_e|\le R$ for a sufficiently
+large constant as in Lemma~\ref{l:mass}, the weight
+\eqref{e:weight} is bounded below by a positive constant depending
+only on $\ell$ and $R$. This gives the asserted lower bound and
+completes the proof.
+\end{proof}
+
+\section{What these alternatives decide}
+
+The measured signed excess is sharp at $p=z/r$ under the persistence
+hypothesis. Its factorization separates the number of common marks
+from the extent to which their two orientations can be compared
+using the common Gaussian and both gaps. The lower threshold bound
+in Theorem~\ref{t:lower} uses the same band twice. It gives no
+superlinear lower count in prescribed separated bands, where the
+two signed gaps may themselves be tightly coupled. Conversely,
+if $r p_{1/2}$ stays bounded below, the existence of the lists
+in Theorem~\ref{t:upper} follows by taking sufficiently small
+fixed $z$ and $a_0=1/2$. We do not establish such persistence,
+nor a positive lower bound on the same-band prediction advantage
+at a prescribed test deficit.
+
+\begin{thebibliography}{9}
+\bibitem{gap} EA project, \emph{Separated excitation gaps at the
+inverse-distance scale in the planar Edwards--Anderson model},
+\texttt{EA\_separated\_gaps.tex}, Sections 1--3. Research draft.
+\bibitem{annular} EA project, \emph{A stability test on the free
+Gaussian square from interactions between two bonds},
+\texttt{EA\_annular\_interactions.tex}, Sections 4 and 7.
+Research draft.
+\end{thebibliography}
+\end{document}

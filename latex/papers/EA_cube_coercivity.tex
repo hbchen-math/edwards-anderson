@@ -1,0 +1,290 @@
+\documentclass[11pt]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,microtype}
+\usepackage[a4paper,margin=1.03in]{geometry}
+\usepackage[colorlinks=true,allcolors=blue]{hyperref}
+\newcommand{\E}{\mathbb E}
+\newcommand{\PP}{\mathbb P}
+\newcommand{\R}{\mathbb R}
+\newcommand{\dd}{\,\mathrm d}
+\newcommand{\one}{\mathbf 1}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\Lip}{\operatorname{Lip}}
+\newcommand{\supp}{\operatorname{supp}}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\numberwithin{equation}{section}
+\setlength{\emergencystretch}{1.5em}
+\title{A uniform Fourier bound for marked ultrametric triples\\
+\large Absorbing the first degree on a Boolean cube}
+\author{EA project research draft}
+\date{19 December 2026}
+\begin{document}
+\maketitle
+
+\begin{abstract}
+Consider three bounded overlap fields on a Boolean cube. Under approximate ultrametricity, approximate marked predictions and small first Fourier coefficients, we bound the expected first-degree energy by a numerical multiple of the expected energy at degrees two and higher, plus a power of the errors. The one-point distribution may be arbitrary and may change with the dimension. The proof distinguishes two possible distributions of mass in a small interval. A comparison of order scores works if the middle carries enough mass. Otherwise the two-point prediction prevents a common translation from moving a heavier outer subinterval into the lighter middle.
+\end{abstract}
+
+\section{Statement}
+
+Let $X,Y,Z$ be jointly random functions on $\{-1,1\}^n$ with values in $[-1,1]$. Think of overlaps for the three pairs of a triple of labels. Use independent uniform corners $\eps_0,\eps_1$, independent of the random functions. Write $U_j=U(\eps_j)$ and $U_{-0}=U(-\eps_0)$ for each coordinate $U=X,Y,Z$. At a fixed realization of the functions use the orthogonal decomposition
+\[
+ U(\eps)=m_U+b_U\cdot\eps+e_U(\eps),\qquad
+ A_U=\|b_U\|_2,\quad B_U=(\E_\eps e_U(\eps)^2)^{1/2}
+\]
+where $e_U$ has vanishing Fourier coefficients in degrees zero and one. Set
+\[
+ L_U=(m_U,A_U,B_U,U_0,U_1,e_U(\eps_0),e_U(-\eps_0),e_U(\eps_1)).
+\]
+Let $g(x,y,z)$ be the difference of the second smallest and smallest of the three arguments. For a small number $0<r<1$ assume the following.
+\begin{enumerate}
+\item Each $U_0$ has law $\mu$, a probability on $[-1,1]$, and
+\begin{equation}\label{e:good}
+ \PP\{g(X_0,Y_0,Z_0)>r\}+\PP\{\max_U\|b_U\|_\infty>r\}\le r^8.
+\end{equation}
+\item For $U,V$ distinct, $j=0,1$, and any bounded Lipschitz $f$ in the maximum norm,
+\begin{equation}\label{e:gg}
+ \left|\E f(L_U,V_j)-\tfrac12\E\int f(L_U,v)\dd\mu(v)
+      -\tfrac12\E f(L_U,U_j)\right|
+ \le r^{10}(\|f\|_\infty+\Lip(f)).
+\end{equation}
+\end{enumerate}
+
+\begin{theorem}\label{t:cube}
+There is a numerical $C<\infty$ independent of $n,r,\mu$ such that
+\begin{equation}\label{e:claim}
+ \mathcal A:=\sum_U\E A_U^2\le C\sum_U\E B_U^2+C r .
+\end{equation}
+In particular this controls the expected variance on the cube by the expected energy in degrees at least two, up to the stated error.
+\end{theorem}
+
+We write $\mathcal B=\sum_U\E B_U^2$. The powers of $r$ in the hypotheses are convenient for bookkeeping. All constants below are independent of the dimension. The proof makes choices of numerical tolerances in a fixed order, so bounds for sufficiently small $r$ suffice. Increasing the final constant covers the other values.
+
+\section{Geometry of three almost affine functions}
+
+\begin{lemma}\label{l:affine}
+For $K<\infty$ and $\rho>0$ there exists $\eta>0$ with the following property. Suppose three deterministic functions on a Boolean cube have $|m_U|, A_U\le K$, $B_U,\|b_U\|_\infty\le\eta$, and
+\[
+ \PP_\eps\{g(X(\eps),Y(\eps),Z(\eps))>\eta\}\le\eta .
+\]
+Then $\|b_U-b_V\|_2\le\rho$ for all pairs and $g(m_X,m_Y,m_Z)\le\rho$. No range bound is needed.
+\end{lemma}
+\begin{proof}
+Put $K_0=\max(1,K)$, $\rho_0=\min(1,\rho)/100$, $T=100K_0/\rho_0$, and take
+\[
+ 0<\eta\le\min\{\rho_0/(4T),e^{-2T^2}/100\}.
+\]
+Suppose some $\|b_U-b_V\|_2\ge\rho_0$ and let $u$ be the direction of this difference. The three numbers $b_W\cdot u$ have range at least $\rho_0$. Therefore one of their extremes is separated from both other numbers by at least $\rho_0/2$. Reversing $u$ if needed makes this extreme the smallest.
+
+Change the law of the independent signs to give them means $T u_i$, of modulus at most $1/2$ since $\|u\|_\infty\le 2\eta/\rho_0$. Its density $L$ with respect to the uniform law satisfies
+\[
+ \E_\eps L^2=\prod_i(1+T^2u_i^2)\le e^{T^2}.
+\]
+Under the changed law one affine function has mean at least $48K_0$ below the other two means. Each affine variance is at most $K_0^2$. With probability at least $1-3/100$, all three affine values are within $10K_0$ of their means. By Cauchy--Schwarz the probability that some residual exceeds $K_0$ in modulus is at most $3e^{T^2/2}\eta/K_0$, and the probability that $g>\eta$ is at most $e^{T^2/2}\sqrt{\eta}$. The three bounds permit a common realization with a unique minimum separated by more than $\eta$ and also $g\le\eta$. This contradiction proves the stronger pairwise slope bound $\rho_0$.
+
+Finally, at a uniform corner each pair difference minus its mean has squared norm at most $\rho_0^2+4\eta^2$ by orthogonality. By Chebyshev there exists a corner where all three pair differences are within $10\rho_0$ of their means and $g\le\eta$. If $g(m_X,m_Y,m_Z)>\rho$ the same minimum would be separated by more than $\eta$ there. This proves the lemma.
+\end{proof}
+
+We will also use one-dimensional normal approximation. Fix $a\ge\sqrt r$. If $a/2\le A_X\le3a$ and $\|b_X\|_\infty\le r$, the Berry--Esseen bound for $b_X\cdot\eps/a$ has error at most $C\sqrt r$, since $\sum_i |b_{X,i}|^3\le r A_X^2$. Consequently if $B_X\le\eta a$, for fixed $t>0$ we have
+\begin{equation}\label{e:anti}
+ \sup_z\PP_\eps\{|X(\eps)-z|\le 2ta\}
+ \le C(t+\sqrt r+\eta^2/t^2).
+\end{equation}
+Also, intervals of any fixed positive length in a fixed bounded region of $(X-m_X)/a$ have probabilities bounded below by a positive constant for sufficiently small $\eta,r$, with the constant depending on the length and the region.
+
+\section{Testing two corners}
+
+Use dyadic $a=1,1/2,1/4,\ldots$ down to $a\ge\sqrt r$. At each such scale take centers $m$ on the mesh $a/100$ in $[-2,2]$. The number of pairs $(a,m)$ is $O(r^{-1/2})$. For one pair use normalized coordinates $u=(x-m)/a$. Let $f_m(x)$ be one on $|u|\le0.9$, zero on $|u|\ge1$, with linear interpolation. Write
+\[
+ D_m=\int f_m\dd\mu,\qquad J_m=\{|u|\le1\},\qquad C_m=\{|u|\le0.2\}.
+\]
+The scale $a$ is implicit in the notation. Retain only bins with $D_m\ge r^2$. Their weights are $a^2/D_m$.
+
+Fix the distinguished coordinate $X$ and another coordinate $Y$, leaving $Z$ as the third. We choose a mask $P=P(L_X)\in[0,1]$ and two scores $S_0,S_1\in[0,1]$, with $S_j$ depending on $L_X$ and $Y_j$. All masks are products of one-variable Lipschitz cutoffs, equal to one on the stated inner interval and zero outside the stated larger interval, with linear interpolation. The common part of $P$ is one when
+\begin{equation}\label{e:inner}
+ |m_X-m|\le0.01a,\quad a\le A_X\le2a,\quad
+ B_X\le\eta a/2,\quad
+ |e_X(\eps_0)|,|e_X(-\eps_0)|,|e_X(\eps_1)|\le\eta a/2 .
+\end{equation}
+It is supported on the enlarged conditions
+\begin{equation}\label{e:outer}
+ |m_X-m|\le0.02a,\quad a/2\le A_X\le3a,\quad
+ B_X\le\eta a,\quad
+ |e_X(\eps_0)|,|e_X(-\eps_0)|,|e_X(\eps_1)|\le\eta a .
+\end{equation}
+The cutoff for $B_X$ is taken to equal one on $B_X\le\eta a/2$ as written. Additional factors require $(X_j-m)/a$ to lie within $0.01$ of specified targets, and equal one within $0.005$. Use the following two cases, with $\delta=10^{-3}$.
+
+\paragraph{Case I, enough mass in the middle.}
+If $\mu(C_m)\ge\delta D_m$, take targets $0.5,-0.5$ for $j=0,1$. Let $S_j$ be a function of $X_j-Y_j$ that equals zero up to $4r$, equals one from $8r$ onwards, and is linear between. On the support of $P$ the integral under $\mu$ of $S_0-S_1$, using a common value of the new argument, is at least $\delta D_m$ for small $r$. Indeed it is nonnegative everywhere and one on $C_m$.
+
+\paragraph{Case II, little mass in the middle.}
+Otherwise cover $0.2\le |u|\le1$ by 80 intervals of length $0.02$. One of these carries at least $(1-\delta)D_m/80$ under $f_m\dd\mu$. Let $z$ be its center in normalized coordinates. Take targets $0,-z$ for $X_0,X_1$. Let $S_0$ be $f_m(Y_0)$ times a cutoff equal to one for $|(Y_0-m)/a-z|\le0.01$ and zero for distances at least $0.02$. Let $S_1$ be one on $|(Y_1-m)/a|\le0.08$ and zero from $0.16$ onwards. The integral of $S_0-S_1$ under $\mu$ is at least $((1-\delta)/80-\delta)D_m$.
+
+\medskip
+In both cases the two scores vanish at the respective diagonal arguments $Y_j=X_j$ on the support of $P$. Write
+\begin{equation}\label{e:T}
+ T_X=\sum_{a,m}\frac{a^2}{D_m}\E P(S_0-S_1)_+ ,
+\end{equation}
+with all sums using the retained bins. By \eqref{e:gg},
+\begin{equation}\label{e:lower1}
+ T_X\ge c\sum_{a,m} a^2\E P-O_\eta(r)
+\end{equation}
+for a numerical $c>0$. In this argument and below we may use a fixed number of tests per bin with Lipschitz norm at most $C/r$ before applying the weights. Their accumulated error is at most $C r^{10} r^{-1}r^{-2}r^{-1/2}\le Cr$. Here and below $C$ may depend on fixed tolerances when estimating errors tending to zero.
+
+\begin{lemma}\label{l:lower}
+For some numerical $c_0>0$, whenever $\eta$ and $r$ are sufficiently small,
+\begin{equation}\label{e:lower}
+ \sum_X T_X\ge c_0\mathcal A-C_\eta(\mathcal B+r).
+\end{equation}
+The sum chooses each of the three coordinates as $X$, with any one of the others playing the role of $Y$.
+\end{lemma}
+\begin{proof}
+If $A_X\ge 2\sqrt r$, choose a dyadic $a\le A_X\le2a$ and a nearest mesh center to $m_X$. For fixed functions with $B_X\le\eta^2 a$ and $\|b_X\|_\infty\le r$, the conditional probability that $P=1$ is bounded below by a numerical constant. Indeed each target interval has a uniform lower bound by normal approximation of the affine part, since both targets are in $[-1,1]$. The corners are independent. Restrict the affine values to the middle half of the inner target windows and discard violations of the pointwise residual bounds in \eqref{e:inner} by Chebyshev, at cost $O(\eta^2)$. This reasoning applies for either case. The restrictions just made discard at most $C_\eta(\mathcal B+r)$ from $\mathcal A$ by \eqref{e:good}. For bins omitted because $D_m<r^2$, the same probability lower bound gives a bound on the probability that the selected bin was such a bin. Indeed $P=1$ implies $f_m(X_0)=1$, of probability at most $D_m$. Summing $C a^2 D_m$ over omitted bins costs $O(r^2)$, since the number of centers at scale $a$ is $O(1/a)$. Substitution into \eqref{e:lower1} proves the result.
+\end{proof}
+
+\section{Estimating losses using the marked prediction}
+
+Fix $0<t<0.01$, $H>10$, $K>10H$ and $0<\rho<t/100$. We will choose $\eta$ small in terms of all these constants. The letter $C$ without subscripts in front of a term to be absorbed into $\mathcal A$ denotes a numerical constant.
+
+We record the basic estimate used to cancel the denominators in \eqref{e:T}. Suppose $U,V$ are distinct, $0\le W(L_U)\le1$ is a cutoff with Lipschitz constant at most $C/r$, and a contribution to the integrand is supported on $|V_0-U_0|\ge t a/2$ and bounded by $W(L_U) f_m(V_0)$. Insert a cutoff in $|V_0-U_0|$ equal to one from $t a/2$ and zero up to $t a/4$. Applying \eqref{e:gg} gives after multiplication by the bin weight the bound
+\begin{equation}\label{e:cancel}
+ \frac{a^2}{2}\E W(L_U)+\text{error}.
+\end{equation}
+The same holds with any fixed smaller positive multiple of $ta$. The error costs $O(r)$ in total over the bins by the count following \eqref{e:lower1}. We will frequently use cutoffs $W$ that are one on the stated event and vanish outside a specified enlargement. For a bound $D\le C a$ on a Lipschitz function of $L_U$ we can enlarge to $D\le2Ca$, and similarly halve a positive lower threshold, by linear interpolation. All such Lipschitz constants are at most a fixed constant times $1/a$.
+
+Discard the events $\max_U\|b_U\|_\infty>r$ and $g(X,Y,Z)>r$ at $\eps_0,-\eps_0$. Also discard the realizations of the functions on which the conditional fraction of corners violating the latter bound is greater than $\eta$. The combined cost in \eqref{e:T} is $O_\eta(r)$, since their probability is at most $C r^8/\eta$ by \eqref{e:good} and Markov's inequality, and the sum of all weights is at most $C/r^2$.
+
+\subsection{Small gaps at the first corner}
+
+In Case I a positive contribution requires
+\begin{equation}\label{e:caseI}
+ X_0-Y_0>4r,\qquad X_1-Y_1<8r.
+\end{equation}
+The part with $X_0-Y_0<ta$ costs at most
+\begin{equation}\label{e:smallgap}
+ C t\mathcal A+O_{t,\eta}(r)
+\end{equation}
+summed over the distinguished coordinates. Indeed use \eqref{e:gg} conditioning on $L_X$, with the factor $P$ and a cutoff in the positive initial gap, equal to one on $[4r,ta]$ and supported on $[2r,2ta]$. Its diagonal value vanishes. For fixed functions satisfying the first three enlarged bounds in \eqref{e:outer} and $\|b_X\|_\infty\le r$, integrate first over the corners. For any $y$ the conditional probability of $|X_0-y|\le2ta$ is at most $Ct$ by \eqref{e:anti} if $\eta\le t^2$ and $r$ is sufficiently small. The cutoff with $P$ can only be positive when $f_m(y)=1$. Thus integration against $\mu$ and division by $D_m$ cost at most $Ct$ for those functions, and the remaining violations of the coefficient bound cost $O(r)$ by \eqref{e:good}. For each realization the conditions $A_X\in[a/2,3a]$ and $|m_X-m|\le0.02a$ allow only a bounded number of bins, with $a^2\le4 A_X^2$. This proves \eqref{e:smallgap}.
+
+In Case II, $P(S_0-S_1)_+>0$ requires
+\begin{equation}\label{e:caseII}
+ |Y_0-X_0|\ge0.17a,\qquad |(Y_1-X_1)-(Y_0-X_0)|\ge0.04a .
+\end{equation}
+For the second assertion use $|Y_1-m|>0.08a$, $|Y_0-m-za|\le0.02a$, $|X_0-m|\le0.01a$ and $|X_1-m+za|\le0.01a$. Thus, after discarding the small gaps, in both cases
+\begin{equation}\label{e:lossconditions}
+ |Y_0-X_0|\ge ta,\qquad |(Y_1-X_1)-(Y_0-X_0)|\ge ta/2 .
+\end{equation}
+
+\subsection{Large movements and atypical coordinates}
+
+First consider Case I with $|Y_1-Y_0|>Ha$. By \eqref{e:caseI} the center satisfies $Y_0-a\le m\le Y_1+a$. Use \eqref{e:cancel} with $U=Y,V=X$, since $f_m(X_0)=1$ on the mask. Enlarge the conditions to $|Y_1-Y_0|>Ha/2$ and $Y_0-2a\le m\le Y_1+2a$. For each fixed $L_Y$ at most $C(1+|Y_1-Y_0|/a)$ centers satisfy the latter bounds. For $u=|Y_1-Y_0|$,
+\[
+ \sum_{a\le 2u/H} a^2(1+u/a)\le C u^2/H
+\]
+by the dyadic choice. Since $\E u^2=2\E(A_Y^2+B_Y^2)$, the total contribution is at most $C(\mathcal A+\mathcal B)/H+O_H(r)$.
+
+In all remaining cases the three coordinates at $\eps_0$ lie within $(H+4)a$ of $m$. In Case I this follows from \eqref{e:caseI}, the movement bound and $|Z_0-Y_0|\le r$. In Case II it follows from the two initial targets and the approximate ultrametric inequality.
+
+We may condition in \eqref{e:cancel} on either coordinate $U=Y,Z$. If $U=Y$ choose $V=X$. If $U=Z$ and $|Z_0-X_0|\ge ta/2$, again use $V=X$. Otherwise $|Z_0-Y_0|\ge ta/2$. This last possibility can occur only in Case II, since in Case I $|Z_0-Y_0|\le r$. Choose $V=Y$ here. The weight $f_m(Y_0)$ is available because $(S_0-S_1)_+\le S_0\le f_m(Y_0)$ in Case II.
+
+Call such a coordinate $U$ atypical if
+\begin{equation}\label{e:bad}
+ A_U+|U_0-m_U|>K a\quad\text{or}\quad
+ B_U+|e_U(\eps_0)|+|e_U(-\eps_0)|+|e_U(\eps_1)|>4\eta a .
+\end{equation}
+Apply \eqref{e:cancel} with these old-coordinate restrictions, halving the lower thresholds and enlarging the condition $|U_0-m|\le(H+4)a$ by a factor of two. For a fixed $L_U$ this permits at most $CH$ centers per scale. Using $\sum_{a\le u} a^2\le C u^2$ and integrating, the total cost of either coordinate being atypical is at most
+\begin{equation}\label{e:atypical}
+ \frac{C H}{K^2}(\mathcal A+\mathcal B)+\frac{CH}{\eta^2}\mathcal B+O_{H,K,\eta,t}(r).
+\end{equation}
+Indeed the expected square of the left side of the first test in \eqref{e:bad} is at most $C\E(A_U^2+B_U^2)$ and that for the second test is at most $C\E B_U^2$. The mask \eqref{e:outer} already imposes the desired restrictions for $X$.
+
+\section{Separated means and a fresh corner}
+
+Here is why a small mean square discrepancy of slopes is sufficient despite the possibly large factor $D_m^{-1}$. After all preceding restrictions, the normalized functions $(U-m)/a$ have means bounded in absolute value by $2K$, linear parts of norm at most $K$, and residual norms at most $4\eta$. The maximum normalized coefficient is at most $r/a\le\sqrt r$. From Lemma~\ref{l:affine}, choosing $\eta$ small depending on $K,\rho$ and then $r$ sufficiently small, we obtain
+\begin{equation}\label{e:close}
+ \|b_U-b_V\|_2\le\rho a,\qquad g(m_X,m_Y,m_Z)\le\rho a .
+\end{equation}
+For the fraction assumption in that lemma we use the previously imposed bound $\eta$ on the fraction of violations of the raw tolerance $r$.
+
+We claim
+\begin{equation}\label{e:separate}
+ |m_Y-m_X|\ge ta/8 .
+\end{equation}
+Indeed, let $L$ be the leader among $X,Y$ at $\eps_0$, and let $V$ be either other coordinate. Then $L_0-V_0\ge ta-r$ by \eqref{e:lossconditions} and ultrametricity at that corner up to $r$. If the claim failed, \eqref{e:close} would give $m_V-m_L\ge-(t/8+\rho)a$ for both choices. But
+\[
+ V_{-0}-L_{-0}=2(m_V-m_L)+(L_0-V_0)
+    +e_V(\eps_0)+e_V(-\eps_0)-e_L(\eps_0)-e_L(-\eps_0).
+\]
+The right side exceeds $r$ for both $V$ if $\eta\ll t$ and $r$ is small. This contradicts the imposed ultrametric bound at the opposite corner.
+
+For each bin let $\mathcal G_{a,m}$ be the event on the functions alone defined by
+\begin{align*}
+ &|m_X-m|\le0.02a,\quad a/2\le A_X\le3a,\quad
+ \|b_X\|_\infty\le r,\quad B_X,B_Y\le4\eta a,\\
+ &\|b_X-b_Y\|_2\le\rho a,\quad
+ |m_Y-m|\le2Ka,\quad |m_Y-m_X|\ge ta/8.
+\end{align*}
+The preceding reasoning implies that this event holds on every remaining loss. On this event let $\eps_2$ be a fresh independent corner. With probability at least a numerical $c>0$ conditional on the functions,
+\begin{equation}\label{e:fresh}
+ |X_2-m|\le0.6a,\qquad |X_2-Y_2|\ge ta/16 .
+\end{equation}
+The first condition has probability bounded below by normal approximation. The probability of violating the second is at most $C(\rho^2+\eta^2)/t^2$ by \eqref{e:separate} and Chebyshev's inequality. This proves the lower bound when $\rho,\eta$ are sufficiently small compared with $t$.
+
+We use \eqref{e:fresh} to estimate the entire weighted mass of the function events:
+\begin{equation}\label{e:mass}
+ \sum_{a,m}\frac{a^2}{D_m}\PP(\mathcal G_{a,m})
+ \le C K\E A_Y^2+O_{K,t}(r).
+\end{equation}
+To prove this, intersect with \eqref{e:fresh}, dividing by the lower probability $c$. Retain from the function event just the bounds $|m_Y-m|\le2Ka$ and $a/3\le A_Y\le4a$, the latter by the closeness of slopes. The fresh corner can be renamed $\eps_0$ in the resulting probability. Apply \eqref{e:cancel} conditioning on $Y$, with the smaller separation constant in \eqref{e:fresh}, since $f_m(X_2)=1$ there. The enlarged restrictions on $m_Y,A_Y$ allow $O(K)$ centers and a bounded number of scales at each realization, with $a^2\le C A_Y^2$. This proves \eqref{e:mass}.
+
+For fixed functions in $\mathcal G_{a,m}$, by independence of $\eps_0,\eps_1$,
+\[
+ \E_{\eps_0,\eps_1}|(Y_1-X_1)-(Y_0-X_0)|^2
+ \le C(\rho^2+\eta^2)a^2 .
+\]
+By \eqref{e:lossconditions} the remaining losses have conditional probability at most $C(\rho^2+\eta^2)/t^2$. Therefore \eqref{e:mass} bounds their weighted sum by
+\begin{equation}\label{e:finalcost}
+ CK(\rho^2+\eta^2)t^{-2}\mathcal A+O_{K,t}(r).
+\end{equation}
+The fresh corner in this argument is essential to the estimate. The small probability of an exceptional slope difference by itself would still be multiplied by the reciprocal local mass.
+
+\begin{proof}[Proof of Theorem~\ref{t:cube}]
+Combining the bounds gives
+\[
+ c_0\mathcal A\le
+ C\left(t+H^{-1}+H/K^2+K(\rho^2+\eta^2)/t^2\right)\mathcal A
+ +C_{t,H,K,\rho,\eta}(\mathcal B+r).
+\]
+First choose $t$ small, then $H$ large, then $K$ large. Next choose $\rho$ small, and finally choose $\eta$ small enough for all uses of the normal approximation and Lemma~\ref{l:affine}. These choices ensure that the first coefficient is below $c_0/2$. They are all numerical choices. Taking $r$ sufficiently small completes the proof.
+\end{proof}
+
+\section{A finite list of old observations suffices}
+
+The summary $L_U$ was defined using the entire cube. The following reduction is useful when marked predictions are available for long finite lists with a cost controlled by Lipschitz norms.
+
+\begin{lemma}\label{l:finite}
+For sufficiently small $r$ it suffices in place of \eqref{e:gg} to assume the following identity with error for old lists of length at most $\lceil r^{-101}\rceil$. For each list of corners independent of the functions, containing $\eps_0,\eps_1$ and possibly dependent on these signs, let $\mathbf U$ be the values of $U$ on the list. Assume for bounded Lipschitz tests $f$ that
+\[
+ \left|\E f(\mathbf U,V_j)-\tfrac12\E\int f(\mathbf U,v)\dd\mu(v)
+    -\tfrac12\E f(\mathbf U,U_j)\right|
+ \le r^{50}(\|f\|_\infty+\Lip(f)),\qquad j=0,1.
+\]
+Uniform validity for deterministic lists suffices by averaging.
+\end{lemma}
+\begin{proof}
+Let $T_\theta$ average over signs obtained from a given corner by retaining each bit independently with probability $\theta$ and resampling it fairly otherwise. Take $\theta=r^{24}$. This operator multiplies a Fourier monomial of degree $k$ by $\theta^k$, by independence of the bits. Thus, for every fixed function,
+\begin{align*}
+ \big\|\theta^{-1}(T_\theta U-m_U)-b_U\cdot\eps\big\|_{L^2(\eps)}&\le\theta,\\
+ \big|\theta^{-1}(\E_\eps U(\eps)T_\theta U(\eps)-m_U^2)-A_U^2\big|&\le\theta .
+\end{align*}
+Estimate $m_U,\E_\eps U^2$ and $\E_\eps U T_\theta U$ by empirical averages with $N=\lceil r^{-100}\rceil$ samples each, using pairs of correlated corners for the last quantity. Estimate $T_\theta U$ at each of $\eps_0,-\eps_0,\eps_1$ by $N$ independent conditional samples. All sampled corners use only randomness independent of the functions. Include those three original corners. The list length is within the stated bound for small $r$.
+
+Each basic average has expected absolute sampling error at most $N^{-1/2}$. Use the two displayed formulas to estimate the linear values at the three corners and $A_U^2$, then use $B_U^2=\E_\eps U^2-m_U^2-A_U^2$. Each of these estimates has mean absolute error at most $C(\theta+N^{-1/2}/\theta)\le C r^{24}$. For the square roots apply $x\mapsto\sqrt{\max(x,0)+r^{24}}$. The mean error of each estimated norm is at most $Cr^{12}$ by Jensen's inequality. This gives a summary $\widehat L_U$ with $\E\|\widehat L_U-L_U\|_\infty\le Cr^{12}$. Its Lipschitz constant in the list values is at most $C r^{-36}$, since the basic averages on the bounded cube have bounded Lipschitz constants, division by $\theta$ costs $r^{-24}$ and the regularized root costs at most $r^{-12}$. One may first clip all list values to $[-1,1]$. Apply the assumed estimate using $\widehat L_U$ and then undo the replacement on each of the three terms. The total error is at most $C(r^{14}+r^{12})(\|f\|_\infty+\Lip(f))$, proving \eqref{e:gg}.
+\end{proof}
+
+\paragraph{Scope of the estimate.}
+The theorem is a finite-dimensional comparison conditional on \eqref{e:good} and \eqref{e:gg}. The change of sign probabilities in Lemma~\ref{l:affine} supplies numerical constants without optimizing them. The theorem needs neither a density for $\mu$ nor a rate of convergence of $\mu$ to a limiting law. In an application to spatial overlaps one must still verify both hypotheses at the required scales.
+\end{document}

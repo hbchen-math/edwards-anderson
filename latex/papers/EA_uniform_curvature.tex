@@ -1,0 +1,540 @@
+\documentclass[11pt]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,microtype}
+\usepackage[margin=1.04in]{geometry}
+\usepackage[colorlinks=true,allcolors=blue]{hyperref}
+\newcommand{\E}{\mathbb E}
+\newcommand{\PP}{\mathbb P}
+\newcommand{\R}{\mathbb R}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\one}{\mathbf 1}
+\newcommand{\Var}{\operatorname{Var}}
+\newcommand{\Cov}{\operatorname{Cov}}
+\newcommand{\tr}{\operatorname{tr}}
+\newcommand{\av}[1]{\langle #1\rangle}
+\newcommand{\dd}{\,\mathrm d}
+\newcommand{\err}[1]{O_*(\theta^{#1})}
+\newcommand{\sq}{\mathcal C}
+\newcommand{\F}{\mathcal F}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{proposition}[theorem]{Proposition}
+\title{Uniform local estimates and a second-order pressure\\comparison for the Edwards--Anderson model}
+\author{Research note}
+\date{}
+\begin{document}
+\maketitle
+
+\begin{abstract}
+We work on arbitrary finite nearest-neighbor lattice graphs at bond variances $D^{-1}+3D^{-2}+O(D^{-3})$, $D=2d$. For observations of individual spins at sufficiently small polynomial density, the expected square of each conditional spin mean is $O(D^{-2})$. The same scale holds in fixed moments for smoothed squares of the means. At zero field we subtract the single-bond pressure and the contribution of elementary squares. Along nonnegative perturbations of the variances we bound the positive change in the derivative of the resulting pressure, at the scale of the second critical window. We use noisy bond observations, a correction to a linear test in the Brascamp--Lieb inequality and a projection onto fourth-degree Gaussian products. The final estimate is integrated along the perturbation.
+\end{abstract}
+
+\section{Statements}
+Put $D=2d$, $\theta=D^{-1}$. On an arbitrary finite subgraph $G$ of the nearest-neighbor lattice $\Z^d$ use the spin exponent
+\[
+ \sum_{e=ij\in E(G)}\sqrt{t_e}\, J_e\sigma_i\sigma_j+
+       \sum_i \sqrt{v_i}\,g_i \sigma_i,\qquad \sigma_i\in\{-1,1\},
+\]
+with independent standard Gaussians. Throughout let
+\begin{equation}\label{eq:window}
+ |t_e-\theta-3\theta^2|\le C\theta^3,\qquad
+ 0\le v_i\le C\theta^4 .
+\end{equation}
+Let $\av{\cdot}$ denote the spin law and $P$ the walk with weight $1/D$ on each edge of $G$, killed on missing edges. In particular this kernel can have row sum strictly less than one.
+
+Given the disorder and a sample $\sigma$, observe
+\begin{equation}\label{eq:channel}
+ Y_e=\sqrt{h_e}\,\sigma_i\sigma_j+Z_e,\qquad
+ h_e=\delta\theta t_e,\qquad 0\le\delta\le1,
+\end{equation}
+where $Z_e$ are new independent standard Gaussians. Additionally take $p$ uniform on $[\theta^N,2\theta^N]$ and reveal each sampled spin independently with probability $p$, conditionally on $p$. Write $b_i$ for the conditional spin means given all observations and disorder. For $\delta=0$ the bond data can be omitted.
+
+\begin{theorem}\label{thm:uniform}
+For each fixed positive integer $k$, with $N$ and then the fixed even integer $m$ sufficiently large,
+\begin{equation}\label{eq:uniform}
+ \sup_i\E b_i^2\le C_k(\theta^2+\delta\theta),\qquad
+ \sup_x \E\big((P^m b^2)_x\big)^k\le C_k(\theta^2+\delta\theta)^k.
+\end{equation}
+The constants are independent of the graph and $\delta$. For two independent spin samples at fixed disorder and $h=0$, the absolute $k$-th moments of $D^2P^m(\sigma^1\sigma^2)$ are bounded uniformly at every center.
+\end{theorem}
+
+For the pressure comparison take $v_i=0$, write $p_G(t)=\E\log Z_G(t)$, and let $\sq$ range over the unoriented elementary squares all of whose edges are present. Set
+\begin{equation}\label{eq:background}
+ \F_G(t)=p_G(t)-\sum_e a(t_e)+\tfrac12\sum_{\sq}\prod_{e\in\sq}t_e,\qquad
+ a(t)=\E\log\cosh(\sqrt t\,J).
+\end{equation}
+Consider $0\le u_e\le1$ and the path $t_e(s)=t_e(0)+\theta^3s u_e$ for bounded $s$. Let $U_2=\sum_e u_e^2$. Assume
+\begin{equation}\label{eq:l1}
+ \sum_e u_e\le C_1 U_2 .
+\end{equation}
+This holds in particular for the indicator of any set of bonds, with no size condition.
+
+\begin{theorem}\label{thm:curvature}
+Uniformly over these graphs, directions and bounded $s_1\le s_2$,
+\begin{equation}\label{eq:secant}
+ \frac{\mathrm d}{\mathrm ds}\F_G(t(s))\bigg|_{s=s_2}
+ -\frac{\mathrm d}{\mathrm ds}\F_G(t(s))\bigg|_{s=s_1}
+ \le o(\theta^7 U_2).
+\end{equation}
+Equivalently the positive part of the derivative increment of
+$D^7\F_G(t(s))/U_2$ tends to zero for $U_2>0$.
+\end{theorem}
+
+Proposition~\ref{prop:rate} gives a quantitative upper bound of order $\theta^8(1+\log D)U_2$ under \eqref{eq:l1}. For $U_2$ comparable to the number of vertices times $D$, this is the scale of $D^6$ times the pressure per spin. The second derivative at a single parameter value is not estimated to this precision. We prove an inequality at each parameter with an additional derivative term, whose integral can be bounded by values at the endpoints. The arguments use the spin observations and finite reduction of \cite[Sections 2 and 3]{pressure} and the star and Gaussian comparisons of \cite[Sections 2 and 3]{local}. We give the changes needed for individual sites, killed walks, noisy observations, and the extra term in the curvature.
+
+\section{Local reduction with missing edges}\label{sec:reduction}
+
+For a set $T$ let $\sigma_T=\prod_{i\in T}\sigma_i$. Write $c^0_T=\av{\sigma_T}$, $c^y_T$ for the conditional mean given only the disorder and the $Y_e$, and $c^1_T$ for the conditional mean given all the data. Each use of a moment has its own replica label. Labels of a given type share the appropriate data but their spin samples are conditionally independent. For moment estimates write $O_*(A)$ for $O_\eta(D^\eta A)$ for arbitrarily small fixed $\eta>0$, choosing the moment orders and auxiliary parameters large enough. Below we will need just one small fixed loss, for example $\eta<1/10$ in the final remainder after the finite expansion.
+
+\subsection{Uniform moment bounds before the improvement}
+
+Let $\mu(T)$ be the largest number of disjoint pairs in $T$ joined by an edge of $G$, and $w(T)=(|T|-\mu(T))/2$. For any prescribed finite moment order $p_0$ and cutoff $B$, the following estimates hold for $1\le a\le p_0$,
+\begin{align}
+ \|c^l_T\|_a&\le C_\eta(1+|T|)^{C_\eta}\theta^{\min(w(T),B)-\eta},
+       \qquad l=0,y,1,\label{eq:mom}\\
+ \sup_x\|(P^m b^2)_x\|_a&\le C_a\theta.\label{eq:smooth}
+\end{align}
+They also apply after deletion of a star. We explain carefully how Lemma 2.1 of \cite{pressure} applies. The $L^a$ norms here are taken with the sites prescribed.
+
+First, conditional on $Y$ the law of the spins has coefficients
+$\sqrt{t_e}J_e+\sqrt{h_e}Y_e$. The extra bond variances are at most $2\theta^2$. The quartic star bound of \cite[Lemma 2.2]{local} applies with $t_e+h_e$ on the right. Their sum at any vertex is at most $1+C'\theta$. The integrated reveal estimate
+\begin{equation}\label{eq:pin}
+ \sum_j \E\Cov_1(X,\sigma_j)^2\le\theta^{-N}
+\end{equation}
+for a bounded spin monomial $X$ holds by the same binary regression argument after conditioning on the bond observations. The subscript denotes the conditional law given the full data. Since $P$ is dominated entrywise by the unrestricted walk, its maximum atom at even time $m$ is bounded by $C_m\theta^{m/2}$. Thus a smoothed square of means changes by an arbitrarily small fixed power in first norm at star deletion or at removal of an individual reveal, as in Step 1 of that lemma. For deletion omit the field, the original bonds and the bond observations incident to the vertex. While changing the incident strengths continuously, the prior and posterior star factors are Gaussian averages of hyperbolic cosines with uniformly bounded variance in the linear forms, conditional on the deleted data with the center unrevealed. The ratios of the data laws between any two strengths have uniformly bounded fixed moments. This gives the same proof of stability by differentiating the posterior means and applying \eqref{eq:pin} with the maximum atom bound. The averaged quartic inequality applied with the other smoothed powers as test gives \eqref{eq:smooth}, using a maximum over centers. Row sums at most one suffice for the Jensen inequalities in that proof.
+
+For the higher moments use the proof of Steps 2--4 of the same lemma with the following details. The star potential for the posterior has Gaussian variables $J_e,Y_e,g_i$ in place of $J_e,g_i$. The two bond variables give separate derivative squares with total coefficient $t_e+h_e$ in the movement inequality there. This uses the same log-concave reference density proportional to $F_1^{1-2a}/F_0$ times standard Gaussian measure, where $F_1,F_0$ are the undivided posterior and prior star factors. The constant from the Gaussian likelihood does not enter the Poincar\'e inequality. The estimate obtained by moving one mark for $m'$ steps still holds with $P$ killed. In particular for $i\in T$, $S=T\setminus\{i\}$, fixed integer $a$ and arbitrarily large fixed $M$ it gives
+\begin{align*}
+ \E|c_T^1|^{2a}\le C_{a,m'}(1+|T|)^{C_a}\bigg(&
+ \E\big[|c_S^1|^{2a}(P^{m'}|b|^{2a})_i\big]+\theta^{2a}\E|c_S^1|^{2a}\\
+ &+\sum_{j\in S}\theta^{a(2-\one_{\{ij\in E(G)\}})}
+                \E|c^1_{S\setminus\{j\}}|^{2a}+\theta^M\bigg).
+\end{align*}
+A hit outside the graph has weight zero. The powers for hits follow by the same fixed-time walk bounds, including when a nearest-neighbor bond is missing, since then a one-step hit is impossible. The terminal covariance is removed by \eqref{eq:pin}. The single-site starting moment of the induction is now the maximum $\max_i\E|b_i|^{2a}$, so every translation estimate there is replaced by this maximum. In Step 3 the corresponding products at distinct sites are bounded uniformly over the choices of sites. Walk collisions still have probability $O(\theta)$ and the terminal smoothed moment is bounded by \eqref{eq:smooth}. In the numerator and denominator estimates the posterior tangents have variances $O(\theta)$ in the reference Gaussian law, are independent on distinct edges and have all the same conditional moment bounds. The extra coshes from dividing the star partition functions have bounded positive and negative fixed moments. Thus the proof by induction on $a$ gives $\E|b_i|^{2a}=O_*(\theta^a)$ uniformly. In the induction on $|T|$ a hit on an edge of $G$ saves a pair in the matching of $T$, as required for the weight using only present edges. This proves \eqref{eq:mom} for type $1$ and hence for $y,0$ by conditional Jensen. The deletion claim follows either by applying the estimates to the deleted graph or by the deletion comparison in that lemma.
+
+For later use, a smoothed overlap of two labels in a common posterior group agrees with $P^m b^2$ in mean square to arbitrarily high fixed power accuracy. For two separate prior replicas one may produce independent observations from them, in which case the corresponding approximation is $P^m(b^1 b^2)$ for their predicted means in the two experiments. If the replicas share the $Y_e$ but not the reveals, generate the reveal experiments independently given the $Y_e$. Each marginal again has the law of a full observation experiment. These approximations follow by expanding the conditional variance and bounding it by the weighted sum of absolute conditional covariances, using \eqref{eq:pin} and the maximum atom estimate. In products involving types $0,y,1$, a type $0$ label can generate its own independent bond data and reveals, and a type $y$ label its own independent reveals. Thus by Cauchy--Schwarz each smoothed overlap has absolute $k$-th moment at most $\sup_x \E((P^m b^2)_x)^k$ up to the high power error.
+
+
+\subsection{The single-site equation}
+
+For a fixed positive integer $a$ let
+\[
+ U_a=\max_x\E\big((P^m b^2)_x\big)^a,\qquad
+ \widehat U_a=\max(U_a,\theta^{2a}).
+\]
+Take a maximizing $x$ and the test $f=((P^m b^2)_x)^{a-1}$, with $f=1$ if $a=1$. Define
+\[
+ m_i=\E f b_i^2,\qquad d_i=\#\{j:ij\in E(G)\},\qquad \gamma_i=d_i/D .
+\]
+The symbol $(Pm)_i$ denotes the walk applied to the vector of tested means. The superscript in $P^m$ is the smoothing time.
+
+\begin{lemma}\label{lem:site}
+Fix $\eta>0$ sufficiently small. Uniformly at every site,
+\begin{align}
+ m_i\le \big(1+(1+\delta-\gamma_i)\theta\big)(Pm)_i
+   -\E f\big((P^m b^2)_i\big)^2
+ +C_{a,\eta}\big(\theta^{2-\eta}\widehat U_a+\theta^4\E f\big).
+ \label{eq:max}
+\end{align}
+If $\|(P^m b^2)_z\|_b\le C_b\theta^{3/2}$ uniformly in $z$ for a sufficiently large fixed $b$ depending on $a$, one can replace $\theta^{2-\eta}$ on the right by $\theta^2$.
+\end{lemma}
+
+\begin{proof}
+We spell out the variant of the finite expansion behind this bound. We need only the leading coefficients, and all controlled higher terms may have variable bounded numerical coefficients.
+
+\smallskip
+\noindent\emph{Step 1. Two tangents on an edge.}
+At star deletion take as reference independent standard Gaussians $J_e,Y_e$ for each incident edge. The prior and posterior bond tangents are
+\[
+ z_e=\tanh(\sqrt{t_e}J_e),\qquad
+ z'_e=\tanh(\sqrt{t_e}J_e+\sqrt{h_e}Y_e).
+\]
+After division of each star factor by its individual hyperbolic cosines, the probability density of the data relative to deletion contributes the posterior divided factor divided by the prior one and, on each edge, an extra density
+\[
+ R_e=e^{-h_e/2}
+ \frac{\cosh(\sqrt{t_e}J_e+\sqrt{h_e}Y_e)}
+      {\cosh(\sqrt{t_e}J_e)}.
+\]
+The $Y_e$ integral of $R_e$ is one for each $J_e$. This calculation is on the event that the star center is unrevealed. Its complement costs $O(\theta^N)$ when starting an expansion there. The reference tilted by $R_e$ remains symmetric under simultaneous sign reversal of $J_e,Y_e$. Thus the combined number of both kinds of tangents on each bond must be even. With $\E_*$ denoting this tilted integral, write
+\begin{equation}\label{eq:q}
+ q_e=\E_*(z'_e)^2=t_e+h_e-2t_e^2+O(\theta^3)
+     =\theta+(1+\delta)\theta^2+O(\theta^3),
+ \qquad \E_*z_e z'_e=\E z_e^2=\theta+O(\theta^2).
+\end{equation}
+For the mixed moment integrate $R_e z'_e$ in $Y_e$, giving $z_e$. For the first equality one may use that given $J_e$, $Y_e$ has the law of a standard Gaussian plus $\sqrt{h_e}\,\xi$ for a sign of mean $z_e$. Expanding $\tanh^2$ at zero gives the display since $h_e=O(\theta^2)$. All mixed moments of even total degree $2s$ are $O_s(\theta^s)$.
+
+\smallskip
+\noindent\emph{Step 2. Orders and termination.}
+At an expansion site, a numerator for $c_T$ with the site present selects an odd subset of the incident tangents including the field among the available choices, as in \cite[Section 2]{pressure}. If the site is absent the subset is even. The selected neighboring sites are added to $T$ by symmetric difference after the center is removed. Each nonconstant denominator selection introduces a fresh label with an even nonempty subset. For the posterior equation the powers of the divided prior and posterior denominators after selecting the numerators are $-1-k_0$ and $1-k_1$, with $k_l$ labels of type $l$. As in \cite[Section 3]{pressure}, write the order as the sum of the moment weights $w(T)$ plus the coefficient exponent in $\theta$. For a bond tangent total $2s$ the exponent cost is $s$ if its neighbor is in an old set after removal of the center, or adjacent in $G$ to such a set. Otherwise it costs $s-1$ including a sum over choices with weight $1/D$ per choice. The former choices are bounded in number for each bounded list of marks, since two distinct lattice vertices have at most two common neighbors. A field selection costs at least one power for each occurrence, with another power per occurrence available from $v_i\le C\theta^4$. The field must be selected an even number of times. In particular a term containing any field gains at least two powers on top of its counted order.
+
+The total order cannot decrease by the matching argument of \cite[Lemma 3.1]{pressure}. This argument works with matchings in $G$, since all neighbors selected are incident by present edges. With no increase of either order or coefficient exponent the only possible move at an occupied site sends pairs of marks to distinct ordinary neighbors with leading weight $1/D$ per pair. When the site is absent from the marks, the term at unchanged order and coefficient exponent is precisely the old expression in the deleted law. Inverting the latter relation by subtraction increases the pair of order and coefficient exponent lexicographically on every correction. For two tangents in an ordinary move, one splits the exact coefficient as $\theta$ and an error of order $\theta^2$, using \eqref{eq:q}. Higher coefficient powers need not have polynomial dependence on any parameters. Their absolute coefficients after the indicated powers are removed are uniformly bounded. The sum over a restricted collection of neighbors divided by $D$ has mass at most one. We keep this subprobability convention throughout, including for the leading ordinary walks.
+
+Apply these rules through order $9/2$. Retained terms have at most eighteen marks since $w(T)\ge |T|/4$. The degree truncations of each numerator and denominator and the error estimates in \cite[Lemma 3.1]{pressure} use only \eqref{eq:mom}, the conditional moment bound for tangent sums and bounded moments of the divided factors and their reciprocals. All hold for the above reference, since the edge variables are independent between edges and the product over a star of $R_e$ has bounded fixed moments in either direction. In particular orders at least five contribute
+\begin{equation}\label{eq:large}
+ O_{\eta'}(\theta^{5-\eta'})\,\widehat U_a^{(a-1)/a}+O(\theta^M)
+\end{equation}
+for any required fixed $M$, by H\"older with the test. Use the exponent $a/(a-1)$ for the test when $a>1$, and the constant test if $a=1$. For the deleted test this norm is controlled by stability, the lower bound on the star-averaged likelihood ratio by Jensen and the bounded reciprocal moments. In this argument choose the stability accuracy large enough for all the fixed powers needed.
+
+To reduce retained terms, first remove adjacent pairs within a label and next move a vertex with more than two marks. At unchanged order and exponent the first operation decreases the number of adjacencies, and in the absence of adjacency the second decreases the excess over two marks. At the resulting configurations there are two marks per occupied site. Move each pair for a fixed time $m$, using the unchanged ordinary moves. Replace these walks by independent walks killed at missing edges. To subtract exceptional choices among present edges, mark the first such choice, which costs $O_m(\theta)$ in walk mass, and continue without the restrictions except killing. On separated terminal configurations there is thus a gain of at least one in the coefficient exponent for the subtracted terms. Terminal positions within distance two of each other cost $O_m(\theta^{m-2})$ in unrestricted walk probability by the $2m$-step maximum atom, before conditioning on any exceptional choice. The killed weights can only reduce this bound. These errors are smaller than any needed power by taking $m$ large. The same argument applies at bounded initial offsets. These are the termination steps of \cite[Lemma 3.2]{pressure} with the increased cutoff. Every correction starts at a larger pair of order and coefficient exponent, and the operations at an unchanged pair terminate by the decreasing counts and the finite walk time. Single remaining pairs can also be smoothed by ordinary moves. All unrestricted terminal expressions have integer order. The error in \eqref{eq:large} is at most $C\theta^2\widehat U_a$, since $\widehat U_a^{1/a}\ge\theta^2$.
+
+\smallskip
+\noindent\emph{Step 3. Higher terms at fixed order.}
+A terminal term of order $l=3,4$ with $k'$ remaining pairs consists of a bounded coefficient or a bounded-mass average, times $\theta^{l-k'}$ and the tested expectation of $k'$ smoothed overlaps in the unscaled normalization $P^m$. In the site equation the two initial labels are odd, and every label preserves its parity unless a field occurs. Thus $k'=0$ requires a field and costs at most $C\theta^5\E f$ at these orders. If $k'\ge1$ retain a single overlap under H\"older with $f$ using the approximation after \eqref{eq:smooth}. This gives $C\widehat U_a$ including the test. Truncate each remaining factor at $\theta^{1-\eta/4}$. By \eqref{eq:smooth} and the observation approximation the discarded terms cost an arbitrarily large fixed power if the auxiliary moment orders are taken large enough. Thus all such terms cost at most $C_{a,\eta}\theta^{2-\eta}\widehat U_a$. Under the additional hypothesis of the lemma the same computation works with cutoff $\theta$, by choosing $b$ large enough to absorb the tail by $\theta^{2+2a}$. The case of just one factor never needs truncation.
+
+
+\smallskip
+\noindent\emph{Step 4. Leading terms.}
+Use the enumeration for a squared mean in \cite[Proposition 3.3]{pressure}. The two moving labels may select the field alone, at cost $O(\theta^4)\E f$. Without a field, if there are two tangent occurrences they give the common neighbor $j$ with coefficient $q_{ij}$. Restoring the deleted star at $i$ makes one subtraction through order two, for the case when both marks at $j$ cancel in the forward expansion and the two further selections are the same neighbor $k\ne j$. Thus this part of the equation is
+\[
+ \sum_{j\sim i}q_{ij}m_j-
+ \sum_{\substack{j,k\sim i\\j\ne k}}q_{ij}^2 q_{ik} m_k
+ =\big(1+(1+\delta-\gamma_i)\theta\big)(Pm)_i+\text{higher terms}.
+\]
+Indeed the subtraction with leading tangents is $(d_i-1)\theta^2(Pm)_i$ when $d_i>0$. The difference in the coefficient of any such pair after the display is of order $\theta^2$ relative to $P$, hence a term of total order at least three handled by smoothing this pair as in Step 3. The empty neighbor case is zero on both sides.
+
+With four ordinary tangent occurrences at two neighbors the only selection through order two is one by each moving label and the pair by a fresh denominator label. Its coefficients are $-1$ for each of types $1,0$. Terms of order two in the two-neighbor restoration could require removing all four marks, which is impossible since two of the three labels contain only one mark. The two pairs share just one label. Thus entering adjacency along the ordinary walks cannot yield another order-two term. In detail, a prescribed special direction entering adjacency costs one power, leaving a matching in at most one of the labels and hence remaining weight at least $3/2$. By the integer terminal orders it contributes only at order three or higher. This is the shared-label case after Lemma 3.2 of \cite{pressure}. The leading unrestricted term is the product of two killed walks starting at $i$, each of total length $m$. The coincident first choices have total walk weight $O(\theta)$ and are treated as exceptional histories in Step 2. With a fresh posterior label the result is
+$-\E f((P^m b^2)_i)^2$ to arbitrary power accuracy, by \eqref{eq:pin}. With a fresh prior label it is
+\[
+ -\E f\sum_{j,k}P^m(i,j)P^m(i,k)b_j b_k\av{\sigma_j\sigma_k}\le0 .
+\]
+Here we used only positive semidefiniteness and $f\ge0$. Higher degree selections cannot reach order two, by the same mark count as in the cited proposition. Combining with Step 3 gives \eqref{eq:max}.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:uniform}]
+Take $M=\max_i m_i$. By summing the expression for $m_i$ with weights $P^m(x,i)$ we have $M\ge U_a$. If $U_a<\theta^{2a}$ the estimate at this order already holds. Otherwise $\widehat U_a=U_a$, $\E f\le U_a^{(a-1)/a}$ by H\"older, and the error in \eqref{eq:max} is at most $C\theta^{2-\eta} U_a$. Dropping the negative term and iterating a fixed $m$ times gives at a maximizing $i$
+\[
+ (P^m m)_i\ge (1-C_m\theta) M .
+\]
+Consequently the subtracted term in \eqref{eq:max} is at least $(1-C'_m\theta)M^2/\E f$ by weighted Jensen. Using $(Pm)_i\le\gamma_i M$ and
+\[
+ \gamma(1+(1+\delta-\gamma)\theta)\le1+\delta\theta
+ \qquad (0\le\gamma\le1)
+\]
+yields
+\[
+ U_a\le M\le C(\delta\theta+\theta^{2-\eta})\E f,\qquad
+ U_a^{1/a}\le C(\delta\theta+\theta^{2-\eta}).
+\]
+This calculation uses the same constants uniformly for any prescribed finite list of $a$. When $\delta\ge\theta^{1/2}$ the claimed bound follows at once for $\eta<1/2$. Otherwise the last estimate gives the additional hypothesis of Lemma~\ref{lem:site} at the larger fixed order $b$. Apply the calculation again at the desired orders with no loss in the exponent of the error. This proves the smoothed estimate. At $a=1$ the same calculation bounds $\sup_i\E b_i^2$ also when $U_1<\theta^2$, by iterating the upper bound without the negative term for $m$ steps at a maximizing $i$ and using $(P^m m)_i\le U_1$ in that case. Finally for the prior spin replicas use the observation coupling after \eqref{eq:smooth} at $\delta=0$.
+\end{proof}
+
+\section{Local consequences for bonds and squares}\label{sec:edge}
+
+From now on take $v_i=0$. For an edge $e=ij$ write $\sigma_e=\sigma_i\sigma_j$ and set
+\[
+ M_e=\av{\sigma_e},\qquad
+ K_{ef}=\av{\sigma_e\sigma_f}-M_e M_f,\qquad
+ A=\operatorname{diag}(\sqrt{t_e}),\qquad S=(K^{-1}+A^2)^{-1}.
+\]
+Here $K$ is positive definite by full support and linear independence of the constant and the distinct bond monomials. Write $n_e$ for the number of elementary squares containing $e$.
+
+\begin{lemma}\label{lem:diag}
+Uniformly over all graphs and edges,
+\begin{align}
+ \E M_e^2&=t_e-2t_e^2+n_e\theta^3+O(\theta^3),\label{eq:edge}\\
+ \E(K-S)_{ee}&=\theta+o(\theta).\label{eq:diag}
+\end{align}
+\end{lemma}
+
+\begin{proof}
+With the observations in \eqref{eq:channel} and without reveals, write $M^y_e=c^y_{\{i,j\}}$. We claim
+\begin{equation}\label{eq:ey}
+ \E (M^y_e)^2=t_e+h_e-2t_e^2+n_e\theta^3+
+                  O\big(\theta^3+\delta^2\theta^2\big).
+\end{equation}
+This follows from the preceding reduction for two equal initial labels of type $y$ on the edge. Here the labels are distinct replicas with identical sets. More explicitly the divided density has exponents $-1,-1$ for types $0,y$ after selection of the two numerators. The direct bond contributes $q_e$ in \eqref{eq:q}. The only other selection through order two is a common ordinary neighbor $k$ of $i$ different from $j$, with leading weight $1/D$ and remaining pair of sets $\{k,j\}$ in the deleted law. Restoring the star at $i$ subtracts $\theta^2$ for each such $k$ inside the neighbor average. Indeed each of the two labels cancels its two old marks in the forward expansion by selecting both neighbors. The ordinary moves from $k,j$ have an order-two direct contribution $\theta^2$ per common neighbor of $k,j$, by selecting that special neighbor and then the direct edge. The common neighbor $i$ cancels the subtraction. The other common neighbors give exactly $n_e\theta^3$ after summation.
+
+For detail on the walk continuation, after making the first ordinary move of the pair at $k$, with special choices excluded, the new separation is at least three in graph distance. A later approach to distance two in a fixed number of moves has walk weight $O_m(\theta)$ by counting choices reducing the lattice distance, or by the following bound also valid at missing edges. The unrestricted combined walks begin at the fixed adjacent $i,j$ with one initial move to $k$. After at least three combined steps the probability of being within lattice distance two is $O_m(\theta)$, since at least one axis must have repeated or coincided with that of $ij$. At two combined steps the displacement has odd parity, and if it has length one, at least one axis has repeated or coincided with that of $ij$. All killed contributions are bounded by their unrestricted walk masses. Hence later special direct contributions cost $O(\theta^3)$ in total. This is the direct-edge enumeration in \cite[Proposition 3.3]{pressure} retaining the actual count of squares.
+
+The product of the two unrestricted terminal overlaps has absolute mean at most $C(\theta^2+\delta\theta)^2$ by Theorem~\ref{thm:uniform} and the observation coupling. The two walks may be completed to length $m$ from $i,j$, including the first step from $i$ to $k$. The restriction $k\ne j$ is removed by the exceptional-history subtraction. All other terminal terms through order four have order at least three and cost $O(\theta^3)$ by \eqref{eq:smooth} and H\"older, with \eqref{eq:large} for the discarded terms. This proves \eqref{eq:ey} and at $\delta=0$ gives \eqref{eq:edge}.
+
+For $\eta=\delta\theta>0$ the conditional error matrix of the best affine estimator of the bond vector from $Y$ is $S_\eta=(K^{-1}+\eta A^2)^{-1}$. The gain of conditional expectation is at least this linear gain. Thus
+\[
+ \E(K-S_\eta)_{ee}\le \E(M^y_e)^2-\E M_e^2
+ \le \delta\theta t_e+C(\theta^3+\delta^2\theta^2).
+\]
+Since $K-S\preceq\eta^{-1}(K-S_\eta)$ by spectral calculus, taking $\delta=\sqrt\theta$ gives the upper bound in \eqref{eq:diag}. For the lower bound use the exact positive semidefinite inequality
+\begin{equation}\label{eq:linear}
+ K-S=K(K+A^{-2})^{-1}K\succeq
+           2\theta K-\theta^2(K+A^{-2}).
+\end{equation}
+It follows by completing a square. Its diagonal expectation on the right is $\theta+O(\theta^2)$, which gives the result.
+\end{proof}
+
+
+For a square $\sq$ let $\kappa_\sq$ be the fourth joint cumulant under the spin law of its four different bond variables $\sigma_e$.
+
+\begin{lemma}\label{lem:square}
+If $e,f$ are different edges of a common square $\sq$ then
+\begin{equation}\label{eq:off}
+ \E K_{ef}^2=O(\theta^2),\qquad
+ \E S_{ef}^2\ge(1-o(1))\theta^2.
+\end{equation}
+Uniformly for $s$ on the paths in Theorem~\ref{thm:curvature},
+\begin{equation}\label{eq:cumulant}
+ \E\kappa_\sq=1+O(\theta),\qquad
+ \E\kappa_\sq(t(s))-\E\kappa_\sq(t(0))=o(\theta^2).
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+Put $C_{ef}=\av{\sigma_e\sigma_f}$. We first show for the indicated pairs that
+\begin{equation}\label{eq:pairmean}
+ \E C_{ef}^2=2\theta^2+o(\theta^2),\qquad
+ \E M_e M_f C_{ef}=\theta^2+o(\theta^2).
+\end{equation}
+If $e,f$ share a vertex then $C_{ef}$ is a two-point function at opposite vertices of the square. The two equal sets at these sites have order two. Their two common neighbors give $\theta^2$ each by the special-neighbor direct term in the proof of Lemma~\ref{lem:diag}. A later approach after a nonspecial ordinary step has walk weight $O_m(\theta)$, by counting an axis repetition or a choice of either original axis. The unrestricted term is $O(\theta^4)$ by Theorem~\ref{thm:uniform} at $\delta=0$ and all the higher terms are $O(\theta^3)$. This proves the first equality for adjacent edges.
+
+For opposite edges $C_{ef}$ is the four-spin product mean on the vertices of the square. Delete all four boundary bonds of the square. In the remaining graph none of these sites are adjacent. Thus \eqref{eq:mom} bounds the four-site mean by $\err2$ in every needed fixed norm, and the pair means by $\err1$. Restore the four bonds by the product of factors $1+z_g\sigma_g$ for $g\in\sq$. For the four-site numerator the two perfect matchings have coefficient one on the empty spin set. A single selected edge leaves a pair, and every other selection either has two selected edges and a remaining pair, or at least three selected edges. The denominator differs from one by $o(1)$ in fixed norms and has bounded inverse moments since each $1-|z_g|$ has bounded inverse moments. Hence in second norm, writing $g,h$ for the complementary edges,
+\[
+ C_{ef}=\theta(J_eJ_f+J_gJ_h)+o(\theta).
+\]
+This proves the first equality of \eqref{eq:pairmean} in the remaining case.
+
+By \eqref{eq:edge} and Gaussian integration by parts,
+$\E J_e M_e=\sqrt{t_e}\E K_{ee}$ and $\|M_e-\sqrt{t_e}J_e\|_2=O(\theta)$. In fourth norm the latter difference is $o(\sqrt\theta)$ by interpolation with the higher moments in \eqref{eq:mom}, taking the loss sufficiently small. Thus $\E M_e M_f C_{ef}$ can use $\theta J_eJ_f$ in place of $M_e M_f$ with error $o(\theta^2)$ by the first estimate in \eqref{eq:pairmean}. Integration by parts at $e,f$ gives $\E J_eJ_f C_{ef}=\sqrt{t_e t_f}(1+o(1))$, since the third cumulant of $\sigma_e\sigma_f,\sigma_e,\sigma_f$ has leading term one and all other terms contain a mean tending to zero. This gives \eqref{eq:pairmean}. Also $\E \prod_{e\in\sq}M_e=o(\theta^2)$ by the same fourth-norm approximation and independence of the four centered Gaussian factors. Now expand the fourth cumulant:
+\[
+ \kappa_\sq=1-\sum_{e\in\sq}M_e^2
+ -\sum_{\{ef,gh\}} C_{ef}^2
+ +2\sum_{\{e,f\}\subset\sq}M_e M_f C_{ef}
+ -6\prod_{e\in\sq} M_e .
+\]
+The middle sum with a minus sign is over the three unordered partitions into pairs, using $\sigma_e\sigma_f=\sigma_g\sigma_h$ on a square. The other pair sum is over all six choices. Apply \eqref{eq:edge} and \eqref{eq:pairmean}. The displayed coefficients up to order two do not change along the path, proving \eqref{eq:cumulant}.
+
+We have $\E K_{ef}^2=O(\theta^2)$ by the pair estimates, and with complementary edges $g,h$ a further Gaussian integration by parts gives
+\[
+ \E J_gJ_h K_{ef}=\sqrt{t_g t_h}\,\E\kappa_\sq=\theta+O(\theta^2).
+\]
+The positive semidefinite remainder in \eqref{eq:linear} has expected diagonal $o(\theta)$ by Lemma~\ref{lem:diag}. Hence its off-diagonal entries have first norm $o(\theta)$ by Cauchy--Schwarz. Since $\E|K_{ef}|=O(\theta)$ we have $\E|K_{ef}-S_{ef}|=o(\theta)$ for these pairs. Test $S_{ef}$ against $J_gJ_h$ truncated to absolute value at most $B$. The error for replacing $K_{ef}$ by $S_{ef}$ is $o_B(\theta)$, and the tail of the original projection on $K_{ef}$ is bounded by $C\theta\|J_gJ_h\one_{\{|J_gJ_h|>B\}}\|_2$. Take $D\to\infty$ and then $B\to\infty$. Cauchy--Schwarz and $\|J_gJ_h\|_2=1$ give the lower bound in \eqref{eq:off}.
+\end{proof}
+
+\section{The pressure comparison}\label{sec:curvature}
+
+We use unnormalized sums. Set
+\[
+ V=\operatorname{diag}(u_e),\qquad W=VA^{-1},\qquad
+ H=-u^\top\nabla^2 p_G(t)u,\qquad T=\sum_e W_{ee} J_e M_e .
+\]
+The letter $H$ here denotes a scalar. Differentiation and Gaussian integration by parts give the exact identity
+\begin{equation}\label{eq:hessian}
+ 4H=\E\tr(W^2 K)-\E J^\top W K W J .
+\end{equation}
+
+\begin{lemma}\label{lem:bl}
+The following inequality holds for every real $\lambda$:
+\begin{equation}\label{eq:bl}
+ 4(1-\lambda^2)H\ge\E\tr(V K V S)
+ -(1+\lambda)^2\E\|W M\|^2+(1+\lambda)^2\Var(T)
+ -\lambda^2\E\tr(W^2 K).
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+As in \cite[Section 3]{local}, sample $\tau$ from the spin law at fixed disorder. For $\tau_e=\tau_i\tau_j$, put $\zeta_e=J_e\tau_e$. Changing the spins by $\tau$ shows that the law of $\zeta$ relative to standard Gaussians is proportional to
+\[
+ \exp\left(\sum_e\sqrt{t_e}\,\zeta_e\right)/Z_G(t,\zeta).
+\]
+The total negative log density with respect to Lebesgue measure has Hessian $I+A K(\zeta) A$. The score $T$ is invariant under this change of signs, since $M_e(\zeta)=\tau_e M_e(J)$. Apply the Brascamp--Lieb variance inequality, as in \cite[Lemma 2.1]{local}, to the function
+\[
+ \sum_e W_{ee}\zeta_e+\lambda T(\zeta).
+\]
+At fixed $J$ its variance is $J^\top W K W J$, and its conditional mean is $(1+\lambda)T(J)$. The gradient of $T$ at $J$ is $WM+A K W J$. Put $B=(I+A K A)^{-1}$, so $I-B=A S A$. Conjugating the inverse Hessian by the diagonal of $\tau_e$ and averaging at fixed $J$ gives
+\begin{align*}
+ \E J^\top W K W J+(1+\lambda)^2\Var(T)
+ &\le \E\tr(W B W K)+\E L^\top B L,\\
+ L&=(1+\lambda)W M+\lambda A K W J .
+\end{align*}
+Indeed the conjugated gradient is $W\tau+\lambda\nabla T(J)$ with conditional covariance $W K W$. The identities $B A K=A S$ and $K A B A K=K-S$ give a useful square:
+\begin{align*}
+ L^\top B L
+ &=(1+\lambda)^2\|W M\|^2+\lambda^2 J^\top W K W J\\
+ &\quad-\big((1+\lambda)VM-\lambda WJ\big)^\top S
+             \big((1+\lambda)VM-\lambda WJ\big).
+\end{align*}
+Drop the last nonpositive term and use
+$\tr(W B W K)=\tr(W^2 K)-\tr(V K V S)$. Substituting \eqref{eq:hessian} proves \eqref{eq:bl}.
+\end{proof}
+
+The additional term $\lambda T$ permits the choice $\lambda=\theta$. Its effect at order $\theta$ will be retained below. Define two counts with weights
+\[
+ N=\sum_e n_e u_e^2,\qquad
+ R=\sum_{\sq}\sum_{\substack{e,f\in\sq\\e\ne f}}u_eu_f
+\]
+with ordered pairs in $R$. In particular $N\le D U_2$ and $R\le3D U_2$.
+
+\begin{lemma}\label{lem:trace}
+For the indicated nonnegative directions,
+\begin{align}
+ \E\tr(V K V S)&\ge(1-3\theta) U_2+\theta^2 R-o(\theta U_2),
+       \label{eq:trace}\\
+ (1+\theta)^2\E\|W M\|^2&=U_2+\theta^2 N+O(\theta^2 U_2),\qquad
+ \theta^2\E\tr(W^2 K)=\theta U_2+O(\theta^2 U_2).\label{eq:wm}
+\end{align}
+\end{lemma}
+
+\begin{proof}
+By \eqref{eq:linear}, $(1-\theta)^2 K\succeq S-\theta^2 A^{-2}$. Trace against $V S V\succeq0$ to get
+\[
+ (1-\theta)^2\E\tr(V K V S)
+ \ge \E\tr(V S V S)-\theta^2\sum_e u_e^2 t_e^{-1}\E S_{ee}.
+\]
+We have $\E S_{ee}=1-2\theta+o(\theta)$ by \eqref{eq:edge} and \eqref{eq:diag}. In $\sum_{e,f}u_e u_f \E S_{ef}^2$ use Jensen on the diagonal, \eqref{eq:off} for pairs of different edges of one square and nonnegativity otherwise. A pair of different edges belongs to at most one square. This gives
+\[
+ \E\tr(V S V S)\ge(1-4\theta)U_2+\theta^2R-o(\theta U_2).
+\]
+Substitution proves \eqref{eq:trace}. The other two claims follow directly from \eqref{eq:edge}, $K_{ee}=1-M_e^2$ and \eqref{eq:window}.
+\end{proof}
+
+
+\subsection{Two projections of the invariant score}
+
+Write
+\[
+ U_\sq=\sum_{e\in\sq} u_e,\qquad
+ Y_2=\sum_e\frac{\theta u_e}{t_e}(J_e^2-1),\qquad
+ Y_4=\theta\sum_{\sq}U_\sq\prod_{e\in\sq}J_e .
+\]
+These two centered variables are orthogonal under the independent Gaussian law. In particular
+$\Var(Y_4)=\theta^2(N+R)$. Define the deterministic function
+\begin{equation}\label{eq:res}
+ \mathcal R(s)=2\theta^{-2}\sum_{\sq}U_\sq
+       \left(\prod_{e\in\sq}\sqrt{t_e(s)}\right)
+          \frac{\mathrm d}{\mathrm ds}\E\kappa_\sq(t(s)).
+\end{equation}
+
+\begin{lemma}\label{lem:project}
+Along the path of Theorem~\ref{thm:curvature},
+\begin{align}
+ \Var(T)&\ge (2-4\theta)U_2-8\theta H+\theta^2(N+R)
+                  +2\mathcal R(s)-o(\theta U_2),\label{eq:variance}\\
+ \left|\int_{s_1}^{s_2}\mathcal R(s)\dd s\right|
+       &\le o(\theta)\sum_e u_e .\label{eq:resint}
+\end{align}
+The latter estimate does not require \eqref{eq:l1}.
+\end{lemma}
+
+\begin{proof}
+For any polynomial $Y$ in $J$, Gaussian integration by parts gives
+\begin{equation}\label{eq:ibp}
+ \E T Y=\sum_e u_e\E K_{ee}Y+\sum_e W_{ee}\E M_e\partial_{J_e}Y .
+\end{equation}
+For $Y=Y_2$ the first sum is $-4\theta H$ by
+$\E K_{ee}(J_f^2-1)=2t_f\partial_{t_f}\E K_{ee}$ and $\E K_{ee}=2\partial_{t_e}p_G$. The second sum is $2\sum_e (\theta u_e^2/t_e)\E K_{ee}$. Since $\theta/t_e=1+O(\theta)$ and $\E K_{ee}=1-\theta+O(\theta^2)$,
+\[
+ 2\E T Y_2-\Var(Y_2)=(2-4\theta)U_2-8\theta H+O(\theta^2 U_2).
+\]
+In fact $4x(1-\theta)-2x^2=2-4\theta+O(\theta^2)$ for $x=1+O(\theta)$.
+
+For $Y=Y_4$, the second sum of \eqref{eq:ibp} becomes, by three more Gaussian integrations by parts,
+\[
+ \theta\sum_{\sq}U_\sq\sum_{e\in\sq}
+  \frac{u_e}{\sqrt{t_e}}\left(\prod_{g\in\sq\setminus\{e\}}\sqrt{t_g}\right)
+          \E\kappa_\sq
+ =\theta^2(N+R)+O(\theta^2 U_2).
+\]
+Here we used \eqref{eq:cumulant} and the uniform bond variances to leading order. In the first sum use $\partial_{t_e}\log Z_G$ with respect to the variance parameter via the Gaussian heat equation in the actual bond coefficients. More precisely, for a smooth function $F$ of the actual coefficients $(\sqrt{t_g}J_g)_g$, and derivatives $\partial_e$ in these coefficients,
+\[
+ 2\partial_{t_e}\E F=\E\partial_e^2 F.
+\]
+The successive derivatives of $\log Z_G$ in the four bonds in $\sq$ give $\kappa_\sq$. Thus, even when $e$ belongs to $\sq$,
+\[
+ \E K_{ee}\prod_{g\in\sq}J_g
+   =\left(\prod_{g\in\sq}\sqrt{t_g}\right)
+        2\partial_{t_e}\E\kappa_\sq.
+\]
+It follows that the first sum of \eqref{eq:ibp} is exactly $\mathcal R(s)$ since $\dot t_e=\theta^3u_e$. Applying
+$\Var(T)\ge 2\E T(Y_2+Y_4)-\Var(Y_2)-\Var(Y_4)$ proves \eqref{eq:variance}.
+
+Finally $\theta^{-2}\prod_{e\in\sq}\sqrt{t_e(s)}$ is bounded on the prescribed intervals and its derivative is $O(\theta^2)$. Integrate \eqref{eq:res} by parts after subtracting $\E\kappa_\sq(t(0))$ from the cumulant expectation. By \eqref{eq:cumulant} the result is at most $o(\theta^2)\sum_{\sq}U_\sq$ in absolute value. Since $\sum_{\sq}U_\sq\le D\sum_e u_e$ this proves \eqref{eq:resint}.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:curvature}]
+Apply Lemma~\ref{lem:bl} with $\lambda=\theta$ and substitute Lemmas~\ref{lem:trace} and \ref{lem:project}. Bringing the terms in $H$ to the left and canceling the terms in $N$ yields
+\[
+ 4\big(1-\theta^2+2\theta(1+\theta)^2\big)H
+ \ge (2-4\theta) U_2+2\theta^2 R
+        +2(1+\theta)^2\mathcal R(s)-o(\theta U_2).
+\]
+For example the trace contributes $-3\theta U_2$ at first order, and $-\theta^2\E\tr(W^2 K)$ contributes $-\theta U_2$. The terms in $(1+\theta)^2\Var(T)$ independent of $H,N,R,\mathcal R$ have no linear term in $\theta$ at this order. Dividing by the scalar on the left gives
+\begin{equation}\label{eq:main}
+ H\ge(1/2-2\theta)U_2+\tfrac12\theta^2 R
+            +c_\theta\mathcal R(s)-o(\theta U_2),
+\end{equation}
+where $c_\theta=(1+\theta)^2/(2(1-\theta^2+2\theta(1+\theta)^2))$ is independent of $s$. We keep this coefficient exact since we have bounded an integral of $\mathcal R$.
+
+Now $a''(t_e)=-1/2+2\theta+O(\theta^2)$ by Gaussian differentiation. The second derivative of $\tfrac12\sum_\sq\prod_{e\in\sq}t_e$ in direction $u$ is $\theta^2 R/2+O(\theta^2 U_2)$. By \eqref{eq:background} and \eqref{eq:main},
+\[
+ \frac{\mathrm d^2}{\mathrm ds^2}\F_G(t(s))
+ \le\theta^6\big(-c_\theta\mathcal R(s)+o(\theta U_2)\big).
+\]
+Integrating and using \eqref{eq:resint} proves \eqref{eq:secant}.
+\end{proof}
+
+\begin{corollary}\label{cor:profiles}
+The conclusion of Theorem~\ref{thm:curvature} holds after averaging the derivative increments over a measure space of profiles $u$ and initial variances, replacing $U_2$ on the right by its integral. It suffices that all profiles satisfy $0\le u_e\le1$, the window bounds are uniform, and $\int\sum_e u_e\le C_1\int U_2<\infty$.
+\end{corollary}
+
+\begin{proof}
+Without \eqref{eq:l1}, the final integrated upper bound is $o(\theta^7)(U_2+\sum_e u_e)$ with a uniform error coefficient. Integrate that inequality.
+\end{proof}
+
+The error term involving elementary squares in \eqref{eq:main} was controlled by endpoints, so this argument does not establish the corresponding pointwise second derivative bound. The comparison also requires directions of one sign in the trace estimate. The uniform moment estimates do not have either restriction.
+
+\section{A quantitative remainder}\label{sec:quantitative}
+
+\begin{proposition}\label{prop:rate}
+Under the assumptions of Theorem~\ref{thm:curvature}, without the ratio condition \eqref{eq:l1}, the derivative increment in \eqref{eq:secant} is at most
+\begin{equation}\label{eq:rate}
+ C\theta^8\left((1+\log D) U_2+\sum_e u_e\right).
+\end{equation}
+The same upper bound holds after integration over profiles as in Corollary~\ref{cor:profiles} with the sums replaced by their integrals.
+\end{proposition}
+
+\begin{proof}
+We improve three of the errors retained earlier.
+
+\smallskip
+\noindent\emph{Step 1. A weaker observation for the diagonal.}
+In \eqref{eq:channel} take $\delta=\theta$, so $h_e=\theta^2 t_e$. We claim
+\begin{equation}\label{eq:noise}
+ \E (M^y_e)^2-\E M_e^2=h_e+O(\theta^4).
+\end{equation}
+Compare the two-typed reduction for $(M^y_e)^2$ to the same reduction with $h=0$, retaining the two labels of types $y,0$ throughout both calculations. At $h=0$ the law of type $y$ reduces to the prior. The numerical changes at each edge, other than the direct term, are bounded using
+\[
+ \E_*(z_e^k(z'_e)^l)-\E z_e^{k+l}=O_{k,l}(\theta^{j+2})
+ \qquad(k+l=2j,\ j\ge1).
+\]
+Indeed, conditionally on $J_e$ under the tilted law in \eqref{eq:q}, the posterior coefficient is the prior coefficient plus $\Delta=\sqrt{h_e} Z+h_e \xi$, with $Z$ standard Gaussian independent of the sign $\xi$ of conditional mean $z_e$. For $l>0$, Taylor expand $\tanh^l$ to first order. The first derivative has absolute value at most $C_l |u|^{l-1}$ at $u=\sqrt{t_e}J_e$ and the conditional mean of the increment is $h_e z_e$. The second derivative along the segment is at most $C_l(|u|+|\Delta|)^{\max(l-2,0)}$. Multiplying by $|z_e|^k$ and taking expectations proves the bound since $h_e=O(\theta^3)$. In the direct case $k=0,l=2$, the second derivative is $2+O((|u|+|\Delta|)^2)$, giving the more precise difference $h_e+O(\theta^4)$.
+
+Every nondirect branch of the edge reduction starts at order at least two. Its constant terminal coefficients thus change by $O(\theta^4)$ in total. For precision, retain the normalized neighbor sums and the full mixed tangent moments before any Taylor splitting. Each comparison replaces one mixed moment in a product by the above difference, gaining two powers relative to its base cost. If an ordinary coefficient has already been split into its leading value and its remainder, the leading value is identical for both calculations. The remainder can be counted at its original unsplit order for this comparison, since the total order when that factor is treated at base cost is still at least two. Order cannot decrease under the subsequent matching operations. The same observation holds for an inverse subtraction and for a subtracted walk history. Thus the total cost for a constant term with a changed factor is at least four. No comparison between the laws of the remaining spin moments is needed. Every nonconstant terminal product has at least two overlaps by the even parity of every label. With either choice of the observation strength, each such overlap in unscaled normalization has all the needed fixed norms $O(\theta^2)$ by Theorem~\ref{thm:uniform}. Their products therefore cost $O(\theta^4)$ or less, including coefficients. The discarded error is bounded by \eqref{eq:large} with constant test. This proves \eqref{eq:noise}. The comparison to affine estimation with $\eta=\theta^2$, followed by \eqref{eq:linear}, now gives
+\begin{equation}\label{eq:strongdiag}
+ \E(K-S)_{ee}=\theta+O(\theta^2).
+\end{equation}
+
+\smallskip
+\noindent\emph{Step 2. Variation of the square cumulant.}
+Uniformly for the paths in the theorem,
+\begin{equation}\label{eq:strongsquare}
+ \E\kappa_\sq(t(s))-\E\kappa_\sq(t(0))=O(\theta^3).
+\end{equation}
+To see this use the cumulant expansion in Lemma~\ref{lem:square}. The single-edge terms satisfy the bound by \eqref{eq:edge}. The remaining products $C_{ef}^2$, $M_e M_f C_{ef}$ and $\prod_{e\in\sq}M_e$ start at order two, since the pair of bonds leaves either diagonal sites or all four square sites. Every initial set has even cardinality. In the finite reduction each nonconstant terminal thus again has at least two overlaps and costs $O(\theta^4)$. The constant coefficients use only finitely many products of even Gaussian tangent moments and deterministic graph sums. Their leading values at order two do not depend on $s$, and the error is $O(\theta^3)$ by the uniform Taylor expansions. Equivalently, varying any one variance by $O(\theta^3)$ changes the corresponding even tangent moment by $O(\theta^2)$ relative to its base cost. The same counting as in Step 1 applies. This proves \eqref{eq:strongsquare}, improving \eqref{eq:resint} to $O(\theta^2)\sum_e u_e$.
+
+\smallskip
+\noindent\emph{Step 3. The trace bound.}
+By \eqref{eq:strongdiag} the positive remainder in \eqref{eq:linear} has expected diagonal $O(\theta^2)$. Its other entries have first norm $O(\theta^2)$. Therefore for two edges of a square, $\E|S_{ef}-K_{ef}|=O(\theta^2)$, using $\|K_{ef}\|_2=O(\theta)$. Take the truncation level $B=20\log D$ in the proof of \eqref{eq:off}. The discarded product of Gaussians has second norm $O(D^{-2})$ from $|J_gJ_h|\le(J_g^2+J_h^2)/2$ and the Gaussian exponential moment at a fixed parameter below one. It follows that
+\[
+ \E S_{ef}^2\ge \theta^2-O(\theta^3\log D).
+\]
+Together with \eqref{eq:strongdiag} this replaces $o(\theta U_2)$ in \eqref{eq:trace} by $O(\theta^2\log D)U_2$. The algebraic errors in \eqref{eq:variance} are already $O(\theta^2 U_2)$ by its proof. Substituting these rates in \eqref{eq:main} and keeping the improved integrated error for $\mathcal R$ proves \eqref{eq:rate}.
+\end{proof}
+
+\begin{thebibliography}{9}
+\bibitem{local}
+\emph{Local mass above the susceptibility shift in the high-dimensional Edwards--Anderson model}.
+Companion research note, source \texttt{EA\_local\_mass.tex}.
+\bibitem{pressure}
+\emph{The next pressure term and local susceptibility mass in the high-dimensional Edwards--Anderson model}.
+Companion research note, source \texttt{EA\_pressure\_refinement\_v2.tex}.
+\end{thebibliography}
+\end{document}

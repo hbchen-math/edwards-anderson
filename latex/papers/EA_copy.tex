@@ -1,0 +1,277 @@
+\documentclass[11pt]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,booktabs,microtype}
+\usepackage[a4paper,margin=1.08in]{geometry}
+\usepackage[colorlinks=true,allcolors=blue]{hyperref}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{proposition}[theorem]{Proposition}
+\newcommand{\E}{\mathbb E}
+\newcommand{\PP}{\mathbb P}
+\newcommand{\R}{\mathbb R}
+\newcommand{\Var}{\operatorname{Var}}
+\newcommand{\tr}{\operatorname{tr}}
+\newcommand{\op}{\mathrm{op}}
+\newcommand{\HS}{\mathrm{HS}}
+\newcommand{\one}{\mathbf 1}
+\newcommand{\av}[1]{\langle #1\rangle}
+\newcommand{\dd}{\,\mathrm d}
+\numberwithin{equation}{section}
+\setlength{\emergencystretch}{1em}
+\newcommand{\Cov}{\operatorname{Cov}}
+\newcommand{\Lip}{\operatorname{Lip}}
+\title{Smooth overlap predictions and propagation of a repeated branch\\
+\large Removing the terminal sampling bias by a finite Bernstein correction}
+\author{EA project research notes}
+\date{19 December 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+For a fixed number of nearby sites in the positive-variance Gaussian Edwards--Anderson model we give arbitrarily accurate polynomial error bounds for smooth joint Ghirlanda--Guerra tests varying on any scale strictly larger in powers than $d^{-1/2}$. The argument only requires a fixed number of conditional moments from the lifted deletion. We apply this result to a collection of directional differences of a local overlap. Where the sum of their squares is appreciable, the half of the prediction corresponding to a repeated value can be distinguished using the observed differences alone. Its indicator persists over any prescribed polynomial list of overlapping neighborhoods with sufficient energy. A counting argument using the marginal law bounds the oscillation on each connected region so obtained, including across intervals having very small mass. The number of separate regions remains uncontrolled.
+\end{abstract}
+
+\section{Smooth joint tests}
+
+Use the assumptions and construction of \cite{poly} for the Gaussian model on products of $d$ cycles of lengths at least three. The independent centered couplings have variance $\beta^2/(2d)$ in the exponent, with $\beta>0$. Site fields are independent Gaussian variables of mean $h$ and variance $v>0$, in the parameter range of the projected comparison and the local limit in that paper. The fixed splitting of the fields there is allowed. All labels are independent samples from the same Gibbs measure conditional on the disorder. Work with a set of between $d/3$ and $2d/3$ active axes, and put
+\[
+ k=\lfloor d/\log^4 d\rfloor .
+\]
+Use the positive semidefinite field $Q$ with values in $[-1,1]$ and diagonal one in \cite[Theorem 4.1]{poly}. It differs in ordinary mean square by $o(1)$ from the neighborhood overlap, and its law is invariant under translations and separate reflections in the active axes. The constants defining the field may depend on all fixed powers and smoothness parameters specified in advance.
+
+\begin{theorem}\label{t:smooth}
+Fix positive constants $A,C$, an integer $q\ge1$ and $0\le\eta<1/2$. Use $q$ sites at pairwise distances at most $k$ differing only on active axes. Write $Q^{ab}$ for the corresponding vector. For some fixed integer $b$ sufficiently large, assume
+\begin{equation}\label{e:smooth}
+ \|\partial^\alpha f\|_\infty\le d^{C+\eta |\alpha|}\qquad (0\le |\alpha|\le 2b)
+\end{equation}
+on $[-1,1]^q$, with continuous derivatives. We may choose the field so that
+\begin{equation}\label{e:gg}
+ \left|\E F\left(lf(Q^{1,l+1})-\sum_{i=2}^l f(Q^{1i})-\E f(Q^{12})\right)\right|\le d^{-A}.
+\end{equation}
+Here $2\le l\le l_0$ with $l_0$ fixed and $F$ is any old mark of the projected coordinates or $Q$, bounded by one with polynomial Lipschitz bound $d^C$, using at most $d^C$ sites per pair. The same conclusion holds with $l\le d^C$ and the disjoint additional blocks of \cite[Theorem 1.1]{many}, assuming that extension of the insertion estimate.
+\end{theorem}
+Only the fixed-label case of the smooth test is used for the directional differences below. As usual the net in \cite{bridge} allows any fixed power for the number of sites, by increasing the polynomial cost there. Constants multiplying the derivative bounds can be included by increasing $C$.
+
+For $z\in[-1,1]^q$ let $B_m f(z)$ be the expectation of $f$ on the averages of $m$ independent signs in each of the $q$ coordinates, with means $z_i$ and all signs independent. This is the tensor Bernstein operator. We recall two estimates, with $|g|_j$ the maximum of all derivative norms of order at most $j$.
+\begin{lemma}\label{l:bern}
+For fixed $j,q$, sufficiently large $m$ and smooth $g$,
+\[
+ |B_m g|_j\le |g|_j,\qquad |(I-B_m)g|_j\le C_{q,j}m^{-1}|g|_{j+2}.
+\]
+\end{lemma}
+\begin{proof}
+Differentiating the product probabilities replaces one random sign by the half difference of the test with that sign first fixed to plus and then to minus. For a multi-index $\alpha$, writing the resulting differences as integrals gives
+\[
+ \partial^\alpha B_m g(z)=
+ \prod_i \frac{(m)_{\alpha_i}}{m^{\alpha_i}}\,
+ \E \partial^\alpha g(V).
+\]
+Here $(m)_a=m(m-1)\cdots(m-a+1)$, and $V$ is the vector of averages with $\alpha_i$ signs in coordinate $i$ replaced by independent uniform variables on $[-1,1]$. Its mean differs from $z$ by $O_{q,j}(1/m)$ and $\E\|V-z\|^2=O_{q,j}(1/m)$. The prefactor is at most one and differs from one by $O_{q,j}(1/m)$. Taylor's formula with quadratic remainder proves both bounds.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{t:smooth}]
+Take $m=\lfloor d/\log^6d\rfloor$ and the connected deletion of \cite[Section 3]{poly} with $m$ independent displacements per root, conditioned on the separation there. Denote the terminal signs for any one pair by $T_{iu}$, $1\le i\le q,1\le u\le m$, and their coordinate averages by $W$. Write $D$ for the deletion, $\E_\circ$ for its geometric averaging and $\E_D$ for the deleted law. Let $P$ be the corresponding projected field of that paper, and use $p$ for the $q$ projected entries clipped to $[-1,1]$.
+
+For any fixed accuracy $M$ we use the following moment formula for every list $J$ of at most $2b$ distinct sign indices and any allowed projected mark $G$ bounded by one,
+\begin{equation}\label{e:moment}
+ \E_\circ\E_D G\prod_{(i,u)\in J}T_{iu}
+  =\E G\prod_{(i,u)\in J}p_i+O(d^{-M}).
+\end{equation}
+The sign pair itself can be among the labels of $G$. This is the terminal moment estimate of \cite[Section 3]{poly}, initially with the unclipped projected entries. The ordinary second norm of the clipping error is arbitrarily small in powers by the approximation to $Q$ in that paper. The fixed product in the unclipped entries is uniformly bounded. For blocks use the estimate of \cite{many}, promoting the block of the tested pair or the extra label to the fixed set. Products of $G$ by bounded smooth functions of $p$ are allowed, with a polynomial increase in the Lipschitz bound. If more terminal positions than the degree in that estimate are needed, increase the fixed degree parameter and pad the list of roots by repetitions.
+
+Expand a fixed-degree monomial in $W$ as an average of sign products. Repeated signs cancel in pairs. Formula \eqref{e:moment} gives exactly the same answer, up to $O(d^{-M})$, as first using the ordinary law of the marked labels and then sampling independent signs of means $p_i$. The conclusion also holds for centered monomials in $W-p$ with error $O_b(d^{-M})$, by expansion and use of powers of $p$ in the mark. In particular
+\[
+ \E_\circ\E_D\|W-p\|^{2b}\le C_{b,q}(m^{-b}+d^{-M}),
+\]
+since in the independent centered moments each index must occur at least twice to contribute.
+
+Put $g=\sum_{j=0}^{b-1}(I-B_m)^j f$. Its derivatives through order $2b$ satisfy \eqref{e:smooth} with a fixed extra factor by Lemma~\ref{l:bern}. Expand $g(W)$ about $p$ to order $2b-1$. In each coefficient use the mark $G$ times the corresponding derivative at $p$, normalized by its supremum bound. Apply the centered moment comparison just proved and bound both Taylor remainders by the absolute moment of order $2b$. We obtain
+\[
+ \left|\E_\circ\E_D G g(W)-\E G B_mg(p)\right|
+ \le C_{b,q}d^{C+2b\eta}(m^{-b}+d^{-M}).
+\]
+The same estimate without the $d^{-M}$ term bounds $\|B_mg-f\|_\infty$, since $f-B_mg=(I-B_m)^bf$ and Lemma~\ref{l:bern} applies successively. Choose $b$ so that $b(1-2\eta)> A+3C+5$, then take $M$ sufficiently large.
+
+At each geometry apply the terminal identity of \cite{bridge} with score $g(W)$ and the old projected mark. Its supremum is at most $2^b d^C$ and the number of terminal signs is $O_q(m)$. The old mean in the centering term can be replaced by its ordinary mean with exponentially small error. Now average over the geometry and apply the preceding comparison, also with the trivial mark for the marginal score. This gives the required identity for $p$. To pass to $Q$ first clip all old projected arguments intended for $Q$, and replace them and the score arguments by $Q$ only under the ordinary law. The second norm comparison in \cite[Theorem 4.1]{poly} at sufficiently high fixed precision absorbs the polynomial count and Lipschitz bounds. For the disjoint additional blocks the old product, with polynomially many labels, can be handled in the projected identity as a general mark on all those labels. The block form is needed only for \eqref{e:moment}.
+\end{proof}
+
+\section{Two input estimates for this choice of field}
+Let $a_*$ be the minimum of the support of the limiting Parisi law, and fix $e\in(a_*,1)$. Put $U=(Q-e)_+$. For any fixed $B>0$, $0<\xi<1/4$ we can require the following simultaneously with the conclusion of Theorem~\ref{t:smooth}:
+\begin{align}
+ \PP\big\{|U^{12}(x)-U^{12}(z)|>s\big\}
+ &\le d^{-B},\qquad s=d^{-1/2+\xi},\label{e:short}\\
+ \PP\big\{U^{12}(x)<\min(U^{13}(x),U^{23}(x))-u\big\}
+ &\le d^{-B},\qquad u=d^{-1/4+\xi}.\label{e:um}
+\end{align}
+Here $x,z$ are any two sites differing on active axes with distance at most $k$. We detail how to use the earlier estimates, since their original error budgets and fields differed.
+
+For \eqref{e:short} work with the field $P$ clipped to $[-1,1]$ and the two terminal arrays on one fixed connected deletion provided by \cite[Theorem 1.1]{poly}. For any fixed $M$ the errors in comparing $P$ to the two arrays under the deleted law are at most $d^{-M}$ at tolerance $d^{-1/2+\xi/2}$. We are free to increase the precision throughout the construction. Take a fixed $0<\varepsilon<(e-a_*)/2$. The lower mass in \cite[Theorem 1.1]{nb} holds at $a_0=a_*$ with this $\varepsilon$ and a fixed $\alpha>0$ by the ordinary local limit, the projected transfer of a cutoff in \cite{bridge} and the terminal comparison. The active reflection symmetry and stationarity give interchangeability at the two sites under the ordinary law.
+
+Use the box argument of \cite[Theorem 1.1]{nb} with discrepancy $s/2$. Its parameter $H$ can here be taken equal to $L\log d$ for a sufficiently large fixed $L$. Indeed the count parameter $N=O(1/s)$, both geometric means and every list truncation in the proof are bounded by fixed powers of $d$, with constants depending only on $\varepsilon,\alpha$. The initial specified list has fixed size. Its probability lower bound $\exp(-C_\alpha H)$ and the further losses by fixed powers of $N$ are all polynomial. Thus every use of $\log d=o(H)$ in absorbing fixed powers holds by taking $L$ sufficiently large and then increasing the constant in the error exponent if necessary. In detail take $L$ so large that the polynomial losses outside the two geometric counts, including $D^{20}$ and the length $1+T^2$ of the contact list in that proof, are together less than $d^{L/2}$. In each use of \cite[Lemma 2.1]{anchor} one then has $r+N\le e^H$. Its lower count bound before truncation has order at least $e^{5H}$, while the term linear in the error can be made $o(1)$ by choosing its exponent after the list lengths. This proves the same two uses of that lemma. The tolerance required there is a fixed multiple of $s/\log(N+1)$, which exceeds $d^{-1/2+\xi/2}$. The projected terminal predictions allow all the required polynomially many labels by \cite{bridge}. Choose $M$ after the count parameters so that $d^{-M}$ is smaller than every error allowance. If the ordinary discrepancy for $Q$ had probability greater than $d^{-B}$, binning at a sufficiently small fixed multiple of $s$ and interchanging the two sites would give both boxes of the cited theorem with probability greater than $d^{-L}$ under the deletion. This uses the high precision ordinary comparison between $P,Q$ and projected cutoff transfer. The contradiction proves \eqref{e:short}.
+
+For \eqref{e:um} we give the parameter changes to the proof of \cite[Sections 3--6]{um}. In that proof the Gram array $Z$ is here $Q(x)$, and its clipped version is $U(x)$. The input $\PP\{Q^{12}(x)\le e\}\ge\alpha$ holds for a fixed $\alpha>0$. Use
+\[
+ L=d^{B+3},\quad \delta=u,\qquad
+ \Delta=u^2/10^5,\quad N=\lceil1/\Delta\rceil .
+\]
+Failure of \eqref{e:um} gives the initial box probability at least $L^{-8}$ by binning at mesh $\Delta$. The proof there uses $N=O(L^2)$ and the displayed relation between $\delta,\Delta,N$. Both hold here. All list means and reciprocal parameters are fixed powers of $L$ with constants depending only on $\alpha$. Its prediction formula with up to three reciprocal factors follows by averaging \eqref{e:gg} over the independent geometric counts of that proof. Specifically, an extra block with mark $1-H$ repeated a geometric number of times of mean $t$ gives the factor $R=(1+t\overline H)^{-1}$, where a bar averages one fresh label. Its contribution inside the weighted prediction is $tR(\overline{Hf}-\overline H\bar f)$. This follows by summing the geometric series and its first derivative. Termwise use of \eqref{e:gg} is justified up to a polynomial truncation larger than the square of every count parameter plus $d$ times every mean. The discarded first moments then decay faster than any fixed power. Thus the required discrepancy can be made smaller than any specified inverse power of $L$.
+
+The new-label scores there are increasing cutoffs in the clipped value or in its distance from one of the two upper targets, across strips of width $\Delta$. Use fixed smooth transitions, zero and one on the same respective closed regions. Their derivatives of order $j$ are $O_j(\Delta^{-j})$, including after clipping since the two targets exceed $u$ and all scores are constant near the clipping point. The old marks may still be piecewise linear. Apply the block version of Theorem~\ref{t:smooth} with $\eta=1/2-\xi$. All counting inequalities in that proof use only the endpoint conditions and the range $[0,1]$. With the same parameters $T_u,T_x,D,T_y$ as there and error below $D^{-p-100}$, the two families of Gram vectors have averages at distance at most $\sqrt{32\Delta+4/N}$. Their inner products with the last witness differ by more than $u-8\Delta$, a contradiction. This proves \eqref{e:um}. The use of \cite{many} enters through this argument.
+
+\section{When a copy can be distinguished}
+
+Choose a fixed smooth nondecreasing function $\psi$ on $[-1,1]$ with derivative in $[0,1]$, zero on $[-1,e]$, strictly increasing above $e$ and bounded by one. Write
+\[
+ X(x)=\psi(Q^{12}(x)),\quad
+ Y(x)=\psi(Q^{13}(x)),\quad
+ Z(x)=\psi(Q^{23}(x)).
+\]
+Let $\nu$ denote the one-coordinate marginal of any of these three fields. Equations \eqref{e:short} and \eqref{e:um} still hold with $X,Y,Z$ by monotonicity and the Lipschitz bound. Use a fixed polynomial list $S$ of at most $d^C$ sites. Join two sites when they differ only on active axes by distance at most $k/4$. For each site $x$ put
+\[
+ D_i(X,x)= X(x+h_i e_i)-X(x-h_i e_i),\qquad
+ E_x=\sum_i D_i(X,x)^2 ,
+\]
+using active axes $i$ and deterministic integers $1\le h_i\le k/8$. The lengths may also depend on the site. Fix $0<\gamma<1-2\xi$ and write $r=d^{-\gamma}$. Define
+\[
+ L_x(Y)=\frac{\sum_i D_i(X,x)D_i(Y,x)}{\max(E_x,r/4)},\qquad
+ I_x(Y)=\one_{\{L_x(Y)>1/2\}} ,
+\]
+and likewise for $Z$. In these definitions the field $X$ is always used for the first argument.
+
+\begin{theorem}\label{t:copy}
+For any prescribed $A,C$ and these fixed parameters the field can be chosen to have the following properties.
+\begin{enumerate}
+\item If $H$ is a $[0,1]$-valued mark on the old pair with Lipschitz constant and number of sites bounded by $d^C$, vanishing for $E_x<r/2$, then
+\[
+ |\E H I_x(Y)-\tfrac12\E H|\le d^{-A}.
+\]
+\item Except on a set of probability at most $d^{-A}$, at every $x\in S$ with $E_x\ge r/2$ and $I_x(Y)=1$, the two fields $X,Y$ differ by at most $d^{-A}$ at $x$, its neighbors in the graph on $S$, and all sites used in the differences at these locations.
+\item With the same exceptional probability allowance, $I_x(Y)$ is constant on each connected component of the sites of $S$ with $E_x\ge r/2$.
+\end{enumerate}
+All three conclusions hold also with $Z$ in place of $Y$. The assertion does not condition on the realized value of the new label.
+\end{theorem}
+
+\begin{proof}
+We use arbitrarily large auxiliary precision $M$ depending on $A,C,\gamma$. Choose an integer $p$ with $p(1-2\xi-\gamma)>2M$. Let $H_0$ be a cutoff equal to one when $E_x\ge r/2$ and zero for $E_x\le r/4$, linear in between. For a field $Y'$ with the marginal law of $Y$, independent of $X$, one has
+\begin{equation}\label{e:ind}
+ \E H_0 |L_x(Y')|^{2p}\le d^{-M}.
+\end{equation}
+Indeed the vector of differences in $Y'$ has a distribution invariant under changing any subset of its signs, by reflecting the underlying active axes separately about $x$. Insert independent fair signs, and on $\max_i |D_i(Y',x)|\le s$ use the even moment bound for a sum with independent signs. The conditional moment there is at most
+\[
+ C_p s^{2p} E_x^{-p}\le C_p(4s^2/r)^p
+\]
+on the positive set of $H_0$. This moment bound also follows by expansion and pairing, since only even multiplicities survive. The exceptional probability is at most $d^{1-B}$ by \eqref{e:short}, and $|L_x|\le 2\sqrt{d/r}$ everywhere by Cauchy--Schwarz. We choose $B$ sufficiently large after $p$. The same argument holds for powers $2p+2$ and $4p$.
+
+For old marks $H$ as in part 1 or $H=H_0$ we may use
+\begin{equation}\label{e:copytest}
+ 2\E H g(X,Y)=\E H g(X,X)+\E H g(X,Y')+O(d^{-M})
+\end{equation}
+for each of the following functions of the second field, with $L=L_x(Y)$,
+\[
+ L^{2p},\qquad L^{4p},\qquad L^{2p}(1-L)^2,\qquad L^{2p}(Y(z)-X(z))^2 .
+\]
+Here $z$ is any single site in part 2. To check the assertion expand each fixed power of the sum in $L$. There are polynomially many terms. Each old coefficient has polynomial magnitude and Lipschitz constant by the denominator cutoff. Each new factor is a product of a fixed number of smooth functions of a fixed number of coordinates, all at pairwise distances less than $k$ and on the same active slice. Indeed all sites used lie within distance $3k/8$ of $x$. Apply Theorem~\ref{t:smooth} at $l=2$ to each term with precision increased by a fixed amount in the exponent for these costs. This uses only fixed-label predictions for the smooth tests.
+
+On the positive set of $H_0$, $L_x(X)=1$. Thus \eqref{e:ind} and \eqref{e:copytest} give
+\begin{align*}
+ \E H_0 L^{2p}\big((1-L)^2+(Y(z)-X(z))^2\big)&=O(d^{-M}),\\
+ \E H_0 L^{4p}&\le 2,\qquad
+ \E H L^{2p}=\tfrac12\E H+O(d^{-M}).
+\end{align*}
+Where $L\le1/2$, $L^{2p}\le4L^{2p}(1-L)^2$. For $L>1/2$, bound $|1-L^{2p}|$ by $C_p|1-L|(1+L^{2p})$ and use Cauchy--Schwarz and $L^{2p}\ge2^{-2p}$. This proves part 1 with error $O_p(d^{-M/2})$. For part 2 use the same lower bound on $L^{2p}$, Markov's inequality and a union bound over the polynomial list. Take the tolerance there smaller than $d^{-A-3}$ by increasing $M$. If $x,x'$ are joined with $E_x,E_{x'}\ge r/2$ and $I_x(Y)=1$, then on that good event
+\[
+ |L_{x'}(Y)-1|\le 2d^{-A-3}\sqrt{2d/r}<1/2.
+\]
+Interchanging $x,x'$ proves part 3. The common replica in $X,Z$ can be used as anchor by exchangeability, giving the other assertions.
+\end{proof}
+
+\section{Oscillation on a connected region}
+
+\begin{theorem}\label{t:osc}
+With $S$, $X$ and $E_x$ as above, for every fixed $A>0$ the parameters can be chosen so that with probability at least $1-d^{-A}$, every connected component of
+\[
+ \{x\in S:E_x\ge d^{-\gamma}\}
+\]
+has oscillation of $X$ at most $C_{A,C}\,d^{-1/4+\xi}\log d$.
+\end{theorem}
+This conclusion does not require any assumption on atoms, densities or gaps of the limiting marginal. In particular the small probability of visiting an interval will not be replaced by zero on the basis of weak convergence.
+
+\begin{proof}
+In the following estimates fix any large precision $M$, to be specified last, and choose all preceding tests and exceptional bounds with sufficient extra precision for the displayed errors. Write $B_x=I_x(Z)(1-I_x(Y))$. Fix $a<b$ in $[0,1]$ separated by at least $16u$. Let $H$ be an old mark in $[0,1]$ with polynomial bounds, supported where
+\[
+ |X(x)-a|\le u,\quad |X(z)-b|\le u,
+\]
+and where $x,z$ are connected through sites of energy at least $r/2$. Then
+\begin{equation}\label{e:mass}
+ \E H\,\nu((a+7u,b-4u))
+ \le \E H\,\nu([a-5u,a+5u])+O(d^{-M}).
+\end{equation}
+
+Indeed $\E H B_x=\E H B_z+O(d^{-M})$ by Theorem~\ref{t:copy}. At $x$, when $Y(x)>a+6u$, the indicator $I_x(Y)$ must vanish and $|Z(x)-a|\le 2u$ by the two-smallest gap estimate \eqref{e:um}, apart from the allowed error. Consequently
+\[
+ \E H B_x\ge \E H\one_{\{Y(x)>a+6u\}}
+  -\E H\one_{\{|Z(x)-a|\le 2u\}}(1-I_x(Z))-O(d^{-M}).
+\]
+A smooth minorant in the first term supported above $a+6u$ and one above $a+7u$ gives a lower bound $\tfrac12\E H\,\nu((a+7u,\infty))-O(d^{-M})$ by Theorem~\ref{t:smooth}. In the second term use a majorant equal to one within $3u$ and zero outside $5u$. The part with $I_x(Z)=1$ contributes $\tfrac12\E H$ up to the small error by Theorem~\ref{t:copy}. This cancels the repeated value in the one-site prediction, leaving an upper bound $\tfrac12\E H\,\nu([a-5u,a+5u])+O(d^{-M})$.
+
+At $z$, $B_z=1$ implies $Z(z)$ within $o(u)$ of $X(z)$ and $I_z(Y)=0$. Thus $Y(z)\ge b-3u$ except on the small exceptional set by \eqref{e:um}. Majorize the last tail by a smooth cutoff vanishing below $b-4u$ and equal to one above $b-3u$. Subtract the part with $I_z(Y)=1$, which cancels the repeated term as before. This gives
+\[
+ \E H B_z\le \tfrac12\E H\,\nu([b-4u,\infty))+O(d^{-M}).
+\]
+All smooth cutoffs just used are composed with $\psi$ and have derivative bounds $O_j(u^{-j})$. Subtraction proves \eqref{e:mass}.
+
+Put $J=\lceil (A+2C+10)\log_2 d\rceil$. Suppose the probability of an oscillation exceeding $16u(J+3)$ on some component of energy at least $r$ exceeds $d^{-A}$. Discard the event that an edge of the list has increment exceeding $s$, with cost $o(d^{-A})$ by \eqref{e:short}. Each remaining occurrence gives a chain crossing an interval from $a_1$ to $a_{J+1}$ of the grid of step $16u$ in $[0,1]$, where the $a_i$ are consecutive grid points. For some one such interval this crossing has probability at least $d^{-A-2}$. Since $s=o(u)$, the chain visits within $u/2$ of every $a_i$. In particular, writing
+\[
+ m_i=\nu([a_i-5u,a_i+5u]),
+\]
+we have $m_J\ge d^{-A-2-C}$ by a union bound over sites.
+
+For each $i<J$, some deterministic pair $x,z\in S$ witnesses such visits to $a_i$ and $b=a_{J+1}$ with a connecting chain of energy at least $r$, with probability at least $d^{-A-2-2C}$. For this pair take $H$ equal to one on these constraints, tapering the values out to tolerance $u$ and the energy down to $r/2$. Explicitly, for the connection factor take the maximum over simple paths of the minimum of the energy cutoffs on the path, taking zero if there is no path. This is a polynomially Lipschitz function of polynomially many old coordinates since extrema preserve a common Lipschitz bound. With $M>3A+5C+20$, \eqref{e:mass} then yields for each $i<J$
+\[
+ m_i\ge \sum_{j=i+1}^{J}m_j-\tfrac12 m_J .
+\]
+Indeed the intervals counted on the right are disjoint and contained in $(a_i+7u,b-4u)$. Iteration gives $\sum_{i=1}^J m_i\ge 2^{J-2}m_J>1$, a contradiction.
+\end{proof}
+
+\section{A bound in terms of the boundary of the regions}
+
+Here is a consequence in which the number of excursions enters to the first power. Take a stationary walk $V_j$ independent of the fields on the torus, choosing at each step one of the active axes uniformly and moving by $\pm 2h_i e_i$ with equal probabilities. Use the same $h_i$ in the differences at every site. Call a vertex high if some possible step from it has midpoint of energy at least $r$. The midpoint of a step from $y$ by $\pm2h_i e_i$ means $y\pm h_i e_i$ with this choice of sign. All other vertices are low. Set
+\[
+ \pi=\PP\{V_0\text{ low},\ V_1\text{ high}\},\qquad
+ a_d=u\log d.
+\]
+\begin{corollary}\label{c:boundary}
+For any fixed $C_0>0$ the parameters can be chosen so that for every $1\le n\le d^{C_0}$,
+\[
+ \E |X(V_n)-X(V_0)|^2
+ \le C\left( n r/d +(1+n\pi) a_d^2\right).
+\]
+Here replace $h_i\le k/8$ by $h_i\le k/32$. In particular for $n=d^{1+2\alpha+o(1)}$ and $2\alpha<\gamma$ this tends to zero provided $n\pi a_d^2\to0$. We have not established that condition in general.
+\end{corollary}
+\begin{proof}
+Use the path from time $-n$ through $2n$. Include in $S$ every possible midpoint from all these visited vertices. Conditionally on the walk this is a fixed polynomial list. With failure probability smaller than any prescribed inverse power, all consecutive runs of high vertices, together with one adjacent vertex at either end, have oscillation $O(a_d)$. Indeed choose one high midpoint from each high vertex. Consecutive chosen midpoints have distance at most $k/8$, so Theorem~\ref{t:osc} applies. The differences to visited vertices and their immediate neighbors are at most $s$ by \eqref{e:short} and a union bound. All error exponents can be chosen before conditioning on the walk.
+
+Given $X$, at each low visit $i\in[0,n]$ set $\Delta_i^+$ equal to the increment of $X$ until the next low visit, stopping after $n$ steps if there is none sooner. Define $\Delta_i^-$ similarly in reverse time, always subtracting $X(V_i)$. Put both increments zero at high visits. By reversibility the conditional means at $V_i$ agree, say $b(V_i)$. The terms $\Delta_i^+-b(V_i)$ are pairwise orthogonal given the field. Indeed for $i<j$ the later term vanishes unless $V_j$ is low, in which case the first increment has already stopped by time $j$. The conditional expectation of the later centered term given the past through $j$ is zero. The backward terms have the same property in reverse.
+
+Subtracting the two sums cancels all conditional means. Between the first and last low visits every increment between consecutive low visits is counted twice in the forward direction. The two exterior increments past these visits are $O(a_d)$ on the good event, as are the changes to the actual endpoints. If there are no low visits the same oscillation bound applies directly. Thus the sum difference equals $2(X(V_n)-X(V_0))+O(a_d)$ on the good event.
+
+By orthogonality its expected square is at most $4(n+1)\E(\Delta_0^+)^2$. On a low to high step the entire increment costs $O(a_d)$ on the good event. On a low to low step the increment is a single directional difference at a midpoint of energy below $r$. Averaging over the starting vertex, axis and sign, its squared contribution is at most
+\[
+ |A|^{-1}\E E_{V_0}\one_{\{E_{V_0}<r\}}\le 3r/d
+\]
+where $A$ is the active set. This uses uniformity of the midpoint conditional on the selected axis and sign before restricting to low vertices. The increments are always bounded by one, and all exceptional probabilities can absorb the polynomial size of $n$. These estimates prove the assertion.
+\end{proof}
+
+\paragraph{Scope.}
+The predictions in Theorem~\ref{t:smooth} use the corrected field of \cite{poly}. Only qualitative mean-square proximity to the raw neighborhood overlap is available here. The oscillation estimate does not yet give agreement over every long path, since a path may meet many disconnected sets of large directional energy. No independence of those sets has been assumed.
+
+\begin{thebibliography}{9}
+\raggedright
+\bibitem{poly} EA project. \texttt{EA\_polynomial\_marks.tex}.
+\bibitem{many} EA project. \texttt{EA\_many\_old\_labels.tex}.
+\bibitem{bridge} EA project. \texttt{EA\_local\_disorder\_bridge.tex}.
+\bibitem{nb} EA project. \texttt{EA\_negative\_binomial.tex}.
+\bibitem{anchor} EA project. \texttt{EA\_anchor\_gram.tex}.
+\bibitem{um} EA project. \texttt{EA\_zero\_power\_UM.tex}.
+\end{thebibliography}
+\end{document}

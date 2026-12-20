@@ -1,0 +1,234 @@
+\documentclass[11pt]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,booktabs,microtype}
+\usepackage[a4paper,margin=1.08in]{geometry}
+\usepackage[colorlinks=true,allcolors=blue]{hyperref}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{proposition}[theorem]{Proposition}
+\newcommand{\E}{\mathbb E}
+\newcommand{\PP}{\mathbb P}
+\newcommand{\R}{\mathbb R}
+\newcommand{\Var}{\operatorname{Var}}
+\newcommand{\tr}{\operatorname{tr}}
+\newcommand{\op}{\mathrm{op}}
+\newcommand{\HS}{\mathrm{HS}}
+\newcommand{\one}{\mathbf 1}
+\newcommand{\av}[1]{\langle #1\rangle}
+\newcommand{\dd}{\,\mathrm d}
+\numberwithin{equation}{section}
+\setlength{\emergencystretch}{1em}
+\newcommand{\Cov}{\operatorname{Cov}}
+\newcommand{\Lip}{\operatorname{Lip}}
+\title{Rare disagreements of smoothed overlap arrays\\on high-dimensional tori}
+\author{EA project research notes}
+\date{December 2026}
+\begin{document}
+\maketitle
+
+\begin{abstract}
+Conditioning on the distinguished thermal sample before extrapolating makes the bridge identity available for products over exponentially many further samples. With a relative comparison for a random path this gives a stretched exponential estimate on spatial disagreement above any fixed lower quantile. We use a biased convex combination to keep the duplication argument above the same quantile. The result is quantitative without a rate in the local Parisi law.
+\end{abstract}
+
+\section{Result}
+Consider the torus $\prod_{i=1}^d \mathbb Z/L_i\mathbb Z$, $L_i\ge3$, and the Ising exponent
+\begin{equation*}
+ \sum_{ij}w_{ij}\sigma_i\sigma_j+\sum_i H_i\sigma_i,\qquad
+ w_{ij}\sim N(0,\beta^2/(2d)),\qquad H_i\sim N(h,v)
+\end{equation*}
+with independent inputs on unordered nearest-neighbor edges and vertices. Fix $\beta,v>0$ and take $h=0$, or use the field range of \cite{field}. Write $\E_D$ for disorder and independent thermal samples on the induced graph off $D$, extended by plus on $D$. Write $\E_0$ for the full law. Let $S$ be simple walk, $T=(I+S)/2$, $P=\one_{[3/4,1]}(T)$. Define
+\begin{equation*}
+ X_i^{ab}=\sigma_i^a\sigma_i^b,\quad
+ A_x^{ab}=(T^J X^{ab})_x,\qquad
+ Y_x^{ab}=[(P T^J X^{ab})_x]_{[-1,1]} .
+\end{equation*}
+The Fourier coordinates of $S$ under uniform frequency are the average of $d$ independent centered cosines. Thus $\operatorname{rank}P/n\le e^{-\gamma d}$ by Hoeffding with $n=\prod_i L_i$. By translation invariance and contraction on the complement of $P$,
+\begin{equation}\label{eq:clip}
+ \E_0|A_x^{12}-Y_x^{12}|^2\le (3/4)^{2J}.
+\end{equation}
+All arrays $A_x$ are Gram arrays of diagonal one.
+
+\begin{theorem}\label{t:rare}
+Let $\delta_0,\rho>0$ be the path cost and error exponents in \cite[Theorem 1.1]{short}. Fix
+\begin{equation*}
+ 0<\zeta<\min(1,\delta_0,\rho)/500,\qquad s=d^{-\zeta},
+ \qquad s^{-100}\le J\le 2s^{-100}.
+\end{equation*}
+Uniformly over pairs $x,z$ of graph distance at most $d/\log^4 d$, and $q\in[-1,1]$ such that $\PP_0(A_x^{12}\le q)\ge s^{1/10}$, one has for sufficiently large $d$
+\begin{equation}\label{eq:target}
+ \PP_0\left(|A_x^{12}-A_z^{12}|>s,\quad
+ \max(A_x^{12},A_z^{12})\ge q+s^{1/10}\right)
+ \le \exp(-s^{-20}).
+\end{equation}
+\end{theorem}
+
+Consequently one can bound disagreements of the two positive parts above $q+s^{1/10}$ on any prescribed list of $\exp(s^{-20}/2)$ pairs with tolerance $s$ and error at most $\exp(-s^{-20}/2)$. When the one-site law converges to $\mu$ and $a=\min\operatorname{supp}\mu$, $q=a+\varepsilon/2$ works for each fixed $\varepsilon>0$ with $a+\varepsilon\le1$. A positive atom at $a$ is unnecessary.
+
+\section{The bridge with repeated tests}
+
+In this extension of \cite[Theorem 1.1]{bridge}, use its notation for the projection and allowed translates. Let the connected deletion $D$ have $k$ sites and $U$ be a subset of the exterior vertex boundary. Set $X_U^{ab}=\prod_{i\in U}X_i^{ab}$.
+
+\begin{lemma}\label{l:star}
+Suppose $\log l=o(d/\log d)$ and the mark on $l$ samples has the form
+\begin{equation}\label{eq:prod}
+ F=F_0(\sigma^1,\ldots,\sigma^r)\prod_{i=r+1}^l
+                (1-H(\sigma^1,\sigma^i)),\qquad
+ |F_0|\le1,\quad 0\le H\le1,\quad 2\le r\le l .
+\end{equation}
+The factors are allowed projected marks with log Lipschitz constants (positive parts) $o(d)$ and at most $d^{10}$ translates per pair. Assume
+\begin{equation*}
+ k\log^2(dr)+|U|\log d=o(d/\log d).
+\end{equation*}
+For a constant $c>0$, the following two errors are at most $e^{-cd/\log d}$ in absolute value:
+\begin{align*}
+ &\E_D F-\E_0F,\\
+ &l\E_D F X_U^{1,l+1}-\E_D F\,\E_D X_U^{12}
+                   -\sum_{i=2}^l\E_D F X_U^{1i}.
+\end{align*}
+\end{lemma}
+
+\begin{proof}
+The net estimate and change of density in Sections 2 and 3 of \cite{bridge} use only $\log l=o(d)$ for the label count and $\log\Lip_+(F)=o(d)$, where $\Lip_+=\max(1,\Lip)$. The logarithm of the net cardinality retains the bound $n\exp(-\gamma d+o(d))$. The product in \eqref{eq:prod} costs at most a factor $l$ in the Lipschitz constant. A nonzero mean uses the gauge and concentration estimate of \cite{field}.
+
+The change is in the sparse grid of Section 4 of \cite{bridge}. Take base order $h_0=\lceil\log(dr)\rceil$ in place of $\lceil\log(dl)\rceil$. Use the same compensation, field interpolation, tree probes and dyadic differences. Work with the expectation containing the indicator $\sigma_D^1=+$, before integrating the probe polynomial in the crossing bonds. Treat the constant centering term separately. Fix the exterior spin of sample one, denoted by $\omega$. Its unnormalized weight is the exterior Gibbs law at the compensated reference fields. This law is independent of all crossing rows. One can integrate in $\omega$ last. The signs in the probe have absolute value one.
+
+For any set $I$ of remaining rows at the same dyadic level $m>h_0$, hold other fugacities positive. Denote the relative one-sample partition function by $Z$, normalized to one at zero on $I$. Let $Z_H$ be the same sum with weight $H(\omega,\sigma)$ and the same normalization. Here all entries used in the marks are set to their plus-extension values on $D$. Write $p=Z_H(0)$. If $p=0$, the weighted sum vanishes identically, by strict positivity on every exterior configuration. Otherwise both $Z$ and $Z_H/p$ are polynomials of constant term one whose coefficients $r_S$ satisfy
+\begin{equation*}
+ \E_{\rm rows} r_S^u\le e^{C u^2 |S|}\quad (u\ge1),\qquad
+ \PP_{\rm rows}(r_S>e^{C_1m|S|})\le e^{-c_1m^2|S|}.
+\end{equation*}
+Indeed the second reference measure is just the first weighted by $H$ and divided by $p$. Both measures with $I$ positive are independent of the remaining rows. The coefficient for negative set $S$ averages the exponential of the corresponding rows and the bounded internal cut terms, exactly as for $Z$. Its failure test involves only the rows of $S$ among those remaining. The bounds use Jensen and the Gaussian moments, uniformly in $\omega$ and $p$.
+
+On passing all tests, in the polydisc of radii $e^{-(C_1+5)m}$ both polynomials differ from one by at most $(1+e^{-5m})^k-1\le 1/(10r)$ for large $d$. Thus
+\begin{equation*}
+ |Z_H/Z-p|\le p/2,\qquad
+ |1-Z_H/Z|^{l-r}\le (1-p/2)^{l-r}\le1 .
+\end{equation*}
+The repeated labels give exactly this last power before absolute values. The remaining $r$ labels are bounded by a constant by the original absolute numerator estimate with $r$ in place of $l$. In this calculation the pinned anchor also contributes the reciprocal of the partition sum at zero on $I$ relative to the term with all $D$ positive. This factor is at most one. The resulting holomorphic bound is uniform in $l$.
+
+On a failed test integrate the variables of its supporting set in absolute variation, retain the absolute value of the integral in the remaining variables, and then drop the priority conditions as in the grid lemma of \cite{bridge}. Conditioning on the exposed rows, both reference measures have the needed independence for the remaining rows. The extra choice of which polynomial fails costs at most $2^{|I|}$ in counting removal histories. When no variables remain the pinned-anchor integrand is bounded at real arguments. Thus, writing $m_i$ for the dyadic orders, the same second-norm grid bound after including the probe is available, with exponent
+\begin{equation*}
+ C\left(k\log^2 d+|U|\log d+\sum_i m_i\right)
+       -c_2\max_{m>h_0}m^2|\{i:m_i=m\}|.
+\end{equation*}
+The dyadic sum and coefficient extraction in Sections 4 and 5 of \cite{bridge} now apply verbatim since $kh_0^2=o(d/\log d)$. At fixed finite $d,l$ the coefficients are those of the original $l$-sample expression. In particular the denominator contributes $-l$ in the tree calculation. This proves both bounds.
+\end{proof}
+
+\section{Common terminals}
+Abbreviate $A=A_x$, $B=A_z$. Put $m=\lceil s^{-260}\rceil$. For each pole $u=x,z$ take $m$ independent lazy walks of depth $J$. Let $W_u$ be the empirical mean of $X$ at their endpoints, allowing repetitions.
+
+\begin{lemma}\label{l:common}
+There exist deterministic lists and a connected deletion $D$ of size $O(d/\log^4 d)$ with all endpoints exterior and adjacent to $D$, such that
+\begin{equation}\label{eq:rare}
+ \PP_D\left(\max_{u=x,z}|W_u^{12}-Y_u^{12}|>s^{100}\right)
+ \le e^{-s^{-40}} .
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+For the undeleted model, conditioning on the samples and using Hoeffding, then \eqref{eq:clip}, bounds the left side averaged over lists, even with tolerance $s^{100}/4$, by
+\begin{equation*}
+ C e^{-c m s^{200}} + C s^{-200}(3/4)^{2J}.
+\end{equation*}
+Fix the lists and a geodesic between the poles. Use the restarted random lift \cite[Theorem 1.1]{restart}, with a pool excluding every geodesic and walk axis. This leaves at least $d/2$ choices as $2mJ=o(d)$. The resulting core $D_0$ misses all walk sites and its endpoints are at bounded distance from their poles. Its size is at most $3d/\log^4d+1$.
+
+For each realization take preliminary paths from the respective core ends down to the poles and then along the walks. Their total cost is $O(mJ)\le d^{\delta_0}$. Apply \cite[Theorem 1.1]{short} to extend $D_0$ to the required $D$. The test in this comparison is the indicator with threshold $3s^{100}/4$ and spins set to plus in $Y$ on the union of possible extensions for this core. This keeps $W$ unchanged and changes each $Y$ by at most $2d^2e^{-\gamma d/2}$, by the Euclidean row norm of $PT^J$. The conditional bound is therefore at most twice the corresponding core probability with ordinary $Y$ at threshold $s^{100}/2$, plus $e^{-d^\rho}$.
+
+Now the core event is a fixed function of two full spin samples given the lists, independent of the lift. The restarted comparison bounds its average by twice the square root of its full-model probability. Average in the lists by Jensen and use the first display of the proof. Since $m s^{200}\ge s^{-60}$ and $d^\rho\ge s^{-500}$, the desired choice exists.
+\end{proof}
+
+All local inputs above apply to unequal sides. The bridge uses only translation, the spectral rank bound, degree $2d$ and the estimate of $k\log_2 k$ on internal edges from coordinate conditional entropy. The short deletion and the restarted comparison use geodesic projection and displacement on unused axes, with at most two common neighbors of distinct sites. These facts hold for the indicated product of cycles.
+
+\section{Rare scalar violations}
+Use any convex combination $Z$ of $A,B$ with its corresponding terminal and projected versions. For $F$ as in \eqref{eq:prod} evaluated on old $A,B$ entries, assume $0\le F_0\le1$ on the full coordinate cube, $r\le s^{-4}$, $l\le 2e^{s^{-27}}$, and all individual factor Lipschitz constants at most $e^{s^{-29}}$. For logistic functions
+\begin{equation*}
+ f(y)=\frac{a e^{b(y-u)}}{1+a e^{b(y-u)}},\qquad
+ a>0,\quad 0<b\le s^{-57},
+\end{equation*}
+we have
+\begin{equation}\label{eq:log}
+ l\E_0[F f(Z_{1,l+1})]\le
+ (1+s^{41})\left(\E_0 F\,\E_0 f(Z_{12})
+          +\sum_{i=2}^l\E_0[Ff(Z_{1i})]\right)+e^{-2s^{-28}} .
+\end{equation}
+Here and below we place replica labels in subscripts on scalar arrays.
+
+Indeed first apply Lemma~\ref{l:star} with old projected marks and the terminal statistic in place of $Z$ in $f$. Its Walsh expansion has absolute coefficient sum at most $2^{2m}$, absorbed by the bridge error. The condition on $k$ holds since $r$ is polynomial and $|U|\le 2m$. On the good pair event in \eqref{eq:rare} the logarithmic derivative bounds the cost of replacing a terminal by the projected statistic in either direction by a factor $e^{s^{43}}$. The bad events cost at most $O(l)e^{-s^{-40}}$ by exchangeability.
+
+Restore the projected tests using the first part of Lemma~\ref{l:star}. A label appearing in an extra factor can be placed among the first $r+1$ by permutation, leaving the remaining product intact. Replacing projected entries by ordinary ones costs at most $C l^4 (e^{s^{-29}}+s^{-57})(3/4)^J$ in total by \eqref{eq:clip}. These errors give \eqref{eq:log}.
+
+Put $u_0=s^{1/10}$, $t=su_0/1000$ and $\Delta=t^2/10^4$.
+
+\begin{proposition}\label{p:ultra}
+If $\PP_0(Z_{12}\le v_0)\ge u_0$, then
+\begin{equation}\label{eq:ultra}
+ \PP_0\big(Z_{23}<\min(Z_{12},Z_{13})-t,\
+                   \max(Z_{12},Z_{13})\ge v_0\big)\le e^{-s^{-21}} .
+\end{equation}
+\end{proposition}
+
+\begin{proof}
+We supply the parameter check for simultaneous duplication \cite[Sections 2--3]{quant}. Set $N=\lceil1/\Delta\rceil$. If the event has larger probability, order the last two labels and bin the three entries at mesh $\Delta$. We obtain targets $c\ge b'>a'+t$ with $c\ge v_0$ and probability $p_0\ge e^{-2s^{-21}}$ for all three entries to lie within $\Delta$ of them. Choose the targets from the event itself. Let
+\begin{equation*}
+ M_i=\left\lceil(100N/p_{i-1})^{2/u_0}\right\rceil,\qquad
+ p_i=M_i^{-N-1},\qquad i=1,2,3 .
+\end{equation*}
+The three logarithms of $M_i$ are $O(s^{-21.1})$, $O(s^{-23.4})$, $O(s^{-25.7})$, respectively. Here $N=O(s^{-2.2})$. Thus all are below $s^{-27}$ for large $d$.
+
+At round $i$ duplicate type $i$ into $N$ labels, having $w\le2N$ witnesses from the other types. Require all cross-type entries within $(1+2i)\Delta$ of their targets and all within-type entries at most $c+(1+2i)\Delta$. Let $F_0$ be the cutoff of the preceding constraints, one on them and decreasing linearly to zero at distance $\Delta$ in maximum norm. Its positive set forces anchor-to-witness entries at most $u=c+2i\Delta$. The scalar mass below or at $u$ is at least $u_0$. For $M=M_i$, $L=w+M$, $l_0=w+1$, let $f_l$ be the logistic above at threshold $u$ with
+\begin{equation*}
+ b=\Delta^{-1}(3s^{-28}+10(1+\log L)^2),\qquad
+ a_L=e^{s^{-28}-b\Delta},\quad a_l=a_{l+1}e^{4\log(l)/l}.
+\end{equation*}
+Then $b\le s^{-57}$, $f_l(y)\le e^{-s^{-28}}=:\epsilon$ for $y\le u$, and $1-f_L(y)\le\epsilon$ for $y\ge u+\Delta$.
+
+Write $V_l=\prod_{l_0<j\le l}(1-f_l(Z_{1j}))$, and let $\bar V_l$ use $f_{l+1}$ instead. Apply \eqref{eq:log} to $F_0\bar V_l$, which has exactly the repeated form with $r=l_0$. For $v_l=\sum_{l_0<j\le l} f_{l+1}(Z_{1j})\le s^{-29}$ we have
+\begin{equation*}
+ (1+s^{41})(1-u_0+(w+1)\epsilon+v_l)\le p_*+v_l,\qquad p_*=1-u_0/2.
+\end{equation*}
+On the complement $\bar V_l\le e^{-v_l}$ absorbs the loss. Therefore
+\begin{equation*}
+ \E_0 F_0 V_{l+1}\ge
+ \E_0[F_0\bar V_l(1-(p_*+v_l)/l)]-\epsilon
+ \ge (1-p_*/l)\E_0 F_0 V_l-\epsilon .
+\end{equation*}
+
+Indeed $\log(\bar V_l/V_l)\ge 4v_l\log(l)/l\ge-\log(1-v_l/(l-p_*))$ by concavity of the first logarithm in each hit and convexity of the last expression on $[0,l-2]$, with $v_2=0$.
+
+Iteration gives $\E_0 F_0 V_L\ge p_{i-1} M^{-p_*}-M\epsilon$ by $\log(1-p_*/l)\ge p_*\log(1-1/l)$. Thus the expected number among $M$ candidates passing $F_0>0$ and having no mutual entry above $u+\Delta$ with any other candidate exceeds $2N$, by exchangeability and the endpoint bound on $1-f_L$. With probability at least $1/M$ there are $N$ such candidates. A union bound over subsets gives the desired next constraints on a fixed group with probability at least $p_i$. This proves the induction.
+
+Finally take the mean Gram vector of each of the three groups. Each squared norm is at most $c+7\Delta+2/N$, and the scalar product of the first two is at least $c-7\Delta$. The difference of their scalar products with the third is therefore at most $\sqrt{28\Delta+4/N}$. This implies $b'-a'\le14\Delta+\sqrt{28\Delta+4/N}<t$, a contradiction.
+\end{proof}
+
+\section{Crossing with a biased average}
+\begin{proof}[Proof of Theorem~\ref{t:rare}]
+Suppose \eqref{eq:target} fails. A reflection exchanging the poles preserves the disorder law. By binning the two entries at width $s/32$ and selecting a representative on the exceptional event, find $a_1>a_2+s$, $a_1\ge q+u_0$ such that both boxes centered at $(a_1,a_2)$ and $(a_2,a_1)$ of radius $s/32$ have probability at least $p=e^{-2s^{-20}}$ for $(A_{12},B_{12})$.
+
+We claim that with probability at least $p^2/4$ under the full law, the pair $12$ is in the first box expanded to radius $s/8$ and $13$ is in the second expanded to the same radius. For this step use the common lists and deletion of Lemma~\ref{l:common}. For the old projected entries on $12$ take a cutoff equal to one up to radius $s/16$ and zero beyond $3s/32$ in the first box. For the terminal pair take the indicator up to radius $s/16$ in the second. Apply the two-label identity of Lemma~\ref{l:star} by Walsh expansion. The old-label term is nonnegative. Both individual means in the product are at least $p-o(p^2)$ by \eqref{eq:clip}, projected restoration and \eqref{eq:rare}, using an intermediate projected cutoff with radii $5s/128,6s/128$ for the terminal mean. Thus the joint mean is at least $p^2/2-o(p^2)$. On the good event the terminal indicator is bounded above by the second projected cutoff equal to one up to $3s/32$ and zero beyond $7s/64$. Restore this product of projected tests and use \eqref{eq:clip} again. All cutoff Lipschitz constants are $O(1/s)$, giving the claim.
+
+On this joint event
+\begin{equation*}
+ A_{12}-A_{13}\ge 3s/4,\quad B_{13}-B_{12}\ge3s/4,\quad
+ \min(A_{12},B_{13})\ge q+u_0-s/8 .
+\end{equation*}
+Proposition~\ref{p:ultra} for $A,B$ with $v_0=q$ shows that, apart from probability $2e^{-s^{-21}}$, we have $A_{23}\le A_{13}+t$ and $B_{23}\le B_{12}+t$. Take
+\begin{equation*}
+ \lambda=u_0/16,\qquad Z=(1-\lambda)A+\lambda B.
+\end{equation*}
+Then $Z_{23}\le\min(Z_{12},Z_{13})-3\lambda s/4+t<\min(Z_{12},Z_{13})-t$.
+
+Since $|Z_{12}-A_{12}|\le2\lambda$, the quantile condition holds for $Z$ at $v_0=q+2\lambda$, and $Z_{12}\ge v_0$ on the joint event. A final application of Proposition~\ref{p:ultra} bounds the joint event by $3e^{-s^{-21}}<p^2/4$. This proves the theorem.
+\end{proof}
+
+\paragraph{Scope.}
+The proof controls the positive part above a quantile. It gives no comparable lower tail guarantee below the bottom of the limiting support. The constants in the exponent depend on the field and the short-deletion estimate. They have not been optimized. The separate argument for zero field does not use this theorem.
+
+\begin{thebibliography}{9}
+\bibitem{bridge} EA project. \emph{Long paths as probes of joint overlaps}. \texttt{EA\_bridge.tex}.
+\bibitem{field} EA project. Field transport note, \texttt{EA\_field\_transport.tex}.
+\bibitem{restart} EA project. Restarted path comparison, \texttt{EA\_restarted\_lift\_v3.tex}.
+\bibitem{short} EA project. Short deletion comparison, \texttt{EA\_rare\_deletion.tex}.
+\bibitem{quant} EA project. Quantitative duplication and synchronization, \texttt{EA\_quantitative\_sync.tex}.
+\end{thebibliography}
+\end{document}

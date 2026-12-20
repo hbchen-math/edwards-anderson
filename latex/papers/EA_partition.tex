@@ -1,0 +1,146 @@
+\documentclass[11pt]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,booktabs,microtype}
+\usepackage[a4paper,margin=1.08in]{geometry}
+\usepackage[colorlinks=true,allcolors=blue]{hyperref}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{proposition}[theorem]{Proposition}
+\newcommand{\E}{\mathbb E}
+\newcommand{\PP}{\mathbb P}
+\newcommand{\R}{\mathbb R}
+\newcommand{\Var}{\operatorname{Var}}
+\newcommand{\tr}{\operatorname{tr}}
+\newcommand{\op}{\mathrm{op}}
+\newcommand{\HS}{\mathrm{HS}}
+\newcommand{\one}{\mathbf 1}
+\newcommand{\av}[1]{\langle #1\rangle}
+\newcommand{\dd}{\,\mathrm d}
+\numberwithin{equation}{section}
+\setlength{\emergencystretch}{1em}
+\newcommand{\Cov}{\operatorname{Cov}}
+\title{A three-label test for overlap synchronization\\
+\large A direct estimate from two equivalence relations}
+\author{EA project research notes}
+\date{December 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+For two ultrametric arrays a single mixed threshold prediction, tested against a string of avoidance factors, bounds the product of the two probabilities of a crossing. Only three distinguished replicas are used. The proof counts the possible isolated labels in the intersection of two selected equivalence classes. An error version allows approximate ultrametricity, different projected and terminal variables, and a bounded list length. In particular, single-coordinate ultrametricity and these mixed predictions suffice for synchronization without a duplication argument for the joint array.
+\end{abstract}
+
+\section{An intersection of classes}
+
+Take two jointly exchangeable random equivalence relations $A,B$ on a list of labels. Write $A_{ij},B_{ij}$ for the indicators of equivalence and $I_{ij}=A_{ij}B_{ij}$. Define
+\[
+ U_{ij}=A_{ij}(1-B_{ij}),\qquad V_{ij}=(1-A_{ij})B_{ij},
+ \qquad x=\E U_{12},\quad y=\E V_{12},\quad t=\E I_{12}.
+\]
+A mixed prediction for $f$ with a mark $F$ on the first $l$ labels has error at most $e$ if
+\begin{equation}\label{e:pred}
+ \left|\E F\left(l f_{1,l+1}-\sum_{j=2}^l f_{1j}-\E f_{12}\right)\right|\le e .
+\end{equation}
+We use the unnormalized error. All list lengths required below are finite.
+
+\begin{theorem}\label{t:disc}
+Take $n\ge2$ and at least $n+2$ labels. Assume \eqref{e:pred} for $l=2$, $F=U_{12}$, $f=V$, and for $l=3+j$, $0\le j\le n-2$, $f=I$ and
+\[
+ F_j=U_{12}V_{13}\prod_{i=4}^{3+j}(1-I_{1i}).
+\]
+Then
+\[
+ xy\le 2 n^{-(1-t)}+3ne .
+\]
+\end{theorem}
+
+\begin{proof}
+Write $m_j=\E F_j$. Since $U_{12}V_{12}=0$, we have $2m_0\ge xy-e$. Every old $I_{1i}$ vanishes on $F_j=1$, so
+\[
+ m_{j+1}\ge(1-t/(j+3))m_j-e/(j+3).
+\]
+Let $P_j=\prod_{i=3}^{j+2}(1-t/i)$. Concavity of $z^t$ on $[0,1]$ gives $P_j\ge (2/(j+2))^t$. Divide the recursion by $P_{j+1}$ and sum. Since $(j+3)P_{j+1}\ge2$,
+\[
+ m_0\le m_{n-1}/P_{n-1}+(n-1)e/2 .
+\]
+Keep labels 2 and 3 fixed. Among the $n$ remaining labels at most one can satisfy $F_{n-1}=1$ in the role of label 1. Indeed two successful labels both belong to the $A$-class of label 2 and the $B$-class of label 3. They are thus equivalent in both relations, contradicting mutual avoidance. Exchangeability gives $m_{n-1}\le1/n$. Substitution proves the result.
+\end{proof}
+
+If both equivalence probabilities coincide, $x=y$ and disagreement has probability $2x$. With arbitrarily long lists, no error and $t<1$, this vanishes. With $t=1$ it is already zero. For unequal probabilities the equivalence relation with smaller probability is included in the other one almost surely. Applying the latter statement at every pair of rational upper thresholds of two infinite ultrametric arrays gives the increasing coupling of their one-point laws. Indeed every joint upper-tail probability equals the smaller marginal upper tail, which determines the joint distribution. This argument permits atoms of any sizes.
+
+\paragraph{A reciprocal estimate.}
+For conditionally independent samples and two random countable partitions, let $p,U,V$ be the probabilities of $I_{1,*},U_{1,*},V_{1,*}$ given the environment and first sample. Then $\E[UV(1-p)^{n-1}]\le1/n$. In fact $\E[UV/p]\le1$. At a cell of mass $p_{ab}>0$, the factors are bounded by its row mass $r_a$ and column mass $c_b$. Integration over the first sample cancels $p_{ab}$ and leaves at most $\sum r_a c_b=1$.
+
+\section{Perturbations and terminal tests}
+Given a random environment, sample independent labels. Each pair has a projected value $P=(P^X,P^Y)$ and a terminal value $W=(W^X,W^Y)$, symmetric in its labels, and both are functions of the environment and the two labels. All entries lie in $[-1,1]$. Fix thresholds $a,b$, a tolerance $\eta>0$ and $0<\alpha\le1/2$. Assume
+\begin{align}
+ \PP(\|P_{12}-W_{12}\|_\infty>\eta)&\le e,\label{e:close}\\
+ \PP(W^X_{12}<a+\eta\text{ or }W^Y_{12}<b+\eta)&\ge\alpha.\label{e:mass}
+\end{align}
+At each coordinate $C=X,Y$ suppose
+\begin{equation}\label{e:um}
+ \PP\{P^C_{12}<\min(P^C_{13},P^C_{23})-\eta\}\le u .
+\end{equation}
+Write
+\begin{align*}
+ x&=\PP\{P^X_{12}\ge a+8\eta,\ P^Y_{12}\le b-8\eta\},\\
+ y&=\PP\{P^Y_{12}\ge b+8\eta,\ P^X_{12}\le a-8\eta\}.
+\end{align*}
+Let $U(P)$ be a piecewise linear cutoff equal to one on the first rectangle and zero outside its enlargement by $\eta$ in maximum norm. Define $V$ from the second rectangle with enlargement by $3\eta$. All cutoffs take values in $[0,1]$. Use $h(P)$ equal to one if $P^X\ge a+4\eta$ and $P^Y\ge b+4\eta$, vanishing if $P^X\le a+3\eta$ or $P^Y\le b+3\eta$, with linear transition in the minimum excess.
+
+Require $V=1$ on the enlargement by $2\eta$. Take $T\ge4$ and $L=\lceil T^2\rceil$. Assume \eqref{e:pred} with error $e$ for
+\begin{itemize}
+ \item $l=2$, $F=U(P_{12})$, and $f$ the indicator that $W$ belongs to the second rectangle enlarged by $\eta$,
+ \item $l=3+j$ for $0\le j\le L$, with
+ \[
+ F_j=U(P_{12})V(P_{13})\prod_{i=4}^{3+j}(1-h(P_{1i})),
+ \qquad f=\one_{\{W^X\ge a+\eta,\ W^Y\ge b+\eta\}} .
+ \]
+\end{itemize}
+
+\begin{theorem}\label{t:rob}
+With a constant depending only on $\alpha$,
+\[
+ xy\le C_\alpha\big(T^{-\alpha}+T^3(e+u)\big).
+\]
+In particular, with symmetry under coordinate interchange and $a=b$, both crossing probabilities are bounded by the square root of the right hand side.
+\end{theorem}
+
+\begin{proof}
+The first prediction, nonnegativity of the old term, and \eqref{e:close} give $2\E F_0\ge xy-4e$. For the second prediction put $p,p_f,p_{hf}$ equal to the means of $h,f,hf$ on a fresh pair with label 1, conditional on label 1 and the environment. Set $R=(1+tp)^{-1}$ and $\phi(t)=\E F_0R$. We include the geometric averaging step from \cite{anchor} to specify which errors enter.
+
+Multiply the predictions by $t^j/(1+t)^{j+1}$ and sum for $1\le t\le T$ fixed. The contribution of the new label minus the repeated old labels, extending the sum to infinity, is
+\[
+ \E F_0\big((2+R)R p_f+tR^2p_{hf}\big).
+\]
+This follows by differentiating the geometric series in $p$. The cost of the extension is bounded by $C(L+T+1)\exp(-L/(1+T))$. On the two original witnesses the terminal test vanishes except for a total expected loss at most $2e$. Also $\E(p-p_{hf})\le e$ since $h>0$ implies $f=1$ except for the approximation error. Discard the first positive term in the display. By \eqref{e:mass} we have
+\[
+ -t\phi'(t)\le(1-\alpha)\phi(t)+\Delta,\qquad
+ \Delta=C\big((1+T)e+(L+T+1)e^{-L/(1+T)}\big).
+\]
+Integrating and using $\phi(1)\ge\E F_0/2$ gives
+\[
+ \phi(T)\ge \tfrac12 T^{-1+\alpha}\E F_0-2\Delta.
+\]
+For an independent geometric count $J$ of mean $T$ the series identity gives
+\[
+ \E (J+1)F_J=(1+T)(\phi(T)+T\phi'(T))
+ \ge(1+T)(\alpha\phi(T)-\Delta).
+\]
+
+For a fixed $j$, call a label successful if $F_j>0$ with that label in the role of 1. Two successful labels share the first-coordinate witness 2 at level at least $a+7\eta$ and the second-coordinate witness 3 at level at least $b+5\eta$. Unless one of the two inequalities in \eqref{e:um} fails, they have $h=1$ against each other, which contradicts success. The number of successes is at most one plus the number of successful unordered pairs. Consequently
+\[
+ (j+1)\E F_j\le 1+ j(j+1)u.
+\]
+Averaging this estimate gives an upper bound $1+2T(1+T)u$. Combining the displays, using $\sup_{T\ge4}T(L+T+1)e^{-L/(1+T)}<\infty$, proves the claim.
+\end{proof}
+
+\paragraph{Scope for the EA problem.}
+This separates the cost of the one-coordinate ultrametric estimate from the cost of joining the two coordinates. For example, at fixed $\alpha$, if $u+e\le d^{-B}$, taking $T=d^{B/4}$ gives $xy=O_\alpha(d^{-\alpha B/4})$. For equal thresholds under symmetry this controls the mass of a gap above a fixed lower level by using a grid of thresholds at spacing $\eta$. More precisely a gap of at least $18\eta$ contains a grid point at distance at least $8\eta$ from both ends whenever the intervening interval is covered by the grid. This loses $O(1/\eta)$ in probability by the union bound.
+
+The mixed prediction in this note tests an intersection of two threshold events on the fresh pair. A separate prediction for each coordinate does not furnish that test. A fixed degree polynomial estimate with very small error likewise does not automatically give a threshold test at a shrinking width. For the projected and terminal method, the scale of \eqref{e:close} still enters.
+
+\begin{thebibliography}{9}
+\bibitem{anchor} EA project. \texttt{EA\_anchor\_gram.tex}, Section~2.
+\end{thebibliography}
+\end{document}

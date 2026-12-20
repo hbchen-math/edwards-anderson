@@ -1,0 +1,375 @@
+\documentclass[11pt]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,microtype}
+\usepackage[a4paper,margin=1.02in]{geometry}
+\usepackage[colorlinks=true,allcolors=blue]{hyperref}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\numberwithin{equation}{section}
+\newcommand{\E}{\mathbb E}
+\newcommand{\PP}{\mathbb P}
+\newcommand{\R}{\mathbb R}
+\newcommand{\one}{\mathbf 1}
+\newcommand{\dd}{\,\mathrm d}
+\newcommand{\cD}{\mathcal D}
+\newcommand{\sgn}{\operatorname{sgn}}
+\newcommand{\trunc}{\operatorname{clip}}
+\setlength{\emergencystretch}{1.5em}
+\title{A linear noise scale despite cut saturation, optimized star scores\\and forced paths on the Gaussian square}
+\author{EA project research draft}
+\date{17 December 2026}
+\begin{document}
+\maketitle
+
+\begin{abstract}
+Can the local restrictions on a ground state force its squared site overlap to decay at Gaussian correlation deficits smaller than the inverse side length? We give a counterexample for a collection of such restrictions. On a free square of side $r$ a deterministic rule for relative spins obeys vertex gauge covariance, satisfaction and saturation of every edge dominant on any cut, dependence on each optimized four-edge star score array away from the probes, and sign exclusions on every edge bypassed by a path of dominant edges. Moreover the word is optimal against all changes in balls of radius $\lfloor r^{1/4}/(1+\log r)\rfloor$ around a fraction $1-o(1)$ of the sites with high probability. Its mean energy deficit per site is $O(r^{-1/4})$ and its half-overlap deficit is of order $1/r$. To preserve saturation we interpolate among four paths only when the largest two bottlenecks differ by less than the third. A smooth replacement along paths removes forbidden signs. A forest containing all dominant edges has a stretched-exponential component diameter bound, giving uniform control of the Sobolev cost. The construction does not impose global energy maximization.
+\end{abstract}
+
+\section{The restrictions and the example}
+
+Let $V=\{1,\ldots,r\}^2$, let $E$ be its nearest-neighbor edges and let $J_e$ be independent standard normal random variables. A spin rule selects a sign word $\sigma(J)$ up to simultaneous reversal. Write $f_{xy}=\sigma_x\sigma_y$. For an independent copy $Z$ put
+\begin{equation*}
+ K=(1-p)J+\sqrt{2p-p^2}\,Z,\qquad
+ S_r(p)=\frac{1}{r^2(r^2-1)}
+        \sum_{x\ne y}\E[f_{xy}(J)f_{xy}(K)].
+\end{equation*}
+This is the mean squared site overlap after removing the diagonal and normalizing at $p=0$. We write $p_{1/2}$ for the level $S_r(p)=1/2$.
+
+Here are the conditions we consider. Magnitudes are denoted by $a_e=|J_e|$ and edge signs by $\epsilon_e=\sgn J_e$. All identities of functions are up to null sets.
+\begin{enumerate}
+\item[(G)] For vertex signs $g$, put $(gJ)_{uv}=g_u g_v J_{uv}$. Then $f_{xy}(gJ)=g_xg_y f_{xy}(J)$.
+\item[(D)] On every cut $D=\delta S$ and for $e\in D$, all relative spins are invariant under variation of $a_e$ on the ray
+\begin{equation}\label{eq:dom}
+ a_e>\sum_{h\in D\setminus\{e\}}a_h
+\end{equation}
+with the sign and every other input fixed.
+\item[(F)] Call an edge forced if it satisfies \eqref{eq:dom} on at least one cut. Every forced edge is satisfied, meaning $f_{uv}=\epsilon_e$ for $e=uv$.
+\item[(S)] For a vertex $v$ of degree four with incident inputs $X=(J_1,J_2,J_3,J_4)$, every $f_{xy}$ with $x,y\ne v$ is measurable in the other inputs and
+\begin{equation}\label{eq:star}
+ \left(\left|\sum_{j=1}^4 t_j J_j\right|-
+             \left|\sum_{j=1}^4 J_j\right|\right)_{t\in\{-1,1\}^4}.
+\end{equation}
+These are the relative optimized scores with all neighbor signs prescribed.
+\item[(P)] Suppose that the endpoints of an edge $e$ are joined by a path of forced edges avoiding $e$. All relative spins are invariant under reversal of $\epsilon_e$.
+\end{enumerate}
+
+A maximizing sign word for $\sum J_{uv}\sigma_u\sigma_v$ has these properties. Indeed flipping $S$ shows that a dominant edge must be satisfied. The optimized score on a star follows by maximizing over its center. In $\mathrm{(P)}$ the product on $e$ is already determined by the forced path, so its contribution is constant in the comparison of contenders satisfying all forced edges. This proves sign invariance. In particular $\mathrm{(P)}$ contains the familiar weak-edge exclusions on plaquettes. More generally take any simple cycle $C$, and write $I_C$ for the edges off $C$ incident to its vertices. If
+\begin{equation}\label{eq:cycle}
+ \min_{f\in C\setminus\{e\}} a_f > a_e+\sum_{g\in I_C}a_g,
+\end{equation}
+then each $f$ on the complementary arc is forced. Indeed take the cut of one of the two vertex sets obtained by deleting $f,e$ from the cycle. Its cost off $f$ is at most the right hand side of \eqref{eq:cycle}. We impose only the sign invariance in $\mathrm{(P)}$, as used for exclusions of prescribed odd Hermite edges.
+
+\begin{theorem}\label{th:main}
+For every sufficiently large $r$, there is a deterministic rule on the square satisfying $\mathrm{(G)}$, $\mathrm{(D)}$, $\mathrm{(F)}$, $\mathrm{(S)}$ and $\mathrm{(P)}$ with
+\begin{equation}\label{eq:main}
+        c_0/r\le p_{1/2}\le C/r ,
+\end{equation}
+for absolute constants $c_0>0$ and $C<\infty$. It can be chosen to satisfy both of the following additional conclusions.
+
+First, except with probability at most $r^{-12}$, for a fraction at least $1-C/(1+\log r)$ of the vertices $w$, no change of spins supported within maximum-norm distance $\lfloor r^{1/4}/(1+\log r)\rfloor$ of $w$ increases the score $\sum_e J_e \sigma_u\sigma_v$, where $e=uv$ in the sum. Moreover, writing $H_J(\sigma)$ for this score,
+\begin{equation}\label{eq:energy}
+ \frac{1}{r^2}\E\left[\max_{\tau}H_J(\tau)-H_J(\sigma(J))\right]\le C r^{-1/4}.
+\end{equation}
+
+Second, the rule retains positive Hermite mass at linear degrees. Let $\pi_{xy}$ denote the law on product Hermite indices with masses $|\widehat f_{xy}(\alpha)|^2$ and let $D(\alpha)=\sum_e\alpha_e$. There are absolute $c,\eta>0$ and a finite $B_0$ such that
+\begin{equation}\label{eq:spectral}
+ \frac1{r^2(r^2-1)}\sum_{x\ne y}
+ \one_{\{d(x,y)\ge\eta r\}}\,
+ \pi_{xy}\{D\le B_0 d(x,y)\}\ge c ,
+\end{equation}
+where $d$ is graph distance.
+\end{theorem}
+
+The example tests restrictions on the actual square, with a single consistent spin word for all pairs. In particular a proof based only on the stated restrictions, even if it selects paths adaptively after sampling the Hermite parities, cannot prove disappearance of the mass in \eqref{eq:spectral} for every $B_0$. The construction allows simultaneous exclusions on overlapping cycles, without a bound on their length. The conclusion leaves open the effect of imposing exact optimized score dependence across every rectangle simultaneously.
+
+\section{Star scores and capped magnitudes}
+
+We first record a special feature of degree four.
+\begin{lemma}\label{lem:star}
+Conditions $\mathrm{(G)}$ and $\mathrm{(D)}$ on vertex stars imply $\mathrm{(S)}$.
+\end{lemma}
+\begin{proof}
+Suppose two four-tuples $X,Y$ with nonzero entries give the same array \eqref{eq:star}, so $|t\cdot X|=|t\cdot Y|+c$ for all $t$. If $c=0$, squaring and taking the Walsh coefficients of order two gives $X_i X_j=Y_iY_j$ for each $i\ne j$, so $X=\pm Y$. If $c\ne0$, squaring in both directions shows that the fourth Walsh coefficients of both absolute values vanish, since the squares have degree at most two.
+
+For positive ordered magnitudes $A\ge B\ge F\ge H>0$, the fourth coefficient of the absolute value is
+\begin{equation*}
+ \tfrac14\big(\trunc(A-B-F,[-H,H])-H\big)
+\end{equation*}
+where $\trunc$ denotes projection onto the interval. Indeed fix the first sign positive and average over the last sign, obtaining the clipped value of $A\pm B\pm F$. Three of these arguments are at least $H$. Edge sign changes can only multiply the coefficient by a sign. Thus its vanishing means the largest magnitude is at least the sum of the others. Discard equality, a null event. For a dominant coordinate $i$ the three nonconstant Walsh terms are $t_i t_j\sgn(X_i)X_j$, $j\ne i$. They identify $i$ and the three other coordinates up to common sign. The remaining freedom is variation along the dominant ray. These changes preserve the relative spins by hypothesis. Equivalently, condition on the array and the exterior, take two independent conditional samples and use the fiber description. In a dominant fiber the free magnitude has its ordinary conditional truncated Gaussian law. This proves measurability.
+\end{proof}
+
+For every edge define
+\begin{equation}\label{eq:cap}
+ T_e=\min\left(a_e,\ \min_{D\ni e}\sum_{h\in D\setminus\{e\}}a_h\right),
+\end{equation}
+where $D$ runs over cuts. All $T_e$ are positive almost surely. We write $|\nabla F|^2=\sum_h\|\partial_h F\|^2$ and $\cD(F)=\E|\nabla F|^2$ for functions of $J$ with values in a real Euclidean space. We allow the dimension to depend on the box.
+
+\begin{lemma}\label{lem:cap}
+The entire array $T$ is invariant under the changes in $\mathrm{(D)}$. For every fixed $q<\infty$, $q\ge1$,
+\begin{equation}\label{eq:mom}
+ \sup_{r,e}\E |\nabla T_e|^q<\infty.
+\end{equation}
+For an edge with both endpoints at distance at least two from the sides and $0<u\le1$,
+\begin{equation}\label{eq:rare}
+ \PP(T_e\le u<a_e)\le C u^3 .
+\end{equation}
+\end{lemma}
+\begin{proof}
+On the ray \eqref{eq:dom} the cap of $e$ is independent of $a_e$. For $f\in D\setminus\{e\}$ a cut containing $e,f$ cannot lower the cap of $f$ since $a_e>a_f$. For $f\notin D$ a cut containing $e,f$ can be replaced by its symmetric difference with $D$, still a cut containing $f$, with smaller weight by \eqref{eq:dom}. This proves invariance.
+
+A minimizing cut through $e$ is inclusion-minimal among cuts through $e$ since all magnitudes are positive. It is connected for adjacency of edges sharing a plaquette. In fact a cut has even intersection with each plaquette and conversely this implies it is a cut, by integrating edge parities along paths and using that plaquettes generate cycles of the square. Each component inherits the parity condition. Hence there are at most $C_0^k$ possibilities of size $k$ through $e$, by a depth-first traversal of a spanning tree in this bounded-degree adjacency.
+
+For such a cut of size $k$, splitting at $a_e=\delta k$ and using an exponential moment on the other magnitudes gives
+\begin{equation*}
+ \PP\left\{\sum_{h\in D\setminus\{e\}} a_h\le a_e\right\}\le
+ 2e^{-\delta^2k^2/2}+e^{\lambda\delta k}\left(\E e^{-\lambda a_1}\right)^{k-1}.
+\end{equation*}
+Choose $\lambda$ large and then $\delta>0$ small so that this is summably exponential even after the factor $C_0^k$. The cap is a minimum of finitely many piecewise linear functions, and the squared gradient at a differentiability point is one or at most the size of the active cut. This proves \eqref{eq:mom}.
+
+For \eqref{eq:rare} there are four edge-disjoint paths between the endpoints, the edge itself, the two three-edge detours, and a path from the two remaining incident edges around the outside of one of the detours. All have bounded length and lie within distance two of the edge. Any cut contributing to \eqref{eq:rare} meets all three detours at magnitudes at most $u$. Independence gives the bound.
+\end{proof}
+
+\section{A forest containing the forced edges}
+
+For nonnegative weights $z$ put
+\begin{equation*}
+ d_e(z)=\min_{D\ni e}\sum_{h\in D\setminus\{e\}}z_h .
+\end{equation*}
+Write $\mathcal F$ for the graph of forced edges $a_e>d_e(a)$, with isolated vertices included. Write $E^\circ$ for the edges whose endpoints have distance at least four from the physical sides of the square. For each $e\in E^\circ$ use the three edge-disjoint detours of Lemma~\ref{lem:cap}, denoted by $P_{e,1},P_{e,2},P_{e,3}$. Their edges have both endpoints at distance at least two from the sides. Define
+\begin{equation}\label{eq:width}
+ H_e=\min\left(1,\ \operatorname{median}_{1\le j\le3}
+                         \min_{h\in P_{e,j}} T_h\right).
+\end{equation}
+For any cut $D$ containing $e$ and any $f\in D\setminus\{e\}$ we have
+\begin{equation}\label{eq:widthineq}
+ \sum_{h\in D\setminus\{e,f\}}T_h\ge H_e,
+\end{equation}
+since $D$ meets all three detours and $f$ lies on at most one of them.
+
+\begin{lemma}\label{lem:capcomp}
+For each $e\in E^\circ$,
+\begin{equation}\label{eq:gap}
+ \min(d_e(a),a_e+H_e)\le d_e(T)\le d_e(a).
+\end{equation}
+In particular $d_e(T)=T_e$ on forced edges in $E^\circ$. If $d_e(T)-T_e<H_e$, then $d_e(T)=d_e(a)$.
+\end{lemma}
+\begin{proof}
+ For a forced edge $f$, take a cut $D_f$ attaining $d_f(a)$. Every $h\in D_f\setminus\{f\}$ has $a_h<a_f$ and is unforced. Indeed if $h$ were forced then $D_h$ would avoid $f$ since its cost off $h$ is less than $a_h<a_f$. Replacing $D_f$ by its symmetric difference with $D_h$ would strictly decrease the cost off $f$. Hence on $D_f\setminus\{f\}$ the capped and raw weights agree and sum to $T_f$.
+
+ Take a cut attaining $d_e(T)$. If it contains a forced $f\ne e$ with $e\in D_f$, then $T_f\ge a_e$ and \eqref{eq:widthineq} gives the lower bound $a_e+H_e$. Otherwise remove a forced $f\ne e$ in the cut by taking the symmetric difference with $D_f$. The new cut still contains $e$, its cost off $e$ in the capped weights cannot increase, and it has strictly fewer forced edges. Repeating, one either obtains the preceding bound or a cut with raw weights off $e$, of cost at least $d_e(a)$. This gives the first inequality. The second follows from $T_h\le a_h$, and the other assertions follow since $T_e=\min(a_e,d_e(a))$.
+\end{proof}
+
+Define an enlarged graph $\mathcal N$ by including the forced edges outside $E^\circ$ and all edges $e\in E^\circ$ with $d_e(T)-T_e<H_e$. Thus $\mathcal F\subseteq\mathcal N$. The purpose of the enlargement is to permit a smooth transition to a path of forced edges without having to choose between several such paths.
+
+\begin{proposition}\label{prop:cluster}
+The graph $\mathcal N$ is a forest almost surely. There are absolute $c,C>0$ such that for each vertex $v$ and each $s\ge1$,
+\begin{equation}\label{eq:diam}
+ \PP\{\text{the component of }v\text{ in }\mathcal N
+            \text{ has maximum-norm diameter at least }s\}
+       \le C e^{-c s^{1/3}} .
+\end{equation}
+In particular for every $A>0$, except with probability at most $r^{-A}$, every component has diameter at most $C_A(1+\log r)^3$.
+\end{proposition}
+\begin{proof}
+ For each $e\in\mathcal N$ choose a cut attaining $d_e(a)$. Every other edge $f$ of this cut has $a_f<a_e$. For a forced edge this is immediate. For a further edge, Lemma~\ref{lem:capcomp} gives $d_e(a)<a_e+H_e$, whereas a cut also containing an edge $f$ with $a_f\ge a_e$ would have cost off $e$ at least $a_e+H_e$ by \eqref{eq:widthineq}. A cycle in $\mathcal N$ is impossible since such a cut for its smallest edge must meet the cycle again.
+
+Consider a simple path in $\mathcal N$ for which all these minimizing cuts have size at most $M$. Its least edge $f$ in magnitude has a cut meeting the path only at $f$, so the endpoints of the path are in opposite shores. All edges of the cut lie in the square of maximum-norm radius $2M$ about the midpoint of $f$, by the connectivity in Lemma~\ref{lem:cap}. For $r>4M+2$ the vertices of the physical square outside that smaller square form a connected set. Indeed they are the union of whole rows and columns, with both types present. Thus one endpoint of the path lies within $2M$ of the midpoint of $f$.
+
+Delete the portion of the path from this endpoint through $f$, including $f$. This moves the chosen endpoint by at most $2M+1$. Continue until the path is exhausted. The successive deleted minima are strictly increasing in magnitude. Those deleted from the left endpoint alone form a sequence with successive midpoint distances at most $4M+2$, since the left endpoint stays fixed during deletions from the right. The same holds for the other endpoint.
+
+If the event in \eqref{eq:diam} occurs then $r>s$ and there is a simple path starting at $v$, stopped at first reaching distance at least $s/2$, lying inside radius $s/2+1$. Take $M=\lfloor\delta s^{1/3}\rfloor$ with $\delta>0$ small, and $s$ sufficiently large. The probability that any edge there has a minimizing cut of size greater than $M$ is at most $Cs^2 e^{-c M}$. Indeed $d_e(a)$ is bounded above by the sum of the other incident magnitudes at one endpoint, whose upper tail is Gaussian up to constants. The proof of Lemma~\ref{lem:cap} applies with this sum in place of $a_e$ by splitting at a small constant times the cut size.
+
+On the remaining event at least one of the two increasing sequences must have length at least $k=\lfloor s/(4(2M+1))\rfloor$. The probability of even one such sequence in the indicated ball is at most
+\begin{equation*}
+ Cs^2(CM^2)^{k-1}/k! .
+\end{equation*}
+A repeated edge is impossible, and any prescribed sequence of distinct edges is ordered with probability $1/k!$. By taking $\delta$ sufficiently small the ratio $k/M^2$ is large enough that this bound is at most $Cs^2 e^{-k}$. These estimates prove \eqref{eq:diam} after adjusting constants for bounded $s$. The simultaneous bound follows by summing over the vertices.
+\end{proof}
+
+Varying a magnitude on a dominant ray leaves $\mathcal F$ unchanged. Indeed the edge itself stays forced and the proof of Lemma~\ref{lem:cap} shows that, for any other edge, a witness using the varied edge is either impossible or can be replaced by a cheaper cut avoiding it.
+
+\section{Removing all signs bypassed by interior forced edges}
+
+Fix a Lipschitz function $\psi:\R\to[0,1]$ equal to one on $(-\infty,1/4]$, zero on $[1/2,\infty)$ and linear in between. Define for $f\in E^\circ$
+\begin{equation*}
+ \lambda_f=\psi\left((d_f(T)-T_f)/H_f\right).
+\end{equation*}
+Thus all interior forced edges have $\lambda_f=1$ and every positive $\lambda_f$ belongs to the forest $\mathcal N$. These coefficients use only the capped magnitudes.
+
+\begin{lemma}\label{lem:angles}
+For some $q>2$,
+\begin{equation}\label{eq:angle}
+ \sup_{r,f\in E^\circ}\E |\nabla\lambda_f|^q<\infty
+\end{equation}
+where gradients are taken at ordinary differentiability points.
+\end{lemma}
+\begin{proof}
+On the transition $0<d_f(T)-T_f<H_f$, Lemma~\ref{lem:capcomp} gives $T_f=a_f$ and $d_f(T)=d_f(a)$. For $0<u<1$, $H_f\le u$ requires an edge of cap at most $u$ in each of two different detours. Except on a set of probability $O(u^3)$ by \eqref{eq:rare}, both corresponding raw magnitudes are at most $u$. The latter two tests use distinct edges off $f$ and have joint probability $O(u^2)$. Conditional on all other coordinates the probability of $0<d_f(a)-a_f\le u$ is at most $C u$. Summing over the bounded number of choices,
+\begin{equation}\label{eq:three}
+ \PP\{H_f\le u,\ 0<d_f(T)-T_f<H_f\}\le C u^3 .
+\end{equation}
+The gradient of $H_f$ has bounded moments of every fixed order by \eqref{eq:mom}. The same holds for $d_f(a)$ by the cut size estimate in Proposition~\ref{prop:cluster}. Almost everywhere,
+\begin{equation*}
+ |\nabla\lambda_f|
+ \le C\one_{\{0<d_f(T)-T_f<H_f\}} H_f^{-1}
+                 (1+|\nabla d_f(a)|+|\nabla H_f|).
+\end{equation*}
+The indicator times $H_f^{-1}$ has bounded moments of order less than three by \eqref{eq:three}. H\"older's inequality proves \eqref{eq:angle}, for instance with $q=9/4$.
+\end{proof}
+
+For each edge $e=uv$ let $\mathcal P_e$ be the set of simple paths joining $u$ to $v$ using edges of $E^\circ\setminus\{e\}$. Write
+\begin{equation*}
+ \theta_{e,P}=\frac\pi2\prod_{f\in P}\lambda_f,\qquad
+ \theta_e=\sum_{P\in\mathcal P_e}\theta_{e,P},\qquad
+ U_e=\left(\epsilon_e\cos\theta_e,\
+      \sum_{P\in\mathcal P_e}\sin\theta_{e,P}\prod_{f\in P}\epsilon_f\right).
+\end{equation*}
+At most one term has a positive angle since $\mathcal N$ is a forest. In particular $U_e$ has norm one, transforms by $g_u g_v$ and is invariant on the rays \eqref{eq:dom}. If the endpoints of any edge $h$ are joined by an interior forced path avoiding $h$, its angle $\theta_h$ is $\pi/2$. Moreover $h$ is absent from $\mathcal N$, so it cannot occur in any path with a positive angle. Hence \emph{all} vectors $U_e$ are independent of its sign at those magnitudes.
+
+\begin{lemma}\label{lem:recursive}
+At ordinary differentiability points away from zero coordinates the gradients satisfy
+\begin{equation}\label{eq:rec}
+ \sup_{r,e}\E |\nabla U_e|^2<\infty .
+\end{equation}
+\end{lemma}
+\begin{proof}
+At differentiability points any vanishing angle has zero gradient since the angles are nonnegative. Thus
+\begin{equation*}
+ |\nabla U_{uv}|
+ \le \frac\pi2\sum_{f\in E^\circ}
+       \one_{\{f\text{ in the component of }u\text{ in }\mathcal N\}}
+       |\nabla\lambda_f|.
+\end{equation*}
+By H\"older's inequality, the $L^2$ norm of the term for $f$ is at most a constant times the probability of the indicated event raised to the power $1/2-1/q$. This follows from \eqref{eq:angle} without independence of the selected path and the gradients. Summing the norms over $f$ gives an absolute bound by \eqref{eq:diam}.
+\end{proof}
+
+The vectors $U_e$ can jump at $J_e=0$. The next step removes these jumps while retaining cut saturation.
+
+\section{Four competing paths}
+
+For any two adjacent sites $v,w$ of distance at least two from the sides take four edge-disjoint simple paths $P_1,\ldots,P_4$ between them as in Lemma~\ref{lem:cap}. To specify the paths, in local coordinates take $v=(0,0)$ and $w=(1,0)$. Besides the direct edge and the two three-edge detours, travel via $(-1,0),(-1,2),(2,2),(2,0)$ in this order, filling straight segments with unit steps. Define
+\begin{equation*}
+ c_j=\min_{e\in P_j}a_e,\quad c_{(1)}\ge c_{(2)}\ge c_{(3)}\ge c_{(4)},\qquad
+ z_j=(c_j-c_{(1)}+c_{(3)})_+,\qquad
+ d_j=z_j/|z| .
+\end{equation*}
+Here parentheses indicate decreasing order and $|z|$ denotes Euclidean norm. Almost surely $|z|\ge c_{(3)}>0$. Put
+\begin{equation}\label{eq:path}
+ F_{vw}=\bigoplus_{j=1}^4 d_j\bigotimes_{e\in P_j} U_e.
+\end{equation}
+
+\begin{lemma}\label{lem:path}
+The vector $F_{vw}$ has norm one, transforms by $g_vg_w$, is invariant under $\mathrm{(D)}$ and every sign reversal in $\mathrm{(P)}$ for which the bypass uses only $E^\circ$, and belongs to Gaussian $H^1$ with $\cD(F_{vw})\le C$ uniformly in the square.
+\end{lemma}
+\begin{proof}
+The norm, gauge and sign claims follow from the corresponding properties of $U_e$. For saturation only the $d_j$ need attention. Vary a dominant edge $e$ of a cut as in \eqref{eq:dom}. If it is off all four paths there is nothing to prove. If it lies on $P_j$ and the cut does not separate $v,w$, that path uses another cut edge of smaller magnitude. If the cut does separate $v,w$, it contains at least one edge of every other path, and
+\begin{equation}\label{eq:dominpath}
+ a_e>\sum_{i\ne j}c_i.
+\end{equation}
+When $e$ attains the path minimum, \eqref{eq:dominpath} implies $c_{(1)}-c_{(2)}>c_{(3)}$ with $j$ the unique largest. Then $d_j=1$ and all other weights vanish. Where it does not attain the minimum, all bottlenecks are locally fixed. Continuity in $a_e$ gives invariance on the ray.
+
+The only region where the weights have nonzero derivatives, apart from null sets, is $c_{(1)}-c_{(2)}<c_{(3)}$. There $|\nabla d|\le C/c_{(3)}$ by the derivative of normalization and the Lipschitz bounds for the order statistics. The four bottlenecks are independent and have uniformly bounded densities since the paths are disjoint and of bounded length. For $0<u\le1$,
+\begin{equation}\label{eq:third}
+ \PP\{c_{(3)}\le u,\ c_{(1)}-c_{(2)}<c_{(3)}\}\le C u^3 .
+\end{equation}
+Indeed two specified small bottlenecks cost $O(u^2)$, and closeness of the two remaining ones costs $O(u)$ independently. Sum over their possible roles. Thus $\E|\nabla d|^2\le C$. At a differentiability point each derivative of a unit vector is orthogonal to the vector. Thus the squared gradient norm of a tensor product of unit vectors is the sum of the squared gradient norms, even when inputs are shared. This identity, the direct sum in \eqref{eq:path} and \eqref{eq:rec} give the desired bound on the ordinary gradients of \eqref{eq:path}.
+
+We check the weak derivatives as well. Hold all coordinates except $J_e$ fixed at generic values. In the whole finite square the other magnitudes are positive and distinct. Every $H_f$ stays positive even at $J_e=0$. Indeed for any edge $h\ne e$ on a detour used in \eqref{eq:width}, each cut through $h$ uses a further positive edge, by the four-path condition. Thus all caps on the three detours except possibly $T_e$ stay positive, and at most one detour can have a vanishing minimum. The denominator $|z|$ stays positive since at most one initial path minimum can vanish. All formulas are locally Lipschitz on either side of zero and have one-sided limits there. Near zero, if $e\in E^\circ$, then $\lambda_e=0$. Indeed $d_e(a)\ge H_e$ by \eqref{eq:widthineq} and hence $d_e(T)\ge H_e$ by \eqref{eq:gap}, while $T_e\to0$. No active replacement can then use $e$ on its alternate path. If $e$ is on an initial path, that path has zero weight near zero, since the other three minima are positive and distinct. Hence the two limits of \eqref{eq:path} agree. This gives locally absolutely continuous sections after filling in the point at zero. Integration by parts on these sections and the square-integrable gradient bound prove membership in $H^1$.
+\end{proof}
+
+
+\section{Optimizing regions selected by the forced edges}
+
+Take any deterministic set $B$ of sites in the square and let $E_B$ be its internal edges. Suppose that a rule uses the indicators of $\mathcal F$ on $E_B$ alone to select a vertex subset of $B$. On every connected component of the induced graph on this subset, take a free maximizing bond word for the original couplings restricted to that graph. A singleton carries the empty word. The following estimate concerns actual Gaussian optimizers on the selected regions.
+
+\begin{lemma}\label{lem:adaptive}
+The probability that either the subset or any of the chosen bond words differs between $J,K$ is at most
+\begin{equation}\label{eq:adaptive}
+ C |E_B|\sqrt p .
+\end{equation}
+The bound is uniform over deterministic maps from the indicators to the subset.
+\end{lemma}
+\begin{proof}
+Write $a'=|K|$. By the minimizing cut size estimate in Proposition~\ref{prop:cluster}, the squared gradient of $d_e(a)$ has bounded expectation uniformly in $r,e$. Indeed $d_e(a)$ is Lipschitz in a fixed square, with squared gradient at most the size of its minimizing cut almost everywhere. For any function $U$ in Gaussian $H^1$ the Hermite expansion gives
+\begin{equation}\label{eq:noise}
+ \E |U(J)-U(K)|^2\le 2p\,\cD(U),
+\end{equation}
+since $1-(1-p)^j\le pj$ on each degree $j$. Thus $\E |d_e(a)-d_e(a')|\le C\sqrt p$. The thresholds $d_e(a),d_e(a')$ are jointly independent of the pair $J_e,K_e$. Changing the threshold at fixed input costs at most $C\sqrt p$ in probability by the bounded density of $a_e$. At fixed threshold, the probability of a crossing when replacing $J_e$ by $K_e$ is at most $C\sqrt p$, also for tests on absolute values. Indeed for a real threshold use independence of $(J_e+K_e)/2$ and $J_e-K_e$, the bounded density of the first and the first absolute moment of the second. Use both signs for an absolute-value threshold. Summing proves the subset bound.
+
+We still have to compare free words on the subset selected at $J$, even when it depends on the magnitudes being perturbed. Freeze that subset and replace the entries in $E_B$ one by one in fixed order. At the step for $e$, condition on all pairs $(J_f,K_f)$ for $f\ne e$. Vary the original $J_e$ to list all possible subsets selected at $J$. The expected size of this list is bounded by an absolute constant, as we now verify.
+
+As $a_e$ increases, each $f\ne e$ can only lose forced status and $e$ can only gain it. An edge $f$ that can lose it must be forced at $a_e=0$. Every minimizing cut at $f$ in that modified array must use $e$, since otherwise the witness would work for all $a_e$. Take an inclusion-minimal minimizing cut. Its size is at least the maximum-norm distance between the midpoints of $e,f$ by plaquette connectivity. The probability of such a witness is at most $C e^{-c t}$ for midpoint distance $t$. In the counting proof of Lemma~\ref{lem:cap}, one specified magnitude has been set to zero, leaving at least $k-2$ independent magnitudes off $f$ for a cut of size $k$. The same exponential bound follows after adjusting constants. Summing over $f$ shows that the expected number of changing indicators is bounded. Since each changes at most once, the same holds for the expected number of distinct subsets.
+
+For each subset on the list, replacing $J_e$ by $K_e$ can change the free word only if these two values straddle a fixed scalar threshold. Indeed only one component can use $e$, and there the two maxima at its opposite products are affine functions of slopes $+1,-1$ with offsets determined by the other entries in the replacement sequence. For each fixed subset the maximizing word in each sector is unique almost surely. There are finitely many subsets. The straddling probability for each fixed threshold is at most $C\sqrt p$ as before. Take the union over the conditional list, then average and sum over the replacement steps. This proves \eqref{eq:adaptive}.
+\end{proof}
+
+\section{One spin rule for the entire square}
+
+\begin{proof}[Proof of Theorem~\ref{th:main}]
+Put $m=\lceil C_{12}(1+\log r)^3\rceil$ as in Proposition~\ref{prop:cluster}. Partition the core of sites at distance at least $m+8$ from the sides into rectangular blocks of side lengths between $b$ and $2b$ for
+\begin{equation*}
+ b=\lfloor r^{1/4}\rfloor .
+\end{equation*}
+Use sufficiently large $r$. Mark all vertices outside the core and all perimeter vertices in each block. Call a component of $\mathcal F$ a boundary component if it contains a marked vertex. Remove the boundary components temporarily. In each block the remaining set is determined by the indicators of $\mathcal F$ on its internal edges, since a path leaving the block has to meet its perimeter first. Take the free maximizing bond word on each connected component of the remaining induced graph, as in Lemma~\ref{lem:adaptive}. On each removed boundary component prescribe the products $\epsilon_e$ on its forced edges. This is consistent by the forest property. These prescriptions leave one free orientation for each piece, including singletons.
+
+Every forced edge is satisfied by this construction. Indeed any such edge in a remaining piece is still dominant on the cut restricted to that piece. Flipping the restricted shore shows that the free maximizer satisfies it. Moreover every prescribed relative spin within a piece is invariant on the rays in $\mathrm{(D)}$. The graph and decomposition stay fixed, and in a free piece the dominant term adds the same score to all allowed contenders satisfying it. Under $\mathrm{(P)}$, the bypassed edge has both endpoints in the same piece, joined there by forced edges, and its sign does not affect any prescribed relative spin. All the prescriptions are gauge covariant.
+
+We give the orientations using Lemma~\ref{lem:path}. Fix an anchor $o$ in the core and a point $o_B$ in each block $B$. Let $P_B$ be the tensor product of the vectors $F$ along a fixed shortest path from $o$ to $o_B$ in the core. For a site $v$ of that block let $Q_v$ be the corresponding product along a shortest path from $o_B$ to $v$ inside $B$. Take empty products to be $1$ and set $L_v=P_B\otimes Q_v$. Orthogonality of the derivatives of unit factors gives
+\begin{equation}\label{eq:prefix}
+ |L_v|=1,\qquad L_v(gJ)=g_o g_v L_v(J),\qquad
+ \cD(P_B)\le C r,\qquad \cD(Q_v)\le C b .
+\end{equation}
+The product rule holds on almost every coordinate section as before. Each vector preserves $\mathrm{(D)}$ and the interior sign invariance of Lemma~\ref{lem:path}.
+
+For the construction only, draw independent standard Gaussian vectors $G_v$ in the spaces of $L_v$, independently of the disorder. We first describe the provisional signs on the event that all components of $\mathcal F$ have diameter at most $m$. Give each core vertex the provisional sign
+\begin{equation*}
+ s_v(J)=\sgn\langle G_v,L_v(J)\rangle .
+\end{equation*}
+Here the invariance in $\mathrm{(P)}$ holds even for a bypass using the physical boundary. To see this, suppose an edge $h$ is bypassed by a forced path with some vertex outside the distance-four interior. Then $h\notin\mathcal N$ since $\mathcal F\subseteq\mathcal N$ and $\mathcal N$ is a forest. Thus $h$ cannot be used on any path of positive angle. Also $h$ is within distance $m+3$ of the physical boundary by the diameter bound, so it never occurs in the four initial paths used inside our core products. Hence its sign is absent.
+
+For any edge $e$, define $\widetilde\epsilon_e$ to be the product of the signs on the unique $\mathcal F$ path between its endpoints if they are connected in $\mathcal F$, and $\epsilon_e$ otherwise. A bypassed edge sign is absent from all $\widetilde\epsilon_e$. Give a vertex outside the core the provisional sign of its nearest core vertex times the product of these modified signs on a fixed shortest path to it. On the exceptional event of a larger component use a different prescription for the entire square, giving each vertex the product of modified signs on a fixed path to $o$. The event depends only on $\mathcal F$, so is invariant under all required sign and ray changes.
+
+For almost every realization of the vectors $G_v$ all provisional signs are well defined almost surely in $J$. Choose the first site of each piece in a fixed order as its representative, set its spin to the provisional sign there, and determine the other spins by the prescribed relative products. This gives a single spin word. Since all $s_v$ transform by $g_o g_v$ and the pieces are gauge invariant, the relative spins satisfy $\mathrm{(G)}$. All relative spins satisfy $\mathrm{(D)}$, $\mathrm{(P)}$ and hence $\mathrm{(S)}$ by Lemma~\ref{lem:star}.
+
+For local optimality, use the event of Proposition~\ref{prop:cluster} with $A=12$, and put $l=\lfloor r^{1/4}/(1+\log r)\rfloor$. For large $r$ the diameter bound there is less than $l$. A vertex at distance greater than $2l+2$ from every marked site has its entire ball of radius $l+1$ in one remaining piece. Any change supported on the ball of radius $l$ affects only internal edges of that piece. The free optimum there proves local optimality. The exceptional fraction of sites is $O((1+\log r)^{-1})$ by the block geometry, uniformly on the event.
+
+We can also compare to the global optimal score. On edges with both endpoints in the remaining set, our total score is maximal by construction. The gap on the entire square is therefore at most twice the sum of $|J_e|$ over edges incident to a removed vertex. If a site at maximum-norm distance $t$ from the marked set is removed, its forced component has diameter at least $t$. By \eqref{eq:diam} and Cauchy--Schwarz, the expectation of each incident magnitude times the removal indicator is at most $C e^{-c t^{1/3}}$. The number of marked vertices is at most $C(rm+r^2/b)\le C' r^2/b$, and each positive distance layer has at most $C r^2/b$ sites by counting perimeters in the blocks. Summing over $t$ proves \eqref{eq:energy}, uniformly in the choice of orientations.
+
+To estimate noise stability take $p=z/r$ with $0<z\le1$ fixed. Consider one of the sites away from the marked boundary strips just described. Except with probability at most $C\sqrt z+o(1)$ uniformly in this choice, both forests have the prescribed diameter bound and the site has the same remaining piece and prescribed relative products in the two disorders. This follows from Proposition~\ref{prop:cluster} and \eqref{eq:adaptive}, since $b^2\sqrt p\le\sqrt z$. Its representative $v$ is the same in both arrays, though chosen using the disorder. For fixed unit vectors $u,w$, an isotropic Gaussian linear functional gives different signs with probability $\arccos\langle u,w\rangle/\pi\le |u-w|/2$, by rotation in their span. Conditional on the pair of disorders on this event, the probability of a change at the site is bounded by
+\begin{equation*}
+ \tfrac12\left(|P_B(J)-P_B(K)|+
+                    \max_{v\in B}|Q_v(J)-Q_v(K)|\right).
+\end{equation*}
+This use of a common initial path avoids paying for $|B|$ copies of a long route when the representative is selected adaptively. For a vector $U$ in Gaussian $H^1$, the Hermite expansion and $1-(1-p)^k\le pk$ give $\E |U(J)-U(K)|^2\le2p\,\cD(U)$. By \eqref{eq:prefix} and bounding the maximum squared by the sum of squares, the unconditional probability of a change, including the preceding failures, is at most
+\begin{equation*}
+ C\sqrt{rp}+C\sqrt{b^3p}+o(1)\le C^\prime\sqrt z+o(1).
+\end{equation*}
+Include the exceptional sites and use a union bound for each pair to obtain
+\begin{equation*}
+ \E_G S_r(z/r)\ge 1-C\sqrt z-o(1).
+\end{equation*}
+Choose $z=c_0>0$ small and then $r$ sufficiently large that this is greater than $3/4$. There exists a fixed realization of the auxiliary vectors giving $S_r(c_0/r)\ge 3/4$ and satisfying all the almost sure requirements. Use this deterministic rule for the rest of the proof.
+
+For every $x\ne y$, $f_{xy}$ has mean zero by $\mathrm{(G)}$ and squared norm one. Its product Hermite expansion in normalized polynomials defines the probability $\pi_{xy}$ in the statement. The edges of odd multiplicity have odd incidence exactly at $x,y$, by comparing signs under each vertex gauge. Hence $D\ge d(x,y)$ under $\pi_{xy}$. Gaussian orthogonality gives
+\begin{equation*}
+ \E f_{xy}(J) f_{xy}(K)=\E_{\pi_{xy}}(1-p)^D
+ \le (1-p)^{d(x,y)}.
+\end{equation*}
+This shows continuity and strict decrease of $S_r$ from one to zero, proving the lower bound in \eqref{eq:main}. Summing over the at most $4j$ sites at distance $j$ from any site gives $S_r(p)\le4(1-p)/((r^2-1)p^2)$ for $p>0$, proving the upper bound.
+
+Finally fix $\eta>0$ small enough that the fraction of ordered distinct pairs with $d(x,y)<\eta r$ is at most $1/8$ for large $r$. For the remaining pairs, at $p=c_0/r$ the multiplier on $D>B_0 d(x,y)$ is at most $e^{-c_0 B_0\eta}$. Choose $B_0$ to make this at most $1/8$. The lower bound $3/4$ on $S_r$ yields \eqref{eq:spectral} with $c=1/2$.
+\end{proof}
+
+\section{Implication for tests of the ground state}
+
+For clarity, fix the magnitudes and expand $f_{xy}$ in the signs. Its coefficient at an edge set $A$ is
+\begin{equation*}
+ b_A(a)=2^{-|E|}\sum_{\epsilon\in\{-1,1\}^E}
+                  f_{xy}(\epsilon a)\prod_{e\in A}\epsilon_e .
+\end{equation*}
+Under $\mathrm{(P)}$ this coefficient vanishes whenever an edge of $A$ has such a bypass, by pairing signs. Under $\mathrm{(D)}$ it is constant on all the dominant rays. These statements hold simultaneously for all $A$, so using a path or a sequence of neighborhoods chosen from $A$ preserves the restrictions. The example allows these restrictions together with the full optimized one-vertex scores and the exact identities $f_{xy}f_{yz}=f_{xz}$.
+
+A stronger restriction from the optimizer is visible when two facing intervals have their spins fixed up to an orientation on each interval, for every prescription on the exterior. The interactions between them then enter the optimized exterior scores only through a single signed sum. The construction does not impose this dependence on the optimized scores of larger regions. Even though the selected word satisfies every dominant edge and has the asserted local optimality, it may fail optimization across the boundaries of the chosen blocks. Decay at every fixed multiple of the inverse side for the actual ground state remains open.
+\end{document}

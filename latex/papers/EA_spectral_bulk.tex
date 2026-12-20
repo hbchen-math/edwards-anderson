@@ -1,0 +1,148 @@
+\documentclass[11pt]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,microtype}
+\usepackage[margin=1.04in]{geometry}
+\usepackage[colorlinks=true,allcolors=blue]{hyperref}
+\newcommand{\E}{\mathbb E}
+\newcommand{\R}{\mathbb R}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\av}[1]{\langle #1\rangle}
+\newcommand{\dd}{\,\mathrm d}
+\newtheorem{theorem}{Theorem}
+\newtheorem{corollary}[theorem]{Corollary}
+\title{The bulk spectrum and local return sums of the\\Edwards--Anderson susceptibility matrix}
+\author{Research note}
+\date{}
+\begin{document}
+\maketitle
+\begin{abstract}
+For nearest-neighbor Gaussian spin glasses in growing dimension, a polynomial operator bound on the averaged squared-correlation matrix implies accurate asymptotics for every fixed diagonal moment of its centered and rescaled version. On free boxes with all sides tending to infinity its empirical eigenvalue distribution converges to a standard Gaussian, even in regimes where the largest eigenvalue of the original matrix diverges polynomially. We also give the leading corrections to the two-step and three-step return sums.
+\end{abstract}
+
+\section{A local comparison}
+
+Let $G$ be any finite nearest-neighbor lattice subgraph of $\Z^d$, $D=2d$, $n=|G|$. Consider the zero-field Ising law with exponent
+\[
+ \sum_{ij\in E(G)}\sqrt{\lambda/D}\,J_{ij}\sigma_i\sigma_j,
+ \qquad |\lambda-1|\le C_0/D,
+\]
+with independent standard Gaussian $J_{ij}$. Use free boundary conditions and put
+\[
+ X_{xy}=\E\av{\sigma_x\sigma_y}^2,\quad
+ P_{xy}=D^{-1}\mathbf 1_{\{xy\in E(G)\}},\quad
+ A=X-I .
+\]
+Thus $P$ is nearest-neighbor walk killed on missing edges. We use the Euclidean operator norm and its associated vector norm on counting measure.
+
+\begin{theorem}\label{th:comparison}
+Suppose $\|X\|_{2\to2}\le C_1D^B$ for some fixed constants $C_1,B$. For every fixed positive integer $k$ and all vertices $x$,
+\begin{equation}\label{eq:moment}
+ |(A^k)_{xx}-(P^k)_{xx}|
+      \le C_k D^{-\lfloor k/2\rfloor-1}.
+\end{equation}
+Here the constant depends only on $k,C_0,C_1,B$. In particular with $d_x$ the degree of $x$,
+\begin{align}
+ \sum_y X_{xy}^2 &=1+d_x D^{-2}+O(D^{-2}),\label{eq:bubble}\\
+ \sum_{y,z}X_{xy}X_{yz}X_{zx}
+       &=1+3d_xD^{-2}+O(D^{-2}).\label{eq:triangle}
+\end{align}
+\end{theorem}
+
+\begin{proof}
+We first give an entrywise walk inequality. For each $x\ne y$,
+\begin{equation}\label{eq:move}
+ X_{xy}\le\lambda\sum_v P_{xv}X_{vy}.
+\end{equation}
+This is the two-mark case of the incident Gaussian comparison in \cite[Section 11.2]{paths}. To recall the proof, condition off the star of $x$ and write $F$ for the partition function divided by its value at zero incident couplings. The law proportional to $F^{-2}$ times standard Gaussian measure in the star variables satisfies the Poincar\'e inequality with constant one by the Brascamp--Lieb variance bound, since $\log F$ is convex. Under this even law the function $F\av{\sigma_x\sigma_y}$ is odd. Its partial derivative in $J_{xv}$ is $\sqrt{\lambda/D}\,F\av{\sigma_v\sigma_y}$. Poincar\'e cancels $F^2$ on both sides, giving \eqref{eq:move} after averaging. The functions and derivatives have at most exponential growth at each fixed graph.
+
+As $X_{xx}=1$, iteration of $X\le I+\lambda P X$ entrywise gives
+\begin{equation}\label{eq:finite}
+ X\le \sum_{j=0}^{m-1}\lambda^j P^j+\lambda^m P^m X .
+\end{equation}
+For a fixed integer $m$, every row of the last term has second norm at most
+\begin{equation}\label{eq:tail}
+ C_m D^B \big((P^{2m})_{xx}\big)^{1/2}
+      \le C_m' D^{B-m/2}.
+\end{equation}
+Indeed a closed unrestricted walk of length $2m$ can pair its steps into $m$ opposite pairs, so there are at most $(2m)!D^m$ possibilities. For any fixed $j$ and $\ell=\|x-y\|_1\le j$, the same count after choosing $\ell$ net steps gives $(P^j)_{xy}\le C_j D^{-(j+\ell)/2}$, and the probability vanishes when parity is wrong.
+
+Fix an integer $R>2(B+1)(k+1)+2k+4$, increasing $B$ to be nonnegative if necessary. By taking $m$ sufficiently large in \eqref{eq:finite}, entries of $A$ at $1\le\ell<R$ are bounded by $C_R D^{-\ell}$. For nearest neighbors we have the sharper uniform estimate
+\begin{equation}\label{eq:neighbor}
+ A_{xy}=P_{xy}+O(D^{-2}),\qquad \|x-y\|_1=1.
+\end{equation}
+The upper bound follows from the first step and the parity count. If the edge is present, Gaussian integration by parts gives
+\[
+ \E J_{xy}\av{\sigma_x\sigma_y}=
+     \sqrt{\lambda/D}\,(1-X_{xy}),
+\]
+so $X_{xy}\ge(\lambda/D)(1-X_{xy})^2$ by Cauchy--Schwarz. This proves the lower bound using $X_{xy}=O(D^{-1})$.
+
+Let $A_0$ be $A$ restricted to entries of lattice distance strictly less than $R$, zero elsewhere. The row sums of $A_0$ are bounded by a constant depending on $R$, since the number of displacements of length $\ell$ is at most $D^\ell$. Apply \eqref{eq:finite} with $m=R$ to the remaining entries. All terms before the last vanish there. By nonnegativity and \eqref{eq:tail}, every row of $A-A_0$ has second norm at most $C_R D^{B-R/2}$. Consequently
+\[
+ |(A^k-A_0^k)_{xx}|
+ \le\sum_{j=0}^{k-1}\|A_0^j(x,\cdot)\|_1\,
+    \max_z\|(A-A_0)(z,\cdot)\|_2\,
+    \|A^{k-1-j}\|_{2\to2}
+ \le C_{R,k}D^{Bk-R/2}.
+\]
+Our choice of $R$ makes this negligible for \eqref{eq:moment}.
+
+Expand $(A_0^k)_{xx}$ in sequences of $k$ displacements returning to the starting point. Each step has positive lattice length since the diagonal vanishes. Their combined length $p$ is even and at least $k$. Fixing the individual lengths, there are at most $C_{R,k}D^{p/2}$ such sequences: replace each displacement by a canonical shortest unrestricted walk and apply the closed-walk count to the concatenation. Each product is at most $C_{R,k} D^{-p}$. Thus all terms with $p>k$ together contribute at most $C_{R,k}D^{-\lfloor k/2\rfloor-1}$. At $p=k$ every displacement has length one, and replacing each factor by the corresponding $P$ entry changes a product by at most $C_k D^{-k-1}$ by \eqref{eq:neighbor}. There are at most $C_k D^{k/2}$ such terms when $k$ is even, and none otherwise. The resulting sum equals $(P^k)_{xx}$, proving \eqref{eq:moment}. The last two assertions follow by expanding $X=I+A$, using $(P^2)_{xx}=d_x/D^2$ and $(P^3)_{xx}=0$.
+\end{proof}
+
+\section{Gaussian spectral limit}
+
+\begin{corollary}\label{cor:bulk}
+Assume the hypotheses of Theorem~\ref{th:comparison}. Suppose $G$ is a rectangular free box with sides $L_1,\ldots,L_d$ and $d^{-1}\sum_j L_j^{-1}\to0$. If $\lambda_i(X)$ denote the eigenvalues of $X$ with multiplicity, then
+\[
+ \frac1n\sum_{i=1}^n\delta_{\sqrt D(\lambda_i(X)-1)}
+   \ \longrightarrow\ \frac{1}{\sqrt{2\pi}}e^{-u^2/2}\dd u
+\]
+weakly and in all fixed moments. At any sequence of sites $x$ for which $d_x/D\to v\in[0,1]$, the spectral measures at the coordinate unit vectors converge weakly and in moments to the centered Gaussian of variance $v$, with a point mass at zero when $v=0$. In particular the local limit at a corner has variance $1/2$ when every side has length at least two.
+\end{corollary}
+
+\begin{proof}
+By \eqref{eq:moment} the normalized $k$-th trace moments of $\sqrt D A$ and $\sqrt D P$ differ by $O_k(D^{-1/2})$. The empirical distribution for $\sqrt D P$ is that of
+\[
+ \frac{2}{\sqrt D}\sum_{j=1}^d
+       \cos\frac{\pi K_j}{L_j+1},
+\]
+where the $K_j$ are independent and uniform on $\{1,\ldots,L_j\}$. This follows from the one-dimensional sine diagonalization. Each summand is centered and the variance of the sum is $1-d^{-1}\sum_j L_j^{-1}$ by summing the cosine squares. Since the summands are bounded by $2/\sqrt D$, the central limit theorem and the uniform bounds on fixed moments give convergence to a standard Gaussian in every moment. Equivalently, in any even moment only index strings in distinct pairs contribute to the limit, giving the Gaussian pairing count. All odd moments vanish. Moment determinacy of the Gaussian proves the first assertion.
+
+For the spectral measure of $\sqrt D P$ at a coordinate vector indexed by a site $x$, the same sum of cosines applies. Now the independent indices have probabilities
+\[
+ \mathbb P(K_j=k)=\frac{2}{L_j+1}
+       \sin^2\frac{\pi k x_j}{L_j+1},\qquad 1\le k\le L_j ,
+\]
+the squared entries of the normalized sine eigenvectors. Each term is still centered by reflection of the index and the variance of the sum is $D(P^2)_{xx}=d_x/D$. The same pairing argument gives convergence in all moments to the claimed Gaussian. Apply \eqref{eq:moment} again.
+\end{proof}
+
+\begin{corollary}
+On any graph satisfying Theorem~\ref{th:comparison}, the empirical spectral measures of $\sqrt D A$ and $\sqrt D P$ admit a coupling $(Y,Z)$ with
+\[
+ \E|Y-Z|^2\le C/D .
+\]
+\end{corollary}
+\begin{proof}
+The proof of \eqref{eq:moment} at $k=2$ gives $\sum_{y:\|x-y\|_1>1} A_{xy}^2=O(D^{-2})$, uniformly in $x$. By \eqref{eq:neighbor} the same upper bound holds for the squared second norm of the entire $x$ row of $A-P$. Let $v_i,w_j$ be orthonormal eigenbases of $\sqrt D A,\sqrt D P$, respectively. Give the pair of their corresponding eigenvalues mass $|\av{v_i,w_j}|^2/n$ for each $i,j$. Both marginals are the desired empirical measures. Expanding the squared difference under this coupling yields $(D/n)\operatorname{tr}((A-P)^2)\le C/D$.
+\end{proof}
+
+\paragraph{Applications and limitation.}
+For $\lambda=1+3/D+t/D^2$ with bounded $t$, the polynomial operator hypothesis holds uniformly on arbitrary finite lattice subgraphs for $43/3-t\ge K D^{-1/4}$ by \cite[Theorem 1.1]{border}. It also holds with a fixed positive gap from confinement by \cite[Theorem 11.1]{paths}, including the rectangular boxes satisfying \eqref{eq:boxcondition} below:
+\begin{equation}\label{eq:boxcondition}
+ t-43/3\le \pi^2 D\sum_{j=1}^d (L_j+1)^{-2}-\delta,
+ \qquad \delta>0\ \text{fixed}.
+\end{equation}
+For the latter condition with $t-43/3$ in a compact positive interval, see \cite[Corollary 1.2]{obstacle}. For other bounded $t$ the same construction applies when $t-43/3>-\delta/4$, taking an enlarged box with nominal shift $t-43/3+\delta/2$. At still smaller $t$ take the unrestricted estimate. The exact-shift slabs in \cite{border} and the exact-shift cubes $D\ll L\ll D^{9/8}$ of \cite{shrink} also satisfy the operator bound. These examples allow the largest eigenvalue of $X$ to grow polynomially despite the Gaussian law in Corollary~\ref{cor:bulk}. In regimes with superpolynomial susceptibility, the operator hypothesis fails since $\chi=n^{-1}\mathbf1^\top X\mathbf1$.
+
+\begin{thebibliography}{9}
+\bibitem{paths}
+\emph{Pinned spins and the susceptibility matrix through second order in the Edwards--Anderson model}. Companion note, \texttt{EA\_pinned\_paths.tex}.
+\bibitem{border}
+\emph{A quantitative approach to the second susceptibility shift in the Edwards--Anderson model}. Companion note, \texttt{EA\_borderline.tex}.
+\bibitem{obstacle}
+\emph{A variational test for susceptibility on anisotropic Edwards--Anderson boxes}. Companion note, \texttt{EA\_obstacle.tex}.
+\bibitem{shrink}
+\emph{The critical side length as the second-order excess tends to zero in the Edwards--Anderson model}. Companion note, \texttt{EA\_shrinking\_box.tex}.
+\end{thebibliography}
+\end{document}

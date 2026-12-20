@@ -1,0 +1,293 @@
+\documentclass[11pt]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,booktabs,microtype}
+\usepackage[a4paper,margin=1.08in]{geometry}
+\usepackage[colorlinks=true,allcolors=blue]{hyperref}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{proposition}[theorem]{Proposition}
+\newcommand{\E}{\mathbb E}
+\newcommand{\PP}{\mathbb P}
+\newcommand{\R}{\mathbb R}
+\newcommand{\Var}{\operatorname{Var}}
+\newcommand{\tr}{\operatorname{tr}}
+\newcommand{\op}{\mathrm{op}}
+\newcommand{\HS}{\mathrm{HS}}
+\newcommand{\one}{\mathbf 1}
+\newcommand{\av}[1]{\langle #1\rangle}
+\newcommand{\dd}{\,\mathrm d}
+\numberwithin{equation}{section}
+\setlength{\emergencystretch}{1em}
+\newcommand{\Cov}{\operatorname{Cov}}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\pn}[1]{\|#1\|_{2,n}}
+\newcommand{\GG}{\mathsf{GG}}
+\newcommand{\Lip}{\operatorname{Lip}}
+\title{Global overlap arrays on tori of polynomial side length\\
+\large A two-replica reduction with a multiplicative deletion estimate}
+\author{EA project research draft}
+\date{December 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+We give the polynomial-scale version of the two-sample synchronization argument. Both the short and long steps use only two replicas in comparing rare events before and after deletion. The Ghirlanda--Guerra tests for many labels are made on a single deterministic deleted graph. We first treat every subpolynomial side length given only the local spatial defect estimate. A positive atom at the bottom of the limiting one-pair law then gives a fixed power of the dimension. We verify this atom directly for the SK Parisi measure in a nondegenerate Gaussian field. We include the extension to Gaussian fields with squared mean at most the variance.
+\end{abstract}
+
+\section{Setting and conclusion}
+Consider the nearest-neighbor torus $V=(\mathbb Z/L\mathbb Z)^d$, $L\ge3$, $n=L^d$, with Ising exponent
+\[
+ \sum_{ij} w_{ij}\sigma_i\sigma_j+\sum_i H_i\sigma_i,
+ \qquad w_{ij}\sim N(0,\beta^2/(2d)),\quad H_i\sim N(0,v).
+\]
+All inputs are independent, edges are counted once, and $\beta,v>0$ are fixed. Let $S$ be the simple walk matrix, $T=(I+S)/2$, $P=\one_{[3/4,1]}(T)$ the spectral projector. Write $\E_B$ for annealed expectation over independent thermal samples sharing the disorder on the induced graph after deleting $B$, with spins extended by plus there. The original expectation is $\E_0$. Put
+\[
+ X_i^{ab}=\sigma_i^a\sigma_i^b,\quad R^{ab}=SX^{ab},\quad
+ Q_{ab}=\tfrac1n\sum_i X_i^{ab},
+\]
+\[
+ A_x^{ab}=(T^jX^{ab})_x,\quad
+ Y_x^{ab}=[(PT^jX^{ab})_x]_{[-1,1]} .
+\]
+The depth $j$ will vary. Use $(x,y)_n=n^{-1}\sum_i x_i y_i$ and $\pn x^2=(x,x)_n$. Recall the rank and truncation estimates of \cite[Section~5]{sync},
+\begin{equation}\label{e:basic}
+ \operatorname{rank}P\le n e^{-c d},\qquad
+ \E_0|A_x^{12}-Y_x^{12}|^2\le (3/4)^{2j}.
+\end{equation}
+The first follows by Hoeffding's inequality for independent Fourier coordinates. For the second use translation invariance and the norm of $(I-P)T^j$.
+
+\begin{theorem}\label{t:main}
+Use the three deletion estimates specified below. Suppose the local defect vanishes,
+\begin{equation}\label{e:def}
+ \E_0(R^{12},(I-S)R^{12})_n\longrightarrow0.
+\end{equation}
+Then for $L=d^{o(1)}$,
+\begin{equation}\label{e:global}
+ \E_0\pn{R^{12}-Q_{12}\one}^2\longrightarrow0 .
+\end{equation}
+Suppose also that $R_0^{12}$ converges in distribution to a law with mass $b>0$ at its least support point. Then \eqref{e:global} holds for $3\le L\le d^\kappa$ whenever $0<\kappa<\theta b$, with $\theta>0$ specified in \eqref{e:param}. In both cases every limiting local array law is the global array law.
+\end{theorem}
+
+By \cite[Theorem~1.1]{local} the torus has \eqref{e:def} and the local Ruelle probability cascade law with the SK Parisi marginal. Indeed $S\one=\one$ and $n^{-1}\tr S^2=1/(2d)$. The atom hypothesis holds by Lemma~\ref{l:atom}. Thus the project inputs together give the full global cascade law for some fixed positive power of $d$ at each fixed pair $\beta,v>0$. No convergence rate for the local law is used.
+
+\paragraph{Deletion estimates used.}
+We specify them to separate the requirements on the number of labels.
+\begin{enumerate}
+\item Theorem~1.1 of \cite{bridge} gives both the projected-mark comparison and the raw product identities at a connected deletion. For a deletion of size $p$ with $m$ exterior boundary factors, $l$ old labels and old projected Lipschitz constant $M\ge1$, we require
+\[
+ p\log^2(dl)+m\log d=o(d/\log d),\qquad \log M=o(d).
+\]
+The error is $e^{-c d/\log d}$. We use only $Y_0,Y_z$ at the same depth per pair.
+\item The two-sample upper bound of \cite[Theorem~1.1]{rare} is used for short extensions. A list of preliminary paths has total cost $p$ equal to the sum of one plus their lengths. They start at a common origin, or each starts on a fixed deleted core $B$ of size at most $d/4$. Their terminals avoid $B$. For $p\le d^\delta$, one has a random extension $U$ disjoint from $B$ and all terminals, with $B\cup U$ connected, every terminal on its exterior boundary, and $|U|=O(p)$. With no core take $B=\varnothing$. The union $\mathcal U$ of possible extension vertices has size at most $d^4$. For any test $0\le G\le1$ of two samples ignoring all vertices of $\mathcal U$,
+\begin{equation}\label{e:rare}
+ \E_U\E_{B\cup U}G\le (1+O(d^{-c_0}))\E_B G+e^{-d^\rho}
+\end{equation}
+for fixed $\delta,c_0,\rho>0$. A fixed constant multiplying the last term can be absorbed by reducing $\rho$.
+\item Let $k=\lfloor d/\log^4 d\rfloor$. Theorem~1.1 of \cite{long} gives a random connected core $B$ of size $O(k)$ meeting the distance-one neighborhoods of two poles at any distance between a fixed constant and $k$. For every fixed two-sample test $|G|\le1$ independent of this core,
+\begin{equation}\label{e:long}
+ \left|\E_{\rm core}\E_B G-\E_0G\right|\le d^{-\lambda}
+\end{equation}
+for some $\lambda>0$. We use it only for the squared truncation error in \eqref{e:basic} divided by four.
+\end{enumerate}
+
+Throughout fix
+\begin{equation}\label{e:param}
+ 0<\theta<10^{-5}\min(1,\delta,\rho,\lambda),\qquad
+ K=\lceil d^\theta\rceil,\qquad K^{4000}\le J<2K^{4000},\quad J\text{ dyadic}.
+\end{equation}
+One useful convention for \eqref{e:rare} is to replace every spin in $\mathcal U$ by plus in the test. Write $Y^\circ$ for the resulting projected variable. Since projection commutes with translations and $T^j$ has operator norm at most one,
+\begin{equation}\label{e:ignore}
+ |Y_x^{ab}-(Y^\circ)_x^{ab}|\le 2\sqrt{|\mathcal U|\operatorname{rank}P/n}
+ \le 2d^2 e^{-cd/2}.
+\end{equation}
+This deterministic estimate holds even for configurations extended on $B$ or on $B\cup U$. All terminal products are unchanged. The convention is used only in the two-sample comparison. After that comparison the projected marks always use the ordinary plus extension on the actual deletion.
+
+\section{Short scales}
+
+\begin{lemma}\label{l:short}
+Uniformly for sufficiently large integers $j\le J$ and $\operatorname{dist}(0,z)\le j$ one has
+\begin{equation}\label{e:short}
+ \E_0|A_0^{12}-A_z^{12}|^2\le Cj^{-1/300}.
+\end{equation}
+For each of $A_0,A_z,(A_0+A_z)/2$ the failure probability of any specified ultrametric inequality at margin $s=j^{-1/100}$ is at most $s$.
+\end{lemma}
+
+\begin{proof}
+From each distinct pole take $m=\lceil s^{-260}\rceil$ independent $j$-step walk endpoints. Write $W_x^{ab}$ for the average of $X^{ab}$ on the list for $x$. Join all distinct terminals to the origin by preliminary paths of length at most $2j$ and take $B=\varnothing$. Their total cost is $O(J^{3.6})=O(K^{14400})\le d^\delta$. For fixed lists the test in \eqref{e:rare} is the indicator of
+\[
+ \max_{x=0,z}|W_x^{12}-(Y^\circ)_x^{12}|>s^{100}/2 .
+\]
+The replacement error in \eqref{e:ignore} is less than $s^{100}/8$ uniformly. Averaging the original event probability over the lists costs at most
+\[
+ C e^{-c m s^{200}}+C s^{-200}(3/4)^{2j}
+\]
+by conditional Hoeffding and \eqref{e:basic}. In the deleted law, $\max_x|W_x^{12}-Y_x^{12}|>s^{100}$ implies the tested event. Since $m s^{200}\ge s^{-60}$, $j=s^{-100}$ and $s^{-40}\le J^{0.4}=O(K^{1600})=o(d^\rho)$, \eqref{e:rare} gives a deterministic choice of lists and deletion $U$ such that
+\[
+ \PP_U\big(\max_x|W_x^{12}-Y_x^{12}|>s^{100}\big)\le e^{-s^{-40}}.
+\]
+
+We check the remaining quantitative requirements of \cite[Section~3]{two}. With $2\le l\le 2e^{s^{-27}}$ old labels and projected Lipschitz constant at most $e^{s^{-30}}$, the bridge budget for at most $2m$ raw factors holds since
+\[
+ |U|\log^2(dl)+2m\log d
+ \le C J^{3.6}(\log^2 d+J^{0.54})=o(d/\log d),
+ \qquad s^{-30}\le J^{0.30}=o(d).
+\]
+The largest power of $K$ on the right of the first bound is $16560$. Walsh expansion of a bounded function of the terminal products costs at most $2^{2m}$ at this one deletion. This factor is absorbed by the bridge error. For a logistic probe $h$ of any one of the three pair values with slope at most $s^{-57}$, the good pair event allows replacing $h(W)$ by $h(Y)$ in either direction with a factor $e^{s^{43}}$ since $|(\log h)'|\le s^{-57}$. Here for the third array take the corresponding averages of the two terminal and projected values. For nonnegative old marks bounded by one, this gives the upper prediction in \cite[Lemma~3.1]{two} with multiplicative factor $1+s^{41}$ and additive error $e^{-2s^{-28}}$. Indeed $e^{2s^{43}}\le 1+s^{41}$ and
+\[
+ O(l e^{-s^{-40}}+ l e^{-c d/\log d}
+       +l^3(e^{s^{-30}}+s^{-57})(3/4)^j)=o(e^{-2s^{-28}}).
+\]
+Here the little-oh is as $j\to\infty$ uniformly for $j\le J$. At each sufficiently large fixed $j$ we use the displayed tolerance as an inequality. The last term is the cost of restoring the true Gram arrays after the bridge comparison of projected tests. At $l=2$ a bounded bivariate probe of Lipschitz constant $s^{-2}$ instead incurs additive error $O(s^{98})$ on good pairs.
+
+These are exactly the two estimates used in \cite[Section~3]{two}. In the duplication recurrence the old weight is at most $e^{-u}$ for $u$ the sum of extra old logistic hits. On $u\le s^{-29}$ the multiplicative error costs at most $2s^{12}$, absorbed by the slack $\alpha/2\ge s^8/2$. On $u>s^{-29}$ the old weight absorbs the error into $e^{-s^{-28}}$. The three rounds in \cite[Sections~2--3]{sync} therefore give the stated triple bound, and the bivariate crossing argument there with $t=(10^4s)^{1/3}$ gives \eqref{e:short}.
+\end{proof}
+
+\section{A single deletion for the long step}
+
+Here $j=J$ and $J<\operatorname{dist}(0,z)\le k$. First select a deterministic core $B$ such that
+\begin{equation}\label{e:core}
+ \sum_{x=0,z}\E_B |A_x^{12}-Y_x^{12}|^2
+ \le 8d^{-\lambda}+2(3/4)^{2J}.
+\end{equation}
+This follows by averaging the sum with \eqref{e:long} and \eqref{e:basic}. Take $m'=\lceil K^{140}\rceil$ independent $J$-step endpoints per pole and form $W$ as before. The probability any endpoint hits $B$ is at most
+\[
+ 2m'|B|\tr(T^J)/n\le 2m'|B|\big(e^{-cd}+(3/4)^J\big)=o(1).
+\]
+Indeed $T^J$ is positive semidefinite with constant diagonal. Without excluding hits, the expected squared error from each empirical average to $A_x^{12}$ at any fixed extended spins is at most $1/m'$. By \eqref{e:core}, there are deterministic lists avoiding $B$ for which
+\[
+ \E_B\sum_{x=0,z}|W_x^{12}-Y_x^{12}|^2\le C K^{-140}.
+\]
+This uses $d^{-\lambda}=o(K^{-140})$. Join these terminals by preliminary paths to $B$ of length at most $J+1$ each. Their total cost is $O(K^{4140})\le d^\delta$ and $|B|\le d/4$ eventually. Apply \eqref{e:rare} to $\frac18\sum_x |W_x^{12}-(Y^\circ)_x^{12}|^2$ and then use \eqref{e:ignore}. We obtain a single deterministic connected deletion $D=B\cup U$, $|D|=O(k)$, with
+\begin{equation}\label{e:fixed}
+ \E_D\sum_{x=0,z}|W_x^{12}-Y_x^{12}|^2\le C K^{-140}.
+\end{equation}
+The lists and deletion are now fixed independently of the tests and the number of old labels.
+
+Let $2\le l\le K$, let $F$ be a function of the two old arrays bounded by one with maximum-norm Lipschitz constant at most $K^{45}$, and let $\psi$ be a bivariate test bounded by one with Lipschitz constant at most $K^{42}$. Write $\psi_{ab}(A)=\psi(A_0^{ab},A_z^{ab})$, and similarly for $Y,W$. We claim
+\begin{equation}\label{e:gg}
+ \left|\E_0 F(A)\left(\psi_{1,l+1}(A)-\frac1l\sum_{i=2}^l\psi_{1i}(A)
+                  -\frac1l\E_0\psi_{12}(A)\right)\right|\le K^{-21}.
+\end{equation}
+At $D$, first use $F(Y)$ and $\psi_{ab}(W)$, including the center $\E_D\psi_{12}(W)$. Walsh expansion and the bridge give the prediction with error at most $2^{2m'}e^{-cd/\log d}$. Here
+\[
+ |D|\log^2(d(l+1))+2m'\log d=O(d/\log^2 d)=o(d/\log d).
+\]
+Now replace every $\psi_{ab}(W)$ by $\psi_{ab}(Y)$ using \eqref{e:fixed}, exchangeability and Cauchy--Schwarz. The total cost in the normalized prediction is $O(K^{42}K^{-70})=O(K^{-28})$. Every factor, including each marginal expectation, is now a projected test with Lipschitz constant at most $2K^{45}$ involving at most $K+1$ labels. The projected-mark part of the bridge restores $\E_0$ with error $O(e^{-c d/\log d})$. Replacing $Y$ by $A$ via \eqref{e:basic} costs $O(K^{47}(3/4)^J)$ by summing over old entries. This proves \eqref{e:gg}.
+
+For $0<\eta<1$ let $q_\eta$ be the lower $\eta$ quantile of $A_0^{12}$ at depth $J$ and put $Z_x=(A_x^{12}-q_\eta)_+$. We get
+\begin{equation}\label{e:Z}
+ \E_0|Z_0-Z_z|\le C K^{-\eta},\qquad \operatorname{dist}(0,z)\le k .
+\end{equation}
+Indeed, outside thresholds of total length $4K^{-20}$ the marginal probability of a band of radius $2K^{-40}$ is at most $K^{-20}$. The triple bound of Lemma~\ref{l:short} applied at each pole has failure probability at most $K^{-40}$ at margin $K^{-40}$. Hence both threshold graphs on $K+1$ labels are partitions except with probability $O(K^{-18})$. As in \cite[Section~4]{sync}, interpolate any bounded old graph test on the indicator cube and replace indicators by ramps of width $K^{-40}$. The resulting Lipschitz constants are $O(K^{42})$ on old entries and $O(K^{40})$ on new entries or their product. Thus \eqref{e:gg} supplies all three tested predictions with error $O(K^{-18})$ upon undoing the ramps. We give a sharpening of the class count there by requiring a split on the first two labels.
+
+At a retained threshold $u$ let $I,H$ be the two graphs of strict exceedances in the first and second array, respectively. Put $a=\E I_{12}=\E H_{12}$, $c=\E I_{12}H_{12}$ and $b'=a-c$. For $2\le l\le K+1$ let $E_l$ be the event that all $I$ edges among the first $l$ labels are present \emph{and} $H_{12}=0$. Write $N_l$ for the number of $H$ classes there, given the value one on partition failure. Define
+\[
+ P_l=\PP(E_l),\qquad M_l=\E\one_{E_l}N_l,\qquad V_l=M_l-P_l .
+\]
+In particular $P_2=V_2=b'$. Conditional predictions below are only used after multiplication by bounded old tests and integration. On $E_l$ the next label joins the $I$ class with predicted probability $(a+l-1)/l$. For each $H$ class of size $m$, test on the event that its least label represents it. The predicted probability of joining this class is $(a+m-1)/l$ and that of joining it together with the $I$ class is $(c+m-1)/l$. The events of joining a specified $H$ class and leaving the $I$ class are disjoint as the class varies. Also $N_l$ increases by one on joining $I$ without joining any $H$ class. Consequently
+\begin{align*}
+ b'M_l&\le (1-a)P_l+O(K^{-15}),\\
+ P_{l+1}&=(1-(1-a)/l)P_l+O(K^{-15}),\\
+ M_{l+1}&=(1-(1-a)/l)M_l+((a-1)P_l+(1-c)M_l)/l+O(K^{-15}),\\
+ V_{l+1}&=(1+b'/l)V_l+(b'/l)P_l+O(K^{-15}).
+\end{align*}
+The bounds allow a factor $K$ each for summing possible representatives, weighting by the count, and clearing a denominator. Partition failures have the same error allowance. Hence $V_K\ge b'-O(K^{-14})$ by nonnegativity, and $P_K\le C b'K^{a-1}+O(K^{-14})$ by the product bound. Since $M_K\ge V_K$,
+\[
+ (b')^2\le C b' K^{a-1}+O(K^{-14}).
+\]
+For $u\ge q_\eta$, $a\le1-\eta$, so $b'\le C' K^{-\eta}$. Integrating $2b'$ from $q_\eta$ to one, including the excluded thresholds at bounded cost per unit length, proves \eqref{e:Z} at distances above $J$. At shorter distances use Lemma~\ref{l:short} and $J^{-1/600}\le K^{-4000/600}$.
+
+\section{From the displacement bound to a global array}
+
+\begin{proof}[Proof of Theorem~\ref{t:main}]
+For $X=X^{12}$ average \eqref{e:short} over a displacement with law $T^j(0,\cdot)$. By translation invariance,
+\[
+ \E_0(X,T^{2j}(I-T^j)X)_n\le Cj^{-1/300}.
+\]
+The multiplier $r^{2j}(1-r^j)$ for a $T$-eigenvalue $r$ is bounded below by a positive constant on $1/(2j)\le1-r\le1/j$ for $j\ge2$. Summing along dyadic $j$ from a large fixed dyadic $j_0$ to $J$ bounds the expected normalized spectral mass there by $Cj_0^{-1/300}$. On $1-r<1/(2J)$ we have $|(2r-1)-r^J|^2\le C r^{2J}(1-r^J)$. On $1-r>1/j_0$ the integrated square of $2r-1$ tends to zero by \eqref{e:def}, and $r^J$ vanishes uniformly. Sending $d\to\infty$ and then $j_0\to\infty$ gives
+\begin{equation}\label{e:app}
+ \E_0\pn{R^{12}-T^JX}^2\to0 .
+\end{equation}
+
+Use a walk $C$ which chooses one of the $d$ axes uniformly and replaces that coordinate by a uniform element of $\mathbb Z/L\mathbb Z$. For $r=\lfloor k/L\rfloor$ its $r$-step displacements have graph distance at most $k$. Here $L=o(k)$ in both ranges in the theorem. A Fourier character with $m$ nonzero frequencies has $C$-eigenvalue $1-m/d$. Thus $I-C^r$ has gap at least $r/(2d)$. Averaging \eqref{e:Z} over this walk and using $|Z_i-Z_j|\le2$ yields
+\[
+ \E_0\pn{Z-\overline Z\one}^2
+ \le (2d/r)\E_0(Z,(I-C^r)Z)_n
+ \le C' L(\log d)^4 K^{-\eta},
+ \qquad \overline Z=n^{-1}\sum_i Z_i .
+\]
+For $L=d^{o(1)}$ this tends to zero for each fixed $\eta>0$. The expected normalized squared error from replacing $T^J X$ by $Z+q_\eta\one$ is at most $4\eta$ by the strict lower tail at the quantile. Project away constants, use \eqref{e:app} and let $\eta\downarrow0$ to prove \eqref{e:global}.
+
+In the second case choose $\kappa/\theta<\eta<b$. The same gap bound tends to zero. By \eqref{e:app} and translation invariance the law of $A_0^{12}$ converges to the limiting local law. Its lower $\eta$ quantile therefore tends to the bottom $a$ of that law, by testing the closed half-line ending at $a-\epsilon$ and the open half-line ending at $a+\epsilon$. Thus
+\[
+ \E_0\pn{T^JX-Z-q_\eta\one}^2=\E_0(q_\eta-A_0^{12})_+^2\to0
+\]
+by boundedness and weak convergence. This proves the same conclusion at fixed $\eta$. The spatial mean of $R^{12}$ is $Q_{12}$. Translation invariance and replica exchangeability imply convergence of the discrepancy simultaneously for any finite number of pairs.
+\end{proof}
+
+\section{A positive lower atom in the Gaussian field}
+
+\begin{lemma}\label{l:atom}
+For the SK Parisi minimizer $\mu$ with covariance function $Bq^2/2$, $B=\beta^2>0$ and Gaussian initial field of variance $v>0$, one has $\mu(\{a\})>0$ at $a=\min\operatorname{supp}\mu$.
+\end{lemma}
+\begin{proof}
+Write $m(t)=\mu([0,t])$, and use the scalar Parisi equation and diffusion
+\[
+ \partial_t\Phi=-\tfrac B2(\Phi_{xx}+m\Phi_x^2),\quad
+ \Phi(1,x)=\log(2\cosh x),\qquad
+ \dd X_t=B m(t)\Phi_x(t,X_t)\dd t+\sqrt B\dd W_t
+\]
+with $X_0$ the Gaussian field independent of $W$. Put $f(t)=\E\Phi_x(t,X_t)^2-t$. The first variation against another probability $\nu$ is
+\[
+ \tfrac B2\int_0^1 f(t)\big(\nu([0,t])-m(t)\big)\dd t .
+\]
+Indeed differentiating the equation along $(1-u)\mu+u\nu$ gives a linear backwards equation with the displayed diffusion as its characteristic law. Equivalently subtract the two equations, divide by $u$, use drift $Bm(\Phi_x^u+\Phi_x)/2$ and source $B(\nu([0,t])-m)(\Phi_x^u)^2/2$, then pass to the limit. Thus $\int_s^1 f(t)\dd t$ has a minimum at every support point. In particular $f=0$ at interior support points.
+
+The scalar calculation gives
+\begin{align*}
+ f'(t)&=B\E\Phi_{xx}(t,X_t)^2-1,\\
+ f''(t)&=B^2\E\left(\Phi_{xxx}(t,X_t)^2-2m(t)\Phi_{xx}(t,X_t)^3\right)
+ \quad\text{for a.e. }t.
+\end{align*}
+Indeed $\Phi_x$ is a martingale along the diffusion and $\Phi_{xx}$ has drift $-Bm\Phi_{xx}^2$. Here $f'$ is absolutely continuous. To justify the identities, one may first use step distribution functions, with $|\Phi_x|\le1$ and $0\le\Phi_{xx}\le1$ by Gaussian recursion. The third derivative along the diffusion has drift $-3Bm\Phi_{xx}\Phi_{xxx}$, giving a uniform bound by the linear equation. The fourth derivative has drift $-Bm(4\Phi_{xx}\Phi_{xxxx}+3\Phi_{xxx}^2)$, again giving a uniform bound. Subtracting two scalar equations gives a uniform bound on the difference of solutions by $B/2$ times the $L^1$ difference of the distribution functions. Difference quotients now give uniform convergence of the first three derivatives along step approximations. Coupling the diffusions by the same Brownian motion and using the uniform Lipschitz bounds gives convergence of the integral identities.
+
+If $\mu(\{a\})=0$, there are interior support points decreasing to $a<1$. At $a$, $X_a=X_0+\sqrt B W_a$ has full support. Also $\Phi_{xxx}(a,\cdot)$ cannot vanish identically. Otherwise bounded first derivative makes $\Phi(a,\cdot)$ affine, impossible since it differs from $\log(2\cosh x)$ by a bounded function, by the equation and derivative bounds. Hence $\E\Phi_{xxx}(a,X_a)^2>0$. Since $m(a+)=0$, the formula for $f''$ bounds it below by a positive constant almost everywhere on some interval to the right of $a$. Strict convexity there contradicts the sequence of zeros. This proves the lemma.
+\end{proof}
+
+\section{A shifted Gaussian field}
+
+\begin{corollary}
+The same conclusions, with possibly different positive constants, apply when $H_i\sim N(h,v)$ with $h^2\le v$ and $v>0$.
+\end{corollary}
+\begin{proof}
+The projected and raw estimates and the long-core estimate extend by \cite[Theorem~1.1 and Proposition~4.1]{shift}. The rare-event estimate already allows a shifted field. All later steps require only those estimates, translation invariance and the local limit. Lemma~\ref{l:atom} already applies at any field mean.
+
+For $h^2<v$ the local input is \cite[Theorem~1.1]{local}. At equality only the concentration step in the proof of its Lemma~2.1 needs adjustment. The pressure, one-sample estimates and two moments cited in its Section~1 apply since $h^2+v>0$. We give the adjustment for clarity. Gauge by a single sample as in \cite[Section~2]{shift}, writing $z_i=H_i\sigma_i^1/\sqrt v$ and taking all bonds in standard normal units after gauging. The negative log density of this transformed input law $\pi$ has Hessian bounded below by the projection onto bond coordinates. The signs given this input are independent, with means $\tanh(hz_i/\sqrt v)$.
+
+For any bounded Lipschitz $\psi$ and fixed $|a_i|\le1$, let
+\[
+ V=\tfrac1n\sum_i a_i\psi(H_i,U_i^1,\sigma_i^1),\qquad
+ U_i^1=\sum_{j\sim i}w_{ij}\sigma_j^1 .
+\]
+Given gauged inputs, each sign enters only its own term, so $V$ concentrates around its conditional mean with exponentially small tails at fixed positive deviations. Its conditional mean $M$ is $C/\sqrt n$-Lipschitz in the gauged input. Indeed the sign probabilities are uniformly Lipschitz and the map from standardized gauged bonds to row sums has norm at most $\sqrt{2}\beta$ by Cauchy--Schwarz.
+
+For $0<\epsilon<1/2$ tilt $\pi$ by $e^{-\epsilon |z|^2/2}$ to $\pi_\epsilon$. This gives a Hessian lower bound $\epsilon I$. Also
+\[
+ \E_{\pi_\epsilon}(\dd\pi/\dd\pi_\epsilon)^2
+ =\E_\pi e^{-\epsilon |z|^2/2}\,\E_\pi e^{\epsilon |z|^2/2}
+ \le e^{C n\epsilon^2}
+\]
+since $|z|^2$ has the original sum of independent squared field law. For any fixed $t>0$, under $\pi_\epsilon$ the event $|M-\E_{\pi_\epsilon} M|>t$ has probability at most $2e^{-c\epsilon n t^2}$ by strong log concavity. Choose $\epsilon$ small depending on $t$. Cauchy--Schwarz gives probability $O(e^{-c_t n})$ under $\pi$. Boundedness gives $|\E_\pi M-\E_{\pi_\epsilon} M|\le t+o(1)$. Thus the required concentration holds at every fixed deviation under the original law. This is enough for the $\exp(o(n))$ net there. The remainder of the local proof is unchanged.
+\end{proof}
+
+\begin{thebibliography}{9}
+\raggedright
+\bibitem{bridge} EA project. Long paths as probes of joint overlaps. \texttt{EA\_bridge.tex}.
+\bibitem{rare} EA project. A comparison for rare two-replica events. \texttt{EA\_rare\_deletion.tex}.
+\bibitem{long} EA project. Restoring a long deleted path in the ordinary Gaussian model. \texttt{EA\_long\_deletion.tex}.
+\bibitem{sync} EA project. Quantitative synchronization of two overlap arrays. \texttt{EA\_quantitative\_sync.tex}.
+\bibitem{two} EA project. Many old labels from a two-sample comparison. \texttt{EA\_two\_sample\_sync.tex}.
+\bibitem{local} EA project. The local overlap array at identical disorder. \texttt{EA\_local\_RPC.tex}.
+\bibitem{shift} EA project. Shifted Gaussian fields in the connected-set identities. \texttt{EA\_shifted\_bridge.tex}.
+\end{thebibliography}
+\end{document}

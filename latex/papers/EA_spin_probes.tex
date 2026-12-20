@@ -1,0 +1,119 @@
+\documentclass[11pt]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,booktabs,microtype}
+\usepackage[a4paper,margin=1.08in]{geometry}
+\usepackage[colorlinks=true,allcolors=blue]{hyperref}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}{Lemma}[section]
+\newtheorem{corollary}{Corollary}[section]
+\newtheorem{proposition}{Proposition}[section]
+\newcommand{\E}{\mathbb E}
+\newcommand{\R}{\mathbb R}
+\newcommand{\one}{\mathbf 1}
+\newcommand{\av}[1]{\langle #1\rangle}
+\newcommand{\dd}{\,\mathrm d}
+\newcommand{\tr}{\operatorname{tr}}
+\newcommand{\nn}[1]{\|#1\|_{2,n}}
+\newcommand{\cut}[1]{\|#1\|_{\infty\to1}}
+\newcommand{\au}{\operatorname{aut}}
+\newcommand{\Ty}{\mathcal T}
+\newcommand{\Q}{\mathsf Q}
+\newcommand{\PX}{\mathsf P}
+\numberwithin{equation}{section}
+\setlength{\emergencystretch}{1em}
+
+\title{Uniform spin tests for the local overlap array}
+\author{EA project research draft}
+\date{17 December 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+We extend the marked local cascade identities to a uniform law over deterministic families of spin probes with subexponential covering numbers. The maximizing probe is replaced by a smooth average in the convex hull of a net. This gives simultaneous convergence after arbitrary deterministic linear maps of bounded norm and sublinear squared Hilbert--Schmidt norm, including maps with signed entries.
+\end{abstract}
+
+\section{Statement}
+
+Take independent centered bonds $W_{ij}$ of variances $C_{ij}$ on unordered pairs of distinct sites in $[n]$, extended symmetrically with zero diagonal. Assume
+\[
+ d_i=\sum_j C_{ij},\qquad
+ \sum_i|d_i-1|=o(n),\qquad
+ \sum_{i<j}\E W_{ij}^2\one_{\{|W_{ij}|>\epsilon\}}=o(n)
+ \quad(\epsilon>0).
+\]
+With independent external fields $H_i\sim N(h,v)$ independent of the bonds, sample $l$ independent replicas at the same disorder with exponent
+\[
+ \beta\sum_{i<j}W_{ij}\sigma_i\sigma_j+\sum_i H_i\sigma_i,
+ \qquad \beta>0,\quad v\ge0,\quad h^2+v>0 .
+\]
+Put $S_{ij}=C_{ij}/\max(1,d_i,d_j)$, $X_i^{ab}=\sigma_i^a\sigma_i^b$,
+$R_i^{ab}=(SX^{ab})_i$, $R_i=(R_i^{ab})_{a,b\le l}$ and $\xi_i=(\sigma_i^a)_{a\le l}$.
+Let $\mu$ be the SK Parisi measure and $\Phi$ its scalar solution in \cite{stein}.
+For a nonnegative ultrametric array $Q$ with diagonal one, the kernel $K_f(Q)$ for a function $f:\{-1,1\}^l\to[-1,1]$ is the following mean, as in \cite{spins}.
+Start $l$ processes at a common independent $H\sim N(h,v)$ and solve
+\[
+ \dd Y_t^a=\beta\dd W_t^a+\beta^2\mu([0,t])\Phi_x(t,Y_t^a)\dd t,\qquad
+ \E W_t^aW_s^b=\min(t,s,Q^{ab})
+\]
+using centered jointly Gaussian Brownian paths. Given the endpoints, draw independent signs of means $\tanh Y_1^a$ and average $f$ of the signs over this experiment. The covariance is realized by sharing increments inside each cluster at time $t$. The kernel is continuous by weak continuity of the finite list of Brownian paths and Lipschitz dependence on their paths. Use any bounded continuous extension to the full array cube, with values in $[-1,1]$.
+
+\begin{theorem}\label{th:main}
+Write $\nn z^2=n^{-1}\sum_i z_i^2$ and $D_i=f(\xi_i)-K_f(R_i)$. For every deterministic family $\mathcal C_n$ in the unit ball of $\nn{\cdot}$ with covering numbers $\exp(o(n))$ at each fixed positive radius,
+\begin{equation}\label{eq:sup}
+ \E\sup_{z\in\mathcal C_n}\frac1n|z\cdot D|\longrightarrow0.
+\end{equation}
+In particular, for arbitrary deterministic real matrices $P$ with $n$ columns, bounded operator norm and $\tr(P^\top P)=o(n)$,
+\begin{equation}\label{eq:proj}
+ \E\nn{PD}^2\to0,\qquad
+ \E\nn{S^k f(\xi)-K_f(R)}^2\to0\quad(k\ge1\text{ fixed}).
+\end{equation}
+For $f(\xi)=\xi^1\xi^2$ one may take $K_f(R_i)=R_i^{12}$ throughout.
+\end{theorem}
+
+For example a probe in \eqref{eq:sup} may be selected after observing all the samples, provided the deterministic family meets the covering condition. All assertions hold simultaneously for any fixed finite list of functions.
+
+\section{The marked identity}
+
+The input we need is that every deterministic vector of functions $F_i$ of the $l$ spin configurations, bounded by one, satisfies
+\begin{equation}\label{eq:mark}
+ \frac1n\sum_i\left|\E F_iD_i\right|\to0
+\end{equation}
+provided its range has the covering property of Theorem~\ref{th:main} and
+\begin{equation}\label{eq:change}
+ \frac1n\sum_i\sup_{\xi,\xi':\,\xi_j=\xi'_j\ (j\ne i)}
+ |F_i(\xi)-F_i(\xi')|\longrightarrow0 .
+\end{equation}
+We detail why this form for arbitrary $f$ follows from \cite{stein,rpc,spins}. These hypotheses are exactly the spin-test conditions of \cite[Section~2]{rpc}. Products with continuous functions of the local overlaps among any larger fixed number of replicas remain admissible by $\tr S^2=o(n)$, uniform continuity and the zero diagonal of $S$. Indeed images of bounded balls under $S$ have the covering property by singular-value truncation. Thus the marked Ghirlanda--Guerra identities and pinned Gaussian calculation in \cite{stein} apply to $F_i$ and these products.
+
+At a typical sequence of sites pass to a joint limit of the local array and mark under the plus pin with one Gaussian row. As in \cite[Sections~4--5]{rpc}, the marked identities imply that the conditional mean of the mark given the infinite array depends only on its first $l$ replicas. The pinned Gaussian fields are independent of the mark given the array in expectations linear in that mark. The reconstruction in \cite[Section~4]{rpc} retains the full vector of signs. In detail, on a finite cascade the combined weight at prescribed field $x$ is proportional to $2\cosh(x+Z)$ for the Gaussian cascade displacement $Z$. Conditional on the genealogy this gives the scalar transitions independently after each split. The final signs have the conditional means $\tanh Y_1^a$ and are conditionally independent. The finite-cascade approximation and empirical denominator estimate there apply to every bounded function of these signs, as explained in \cite[Section~2]{spins}. Hence integrating over $x$ multiplies the limiting mark by $K_f$ of the first $l$ overlaps. Here the array law is the cascade of $\mu$ by \cite{stein}. The pinned and original marked overlap expectations agree in the limit by the spin-test comparison there. Fixing the root signs in the mark costs vanishing averaged error by \eqref{eq:change}, and the one-row replacement in \cite{stein} returns the original spin law also for $F_i f(\xi_i)$.
+
+For precision, a failure of \eqref{eq:mark} gives positive fractions of sites with error bounded below. One may choose a failing site on each successive graph passing an increasing finite list of the averaged comparisons, using countable dense tests of finite arrays, rational field and Fourier arguments and all replica permutations, as in \cite[Section~5]{rpc}. The preceding limit calculation gives a contradiction at that sequence. For the pair product the reconstruction yields the scalar overlap response, equal to the overlap on the support of $\mu$ by the scalar first variation. Thus replacing this kernel by the array entry itself in \eqref{eq:mark} costs $o(1)$ by the local array limit.
+
+\section{Selecting a probe}
+
+\begin{proof}[Proof of Theorem~\ref{th:main}]
+First take finite families $\mathcal N\subset[-1,1]^n$ of cardinality $\exp(o(n))$, closed under negation and nonempty. For $\epsilon>0$ choose a Lipschitz approximation $K^\epsilon$ to the kernel on the cube with uniform error at most $\epsilon$. Put $D_i^\epsilon=f(\xi_i)-K^\epsilon(R_i)$, and choose $\lambda_n\downarrow0$ with $\log|\mathcal N|=o(n\lambda_n)$. Define
+\[
+ p_z=\frac{\exp(\lambda_n z\cdot D^\epsilon)}
+             {\sum_{y\in\mathcal N}\exp(\lambda_n y\cdot D^\epsilon)},
+ \qquad F=\sum_{z\in\mathcal N} p_z z.
+\]
+The range lies in the convex hull of $\mathcal N$. For any point in that hull, average $r$ independent draws with that mean supported on $\mathcal N$. The expected squared distance to the point in $\nn{\cdot}$ is at most $1/r$. Thus $|\mathcal N|^r$ points suffice for a net of radius $r^{-1/2}$. Changing the spins at site $i$ changes each $R_j^{ab}$ by at most $2S_{ji}$. Since column sums are at most one, each exponent changes by at most $C_{\epsilon,l}\lambda_n$. The probability ratios are therefore between $\exp(\pm 2C_{\epsilon,l}\lambda_n)$, giving \eqref{eq:change}. Thus \eqref{eq:mark} applies to $F$.
+
+The entropy of $p$ is at most $\log|\mathcal N|$. Comparing its log normalizer with the maximal exponent yields
+\[
+ \frac1n\max_{z\in\mathcal N}|z\cdot D|
+ \le\frac1n F\cdot D+2\epsilon+\frac{\log|\mathcal N|}{n\lambda_n}.
+\]
+Take expectations, then let $n\to\infty$ and $\epsilon\downarrow0$. For a general family clip every vector to $[-M,M]$, at a pairing cost at most $2/M$ since
+$n^{-1}\sum_{|z_i|>M}|z_i|\le1/M$. Take a net at fixed radius in the clipped family, symmetrize and rescale by $M$. The net error in the pairing before rescaling is at most twice the radius. This proves \eqref{eq:sup}.
+
+For $\|P\|_{\rm op}\le1$ use the image under $P^\top$ of the Euclidean ball of radius $\sqrt n$. Discarding singular values below a fixed threshold costs at most that threshold in normalized norm and leaves dimension $o(n)$. The remaining ball has nets of size $\exp(o(n))$ at any fixed radius by the volume bound. The supremum in \eqref{eq:sup} equals $\nn{PD}$ and is bounded by two. This proves the first part of \eqref{eq:proj}, with the bounded operator norm case by scaling.
+
+Finally $\E\nn{SK_f(R)-K_f(R)}^2\to0$ by uniform continuity, Jensen's inequality, the mean row deficit and the edge synchronization of every pair in \cite{stein}. Apply the first conclusion to $P=S$ and iterate using $\|S\|_{\rm op}\le1$. This gives the remaining assertion.
+\end{proof}
+\begin{thebibliography}{9}
+\bibitem{stein} EA project. \emph{The local overlap array under a Lindeberg condition. A single Gaussian row and integration by parts on its neighbors}. \texttt{EA\_universal\_RPC.tex}.
+\bibitem{rpc} EA project. \emph{The local overlap array at identical disorder}. \texttt{EA\_local\_RPC.tex}.
+\bibitem{spins} EA project. \emph{The spin and physical-field arrays inside a neighborhood}. \texttt{EA\_spin\_arrays\_v2.tex}.
+\end{thebibliography}
+\end{document}

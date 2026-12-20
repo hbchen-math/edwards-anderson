@@ -1,0 +1,260 @@
+\documentclass[11pt]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,microtype}
+\usepackage[a4paper,margin=1.08in]{geometry}
+\usepackage[colorlinks=true,allcolors=blue]{hyperref}
+\newcommand{\E}{\mathbb E}
+\newcommand{\PP}{\mathbb P}
+\newcommand{\Cov}{\operatorname{Cov}}
+\newcommand{\Var}{\operatorname{Var}}
+\newcommand{\tr}{\operatorname{tr}}
+\newcommand{\av}[1]{\langle #1\rangle}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{lemma}[theorem]{Lemma}
+\numberwithin{equation}{section}
+\setlength{\emergencystretch}{1em}
+\title{Exponential tails for disorder chaos and prediction\\at finite inverse temperature}
+\author{EA project research note}
+\date{17 December 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+On any graph with a diffuse substochastic variance matrix, a Gibbs spin configuration at fixed inverse temperature has exponentially small probability of a macroscopic site, bond or mean-square neighborhood overlap with a prediction made from noisy bonds. The predictor may use any computation, including ground-state optimization. We adapt Chatterjee's Gaussian interpolation to the signed covariance of the graph model by controlling an absolute moment before applying logarithmic convexity to a separate polynomial. A relative replacement argument extends the exponential tails to sub-Gaussian bonds. A conditional copy argument permits general independent side channels, including observations with zero linear prediction but substantial information about the individual bond magnitudes.
+\end{abstract}
+
+\section{Prediction from imperfect observations}
+
+Let $S=(s_{ij})$ be symmetric and nonnegative with zero diagonal and row sums at most one. On its unordered positive edges $e=ij$ take independent centered random variables $J_e$ of variance one. At zero field, draw $\sigma\in\{-1,1\}^n$ with probability proportional to
+\[
+ \exp\left(\beta\sum_{i<j}\sqrt{s_{ij}}J_{ij}\sigma_i\sigma_j\right),
+ \qquad 0\le\beta<\infty .
+\]
+Alongside each $J_e$ observe $Y_e$, with the pairs independent across edges and the thermal sample conditionally independent of observations given $J$. Use standard Borel observation spaces. Put
+\begin{equation}\label{obs}
+ \sup_e \E\big(\E[J_e\mid Y_e]\big)^2\le t<1 .
+\end{equation}
+This bounds the predictable fraction of each bond variance. Given all observations and independent auxiliary randomness, let $d_{ij}$ be arbitrary predictions with $|d_{ij}|\le1$. For any deterministic symmetric nonnegative matrix $B$ of row sums at most one, set
+\[
+ U_B=\frac1n\sum_{i,j} B_{ij}\sigma_i\sigma_j d_{ij},\qquad
+ a=\frac{\tr S^2}n,\qquad
+ b=\frac{\tr B^2+\tr B}n .
+\]
+Set $r_0=1/[64(1+\beta^2)]$ and
+\[
+ \alpha=\min\{1,\log(1/t)/\log(1/r_0)\}
+\]
+with $\alpha=1$ for $t=0$.
+
+\begin{theorem}\label{main}
+Suppose first the $J_e$ and their observations are jointly Gaussian, independently over edges. Then for every integer $m\ge1$,
+\begin{equation}\label{mom}
+ \E U_B^{2m}\le
+ \left[(Cm/n)^{2m} \exp\{Cn(a+b)\}\right]^{\alpha/2}
+\end{equation}
+with a universal $C$. For arbitrary observations and uniformly sub-Gaussian $J_e$, the same right side multiplied by $\exp(C_{\beta,L} n\sqrt a)$ suffices, where $\E\exp(J_e^2/L^2)\le2$. The additional multiplier can be reduced to $\exp(C_{\beta,L}na)$ if the law of two conditionally independent copies of $J_e$ given $Y_e$, averaged over $Y_e$, is invariant under simultaneous sign reversal.
+
+In particular, if $\beta$ is bounded above, $t$ is bounded below one and $a+b\to0$, for every $\epsilon>0$ and all sufficiently large $n$,
+\begin{equation}\label{tail}
+ \sup_{d}\PP(|U_B|\ge\epsilon)\le e^{-c_\epsilon n},
+\end{equation}
+with $c_\epsilon>0$ depending on those bounds and $L$. If one assumes only uniform integrability of $J_e^2$ instead of a sub-Gaussian bound, one still has $\sup_d\E U_B^2\to0$ under the same asymptotics.
+\end{theorem}
+
+For jointly Gaussian observations the power estimate
+\begin{equation}\label{power}
+ \sup_d\E U_B^2\le C(a+b+n^{-1})^\alpha
+\end{equation}
+follows by taking $m=\lceil n(a+b)+1\rceil$ and using monotonicity of $L^p$ norms. It also gives vanishing for varying $\beta,t$ whenever
+$(1-t)\log(1/(a+b+n^{-1}))/(1+\log(1+\beta))\to\infty$.
+
+\paragraph{Examples.}
+Let $\tau$ be any spin vector computed from the observations and independent seeds. Taking $d_{ij}=\tau_i\tau_j$, $X_i=\sigma_i\tau_i$, and writing $\mathbf1$ for the all-ones vector gives
+\[
+\begin{array}{c|c|c}
+ B&U_B& b\\ \hline
+ \mathbf1\mathbf1^\top/n &(n^{-1}\sum_i X_i)^2 & 2/n\\
+ S &n^{-1}\sum_{ij}s_{ij}X_iX_j & a\\
+ S^2 & n^{-1}|SX|^2 &\le2a .
+\end{array}
+\]
+The second row is the usual weighted bond overlap multiplied by the average row sum. With standard Gaussian bonds $J_e$ and observations $Y_e=c_eJ_e+\sqrt{1-c_e^2}Z_e$ using independent standard Gaussian noises, take $t=\sup_e c_e^2$. The second system may be at any temperature including zero, with any measurable rule for ties. The first system needs a finite inverse temperature for this argument. For independent random sign noise $Y_e=\eta_e J_e$ with symmetric bond law and independent random signs of means $c_e$, the same $t$ works and the sign-reversal improvement applies. The uniformity in \eqref{tail} is a bound for each predictor, with no access to the first thermal draw.
+
+\section{Gaussian interpolation with a signed covariance}
+
+Let two copies of the Gibbs law at $\beta$ have standard Gaussian bonds with common correlation $r\in[0,1]$, independently between distinct edges. Use $\tau$ for the second sample, with conditional independence given the bonds. Write $\E_r\av{\cdot}$ for their joint law, $X_i=\sigma_i\tau_i$, and
+\[
+ W_B=\frac1n X^\top B X,\qquad T=|W_S|+|W_B| .
+\]
+The interaction covariance without $\beta^2$ at the argument pair $(\sigma,\tau)$ equals $C(\sigma,\tau)=X^\top S X/2$, which can be negative.
+
+\begin{lemma}\label{gaussian}
+For every $m\ge1$, if the edge correlations are individually in $[0,t]$, then
+\[
+ \E\av{W_B^{2m}}
+ \le\left[(Cm/n)^{2m}\exp\{Cn(a+b)\}\right]^\alpha .
+\]
+\end{lemma}
+
+\begin{proof}
+First vary the common correlation $r$ and set $f_k(r)=\E_r\av{T^k}$ for integer $k\ge1$. Use conditionally independent samples $\sigma_1,\sigma_2$ from the first disorder and $\tau_1,\tau_2$ from the second. Write $T_{ij}=T(\sigma_i,\tau_j)$ and $C_{ij}=C(\sigma_i,\tau_j)$ in this paragraph only. Gaussian differentiation in the cross covariance gives
+\[
+ f'_k(r)=\beta^2\E_r\av{T_{11}^k(C_{11}-C_{12}-C_{21}+C_{22})}.
+\]
+Indeed the derivative in each bond acts on its Gibbs weight and its normalizer, giving the difference between the marked bond product and a fresh product from the same system. The formula follows by summing the mixed derivatives, or by Gaussian integration by parts in a common-noise representation. This is the moment interpolation of \cite[Section 3]{ch} with a different test. The absolute values inside $T$ cause no derivative terms because the test is fixed on each spin pair. Every $T_{ij}$ has the same marginal law and $|C_{ij}|\le n T_{ij}/2$. By H\"older,
+\begin{equation}\label{diff}
+ |f'_k(r)|\le 2\beta^2 n f_{k+1}(r).
+\end{equation}
+Iterating the integral inequality from zero to $r_0$ yields
+\[
+ f_k(r_0)\le \E_0\av{T^k\exp(2\beta^2 n r_0T)} .
+\]
+The remainder vanishes for each fixed $n$, since $T\le2$ and the ordered integration simplex contributes the reciprocal factorial. By gauge symmetry at zero correlation, $X$ consists of independent uniform signs.
+
+For $0\le c\le1/16$ the sign law satisfies
+\begin{equation}\label{mgf}
+ \E_0\av{e^{cnT}}\le4\exp\{C n(a+b)\}.
+\end{equation}
+Indeed expand the four exponentials with matrices $\pm S\pm B$, bounding the expectation of each by the one with $S+B$ via even sign moments and absolute coefficients. Dominate this last expectation by its standard Gaussian analogue term by term, since $S+B$ is entrywise nonnegative. The series of absolute terms is integrable by the operator norm bound $\|S+B\|\le2$ applied to the absolute Gaussian vector. The Gaussian answer is $\det(I-2c(S+B))^{-1/2}$. Its logarithm is at most $C(\tr B+\tr S^2+\tr B^2)$ by expansion of the scalar logarithm at eigenvalues of absolute value at most $1/4$. Since $2\beta^2r_0\le1/32$, use $T^{2m}\le(2m)!(32/n)^{2m} e^{nT/32}$ to get
+\[
+ \E_{r_0}\av{W_B^{2m}}\le f_{2m}(r_0)
+ \le(Cm/n)^{2m}e^{Cn(a+b)}.
+\]
+
+Finally $W_B^{2m}$ is a nonnegative linear combination of products $g(\sigma)g(\tau)$ of identical spin monomials. For each term the expectation at edge correlations $(r_e)$ is
+$\sum_\nu c_\nu^2\prod_e r_e^{\nu_e}$, where $c_\nu$ are the orthonormal Gaussian Hermite coefficients of the one-disorder Gibbs mean of $g$. This follows from the Gaussian generating function and $L^2$ approximation. Consequently the moment is nondecreasing in each nonnegative $r_e$ and logarithmically convex as a function of $\log r$ at common correlation $r$, by H\"older. Use its upper bound one at $r=1$ and the estimate at $r_0$. This gives the claim, also for $t\le r_0$ by monotonicity.
+\end{proof}
+
+\section{Conditional sampling and replacement}
+
+\begin{proof}[Proof of Theorem~\ref{main}]
+Let $\widetilde J$ be an independent copy of $J$ given $Y$ and let $\widetilde\sigma$ be an independent Gibbs sample at $\widetilde J$. Such copies can be chosen independently over edges before drawing the spins. The joint pairs $(J_e,\widetilde J_e)$ are independent across $e$, with centered unit-variance marginals and correlation
+\[
+ r_e=\E[J_e\widetilde J_e]=\E(\E[J_e\mid Y_e])^2\in[0,t].
+\]
+In this section $W_B$ uses the pair $\sigma,\widetilde\sigma$. We have
+\begin{equation}\label{cs}
+ \E U_B^{2m}\le \left(\E W_B^{2m}\right)^{1/2}.
+\end{equation}
+Indeed expand the power as a sum over ordered lists of site pairs, with nonnegative weights of total mass at most one. Each spin monomial has conditional mean given $Y$ and the independent seed equal to its conditional mean given $Y$. The product of the prediction coefficients is bounded by one. Cauchy--Schwarz in the list and the observations gives the sum of squared conditional means under a square root, exactly the right side by the conditional copies. In the jointly Gaussian case the resulting bond pairs are jointly Gaussian. Lemma~\ref{gaussian} proves \eqref{mom}.
+
+For the general case, introduce the nonnegative function of the two bond arrays
+\[
+ F(J,\widetilde J)=\av{W_B^{2m}}
+\]
+with both Gibbs laws at inverse temperature $\beta$. The following derivative estimates are uniform in the power $m$. If $B=0$ there is nothing to prove. Otherwise $F>0$ since every spin pair has positive Gibbs weight and identical configurations give $W_B>0$. Keep all but one edge pair fixed and use $z=(J_e,\widetilde J_e)\in\mathbb R^2$ as variables. We claim for $1\le k\le4$
+\begin{equation}\label{der}
+ \|\nabla^k\log F(z)\|\le C_k\beta^k s_e^{k/2},
+ \qquad
+ \|\nabla^k F(z)\|\le C_k\beta^k s_e^{k/2}F(z) .
+\end{equation}
+In fact $\log F$ is the difference of two log partition functions on spin pairs, one with each term weighted by $W_B^{2m}$ and one with no weight. Derivatives of order $k$ are differences of joint cumulants of bounded bond products times $(\beta\sqrt{s_e})^k$. These cumulants are bounded by a constant depending only on $k$ by the moment-partition formula. The second estimate follows by differentiating the exponential. In particular
+\[
+ e^{-C\beta\sqrt{s_e}|z|}F(0)\le F(z)\le e^{C\beta\sqrt{s_e}|z|}F(0).
+\]
+
+Replace this pair by a centered Gaussian pair $G$ with the same covariance. Under the sub-Gaussian assumption Taylor expansion of $F$ at zero to order two and \eqref{der} yield
+\[
+ |\E F(z)-\E F(G)|\le C_{\beta,L}s_e^{3/2}F(0).
+\]
+Only moments of $|z|^3 e^{C\beta|z|}$ and the analogous Gaussian moments are needed, since $s_e\le1$. Under simultaneous sign reversal the terms of degree three also have expectation zero and the cost is $C_{\beta,L}s_e^2 F(0)$. By the lower exponential bound and Jensen, $\E F(G)\ge c_\beta F(0)$. Thus the replacements cost multiplicative factors at most $\exp(C_{\beta,L}s_e^{3/2})$ or $\exp(C_{\beta,L}s_e^2)$, uniformly in the remaining arrays. Iterating and using
+\[
+ \sum_e s_e^{3/2}\le\sqrt{\sum_e s_e\,\sum_e s_e^2}\le n\sqrt a/2
+\]
+gives the claimed estimates by Lemma~\ref{gaussian} and \eqref{cs}.
+
+For \eqref{tail}, $\alpha$ has a fixed positive lower bound $\alpha_0$. Choose a small constant $\delta>0$ with $C\delta<1$ and $\alpha_0\log(1/(C\delta))>2\log(1/\epsilon)+2$ for $0<\epsilon<1$. Apply Markov's inequality with $m=\lfloor\delta n\rfloor$. The additional terms in the exponent are $o(n)$ by $a+b\to0$, proving \eqref{tail}.
+
+Lastly suppose the squared marginal laws are uniformly integrable. We prove $\E W_B^2\to0$ by first considering $F=\av{W_B^{2m}}$ with $m=\lfloor\delta n\rfloor$ as above and replacing $\log F$ in expectation. The bounds for its second and third derivatives give the following cost at a single edge by matching through the second moment.
+\[
+ C_\beta s_e\left(\E[|z|^2\min\{1,\sqrt{s_e}|z|\}]
+                  +\E[|G|^2\min\{1,\sqrt{s_e}|G|\}]\right).
+\]
+The squared norms of the pairs are uniformly integrable since their two marginals have this property. The sum divided by $n$ tends to zero by splitting at $s_e=\eta$, using $\sum_{s_e>\eta}s_e\le na/(2\eta)$ and then letting $\eta\downarrow0$. The Gaussian upper bound on $\E\log F$ follows from Jensen and Lemma~\ref{gaussian}. Independence between edges and the Lipschitz bound in \eqref{der} give $\Var(\log F)\le C_\beta n$ by the independent replacement variance inequality. For each fixed $0<\epsilon<1$ choose $\delta$ sufficiently small. Then with probability tending to one, $\log F\le 2m\log\epsilon-m$, so the conditional probability of $|W_B|\ge\epsilon$ is at most $e^{-m}$. This proves $\E W_B^2\to0$, and \eqref{cs} with $m=1$ proves the prediction assertion.
+\end{proof}
+
+
+\section{Gaussian observations concentrated on diffuse edges}
+
+Assume here the jointly Gaussian setting of Theorem~\ref{main}. Define
+\[
+ r_{ij}=\E\big(\E[J_{ij}\mid Y_{ij}]\big)^2,\quad
+ A=\frac1n\sum_{i,j}s_{ij}^2 r_{ij},\qquad
+ \bar t=\max\{1/2,t\},\qquad
+ \bar\alpha=\frac{\log(1/\bar t)}{\log(1/r_0)}.
+\]
+For scalar observations of bond correlation $c_{ij}$ we have $r_{ij}=c_{ij}^2$. Thus $A$ agrees with the quantity controlling mixed-temperature chaos in the companion note \cite{mixed}. The following estimate permits both the original disorder and the tested edges to have nonvanishing mean squared row norm.
+
+\begin{theorem}\label{anisotropic}
+For any symmetric nonnegative $B$ with zero diagonal and row sums at most one, at every integer $1\le m\le n$,
+\begin{equation}\label{anisomom}
+ \sup_d \E U_B^{2m}
+ \le\left[(Cm/n)^m\exp(CnA)\right]^{\bar\alpha/2}.
+\end{equation}
+In particular $\sup_d\E U_B^2\le C(A+1/n)^{\bar\alpha/2}$. With bounded $\beta$, $t$ bounded below one and $A\to0$, \eqref{tail} holds uniformly over these deterministic matrices $B$.
+\end{theorem}
+\begin{proof}
+Use the Gaussian conditional copies as in \eqref{cs}. Let $H_{ij}=s_{ij}r_{ij}/\bar t$, so $0\le H\le S$ entrywise and $\tr H^2/n\le4A$. Interpolate the Gaussian pairs at correlations $u r_{ij}/\bar t$, $0\le u\le1$. Their marginal variances stay fixed. The desired copies correspond to $u=\bar t$. In the analogue of \eqref{diff} the covariance entering the derivative is $X^\top H X/2$. Use $T=|W_H|+\delta|W_B|$ for $0<\delta\le1$. The same derivative inequality holds. The determinant bound \eqref{mgf} with $H+\delta B$ now costs at most $4\exp(Cn(A+\delta^2))$, since both matrices have zero diagonal and $\tr B^2\le n$. Thus at $u=r_0$ the moment of $W_B$ of order $2m$ is at most
+\[
+ (Cm/(n\delta))^{2m}\exp(Cn(A+\delta^2)).
+\]
+Take $\delta=\sqrt{m/n}$, then use logarithmic convexity in $\log u$ exactly as before, because the Hermite weights $(r_{ij}/\bar t)^{\nu_{ij}}$ are nonnegative. This and \eqref{cs} prove \eqref{anisomom}. Taking $m=\max(1,\lceil nA\rceil)\le n$ gives the second-moment bound. Taking $m$ a sufficiently small fixed fraction of $n$ gives the exponential tail.
+\end{proof}
+
+The same tail holds for the site overlap with an arbitrary predicted spin vector, by setting $B=(\mathbf1\mathbf1^\top-I)/n$ and adding back the diagonal $1/n$. For a deterministic matching one can take $B$ equal to its adjacency matrix. The resulting prediction bound is normalized by volume, so it is informative for a matching of positive density. The condition $A\to0$ is sufficient even when all bonds of that matching have order-one variance, provided their observation correlations vanish and the rest of the profile also satisfies the stated condition.
+
+A Gaussian argument is relevant in this last regime. To see why an arbitrary side channel cannot simply be substituted, take independent dimers of variance one. Let $J=Y X$, with $Y$ a fair sign and $X$ independent taking the values $\sqrt2$ and $-1/\sqrt2$ with respective probabilities $1/3$ and $2/3$. Then $J$ is symmetric of variance one and $\E[J\mid Y]=0$, yet $\E[Y\tanh(\beta J)]\ne0$ at any $\beta>0$ by strict concavity of the positive hyperbolic tangent. The observation $Y$ predicts a bond product with nonzero bias. This disproves the conclusion of Theorem~\ref{anisotropic} for general side channels with $B$ the matching adjacency matrix.
+
+
+\begin{corollary}\label{criterion}
+Assume jointly Gaussian observations, $t$ uniformly below one, and $\beta\in[\beta_0,\beta_1]$ with $0<\beta_0\le\beta_1<\infty$. Then
+\[
+ A\longrightarrow0
+ \quad\Longleftrightarrow\quad \sup_d \E U_S^2\longrightarrow0
+ \quad\Longleftrightarrow\quad \sup_d\E U_S\longrightarrow0 .
+\]
+If $A\to0$, any list of $\exp(o(n))$ predictions chosen from the observations and independent seeds has vanishing maximum absolute $U_S$ in probability. The same holds with this many fixed deterministic hollow test matrices, each with its own observation-dependent predictions.
+\end{corollary}
+\begin{proof}
+Only the necessity needs proof beyond Theorem~\ref{anisotropic} and a union bound. For a bond $e=ij$ let $m_e=\av{\sigma_i\sigma_j}$ and $g_e=\operatorname{atanh}(m_e)/\beta$. Conditional on the disorder outside the star of $i$, $g_e$ is an odd function of the star Gaussians, by flipping spin $i$. It is $1$-Lipschitz, since it is the logarithm of the ratio of the two bond-constrained partition sums divided by $2\beta$, with coordinate derivatives bounded by $\sqrt{s_f}$ and $\sum_{f\ni i}s_f\le1$. Its derivative in $J_e$ is exactly $\sqrt{s_e}$. The conditional second moment is at most one by the Gaussian Poincar\'e inequality and oddness. Consequently
+\[
+ h_e:=\E[J_e m_e]=\beta\sqrt{s_e}\E\operatorname{sech}^2(\beta g_e)
+ \ \ge\ \tfrac34\beta_0\operatorname{sech}^2(2\beta_1)\sqrt{s_e}
+\]
+by Gaussian integration by parts and Chebyshev's inequality. Use the prediction $d_{ij}=\E[m_e\mid Y_e]$. Its squared norm is bounded below by projection onto $\E[J_e\mid Y_e]$. Joint Gaussianity gives $\E[\E[J_e\mid Y_e]\mid J_e]=r_eJ_e$, so $\E d_{ij}^2\ge r_e h_e^2$ also when $r_e=0$. Thus $\E U_S=n^{-1}\sum_{ij}s_{ij}\E d_{ij}^2\ge c A$.
+\end{proof}
+
+\section{Free energy variance and the noise scale}
+For Gaussian disorder write
+\[
+ F_\beta(J)=\frac1\beta\log\left(2^{-n}\sum_\sigma
+ \exp\big(\beta\sum_e\sqrt{s_e} J_e\sigma_e\big)\right),
+ \qquad 0<\beta<\infty .
+\]
+\begin{corollary}
+For an absolute constant $C$,
+\[
+ \frac1n\Var F_\beta\le
+ C\min\left\{1,\frac{1+\log(1+\beta)}{\log(e/a)}\right\},
+\]
+using zero at $a=0$.
+\end{corollary}
+\begin{proof}
+With $J_r$ a standard Gaussian input at common correlation $r$ with $J$, the Gaussian covariance identity gives
+\[
+ \frac1n\Var F_\beta
+ =\frac1n\int_0^1\E[\nabla F_\beta(J)\cdot\nabla F_\beta(J_r)]\,dr
+ =\tfrac12\int_0^1 \E_r\av{W_S}\,dr .
+\]
+A useful refinement at very small $a$ follows by taking the even power $2m=2$ in Lemma~\ref{gaussian} if $na<1$, and otherwise $m=\lceil na\rceil$. This gives $\E_r\av{|W_S|}\le C(a+1/n)^{\alpha(r)}$, with $\alpha(r)=\min\{1,\log(1/r)/\log(1/r_0)\}$. If $a\ge n^{-2}$ then $a+1/n\le2\sqrt a$, so integration using $\alpha(r)\ge (1-r)/\log(1/r_0)$ proves the bound for small $a$. If $0<a<n^{-2}$ the gradient bound gives $\Var F_\beta/n\le\sum_e s_e/n\le\sqrt{na}/2\le a^{1/4}/2$. The unit bound covers the remaining $a$.
+\end{proof}
+
+\paragraph{Scope.}
+The argument gives no estimate uniform up to zero physical temperature for the first sample. If the effective degree diverges, the separate spectral proof in the companion paper \cite{bond} treats the ground state. A positive density of fully observed bonds of fixed variance can also invalidate the chaos criterion. The assumption $t<1$ in \eqref{obs} rules out full observation of any edge.
+
+\begin{thebibliography}{9}
+\bibitem{ch} S.\ Chatterjee, \emph{Disorder chaos and multiple valleys in spin glasses}, \href{https://arxiv.org/abs/0907.3381}{arXiv:0907.3381}, Section 3.
+\bibitem{mixed} EA project, \emph{Which shared bonds prevent disorder chaos? Mixed temperatures and spatially varying noise}, companion note, \texttt{EA\_mixed\_chaos.tex}, 17 December 2026.
+\bibitem{bond} EA project, \emph{Bond chaos and superconcentration on graphs of growing degree}, companion research draft, \texttt{EA\_bond\_chaos.tex}, 17 December 2026.
+\end{thebibliography}
+\end{document}

@@ -1,0 +1,311 @@
+\documentclass[11pt]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,microtype}
+\usepackage[a4paper,margin=1.04in]{geometry}
+\usepackage[colorlinks=true,allcolors=blue]{hyperref}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{proposition}[theorem]{Proposition}
+\newcommand{\E}{\mathbb E}
+\newcommand{\PP}{\mathbb P}
+\newcommand{\R}{\mathbb R}
+\newcommand{\C}{\mathbb C}
+\newcommand{\one}{\mathbf 1}
+\newcommand{\av}[1]{\langle #1\rangle}
+\newcommand{\dd}{\,\mathrm d}
+\newcommand{\op}{\mathrm{op}}
+\newcommand{\HS}{\mathrm{HS}}
+\newcommand{\tr}{\operatorname{tr}}
+\newcommand{\dist}{\operatorname{dist}}
+\newcommand{\Lip}{\operatorname{Lip}}
+\newcommand{\GG}{\mathsf{GG}}
+\newcommand{\pn}[1]{\|#1\|_{2,n}}
+\newcommand{\sgn}{\operatorname{sgn}}
+\numberwithin{equation}{section}
+\setlength{\emergencystretch}{1em}
+\title{The distribution of local magnetizations across the top classes\\
+\large One-spin conditioning and individual multipoint correlations in high dimension}
+\author{EA project research draft}
+\date{19 December 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+For the zero-field Gaussian Edwards--Anderson model we characterize the set of all local overlap laws accessible by conditioning one neighboring spin to be positive. The random limiting set permits every choice of sign biases on the absolute classes of the ordinary limiting Gibbs hierarchy, leaving their masses and mutual magnitudes unchanged. At fixed accuracy every such law is attained by a positive fraction of the neighbors, with the fraction allowed to depend on the desired confidence. We also recover each fixed even spin correlation at prescribed distinct sites in a growing local region from two-point data. The input is the ordinary signed cascade with a positive top atom and its finite-site cavity formula. A finite Poisson cascade calculation gives a product representation for the site responses conditional on the limiting hierarchy and auxiliary data, with full support for each finite list of response coordinates.
+\end{abstract}
+
+\section{The one-spin problem}
+Let $G_w$ be the ordinary Gibbs law on a product of $d$ cycles of lengths at least two. Use no external field and independent Gaussian unordered nearest-neighbor bond coefficients of variance $\beta^2/m$ in the exponent, with $m\in[d,2d]$ the degree and $\beta>1$ fixed. At a deterministic center $x$ use the local overlap
+\begin{equation*}
+ R_{ab}=\frac1m\sum_{j\sim x}\sigma_j^a\sigma_j^b,\qquad
+ \mathcal N_x=\{x+e_i:1\le i\le d\}.
+\end{equation*}
+Write $\mathcal A_d$ for the array law at fixed disorder on ordinary independent Gibbs samples. Write $\mathcal A_d^z$ for the corresponding law when each sample has the pinned law $2\one_{\{\sigma_z=+1\}}G_w$, exactly normalized by global reversal. Equivalently it is the law of
+\begin{equation}\label{e:reverse}
+ \sigma_z^a\sigma_z^b R_{ab}
+\end{equation}
+on ordinary independent samples, by reversing a whole sample when its spin at $z$ is negative. Set
+\begin{equation*}
+ \mathcal S_d=\{\mathcal A_d^z:z\in\mathcal N_x\},\qquad
+ \nu_d=\frac1d\sum_{z\in\mathcal N_x}\delta_{\mathcal A_d^z}.
+\end{equation*}
+
+Our input on ordinary samples is the following.
+\begin{enumerate}
+ \item The limit after disorder averaging is the signed cascade $T_{ab}=\xi_a\xi_b Q_{ab}$, with independent fair signs independent of the SK cascade $Q$ of \cite{local}. At this $\beta$ its Parisi marginal $\mu$ has support $[0,q_*]$, no atom at zero and a positive atom at $q_*$, as in \cite[Theorem B.1]{lop}.
+ \item For every fixed number of distinct deterministic sites within distance $d^{o(1)}$ of $x$, the ordinary joint spin and overlap limit has the cavity formula in the proof of \cite[Theorem 4.1]{one}. We specify this input explicitly in Section~\ref{s:cavity}. For sites in a fixed finite radius, the same proof only needs the local window of \cite{window}.
+\end{enumerate}
+For the proof on finite partitions we use ultrametricity and the Ghirlanda--Guerra prediction in the limiting array, both part of the first input.
+
+The absolute classes at the top are the equivalence classes for $Q_{ab}=q_*$ on distinct labels. Write $p_i$ for their frequencies ranked in decreasing order and $q_{ij}$ for their mutual overlaps, with $q_{ii}=q_*$. The $p_i$ are positive, distinct and sum to one almost surely, and $0<q_{ij}<q_*$ for distinct classes. These properties follow from the one-level sampling argument in \cite[Section 3]{rec} and the absence of an atom at zero. For $b=(b_i)_{i\ge1}\in[-1,1]^{\mathbb N}$ let $\mathcal L(p,q,b)$ be the law of
+\begin{equation}\label{e:L}
+ \eta_a\eta_b q_{I_a I_b}\quad(a\ne b)
+\end{equation}
+where independently for each label one samples an index $I_a$ with weights $p_i$, then a sign $\eta_a$ with mean $b_{I_a}$. Here the letter $b$ in a label subscript denotes a label only. Set
+\begin{equation*}
+ \mathcal S(p,q)=\{\mathcal L(p,q,b):b\in[-1,1]^{\mathbb N}\}.
+\end{equation*}
+Use weak convergence of array laws and the corresponding Hausdorff metric on nonempty compact sets. For definiteness use the metric $D$ of \cite{rec}, summing bounded Lipschitz distances on the first $r$ labels with weights $2^{-r}$ for $r\ge2$. The set in the last display is compact by continuity in the product topology, truncating to finitely many classes and using the small weight of the tail.
+
+\begin{theorem}\label{t:one}
+With the two inputs above,
+\begin{equation}\label{e:main}
+ (\mathcal A_d,\mathcal S_d,\nu_d)
+ \ \Longrightarrow\
+ (\mathcal L(p,q,0),\mathcal S(p,q),\nu)
+\end{equation}
+in distribution over the disorder, for a random measure $\nu$ specified below with $\operatorname{supp}\nu=\mathcal S(p,q)$ almost surely. In particular, given $e,\gamma>0$, there is $c>0$ such that with disorder probability at least $1-\gamma$ for large $d$, each element of $\mathcal S_d$ is within distance $e$ of the pinned laws of at least $cd$ sites of $\mathcal N_x$.
+\end{theorem}
+
+The proof also shows that the upper inclusion in \eqref{e:main} holds when all sites of the volume are allowed as pins. The lower inclusion only uses a diverging number of distinct deterministic sites in the stated distance range. Thus the same Hausdorff limit holds when any additional sites are allowed.
+
+\section{A representation of the spin marks}\label{s:cavity}
+For $h$ distinct prescribed sites the ordinary joint limit has the following input formula. Use $T$ with diagonal one and independent centered Gaussian rows $(Z_j^a)_{a\ge1}$, $j\le h$, conditionally on $T$, each with covariance $\beta^2 T$. Put
+\begin{equation*}
+ L_a=\prod_{j\le h}\cosh Z_j^a,\qquad
+ \mathcal D=\lim_{M\to\infty}\frac1M\sum_{a\le M}L_a .
+\end{equation*}
+The empirical limit exists almost surely and in $L^2$ by exchangeability. To obtain the joint law on $r$ labels, weight these variables by $\mathcal D^{-r}\prod_{a\le r}L_a$, use $T$ restricted to the first $r$ labels as the overlaps and sample independent spins conditional on the fields with means $\tanh Z_j^a$. This formula is for the ordinary model before the last reversal in \cite[Theorem 4.1]{one}.
+
+\begin{lemma}\label{l:marks}
+There exists a random probability measure $\Lambda$ on $[-1,1]^{\mathbb N}$ jointly distributed with $(p,q)$ such that almost surely
+\begin{equation}\label{e:supp}
+ \operatorname{supp}\Lambda=[-1,1]^{\mathbb N}.
+\end{equation}
+The ordinary limiting law with spin marks at every fixed number $h$ of the prescribed sites can be generated as follows. Given $(p,q,\Lambda)$, independently sample
+\begin{enumerate}
+ \item a sequence of class indices $I_a$ with weights $p_i$ and independent fair signs $\xi_a$,
+ \item independent rows $m^j=(m_i^j)_{i\ge1}$ with law $\Lambda$, $1\le j\le h$.
+\end{enumerate}
+Use overlaps $\xi_a\xi_b q_{I_a I_b}$ on distinct labels. Conditional on these latent variables sample spins independently for every site and label, with means
+\begin{equation}\label{e:means}
+ \E[\sigma_{u_j}^a\mid p,q,\Lambda,I,\xi,m]=\xi_a m^j_{I_a}.
+\end{equation}
+\end{lemma}
+
+We prove the lemma using only finite-depth cascades and a limiting argument. The auxiliary measure need not be uniquely specified for the proof.
+
+\subsection{Finite Poisson trees}
+Take a finite grid $0=t_0<t_1<\cdots<t_L=q_*$ and round every off-diagonal magnitude down to the nearest grid point, without changing the diagonal. Write
+\begin{equation*}
+ \alpha_\ell=\mu([0,t_\ell)),\quad 1\le\ell\le L,\qquad \alpha_0=0.
+\end{equation*}
+Then $0<\alpha_1<\dots<\alpha_L<1$. At depth $\ell-1$ of an infinitely branching tree, independently at each vertex, take the jumps $u$ of a Poisson process on $(0,\infty)$ of intensity $\alpha_\ell u^{-1-\alpha_\ell}\dd u$ as the weights of its children. The mass of a leaf is the product of the jumps on its path. Normalize these masses by their sum. Assign to two leaves $t_\ell$ where $\ell$ is the depth of their last common vertex, including $q_*$ for two uses of the same leaf.
+
+Here are details that this representation generates the rounded array. At a vertex write $\alpha=\alpha_\ell$ and $\theta=\alpha_{\ell-1}$. If $W'$ is the total mass of the tree below a child, then the adjusted jumps $A=uW'$ form a Poisson process of intensity $c\alpha a^{-1-\alpha}\dd a$ with $c=\E(W')^\alpha$, and their independent child trees are tilted by $(W')^\alpha/c$. This is the change of variables in the marked intensity. At the last step $W'=1$. Inductively $W=\sum A$ is finite and positive and has Laplace transform $\exp(-c\Gamma(1-\alpha)s^\alpha)$ at $s\ge0$. In particular $W$ has finite moments of orders $0<\theta'<\alpha$ by integrating one minus the Laplace transform against $s^{-1-\theta'}\dd s$. This justifies the construction from the bottom up.
+
+At a vertex whose tree is tilted by its total mass to the power $\theta$ and normalized, sample $n$ labels independently with child probabilities $A/W$. For a specified partition of the labels into $k$ children with block sizes $n_1,\ldots,n_k$ the probability is
+\begin{equation*}
+ \frac{\E\left[ W^{\theta-n}
+ \sum_{j_1,\ldots,j_k\ {\rm distinct}}
+ \prod_{a=1}^k A_{j_a}^{n_a}\right]}{\E W^\theta}
+ =
+ c_{\alpha,\theta}
+ \frac{\alpha^{k-1}\Gamma(k-\theta/\alpha)}{\Gamma(n-\theta)}
+ \prod_{a=1}^k\frac{\Gamma(n_a-\alpha)}{\Gamma(1-\alpha)} ,
+\end{equation*}
+where $c_{\alpha,\theta}$ is fixed by the case $n=1$. Indeed insert the gamma integral for $W^{\theta-n}$. The Poisson formula for distinct points gives the Laplace transform of $W$ times the product of $c\alpha\Gamma(n_a-\alpha)s^{\alpha-n_a}$. Integrating yields the displayed formula.
+
+The ratios give the prediction $(n_a-\alpha)/(n-\theta)$ for joining child $a$ and $(k\alpha-\theta)/(n-\theta)$ for starting a new child. Below distinct children the tilted trees are independent as above, including after the tilt by $W^\theta$ since this tilt depends only on adjusted jumps. Thus the hierarchy can be sampled by these rules recursively from $\theta=0$ at the root. In the rounded cascade, given $N$ old labels, the Ghirlanda--Guerra prediction gives probability $(n_a-\alpha_\ell)/N$ of joining a particular level-$\ell$ class of size $n_a$, by testing an entry against one member at threshold $t_\ell$. Dividing by the corresponding probability of entering its parent gives exactly the same recursive rules. These membership events determine every extension. This proves the required finite representation. In particular the law of its ranked masses and mutual values is that of $(p,q)$ with values rounded down, by the frequencies of infinitely many sampled labels, since the top level is unchanged.
+
+\subsection{Cavity reweighting on the finite tree}
+Use the cavity formula of Section~\ref{s:cavity} on this rounded array. For each site row independently take normal increments on the tree, of variance
+\begin{equation*}
+ r_\ell=\beta^2(t_\ell-t_{\ell-1})
+\end{equation*}
+on edges down to level $\ell$. Write $Y_i^j$ for their sum at leaf $i$ for site $j$. If ordinary labels have indices $I_a$ and signs $\xi_a$, set
+\begin{equation*}
+ Z_j^a=\xi_a\big(Y_{I_a}^j+\beta\sqrt{1-q_*}\,g_j^a\big)
+\end{equation*}
+for independent standard normals $g_j^a$ independent of everything else. These have the required covariance. Given the tree and its increments, the empirical denominator $\mathcal D$ is the mean over a fresh label, hence
+\begin{equation*}
+ \mathcal D=\exp\big(h\beta^2(1-q_*)/2\big)\sum_i p_i\prod_{j\le h}\cosh Y_i^j .
+\end{equation*}
+
+After integrating the independent $g_j^a$, the cavity tilt replaces the label probabilities by weights proportional to $p_i\prod_j\cosh Y_i^j$ and leaves signs fair. The conditional spins are now independent with means $\xi_a\tanh Y_{I_a}^j$. Indeed multiplying the one-spin probability by $\cosh Z$ leaves $e^{\sigma Z}/2$ before Gaussian integration. The outer tree and increments retain their unweighted law, since the normalized label probabilities sum to one.
+
+To describe the new weights use a backward recursion with $F_L(y)=\log\cosh y$ and
+\begin{equation*}
+ F_{\ell-1}(y)=\alpha_\ell^{-1}
+ \log\E\exp\{\alpha_\ell F_\ell(y+Z)\},\qquad Z\sim N(0,r_\ell).
+\end{equation*}
+Each function is 1-Lipschitz by induction. At every edge down to level $\ell$, with parent values $y_j$ and increments $z_j$, replace the jump by
+\begin{equation*}
+ \widetilde u=u\exp\left(\sum_{j=1}^h
+ [F_\ell(y_j+z_j)-F_{\ell-1}(y_j)]\right).
+\end{equation*}
+The new product telescopes to the desired reweighting up to a leaf-independent factor. At a parent the Poisson intensity in $\widetilde u$ remains $\alpha_\ell\widetilde u^{-1-\alpha_\ell}\dd\widetilde u$ and the marks at a child have independent distributions over sites, given for each site by
+\begin{equation}\label{e:kernel}
+ \exp\{\alpha_\ell[F_\ell(y+z)-F_{\ell-1}(y)]\}\,\phi_{r_\ell}(\dd z),
+\end{equation}
+with $\phi_r$ the centered Gaussian law of variance $r$. This follows directly by the same change of variables in the marked intensity, using the recursion to normalize the marks.
+
+Since the jump law is independent of the parent values, the whole transformed jump tree has its original law. Conditional on that tree the marks are generated independently across sites by \eqref{e:kernel}, and independently on child edges given their parent values. This follows inductively down the finite levels by the marked Poisson formula, ordering children by the transformed jumps at each step. Ranking the final leaves by their transformed masses uses the jump tree alone. Hence, denoting by $\Lambda_\pi$ the conditional law of one row $(\tanh Y_i)_{i\ge1}$ in this ranking for grid $\pi$, the claimed representation holds on the rounded tree with this measure.
+
+\subsection{Full support uniformly in the partition}
+Fix $K$ leaves and take the finite union of their paths from the root. Its summed edge variances are at most $K\beta^2 q_*$. Relative to independent centered Gaussian increments on these edges the new law has density $D_\pi$ given by the product of the factors in \eqref{e:kernel}. On one edge the conditional expectation of the reciprocal factor under the original Gaussian law is
+\begin{equation*}
+ \E e^{\alpha_\ell F_\ell(y+Z)}
+ \ \E e^{-\alpha_\ell F_\ell(y+Z)}
+ \le e^{\alpha_\ell^2 r_\ell}.
+\end{equation*}
+The inequality uses Gaussian concentration of a 1-Lipschitz function about its mean. Integrating from the last edges upward gives $\E D_\pi^{-1}\le e^{K\beta^2q_*}$. Thus for any event $A$ of these leaf values the new probability is at least
+\begin{equation}\label{e:cs}
+ e^{-K\beta^2q_*}\,\PP_{\rm original}(A)^2
+\end{equation}
+by Cauchy--Schwarz. All estimates here hold conditional on the transformed jump tree, comparing the transition kernels to ordinary Gaussian increments on this same tree.
+
+If the largest mutual value of distinct leaves among the first $K$ is at most $q_*-\delta$ for some $0<\delta<q_*$, the Gaussian covariance of these $K$ leaf sums has smallest eigenvalue at least $\beta^2\delta$. Indeed the edges above height $q_*-\delta$ on the $K$ paths are disjoint, splitting an edge if needed. The trace is $K\beta^2 q_*$. Thus every fixed closed box $B$ with nonempty interior contained in $(-1,1)^K$ has probability bounded below by a strictly positive constant under these Gaussian sums mapped by $\tanh$, uniformly in the tree and grid, by the normal density on the inverse box. By \eqref{e:cs},
+\begin{equation}\label{e:box}
+ \Lambda_\pi\{m:(m_1,\ldots,m_K)\in B\}\ge c(K,\delta,B,\beta)>0
+\end{equation}
+on this separation event.
+
+\subsection{Passage to the continuous support}
+As the grid mesh decreases to zero, the rounded cavity formula converges to the ordinary input formula on each finite spin and array test. To verify this directly, in either formula approximate $\mathcal D$ by $M^{-1}\sum_{a=r+1}^{r+M}L_a$. The mean-square error is bounded by $\E L_1^2/M$, uniformly finite up to the factor $1/M$, by exchangeability. Indeed the variance about the exchangeable mean is obtained by subtracting the two-distinct-label moment from the one-label second moment, then dividing by $M$. Since both denominators are at least one, the error for a bounded test in the weighted expectation is $O_{r,h}(M^{-1/2})$ times its supremum, by Cauchy--Schwarz and the Gaussian moment bound on $\prod_{a\le r}L_a$. For fixed $M$, finite Gaussian convergence follows from convergence of the covariance matrices under rounding, including singular matrices. Uniform integrability follows from the same moment bounds. This proves the assertion by taking $M$ to infinity.
+
+Take a joint weak limit of the ranked masses, mutual values and $\Lambda_\pi$ along a sequence of grids of vanishing mesh. Compactness in the coordinate topology and weak topology of measures on the compact cube suffices. The first two coordinates have exactly the required joint limit $(p,q)$. For finitely many labels one can pass to this limit in the marked representation by restricting all indices to the first $K$ at error probability bounded by $r\E\sum_{i>K}p_i$, uniformly in the grid. This holds since the ranked weights have the same law at every grid. On finitely many indices all tests involved are continuous in the parameters for bounded continuous overlap tests and spin patterns. Letting $K$ increase gives the marked representation for the original cavity formula.
+
+For each fixed closed box as in \eqref{e:box}, failure of that inequality together with the strict condition $\max_{i<j\le K}q_{ij}<q_*-\delta$ is an open condition in the limiting variables, since probability of a closed set is upper semicontinuous. Thus this event has probability zero in the joint limit. Using countably many rational boxes and positive rational $\delta$ and the almost sure strict separation of each finite list of classes gives \eqref{e:supp}. This proves Lemma~\ref{l:marks}.
+
+\section{The empirical law and the extreme choices}
+In the representation of Lemma~\ref{l:marks}, define the random probability measure
+\begin{equation}\label{e:nu}
+ \nu=\Lambda\circ\big(m\mapsto\mathcal L(p,q,m)\big)^{-1}.
+\end{equation}
+Its support is $\mathcal S(p,q)$ by continuity and full support. Its joint law with the ordinary hierarchy used in Theorem~\ref{t:one} will be determined by finite-site tests, so the possible use of a subsequence in defining $\Lambda$ causes no ambiguity in that theorem.
+
+\begin{lemma}\label{l:emp}
+For distinct deterministic sites $u_1,\ldots,u_h$ in the prescribed distance range,
+\begin{equation*}
+ (\mathcal A_d,\mathcal A_d^{u_1},\ldots,\mathcal A_d^{u_h})
+ \Longrightarrow
+ (\mathcal L(p,q,0),\mathcal L(p,q,m^1),\ldots,\mathcal L(p,q,m^h)).
+\end{equation*}
+This holds jointly with all ordinary sampled overlap entries and the spin marks in Lemma~\ref{l:marks}.
+\end{lemma}
+\begin{proof}
+As in \cite[Section 3]{rec}, for any $r$-label bounded continuous test its empirical average on ordered distinct tuples of $L$ labels has conditional variance $O_r(1/L)$ times the squared supremum norm, by conditional independence on disjoint tuples. This applies to the entries in \eqref{e:reverse} as well as the ordinary array. It identifies every limiting law coordinate by first passing to the limit at fixed $L$, then letting $L\to\infty$, on a countable determining class. In Lemma~\ref{l:marks} the labels with their marks are independent given $(p,q,\Lambda,m^1,\ldots,m^h)$, with the entries formed as pair functions of the labels. In \eqref{e:reverse} the new sign for a label is $\xi_a\sigma_{u_j}^a$, with mean $m^j_{I_a}$ given its index and these parameters. This gives exactly the laws displayed above.
+\end{proof}
+
+Taking independent uniform sites in $\mathcal N_x$, coincident choices among any fixed $h$ occur with probability $o(1)$. Lemma~\ref{l:emp} holds uniformly in the distinct choices by the deterministic-sequence assertion. Conditional on the disorder the resulting pinned law coordinates for independent site choices are independent samples of $\nu_d$. Thus the joint convergence of $(\mathcal A_d,\nu_d)$ to $(\mathcal L(p,q,0),\nu)$ follows by testing products of integrals of bounded continuous functions against $\nu_d$. These tests together with continuous functions of $\mathcal A_d$ determine the joint law by compactness and polynomial approximation.
+
+The pair $(p,q)$ is recoverable measurably from $\mathcal L(p,q,0)$. Indeed sample its absolute array, take the equivalence classes at $q_*$ and their ranked frequencies and read their mutual magnitudes. This operation on arrays is Borel, using classes by least representatives and frequency limits with an arbitrary default on failure. It recovers the given parameters almost surely by independent sampling. Integrating the resulting coordinates against the array law gives the claimed measurable recovery.
+
+\begin{lemma}\label{l:upper}
+For any site $z=z(w)$ chosen by the disorder, with no distance restriction, in any joint limit of $(\mathcal A_d,\mathcal A_d^z)$ the second coordinate belongs almost surely to the set $\mathcal S(p,q)$ associated with the first.
+\end{lemma}
+\begin{proof}
+Include ordinary labels and their binary spins at $z$ as coordinates of a further subsequential limit. The ordinary sampled array has law $T$. The same empirical mean-square estimates as in Lemma~\ref{l:emp} apply at the disorder-dependent site. They give almost sure convergence to the two law coordinates on a countable determining family along the dyadic sample sizes by summability. On the ordinary limiting array we may use its signed representation with classes and orientations, extending to the joint law by conditional sampling if necessary. Its first law coordinate is $\mathcal L(p,q,0)$ by empirical frequencies.
+
+On each realization pass to a further subsequence of the dyadic sizes on which the fractions in each class with $\xi_a\sigma_z^a=+1$ converge, denoting their limits as proportions within class by $(1+b_i)/2$. Such a subsequence exists by compactness and all class frequencies are positive. The empirical distribution on classes and transformed signs then converges in total variation, by convergence of every coordinate and unit sum. Sampling with replacement instead of using distinct labels changes empirical tests on $r$ labels by $O_r(1/L)$ times their norm. Thus the empirical tests of \eqref{e:reverse} converge to those of $\mathcal L(p,q,b)$ on this subsequence. The second law coordinate must belong to $\mathcal S(p,q)$.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{t:one}]
+In any joint subsequential limit adjoin a Hausdorff limit $\mathcal S$ of the random sets and the limits of pinned law coordinates chosen nearest to each of a fixed countable dense set of array laws, using deterministic tie rules. Compactness gives such subsequences. The support of $\nu$ lies in $\mathcal S$, since concentration of a probability on a compact set is closed under simultaneous weak and Hausdorff convergence. Thus $\mathcal S(p,q)\subset\mathcal S$. The nearest choices remain nearest to the dense test points by continuity of distance under Hausdorff convergence. Each belongs to $\mathcal S(p,q)$ by Lemma~\ref{l:upper}. Together they are dense in $\mathcal S$, so $\mathcal S\subset\mathcal S(p,q)$. The first law coordinate determines the latter set measurably, proving joint convergence. The same proof permits arbitrary additional sites in the sets, keeping the empirical measure for the original sites.
+
+For any $e>0$, the function
+\begin{equation*}
+ (S,\nu')\longmapsto\inf_{L\in S}\nu'\{L':D(L,L')< e\}
+\end{equation*}
+is lower semicontinuous under these convergences. Indeed take nearly minimizing points and a convergent subsequence, and use open balls of smaller radius about the limiting point. At the limiting pair it is strictly positive by compactness and full support. Hence for any given $\gamma>0$ some $c>0$ gives the asserted bound by the open-set inequality. This argument also works for the empirical law of any diverging number of distinct prescribed sites in the specified distance range.
+\end{proof}
+
+\section{A positive density of spin predictors}
+The same representation strengthens the multiplicity of neighboring predictors in \cite{pins}. Fix $r$ ordinary reference samples and a sign function $f$ on $[-1,1]^r$ odd off zero and continuous almost surely at $(T_{1,r+1},\ldots,T_{r,r+1})$. Write
+\begin{equation*}
+ e_z=G_w\{\tau:\tau_z\ne f(R_{1,\tau},\ldots,R_{r,\tau})\},
+\end{equation*}
+with $\tau$ a fresh sample and $R_{a,\tau}$ its overlap with reference $a$.
+\begin{corollary}\label{c:pred}
+Given $e,\gamma>0$ there is $c>0$ such that with probability at least $1-\gamma$ for large $d$ over the disorder and references, at least $cd$ sites $z\in\mathcal N_x$ have $e_z<e$.
+\end{corollary}
+\begin{proof}
+For any finite number of distinct sites, the joint limits of $e_z$ are given by Lemma~\ref{l:marks} using empirical averages of the errors over $L$ additional samples. These have conditional mean-square error at most $1/L$ given the disorder and references, and the finite tests converge by the continuity assumption. In the representation, conditional on the parameters, reference indices and signs and the response rows, the limiting errors are
+\begin{equation*}
+ e(m^j)=\sum_i p_i\frac{1-s_i m_i^j}2,\qquad
+ s_i=f\big((\xi_a q_{I_a i})_{1\le a\le r}\big).
+\end{equation*}
+Indeed the target on a fresh label in class $i$ is its sign times $s_i$ by oddness and the strict positivity of the interclass values. By uniform site sampling as above, the empirical distribution of the $e_z$ converges in distribution to the pushforward of $\Lambda$ by $m\mapsto e(m)$. This continuous map is zero at $m=s$, so the limiting measure gives positive mass to $[0,e)$ almost surely by \eqref{e:supp}. Lower semicontinuity of this mass gives the result.
+\end{proof}
+
+In particular for any event $A$ of the overlap vector disjoint from its negative and with limiting boundary probability zero, a positive fraction of the unordered pairs can approximate $A$ by both spins positive, with prescribed fixed accuracy and confidence. Indeed take two odd signs equal to $+1$ on $A$, $-1$ on $-A$, and opposite elsewhere off zero using the sign of the first coordinate with ties resolved by the first nonzero coordinate. Apply Corollary~\ref{c:pred} twice, since the first overlap is nonzero almost surely in the limit. Excluding equal sites and dividing by two for unordered pairs retains a positive fraction. The union bound for the two errors yields the asserted approximation, with any error at a zero vector also negligible by ordinary convergence. This gives \eqref{e:selectorlocal} below independently of the tilted-field method in \cite{pins}. Specifically for each $0<t<q_*$ with $\mu\{t\}=0$,
+\begin{equation}\label{e:selectorlocal}
+ \E\av{\min_{z\ne z'\in\mathcal N_x}
+ G_w\big(\{\tau_z=\tau_{z'}=+1\}\triangle
+       \{R_{1,\tau}>t\}\big)}\longrightarrow0
+\end{equation}
+where the brackets denote expectation of the reference at fixed disorder. Boundedness allows the fixed accuracy and failure probability to be sent to zero. This is the selection input in \cite{rec}.
+
+\section{Recovering correlations at prescribed sites}
+
+We use the optimization rule of \cite{rec}. For a pair $e=\{z,z'\}\subset\mathcal N_x$ write $P_e=\{\sigma_z=\sigma_{z'}=+1\}$ and
+\begin{equation*}
+ C_{uv}=\av{\sigma_u\sigma_v},\qquad
+ a_e=(1+C_{zz'})/4,\qquad
+ M_e(u)=\frac{C_{zu}+C_{z'u}}{1+C_{zz'}}.
+\end{equation*}
+Here and below the brackets are ordinary Gibbs expectations at the given disorder. Spin reversal gives $a_e=G_w(P_e)$ and $M_e(u)=G_w(\sigma_u\mid P_e)$. Set $B_{ef}=m^{-1}\sum_{u\sim x}M_e(u)M_f(u)$.
+
+Choose at most $K$ pairs maximizing $\sum_e 2a_e$ subject to $B_{ee}\ge q_*-\epsilon$ and $|B_{ef}|\le q_*-\delta$ for distinct chosen pairs. Order by decreasing mass with deterministic tie breaking. Denote the chosen pairs by $e_i$ and write $\widehat p_i=2a_{e_i}$, padding with zeros on unused slots.
+
+\begin{theorem}\label{t:cor}
+For each fixed even $h$ and distinct deterministic sites $u_1,\ldots,u_h$ of distance $d^{o(1)}$ from $x$,
+\begin{equation}\label{e:rec}
+ \limsup_{K\to\infty}\limsup_{\delta\downarrow0}
+ \limsup_{\epsilon\downarrow0}\limsup_{d\to\infty}
+ \E\left|
+ \left\langle\prod_{j=1}^h\sigma_{u_j}\right\rangle
+ -\sum_i\widehat p_i\prod_{j=1}^h M_{e_i}(u_j)
+ \right|^2=0 .
+\end{equation}
+Thus the two-point matrix on the neighborhood, together with the correlations of the test spins with that neighborhood, recovers the actual quenched correlation at these specified sites. Odd correlations vanish by spin reversal.
+\end{theorem}
+\begin{proof}
+Use the successive limits of \cite[Sections 4--6]{rec} with $K,\delta$ fixed, adjoining the spin marks at the test sites and the numerical conditional means $M_{e_i}(u_j)$. The selection input follows from \eqref{e:selectorlocal}. For clarity recall the conclusion of the optimization comparison. In any of these successive limits, on the event
+\begin{equation*}
+ H_\delta=\{q_{ik}<q_*-\delta\text{ for }1\le i<k\le K\}
+\end{equation*}
+the weights satisfy $\widehat p_i=p_i$, and all ordinary labels marked by $P_{e_i}$ are precisely one oriented half of class $i$, simultaneously for every occupied slot. All $K$ slots are occupied there.
+
+The marginal law of the sampled ordinary array with test spins is given by Lemma~\ref{l:marks}, so one may attach its latent variables by conditional sampling. The sign representation agrees with any other up to an overall reversal, since all interclass magnitudes are positive. Thus the selected oriented half in each class $i\le K$ has sign $b_i\in\{-1,1\}$ in this representation. By the law of large numbers the average of test spin $j$ over all labels in this half equals $b_i m^j_i$ in the limit. This assertion holds simultaneously for both halves and every class. It remains valid when the chosen half depends on the spin data.
+
+On the other hand the numerical conditional means are identified by exactly these empirical averages since
+\begin{equation*}
+ a_{e_i}M_{e_i}(u_j)=
+ \av{\one_{P_{e_i}}\sigma_{u_j}}.
+\end{equation*}
+Apply the conditional empirical variance bound to the right side, then divide by the limiting $p_i/2>0$. Thus the selected means are $b_i m_i^j$ on $H_\delta$. Averaging the product of test spins over ordinary labels gives the limiting ordinary expectation $\sum_{i\ge1}p_i\prod_{j=1}^h m_i^j$ by conditional independence in the representation and evenness of $h$. The estimator subtracts the first $K$ terms exactly on $H_\delta$, since $b_i^h=1$. Its squared error is at most $(\sum_{i>K}p_i)^2$ there and at most $(1+K)^2$ elsewhere. For fixed $K$ the probability of $H_\delta^c$ tends to zero with $\delta$, and then the expected squared tail tends to zero with increasing $K$. This proves \eqref{e:rec}.
+\end{proof}
+
+For an odd number of repeated occurrences of one site in a test one can first cancel pairs of equal spins. More generally the theorem for all even products determines the joint spin probabilities on any fixed number of prescribed sites, by the finite Fourier expansion on the sign cube. The finite set of products can use a common choice of the optimization parameters. This does not assert a uniform bound over choices of the test sites made after observing the disorder.
+
+\begin{thebibliography}{9}\small
+\bibitem{local} EA project. \texttt{EA\_zero\_RPC.tex}.
+\bibitem{lop} P.~Lopatto. \emph{Parisi measure of the Sherrington--Kirkpatrick model with external field}. \href{https://arxiv.org/abs/2610.00127}{arXiv:2610.00127}, Appendix B.
+\bibitem{one} EA project. \texttt{EA\_zero\_one\_spin.tex}.
+\bibitem{window} EA project. \texttt{EA\_zero\_windows.tex}.
+\bibitem{rec} EA project. \texttt{EA\_zero\_reconstruction.tex}.
+\bibitem{pins} EA project. \texttt{EA\_zero\_two\_pins.tex}.
+\end{thebibliography}
+\end{document}

@@ -1,0 +1,291 @@
+\documentclass[11pt]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,microtype}
+\usepackage[a4paper,margin=1.08in]{geometry}
+\usepackage[colorlinks=true,allcolors=blue]{hyperref}
+\newcommand{\E}{\mathbb E}
+\newcommand{\Cov}{\operatorname{Cov}}
+\newcommand{\tr}{\operatorname{tr}}
+\newcommand{\HS}{\mathrm{HS}}
+\newcommand{\diag}{\operatorname{diag}}
+\newcommand{\av}[1]{\langle #1\rangle}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\numberwithin{equation}{section}
+\setlength{\emergencystretch}{1em}
+\title{Which shared bonds prevent disorder chaos?\\Mixed temperatures and spatially varying noise}
+\author{EA project research note}
+\date{17 December 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+For zero-field Ising spin glasses with Gaussian interactions, the shared part of two disorders determines whether bond chaos holds uniformly over deterministic choices of bond weights. We allow arbitrary signs of the individual correlations and two different inverse temperatures bounded away from zero, including ground states. The same criterion characterizes subextensive covariance of the two free energies. To estimate the overlap on strongly coupled bonds even when their disorders are independently refreshed, we contract matchings before applying an earlier estimate for even subgraphs. The mixed-temperature converse uses positivity of a trace of two positive semidefinite Hessians and a polynomial derivative estimate. This note builds on the project's graph and weighted-profile papers.
+\end{abstract}
+
+\section{Statements}
+
+On a finite simple graph with $n$ sites write $s_e>0$ for bond variances,
+\[
+ v_i=\sum_{e\ni i}s_e\le1,\qquad L^2=\sum_e s_e,\qquad
+ v=2L^2/n\ge v_0>0.
+\]
+For $\sigma_e=\sigma_i\sigma_j$ at $e=ij$ set
+\[
+ H_J(\sigma)=\sum_e\sqrt{s_e}J_e\sigma_e,\qquad
+ F_\beta(J)=\beta^{-1}\log\left(2^{-n}\sum_{\sigma\in\{-1,1\}^n}
+                                 e^{\beta H_J(\sigma)}\right).
+\]
+Use $F_0=0$ and $F_\infty=\max_\sigma H_J(\sigma)$. For each edge take a standard bivariate Gaussian pair $(J_e,J'_e)$ with correlation $tc_e$, independently between edges. Here $0\le t\le1$ and $-1\le c_e\le1$ may vary across the sequence. Given the disorders take conditionally independent Gibbs samples $\sigma,\tau$ at respective inverse temperatures $\beta_1,\beta_2$, with uniform maximizers at infinity. Define
+\begin{align*}
+ Q_d&=L^{-2}\sum_e d_e s_e\sigma_e\tau_e,\qquad
+ A=\frac2n\sum_e c_e^2s_e^2,\qquad
+ C(t)=\frac2n\Cov\big(F_{\beta_1}(J),F_{\beta_2}(J')\big).
+\end{align*}
+The subscript $1$ denotes constant weight one, and $Q_c$ uses the signed correlation profile. The normalization is common to all weights.
+
+\begin{theorem}\label{thm}
+Along any such sequence with $n\to\infty$, $\beta_1,\beta_2\in[\beta_0,\infty]$ for a fixed $\beta_0>0$, and $\epsilon\le t\le1-\epsilon$ for a fixed $\epsilon>0$, the following are equivalent:
+\begin{equation}\label{criterion}
+ A\longrightarrow0,\quad C(t)\longrightarrow0,\quad
+ \E Q_c\longrightarrow0,\quad
+ \sup_{|d_e|\le1}\E Q_d^2\longrightarrow0 .
+\end{equation}
+The supremum is over deterministic weights. The equivalence of the first two conditions holds for $\epsilon\le t\le1$. If $\beta_1=\beta_2$ and $c_e\ge0$, one can add $\E Q_1\to0$ or $\E Q_1^2\to0$ to \eqref{criterion}. The upper bound on the supremum assuming $A\to0$ is uniform over \emph{all} $\beta_1,\beta_2\in[0,\infty]$.
+\end{theorem}
+
+In particular, equal positive correlations on every edge give the mixed-temperature extension of \cite{weighted}. When $c_e$ indicates a subset of edges, even the overlap on its complement vanishes under the stated criterion. No assumption of diffuseness on the complement is required. At $t=1$ the covariance conclusion does not imply vanishing overlap. For instance identical disorders at zero temperature yield $Q_1=1$ almost surely even for the normalized complete graph.
+
+Negative correlations require care. On a matching of even cardinality with $s_e=1$ and half the $c_e$ equal to $+1$, half to $-1$, $A=1$ yet $\E Q_1^2\to0$. Indeed the products $\sigma_e\tau_e$ are independent with means of the same magnitude and opposite signs. The signed weight $d=c$ detects their common bias. Lemma~\ref{cut} below gives a converse using $Q_1$ alone for a class of nonconstant positive profiles at unequal temperatures. The full case of nonnegative $c$ and unequal temperatures remains unsettled here.
+
+\section{Mixed lower bounds}
+
+Write $r_e=|c_e|$, $D=\diag(r_e)$, and let $S$ be the diagonal sign matrix of $c$ using $+1$ at zero. We work with $X=J$ and $X'=SJ'$, of cross covariance $tD$, and
+\[
+ f_1(x)=F_{\beta_1}(x),\qquad f_2(x)=F_{\beta_2}(Sx).
+\]
+Both are convex and $L$-Lipschitz. Let $b_{i,\alpha}$ be their orthonormal Hermite coefficients, $k=|\alpha|$, $r^\alpha=\prod_e r_e^{\alpha_e}$ with $0^0=1$. Each function is invariant under flipping edge signs incident to any one site. Thus nonzero coefficients have even incidence at every vertex, counting multiplicity. In particular there is no degree one, and the only degree-two terms use one coordinate twice.
+
+\begin{lemma}\label{lower}
+For $\beta_i\ge\beta_0>0$ and $0\le t\le1$,
+\[
+ v\E Q_c\ \ge\ \frac{b\,t A}{\log^2(e/A)},\qquad
+ C(t)\ \ge\ \frac{b\,t^2 A}{2\log^2(e/A)}
+\]
+for some $b=b(\beta_0)>0$, using zero at $A=0$. When the edges with $c_e\ne0$ form a bipartite graph, one power of $\log(e/A)$ suffices. At equal temperatures with $c_e\ge0$,
+\[
+ v\E Q_1\ge b\,t\,\frac{2}{n}\sum_e c_e s_e^2\ge b\,t A.
+\]
+\end{lemma}
+\begin{proof}
+The gradient identity for the Gibbs mean, valid almost everywhere also at infinity, gives
+\begin{align}
+ M(t):=v\E Q_c
+ &=\frac2n\E\big[\nabla f_1(X)^\top D\nabla f_2(X')\big]\nonumber\\
+ &=\frac2n\sum_{k\ge2}\sum_{|\alpha|=k} k t^{k-1} r^\alpha b_{1,\alpha}b_{2,\alpha}=C'(t).
+ \label{response}
+\end{align}
+Indeed the covariance expansion has multiplier $t^k r^\alpha$. Absolute coefficient mass of $M$ is at most $2L^2/n\le1$ by Cauchy--Schwarz and $\sum_\alpha k b_{i,\alpha}^2\le L^2$. For finite temperatures Gaussian differentiation yields
+\[
+ M'(t)=\frac2n\E\tr\big[D\nabla^2f_1(X)D\nabla^2f_2(X')\big]\ge0
+ \qquad(0<t<1).
+\]
+The trace is nonnegative because $D\nabla^2f_1 D$ and $\nabla^2 f_2$ are positive semidefinite. Dominated convergence of gradients gives monotonicity also when either temperature is zero in physical units. Hence $0=M(0)\le M(t)$.
+
+For $h_{i,e}=\E[J_e\av{\sigma_e}_{\beta_i,J}]$ the single-edge estimate of \cite[Section 2]{weighted} gives $h_{i,e}\ge b_0\sqrt{s_e}$ with $b_0>0$ depending only on $\beta_0$. The sign change in $f_2$ preserves its individual quadratic coefficients, so
+\[
+ b_{i,2\mathbf e_e}=\sqrt{s_e/2}\,h_{i,e},
+ \qquad M'(0)=\frac2n\sum_e r_e^2s_e h_{1,e}h_{2,e}\ge b_0^2 A .
+\]
+For equal temperatures and nonnegative $c$ all coefficients of the ordinary gradient response are nonnegative, by Hermite orthogonality for each edge derivative evaluated at two positively correlated arrays. Keeping the linear term proves the assertion for $Q_1$.
+
+For the mixed response suppose $A,t>0$, take $z=\min(t,1/2)$ and truncate $M$ at Taylor degree $N\ge1$ to form $P$. On $[0,z]$ we have $\|P\|_\infty\le M(z)+z^{N+1}$. Markov's polynomial inequality on this interval gives
+\[
+ b_0^2 A\le P'(0)\le 2N^2\big(M(z)/z+z^N\big).
+\]
+Take $N=\lceil B\log(e/A)\rceil$ with $B=B(\beta_0)$ large enough that $2N^2 2^{-N}\le b_0^2 A/2$. As $z\ge t/2$ this proves the first bound. If the shared graph is bipartite then every surviving $\alpha$ in \eqref{response} has even total degree by summing incidences over one shore. Thus $M$ is odd, and Bernstein's polynomial inequality at zero on $[-z,z]$ replaces $2N^2$ by $N$. Integrating from zero proves the covariance bounds.
+\end{proof}
+
+
+\subsection{Ordinary bond overlap for a class of inhomogeneous correlations}
+
+Let $E_*=\{e:c_e\ne0\}$. For a vertex subset $B$, let $\partial B$ denote the edges having exactly one endpoint in $B$. The following statement uses only convexity and the sign symmetry of the Hamiltonian.
+
+\begin{lemma}\label{cut}
+Suppose $\gamma>0$, $\lambda_B\ge0$, and on $E_*$ the weights satisfy
+\[
+ \frac{d_e}{c_e}=\gamma+\sum_B\lambda_B\,\mathbf1_{\{e\in\partial B\}}.
+\]
+Suppose further that each tested edge outside $E_*$ with $d_e\ne0$ joins two different components of the graph with edge set $E_*$. Then at any two inverse temperatures and $0\le t\le1$,
+\[
+ \E Q_d\ge\gamma\,\E Q_c .
+\]
+\end{lemma}
+\begin{proof}
+For a correlation vector $z\in(-1,1)^E$, write $K(z)$ for $2/n$ times the covariance of the two free energies at correlations $z_e$. Use the original unsigned Hamiltonian at each input. At finite positive inverse temperatures, Gaussian differentiation gives
+\[
+ \partial_e K(z)=\frac{2s_e}n\E_z[\sigma_e\tau_e],
+ \qquad
+ \nabla^2 K(z)=\frac2n\E_z\big[\nabla^2 F_{\beta_1}(J)\circ\nabla^2F_{\beta_2}(J')\big]\succeq0 .
+\]
+The circle denotes entrywise product, and positivity follows from the Schur product theorem. Gauge symmetry leaves $K$ unchanged if all signs on a cut are reversed. The supporting-plane inequality between $tc$ and the vector obtained by this sign change therefore gives
+\[
+ \sum_{e\in\partial B} c_e s_e\,\E_{tc}[\sigma_e\tau_e]\ge0
+ \quad (0<t<1).
+\]
+If $c_e=0$ and the endpoints belong to different components of $E_*$, flipping one such component of the first system preserves the joint law and negates $\sigma_e\tau_e$. Its expectation vanishes. Summing the inequalities with weights $\lambda_B$ proves the lemma. The endpoints and infinite inverse temperatures follow by continuity, using almost sure uniqueness of the maximizing bond word at each marginal.
+\end{proof}
+
+In particular, suppose all $c_{ij}>0$ and $1/c_{ij}=\gamma+u_i+u_j$ with $u_i\ge0$ and $\gamma$ bounded below by a positive constant. Taking singleton cuts gives the ordinary-overlap equivalence at unequal temperatures as well. On a forest all positive correlation profiles qualify, since a single edge is a cut and $1/c_e\ge1$. A general correlation profile need not satisfy the hypothesis, as every nonnegative combination of cuts satisfies the triangle inequalities on each triangle.
+
+
+\section{A restricted low-degree estimate}
+
+We state the extra step needed from the spectral proof of \cite{bond}. For either $f=f_i$ write $b_\alpha$ for its coefficients. Set
+\[
+ R(B)=\log(e+B)\exp\{-2\sqrt{\log(e+\log(e+B))}\},\qquad K=\lfloor R(B)\rfloor .
+\]
+We use sufficiently large $B$ and universal positive constants $c,C$, which may change between occurrences.
+
+\begin{lemma}\label{spectral}
+Let $H$ be any fixed matching of edges of weight $s_e>1/B$, possibly empty. Let $\mathcal I$ consist of indices supported on $H\cup\{e:s_e\le1/B\}$ with $\alpha_e\le1$ on $H$. Then
+\[
+ \sum_{\alpha\in\mathcal I,\ 1\le|\alpha|\le K} |\alpha| b_\alpha^2
+ \le C n e^{-cK}.
+\]
+\end{lemma}
+\begin{proof}
+The smoothing $T_q f$ at $q=\exp(-1/K)$ uses the entire original Gaussian space. Its Hessian $A_q$ is positive semidefinite with $\E\tr A_q\le Cn$ and $\E\tr A_q^2\le CKn$ by Gaussian integration by parts and the Dirichlet bound, as in \cite{weighted}. The possible coordinate sign changes preserve these estimates. For repeated light coordinates, scalar monotonicity at a fixed edge as in \cite[Section 3]{weighted} gives
+\[
+ \sum_{s_e\le1/B}\sum_{\alpha_e\ge2}\alpha_e b_\alpha^2
+ \le C\sum_{s_e\le1/B}s_e h_e
+ \le C B^{-1/2}\sum_e\sqrt{s_e}h_e
+ \le Cn/\sqrt B .
+\]
+Here $h_e\ge0$ and the last sum is the expected Gibbs energy, bounded by the expected maximum. Multiplying by $K$ suffices.
+
+Fix $2\le k\le K$ and a square-free set of $k$ edges in the family with nonzero coefficient. Contract the entire matching $H$ into blocks of one or two sites and delete all matching edges from the set. The light edges give a nonempty even multigraph on blocks. Even incidence follows by summing original incidences in each block, and a matching alone has no nonempty even subset. There are no loops by simplicity and there are at most four parallel edges per pair of blocks. Keep all coordinates distinct.
+
+We give the details for using \cite[Sections 2, 4, 5]{bond} on this family. Form $W_{iv}$ for distinct blocks as the sum of $b_\alpha^2$ over these sets in which $i,v$ belong to the same nontrivial component of the light multigraph, and set $W_{ii}=1$. Each light edge has total mass at most $\E|\partial_e f|^2\le1/B$. Each block has incident light mass at most two. Thus $W_{iv}\le2$ and row sums are at most $1+2K$. Discard sets using any light edge $iv$ with $W_{iv}>B^{-1/2}$, at cost at most $CnK/\sqrt B$ including the factor four. Also discard sets with a triple of distinct blocks in one component satisfying $W_{iv}<e^{-2K}W_{ix}W_{xv}$, at cost at most $n(1+2K)^2e^{-2K}$.
+
+The distances $2K-\log W_{iv}$ for distinct blocks of each remaining nontrivial component, zero on the diagonal, form a metric. Every light edge of the component has length larger than $h=(\log B)/2$. Choose a simple cycle, allowing two parallel edges. For a cycle of length at least three apply the metric lemma of \cite[Section 5]{bond}. For two parallel edges simply take the full cycle. In both cases there is a segment with distinct first and last light edges $e,f$, starting at $i$, ending at $x$, with
+\[
+ W_{ix}\ge B^{-1/2},\qquad W_{iv}\le W_{ix}/\lambda
+ \quad\text{for all interior blocks }v,
+\]
+where
+\[
+ \lambda=\exp(\Delta-2K),\quad
+ \Delta=2^{-2\lceil\sqrt{\log_2 K}\rceil-4}h .
+\]
+Make all choices deterministically.
+
+Set $L_i(g)^2=\max(W_{iu},W_{iv})$ for a light edge $g=uv$ and zero on other coordinates. In particular $L_i(e)=1$, $L_i(f)^2=W_{ix}$ for large $B$. Put $A_i=L_i A_qL_i$ using diagonal matrices. Then $\sum_i\E\tr A_i\le CKn$ and $\sum_i\E\tr A_i^2\le CK^2n$. The test matrix $B_i$ adds
+\[
+ \frac{q^k b_\alpha}{L_i(e)L_i(f)}
+ \prod_{g\in\operatorname{supp}\alpha\setminus\{e,f\}} X_g
+\]
+to both $(e,f),(f,e)$ for each retained index assigned to $i$. Here $X$ is the standard Gaussian input of $f$. In particular all original matching coordinates of the monomial remain in the product. Hermite orthogonality gives
+\[
+ B_*:=2q^{2k}\sum_{\rm retained} b_\alpha^2
+ =\sum_i\E\tr A_i B_i,\qquad
+ \sum_i \E\tr B_i^2\le\sqrt B\,B_* .
+\]
+In each tensor representation of the matrix polynomial, label a row or column by all endpoint blocks of its listed light edges, including its distinguished edge. Ignore matching coordinates when assigning labels. The segment uses only light edges and switches sides at some interior block $v$. The sum of squared entries assigned to that block for root $i$ is at most $2q^{2k}W_{iv}/(\lambda W_{iv})\le2/\lambda$, including both orientations and using the factorial normalization of \cite[Section 2]{bond}. There are at most $2k$ labels per row or column. Thus the matrix moment lemma there and the trace H\"older estimate there with power parameter $8K$ give
+\[
+ B_*\le n\exp\{CK\log K+C(\log B)/K-c\Delta\}.
+\]
+This is at most $Cn e^{-cK}$ since $\Delta\gg K\log K$ and $\Delta\gg(\log B)/K$. Summation with the degree factors and inclusion of the discarded terms proves the lemma.
+\end{proof}
+
+\section{Conditional second moments}
+
+Assume $0\le t\le1-\epsilon$ and use independent standard arrays $W,Z_1,Z_2$ to write
+\[
+ X=\sqrt{tD}\,W+U Z_1,\qquad X'=\sqrt{tD}\,W+U Z_2,\qquad
+ U=(I-tD)^{1/2}.
+\]
+For one sample use $f$ from the preceding section and let $V$ be its Gibbs vector with coordinates $\sqrt{s_e}\sigma_e$ for the first system and $S_{ee}\sqrt{s_e}\tau_e$ for the second. The mean conditional on the Gaussian input is $\nabla f$. For a deterministic edge subset $I$ put
+\[
+ M_I=L^{-2}\E[V_I V_I^\top\mid W].
+\]
+It is positive semidefinite with trace at most one. For any weights supported on $I$ with $|d_e|\le1$, conditioning on $W$ and using Hilbert--Schmidt Cauchy--Schwarz gives
+\begin{equation}\label{test}
+ \E Q_d^2\le\big(\E\|M_I^{(1)}\|_{\HS}^2\ \E\|M_I^{(2)}\|_{\HS}^2\big)^{1/2}.
+\end{equation}
+Indeed the conditional trace is $\tr(M_I^{(1)} D' M_I^{(2)} D')$ for the diagonal contraction $D'=\diag(d_e S_{ee})_{e\in I}$.
+
+\begin{lemma}\label{output}
+Let $I$ be either the set of all edges with $s_e\le1/B$ or any matching of edges with $s_e>1/B$. For $K$ as in Lemma~\ref{spectral},
+\[
+ \E\|M_I\|_{\HS}^2
+ \le C_{v_0,\epsilon}\big(n^{-1/2}+e^{-c\epsilon K}+K^2\sqrt{AB}\big)
+\]
+uniformly over inverse temperatures.
+\end{lemma}
+\begin{proof}
+First take $1/L\le\beta<\infty$, and let
+\[
+ a=\E[\nabla_I f\mid W],\qquad T=\E[(\nabla^2f)_{II}\mid W],
+\]
+with derivatives evaluated at the relevant Gaussian input. At fixed $W$ the convex function $z\mapsto f(\sqrt{tD}\,W+Uz)$ is $L$-Lipschitz. The convex smoothing lemma of \cite[Section 6]{bond} with unit noise gives
+\[
+ \Cov(U\nabla f\mid W)\preceq C L\, U \E[\nabla^2 f\mid W]U .
+\]
+As $U$ is invertible we can cancel it by congruence and restrict to $I$. The conditional Gibbs covariance at fixed input equals $\beta^{-1}\nabla^2 f$. Thus $M_I\preceq L^{-2}aa^\top+C L^{-1}T$.
+
+Taking trace against $M_I$, separate the diagonal of $T$ before applying Cauchy--Schwarz. Since $(M_I)_{ee}=s_e/L^2$ and $\E\tr T\le\E\tr\nabla^2 f\le Cn$ by Gaussian integration by parts,
+\begin{align*}
+ \E\tr M_I^2
+ &\le L^{-2}\E\|a\|^2+C n/L^3+
+  C L^{-1}\E\big[\|M_I\|_{\HS}\|T_{\rm off}\|_{\HS}\big]\\
+ &\le L^{-2}\E\|a\|^2+C n/L^3+
+  \tfrac12\E\tr M_I^2+C L^{-2}\E\|T_{\rm off}\|_{\HS}^2 .
+\end{align*}
+Here $T_{\rm off}$ has the same off-diagonal entries as $T$ and zero diagonal. This step avoids charging two marked derivatives on the same heavy edge.
+
+For $k=|\alpha|$ the Hermite identities are
+\begin{align*}
+ \E\|a\|^2
+ &=\sum_{k\ge1}\sum_{|\alpha|=k}b_\alpha^2 t^{k-1}
+       \sum_{e\in I}\alpha_e r^{\alpha-\mathbf e_e},\\
+ \E\|T_{\rm off}\|_{\HS}^2
+ &=\sum_{k\ge2}\sum_{|\alpha|=k}b_\alpha^2 t^{k-2}
+       \sum_{e\ne f\in I}\alpha_e\alpha_f
+            r^{\alpha-\mathbf e_e-\mathbf e_f}.
+\end{align*}
+Terms with a negative exponent are omitted. The tail $k>K$ costs $C_\epsilon n e^{-c\epsilon K}$ by the Dirichlet bound. At $k\le K$, if any remaining factor after differentiation uses a heavy edge $g$ with $s_g>1/B$, the multiplier in $r$ is at most $r_g$. Summing all such terms costs at most
+\[
+ 2K^2\sum_{s_g>1/B} r_g\sum_{\alpha_g\ge1} b_\alpha^2
+ \le 2K^2\sum_{s_g>1/B}r_gs_g
+ \le C n K^2\sqrt{AB}
+\]
+by Cauchy--Schwarz and $\#\{g:s_g>1/B\}\le nB/2$. Every other term has all heavy edges among the marked derivatives and each appears once. Lemma~\ref{spectral}, with empty matching for light output and $H=I$ for matching output, bounds their contribution by $Cn K e^{-cK}$. This proves the claim by adjusting $c$. The same estimate at $\beta=\infty$ follows by bounded convergence of the conditional second moments.
+
+If $0\le\beta L<1$, under the uniform spin law $\E_0 V_I V_I^\top=\diag(s_e)_{e\in I}$ by simplicity. For a Hilbert--Schmidt unit matrix $P$ we have $\E_0(V_I^\top P V_I)^2\le L^2\E_0\|P V_I\|^2\le L^2$. The normalized partition function is at least one by Jensen. Conditional Cauchy--Schwarz with the Gibbs numerator then yields $\|M_I\|_{\HS}^2\le L^{-2}\E[\E_0 e^{2\beta H}\mid W]$, taking the supremum before averaging over $W$. The expectation is at most $e^2/L^2$. This proves the lemma.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm}]
+Suppose $A\to0$. First fix $B_0$ large. Lemma~\ref{output} at $B_0$ and \eqref{test} bound the limiting superior of the second moment from all edges with $s_e\le1/B_0$ by $C_{v_0,\epsilon}e^{-c\epsilon\lfloor R(B_0)\rfloor}$. The complementary graph has maximum degree at most $B_0$ and can be greedily edge-colored into at most $\lceil2B_0\rceil$ matchings. For each of those apply Lemma~\ref{output} at a larger threshold $B\ge B_0$. Taking $n\to\infty$ and then $B\to\infty$ gives zero for the limiting second moment of every matching contribution, uniformly over the choices. Minkowski's inequality for the finite sum and then $B_0\to\infty$ prove the claim for the supremum. All estimates are uniform over $0\le t\le1-\epsilon$.
+
+Now $C(0)=0$ and $C'(t)=M(t)$ with $0\le M(t)\le1$, including the one-sided endpoint derivatives by continuity. Integrating on $[0,1-\delta]$ for each fixed $\delta>0$ and bounding the remaining integral by $\delta$ proves $\sup_{t\le1}C(t)\to0$. The reverse implications follow from Lemma~\ref{lower} and Cauchy--Schwarz.
+\end{proof}
+
+\begin{corollary}\label{prediction}
+Under the hypotheses for the upper bound, take a single disorder $J'=t\diag(c)J+(I-t^2D^2)^{1/2}Z$ and a bond vector $Y=(\sqrt{s_e}\tau_e/L)_e$ drawn at $J'$. For any fixed rank bound $m$, uniformly over random orthogonal projections $P$ of rank at most $m$ chosen from $J$ and independent auxiliary randomness,
+\[
+ \sup_{0\le\beta\le\infty}\E\|PY\|^2\longrightarrow0 .
+\]
+\end{corollary}
+\begin{proof}
+Draw two independent copies of $Y$ given $J$. Their disorders have correlations $t^2 c_e^2$, with squared-profile parameter at most $A$. Theorem~\ref{thm} applied to the two copies gives $\E\|\E[YY^\top\mid J]\|_{\HS}^2=\E Q_1^2\to0$. The claim follows by the trace inequality with $\|P\|_{\HS}\le\sqrt m$.
+\end{proof}
+
+\paragraph{Scope.}
+The theorem concerns overlaps of edge products. A small bond overlap need not force a small site overlap on a graph without further structure. The mixed covariance is normalized by $n$; the result gives no asymptotic decorrelation of free energies measured in their own standard deviations. At unit correlation and unequal temperatures, small normalized covariance alone gives no temperature-chaos conclusion.
+
+\begin{thebibliography}{9}
+\bibitem{bond} EA project, \emph{Bond chaos and superconcentration on graphs of growing degree}, companion research draft, \texttt{EA\_bond\_chaos.tex}, 17 December 2026.
+\bibitem{weighted} EA project, \emph{Diffuse Gaussian variance profiles characterize bond chaos and superconcentration}, companion research draft, \texttt{EA\_weighted\_chaos.tex}, 17 December 2026.
+\end{thebibliography}
+\end{document}

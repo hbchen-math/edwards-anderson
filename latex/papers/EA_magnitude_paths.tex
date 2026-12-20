@@ -1,0 +1,280 @@
+\documentclass[11pt]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,microtype}
+\usepackage[a4paper,margin=1.02in]{geometry}
+\usepackage[colorlinks=true,allcolors=blue]{hyperref}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\numberwithin{equation}{section}
+\newcommand{\E}{\mathbb E}
+\newcommand{\PP}{\mathbb P}
+\newcommand{\R}{\mathbb R}
+\newcommand{\one}{\mathbf 1}
+\newcommand{\dd}{\,\mathrm d}
+\newcommand{\cD}{\mathcal D}
+\newcommand{\sgn}{\operatorname{sgn}}
+\newcommand{\trunc}{\operatorname{clip}}
+\setlength{\emergencystretch}{1.5em}
+\title{Information in short interfaces of planar Gaussian ground states}
+\author{EA project research draft}
+\date{17 December 2026}
+\begin{document}
+\maketitle
+
+\begin{abstract}
+In a square with free boundary, take ground states of two highly correlated Gaussian bond samples. Reveal all magnitudes in both samples and the full set of bonds whose signs changed. With high probability in these data, every prescribed dual path of length at most $C$ times its displacement has exponentially small conditional probability of being an interface segment. One may also reveal one entire ground state together with noisy copies of all plaquette frustrations, with arbitrarily small fixed error probability. The bound applies also to opposite constrained optimizers at one bond of a single sample and to prescribed twists. It tolerates score errors and omissions of a small positive fraction of the segment. For a selected short wall of displacement $d$, independent erasures at rate $\lambda$ on the signs or frustrations give a recovery bound with exponent $-c\lambda d$, allowing $c\lambda d/\log(e/\lambda)$ errors. Our proof uses a finite-scale argument for minimum spanning trees to find many disjoint cuts with a unique largest edge along every short crossing. A convex score difference turns the resulting satisfaction bias into a concentration estimate. This gives a lower bound on conditional information needed to locate a short wall, leaving open the frequency of short walls and the site-overlap chaos exponent.
+\end{abstract}
+
+\section{The conditional bound}
+On the square $V=\{1,\ldots,L\}^2$ with nearest-neighbor bonds $E$, let
+\begin{equation*}
+ {\cal U}=\{(\sigma_v\sigma_w)_{e=vw\in E}:\sigma\in\{\pm1\}^{V}\},
+ \qquad H_J(u)=\sum_{e\in E}J_e u_e.
+\end{equation*}
+For a nonempty $\mathcal F\subseteq\{\pm1\}^E$, write
+$\ell_{J,\mathcal F}(u)=\max_{v\in\mathcal F}H_J(v)-H_J(u)$ for the score loss of $u\in\mathcal F$. The usual ground state maximizes over $\mathcal U$. A twist replaces $\mathcal U$ by its coordinatewise product with a fixed sign word. Equivalently, satisfaction failures minimize their total magnitude with the plaquette parities prescribed.
+
+Let $J,Z$ have independent standard normal entries, independent also of one another. Put
+\begin{equation*}
+ K=(1-p)J+\sqrt{2p-p^2}\,Z,\qquad
+ {\cal A}=(a_e,b_e,R_e)_{e\in E}
+       =(|J_e|,|K_e|,\sgn(J_e K_e))_{e\in E}.
+\end{equation*}
+Conditionally on $\mathcal A$ the signs $\epsilon_e=\sgn J_e$ are independent fair signs and $\sgn K_e=R_e\epsilon_e$.
+
+Draw the dual square grid on the centers of unit faces. Draw every boundary bond's dual edge out to a separate tip at distance one from its inner face. Equivalently, split the usual exterior face into tips, so a path cannot use that face to jump along the boundary. We identify dual edges with bonds. Given a deterministic set $B$ of dual vertices, $d\ge1$ and $C\ge1$, call a simple dual path $P$ eligible if it starts in $B$, has at most $Cd$ edges, and the maximum-norm displacement of its endpoints is at least $d$.
+
+\begin{theorem}\label{th:main}
+For each fixed $C<\infty$ there are $p_0,c,\gamma>0$ and $A<\infty$, depending only on $C$, with the following property for $0\le p\le p_0$. Except on a set of $\mathcal A$-probability at most $A|B|e^{-cd}$, the following conditional bound holds simultaneously for every eligible $P$.
+Choose two twists $\mathcal F,\mathcal G$ of $\mathcal U$. Optionally fix one bond $h$ and restrict each family to a specified value of its $h$ coordinate, possibly different for the two families. Then
+\begin{align}
+ &\PP\bigg(\exists\, u\in{\cal F},\,v\in{\cal G}:
+      \ell_{J,{\cal F}}(u)+\ell_{K,{\cal G}}(v)\le\gamma d,\notag\\[-2pt]
+ &\hspace{42mm}\#\{e\in P:u_e=v_e\}\le\gamma d
+            \ \bigg|\ {\cal A}\bigg)\le Ae^{-cd}.
+ \label{eq:estimate}
+\end{align}
+The path, twists and constraints may be functions of all the revealed data $\mathcal A$. For any such choices one may replace the conditioning by $(\mathcal A,u_*)$, where $u_*$ is the unique exact maximizer in the first family. Alternatively one may condition on $\mathcal A$ and fix arbitrarily all signs outside a union of disjoint, bounded-size cuts selected from $\mathcal A,P,h$ near the path.
+\end{theorem}
+
+Here and below the bound holds almost surely in the indicated conditional data outside the stated exceptional set. If the family of the first maximizer is fixed given $\mathcal A$, one may select the path after observing $u_*$. One may also take $p=0$. For example, take the two opposite constraints at $h$ with no twists. Their disagreement is the interface of the change induced by switching the value at $h$. In fact the dual disagreement, with the exterior tips identified, is almost surely a single cycle. Every disagreement splits into edge-disjoint cycles since it is a primal cut. Each such cycle itself represents a cut by even face parity. A cycle missing $h$ would permit a switch of either optimizer preserving the constraint, with opposite nonzero score increments, which is impossible.
+
+\begin{corollary}\label{cor:list}
+Fix the families given $\mathcal A$. Any list of at most $M$ eligible paths selected from $(\mathcal A,u_*)$ has probability at most
+$A(|B|+M)e^{-cd}$
+of containing a path as in \eqref{eq:estimate}. In particular a procedure receiving $k$ additional bits of unrestricted information may use $M=2^k$ in this bound for its single output.
+\end{corollary}
+\begin{proof}
+Apply a conditional union bound. For the last assertion enumerate all messages.
+\end{proof}
+
+Thus a candidate picked by solving any auxiliary optimization in the magnitudes, including a shortest-path problem, is covered without counting all its possible geometric outputs. The same applies to any fixed collection of subexponentially many such procedures. For a window deep inside a much larger square one can take the roots in a polynomial-size neighborhood of that window, without a volume factor for the larger square.
+
+\section{Many locally improvable edges on every short path}
+
+For $H,M<\infty$ and $\delta>0$ call a pair $(e,D)$ a witness if $D$ is a primal cut containing $e$, has at most $H$ edges within dual distance $H$ of $e$ and no other edges, and satisfies
+\begin{align}
+ a_e &\ge \delta +\max_{f\in D\setminus\{e\}}a_f,\qquad
+ \max_{f\in D}a_f\le M,\qquad
+ \max_{f\in D}|J_f-K_f|\le\delta/8.
+ \label{eq:wit}
+\end{align}
+Use ambient maximum-norm distances. The last test is measurable in $\mathcal A$ because $|J_f-K_f|=|a_f-R_fb_f|$. In particular $R_e=1$ and the margin in $b$ is at least $3\delta/4$.
+
+\begin{lemma}\label{le:many}
+For fixed $C$, there are constants $H,M,\delta,\beta,p_0,c,A>0$ such that for $p\le p_0$, with probability at least $1-A|B|e^{-cd}$ every eligible $P$ has at least $\beta d$ witnesses $(e_j,D_j)$ with $e_j\in P$ and pairwise disjoint $D_j$.
+\end{lemma}
+
+Our argument uses the rotational obstruction for planar spanning trees in the spirit of Aizenman, Burchard, Newman and Wilson \cite[Section 7]{abnw}. We include the finite-scale estimates because we need a positive density of disjoint witnesses, control of the size of each witness and a bound uniform up to the free boundary.
+
+\begin{proof}
+First extend the pairs $(J_f,K_f)$ independently with the same law to the full dual lattice, translated to $\mathbb Z^2$. In a finite axis-aligned square $Q$ centered at a lattice site $x$, take the minimum spanning tree of the grid induced by its vertices for the weights $a$. This tree is almost surely unique. Each missing edge is the unique largest weight on the cycle obtained by adding it to the tree, by the exchange argument. If the missing edge is physical, retain all physical edges of this cycle. These edges are a primal cut. Indeed each inner dual vertex has all four incident edges physical, hence the retained edges have even parity on every elementary primal square. Integrating the signs equal to $-1$ on the retained edges and $+1$ elsewhere along paths gives a consistent spin assignment since the elementary squares generate the cycle space of the primal square. The cut contains the original missing edge. This procedure works even for $Q$ extending outside the physical square.
+
+Fix orthogonal unit vectors $t,n$, a width parameter $w\ge 10$, and use $Q$ of radius $\lceil20w\rceil$ in maximum norm centered at a lattice point $x$. The probability that this tree, drawn with straight edges, contains a continuous lengthwise crossing of
+\begin{equation*}
+ T=\{x+ut+vn: |u|\le 6w,\ 2w\le v\le 4w\}
+\end{equation*}
+inside $T$ joining the lines $u=\pm 6w$ is at most $3/4$. Rotate the rectangle about $x$ by multiples of $\pi/2$. Four crossings would produce a loop of winding number of absolute value one about $x$. Indeed neighboring crossings meet, since in each overlap square subarcs cross between opposite sides in the two perpendicular directions. Choose one intersection per corner and connect consecutive intersections along the crossings. Straighten the resulting arcs inside their convex rectangles and move the intersections to the centers of the overlap squares. This is a homotopy away from $x$ to the square of radius $3w$ in the rotated coordinates. A loop in the embedded tree avoiding $x$ lies in a component of the tree minus $x$ and has zero winding. The square grid is planar, and the four crossing probabilities are equal by rotational symmetry of $Q$ and the weights. This proves the claim.
+
+We next specify a finite collection of scales at which every eligible path must admit many such rectangle tests. All constants in this construction are independent of $L,d$. Put $\tau=1/(8C)$ and choose $\alpha>0$ sufficiently small in terms of $C$. In particular take $\alpha<\tau/10^6$. Choose integers
+\begin{equation*}
+ R\ge100/\alpha,\qquad b_0\ge100/\alpha,\qquad
+ N\ge1024 C/\alpha^2,\qquad b_j=b_0 R^j\quad(1\le j\le N).
+\end{equation*}
+It suffices to prove the claim for $d\ge b_N$ since $A$ may be enlarged. Parametrize an eligible path by unit speed, padding with constant steps at the end to length $m'$ divisible by $b_N$. Thus $m'\le 2Cd$. Let $L_b$ be the sum of Euclidean chord lengths over consecutive intervals of length $b$. Since $L_{b_0}\le Cd$ and $L_{b_j}$ is nonincreasing, some $b=b_j$, $1\le j\le N$, satisfies
+\begin{equation*}
+ L_{b/R}-L_b\le Cd/N.
+\end{equation*}
+Call a $b$-interval good if its chord is at least $\tau b$ long and its excess, the sum of finer chord lengths on mesh $b/R$ minus that chord length, is at most $\alpha^2 b/32$. On this interval the entire path lies within $\alpha b$ of its chord. To see this, a finer mesh point is at sum of distances at most $l+\alpha^2 b/32$ from the two endpoints, where $l\le b$ is their separation. Its distance from the segment is at most
+$\tfrac12\sqrt{(l+\alpha^2 b/32)^2-l^2}$ by the ellipse bound. Add $b/R$ for intermediate points.
+
+Project the chords onto a coordinate with endpoint displacement at least $d$. Their intervals cover the full projected distance between the endpoints by continuity of the polygonal chain. Short chords contribute at most $\tau m'\le d/4$ in total, and intervals of large excess at most $32 Cd/(N\alpha^2)\le d/32$. Thus good chords cover projected length at least $d/2$. Among these choose a maximal subset with projected starts at least $10b$ apart. Every good projected chord lies within $11b$ of one of the selected starts, so the subset has size at least $d/(44b)$.
+
+Round all the mesh-$b$ endpoints to the nearest grid of spacing $\alpha b$ anchored at the initial site. Record the rounded itinerary and the subset of selected intervals. For fixed $b,m'$ and initial vertex there are at most
+\begin{equation*}
+ \big[2(10/\alpha)^2\big]^{m'/b}
+\end{equation*}
+records since successive endpoints before rounding are at distance at most $b$. For every selected interval the rounded chord has length $l'\in[\tau b/2,2b]$. The path stays within $2\alpha b$ of this new chord and the rounded starting points of selected intervals are at least $8b$ apart.
+
+For each such record construct the tests deterministically. Use $t$ along the rounded chord, choose $n$ perpendicular to $t$, and set $w=8\alpha b$. Place points $z$ spaced $100w$ apart along the middle half of this chord, starting at the first endpoint of that half. There are at least $l'/(200w)\ge\tau/(3200\alpha)$ points. At each take $x$ to be the lattice point nearest $z-3wn$. In the corresponding rectangle $T$ the path has a lengthwise crossing. Indeed its transverse distance from the center line is at most $2\alpha b+1<w$, and its initial and final projections lie beyond the two short sides since $l'/4-\alpha b-1>6w$. Every edge used in this crossing lies in $Q$. These test squares are vertex-disjoint, by the spacing within a chord and since each is contained in the ball of Euclidean radius $3b$ about the corresponding rounded start. In particular their total number $k$ satisfies
+\begin{equation*}
+ k\ge c_1\tau d/(\alpha b)
+\end{equation*}
+with an absolute $c_1>0$.
+
+Choose $H$ to exceed the number of edges and diameter of any test square up to scale $b_N$. Choose $M$ large and $\delta\in(0,1)$ small, then $p_0>0$ small enough that, with probability at least $7/8$ for each test square, its weights $a$ are bounded by $M$, all pairwise gaps are at least $\delta$, and $|K_f-J_f|\le\delta/8$ throughout the square. This follows from a finite union bound, continuity of the magnitude law and $\E|K_f-J_f|^2=2p$. Call the test successful if these conditions hold and the tree fails to cross $T$. Its probability is at least $1/8$. Each successful test on the path forces at least one physical edge of the path missing from the tree, hence a witness by the initial cycle argument. Disjoint tests give disjoint cuts.
+
+For fixed record the tests are independent, and the probability that fewer than $k/16$ succeed is at most $\exp(-k/64)$ by the binomial lower-tail bound. Choose $\alpha$ sufficiently small that
+\begin{equation*}
+ \frac{c_1\tau}{64\alpha} > 2C\log\big[2(10/\alpha)^2\big]+1.
+\end{equation*}
+The union bound over records for fixed $b,m'$ and root now costs at most $\exp(-d/b)$. There are at most $N(2Cd+1)|B|$ choices of scale, length and root, and $b\le b_N$ is bounded in terms of $C$. This yields the claimed exceptional probability and one can take $\beta=c_1\tau/(16\alpha b_N)$. The event that suitable physical cuts exist depends only on $\mathcal A$, so the auxiliary weights outside the square can be forgotten.
+\end{proof}
+
+\section{From a local margin to simultaneous satisfaction}
+
+\begin{lemma}\label{le:bias}
+Let $\mathcal F$ be a nonempty family of sign words invariant under reversal of all coordinates in each of $m$ pairwise disjoint sets $D_j$ of size at most $H$. Give the bonds magnitudes $w_f$ and signs $\eta_f$, independent fair signs on $\bigcup D_j$ and arbitrary fixed signs elsewhere. Suppose $w_f\le M+1$ on this union and that each $D_j$ contains $e_j$ such that
+\begin{equation*}
+ w_{e_j}\ge \max_{f\in D_j\setminus\{e_j\}}w_f+3\delta/4,
+\end{equation*}
+with the maximum of the empty set taken to be zero. Put $q=2^{1-H}$ and $s_0=\delta/4$. With probability at least $1-\exp(-c_2m)$, every $u\in\mathcal F$ with score loss at most $q s_0 m/4$ for the couplings $(\eta_f w_f)$ satisfies
+\begin{equation}\label{eq:sat}
+ \sum_{j=1}^m\eta_{e_j}u_{e_j}\ge q m/4,
+\end{equation}
+where $c_2>0$ depends only on $M,H,\delta$.
+\end{lemma}
+\begin{proof}
+Lower every marked weight $w_{e_j}$ simultaneously by $s\in[0,s_0]$ and denote the resulting magnitudes by $w_f(s)$. Let $F(s)$ be the maximum score and $u(s)$ any maximizing word chosen by a fixed tie rule.
+
+Fix $j$ and $s$, put $e=e_j$, and condition further on all signs outside $D_j$. For $\lambda=\pm1$ write
+\begin{equation*}
+ T_\lambda=\max_{u\in\mathcal F:\,u_e=\lambda}
+          \sum_{f\ne e}\eta_f w_f(s)u_f,\qquad
+ t=(T_{-}-T_{+})/2 .
+\end{equation*}
+Both sectors exist by the reversal assumption. The maximizing coordinate equals $+1$ for $\eta_e w_e(s)>t$ and $-1$ for $\eta_e w_e(s)<t$. Thus the conditional average of $\eta_e u_e(s)$ over $\eta_e$ alone is nonnegative, even at ties, and equals one if $|t|<w_e(s)$.
+
+Reversing the other signs in $D_j$ interchanges $T_+$ and $T_-$ by the same symmetry. Flipping any one of those signs at $f$ changes $t$ by at most $2w_f$. Along a sequence of single reversals from any sign word to its opposite, the threshold therefore attains absolute value at most $\max_{f\in D_j\setminus\{e\}}w_f$. For a singleton set the threshold is identically zero. By the strict remaining margin this assignment forces satisfaction for both signs at $e$. Its conditional probability among the other signs is at least $q$. This proves $\E[\eta_e u_e(s)]\ge q$.
+
+The function $F$ is convex and piecewise affine. Integrating its negative derivative, which almost everywhere equals the sum of the marked satisfactions, yields
+\begin{equation*}
+ \E [F(0)-F(s_0)]\ge q s_0m.
+\end{equation*}
+Changing one of at most $Hm$ free signs changes the score difference by at most $4(M+1)$. The bounded differences inequality gives $F(0)-F(s_0)\ge q s_0m/2$ except with probability $\exp(-c_2m)$. For every feasible word $u$,
+\begin{equation*}
+ F(0)-F(s_0)\le \ell_{\eta w,\mathcal F}(u)+s_0\sum_{j=1}^m\eta_{e_j}u_{e_j}.
+\end{equation*}
+The result follows simultaneously for all the indicated words.
+\end{proof}
+
+\begin{proof}[Proof of Theorem \ref{th:main}]
+On the event of Lemma \ref{le:many} fix an eligible path and choose the witnesses by a deterministic rule. Discard the cut containing $h$, if present. At most one cut is lost and we may assume $m\ge\beta d/2$, enlarging $A$ for bounded $d$. Both families are invariant under reversals of any of the remaining cuts, since a primal cut reversal is multiplication by a spin word with $h$ coordinate $+1$ if a constraint was imposed.
+
+Given $\mathcal A$ and all signs outside the chosen cuts, apply Lemma \ref{le:bias} first to $(a,\epsilon,\mathcal F)$ and then to $(b,R\epsilon,\mathcal G)$. No independence between the experiments is needed. The marked signs agree by \eqref{eq:wit}. If both conclusions hold, adding the two inequalities \eqref{eq:sat} shows at least $qm/4$ marked edges have $u_e=v_e$ whenever the individual losses are at most $qs_0m/4$. Taking $\gamma=q\beta\min(1,s_0)/16$ proves \eqref{eq:estimate} with the optional exterior conditioning.
+
+For the other conditioning, first average over the exterior signs. Multiplication of both disorders by any word $g\in\mathcal U$ preserves their conditional law given $\mathcal A$. If a constraint is present restrict to $g_h=1$. This group acts transitively on $\mathcal F$, preserves both families as sets and preserves the event in \eqref{eq:estimate} for fixed path since all the contenders transform by $g$. The first maximizer is unique almost surely by absolute continuity, and transforms by $g$. Thus it is conditionally uniform and independent of the event given $\mathcal A$. This proves the assertion with $u_*$ revealed.
+\end{proof}
+
+\section{Almost complete sign observations}
+
+The family of segment events in Theorem \ref{th:main} remains exponentially unlikely after a noisy observation of each common sign. In contrast to the first-winner conditioning, these observations can reveal extensive information about frustrated plaquettes.
+
+\begin{theorem}\label{th:noisy}
+Let an observation $Y$ be such that, given $(\mathcal A,Y)$, the law of the common signs has full support. Suppose the single-bond conditional probabilities
+\begin{equation*}
+ r_f(\xi)=\PP(\epsilon_f=\xi\mid\mathcal A,Y,(\epsilon_g)_{g\ne f}),\qquad \xi=\pm1,
+\end{equation*}
+are bounded below by $\lambda>0$ and depend on the other signs only within distance $R_0<\infty$ of $f$. The conditional bound \eqref{eq:estimate} holds with $\mathcal A$ replaced by $(\mathcal A,Y)$, with constants now allowed to depend also on $\lambda,R_0$. Its exceptional set depends only on $\mathcal A$. The bound again holds if the signs outside the chosen cuts are fixed arbitrarily. Thus a list of $M$ candidates chosen from the observations has success probability at most $A(|B|+M)e^{-cd}$. If the conditional sign law is invariant under the gauge group preserving the constraints, the first maximizing word may also be revealed in the list bound.
+\end{theorem}
+
+One example is $Y_f=\epsilon_f N_f$, where $N_f$ are independent of the disorders and one another and have probability $\lambda\in(0,1/2]$ of being negative. The entire set of $K$ signs corrupted by the same mask is then known too. Another example, allowing the first maximizing word to be revealed, is independent sign noise of any fixed rate in $(0,1/2]$ on each elementary plaquette frustration $\prod_{e\in\partial F}\epsilon_e$. Indeed at most two of the noisy observations change their likelihood under reversal of one common sign, and each likelihood ratio is bounded in terms of the noise rate. The posterior is gauge invariant.
+
+\begin{proof}
+Thin the disjoint cuts of Theorem \ref{th:main} to a subcollection with mutual distances greater than $R_0$. A greedy choice retains a fixed positive fraction since each cut has bounded size and each competing cut contains a distinct bond within distance $R_0$ of the chosen cut if it conflicts. Condition on all signs outside the retained cuts. The remaining cut sign vectors are independent. Indeed the probability ratio for changing any one cut configuration to another is a product of single-sign conditional ratios which do not involve any of the other cuts. Full support then gives the factorization.
+
+In the proof of Lemma \ref{le:bias}, reduce the $j$th marked magnitude by $s h_j$ instead of $s$, where
+\begin{equation*}
+ h_j=\frac{\lambda}{r_{e_j}(\epsilon_{e_j})}\le1 .
+\end{equation*}
+Use the same reduction in the two experiments since $R_{e_j}=1$. It may depend on all signs of this cut but none of the other cuts. With all other signs fixed, the threshold at $e_j$ is unaffected by the choice of its sign. The two signed values of the modified coupling straddle zero, and the maximizing coordinate for the positive choice is at least that for the negative choice. Thus, for either experiment, averaging only in that sign gives
+\begin{equation*}
+ \E\big[h_j\epsilon_{e_j}u_{e_j}(s)\mid
+          \mathcal A,Y,(\epsilon_f)_{f\ne e_j}\big]
+   =\lambda\big(u_{e_j}^{(+)}(s)-u_{e_j}^{(-)}(s)\big)\ge0.
+\end{equation*}
+The two superscripts refer to the two sign choices. The sign interpolation argument within $D_j\setminus\{e_j\}$ still produces an assignment forcing satisfaction for both choices. In fact the threshold uses none of the modified couplings in $D_j$ since $e_j$ is excluded and no other mark occurs there. The conditional probability of any assignment on $D_j\setminus\{e_j\}$ given all exterior signs is at least $\lambda^{H-1}$ by successive conditioning. Consequently the marked weighted expectation is at least $2\lambda^H$.
+
+Integrate the negative derivative as before with $q=2\lambda^H$. The bounded differences argument now changes one cut vector at a time, using the bound $4H(M+1)$ per cut. In \eqref{eq:sat} replace the summands by their products with $h_j$. These factors are identical in both experiments and bounded by one, so the proof of Theorem \ref{th:main} by adding the two signed sums applies. The same gauge argument as in that theorem gives the final assertion.
+\end{proof}
+
+For sign erasures the predictor knows exactly which observations are missing. The following exponent is linear in the erasure rate, which may depend on the system size.
+
+\begin{theorem}\label{th:erase}
+Fix the two families and optional constraint given $\mathcal A$. Use the exact maximizing words $u_*,v_*$. From the full disorders choose at most $T$ eligible paths contained in $\{e:(u_*)_e\ne(v_*)_e\}$. Independently erase each common sign $\epsilon_f$ with probability $\lambda\in(0,1]$. An observer sees $\mathcal A$, the erasure mask, and all signs not erased, and proposes at most $M$ sets of edges.
+
+For constants $A,c,\gamma>0$ depending only on $C$, and $p\le p_0(C)$, the probability that any proposed set differs from any selected path by at most
+\begin{equation*}
+ k=\left\lfloor\frac{\gamma\lambda d}{\log(e/\lambda)}\right\rfloor
+\end{equation*}
+edges in symmetric difference is at most
+\begin{equation}\label{eq:erase}
+ A|B|e^{-cd}+A\sqrt{TM}\exp(-c\lambda d).
+\end{equation}
+The choices of target paths and proposed sets may use auxiliary randomness independent of the disorders and the mask.
+\end{theorem}
+\begin{proof}
+Condition on $\mathcal A$ in the event of Theorem \ref{th:main} and on any auxiliary randomness. For each eligible edge set $P$, let $F_P$ indicate selection as a target. It is a function of the fair signs. Write $\pi_P=\E F_P$. We have $\sum_P\pi_P\le T$ and $\pi_P\le A_0 e^{-c_0d}$ for every $P$. Denote the conditional probabilities after the observation by $\pi_P(Y)$.
+
+Two conditional replicas of the signs given the observation, after averaging over the mask and the observed signs, are coordinatewise independent pairs with correlation $1-\lambda$. Thus by the two-point hypercontractive inequality,
+\begin{equation*}
+ \E\sum_P\pi_P(Y)^2
+   =\sum_P\|T_{\sqrt{1-\lambda}}F_P\|_2^2
+   \le\sum_P\pi_P^{2/(2-\lambda)}
+   \le A_1 T e^{-c_0\lambda d/2}.
+\end{equation*}
+Here $T_s$ is the operator of independent sign resampling at rate $1-s$. For completeness the estimate $\|T_s F\|_2\le\|F\|_{1+s^2}$ follows from the single-sign inequality
+\begin{equation*}
+ a^2+(q-1)b^2\le
+ \left(\frac{|a+b|^q+|a-b|^q}{2}\right)^{2/q},\qquad q=1+s^2.
+\end{equation*}
+For $1<q<2$ the second derivative of the right-hand side in $b$ is at least $2(q-1)$ off the two possible zeros, by the power mean inequality applied to the powers $q$ and $q-2$. Its first derivative is continuous and vanishes at zero. Integration and continuity give the claim. The product inequality follows by induction applying the one-coordinate estimate and Minkowski's inequality $\|g\|_{L^2_x L^q_y}\le\|g\|_{L^q_y L^2_x}$.
+
+Each proposed set can be within distance $k$ of at most
+\begin{equation*}
+ D(k)\le \exp\{A_2 k\log(A_2d/k)\}
+\end{equation*}
+possible path edge sets, for $1\le k<d/2$, with $A_2$ depending only on $C$. Indeed its size is at most $Cd+k$ if any path qualifies. Choose at most $k$ of its edges to delete. The remaining set must be nonempty and split into at most $k+1$ simple path components. To specify a completed path one can choose its first such component and orientation, then the positions of the at most $k$ new steps among at most $\lfloor Cd\rfloor$ positions and the directions of those steps. Their number determines the path length. The initial new steps are recovered backwards from the first component. Each subsequent component encountered is forced by the location of arrival, since the retained components of a simple path are vertex-disjoint. The stated bound follows by the binomial estimate, with $D(0)=1$.
+
+Conditional on $Y$, the number of relevant candidates is at most $MD(k)$. The probability of success is bounded by the sum of their conditional probabilities. Using Cauchy--Schwarz and Jensen this gives, after averaging,
+\begin{equation*}
+ \PP(\text{success}\mid\mathcal A)
+ \le\left(MD(k)\E\sum_P\pi_P(Y)^2\right)^{1/2}.
+\end{equation*}
+Choose $\gamma$ sufficiently small that $\log D(k)\le c_0\lambda d/4$ uniformly for $0<\lambda\le1$. This is possible since
+$\log(A_2\log(e/\lambda)/(\gamma\lambda))/\log(e/\lambda)$
+is bounded by a constant times $1+\log(A_2/\gamma)$. Adding the exceptional probability proves \eqref{eq:erase}.
+\end{proof}
+
+\begin{corollary}\label{cor:frust}
+In Theorem \ref{th:erase} the following different observation is also permitted. Reveal $\mathcal A$, the entire first optimizing word $u_*$ and all elementary plaquette frustrations subject to independent erasure of each frustration with probability $\lambda$. In the constrained case reveal additionally $\epsilon_h$. The bound \eqref{eq:erase} still holds.
+\end{corollary}
+\begin{proof}
+Given $\mathcal A$, the plaquette frustrations are independent fair signs, since the elementary face boundaries are linearly independent modulo two. In the constrained case $\epsilon_h$ is another independent fair sign, as the singleton $\{h\}$ is not a cycle. Fixing all these signs specifies a single orbit of the gauge group preserving the constraints. Indeed any two bond sign configurations with matching plaquette products differ by an element of $\mathcal U$ by parity integration. In the constrained case that element has value $+1$ at $h$. Within the orbit the optimizing word is conditionally uniform over the first family, and its value identifies the original signs uniquely, by free and transitive action. Thus the full list of frustrations conditional on $\mathcal A,u_*$ and the possible additional $\epsilon_h$ consists of independent fair signs, and determines all the remaining data. The segment probabilities before erasure are at most $2A_0 e^{-c_0d}$ in this conditioning, by Theorem \ref{th:main} with $u_*$ and the conditional fairness of $\epsilon_h$ if given. Apply the proof of Theorem \ref{th:erase} in the frustration coordinates.
+\end{proof}
+
+For example, on observing the mask one can resample the erased common signs independently and recompute the exact optimizing interface. With any fixed positive erasure rate, the chance that its prescribed short arc recovers an original prescribed short arc to within a sufficiently small positive fraction of $d$ is exponentially small for polynomially many roots and arc choices. In the case of opposite constraints at a fixed bond with $J=K$, the single disagreement cycle supplies a canonical choice of arcs. More generally a deterministic splitting of the interface at each dual junction, fixed before the erasures, gives only $O(|B|(1+Cd))$ candidate simple subarcs rooted in $B$ if one retains both traversal directions. Arbitrary message bits may be treated by list enlargement as in Corollary \ref{cor:list}.
+
+
+\section{What the estimate leaves open}
+
+For ordinary ground states let $f_{xy}(J)=\sigma_x(J)\sigma_y(J)$. The normalized squared site overlap on a window is the average of $\E[f_{xy}(J)f_{xy}(K)]$ over distinct sites in the window. An interface separating $x$ and $y$ changes their relative spin. The estimate above controls the probability of locating short pieces of such interfaces from a specified body of information. It does not bound the probability that a short interface exists after all disorder signs are known. The constant $c$ may be much smaller than the exponential growth rate of the number of eligible paths. In particular the proof gives no superlinear lower bound on the Hermite degrees of $f_{xy}$ and does not settle whether the half-overlap correlation deficit is $o(1/r)$ in a window of side $r$.
+
+\begin{thebibliography}{9}
+\bibitem{abnw} M.~Aizenman, A.~Burchard, C.~M.~Newman and D.~B.~Wilson,
+\emph{Scaling limits for minimal and random spanning trees in two dimensions},
+\href{https://arxiv.org/abs/math/9809145}{arXiv:math/9809145}.
+\end{thebibliography}
+\end{document}

@@ -1,0 +1,355 @@
+\documentclass[11pt]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,booktabs,microtype}
+\usepackage[a4paper,margin=1.08in]{geometry}
+\usepackage[colorlinks=true,allcolors=blue]{hyperref}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{proposition}[theorem]{Proposition}
+\newcommand{\E}{\mathbb E}
+\newcommand{\PP}{\mathbb P}
+\newcommand{\R}{\mathbb R}
+\newcommand{\Var}{\operatorname{Var}}
+\newcommand{\tr}{\operatorname{tr}}
+\newcommand{\op}{\mathrm{op}}
+\newcommand{\HS}{\mathrm{HS}}
+\newcommand{\one}{\mathbf 1}
+\newcommand{\av}[1]{\langle #1\rangle}
+\newcommand{\dd}{\,\mathrm d}
+\numberwithin{equation}{section}
+\setlength{\emergencystretch}{1em}
+\newcommand{\Cov}{\operatorname{Cov}}
+\newcommand{\pn}[1]{\|#1\|_{2,n}}
+\newcommand{\cG}{\mathcal G}
+\newcommand{\KL}{\operatorname{KL}}
+\newcommand{\eps}{\varepsilon}
+\title{The scale of a negative coupling and vanishing bond noise\\
+\large Averaging thermal covariances after partial resampling}
+\author{EA project research draft}
+\date{December 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+Given the project results on the lower overlap endpoint and the local cascade, we prove that a negative coupling selects this endpoint whenever its magnitude tends to zero more slowly than the fraction of eigenvalues of the variance profile near one. The same condition on the resampling probability forces the overlap between a sample and a sample at the perturbed disorder to concentrate at the lower endpoint. At bounded side length on high-dimensional tori both conclusions hold at $n^{-1+\eta}$ for every fixed $0<\eta<1$. The result also gives a gap in the degrees contributing to the magnetization, for bond resampling and Gaussian noise. The main argument bounds the conditional thermal covariance after resampling by a derivative of the mean overlap. We use spatially varying convex combinations of replicas with small squared norm to turn this bound into an upper estimate.
+\end{abstract}
+
+\section{The result and the inputs}
+
+Consider the Ising Gibbs law $\cG$ with exponent
+$\beta\sum_{i<j} W_{ij}\sigma_i\sigma_j+\sum_i H_i\sigma_i$,
+where $\beta>0$, $H_i\sim N(h,v)$, $h^2+v>0$, and the bonds $W_{ij}$, $i<j$, are centered with variances $V_{ij}$. The inputs are independent. Extend bonds and variances by symmetry and zero diagonal. Assume
+\begin{equation}\label{e:inputs}
+ d_i=\sum_j V_{ij},\qquad
+ n^{-1}\sum_i|d_i-1|\to0,\qquad
+ n^{-1}\sum_{i<j}\E W_{ij}^2\one_{\{|W_{ij}|>b\}}\to0\quad(b>0).
+\end{equation}
+Put $c_{ij}=1/\max(1,d_i,d_j)$, $S_{ij}=c_{ij}V_{ij}$, $\Delta=\tr S^2/n$. Then $S\one\le\one$, the mean row sum tends to one and $\Delta\to0$ as in \cite{lower}. Let $\mu$ be the SK Parisi measure with these parameters and covariance function $\beta^2 q^2/2$, $a=\min\operatorname{supp}\mu$. Write $\pn z=|z|/\sqrt n$. Define
+\[
+ X^{ab}=\sigma^a\sigma^b,\qquad R^{ab}=SX^{ab},\qquad
+ X=X^{12},\qquad Q=\one^\top X/n,
+\]
+where vector products are entrywise. Use $\av{\cdot}$ for independent thermal samples at the same disorder. Write $p_n(\lambda)=n^{-1}\E\log\av{e^{n\lambda Q}}$ and $\av{\cdot}_\lambda$ for normalized tilting by this exponential.
+
+Choose $\rho_n\downarrow0$ slowly enough that
+\begin{equation}\label{e:rho}
+ n^{-1}\sum_i(1-(S\one)_i)+
+ n^{-1}\sum_{ij} S_{ij}\E\av{(R_i^{12}-R_j^{12})^2}=o(\rho_n).
+\end{equation}
+Existence follows from \cite{univ}. Put
+\[
+ P=\one_{[1-\rho_n,1]}(S),\qquad r_n=\operatorname{rank}(P)/n .
+\]
+Then $1/n\le r_n\le\Delta/(1-\rho_n)^2$ eventually by the Rayleigh quotient of $\one$ and the trace bound.
+
+\begin{theorem}\label{t:main}
+Let $\delta_n>0$, $\delta_n\to0$ and $r_n=o(\delta_n)$.
+\begin{enumerate}
+\item Independently replace each bond with probability $\delta_n$ by a fresh sample from its own law, keeping the fields. Given both disorders, take one independent sample in each system. Then $\E|Q-a|\to0$.
+\item At negative coupling,
+\[
+ p_n'(-\delta_n)\to a,\qquad
+ p_n(-\delta_n)/(-\delta_n)\to a,\qquad
+ \E\av{|Q-a|}_{-\delta_n}\to0 .
+\]
+\item Under either pair law, if $T$ is a deterministic matrix with $n$ columns, bounded operator norm and $\tr T^\top T=o(n)$, then $\E\pn{T(X-a\one)}^2\to0$.
+\end{enumerate}
+\end{theorem}
+
+\begin{corollary}\label{c:torus}
+On nearest-neighbor tori $(\mathbb Z/L_d\mathbb Z)^d$, $L_d\ge3$, with any fixed centered variance-one law scaled by $1/\sqrt{2d}$ and $d\to\infty$, the theorem applies to $\delta_n=e^{-\kappa d}$ for any $0<\kappa<1/2$. If $L_d$ stays bounded it applies to $\delta_n=n^{-1+\eta}$ for each fixed $0<\eta<1$. If $L_d\to\infty$ it applies to $\delta_n=e^{-A d}$ for every fixed $A>0$.
+\end{corollary}
+\begin{proof}
+As in \cite{global}, for each fixed $s>0$,
+\[
+ r_n\le e^{sd\rho_n}\tr(e^{sd(S-I)})/n
+ =\left(e^{s\rho_n}L_d^{-1}\sum_{\ell=0}^{L_d-1}
+       e^{-s(1-\cos(2\pi\ell/L_d))}\right)^d .
+\]
+The mean of the cosines is zero and their range lies in $[-1,1]$. Taking $s=1$ and using Hoeffding gives the first assertion. For bounded sides let $s\to\infty$ after the graph limit, giving $\log(nr_n)=o(d)$. For diverging sides the finite average converges to the circle integral at each fixed $s$, then this integral tends to zero, giving $d^{-1}\log r_n\to-\infty$.
+\end{proof}
+
+We list the three inputs. The first two concern a single unchanged system.
+\begin{enumerate}
+\item At a uniform independent site the array of $R_i^{ab}$ for finitely many replicas converges to the Ruelle cascade overlap array with off-diagonal marginal $\mu$. The spatial estimate in \eqref{e:rho} follows from the synchronization assertion of the same theorem \cite[Theorem 1.1]{univ}.
+\item For $\psi_i=\Phi_x(0,H_i)$ in the scalar Parisi equation at $\mu$, one has $|\psi_i|\le1$, $m_*=\E\psi_i^2>0$ and
+\begin{equation}\label{e:spin}
+ \E\av{\pn{S(\psi\sigma)-m_*\one}^2}\to0 .
+\end{equation}
+Indeed apply the one-sample estimate of \cite[Section 2]{univ} to $\psi_i\sigma_i$ with scalar center $m_*$ and test vector $S^2(\psi\sigma-m_*\one)/2$. The range has subexponential nets by singular value cutoff. Row deficits cost $o(1)$. Positivity uses strict increase and oddness of $\Phi_x(0,\cdot)$.
+\item For every pair law at the original disorder with expected relative entropy $o(n)$ from $\cG^{\otimes2}$, $\E(a-Q)_+\to0$ by \cite[Theorem 1.1]{lower}. The same theorem supplies exponential bounds under the unmodified pair law for fixed downward deviations tested with any deterministic nonnegative vector in $[0,1]^n$, uniformly over such vectors.
+\end{enumerate}
+Only the last input gives the lower bound on the overlap. Our upper bound for partial resampling will use the first two.
+
+\section{A conditional covariance bound}
+
+For a bond resampling experiment at retention $t\in(0,1)$, the two bond systems have a common part and independent completions. We first use an auxiliary experiment that leaves exceptional large bonds unchanged. Choose $b_n\downarrow0$ so slowly that $\sum_e\E W_e^2\one_{\{|W_e|>b_n\}}=o(n)$, where $e$ denotes an unordered edge. At edges with $\PP(|W_e|\le b_n)<1/2$, freeze the entire bond. Otherwise first reveal whether $|W_e|\le b_n$, freezing the value of every bond that exceeds $b_n$. Call the remaining edges active. We condition on this initial information and all site fields. The active bonds are independent with conditional laws supported on $[-b_n,b_n]$, with means $\hat m_e$ and variances $\hat V_e$. Put $\hat V_e=0$ on frozen edges. We have
+\begin{equation}\label{e:trim}
+ 0\le\hat V_e\le2V_e,\qquad \sum_e\E|\hat V_e-V_e|=o(n).
+\end{equation}
+Indeed if $p=\PP(|W_e|\le b_n)\ge1/2$ and $s=\E W_e^2\one_{\{|W_e|>b_n\}}$, then $p\hat m_e^2\le (1-p)s/p$ on the active event by centering, and $(1-p)V_e\le 2s$ by the cutoff. Thus the expected difference is at most $6s$. When $p<1/2$, $V_e\le 2s$.
+
+Independently retain each active bond with probability $t$, revealing it. Denote by $\mathcal D$ the initial information, the retention indicators and the retained bonds. Use two independent systems given $\mathcal D$. At a single full disorder $W,H$, write $m_i=\av{\sigma_i}$ and $C_{ij}=\Cov_{\cG}(\sigma_i,\sigma_j)$, and let
+\[
+ A=\E[C\mid\mathcal D],\qquad N=\E[mm^\top\mid\mathcal D],\qquad
+ q_n(t)=\frac1n\sum_i \E\left[(\E[m_i\mid\mathcal D])^2\right] .
+\]
+Here the inner conditional means are squared and $q_n(t)$ is the expected global overlap across systems. Let $\mathcal D_{-e}$ omit the retention decision and the value of an active edge $e$. Define
+\[
+ U_{i,e}=\E[(W_e-\hat m_e)m_i\mid\mathcal D_{-e}]
+\]
+on active edges, and zero on frozen edges.
+
+\begin{lemma}\label{l:anova}
+For every $0<t<1$,
+\[
+ \sum_{i,e}\E\frac{U_{i,e}^2}{\hat V_e}
+ \le n q_n'(t)\le \frac n{1-t},
+\]
+with zero quotients at zero variance.
+\end{lemma}
+\begin{proof}
+Conditional on initial information, decompose each $m_i$ into orthogonal functions of subsets of the independent active bonds, centered in each argument. This decomposition follows by expanding the product of conditional averaging projections plus their complementary projections over all active coordinates. The average squared norm after revealing the retained set gives each squared component of order $j$ weight $t^j$. Hence $q_n$ is increasing and convex and bounded by one. For the lower bound, differentiate in each retention probability separately. The contribution of a given active edge is the conditional variance over $W_e$ of $\E[m_i\mid\mathcal D_{-e},W_e]$, averaged over the other reveals. Its linear projection onto the centered bond contributes $U_{i,e}^2/\hat V_e$. This proves both bounds.
+\end{proof}
+
+\begin{lemma}\label{l:cov}
+There is a random matrix $L$ measurable in $\mathcal D$ such that, uniformly in $0<t<1$,
+\begin{equation}\label{e:cov}
+ \E\|L\|_{\HS}^2\le \frac{C_\beta n}{1-t},
+ \qquad \E\|m_* A-L\|_{\mathrm{tr}}=o(n),
+\end{equation}
+where the trace norm is the sum of singular values.
+\end{lemma}
+\begin{proof}
+Take
+\[
+ L_{ij}=\frac1\beta\sum_{k\ne j} c_{jk}\psi_k U_{i,\{j,k\}} .
+\]
+By \eqref{e:trim}, $\sum_k c_{jk}^2\psi_k^2\hat V_{jk}\le2$. Cauchy--Schwarz in $k$ and Lemma~\ref{l:anova} give the first claim, counting each edge twice.
+
+For the trace norm bound we need a representation at the same disorder for all entries. Hold all inputs except an active edge $e=\{j,k\}$ fixed. Put $Y_e=\sigma_j\sigma_k$. For some finite $h_e$ independent of the value $x$ of this edge, and real $s_{ie},d_{ie}$ also independent of $x$, one has
+\[
+ \av{Y_e}_x=\tanh(h_e+\beta x),\qquad
+ \av{\sigma_i}_x=s_{ie}+d_{ie}\av{Y_e}_x,\qquad
+ \Cov_{\cG_x}(\sigma_i,Y_e)=d_{ie}\operatorname{sech}^2(h_e+\beta x).
+\]
+These identities follow by conditioning on $Y_e$. For an independent variable $T_e$ of the active bond law write
+\[
+ \alpha_e=
+ \frac{\E_{T_e}\big[(T_e-\hat m_e)\tanh(h_e+\beta T_e)\big]}
+ {\beta\hat V_e\operatorname{sech}^2(h_e+\beta W_e)}
+\]
+on active edges of positive variance and put $\alpha_e=1$ otherwise. The two-copy formula for covariance and the mean value theorem show
+$e^{-4\beta b_n}\le\alpha_e\le e^{4\beta b_n}$,
+since the log derivative of $\operatorname{sech}^2$ is bounded by two in absolute value.
+
+Consequently
+\begin{equation}\label{e:bridge}
+ U_{i,e}=\beta\hat V_e\E\big[\alpha_e\Cov_{\cG}(\sigma_i,Y_e)\mid\mathcal D\big].
+\end{equation}
+Indeed the product under the conditional expectation cancels its dependence on $W_e$. Its value times $\beta\hat V_e$ is precisely the integral of $(T_e-\hat m_e)\av{\sigma_i}_{T_e}$ over $T_e$. Thus conditioning on the actual retention decision and possibly the value of this edge has no effect. The equality extends to frozen or zero-variance edges.
+
+Define the spin observable
+\[
+ Z_j=\sigma_j\sum_{k\ne j}c_{jk}\hat V_{jk}\psi_k\alpha_{\{j,k\}}\sigma_k .
+\]
+Then $L_{ij}=\E[\Cov_{\cG}(\sigma_i,Z_j)\mid\mathcal D]$. Moreover
+\[
+ \E\av{\pn{Z-m_*\sigma}^2}=o(1).
+\]
+In fact replacing $\alpha_e$ by one costs $o(1)$ uniformly by the row bound and \eqref{e:trim}. Replacing $\hat V$ by $V$ costs $o(1)$ in averaged absolute error by \eqref{e:trim}, hence also in mean square since all row errors after multiplication by $c_{jk}$ are bounded by three. The remaining estimate is \eqref{e:spin}, since each completed system has the original law.
+
+The matrix $m_* A-L$ is the conditional expectation of the thermal cross covariance of $\sigma$ and $m_*\sigma-Z$. For random vectors $V,U$, the trace norm of their cross covariance is at most $(\E|V|^2\E|U|^2)^{1/2}$ by averaging centered rank-one matrices and using Cauchy--Schwarz. Applying this conditionally and averaging proves \eqref{e:cov}.
+\end{proof}
+
+\begin{proposition}\label{p:project}
+If $r_n=o(1-t)$, then for one thermal sample in each of the two independent completions, with superscripts $+,-$,
+\[
+ \E\pn{P(\sigma^+\sigma^--m^+m^-)}^2\longrightarrow0 .
+\]
+\end{proposition}
+\begin{proof}
+Condition on both full disorders, then average over their independent completions given $\mathcal D$. The expected conditional thermal covariance matrix of the pair product is
+\[
+ A\circ A+2A\circ N=A\circ D,\qquad D=A+2N,
+\]
+where $\circ$ denotes entrywise matrix product. In fact the thermal second moment matrices of each spin sample average to $A+N$. The corresponding products of conditional means average to $N$ in each layer. Subtracting $N\circ N$ gives the formula.
+The desired quantity times $n$ equals $\E\tr((P\circ D)A)$. Since $D$ is positive semidefinite and $D_{ii}\le2$, $0\preceq P\circ D\preceq I\circ D\preceq2I$ by the Schur product theorem. Also
+$\|P\circ D\|_{\HS}\le 2\sqrt{nr_n}$ since $|D_{ij}|\le2$. Therefore by \eqref{e:cov},
+\[
+ m_* \E\tr((P\circ D)A)
+ \le 2\E\|m_*A-L\|_{\mathrm{tr}}+2\sqrt{nr_n}\,(\E\|L\|_{\HS}^2)^{1/2}
+ =o(n).
+\]
+This proves the proposition.
+\end{proof}
+
+\section{Convex combinations of replicas}
+
+Let $\mathcal S_k$ be the simplex of probability vectors on $k$ labels. In a single system take $k$ independent samples and set
+\[
+ \mathcal R_i=(R_i^{ab})_{a,b\le k}.
+\]
+In this section set all diagonal entries to one, which adds a nonnegative diagonal to each original Gram matrix. For fixed $k$ and $\eta>0$ let $w_i\in\mathcal S_k$ minimize
+\[
+ w^\top\mathcal R_i w+\eta |w|^2 .
+\]
+This is a bounded Lipschitz function of the entries of $\mathcal R_i$ on the set of these matrices. Indeed pairing the two minimizer inequalities for matrices $R,R'$ with minimizers $w,w'$ gives $\eta|w-w'|\le\|R-R'\|_{\op}$. Put $Z_i^*=\sum_b w_{ib}\sigma_i^b$.
+
+For any bounded Lipschitz function of a fixed finite number of local overlap matrices, possibly from both systems, the resulting site vector $f$ satisfies
+\begin{equation}\label{e:smooth}
+ n^{-1}\E f^\top(I-S)f=o(\rho_n),\quad
+ \E\pn{(I-P)f}^2=o(1),\quad
+ \E\pn{(I-S)f}^2=o(1).
+\end{equation}
+Indeed expand the quadratic form as half the weighted sum of squared differences plus the row deficits and use \eqref{e:rho} in each system. On the range of $I-P$, $I-S\succeq\rho_n I$, and $(I-S)^2\preceq 2(I-S)$. Thus for products of two weights these estimates apply.
+
+\begin{lemma}\label{l:min}
+For every $\eps>0$ there exist fixed $k,\eta$ such that
+$\limsup_n\E\pn{Z^*}^2\le a+\eps$.
+\end{lemma}
+\begin{proof}
+Expand the squared norm. For each pair of distinct labels replace $\sigma_i^b\sigma_i^c$ by $R_i^{bc}$ in the normalized weighted sum. This costs $o(1)$ in expectation by moving $I-S$ to the weight vector $w_{ib}w_{ic}$ and using \eqref{e:smooth}. For equal labels both entries are one. Thus
+\[
+ \E\pn{Z^*}^2\le
+ \E\min_{w\in\mathcal S_k}w^\top\mathcal R_I w+\eta+o(1)
+\]
+at a uniform site $I$. By the local cascade theorem, for fixed $k$ the expected minimum converges to its value in the cascade, since this minimum is continuous in the entries.
+
+In that array, for any $c>a$ with $c<1$ there are almost surely arbitrarily many labels with all mutual overlaps at most $c$. To verify this, partition the first $j$ labels by overlap greater than $c$, an equivalence relation by ultrametricity. If there are $l$ classes, the conditional probability that the next label creates a new class is $l\mu([0,c])/j$ by the Ghirlanda--Guerra identities, summing the joining probabilities over one representative per class. Since $\mu([0,c])>0$, the probability of no further new class after any fixed index is zero by the harmonic series. The uniform vector on $M$ distinct representatives has quadratic value at most $c+1/M$. The minima decrease with $k$ and are bounded, so their limiting expectation is at most $a$. Choose $k$ large and then $\eta$ small.
+\end{proof}
+
+Use these weights separately for the two systems. The projection estimate and \eqref{e:smooth} with $f_i=w^+_{ib}w^-_{ic}$ give, for each fixed $b,c$,
+\[
+ \frac1n\E\left|\sum_i w^+_{ib}w^-_{ic}
+  (\sigma_i^{+,b}\sigma_i^{-,c}-m_i^+m_i^-)\right|\to0 .
+\]
+Indeed pair $P f$ with the projected difference in Proposition~\ref{p:project} and use the bounded normalized norm of the difference for $(I-P)f$. Summing over $b,c$, the simplex constraints give
+\[
+ q_n(t)=\frac1n\E(Z^{*,+})^\top Z^{*,-}+o(1)
+ \le \tfrac12\E\big(\pn{Z^{*,+}}^2+\pn{Z^{*,-}}^2\big)+o(1) .
+\]
+By Lemma~\ref{l:min} and then $\eps\downarrow0$, we have $\limsup_n q_n(t)\le a$ whenever $r_n=o(1-t)$.
+
+\section{Returning to ordinary bond noise}
+
+\begin{proof}[Proof of Theorem~\ref{t:main}]
+Take $t=1-\delta_n$. For ordinary resampling, first reveal the fields, independent retention decisions on \emph{all} bonds and the values of the retained bonds. Denote this information by $\mathcal D_0$. Independent completions give exactly the usual pair of original and perturbed disorders. By adding the frozen information of Section~2 to $\mathcal D_0$ we recover the auxiliary experiment, with the redundant retention decisions on frozen edges having no effect. Thus the expected overlap in ordinary resampling satisfies
+\[
+ \frac1n\sum_i\E\left[(\E[m_i\mid\mathcal D_0])^2\right]\le q_n(t)
+\]
+by conditional Jensen. In particular its upper limit is at most $a$.
+
+At the original disorder, average the resampled second Gibbs law over the perturbation to form a pair trial $\pi$, taking an independent first sample from $\cG$. Its entropy satisfies
+\[
+ \E\KL(\pi\|\cG^{\otimes2})
+ \le \beta\delta_n\sum_{e=\{i,j\}}\E W_e\av{\sigma_i\sigma_j}
+ \le \beta^2\delta_n\sum_e V_e=O(n\delta_n) .
+\]
+Indeed convexity permits keeping the new bonds before averaging. The expected log partition sums cancel and the conditional mean of the old bond given the new one is $t$ times that new value. Centering and the bound $\beta$ on the derivative of the thermal bond product give the second inequality. The lower-tail input then implies $\E_\pi|Q-a|\to0$.
+
+For negative coupling use the same trial with a smaller resampling probability
+$\delta_n'=\sqrt{r_n\delta_n}$. Then $r_n=o(\delta_n')$, so its expected overlap tends to $a$ and its entropy is $o(n\delta_n)$. By convexity and the Gibbs variational inequality,
+\[
+ p_n'(-\delta_n)\le \frac{p_n(-\delta_n)}{-\delta_n}
+ \le \E_{\pi'} Q+\frac{\E\KL(\pi'\|\cG^{\otimes2})}{n\delta_n}
+ =a+o(1).
+\]
+The tilted law costs at most $2n\delta_n$ in expected entropy. The same lower-tail input yields both limits and convergence in mean absolute error.
+
+Finally let $\mathcal W_n\subset[-1,1]^n$ have subexponential covering numbers at every fixed positive radius in $\pn\cdot$. Under either pair law,
+\[
+ \frac1n\E\sup_{w\in\mathcal W_n}|w^\top(X-a\one)|\to0 .
+\]
+Indeed apply the exponential lower-tail bound to $(\one\pm w)/2$ on a fixed-radius internal net, take the union bound, then transfer that event by the binary entropy inequality to a pair law of expected entropy cost $o(n)$. Decrease the radius and use $\E|Q-a|\to0$. Apply this to $T^\top\{z:\pn z\le1\}$ clipped at fixed height $K$ and divided by $K$. The image has subexponential nets by discarding singular values below a fixed small threshold and covering the bounded ball of remaining dimension $o(n)$. Clipping the original probes costs at most $2\|T\|_{\op}^2/K$ in the normalized linear statistic. Taking $K\to\infty$ gives $\E\pn{T(X-a\one)}\to0$ by duality, and uniform boundedness proves the squared version.
+\end{proof}
+
+
+\section{Gaussian noise and the degree of the magnetization}
+
+This section uses a second noise mechanism and identifies a gap in the degrees seen by one-spin magnetizations. The degree is measured only in the perturbed inputs. We consider each of the following three operations separately.
+\begin{enumerate}
+\item Resample the bonds as in Theorem~\ref{t:main}. Use the orthogonal expansion over subsets of independent bonds, conditional on the fields. The degree is the subset size.
+\item For Gaussian bonds, replace each by $t W_{ij}+\sqrt{1-t^2}\,W'_{ij}$ with independent copies, keeping the fields. Use total Hermite degree in the bond normals conditional on the fields.
+\item When $v>0$, replace each field by
+$h+t(H_i-h)+\sqrt{1-t^2}(H_i'-h)$ with independent copies, keeping every bond. Use total Hermite degree in the site normals conditional on the bonds.
+\end{enumerate}
+In all three cases use $t=1-\delta_n$. Let $\pi_{n,j}$ be the squared $L^2$ norm of the degree-$j$ component of $m_i=\av{\sigma_i}$, averaged over sites and the unperturbed inputs. This is a finite measure on nonnegative integers. Put $b=\int q\,\mu(\dd q)$.
+
+\begin{theorem}\label{t:degrees}
+All three operations give $\E|Q-a|\to0$ and the projection conclusion of Theorem~\ref{t:main} if $\delta_n\to0$ and $r_n=o(\delta_n)$. For every integer sequence $k_n\to\infty$ with $k_n r_n\to0$,
+\begin{equation}\label{e:gap}
+ \sum_{j\le k_n}\pi_{n,j}\to a,\qquad
+ \sum_{j>k_n}\pi_{n,j}\to b-a,\qquad
+ \sum_{j>M_n n}\pi_{n,j}\to0\quad(M_n\to\infty).
+\end{equation}
+In particular on the bounded-side tori, for every fixed $0<\eta<1$,
+\[
+ \sum_{n^{1-\eta}<j\le n^{1+\eta}}\pi_{n,j}\to b-a .
+\]
+\end{theorem}
+\begin{proof}
+Let $q_n^\circ(t)$ denote the expected overlap under the chosen operation. Then
+$q_n^\circ(t)=\sum_j \pi_{n,j}t^j$
+by the conditional orthogonal decomposition or the Gaussian Hermite identity. The mass at $t=1$ tends to $b$ by the local cascade and row deficits. Each pair law after averaging the perturbation costs $O(n(1-t))$ in expected relative entropy at the original disorder. For Gaussian bond noise use the regression $\E[W_e\mid W_e^{\rm new}]=t W_e^{\rm new}$ in the entropy estimate already proved. For site noise the log normalizers again cancel and the bound is $(1-t)\sum_i\E (H_i-h)m_i\le v n(1-t)$, by regression and the derivative bound for the spin mean. Thus the same lower-tail input and the same final projection argument apply, and only an upper bound on $q_n^\circ$ is required.
+
+For Gaussian bonds, each total Hermite degree is at least the number of coordinates in the support of the multi-index. Hence $q_n^\circ(t)$ is at most the expected overlap with ordinary bond resampling at probability $1-t$, by grouping the multivariate coefficients by support. For site noise, represent the two site normal vectors as $\sqrt t\,g_0+\sqrt{1-t}\,g_\pm$ with independent standard vectors $g_0,g_+,g_-$. Now $\mathcal D$ consists of all bonds and $g_0$. With the same $A=\E[C\mid\mathcal D]$ as in Section~2, Gaussian differentiation gives
+\[
+ (q_n^\circ)'(t)=\frac vn \sum_{ij}\E A_{ij}^2\le \frac1{1-t}.
+\]
+Indeed the derivative is the sum of paired derivatives $\partial_{g_j}m_i=\sqrt v C_{ij}$ in the two systems, and the upper bound follows from convexity of the series. Thus \eqref{e:cov} holds with $L=m_* A$ and constant $m_*^2/v$. Proposition~\ref{p:project} and Section~3 apply verbatim because the completions are independent and each marginal is unchanged. This proves the first assertion.
+
+At each fixed $0<t<1$, $q_n^\circ(t)$ has a limit $q^\circ(t)$ satisfying $\lim_{t\uparrow1}q^\circ(t)=a$. For the first two operations this is \cite[Theorem 1.1]{paths}, for the third it is \cite[Corollary 2.1]{paths} with identical bonds and distinct jointly Gaussian fields. With $F=\Phi_x(a,\cdot)$ and $\widehat K(c)=\E F(h+Y_1)F(h+Y_2)$ for a centered pair of variances $v+\beta^2 a$ and covariance $c$, the equations are
+\[
+ x=\widehat K(v+\beta^2 tx)\quad\text{or}\quad
+ x=\widehat K(tv+\beta^2 x).
+\]
+They follow by adding the independent Gaussian displacements from the scalar heat interval. The solutions lie in $[0,a]$ and all their limit points solve $x=\widehat K(v+\beta^2 x)$, uniquely at $a$ by scalar strictness as in \cite{lower}.
+
+The lower limit of the first sum in \eqref{e:gap} is at least $q^\circ(t)$ for each fixed $t<1$ by the bound $t^{k_n}$ on the omitted generating tail. For its upper bound put $\delta_n=\sqrt{r_n/k_n}$. Then $\delta_n k_n\to0$ and $\delta_n/r_n\to\infty$, so
+\[
+ \sum_{j\le k_n}\pi_{n,j}\le (1-\delta_n)^{-k_n} q_n^\circ(1-\delta_n)\to a.
+\]
+Finally $\sum_j j\pi_{n,j}=O(n)$. In the subset case this is the sum of conditional variances in each single bond averaged over sites, at most $\beta^2\sum_e V_e$ by the single-bond Lipschitz bound. In the Hermite cases it is the mean squared gradient, bounded by the same expression for bonds and by $nv$ for sites. Markov's inequality proves the last assertion, and $r_n=n^{-1+o(1)}$ gives the torus statement.
+\end{proof}
+
+\begin{corollary}\label{c:fields}
+On the bounded-side tori with $v>0$, the overlap and projection conclusions also hold when independently resampling the \emph{fields alone} at probability $n^{-1+\eta}$ for fixed $0<\eta<1$, keeping the bonds.
+\end{corollary}
+\begin{proof}
+For the site Hermite expansion denote by $\pi_{n,\alpha}$ the averaged squared coefficient at multi-index $\alpha$, and use $|\alpha|$ and $s(\alpha)$ for total degree and support size. Since
+$\partial_{g_j}^2 m_i=-2v m_j C_{ij}$,
+the first and pure second derivative bounds imply
+\[
+ \sum_\alpha \pi_{n,\alpha}\sum_j\alpha_j^2\le n(v+4v^2).
+\]
+By Cauchy--Schwarz the mass at $|\alpha|>n^{1-\eta/8}$ with $s(\alpha)\le n^{1-\eta/2}$ is at most $(v+4v^2)n^{-\eta/4}$. Thus the expectation of $Q$ after field resampling, equal to $\sum_\alpha\pi_{n,\alpha}(1-n^{-1+\eta})^{s(\alpha)}$, has upper limit at most $a$ by Theorem~\ref{t:degrees}. The entropy estimate for site noise uses only regression and therefore applies here. The lower-tail and projection arguments conclude.
+\end{proof}
+
+\begin{thebibliography}{9}
+\bibitem{paths} EA project. \texttt{EA\_bond\_paths\_v3.tex}. Universal overlap tails and a functional central limit theorem for spin glasses with finite-variance bonds.
+\bibitem{lower} EA project. \texttt{EA\_lower\_endpoint.tex}. The lower Parisi endpoint at identical disorder.
+\bibitem{univ} EA project. \texttt{EA\_universal\_RPC.tex}. The local overlap array under a Lindeberg condition.
+\bibitem{global} EA project. \texttt{EA\_global\_overlap\_v2.tex}. The global overlap on tori of diverging dimension.
+\end{thebibliography}
+\end{document}

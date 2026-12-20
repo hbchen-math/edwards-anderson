@@ -1,0 +1,281 @@
+\documentclass[11pt]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,booktabs,microtype}
+\usepackage[a4paper,margin=1.08in]{geometry}
+\usepackage[colorlinks=true,allcolors=blue]{hyperref}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{proposition}[theorem]{Proposition}
+\newcommand{\E}{\mathbb E}
+\newcommand{\PP}{\mathbb P}
+\newcommand{\R}{\mathbb R}
+\newcommand{\Var}{\operatorname{Var}}
+\newcommand{\tr}{\operatorname{tr}}
+\newcommand{\op}{\mathrm{op}}
+\newcommand{\HS}{\mathrm{HS}}
+\newcommand{\one}{\mathbf 1}
+\newcommand{\av}[1]{\langle #1\rangle}
+\newcommand{\dd}{\,\mathrm d}
+\numberwithin{equation}{section}
+\setlength{\emergencystretch}{1em}
+\newcommand{\Cov}{\operatorname{Cov}}
+
+\newcommand{\pn}[1]{\|#1\|_{2,n}}
+\newcommand{\sech}{\operatorname{sech}}
+\newcommand{\KL}{\operatorname{KL}}
+\newcommand{\cG}{\mathcal G}
+\title{Selection of the upper Parisi endpoint by an\\infinitesimal coupling of two physical replicas}
+\author{EA project research draft}
+\date{December 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+For a diffuse stochastic variance profile we give a proposed proof that a positive coupling of two replicas selects the largest point $u$ of the SK Parisi support. The coupling can vanish with the graph size, provided it dominates the mean squared row norm. In zero field both endpoints follow, and on tori this identifies the whole interval of overlaps with zero limiting cost per site. An auxiliary Gaussian field puts the two replicas in one random Gibbs measure. A bound on the response makes their locally averaged overlap concentrate conditionally. Subtracting two integration by parts identities then determines the independent Gaussian part of the thermal field. The result concerns a one-sided pressure derivative. The distribution at exactly zero coupling is a different question.
+\end{abstract}
+
+\section{Statements}
+
+Take a deterministic symmetric nonnegative matrix $S$ with zero diagonal, $S\one\le\one$, $n^{-1}\one^\top S\one\to1$ and $\Delta=\tr S^2/n\to0$. Independent centered bonds $W_{ij}$ for $i<j$ have these variances and satisfy
+\[
+ \lim_{n\to\infty}\frac1n\sum_{i<j}\E W_{ij}^2\one_{\{|W_{ij}|>\delta\}}=0
+ \quad\text{for every }\delta>0 .
+\]
+Extend them by symmetry and zero diagonal. With independent $H_i\sim N(h,v)$ independent of the bonds and fixed $0<\beta<\infty$, let $\cG$ be the Ising Gibbs measure with exponent $\beta\sum_{i<j}W_{ij}\sigma_i\sigma_j+\sum_i H_i\sigma_i$. This includes $h=v=0$. Write $B=\beta^2$, let $\mu$ be the SK Parisi measure at these parameters, and put
+\[
+ a=\min\operatorname{supp}\mu,\qquad u=\max\operatorname{supp}\mu .
+\]
+For two independent thermal samples at the same disorder use the product brackets and define
+\[
+ X_i=\sigma_i^1\sigma_i^2,\quad Q=n^{-1}\sum_i X_i,\quad
+ p_n(\lambda)=n^{-1}\E\log\av{\exp(n\lambda Q)} .
+\]
+Let $\av{\cdot}_\lambda$ denote the corresponding normalized coupled average.
+
+
+\begin{theorem}\label{t:u}
+For every $\lambda_n>0$ with $\lambda_n\to0$ and $\Delta/\lambda_n\to0$,
+\[
+ p_n'(\lambda_n)=\E\av Q_{\lambda_n}\longrightarrow u,\qquad
+ p_n(\lambda_n)/\lambda_n\longrightarrow u .
+\]
+For an arbitrary positive sequence tending to zero the upper limit of the derivative is at most $u$. Every locally uniform subsequential limit $p$ has $p'_+(0)=u$. In zero field also $p'_-(0)=-u$.
+\end{theorem}
+
+\begin{corollary}\label{c:tori}
+For nearest-neighbor Gaussian EA on $(\mathbb Z/L_d\mathbb Z)^d$, $L_d\ge3$ arbitrary, with variance $1/(2d)$ on each edge, any positive vanishing $\lambda_d$ with $d\lambda_d\to\infty$ suffices. The same holds for independent signs and for any fixed centered unit-variance bond law with the same scaling. In zero field the set of $q\in[-1,1]$ satisfying
+\[
+ \lim_{d\to\infty}-n^{-1}\E\log\av{\one_{\{|Q-q|<\epsilon\}}}=0
+ \quad\text{for every }\epsilon>0
+\]
+is exactly $[-u,u]$. In a field of positive second moment it contains $[a,u]$ and has right endpoint $u$.
+\end{corollary}
+
+The positive coupling is measured in the exponent. In particular it need not remain fixed until the thermodynamic limit. No claim of optimality of the condition on $\lambda_n$ is made. We use the one-sample estimates of the preceding project volume \cite{univ,joint}, a scalar result in \cite{zero}, and the sparse observations argument in \cite{global}. This paper gives an independent upper bound without a hypothesis on the unperturbed two-replica law.
+
+\section{A scalar fact and a single-sample input}
+Write $\alpha(s)=\mu([0,s])$ and let
+\begin{gather*}
+ \partial_s\Phi=-\tfrac B2(\Phi_{xx}+\alpha\Phi_x^2),\quad
+ \Phi(1,x)=\log(2\cosh x),\\
+ dY_s=\sqrt B\,dW_s+B\alpha(s)\Phi_x(s,Y_s)\dd s,\quad Y_0\sim N(h,v)
+\end{gather*}
+with independent starting point and Brownian motion. Let $\rho_s$ denote the law of $Y_s$. For $c\ge0$ introduce the Markov kernel
+\[
+ K_c(x,dy)=e^{-c/2}\frac{\cosh y}{\cosh x}\,\gamma_c(dy-x),
+\]
+where $\gamma_c$ is centered Gaussian of variance $c$. The kernels form a semigroup, preserving the function $\tanh$. On $s\ge u$ the drift is $B\tanh$ and $\rho_s=\rho_u K_{B(s-u)}$.
+
+
+\begin{lemma}\label{l:scalar}
+One has $d(u)=u$ and $d(s)<s$ for $s>u$, where $d(s)=\int\tanh^2 x\,\rho_s(dx)$ on the final interval. If $\nu K_{B(1-q)}=\rho_1$ for a probability $\nu$ and $q\in[0,1]$, then
+\[
+ \int\tanh^2 x\,\nu(dx)
+ \begin{cases}
+ \le u,&q\le u,\\
+ =d(q)<q,&q>u.
+ \end{cases}
+\]
+In zero field necessarily $q\ge u$.
+\end{lemma}
+\begin{proof}
+Stationarity of the scalar minimum gives $d(u)=u$ and $d'(u+)\le1$. Indeed, writing $D(s)=\E\Phi_x(s,Y_s)^2$, the first variation is minimized on the support of $\mu$, so $\int_t^1(D(s)-s)\dd s$ has a minimum at $u$. One has $u<1$ since $D(1)<1$. If $u=0$, the first derivative at zero implies $D(0)=0$. The second derivative test gives $D'(u)\le1$ in either case. Here $D'=B\E\Phi_{xx}(s,Y_s)^2$ by the scalar martingale identity.
+
+The terminal strict inequality is proved in the companion scalar note \cite{tail}. We record a second verification for nonzero mean using \cite[Theorem 2.3]{lopatto}. By reflection take $h>0$. Prepend a zero-coefficient Gaussian interval of length $v$ and use variance time $t=v+Bs$. Extend the terminal coefficient one as far as needed past $v+B$, which changes the earlier potential by a spatially constant amount. Write $Q(t)=d((t-v)/B)$ in the terminal region and $N_0(t)=Q(t)-(t-v)Q'(t)$. We have $N_0(v+Bu)\ge0$ and $N_0(t)\to1$. For the latter, $Q'(t)=\E\sech^4 Y_{(t-v)/B}$ decays at least as fast as $e^{-(t-v-Bu)/2}$ by the displayed kernel, and $1-Q(t)$ satisfies the same bound.
+
+
+At a nonpositive interior minimum of $N_0$ one would have $Q''=0$, $Q'''\le0$ and $Q-tQ'\le0$, contradicting the cited implication with coefficient one. Thus $N_0>0$ in the interior, so $Q(t)/(t-v)$ decreases strictly there. This gives the claim. When $h=0$, the Gaussian mixture proof of \cite{zero} applies with initial Gaussian variance $v$ by adding that same interval of zero coefficient. Specifically $\sech(x)\rho_u(dx)$ is a positive centered Gaussian mixture. Hence
+\[
+ d'(s)=B e^{-B(s-u)/2}\int \sech(x)\rho_u(dx)\,(\gamma_{B(s-u)}*\sech^3)(x)
+ \le e^{-B(s-u)/2}d'(u+),
+\]
+since increasing the variance of a centered normal decreases the expectation of $\sech^3$.
+
+The map $\nu\mapsto\nu K_c$ is injective by dividing by $\cosh$ and taking Fourier transforms. Thus for $q\ge u$ one must have $\nu=\rho_q$. For $q<u$ one has $\nu K_{B(u-q)}=\rho_u$, and conditional Jensen for $\tanh$ gives the bound. In zero field the largest independent centered Gaussian variance that can be factored out of the normalized measure $\sech(x)\rho_1(dx)$ is $B(1-u)$ by \cite{zero}. The equation for $\nu$ factors out $B(1-q)$, proving the last assertion.
+\end{proof}
+
+Put $A_i(\sigma)=H_i+\beta\sum_j W_{ij}\sigma_j$. Call a bounded vector family admissible if its range has a deterministic net of size $\exp(o(n))$ in $\pn z^2=n^{-1}\sum_i z_i^2$ at each fixed radius. As usual $S[-1,1]^n$ is admissible by singular value cutoff and $\Delta\to0$. Applying continuous functions on compact sets to a finite list of admissible families preserves this property.
+
+
+\begin{lemma}\label{l:one}
+Choose the full mark vector first and sample $I$ independently and uniformly. In any joint limit of $A_I(\sigma)$ and a mark $b_I$ from an admissible family, the field has law $\rho_1$ independently of the mark. Here $\sigma$ can be the first replica of the coupled system at any $\lambda_n\to0$ and the mark can depend on all variables and further auxiliary randomness.
+\end{lemma}
+\begin{proof}
+For nonzero field use the restricted pressure estimate in \cite[Section 2]{univ} with the endpoint law from \cite{joint}. We spell out the passage to the coupling, since mere convergence in probability of empirical averages would not suffice. For a bounded smooth trigonometric field test $g$ let $\bar g=\int g\dd\rho_1$. For a deterministic symmetric net $\mathcal N$ inside the unit cube with subexponential cardinality the cited estimate gives
+\[
+ \limsup_n n^{-1}\E\log
+ \sum_{\sigma\in\mathcal A,\ z\in\mathcal N}
+ e^{\mathcal H(\sigma)+t\sum_i z_i(g(A_i(\sigma))-\bar g)}
+ \le P_{\rm SK}+C_g(t^2+\epsilon).
+\]
+Here $\mathcal H$ is the one-spin-system exponent, $\mathcal A$ imposes
+$\pn{S\sigma-\E\Phi_x(0,Y_0)\one}\le\epsilon$ and $t>0$ is sufficiently small. The proof of that estimate gives a fixed positive gap per site for the complement for each fixed $\epsilon$ with probability tending to one over the disorder, whenever the complement is nonempty. The gap persists under coupling since the first marginal density relative to $\cG$ is between $e^{-2n|\lambda_n|}$ and $e^{2n|\lambda_n|}$. The same bound holds after restricting and renormalizing the two marginal laws on $\mathcal A$ by comparing their unnormalized weights. Jensen with this density bound yields a limiting expected maximum of the normalized centered statistics at most $C_g(t+\epsilon/t)$. Indeed the restricted unperturbed pressure converges in mean to $P_{\rm SK}$. Send $\epsilon$ and then $t$ to zero. Net approximation and continuous functions of the mark give factorization for the characteristic functions.
+
+
+At zero field first take Gaussian bonds. Gauging one thermal sample to all plus makes the joint bond density proportional to the product normal density times $\exp(\beta\sum_{i<j}\sqrt{S_{ij}}J_{ij})/Z(J)$ in standard normal coordinates. The sampled signs are independent fair signs independent of the gauged disorder. The negative log density has Hessian at least the identity by convexity of $\log Z$. For each fixed vector $z$, conditioning on the signs gives the field statistic $\sum_i z_i g(A_i)$ Gaussian concentration with variance proxy $C_g n$ by strong log concavity and the row bound. The conditional mean has the same concentration over the signs by the bounded differences inequality. The deterministic center can be replaced by $\bar g\sum_i z_i$ at cost $o(n)$ uniformly in $z$. Indeed the law of disorder and a sample at constant external field $h'>0$ has relative entropy at most $2nh'$ from the zero-field law. The concentration just proved bounds the difference of the two normalized expectations by $C_g\sqrt{h'}$. Including $h'$ in $A_i$ costs $O_g(h')$. Use the nonzero-field result at fixed $h'$ and then continuity of the scalar law as $h'\downarrow0$. This continuity follows by compactness and uniqueness of the Parisi minimizer, uniform continuity of the scalar functional in the initial field and stability of the scalar equation under weak convergence. Thus Jensen in the disorder and the exponential bound give the same list estimate without a band. Its unnormalized log sum has bounded first three derivatives in each bond, uniformly in the list. The one-coordinate Taylor replacement of \cite[Section 2]{univ} gives the same estimate for the stated bonds by Lindeberg. The preceding argument now applies without $\mathcal A$.
+\end{proof}
+
+\section{Concentration given the shared field}
+
+For $\lambda>0$, given the disorder, draw $y$ with density proportional to $Z_y^2$ relative to independent standard normals, where $Z_y$ is the partition sum after adding $\sqrt\lambda\, y$ to the original field. Given $y$ and the disorder draw infinitely many independent replicas in this shifted system. The first two have exactly the desired coupled law by completing the Gaussian square. Conversely, given just these two samples and the disorder, $y$ has independent coordinates of variance one and means $\sqrt\lambda(\sigma_i^1+\sigma_i^2)$. In particular the shift at a uniform site vanishes in mean square as $\lambda\to0$.
+
+
+Denote by $m_i$ and $C_{ij}$ the conditional means and covariances given disorder and $y$. Write $q=S(m_i^2)_i$, $R^{ab}=S(\sigma^a\sigma^b)$ for replicas in this block and $A_i^a=A_i(\sigma^a)$. All expectations below include this sampling. By total variance and positive semidefiniteness,
+\begin{align*}
+ p_n''(\lambda)&=n\,\E\big(\av{Q^2}_\lambda-\av Q_\lambda^2\big)
+ \ge n^{-1}\E(\tr C^2+2m^\top C m)\ge n^{-1}\E\tr C^2 .
+\end{align*}
+Consider any sequence of positive couplings satisfying
+\begin{equation}\label{eq:good}
+ \lambda\to0,\qquad \Delta p_n''(\lambda)\to0 .
+\end{equation}
+Such points exist in every interval $[c\lambda_n,C_0\lambda_n]$ with fixed $0<c<C_0$ and $\Delta=o(\lambda_n)$, $\lambda_n\to0$, since the integral of $p_n''$ is at most two. For $a\ne b$,
+\begin{equation}\label{eq:con}
+ \E\pn{R^{ab}-q}^2
+ \le \frac3n \sum_{jk}(S^2)_{jk}\E|C_{jk}|
+ \le 3\sqrt{\Delta p_n''(\lambda)} .
+\end{equation}
+Indeed the conditional covariance of the pair products is $C_{jk}^2+2m_jm_k C_{jk}$ and $\tr S^4\le\tr S^2$. We also need that for any spin vector $\tau$ with $|\tau_i|\le1$ conditionally independent of replicas one and two given disorder and $y$,
+\begin{equation}\label{eq:diff}
+ \E\pn{S((\sigma^1-\sigma^2)\tau)}^2\le 2\sqrt{\Delta p_n''(\lambda)} .
+\end{equation}
+This follows by the same calculation conditional also on $\tau$.
+
+
+\section{Two integrations by parts at the same site}
+
+Put $b=S(q-u\one)_+$, with positive part taken entrywise, and pass along \eqref{eq:good} to a joint limit at a uniform independent site $I$ of
+\[
+ (q_I,b_I,(A_I^a,\sigma_I^a)_{a\ge1})\ \Rightarrow\
+ (q_0,b_0,(A_a,\eta_a)_{a\ge1}).
+\]
+Tightness follows from Lemma~\ref{l:one}. The pairs on the right are exchangeable conditional on $q_0,b_0$. Let $\Gamma$ be their directing probability on field and spin, and use $\Gamma_A$ for its field marginal. The conditional spin law in $\Gamma$ has mean $\tanh A$. Indeed given the other spins of one replica off $I$, and the disorder and $y$, the exact conditional mean is $\tanh(A_I^a+\sqrt\lambda y_I)$. Test against bounded continuous functions of the field, $q_I,b_I$ and finitely many other replicas. Pass to the limit and then condition on the empirical law of the other replicas. This also shows that $m_I$ converges jointly in distribution to $\int\tanh x\,\Gamma_A(dx)$, using empirical spin averages with mean square error at most the inverse sample count.
+
+\begin{lemma}\label{l:stein}
+Almost surely there exists a real $Z$ for which
+\begin{equation}\label{eq:nu}
+ \Gamma_A(dx)=K_{B(1-q_0)}(Z,dx).
+\end{equation}
+\end{lemma}
+\begin{proof}
+For any $m\ge4$ use a bounded test $G$ of the first $m$ fields, of the spins of labels $3,\ldots,m$ at the site, and of $q_0,b_0$. Start with smooth compact dependence on the fields of labels one and two and bounded continuous dependence on the marks, with bounded field derivatives through order two. We claim
+\begin{align}
+ \E[(A_1-A_2)G]
+ =B\E[(1-q_0)\{(\partial_1-\partial_2)G+(\eta_1-\eta_2)G\}] .
+ \label{eq:ibp}
+\end{align}
+
+
+At finite size replace $q_I,b_I$ inside $G$ by $R_I^{34},(S(R^{34}-u\one)_+)_I$. These are spin functions with no explicit bond dependence. By \eqref{eq:con} this does not change their joint limit. At fixed $i$ expand $A_i^1-A_i^2=\beta\sum_j W_{ij}(\sigma_j^1-\sigma_j^2)$. At fixed sampled spins and $y$, differentiating the fields in $G$ and integrating by parts produces
+\[
+ B\sum_{c\le m}(R_i^{1c}-R_i^{2c})\partial_c G .
+\]
+The logarithmic derivative in $W_{ij}$ of the density of $y$ and these $m$ samples, divided by $\beta$, is
+\[
+ \sum_{c\le m}\sigma_i^c\sigma_j^c
+ +(2-m)\langle\sigma_i\sigma_j\rangle_y
+ -2\langle\sigma_i^1\sigma_j^1\rangle_\lambda .
+\]
+Here the middle term uses the one-sample measure at fixed $y$, and the last term uses a fresh coupled pair at the given disorder, averaged over a fresh auxiliary field. Indeed the density contains $Z_y^{2-m}/\int Z_{y'}^2\dd\gamma(y')$. This denominator must be differentiated even though the auxiliary field tends to zero after scaling.
+
+
+In the sum over $j$, the first two labels give exactly
+$B((S\one)_i-R_i^{12})(\sigma_i^1-\sigma_i^2)G$.
+All further terms vanish in site-averaged expectation by \eqref{eq:diff}, using an independent extra sample for each bracket. The same estimate removes the derivatives for $c\ge3$. The remaining derivatives give the claimed coefficient by \eqref{eq:con} and the row sums.
+
+The replacement of exact Gaussian integration by parts by its approximate version costs $o(1)$. The averaged function multiplying $W_{ij}$ has bounded first two derivatives at every real value of that bond, uniformly in $i,j,n$ for fixed tests. This follows from the displayed score and bounded spins. Taylor expansion at zero costs at most a constant times
+$\E W_{ij}^2\min(1,|W_{ij}|)+S_{ij}^{3/2}$,
+summable to $o(n)$ by Lindeberg and Cauchy--Schwarz. This proves \eqref{eq:ibp}.
+
+Condition \eqref{eq:ibp} on $q_0,b_0,\Gamma$ by testing against the remaining labels and using their empirical convergence. With $c=B(1-q_0)$ and $\nu$ proportional to $\sech(x)\Gamma_A(dx)$, take
+$G=\sech(A_1)\sech(A_2)f(A_1)$ times the conditioning tests. Smooth cutoffs can be removed since $|x|\sech x$ is bounded. The two logarithmic derivatives of the hyperbolic secants cancel the conditional spin means. This leaves
+\[
+ \int(x-Z)f(x)\nu(dx)=c\int f'(x)\nu(dx),\qquad Z=\int x\,\nu(dx).
+\]
+For instance the countable tests $f(x)=e^{itx}$ at rational $t$ determine a Gaussian of variance $c$ and mean $Z$ by the characteristic function equation, including the point mass case. Restoring the hyperbolic cosine proves \eqref{eq:nu}.
+\end{proof}
+
+
+\section{Identification of the endpoint}
+
+Since $q,b$ are admissible, Lemma~\ref{l:one} and \eqref{eq:nu} imply
+\[
+ \mathcal L(Z\mid q_0,b_0) K_{B(1-q_0)}=\rho_1 .
+\]
+Write $x=(q-u\one)_+$ and $x_0=(q_0-u)_+$. By Lemma~\ref{l:scalar} and the martingale property of $\tanh$ under $K$, the limiting conditional second moment $M=\E[\tanh^2 Z\mid q_0,b_0]$ satisfies $M\le u+x_0$ with strict inequality on $x_0>0$. The site averaging now forces
+\begin{align*}
+ \E x_0^2
+ &=\lim_n n^{-1}\E\sum_i x_i(q_i-u)
+ =\lim_n n^{-1}\E\sum_i b_i(m_i^2-u)\\
+ &=\E[b_0(M-u)]\le \E[b_0x_0]\le \E x_0^2 .
+\end{align*}
+The row sum errors vanish in the second equality. The last inequality uses $\pn b\le\pn x$. Equality gives $b_0=x_0$ almost surely by the squared difference, hence $x_0=0$ by the strict inequality. This proves the upper bound for all subsequences satisfying \eqref{eq:good}, since
+\[
+ p_n'(\lambda)=n^{-1}\sum_i\E m_i^2=\E q_I+o(1) .
+\]
+In zero field the last assertion of Lemma~\ref{l:scalar} gives $q_0=u$.
+
+For any positive $\lambda_n\to0$ we may choose a larger point satisfying \eqref{eq:good} in $[\lambda_n+\sqrt\Delta,2(\lambda_n+\sqrt\Delta)]$. By convexity $\limsup p_n'(\lambda_n)\le u$. When $\Delta=o(\lambda_n)$ and the field is zero, use a smaller such point in $[\lambda_n/2,\lambda_n]$ for the matching lower bound.
+
+
+For $h^2+v>0$ use the sparse observation lemma of \cite{global}. At fixed $\epsilon>0$, reveal independent coordinates with probability $C_\epsilon\Delta$ from one sample. Draw another sample independently given the observations and disorder. The resulting expected overlap is at least $u-\epsilon$ eventually, and the relative entropy from the ordinary pair law is at most $n C_\epsilon\Delta\log 2$ in expectation. The entropy bound is the entropy of the revealed spins given their positions, by conditioning on the positions and convexity. The Gibbs variational inequality therefore gives
+\[
+ p_n'(\lambda_n)\ge p_n(\lambda_n)/\lambda_n
+ \ge u-\epsilon-C_\epsilon(\log 2)\Delta/\lambda_n .
+\]
+This proves the derivative claim. At zero field integrate the derivative over $s\lambda_n$, $0<s<1$, using dominated convergence for the quotient. The right derivative of any locally uniform limit follows by convexity or by taking a diagonal sequence of quotients at positive arguments tending to zero slowly enough that $\Delta/\lambda_n\to0$ and the approximation error is $o(\lambda_n)$. At zero field spin reversal of the second replica makes $p_n$ even. This proves Theorem~\ref{t:u}.
+
+\begin{proposition}\label{p:conc}
+Along every sequence for which the conclusions on $p_n'$ in Theorem~\ref{t:u} hold with limit $u$ and $\lambda_n\to0$, one also has $\E\av{|Q-u|}_{\lambda_n}\to0$. In a nonzero field on the tori of Corollary~\ref{c:tori}, this conclusion and both limits of Theorem~\ref{t:u} hold whenever $\lambda_n>0$ tends to zero and $\lambda_n/p\to\infty$ for the reveal density $p$ of \cite{global}. In particular they hold at $\lambda_d=e^{-c d}$ for some $c>0$ uniform in $L_d$, at $\lambda_d=n^{-1+\eta}$ for each fixed $0<\eta<1$ when $L_d$ stays bounded, and at $\lambda_d=e^{-A d}$ for every fixed $A>0$ when $L_d\to\infty$.
+\end{proposition}
+
+
+\begin{proof}
+For each $\epsilon>0$ choose a fixed $t>0$ sufficiently small that eventually $p_n(t)\le t(u+\epsilon/4)$. Otherwise positive arguments tending to zero along a subsequence would violate the upper bound on the derivative. The same inequality with $\epsilon/2$ holds in probability for the random log moment divided by $n$, by Efron--Stein since its variance is $O(1/n)$ by the summed bond and field variances. On this event
+\[
+ \av{\one_{\{Q>u+\epsilon\}}}_{\lambda_n}
+ \le \exp\{n(2|\lambda_n|-t\epsilon/2)\}.
+\]
+Boundedness and convergence of the mean prove the first assertion. For the second use the improved observation scheme of \cite{global} in the preceding variational inequality. Its entropy cost divided by $n$ is bounded by the new reveal density times $\log 2$. The upper bound on the derivative requires only $\lambda_n\to0$.
+\end{proof}
+
+\begin{proof}[Proof of Corollary~\ref{c:tori}]
+The bound just proved on the unperturbed right tail, taking $\lambda_n=0$ in the exponential estimate, implies a strictly positive lower limit on the expected cost for every sufficiently small window around $q>u$. At zero field use symmetry on the left. In a nonzero field \cite{global} supplies the interior assertion.
+
+For completeness we give the zero-field lower construction. On each torus, including a torus with a fixed number of coordinate directions removed and restricted to any one resulting component, a coupling $\lambda_d=d^{-1/2}$ produces a pair law concentrating at $u$ by Proposition~\ref{p:conc}. Its relative entropy per site is at most $2\lambda_d$, uniformly in disorder. Hence the expected cost per site of a fixed neighborhood of $u$ tends to zero. Indeed on the disorder event where its coupled probability is at least half, use binary relative entropy to bound the cost by $4\lambda_d+2\log(2)/n$ with $n$ the component volume. The exceptional event has vanishing probability. On it the cost is bounded by a constant plus a constant times the maximum absolute Hamiltonian divided by volume. These normalized maxima are uniformly integrable as explained below. Spin reversal gives the claim at $-u$.
+
+
+To see uniform integrability, the mean of the normalized maximum is bounded by the sum of the expected normalized log partition sums at the two signs of the exponent, bounded by Taylor replacement at zero with bounded second derivatives. Its variance is $O(1/n)$ by Efron--Stein. A fixed overlap neighborhood is nonempty for large $n$, so the asserted bound follows by using any admissible configuration pair.
+
+Delete $k$ coordinate directions for fixed $k$ so large that assigning signs to the $L_d^k\ge3^k$ components approximates the desired convex combination of $-u,u$ to within half the window tolerance. The product of the component events of half that tolerance suffices. Restoring the deleted bonds changes both the expected constrained and unrestricted log sums by $O(nk/d)$ by centering, the total variance removed, and bounded single-coordinate second derivatives. This proves the assertion including $u=0$, when only the centered window is needed.
+\end{proof}
+
+\begin{thebibliography}{9}
+\bibitem{global} EA project. \texttt{EA\_global\_overlap\_v2.tex}. Sparse observations and the global overlap.
+\bibitem{zero} EA project. \texttt{EA\_zero\_tilt.tex}. Gaussian mixtures and the thermal law at zero field. We use only the scalar mixture and Gaussian factor results.
+\bibitem{tail} EA project. \texttt{EA\_scalar\_tail.tex}. Strict inequality above the upper endpoint.
+\bibitem{univ} EA project. \texttt{EA\_universal\_RPC.tex}. The local overlap array under a Lindeberg condition.
+\bibitem{joint} EA project. \texttt{EA\_joint\_field.tex}. The physical field and the row sum.
+\bibitem{lopatto} P.~Lopatto. \emph{Parisi measure of the Sherrington--Kirkpatrick model with external field}. \href{https://arxiv.org/abs/2610.00127}{arXiv:2610.00127}, 2026.
+\end{thebibliography}
+\end{document}

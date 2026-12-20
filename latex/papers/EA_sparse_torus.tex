@@ -1,0 +1,294 @@
+\documentclass[11pt]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,microtype}
+\usepackage[a4paper,margin=1.04in]{geometry}
+\usepackage[colorlinks=true,allcolors=blue]{hyperref}
+\newcommand{\E}{\mathbb E}
+\newcommand{\R}{\mathbb R}
+\newcommand{\PP}{\mathbb P}
+\newcommand{\tr}{\operatorname{tr}}
+\newcommand{\av}[1]{\langle #1\rangle}
+\newcommand{\dd}{\,\mathrm d}
+\newcommand{\pn}[1]{\|#1\|_{2,n}}
+\newcommand{\one}{\mathbf 1}
+\newcommand{\cP}{\mathcal P}
+\newcommand{\cL}{\mathcal L}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\numberwithin{equation}{section}
+\setlength{\emergencystretch}{1.5em}
+\newcommand{\sgn}{\operatorname{sgn}}
+\newcommand{\op}{\mathrm{op}}
+\newcommand{\GG}{\mathsf{GG}}
+\newcommand{\dist}{\operatorname{dist}}
+\newcommand{\Lip}{\operatorname{Lip}}
+\newcommand{\cD}{\mathcal D}
+\newcommand{\cG}{\mathcal G}
+\newcommand{\Var}{\operatorname{Var}}
+\newcommand{\Cov}{\operatorname{Cov}}
+\title{Global overlap saturation on a sparsely modified product torus\\
+\large A construction with a vanishing fraction of weakened sites}
+\author{EA project research draft}
+\date{December 2026}
+\begin{document}
+\maketitle
+
+\begin{abstract}
+On every sequence of nearest-neighbor tori of diverging dimension and bounded side, we construct deterministic Gaussian bond variance profiles for which the entire global overlap array has the SK limit in a centered Gaussian field of positive variance. The variances are exactly the usual torus variances away from edges incident to a vanishing fraction of vertices. All nearest-neighbor variances can be chosen strictly positive. The proof uses the connected-set identity and the quantitative synchronization argument of the companion drafts. Two coordinate sums over a finite vector space give a sparse set with many disjoint connecting paths. We randomize the strengths at these sites, use vacant paths for the identities, and control the random one-pair laws by differentiating with respect to those strengths. The corresponding assertion with all strengths equal to one remains open here.
+\end{abstract}
+
+\section{The model and conclusion}
+
+Let $V=(\mathbb Z/L\mathbb Z)^d$ with $3\le L\le L_0$, $d\to\infty$, $n=L^d$. Write $S$ for simple nearest-neighbor random walk. For $a\in[0,1]^V$ use the exponent
+\begin{equation}\label{e:model}
+ \frac{\beta}{\sqrt{2d}}\sum_{\{i,j\}:\ i\sim j}a_i a_j J_{ij}\sigma_i\sigma_j
+ +\sqrt v\sum_{i\in V}g_i\sigma_i,\qquad \beta,v>0,
+\end{equation}
+with independent standard normals. Given the disorder take independent Gibbs samples $\sigma^b$, $b\ge1$. Write $\E_a$ for the expectation at fixed strengths, including disorder and spins. Set $X_i^{bc}=\sigma_i^b\sigma_i^c$, $Q_{bc}=n^{-1}\sum_i X_i^{bc}$. We use $\pn x^2=n^{-1}\sum_i x_i^2$.
+
+\begin{theorem}\label{t:main}
+There are deterministic sets $\cD\subset V$ of size $O(nd^{-1/4})$, and deterministic strengths $a_i\in(0,1]$, with $a_i=1$ off $\cD$, such that for every fixed $\beta,v>0$ we have
+\begin{equation}\label{e:goal}
+ \E_a\pn{S X^{12}-Q_{12}\one}^2\longrightarrow0 .
+\end{equation}
+Under the local-array theorem in \cite{local}, the array $Q$ then converges in law to the SK Ruelle cascade at parameters $(\beta,0,v)$.
+\end{theorem}
+
+The proof gives the same statements almost surely over the auxiliary choice of strengths described below, even before changing zeros to small positive values. The only local overlap estimate used to prove \eqref{e:goal} is the vanishing edge defect of \cite{local}. We do not use a rate in that result.
+
+\section{Two coordinate sums}
+
+Choose a prime $p$ dividing $L$ and $r=\lfloor(\log d)/(4\log p)\rfloor$. Use two disjoint blocks of coordinates, assigning every nonzero vector of $\mathbb F_p^r$ to $D=\lfloor d^{1/4}\rfloor$ coordinates in each block. In each block take the sum of its coordinates reduced modulo $p$, weighted by their assigned vectors. Denote the resulting maps by $u,v_0:V\to\mathbb F_p^r$ and put
+\[
+ \cD=\{x:u(x)=0\text{ or } v_0(x)=0\}.
+\]
+The unassigned coordinates are called free. There are $d-O(d^{1/2})$ of them. The density of $\cD$ is at most $2p^{-r}=O(d^{-1/4})$. Translations by the common kernel and permutations implementing independent invertible linear maps of the two lists of assigned vectors act transitively on $V\setminus\cD$. All these symmetries preserve both the torus and $\cD$.
+
+We need connected sets in $\cD$ touching chosen sites. We use graph distance throughout.
+\begin{lemma}\label{l:paths}
+Take $m\ge1$ distinct sites outside $\cD$, each within $j$ steps of one of two specified roots at mutual distance $s$. If $m,j=d^{o(1)}$ and $s=o(d)$, there are $\lfloor d^{1/8}\rfloor$ pairwise disjoint connected subsets of $\cD$, each adjacent to every chosen site and of size at most $s+C m(j+1)$.
+\end{lemma}
+\begin{proof}
+Connect the sites by paths in the full torus using one representative of the chosen sites near each occupied root. Their total length can be taken at most $s+2j+2mj$. To enter $\cD$ from any site one may increase a single coordinate of the first block with assigned vector $-u(x)$, or similarly in the second block using $-v_0(x)$. There are $D$ choices of each kind. For each copy of the construction choose both types of neighboring points for every site, distinct over all these choices. This is possible greedily since $2m\lfloor d^{1/8}\rfloor<D$ for large $d$.
+
+Choose a different free coordinate for each copy, constant across all sites, avoiding the coordinates used on the original connecting paths. In that copy, add a step of $+1$ in its chosen coordinate from every neighboring point. Join the shifted points within the layer with this coordinate shifted and all other chosen free coordinates unchanged. Indeed, a shifted point with $u=0$ and another with $v_0=0$ can be joined inside $\cD$ by a shortest path. Change the second block first, the first block last, with all other necessary changes in between. Use this prescription between the two shifted points of each site, and between appropriate opposite types along each edge of the tree on the chosen sites described above. The additional length is $O(m)$. The layers are disjoint and the only unshifted vertices are the distinct entry points. This proves the lemma, also for a single site.
+\end{proof}
+
+Take $a_i=1$ off $\cD$. Independently on $\cD$ use
+\begin{equation}\label{e:mix}
+ (1-\rho)\delta_0+\tfrac\rho2\delta_\Delta+
+ \tfrac\rho2\,\operatorname{Unif}[0,\Delta],
+ \qquad \rho=d^{-3},\quad \Delta=d^{-2}.
+\end{equation}
+We call a site with $a_i=0$ vacant. It has no incident interaction. Write $\mathbb E_{\rm s}$ and $\PP_{\rm s}$ for expectation and probability over strengths only.
+
+\section{Sensitivity to the strengths}
+
+\begin{lemma}\label{l:conc}
+For any function $f$ bounded by one of $l$ spin configurations, independent of the strengths and disorder at fixed spins,
+\[
+ \operatorname{Var}_{\rm s}(\E_a f)\le C_\beta l^2\Delta^2 .
+\]
+\end{lemma}
+\begin{proof}
+In a deterministic direction $z$ supported on $\cD$, the derivative of the exponent is
+\[
+ G(\sigma)=\frac{\beta}{\sqrt{2d}}
+       \sum_{i\sim j,\ i<j}(z_i a_j+z_j a_i)J_{ij}\sigma_i\sigma_j .
+\]
+At any fixed strengths its variance in the joint one-sample law is at most $2\beta^2\sum_i z_i^2$. Indeed after gauging by that sample the standardized Gaussian inputs have density proportional to the Gaussian density times the exponential of the exponent at all plus divided by the partition sum. Its negative log Hessian is bounded below by the identity. The linear observable $G$ in the gauged variables has squared gradient bounded by $2\beta^2\sum z_i^2$, so the Poincar\'e inequality gives the assertion, including at zero strengths. Differentiation under the finite Gibbs average gives
+\[
+ \partial_z\E_a f=\E_a f\left(\sum_{b=1}^l G(\sigma^b)-lG(\sigma^{l+1})\right).
+\]
+Subtract the common mean in every term and apply Cauchy--Schwarz. By duality the squared Euclidean norm of the gradient of $\E_a f$ is at most $8\beta^2 l^2$.
+
+For a differentiable function on $[0,\Delta]$, the variance under \eqref{e:mix} is bounded by the squared error about the value at zero. This is at most $\rho\Delta\int_0^\Delta |f'(x)|^2\dd x$, hence at most $2\Delta^2$ times the mean squared derivative under the mixture. Tensorize this inequality and use the gradient bound.
+\end{proof}
+
+In particular, for any family of two-sample spin observables $D_i\in[-1,1]$ respecting the above torus symmetries, set $a_i(u)=\PP_a(D_i>u)$, where probability at fixed strengths includes the thermal and Gaussian inputs. Write $\bar a(u)=\mathbb E_{\rm s}a_i(u)$, independent of $i$ off $\cD$. Then uniformly in $u$ and in these sites,
+\begin{equation}\label{e:law}
+ \mathbb E_{\rm s}|a_i(u)-\bar a(u)|\le C_\beta\Delta .
+\end{equation}
+This includes discontinuous indicator tests. The notation $a_i(u)$ in this paragraph denotes a tail probability, distinct from the scalar strength $a_i$.
+
+\section{Probing the ordinary diluted model}
+
+Put $\widetilde X_i^{bc}=X_i^{bc}$ off $\cD$ and $\widetilde X_i^{bc}=1$ on $\cD$. Define
+\[
+ T=(I+S)/2,\qquad P=\one_{[3/4,1]}(T),\qquad
+ A_{j,i}^{bc}=(T^j\widetilde X^{bc})_i,\qquad
+ Y_{j,i}^{bc}=[(P T^j\widetilde X^{bc})_i]_{[-1,1]}.
+\]
+The rank bound $\operatorname{rank}P\le n e^{-c d}$ is immediate by the independent-coordinate Fourier formula and Hoeffding's inequality. Conditional on strengths each $A_{j,i}$ is a replica-exchangeable Gram array with diagonal one.
+
+Use the integers
+\begin{equation}\label{e:params}
+ K=\lceil\exp((\log\log d)^2)\rceil,\qquad J=2^{\lceil\log_2(16 K^{8000})\rceil},
+ \qquad k=\lfloor d/\log^6 d\rfloor .
+\end{equation}
+We use the two ranges of \cite[Section~5]{sync}:
+\begin{enumerate}
+\item $j\le J$ dyadic, $\dist(0,z)\le j$, $m\le\sqrt j$, $2\le l\le e^{\sqrt j}$, mark Lipschitz bound $e^{\sqrt j}$.
+\item $j=J$, $\dist(0,z)\le k$, $m\le K^{140}$, $2\le l\le K$, mark Lipschitz bound $K^{45}$.
+\end{enumerate}
+At root $i$ use the old mark $F_i=F(Y_{j,i}^{[l]},Y_{j,i+z}^{[l]})$ bounded by one, with the indicated Lipschitz bound in the maximum norm. For $m$ endpoints $x_h$ within $j$ steps of $i$ or $i+z$, let
+\[
+ U^{bc}=\prod_{h=1}^m\widetilde X^{bc}_{x_h}.
+\]
+All conditional expectation products in the next display use the same fixed strengths.
+
+\begin{lemma}\label{l:bridge}
+In either range, for each fixed $j,z$ and an independent uniform root $I$, we have
+\begin{equation}\label{e:joint}
+ \mathbb E_{{\rm s},I}\sup
+ \left|\E_a F_I\left(l U^{1,l+1}-\sum_{b=2}^l U^{1b}-\E_a U^{12}\right)\right|
+ \le e^{-d^{1/10}}
+\end{equation}
+for all sufficiently large $d$. The supremum includes $l,m$, the choices of endpoints, and admissible functions $F$.
+\end{lemma}
+
+\begin{proof}
+We detail the use of the connected-set identity of \cite{bridge} because the strength profile is inhomogeneous and we need the identity in the actual sampled model.
+
+\emph{Averaged version at fixed strengths.}
+Fix displacements and a template consisting of a connected set $B$ and prescribed exterior terminals, translated with the root $i$. Write $B_i=i+B$. Restrict attention to roots for which every vertex of $B_i$ lies in $\cD$ with strength $\Delta$ and the prescribed terminals lie outside $\cD$. Use only sets of size
+\[
+ |B|\le \dist(0,z)+C m(j+1) .
+\]
+The bridge estimate, in the model with $B_i$ deleted, holds with error $\exp(-c d/\log d)$ on averaging the absolute discrepancy over these roots with weight $1/n$ per root. The constant is uniform, and one may take the supremum over $F$ inside the average. Here is the verification of the adaptations to \cite{bridge}.
+
+First, the one-sample concentration estimate in Section~2 there is needed only in the form
+\[
+ \frac1n\sum_i\left|\E_a(F_i-\E_a F_i)G_i\right|\le e^{-c d}
+\]
+for local gauged tests $G_i$ obeying the bounds of that section, with zero tests at excluded roots. Indeed choose each sign deterministically to remove the outer absolute value and center each $G_i$ about its own expectation. For a fixed net vector the Lipschitz bound of the average is unchanged, since the local lists of coordinates are translates of a common list. The covering estimate uses the same projected balls as before, since $\widetilde X$ takes values in the unit ball of normalized norm. It permits different functions at different roots with a common Lipschitz bound. Deterministically choose a near maximizer at each root before applying this bound. This step uses no translation invariance of the strength profile or of the tests. The strength vector is fixed throughout. The subsequent local density changes, tensor interpolation and signed coefficient estimates in \cite{bridge} use just this averaged estimate and uniform bounds. In particular one may apply the triangle inequality in the root average for each term of the truncated grid. The high-level grid tail is bounded separately at every root.
+
+Second, the internal bonds of $B_i$ have standard deviation $s=\beta\Delta^2/\sqrt{2d}$. Use smooth bumps and spacing on the scale $s/d$ for the internal signed densities of \cite[Section~3]{bridge}, so the density ratios and their first standardized derivatives are still $d^{O(1)}$ by the same three-point Vandermonde inversion. The uniform bound on the sum of absolute internal couplings at a vertex holds as before. The crossing variances $s_e^2$ are at most $\beta^2/(2d)$, enough for both the compensating-field likelihood bound and the row moment estimates of \cite[Sections~3--4]{bridge}. For a selected terminal edge $s_e^2=\beta^2\Delta^2/(2d)$, so inserting $w_e\sigma_j^1/(-2s_e^2)$ costs only a polynomial factor per terminal. Zero bonds may use dummy independent standard coordinates. The multilinear coefficient in Section~5 there acquires the factor $\exp(2\sum_{e\in\partial B_i}s_e^2)\ge1$, which is harmless when bounding absolute discrepancies.
+
+In the first range $|B|,\log l,m=d^{o(1)}$. In the second $|B|\le k+d^{o(1)}$ and $l,m=d^{o(1)}$. Hence in both cases
+$|B|\log^2(dl)+m\log d=o(d/\log d)$,
+and the logarithm of the mark Lipschitz bound is $o(d)$. These are the budget conditions of \cite[Theorem~1.1]{bridge}. There is no mark replacement cost at the deleted vertices, since the overlap inputs there are one by definition.
+
+\emph{From active to vacant paths.}
+For each root integrate the preceding deleted-graph estimate over strengths, restricting to the event that every vertex of $B_i$ has strength $\Delta$. On this event the model in the identity has those sites deleted. The same exterior model is obtained with the original sampling rule when every site of $B_i$ is vacant. Indeed the isolated spins are independent and do not occur in the marks or the terminal products. The remaining strengths have the identical distribution under either restriction. Thus the bound integrated with the vacancy indicator instead of the active indicator costs the ratio
+\[
+ \left(\frac{1-\rho}{\rho/2}\right)^{|B|}
+ \le e^{O(|B|\log d)} .
+\]
+This equality of restricted integrals holds root by root. In particular we need no assertion on the effect of deletion on a raw terminal product in the undiluted model.
+
+\emph{Choice of a template.}
+Discard all terminals in $\cD$ and cancel even multiplicities. The empty product gives zero discrepancy. Otherwise apply Lemma~\ref{l:paths} with the remaining terminals. With probability at least $1-\exp(-c d^{1/8}\log d)$ at least one of these templates is wholly vacant. Indeed the failure probability for each is at most $\rho |B|=O(d^{-2})$, and the sets are disjoint. For a successful choice, bound the discrepancy by the sum over all templates multiplied by their vacancy indicators. For fixed $j,z,m$ and prescribed relative terminal positions, the number of possible connected templates is at most $\exp(O((k+j+m(j+1))\log d))$. To count them, one may start at a neighbor of a prescribed terminal and traverse a spanning tree twice. All the choices of integer parameters, displacements, terminal positions and surviving subsets cost at most $\exp(o(d/\log d))$ together with these templates. This is small enough for the averaged bridge estimate.
+
+For the failure term, $j,z$ are fixed. With the root given, the terminal choices and all replica counts cost $\exp(d^{o(1)})$ in total, and the discrepancy is at most $2l=\exp(d^{o(1)})$. The family of disjoint choices for each terminal configuration may be fixed before the strengths are drawn. Thus the failure cost is at most $\exp(-c' d^{1/8}\log d)$. These estimates imply \eqref{e:joint}.
+\end{proof}
+
+\section{Accounting for unequal conditional marginals}
+
+We record the changes to the quantitative estimates of \cite{sync} when the marginal laws are close on average. For a pair $A,B$ of Gram arrays with unit diagonal let
+\[
+ a(u)=\PP(A_{12}>u),\qquad b(u)=\PP(B_{12}>u),\qquad
+ c(u)=\PP(A_{12}>u,B_{12}>u).
+\]
+All these probabilities in this section refer to the law on which the polynomial Ghirlanda--Guerra identities are tested.
+
+\begin{lemma}\label{l:unequal}
+The following statements hold with the notation of \cite{sync}.
+\begin{enumerate}
+\item Under the joint $\GG(t^{-400})$ condition for sufficiently small $t$, if
+$\int_{-1}^1|a(u)-b(u)|\dd u\le t/20$, then $\E(A_{12}-B_{12})^2\le t$.
+\item Under the two polynomial test hypotheses of \cite[Section~4]{sync}, with the weaker joint requirements given at the end of that section and without equality of the marginal laws,
+\begin{equation}\label{e:prod}
+ (a(u)-c(u))(b(u)-c(u))
+ \le K^{a(u)-1}+O(K^{-14})
+\end{equation}
+outside a set of $u$ of length at most $8 K^{-20}$.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+For the first assertion the only use of identical laws in the crossing argument of \cite[Section~3]{sync} is the simultaneous lower bound on the two crossing probabilities at some threshold. If the squared discrepancy exceeded $t$, then $\E|A_{12}-B_{12}|>t/2$. Hence
+\[
+ \int_{-1}^1\min(a-c,b-c)\dd u
+ =\tfrac12\left(\E|A_{12}-B_{12}|-\int_{-1}^1|a-b|\dd u\right)>9t/40 .
+\]
+The two margin restrictions in that argument together lose at most $8t/100$ in this integral. Thus the desired simultaneous bound $t/16$ still holds at some threshold. The rest of the proof is unchanged.
+
+For the second assertion discard the two threshold exception sets separately. Using the notation there, let $P_j$ be the probability of a single $A$ class on the first $j$ labels at the threshold, $M_j$ the expectation on that event of the number of $B$ classes, and $W_j=M_j-P_j$. The number can be set to one if the $B$ graph fails to be a partition. The predicted probability of joining a $B$ class of size $m$ is now $(m-1+b)/j$, and that of joining it together with the $A$ class is $(m-1+c)/j$. Omitting the argument $u$, summing the differences over classes gives
+\[
+ (b-c)M_j\le (1-a)P_j+O(K^{-15}).
+\]
+The recursions for $P_j,W_j$ use just $a,c$, so $P_K\le K^{a-1}+O(K^{-14})$ and $W_K\ge a-c-O(K^{-14})$ as before. This gives \eqref{e:prod}.
+\end{proof}
+
+\section{From the local estimates to the global law}
+
+Fix $j,z$ as in Lemma~\ref{l:bridge}. For a given root $i$ and strength profile take the arrays $A=A_{j,i}$ and $B=A_{j,i+z}$. Averaging the raw monomials in \eqref{e:joint} over the endpoint laws from $T^j$ gives the corresponding monomials of these two arrays. The same conditional means occur on both sides because the averaging is linear. On a uniform root and averaged over strengths, replacing $Y$ by $A$ in the old marks has mean-square entry cost at most $(3/4)^{2j}$, since
+\[
+ \pn{(I-P)T^j\widetilde X^{bc}}\le (3/4)^j .
+\]
+For any of the mark classes, with Lipschitz bound $H$ and maximal label count $l_*$, the expected error in the supremum of the identities is thus at most $4l_*^3 H (3/4)^j$. Indeed bound the maximum entry error by the sum over all $l_*^2$ entries at each of the two roots.
+
+In the first range for sufficiently large $j$ the joint condition $\GG(\sqrt j/2)$ therefore holds under $\E_a$ except on a set of strengths and roots of probability $O(e^{-\sqrt j/2})$, by Markov's inequality. For roots $i,i+z$ outside $\cD$, \eqref{e:law} gives
+\[
+ \mathbb E_{\rm s}\int_{-1}^1|a(u)-b(u)|\dd u\le C\Delta
+\]
+for the two conditional tails. Apply Lemma~\ref{l:unequal} with $t=(\sqrt j/2)^{-1/400}$. The total expected squared discrepancy, including the exceptional roots, is bounded by
+\begin{equation}\label{e:shell}
+ \mathbb E_{{\rm s},I}\E_a|A_{j,I}^{12}-A_{j,I+z}^{12}|^2
+ \le C\big(j^{-1/800}+d^{-1/4}+\Delta j^{1/800}\big)\le C' j^{-1/800}.
+\end{equation}
+The last inequality uses $J=d^{o(1)}$.
+
+For the second range, the marginal conditions $\GG(K^{4000})$ follow at each of the two roots by the first range with zero displacement, since $K^{4000}\le\sqrt J/4$. The weaker joint identities of Lemma~\ref{l:unequal} hold outside an exceptional set of strengths and roots of probability at most $C e^{-K^{140}}$, by \eqref{e:joint}, the replacement bound and Markov's inequality. We can use the same exceptional probability for the marginal requirements.
+
+Fix $0<\eta<1$. Take the lower $\eta$-quantile $q$ of the common law of $A_{J,i}^{12}$ off $\cD$ after averaging the strengths. Put $D_i=(A_{J,i}^{12}-q)_+$. At thresholds $u\ge q$ we have $\bar a(u)\le1-\eta$. Thus on each fixed pair of roots outside $\cD$, the mean over strengths of the length of the subset of $[q,1]$ where $a(u)>1-\eta/2$ is at most $C\Delta/\eta$, by \eqref{e:law}. Otherwise, except on the threshold set in Lemma~\ref{l:unequal}, \eqref{e:prod} yields
+\[
+ a+b-2c=|a-b|+2\min(a-c,b-c)
+ \le |a-b|+C K^{-\eta/4}.
+\]
+Integration over $[q,1]$, then averaging the strengths and roots, gives
+\begin{equation}\label{e:last}
+ \mathbb E_{{\rm s},I}\E_a |D_I-D_{I+z}|^2
+ \le C\left(K^{-\eta/4}+\Delta/\eta+d^{-1/4}\right),\qquad \dist(0,z)\le k .
+\end{equation}
+Here $|D_I-D_{I+z}|\le 2$ and the first absolute moment is the integral of the crossing probabilities.
+
+\begin{proof}[Proof of Theorem~\ref{t:main}]
+For each deterministic choice of strengths, the variance matrix $S^a_{ij}=a_i^2a_j^2 S_{ij}$ has mean row deficit $O(d^{-1/4})$ and maximal entry $O(1/d)$. By \cite{local}, $S^a X^{12}$ has vanishing mean-square edge difference along $S^a$, uniformly over the choices by the sequential criterion. Replacing $S^a$ by $S$ and $X^{12}$ by $x=\widetilde X^{12}$ preserves this conclusion. Indeed the normalized total absolute mass of the matrix discrepancy is $O(d^{-1/4})$, the input changes on at most $O(nd^{-1/4})$ sites, and all the vectors here are bounded by one. In particular, with $(\cdot,\cdot)_n$ the normalized inner product,
+\[
+ \mathbb E_{\rm s}\E_a(Sx,(I-S)Sx)_n\longrightarrow0 .
+\]
+
+Average \eqref{e:shell} over $z$ with distribution $T^j(0,\cdot)$. It bounds twice $\mathbb E_{\rm s}\E_a(x,T^{2j}(I-T^j)x)_n$. The dyadic estimate of \cite[Section~5]{sync} now shows $\mathbb E_{\rm s}\E_a\pn{Sx-T^Jx}^2\to0$. To see this directly, in the spectral variable $r$ of $T$ the multiplier $r^{2j}(1-r^j)$ is bounded below by an absolute positive constant on $1/(2j)\le1-r\le1/j$ for $j\ge2$. Sum the estimates there over dyadic $j_0\le j\le J$, for a fixed large dyadic $j_0$. On $1-r<1/(2J)$ the squared error $|(2r-1)-r^J|^2$ is bounded by a constant times the same multiplier with $j=J$. On $1-r>1/j_0$, $r^J$ vanishes uniformly and the mass weighted by $(2r-1)^2$ tends to zero by the edge estimate. Let $j_0\to\infty$ after $d$.
+
+Average \eqref{e:last} with $z$ of law $T^k(0,\cdot)$. The gap of $I-T^k$ is at least $c(L_0)k/d$ by the product Fourier formula. Hence, writing $\bar D$ for the spatial mean,
+\[
+ \mathbb E_{\rm s}\E_a\pn{D-\bar D\one}^2
+ \le C(L_0)(d/k)\left(K^{-\eta/4}+\Delta/\eta+d^{-1/4}\right)\to0 .
+\]
+Replacing $T^Jx$ by $D+q\one$ costs expected squared error at most $4\eta+O(d^{-1/4})$, by the strict lower tail at the quantile off $\cD$. Thus projecting away constants and letting $\eta\downarrow0$ gives vanishing expected spatial variance of $Sx$. Returning to the actual spin products changes the expected squared error by $o(1)$. The actual spatial mean of $SX^{12}$ is $Q_{12}$. This proves \eqref{e:goal} in mean over the strengths.
+
+It remains to select strengths independently of the parameters. Let $Z(a;\beta,\sqrt v)$ denote the left side of \eqref{e:goal}. On any compact rectangle of positive parameters the proof of Lemma~\ref{l:conc} bounds its gradient in the strength coordinates by a fixed constant $C$, since the spin observable is bounded by four. The product Poincar\'e constant is at most $2\Delta^2$. These facts give
+\[
+ \PP_{\rm s}\left(\left|Z-\mathbb E_{\rm s} Z\right|>\epsilon\right)
+ \le C' e^{-c\epsilon/\Delta}.
+\]
+Indeed, for $M(t)=\mathbb E_{\rm s}\exp(t(Z-\mathbb E_{\rm s}Z))$, apply Poincar\'e to the exponential with parameter $t/2$. This yields $(1-C^2\Delta^2 t^2/2)M(t)\le M(t/2)^2$. Iterate at both signs of $t=c/\Delta$ for small $c$ to bound the moment generating functions by a constant.
+
+The derivatives of $Z$ in $\beta,\sqrt v$ are bounded by $O(n\sqrt d)$ uniformly over all strengths, by the expected sums of absolute Gaussian couplings and fields in the derivative formula. Thus we may take a mesh of step $n^{-2}$ on the rectangle, of size $e^{O(d)}$. With $\epsilon=d^{-1/2}$ the union bound is summable in $d$ since $\Delta=d^{-2}$. Almost surely the difference from the strength average tends to zero uniformly on this rectangle, and hence on all compact rectangles by a countable exhaustion. The convergence of the average, already proved for each fixed parameter pair, therefore gives almost sure simultaneous pointwise convergence. Taking one such realization yields deterministic strengths.
+
+To obtain strictly positive strengths, replace every zero by $n^{-2}$. The expected supremum of the absolute change of exponent is bounded by $C_\beta n\sqrt d\,n^{-2}=o(1)$ by summing the expected absolute bond changes. Hence the Gibbs laws on any fixed number of replicas change by $o(1)$ in expected total variation. Finally the local array at a uniform vertex has the SK law in the limit by \cite{local}. Its difference from the array built using $S$ tends to zero in mean square on each fixed restriction by the row estimate. Equation \eqref{e:goal} and exchangeability transfer this law to the global array.
+\end{proof}
+
+The construction leaves all bonds between bulk vertices unchanged. The proof uses the availability of vacant connecting sets in the randomized model, together with a quantitative bound on the sensitivity of the conditional marginal laws. Vanishing mean row discrepancy alone would not justify transferring the result to uniform nearest-neighbor variances.
+
+\begin{thebibliography}{9}
+\raggedright
+\bibitem{bridge} EA project. Long paths as probes of joint overlaps. \texttt{EA\_bridge.tex}.
+\bibitem{sync} EA project. Quantitative synchronization of two overlap arrays. \texttt{EA\_quantitative\_sync.tex}.
+\bibitem{local} EA project. The local overlap array under a Lindeberg condition. \texttt{EA\_universal\_RPC.tex}.
+\end{thebibliography}
+\end{document}

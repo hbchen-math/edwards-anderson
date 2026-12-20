@@ -1,0 +1,209 @@
+\documentclass[11pt]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,microtype}
+\usepackage[a4paper,margin=1.04in]{geometry}
+\usepackage[colorlinks=true,allcolors=blue]{hyperref}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\numberwithin{equation}{section}
+\newcommand{\E}{\mathbb E}
+\newcommand{\PP}{\mathbb P}
+\newcommand{\R}{\mathbb R}
+\newcommand{\one}{\mathbf 1}
+\newcommand{\dd}{\,\mathrm d}
+\setlength{\emergencystretch}{1.5em}
+\title{Small signed sums at the maximizing spin configuration\\and disorder chaos in logarithmic width}
+\author{EA project research draft}
+\date{17 December 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+In a free Gaussian Edwards--Anderson rectangle take disjoint pairs of neighboring columns and on each pair specify an interval of at most $m$ rows. For the actual optimizer the signed coupling sum over that interval is within $a\sqrt{m}$ of zero at many pairs, with an exponential lower-tail estimate of rate $a e^{-Cm}$ per pair. We prove this by subtracting local penalties from the optimal score and estimating the Laplace transform of the resulting loss. On full cross-sections, reflection of a single scalar changes the relative spin while preserving the column shapes except near a vertical bond threshold. The half-overlap deficit on a free strip with $n$ observed columns and width $m$ is at most $e^{Cm}/n^2$, uniformly in the length of the surrounding strip. We also give a necessary condition involving changes of shape under reversal of part of a cross-section in a square.
+\end{abstract}
+
+\section{Small sums at prescribed intervals}
+
+On a free nearest-neighbor rectangle with independent standard Gaussian couplings $J$, maximize the score $H_J(u)=\sum_e J_e u_e$ over the bond words $u$, where $u_{vw}=\sigma_v\sigma_w$ for vertex signs $\sigma$. Distinct words almost surely have different scores, so the maximizing word $u(J)$ is well defined and determines all relative spins.
+
+Specify $N$ disjoint pairs of consecutive columns. On each pair $i$ take a fixed interval of $k_i$ rows, $1\le k_i\le m$. Write $X_i$ for the $k_i$ horizontal bonds between the columns in this interval and $V_i$ for the $2(k_i-1)$ vertical bonds within the two facing intervals. We use the same notation for their coupling arrays and write $u_{X_i}$ and $u_{V_i}$ for the corresponding subvectors. The signs on $V_i$ determine $u_{X_i}$ up to one common factor, by the product constraint on each plaquette. For $k_i=1$ this assertion uses the empty list on $V_i$.
+
+\begin{theorem}\label{th:small}
+There is an absolute constant $C$ such that, with $q=a e^{-Cm}$ for $0<a\le1$,
+\begin{equation}\label{eq:sum}
+ \PP\left\{\#\left\{i:\left|X_i\cdot u(J)_{X_i}\right|\le a\sqrt{k_i}\right\}
+                  < q N\right\}\le e^{-qN}.
+\end{equation}
+The intervals need not be full cross-sections. The estimate is uniform in all other dimensions and positions.
+\end{theorem}
+
+This theorem is local in the input positions but concerns a global optimizer. We will use a strengthened version in which the cut couplings must also admit a measure-preserving reflection given a noisy copy.
+
+\subsection{A penalty argument}
+
+Fix a marked block $i$ for a moment, write $k=k_i$, and let $h$ be a unit vector with entries $\pm k^{-1/2}$. Use $X_i=r h+\xi$ with $\xi\perp h$. Let $B_h$ denote the set in this perpendicular space on which the partial sums of $(\sqrt k h_j\xi_j)_{1\le j\le k}$ are bounded by one in absolute value. Thus $B_h$ is symmetric, every entry of $\xi$ has absolute value at most two, and
+\begin{equation}\label{eq:mass}
+ \gamma_{h^\perp}(B_h)\ge e^{-C_0 k}.
+\end{equation}
+Indeed the change of variables from the $k-1$ free partial sums in $[-1,1]$ to $\xi$ is the incidence map of a path, followed by sign changes. Its volume factor is $\sqrt k$ by the tridiagonal determinant. Integrate the standard Gaussian density on its image to obtain \eqref{eq:mass}, with the zero-dimensional case immediate.
+
+At each pair independently let $h_i$ be uniform among the $2^{k_i}$ such vectors and independent of $J$. Add local random marks $b_i\in\{0,1\}$, using $X_i,h_i$ and additional local randomness, independently across pairs. The joint variables of a pair, other than $V_i$, are independent of $V_i$. Suppose that
+\begin{equation}\label{eq:mark}
+ b_i=1\ \Longrightarrow\ |r_i|\le a,\quad \xi_i\in B_{h_i},
+ \qquad
+ \PP(b_i=1\mid h_i)\ge a e^{-C_1 k_i}.
+\end{equation}
+Here $r_i=h_i\cdot X_i$, $\xi_i=X_i-r_i h_i$ and $C_1$ is fixed. For a word $u$ put
+\begin{equation*}
+ A_i(u)=b_i\one_{\{u_{X_i}=\pm\sqrt{k_i}h_i\}},\qquad
+ N(u)=\sum_{i=1}^N A_i(u).
+\end{equation*}
+The equality with either sign in this definition specifies the products of neighboring entries of $u_{X_i}$ and therefore depends only on $u_{V_i}$.
+
+\begin{lemma}\label{lem:penalty}
+Suppose $0<a\le 1/\sqrt m$. For $C$ sufficiently large depending only on $C_1$,
+\begin{equation}\label{eq:low}
+ \PP\{N(u(J))< qN\}\le e^{-qN},\qquad q=a e^{-Cm}.
+\end{equation}
+\end{lemma}
+\begin{proof}
+For a set $D$ of the specified pairs define
+\begin{equation*}
+ M_D=\max_u\left(H_J(u)-\sum_{j\in D} A_j(u)\right),
+ \qquad L_D=M_\varnothing-M_D\ge0.
+\end{equation*}
+For $i\notin D$, we bound $\E e^{-L_{D\cup\{i\}}}$ by a strict fraction of $\E e^{-L_D}$. Condition on everything outside pair $i$, meaning that we keep its local random variables unexposed, including the two coupling arrays $X_i,V_i$. Take a maximizing word $u^0$ for $M_D$ with these two arrays set to zero. Fix any tie rule. All its choices are independent of the unexposed variables.
+
+Require $\sqrt{k}h_i=u^0_{X_i}$, $b_i=1$, and $V_{i,e} u^0_e\in[5,6]$ for every vertical bond in $V_i$. By \eqref{eq:mark} this has conditional probability at least $a e^{-C_2 k}$. Given a competitor $u$, let $j$ be the number of its differing vertical products on $V_i$. The sign sequence $(u_{X_i,l}u^0_{X_i,l})_{1\le l\le k}$ has at most $j$ changes by the plaquette identities. Summation by parts bounds $|\xi_i\cdot u_{X_i}|$ by $2j$. For this calculation the final partial sum is zero. In this lemma $a\sqrt{k}\le1$, so either scalar contribution has absolute value at most one. Inserting the two arrays makes every $u$ with $j\ge1$ worse than $u^0$ by at least $10j-2j-2\ge6$, since $\xi_i\cdot u^0_{X_i}=0$. All words with $j=0$ have $A_i(u)=1$. Therefore $M_{D\cup\{i\}}=M_D-1$ on the required event.
+
+To account for the weight $e^{-L_D}$ let $L_D^0$ be its loss variable with the two arrays set to zero. Both maxima defining $L_D$ change by at most $\|V_i\|_1+\|X_i\|_1$, since the penalties in $D$ are fixed on each word. On the required event this sum is at most $15k$. For the unrestricted conditional expectation we have
+\begin{equation*}
+ \E[e^{-L_D}\mid\text{outside}]\le
+ e^{-L_D^0}\E e^{2(\|V_i\|_1+\|X_i\|_1)}\le e^{-L_D^0+C_3 k}
+\end{equation*}
+by the absolute Gaussian moment. The required event thus has conditional probability at least $a e^{-C_4 k}$ even under the weight $e^{-L_D}$. As the loss is nondecreasing in $D$, this proves
+\begin{equation*}
+ \E e^{-L_{D\cup\{i\}}}
+ \le (1-(1-e^{-1})a e^{-C_4 m})\E e^{-L_D}.
+\end{equation*}
+Iterate over all pairs. Using the original maximizing word in the fully penalized maximum gives $L_{\{1,\ldots,N\}}\le N(u(J))$. Exponential Markov now gives \eqref{eq:low}.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{th:small}]
+Take $b_i$ to indicate $|r_i|\le a$ and $\xi_i\in B_{h_i}$. Gaussian independence and \eqref{eq:mass} give \eqref{eq:mark}. At every success the signed sum is $\pm\sqrt{k_i} r_i$. For $a>1/\sqrt m$ first reduce $a$ to $1/\sqrt m$ and then enlarge the absolute constant $C$, using $1/\sqrt m\ge e^{-m}$.
+\end{proof}
+
+\section{A reflection for complete cuts}
+
+Take a strip of $L$ columns and $m$ rows. Let $K$ be a second Gaussian array with the same marginal law as $J$. The corresponding entries form jointly Gaussian pairs, independent across edges. On the horizontal bonds in the selected full cuts give corresponding pairs correlation $\rho\in[0,1)$, independently across edges. On other bonds use arbitrary correlations in $[0,1]$ independently by edge. Take sites $x,y$ with all selected cuts between them. Write $f(J)=\sigma_x(J)\sigma_y(J)$, using a maximizing spin configuration.
+
+\begin{theorem}\label{th:strip}
+For an absolute $C$ and all
+$0<a\le\min(m^{-1/2},\sqrt{1-\rho^2})$,
+\begin{equation}\label{eq:strip}
+ \left|\E f(J)f(K)\right|\le
+       \exp(-N a e^{-Cm})+a e^{Cm}.
+\end{equation}
+The estimate holds for any $N$ selected pairs of consecutive columns with pairwise disjoint column sets.
+\end{theorem}
+
+The proof uses a reflection of the Gaussian conditional law given $K$. On a matched cut, this reflection reverses the preferred relative orientation of the two columns. The energy of each competing sequence of column shapes changes little enough to test for a change in shape by looking at single vertical bonds.
+
+\begin{proof}
+Write $s=\sqrt{1-\rho^2}$. Conditional on $K$ and $h_i$, the scalar $r_i$ has normal density $\varphi_s(r-\rho h_i\cdot K_{X_i})$ with standard deviation $s$, independently of $\xi_i$. Here $K_{X_i}$ denotes the array on the cut and $\varphi_s$ the centered normal density. Use an independent uniform variable to mark this scalar with the subdensity
+\begin{equation}\label{eq:subdensity}
+ \one_{\{|r|\le a\}}\min\{\varphi_s(r-\rho h_i\cdot K_{X_i}),
+                                 \varphi_s(-r-\rho h_i\cdot K_{X_i})\}.
+\end{equation}
+That is, accept with probability the ratio of this expression to the conditional density. Put $b_i=1$ when the scalar is accepted and $\xi_i\in B_{h_i}$. These marks obey \eqref{eq:mark}. Indeed $|h_i\cdot K_{X_i}|\le s$ has probability at least $c s$ and on it the integral of \eqref{eq:subdensity} is at least $c a/s$. Conditional on $h_i$ the perpendicular input is independent of these scalar variables, so \eqref{eq:mass} applies. All vertical couplings in $J$ remain independent of these marks. The proof of Lemma~\ref{lem:penalty} averages over the joint law, without conditioning on the vertical couplings of $K$ in the marked block.
+
+In the joint law of the two arrays, the labels and the marks, reflect $r_i$ to $-r_i$ when $b_i=1$ and do nothing otherwise. This is a measure-preserving involution by the symmetry of \eqref{eq:subdensity}. The auxiliary uniform variables used to sample the marks can be integrated out. Denote the reflected first disorder by $J^{(i)}$.
+
+Encode the shape of each column by its ordered vertical products, and choose a representative spin column with first spin positive. For fixed shapes $t$ let $w_i(t)$ be the list of products across cut $i$ for those representatives. The optimal score among configurations of these shapes is
+\begin{equation}\label{eq:shapes}
+ \sum_{e\ \mathrm{vertical}} J_e t_e+
+      \sum_{j=1}^{L-1}\left|X_j\cdot w_j(t)\right|,
+\end{equation}
+where in this formula $j$ ranges over all consecutive cuts. Indeed the relative orientations of successive columns are free signs on a chain. Each orientation is chosen by the sign of the corresponding scalar product, nonzero almost surely for every choice in the finite list.
+
+Call a success $i$ good if the maximizing shapes at $J$ and $J^{(i)}$ agree on $V_i$. They then agree everywhere. In fact the changed term of \eqref{eq:shapes} depends only on these two shapes, so the optimizer among words with them fixed is unchanged. Since $w_i(t)=\pm\sqrt m h_i$ at a success, reflection reverses the relative orientation on exactly this cut. Consequently $f(J^{(i)})=-f(J)$. All success indicators are preserved, as are $N(u(J))$ and goodness at $i$. In particular the set of inputs at which $i$ is good is invariant under its own involution.
+
+To bound failures fix $i$. Reflection changes each shape score in \eqref{eq:shapes} by at most $2a\sqrt m$. If the maximizing shapes change on $V_i$, a word at $J$ differing on some $e\in V_i$ has score within $4a\sqrt m$ of the maximum. Conditional on all couplings of $J$ except $J_e$, the maxima at prescribed products $+1,-1$ on $e$ have slopes $+1,-1$ and fixed offsets. A difference of at most $4a\sqrt m$ has conditional probability at most $C_5 a\sqrt m$. The event $b_i=1$ is independent of $J_e$ jointly with these offsets, in the sense that $J_e$ is independent of the entire array of other $J$ coordinates and the cut variables used in the mark. Since $\PP(b_i=1)\le\PP(|r_i|\le a)\le C_6 a$, the union bound over $V_i$ gives
+\begin{equation}\label{eq:bad}
+ \E\#\{\text{successes that are not good}\}\le C_7 N m^{3/2}a^2.
+\end{equation}
+For $m=1$ there are no failures.
+
+Let $M=N(u(J))$ and take $q$ from Lemma~\ref{lem:penalty}. For $N\ge1$ multiply $f(J)f(K)$ by $\one_{\{M\ge qN\}}$ and insert the average over the $M$ successes. Every term restricted to goodness integrates to zero by its own reflection, since the denominator and the threshold event are invariant there. The discarded mass is at most
+\begin{equation*}
+ \PP(M<qN)+(qN)^{-1} C_7 N m^{3/2}a^2.
+\end{equation*}
+Apply \eqref{eq:low} and enlarge $C$ to obtain \eqref{eq:strip}. For $N=0$ the estimate follows from $|f|=1$.
+\end{proof}
+
+\section{Thresholds and small Hermite degrees}
+
+At homogeneous correlation $\rho=1-p$, observe any window $W$ of $n\ge2$ consecutive columns and all $m$ rows. Let
+\begin{equation*}
+ Q_W=\frac1{nm}\sum_{x\in W}\sigma_x(J)\sigma_x(K),
+ \qquad S_W(p)=\frac{\E Q_W^2-(nm)^{-1}}{1-(nm)^{-1}} .
+\end{equation*}
+A vertex gauge changes the sign of $f$ by changing all incident coupling signs at $x$ provided $x\ne y$. Thus $f$ has zero mean. For its orthonormal product Hermite expansion define $\pi_{xy}(\alpha)=|\widehat f(\alpha)|^2$ and $D=\sum_e \alpha_e$. Parseval and Gaussian orthogonality give
+\begin{equation*}
+ \E f(J)f(K)=\E_{\pi_{xy}}(1-p)^D.
+\end{equation*}
+This is strictly decreasing and continuous from one to zero. Averaging over ordered distinct pairs gives $S_W$, so its half level $p_{1/2}(W)$ is well defined.
+
+\begin{corollary}\label{cor:scale}
+For an absolute $C'$,
+\begin{equation}\label{eq:half}
+ \sup_{L\ge n,\, W} p_{1/2}(W)\le e^{C'm}/n^2 .
+\end{equation}
+In particular there is an absolute $c>0$ such that for all fixed $z>0$,
+\begin{equation*}
+ \lim_{n\to\infty}\sup_{m\le c\log n,\ L\ge n,\ W} S_W(z/n)=0 .
+\end{equation*}
+Possibly decreasing $c$, for each $B>0$ one also has
+\begin{equation*}
+ \lim_{d\to\infty}\sup_{m\le c\log d,\ L\ge d+1,\ |x_1-y_1|=d}
+        \pi_{xy}(D\le Bd)=0,
+\end{equation*}
+where the first coordinate denotes the column.
+\end{corollary}
+\begin{proof}
+Two sites separated by $d>0$ columns have at least $d/2$ disjoint pairs of columns available. Under the uniform ordered distinct pair law in $W$ the probability of $d<n/32$ is at most $(1+n/16)m/(nm-1)$, less than $1/4$ for $n\ge16$. Take $a=256 e^{Cm}/n$, with $C$ from Theorem~\ref{th:strip}, and $p=a^2$. If $n\ge 2048 e^{(2C+1)m}$ then $a\le m^{-1/2}$, $a\le\sqrt{1-(1-p)^2}$, and the pair estimate for $d\ge n/32$ is at most $e^{-4}+1/8$. This gives $S_W(p)<1/2$. Increase $C'$ to use the trivial bound one for smaller $n$.
+
+For the two limiting claims take $a=n^{-3/4}$ in the window estimate or $a=d^{-3/4}$ in the pair estimate. Take $c$ with $Cc<1/8$. In the window keep $d\ge\epsilon n$, then let $\epsilon\downarrow0$. For the last assertion use $p=1/d$ and the lower bound $(1-1/d)^{Bd}$ on the multiplier at $D\le Bd$.
+\end{proof}
+
+The earlier separator argument for this project builds columns whose shape is forced uniformly over all exterior conditions. The resulting rate for growing width involves $m(1+\log^*m)$ in the exponent, where $\log^*$ counts iterated logarithms. The argument here instead uses typical optimizer choices, with $m$ in the exponent of \eqref{eq:half}. The proof gives no Poisson approximation for the changes.
+
+\section{A test on incomplete cuts in a square}
+
+We give a version of the reflection that isolates the obstruction in a taller rectangle or a square. Use the intervals of Theorem~\ref{th:small} and any two distinct probes. Write $D_i=\sum_{e\in X_i}\alpha_e$. For $0\le\rho<1$, let
+\begin{equation*}
+ R=\E_{\pi_{xy}}\left[\rho^D\prod_{i=1}^N\one_{\{D_i\ \mathrm{odd}\}}\right].
+\end{equation*}
+Given a first disorder $J$ and the marks $h_i,b_i$, put $\widetilde J^{(i)}=J$ off $X_i$, and on $X_i$ replace $r_i h_i+\xi_i$ by $r_i h_i-\xi_i$. Count the successes of Lemma~\ref{lem:penalty} for which the maximizing vertical word on $V_i$ changes between $J$ and $\widetilde J^{(i)}$. Write $U$ for their number.
+
+\begin{proposition}\label{prop:partial}
+There are marks obeying \eqref{eq:mark} with an absolute $C_1$ such that, for $0<a\le\min(m^{-1/2},\sqrt{1-\rho^2})$ and $N\ge1$,
+\begin{equation}\label{eq:partial}
+ R\le e^{-qN}+\E\left[\one_{\{M\ge qN\}}\frac{U}{M}\right],
+ \qquad M=N(u(J)),\qquad q=a e^{-Cm}.
+\end{equation}
+The ratio is zero when $M=0$. In particular if $R\ge\delta>0$ and $qN\ge\log(2/\delta)$, then $\PP(U\ge\delta qN/4)\ge\delta/4$.
+\end{proposition}
+\begin{proof}
+Take a jointly Gaussian pair $J^0,K$ of homogeneous correlation $\rho$, with independent corresponding pairs, independent fair signs $\epsilon_i$, and let $J$ equal $J^0$ off the specified intervals, with $X_i=\epsilon_i J^0_{X_i}$ there. Conditional on the signs, the correlations on these intervals are $\epsilon_i\rho$, so Hermite orthogonality yields
+\begin{equation*}
+ R=\E\left[f(J)f(K)\prod_i\epsilon_i\right].
+\end{equation*}
+Use the marks of \eqref{eq:subdensity} for $J^0,K$ and the labels $h_i$, with the corresponding interval lengths. Both the scalar bound and the perpendicular partial sum bounds are symmetric, so these marks satisfy \eqref{eq:mark} for $J$. When marked, reflect the scalar in $J^0$ as before and reverse $\epsilon_i$ as well. The involution preserves the joint law, and acts on $J$ exactly by $\widetilde J^{(i)}$.
+
+At a success, all words with the same vertical pattern as the winner on $V_i$ have $X_i$-products parallel to $h_i$. Their scores are unchanged by the involution. If the new winner preserves this vertical pattern then it is the same word, so $M$ is unchanged and the signed integrand changes sign. The average over successes used in Theorem~\ref{th:strip} now gives \eqref{eq:partial}. For the probability bound split the expectation according to $U\ge\delta qN/4$.
+\end{proof}
+
+On an incomplete cut, reflecting the perpendicular component can change other shape scores by order $m$ even at arbitrarily small $a$. The near-tie estimate \eqref{eq:bad} therefore does not apply to $U$. The small-sum theorem applies to the actual square, but the logarithmic-width threshold estimate requires a free strip. The half-overlap threshold in a growing square is unresolved.
+\end{document}

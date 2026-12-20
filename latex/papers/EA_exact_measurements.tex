@@ -1,0 +1,146 @@
+\documentclass[11pt]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,microtype}
+\usepackage[a4paper,margin=1.02in]{geometry}
+\usepackage[colorlinks=true,allcolors=blue]{hyperref}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{proposition}[theorem]{Proposition}
+\numberwithin{equation}{section}
+\newcommand{\E}{\mathbb E}
+\newcommand{\PP}{\mathbb P}
+\newcommand{\R}{\mathbb R}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\one}{\mathbf 1}
+\newcommand{\eps}{\varepsilon}
+\setlength{\emergencystretch}{1.5em}
+\newcommand{\tr}{\operatorname{tr}}
+\newcommand{\cD}{\mathcal D}
+\title{Exact linear observations of a distant spin product\\
+\large Removing coordinates of large conditional variance}
+\author{EA project research note}
+\date{December 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+In a free Gaussian square, any $o(d/\log\log d)$ predetermined exact linear measurements of the disorder have vanishing prediction gain for a ground-state spin product at distance $d$. The observer may also know any prescribed $c d\log d/\log\log d$ individual coordinates for sufficiently small $c>0$. The estimate allows a full additional correlated disorder as long as its correlation deficit is at least $d^{-1+\epsilon}$ for fixed $\epsilon>0$, with constants then depending on $\epsilon$. We regularize only a set of selected coordinates and use a log determinant to control its size. The remaining linear information has small diagonal entries. A tensor estimate and a section argument from the project complete the proof.
+\end{abstract}
+
+\section{Statement}
+
+Let $J,Z$ be independent standard Gaussian vectors on the nearest-neighbor bonds of a free square of side $L$. Set $K=\rho J+\sqrt\beta\,Z$ with $0\le\rho<1$ and $\beta=1-\rho^2$. Let $f(K)$ be the relative spin at probes $x,y$ at distance $d=|x-y|_1$ in the maximizer of $\sum_{e=ij}K_e\sigma_i\sigma_j$. Ties between bond words have probability zero. The observer receives
+\[
+                Y=(J,Z_{S_0},U^{\mathsf T} Z),
+\]
+where $S_0$ is a deterministic set of bonds and the deterministic matrix $U$ has rank at most $k$. These are exact measurements. When $\rho=0$, $J$ is irrelevant and the target uses the observed disorder $Z$ itself. Write
+\[
+                        G=\E|\E[f(K)\mid Y]|^2 .
+\]
+By the vertex gauge symmetry $f$ is fair, and the best prediction probability is at most $(1+\sqrt G)/2$.
+
+\begin{theorem}\label{t:main}
+Fix $0<\epsilon\le1$. For $\beta\ge d^{-1+\epsilon}$ and sufficiently large $d$ there are constants $c_\epsilon,C_\epsilon>0$ such that
+\begin{equation}\label{e:main}
+       |S_0|\le c_\epsilon\,\frac{d\log d}{\log\log d}
+       \quad\Longrightarrow\quad
+       G\le C_\epsilon\left(\frac{k\log\log d}{d}+\frac1d\right).
+\end{equation}
+The constants are uniform in the ambient square and the placement of the probes.
+\end{theorem}
+
+This result treats exact linear measurements with no restriction on their conditioning as a numerical matrix. The proof also gives vanishing $G$ if $\beta d\to\infty$, $|S_0|=O(d)$ and $k=o(d/\log d)$. For an additional full disorder with deficit of order $1/d$ or smaller, the theorem does not give the vanishing additional gain at the larger ranks. The estimate for the difference of prediction gains in \cite{linear} has a different range.
+
+\section{Revealing selected coordinates}
+
+Subtract the already observed components from the linear measurements and change basis in the resulting span. Thus $U$ may be assumed to have $k'\le k$ orthonormal columns supported on $E\setminus S_0$, where $E$ is the bond set. Let $u_e$ denote its rows as column vectors.
+
+\begin{lemma}\label{l:peel}
+For $0<\tau<1$ and $0<a<1$ one can choose $S\subseteq E\setminus S_0$ with
+\begin{equation}\label{e:size}
+             |S|\le\frac{2k\log(1/\tau)}{(1-\tau^2)a}
+\end{equation}
+so that for $H=E\setminus(S_0\cup S)$,
+\[
+ R=U_H^{\mathsf T}U_H+\tau^2 U_S^{\mathsf T}U_S,\qquad
+ M=U_H R^{-1}U_H^{\mathsf T}
+\]
+satisfy $0\preceq M\preceq I$ and $M_{ee}\le a$ for every $e\in H$. A row subscript means restriction to those rows. In the zero-column case take $S=\varnothing$ and $M=0$.
+\end{lemma}
+\begin{proof}
+Start with $S=\varnothing$, so $R=I$. If $e\in H$ has $u_e^{\mathsf T}R^{-1}u_e>a$, move that row into $S$. The determinant is multiplied by
+\[
+          1-(1-\tau^2)u_e^{\mathsf T}R^{-1}u_e
+                     \le \exp(-(1-\tau^2)a).
+\]
+Since $R\succeq\tau^2 I$, its determinant is at least $\tau^{2k'}$. This proves \eqref{e:size}. The contraction bound follows from $U_H^{\mathsf T}U_H\preceq R$.
+\end{proof}
+
+Let $Z'$ be an independent standard Gaussian array. Make $Z^*$ equal to $Z$ off $S$ and equal to $\sqrt{1-\tau^2}Z+\tau Z'$ on $S$. Set $K^*=\rho J+\sqrt{\beta}\, Z^*$. For fixed other couplings the relative spin is constant or a signed threshold in any one coupling. In fact the best word in either product sector at that bond is fixed while its coupling varies. At a single replacement from $K$ to $K^*$ the threshold is independent of the pair being changed. The two values have correlation $\rho^2+\beta\sqrt{1-\tau^2}$. Their difference and midpoint are independent Gaussians, with difference of standard deviation at most $\sqrt{2\beta}\tau$ and midpoint density bounded by a numerical constant. A threshold between the two values therefore has probability at most $C\sqrt\beta\tau$. Replacing one entry at a time gives
+\[
+             \E|f(K)-f(K^*)|^2\le C\sqrt\beta\tau |S|.
+\]
+Exchangeability of $Z,Z^*$ implies that the gain for predicting $f(K^*)$ from $Y$ equals that for $f(K)$ from $J,Z_{S_0},U^{\mathsf T}Z^*$. Give this last observer the exact coordinates $Z_S$ as well. Subtracting their known contribution leaves the augmented observation
+\[
+       \widetilde Y=(J,Z_{S_0\cup S},
+                 U_H^{\mathsf T}Z_H+\tau U_S^{\mathsf T} Z'_S).
+\]
+By contraction of conditional expectation and the squared triangle inequality,
+\begin{equation}\label{e:aug}
+        G\le 2\E|\E[f(K)\mid\widetilde Y]|^2+C\sqrt\beta\tau |S|.
+\end{equation}
+No ambient-volume error occurs because smoothing was applied only on the selected coordinates.
+
+\section{A tensor estimate on the remaining inputs}
+
+Use normalized product Hermites and set $\pi(\alpha)=(\E f(K)H_\alpha(K))^2$ and $D_H=\sum_{e\in H}\alpha_e$. We claim
+\begin{equation}\label{e:tensor}
+        \E|\E[f(K)\mid\widetilde Y]|^2
+               \le a+\E_\pi(1-\beta)^{D_H},
+\end{equation}
+with $0^0=1$. This is the exterior-coordinate version of the tensor estimate of \cite[Section 2]{linear}.
+
+Indeed the two conditionally independent samples given $\widetilde Y$ are jointly Gaussian before conditioning. Each is standard and their cross covariance is the covariance of the conditional mean. This is identity on $S_0\cup S$ and $\rho^2 I+\beta M$ on $H$, with zero off-block entries, by Gaussian regression. The mean product of $f$ on these two samples is the left side. In the Hermite subspace of degree $j$ on $H$ the cross-correlation operator acts as $(\rho^2I+\beta M)^{\otimes j}$ on symmetric tensors, and as identity on all the other coordinates. To see this, diagonalize $M$ by an orthogonal change of variables and use the scalar Gaussian Hermite identity in each resulting coordinate. The correspondence with symmetric tensors follows by comparing homogeneous terms in $\exp(z\cdot K_H-\|z\|^2/2)$ under orthogonal changes.
+
+For $j\ge1$, the operator is bounded in quadratic form by
+\[
+        \rho^{2j} I+
+            (1-\rho^{2j})\,\frac1j\sum_{i=1}^j M^{(i)},
+\]
+where $M^{(i)}$ acts on one factor. In the eigenbasis this follows by expanding the product and bounding each nonempty product of eigenvalues in $[0,1]$ by their average over its selected factors. The average coefficients of all $j$ factors are equal.
+
+The degree projection on $H$ commutes with every vertex sign gauge, and $f$ acquires just a scalar sign under that gauge. In the quadratic form against this projected function, one can therefore conjugate each $M$ by the induced signs on $H$ without changing the value. Averaging over all vertex gauges kills every off-diagonal entry, since distinct lattice edges have different endpoint sets. The remaining diagonal is at most $a I$. Summing the bounds over $j$, including the identity at degree zero, proves \eqref{e:tensor}.
+
+\section{Using the unobserved sections}
+
+Write $B=S_0\cup S$, $q=\max(1,\lceil4|B|/d\rceil)$ and $\eta_q=\exp[-C_0(q+1)\log(q+2)]$ with a sufficiently large numerical $C_0$. When $q<L$ the section bound of \cite{window} gives
+\begin{equation}\label{e:avoid}
+         \pi(D_H<c_1 d\eta_q)\le \exp(-c_1d\eta_q).
+\end{equation}
+For clarity we recall why it applies to Hermite degrees. Orient the columns along a coordinate of separation at least $d/2$. At least $d/4$ sections between the probes have at most $q$ marked crossings from $B$. Select at least $d/12$ spaced by at least three. On a section with $j$ marked crossings build a forest bypassing them with at most $3j$ bonds. Each consecutive run of marked crossings has an adjacent unmarked row since $q<L$. Use the crossing on that row and the two vertical paths on the sides of the section to reach all the endpoints in the run. Take a spanning forest of the union. Demand that all its edges have magnitude at least one and every other incident edge magnitude at most $1/(64q)$. A section with no marked crossings is automatically successful. Each success probability is at least $\eta_q$ since there are at most $16q$ other incident edges. These events are independent by spacing.
+
+Upon success the optimum satisfies the entire forest, whatever the signs. Indeed otherwise one can keep all exterior spins fixed, gain at least two on the forest, and lose less than two on the other incident edges. Thus each marked crossing's product is fixed by its forest path and its coupling sign cannot affect the optimizer. Conditional on a given pattern of successes, multiply $f$ by the indicator of that pattern. The indicator depends only on magnitudes, so the product retains the gauge character of $f$ and is even on the marked crossings of successful sections. By vertex parity, the odd edges of a nonzero Hermite coefficient must connect the probes and so must include an unmarked crossing in each successful section. Summing these functions over all patterns with at least $c_1d\eta_q$ successes retains this degree bound. The squared $L^2$ error of that sum from $f$ is at most the right side of \eqref{e:avoid} by the binomial lower tail. Parseval proves \eqref{e:avoid}.
+
+Combining \eqref{e:aug}, \eqref{e:tensor} and \eqref{e:avoid} gives the finite estimate
+\begin{equation}\label{e:finite}
+       G\le 2a+4\exp(-c_1\beta d\eta_q)+C\tau |S|.
+\end{equation}
+
+\begin{proof}[Proof of Theorem~\ref{t:main}]
+Take $\tau=d^{-3}$. Choose $b_\epsilon>0$ sufficiently small that whenever $|B|\le b_\epsilon d\log d/\log\log d$, then $\eta_q\ge d^{-\epsilon/2}$ for large $d$. Such a choice follows directly from $q\le1+4b_\epsilon\log d/\log\log d$. In this range $q<L$ since $L\ge d/2$. Take $c_\epsilon=b_\epsilon/2$ and
+\[
+       a=\max\left\{\frac1d,
+                    \frac{20 k\log\log d}{b_\epsilon d}\right\}.
+\]
+If $a\ge1$ the assertion follows from $G\le1$ by increasing the constant. Otherwise \eqref{e:size} gives $|S|\le b_\epsilon d\log d/(2\log\log d)$ for large $d$. Thus $\beta d\eta_q\ge d^{\epsilon/2}$. Equation \eqref{e:finite} proves the theorem.
+
+For the additional regime $\beta d\to\infty$, $|S_0|=O(d)$, $k=o(d/\log d)$ choose $a\downarrow0$ slowly enough that $k\log d/a=o(d)$. Then $|S|=o(d)$, $q$ stays bounded and \eqref{e:finite} tends to zero.
+\end{proof}
+
+The lower bound on the deficit in Theorem~\ref{t:main} is relevant when the observer also sees the full $J$. The theorem alone gives no improvement of the ordinary half level, which would require estimates inside the inverse-distance scale.
+
+\begin{thebibliography}{9}\raggedright
+\bibitem{window} EA project, \emph{The lowest excitations and the window-overlap threshold in the planar Gaussian Edwards--Anderson model}, \texttt{ea\_window\_threshold\_v1.tex}.
+\bibitem{linear} EA project, \emph{How many predetermined Gaussian observations can predict a spin product?}, \texttt{EA\_linear\_observations.tex}.
+\end{thebibliography}
+\end{document}

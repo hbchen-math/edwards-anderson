@@ -1,0 +1,323 @@
+\documentclass[11pt]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,microtype}
+\usepackage[a4paper,margin=1.05in]{geometry}
+\usepackage[colorlinks=true,allcolors=blue]{hyperref}
+\newcommand{\E}{\mathbb E}
+\newcommand{\PP}{\mathbb P}
+\newcommand{\R}{\mathbb R}
+\newcommand{\dd}{\,\mathrm d}
+\newcommand{\one}{\mathbf 1}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\Lip}{\operatorname{Lip}}
+\newcommand{\supp}{\operatorname{supp}}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\numberwithin{equation}{section}
+\setlength{\emergencystretch}{1.5em}
+\title{A strict loss in dyadic growth for marked ultrametric arrays\\
+\large Three observations, rough paths and a finite-error estimate}
+\author{EA project research draft}
+\date{19 December 2026}
+\begin{document}
+\maketitle
+
+\begin{abstract}
+A marked ultrametric triple cannot grow as fast as an affine function under doubling of the observation scale. The loss is uniform after passage to midranks, including for purely atomic laws. For raw overlaps one can localize the estimate on intervals of positive continuous density. This yields rigidity under a mean square H\"older bound with exponent strictly below one for every SK Parisi law. The localized argument uses only three labels and three positions. The universal midrank estimate uses one additional position. We give a version with errors and specify what rates would suffice for a polynomial spatial improvement in the Edwards--Anderson problem.
+\end{abstract}
+
+\section{Marked triples}
+
+Let $X,Y,Z$ denote the overlaps $R_{12},R_{13},R_{23}$ of three labels at different positions. Their values lie in $[-1,1]$, after an affine rescaling if needed. Our exact hypotheses at any three positions indexed by $0,1,2$ are as follows.
+\begin{enumerate}
+\item At each position the minimum of $X,Y,Z$ occurs at least twice. Each entry has the same law $\mu$.
+\item For distinct coordinates $U,V$ of the triple and each $j=0,1,2$,
+\begin{equation}\label{e:prediction}
+ \mathcal L(V_j\mid U_0,U_1,U_2)=\tfrac12\mu+\tfrac12\delta_{U_j}.
+\end{equation}
+\end{enumerate}
+These are consequences of the marked Ghirlanda--Guerra predictions in \cite{paths}. We do not need to condition on any other variables. Write $a_U=U_1-U_0$, $b_U=U_2-U_1$ and $c_U=b_U-a_U$.
+
+\begin{lemma}[Extrapolation]\label{l:extra}
+Suppose the two smallest values differ by at most $r$ at each of the three positions. For $\sigma\ge0$, if $Y_0-X_0>2r$ and $Y_1-X_1\le2\sigma$, then
+\begin{equation}\label{e:extrap}
+  Y_0-X_0\le 2\max_U|c_U|+4\sigma+4r .
+\end{equation}
+\end{lemma}
+\begin{proof}
+At position zero $Y$ is the unique leader, with $|Z_0-X_0|\le r$. At position one, $Y_1-Z_1\le2\sigma+r$ since a gap larger than this would leave $Z_1$ alone at the bottom. For $V=X,Z$,
+\[
+ Y_2-V_2=2(Y_1-V_1)-(Y_0-V_0)+c_Y-c_V
+ \le4\sigma+3r-(Y_0-X_0)+2\max_U|c_U| .
+\]
+A violation of \eqref{e:extrap} would put $Y_2$ strictly more than $r$ below both other coordinates.
+\end{proof}
+
+\section{A universal inequality in midranks}
+
+Write $j(x)=\mu([-1,x))+\mu\{x\}/2$. Apply $j$ to all the coordinates and denote the new variables again by $X,Y,Z$. This monotone change preserves both hypotheses with $\lambda=j_\#\mu$. For $\lambda$-almost every $u$,
+\begin{equation}\label{e:rank}
+ \lambda([0,u))+\tfrac12\lambda\{u\}=u,\qquad
+ \lambda\{v:0<|v-u|\le r\}\le4r \qquad (r>0).
+\end{equation}
+Indeed, one may obtain $\lambda$ from uniform measure on $[0,1]$ by collapsing each atom interval of the quantile map to its midpoint. This follows by sampling a uniform quantile, since at a nonatom its rank equals that quantile almost surely. Each interval of length $r$ to one side of $u$ excluding $u$ then takes mass at most $2r$. For example, for $v>u$ among these ranks the mass of $(u,v]$ is $v-u-\lambda\{u\}/2+\lambda\{v\}/2\le2(v-u)$.
+
+\begin{proposition}\label{p:rank}
+Assume the exact hypotheses for finite selections of up to four positions, with the conditioning in \eqref{e:prediction} on the whole selection. For midrank variables write $D(h)=\sup_t\sum_U\E |U(t+h)-U(t)|^2$, taking the supremum over all available pairs in an interval, the real line or a circle. There is a numerical $c>0$ such that
+\begin{equation}\label{e:rankgrowth}
+ D(4h)\le (16-c)D(h).
+\end{equation}
+For stationary triples one has $D(2h)\le (4-c)D(h)$, possibly decreasing $c$.
+\end{proposition}
+\begin{proof}
+Use four positions $t-h,t,t+h,t+2h$, numbered $-1,0,1,2$. Assume \eqref{e:prediction} also when the conditioning includes position $-1$. The order score $I(X,Y)=\one_{\{Y>X\}}+\one_{\{Y=X\}}/2$ has conditional mean $1/4+(1-X)/2$ by \eqref{e:rank}. Thus
+\begin{equation}\label{e:loss}
+ \tfrac12\E|a_X|^2\le \E|a_X|\one_{\{I(X_0,Y_0)\ne I(X_1,Y_1)\}}.
+\end{equation}
+When the score changes and $X_0\ne Y_0$, the initial gap is at most $2\max |c_U|$ by Lemma~\ref{l:extra}, interchanging coordinates if necessary. If $X_0=Y_0$ and $X_1\ne Y_1$, apply the same argument in reverse order with $c'_U=U_1-2U_0+U_{-1}$, giving the corresponding bound at position one.
+
+For $0<\eta<1$ take
+\[
+ T_U=\max(|a_U|,|c_U|/\eta,|c'_U|/\eta),\qquad T=\max_U T_U.
+\]
+On a score change, at one of the two central positions every coordinate has a distinct neighbor within $2\eta T$. Sum over the choice of maximizing coordinate, neighbor and position. For each fixed choice the weight $T_U$ and radius $2\eta T_U$ depend only on that coordinate history, so \eqref{e:prediction} and \eqref{e:rank} bound the right side of \eqref{e:loss} by $C\eta\sum_U\E T_U^2$. Summing over the three choices of $X$ and taking $\eta$ a small numerical constant gives
+\[
+ \sum_U\E |a_U|^2\le C\sum_U\E(|c_U|^2+|c'_U|^2).
+\]
+For stationary triples the parallelogram identity gives the two-step assertion. In general take any four consecutive steps and use this estimate for the second step. Let $v_i$ be the vector of three increments of step $i$, viewed in the Hilbert space $L^2(\Omega;\R^3)$ for $1\le i\le4$. Then
+\[
+ \Big\|\sum_i v_i\Big\|^2=4\sum_i\|v_i\|^2-\sum_{i<j}\|v_i-v_j\|^2 .
+\]
+If $\|v_2\|^2\le D(h)/2$, the first term on the right is at most $14D(h)$. Otherwise the two squared differences involving the immediate neighbors of $v_2$ have sum at least $D(h)/(2C)$. This proves \eqref{e:rankgrowth}.
+\end{proof}
+
+In particular an upper bound $D(h)=O(|h|^{2\alpha})$ with $\alpha>\log_4(16-c)/2$ implies constancy at all prescribed positions by iteration. Equality of midranks implies equality of the original entries almost surely, since the quantile map inverts $j$ on a set of full measure. An atom may cause a jump in the midrank map. We next work in the original coordinates.
+
+\section{A localized estimate with errors}
+
+Fix an open interval $J$ on which $\mu$ has a density between $m$ and $2m$ for some $m>0$. Let $0\le w\le1$ be Lipschitz with compact support in $J$. We allow an error $0\le r\le1$ in our hypotheses. At each position the two smallest entries differ by at most $r$ except with probability at most $r$. For each ordered pair $U,V$, each $j$ and each Lipschitz $f$ of $u=(U_0,U_1,U_2)$ and $v$, assume
+\begin{equation}\label{e:approx}
+ \left|\E f(u,V_j)-\tfrac12\E\int f(u,v)\dd\mu(v)
+     -\tfrac12\E f(u,U_j)\right|\le r(\|f\|_\infty+\Lip(f)).
+\end{equation}
+Use the maximum norm. No estimate on the marginal law is needed separately.
+
+Take $p=3/2$ or $p=2$ and $q=2p-1$. Put
+\[
+ A=\sum_U\E w(U_0)|a_U|^p,\quad
+ B=\sum_U\E w(U_0)|c_U|^p,\quad
+ M=\sum_U\E(|a_U|^q+|b_U|^q).
+\]
+
+\begin{lemma}\label{l:coer}
+For a numerical $C_0$ and a constant $C$ allowed to depend on $J,m,w$,
+\begin{equation}\label{e:coer}
+ A\le C_0 B+C(M+\sqrt r).
+\end{equation}
+\end{lemma}
+\begin{proof}
+Let $0<\sigma<1$ be small with $r\le\sigma/10$, and let $g_\sigma$ be zero up to $\sigma$, one from $2\sigma$ onwards, and linear between. For coordinate $X$ choose one of the other two, denoted $Y$. Depending on whether $a_X$ is positive or negative use the score $g_\sigma(Y-X)$ or $g_\sigma(X-Y)$ respectively. Denote this score at position $j$ by $I_j$. Multiply its decrease by
+\[
+ W=w(X_0)\big(|a_X|^{p-1}-\sigma^{p-1}\big)_+ .
+\]
+Take the two signs separately, setting each weight to zero off its sign. Their products with either score have Lipschitz norms at most $C/\sigma$, including at $a_X=0$. The diagonal part of \eqref{e:approx} is zero for both scores. If $X_0\in\supp w$ and $|a_X|$ is less than half the distance from $\supp w$ to the complement of $J$, the integral under $\mu$ of the decrease is at least $m|a_X|$ for small enough $\sigma$. Indeed its integrand is nonnegative, is supported in $J$, and has Lebesgue integral $|a_X|$ by translation. For larger $|a_X|$ bound $|a_X|^p$ by a constant times $|a_X|^q$. Since $W\ge w(X_0)|a_X|^{p-1}/2$ when $|a_X|\ge4\sigma$, we have
+\begin{equation}\label{e:lower}
+ \frac m4\E w(X_0)|a_X|^p
+ \le \E W\one_{\{I_0>I_1\}}+C(M+\sigma+r/\sigma).
+\end{equation}
+
+On the event of a decrease, one of $X,Y$ is initially above the other by more than $\sigma$, and at position one the same signed gap is at most $2\sigma$. Discard the three exceptional ultrametric events at cost $O(r)$. Use Lemma~\ref{l:extra} with the appropriate orientation. For $0<\eta<1$ put
+\[
+ T_U=\max(|a_U|,|c_U|/\eta),\qquad T=\max_U T_U.
+\]
+The entire initial triple lies in an interval of length at most $2\eta T+6\sigma$. Each coordinate has a neighbor differing by at least $\sigma/2$ and at most $2\eta T+6\sigma$. In fact the initial leader is unique and the two others are within $r$ of each other. We may discard $T$ larger than a fixed small constant depending on the distance from $\supp w$ to $J^c$, at cost $C_\eta M$ since $\sum_U\E T_U^q\le C_\eta M$.
+
+Sum over possible maximizing coordinates $U$ and neighbors $V$. On each such event the integrand on the right of \eqref{e:lower} is bounded by
+\begin{equation}\label{e:upper}
+ (w(U_0)+C(\eta T_U+\sigma))T_U^{p-1}
+ \one_{\{\sigma/2\le|V_0-U_0|\le 2\eta T_U+6\sigma\}}.
+\end{equation}
+Only values of $U_0$ within a fixed sufficiently small neighborhood of $\supp w$ matter. Multiply by a Lipschitz cutoff equal to one there and supported in a slightly larger compact neighborhood in $J$. Similarly insert a cutoff on $T_U$, equal to one up to the chosen small constant and zero from twice that constant on. Choose these constants so that the enlarged interval around $U_0$ below is contained in $J$ on these supports.
+
+Majorize the indicator by a cutoff equal to zero below $\sigma/4$ and above $2\eta T_U+7\sigma$, interpolating linearly at the ends. Replace $T_U^{p-1}$ by $(T_U+\sigma)^{p-1}$. The resulting test has Lipschitz norm at most $C_\eta/\sigma$, and vanishes at the diagonal. Applying \eqref{e:approx}, the conditional integral of the cutoff including the factor $1/2$ is bounded by $2m(2\eta T_U+7\sigma)$. Hence \eqref{e:upper} contributes at most
+\[
+ C_1m\eta\E w(U_0)T_U^p+C_\eta(M+\sigma+r/\sigma)
+\]
+with $C_1$ numerical. Here one can split at $T_U=\sigma$ and use $T_U^{p+1}\le C_\eta T_U^q$ for bounded $T_U$. Summing over the choices and using \eqref{e:lower} gives
+\[
+ A\le C_2\eta A+C_2\eta^{1-p} B+C_\eta(M+\sigma+r/\sigma)
+\]
+with $C_2$ numerical. Choose $\eta$ a sufficiently small numerical constant, then $\sigma=\sqrt r$ for small positive $r$, or send $\sigma$ to zero if $r=0$. Larger errors are covered by boundedness, proving the claim.
+\end{proof}
+
+Consider a field on $[0,1]$ or on a dyadic mesh in this interval. Use the error hypotheses for each equally spaced triple $t,t+h,t+2h$ of mesh points. Set
+\[
+ D_w(h)=\sup_t\sum_U\E w(U(t))|U(t+h)-U(t)|^p,\qquad
+ M_q(h)=\sup_t\sum_U\E |U(t+h)-U(t)|^q .
+\]
+Each supremum is over available steps. The argument also applies on $\R$ or a circle.
+
+\begin{theorem}[Dyadic loss]\label{t:loss}
+For some numerical $1<\gamma_p<p$ and a constant $C$ depending only on the localization data,
+\begin{equation}\label{e:dyadic}
+ D_w(2h)\le 2^{\gamma_p}D_w(h)+C(M_q(h)+\sqrt r).
+\end{equation}
+\end{theorem}
+\begin{proof}
+Write $D=D_w(h)$ and $e=M_q(h)+\sqrt r$. For the fixed triple of positions,
+\[
+ A\le D,\qquad A'=\sum_U\E w(U_0)|b_U|^p\le D+Ce .
+\]
+The second bound follows from the Lipschitz property of $w$ and $|a||b|^p\le C(|a|^q+|b|^q)$ on our bounded domain. By uniform convexity, for real $a,b$,
+\begin{equation}\label{e:convex}
+ |a+b|^p\le 2^{p-1}(|a|^p+|b|^p)-c_p\frac{|a-b|^2}{(|a|+|b|)^{2-p}},
+\end{equation}
+with the last term zero when $a=b=0$. This follows from the lower bound $p(p-1)(|a|+|b|)^{p-2}$ on the second derivative of $|x|^p$ between $a,b$, integrating across zero if necessary. Under the measure given by summing $w(U_0)\dd\PP$ over the three choices of $U$, H\"older's inequality bounds the integral of the quotient from below by
+\[
+ B^{2/p}\big(2^{p-1}(A+A')\big)^{-(2-p)/p}
+\]
+when $A+A'>0$. If $A<D/2$, the first term in \eqref{e:convex} already saves a numerical multiple of $D$. Otherwise Lemma~\ref{l:coer} gives $B\ge D/(4C_0)$ unless $D\le Ce$ for a suitable localization constant. In this latter case the full estimate follows by enlarging the error constant. In the remaining case $A+A'\le 3D$ after increasing the threshold in $D\le Ce$. Thus \eqref{e:convex} saves a numerical multiple of $D$ in all required cases. Taking the supremum proves \eqref{e:dyadic}.
+\end{proof}
+
+\section{Rigidity at a H\"older exponent below one}
+
+Say that a probability measure has the interval property if every nonempty open interval contained in its support contains a smaller open interval on which the measure has a density between $m$ and $2m$ for some $m>0$. This condition is vacuous for totally disconnected supports.
+
+\begin{theorem}\label{t:rough}
+Suppose the exact hypotheses hold at any three equally spaced positions in $[0,1]$. Suppose $\mu$ has the interval property. There is a universal $\alpha_*<1$ such that if
+\begin{equation}\label{e:holder}
+ \sup_t\sum_U\E |U(t+h)-U(t)|^2\le C h^{2\alpha}
+ \qquad (0<h\le1)
+\end{equation}
+for $\alpha>\alpha_*$, then the triple admits a constant modification.
+\end{theorem}
+\begin{proof}
+Take $p=3/2$, $q=2$ and $\alpha_*=\max(3/4,\gamma_p/p)$. A continuous modification exists by the moment bound. At every point of this version the triple lies in the support of $\mu$ coordinatewise, using the countable dense set of rational times. Localize in any eligible interval $J$. By H\"older's inequality $D_w(h)\le C h^{p\alpha}$. Iterating \eqref{e:dyadic} downwards from $h$ to $h2^{-n}$, the terminal term tends to zero since $p\alpha>\gamma_p$. The error sum is bounded by $C' h^{2\alpha}$ since $2\alpha>\gamma_p$. Therefore $D_w(h)\le C' h^{2\alpha}$.
+
+Let $\phi$ be a smooth function with derivative supported in a compact subinterval of $J$. Choose $w=1$ on a neighborhood of that support. Then
+\[
+ |\phi(y)-\phi(x)|^p\le Cw(x)|y-x|^p+C|y-x|^q.
+\]
+Indeed, if $w(x)<1$ a change of the function requires a move of at least a fixed positive length. Hence increments of $\phi(U)$ have $p$-th moments bounded by $C h^{2\alpha}$. Subdividing any fixed interval into $n$ equal pieces and using the triangle inequality in $L^p$ proves constancy since $2\alpha>p$. Make these choices countably, taking for each open interval with rational endpoints inside the support one eligible $J$ and one nondecreasing $\phi$ increasing on part of $J$. If a continuous path is nonconstant its range contains such a rational interval, contradicting the constancy of the corresponding transformed path.
+\end{proof}
+
+\begin{proposition}\label{p:SK}
+Every SK Parisi minimizer at positive temperature with a Gaussian site field has the interval property. The same holds for its image by $x\mapsto(x-a)_+$.
+\end{proposition}
+\begin{proof}
+We give the interior argument to specify how the random field enters. The interval regularity method is due to Auffinger and Chen \cite{AC}. Use the standard Parisi PDE regularity and first variation as in \cite{JT1,JT2}. With $B>0$ denoting the constant second derivative of the covariance, $F(t)=\mu([0,t])$ and $m=\Phi_x$, the PDE and optimal diffusion are
+\[
+ \Phi_t=-\tfrac B2(\Phi_{xx}+F m^2),\qquad
+ \Phi(1,x)=\log(2\cosh x),\qquad
+ \dd S_t=B F(t)m(t,S_t)\dd t+\sqrt B\dd W_t.
+\]
+Start $S_0$ at the independent site field. The spatial derivatives of positive order needed below are bounded and continuous, and $m_x>0$. For example, the differentiated PDE represents $m_x$ along the diffusion by the conditional expectation of the positive terminal value plus the integral of $BF m_x^2$. The first variation against a probability $\nu$ integrates
+\[
+ G(s)=\frac B2\int_s^1\big(\E m(t,S_t)^2-t\big)\dd t
+\]
+against $\nu-\mu$. These fixed-initial-value formulas average over $S_0$ by boundedness of the derivatives and of $m$. Thus $G$ is minimal throughout the support. On an open interval in the support, $\E m^2=t$. Here and below the derivatives are evaluated at $(t,S_t)$.
+
+It\^o's formula gives $\dd m=\sqrt B m_x\dd W_t$ and $\dd m_x=-BF m_x^2\dd t+\sqrt B m_{xx}\dd W_t$. These identities with measurable time coefficients follow also by step approximation of $F$ and bounded spatial derivative convergence. Differentiating the moments first gives $B\E m_x^2=1$ and then
+\[
+ F(t)=\frac{\E m_{xx}^2}{2\E m_x^3}
+\]
+almost everywhere in the interval. The right side is continuous there, hence the identity holds throughout by right continuity. With $F$ continuous on this interval both moments in the fraction are continuously differentiable, by It\^o's formula and the differentiated PDE, with $\dd m_{xx}=-3BF m_xm_{xx}\dd t+\sqrt B m_{xxx}\dd W_t$. Thus $F$ has continuous density there. It cannot vanish identically on any subinterval of the support, giving the desired smaller interval. The clipping map adds at most a single atom at zero and translates the positive portion, preserving the property.
+\end{proof}
+
+\begin{corollary}[Weaker noise bound for Gaussian rotation]\label{c:rotation}
+In the Boolean cube theorem of \cite{rotation}, if the common one-pair law has the interval property, its linear bound on noise increments can be weakened to
+\[
+ \limsup_d\E |F^{12}_d(\epsilon)-F^{12}_d(\epsilon^\theta)|^2
+ \le C\theta^\alpha,\qquad \alpha>\alpha_*.
+\]
+Here $\epsilon^\theta$ resamples each independent fair sign with probability $\theta$.
+\end{corollary}
+\begin{proof}
+The Fourier degree tails are then bounded in upper limit by $C'K^{-\alpha}$. The replacement, analytic continuation and passage to singular correlations in \cite{rotation} use only tightness of the tails. After rotation through angle $\pi h$ the limiting second moment of each increment is bounded, for $0<h<1/2$, by $C(1-\cos(\pi h))^\alpha\le C'h^{2\alpha}$. One can first take the limit on rational times and extend by continuity, using the moment bound and the exact identities for continuous tests. Theorem~\ref{t:rough} now replaces the finite-energy step.
+\end{proof}
+
+\section{What finite accuracy buys}
+
+A three-position error bound gives a direct comparison on long paths. We give the rates explicitly in terms of that error. This avoids extrapolating the marked identity to a new family of positions.
+
+\begin{theorem}\label{t:finite}
+Suppose the hypotheses of Section 3 hold at every equally spaced triple on the dyadic grid of mesh $h_0$, with common error $r$ and a fixed $\mu$ satisfying the interval property. Let $\gamma=\gamma_2$ be from Theorem~\ref{t:loss}. Suppose
+\begin{equation}\label{e:input}
+ M_3(h)\le C\big(A^3 h^3+s^3\big),\qquad A\ge1,
+\end{equation}
+for every dyadic scale $h\ge h_0$ up to one. For any dyadic $h_0\le h\le1$ and smooth $\phi$ with derivative supported in a compact subset of one eligible interval $J$,
+\begin{equation}\label{e:finite}
+ \E|\phi(X(1))-\phi(X(0))|^2\le C_\phi\left[
+ A^3 h+A^2(h_0/h)^{2-\gamma}
+ +\frac{s^2+\sqrt r}{h^{2-\gamma}h_0^\gamma}\right]
+\end{equation}
+when $s\le1$. In particular take a sequence with $\eps\downarrow0$,
+\begin{equation}\label{e:small}
+ s+r^{1/4}\le\eps,\qquad \eps\le h_0<2\eps,\qquad
+ A=O(\eps^{-\delta}),\qquad
+ 0<\delta<\min\{1/6,(2-\gamma)/4\}.
+\end{equation}
+Then $\E|X(1)-X(0)|^2\to0$.
+\end{theorem}
+\begin{proof}
+Choose $w$ equal to one in a neighborhood of the support of $\phi'$. Theorem~\ref{t:loss} with $p=2$ and $D_w(h_0)\le C((A h_0)^2+s^2)$ gives
+\[
+ D_w(h)\le C\left[A^3h^3+(h/h_0)^\gamma((A h_0)^2+s^2+\sqrt r)\right]
+\]
+by summing two geometric series. The same bound holds for the second moment of a $\phi$ increment by the localization argument of Theorem~\ref{t:rough}. Chain $1/h$ consecutive increments using Cauchy--Schwarz to get \eqref{e:finite}. Under \eqref{e:small} use a dyadic $h$ comparable to $\sqrt\eps$. All three terms tend to zero.
+
+For completeness, the grid cannot jump across a fixed gap in the support. Indeed testing \eqref{e:approx} by a function of the new variable alone and exchanging $U,V$ gives
+\[
+ |\E g(U_j)-\mu(g)|\le 2r(\|g\|_\infty+\Lip(g)).
+\]
+At every grid point this applies using a neighboring triple. For a closed interval in the complement of the support, use a Lipschitz cutoff equal to one there and zero on the support. A union bound over grid points gives probability $O(r/h_0)$ of a visit. The probability of a single step exceeding the length of this interval is, after summing over all steps, $O((A^3 h_0^3+s^3)/h_0)$, which also tends to zero. Thus endpoints cannot straddle that interval in a subsequential limit.
+
+Take a joint subsequential limit of the two endpoints. They belong to the support. Their images under every test in the countable family of Theorem~\ref{t:rough} agree, and they cannot straddle any nondegenerate rational closed interval in the complement of the support. Two distinct values would bound an open interval either containing such a gap or contained in the support. Both are impossible. The assertion follows by boundedness.
+\end{proof}
+
+\subsection{Application to the quadratic displacement cost}
+
+Use the torus model, parameters and inputs of \cite[Section 3]{paths} and \cite{rect}. In particular, $k=\lfloor d/\log^4d\rfloor$, $s=d^{-\zeta}$, $H=d^\xi$ for admissible positive exponents, and $u_i$ are the coordinate distances of two sites. Write
+\[
+ L=\frac{s^2}{kH}\sum_i u_i,\qquad Q=\frac{s^2}{k^2}\sum_i u_i^2 .
+\]
+Let $F_x^{ab}$ be the smoothed overlap clipped from below as in \cite{rect}, with a fixed positive clipping parameter $\eta$,
+\[
+ F_x^{ab}=\big(((I+S)/2)^J X^{ab}(x)-a_*-\eta\big)_+,
+ \qquad a_*=\min\supp\mu_{\rm SK}.
+\]
+Here $S$ is the walk matrix, $X_i^{ab}=\sigma_i^a\sigma_i^b$, and $J$ is the smoothing depth of that estimate. Take the prediction law $(x\mapsto (x-a_*-\eta)_+)_\#\mu_{\rm SK}$, which has the interval property by Proposition~\ref{p:SK}. A fixed affine rescaling of the entries is harmless.
+
+Let $r_{d,\eta}$ be the least common error of Section 3 for the triples $12,13,23$ of this field over all lists of three prescribed sites. One has $r_{d,\eta}\to0$ by the marked law \cite{local} as used in \cite[Section 3]{paths}, and the mean square replacement of the smoothed field by $SX$ before clipping. Indeed any sequence of lists has subsequential limits obeying the exact hypotheses. The bounded Lipschitz unit ball on the finite compact domain has finite uniform nets. The gap of the two smallest values is continuous, so its probability of exceeding any fixed positive tolerance tends to zero. These facts give uniformity by contradiction.
+
+\begin{corollary}\label{c:application}
+For $\delta$ as in \eqref{e:small}, suppose $L\to0$ and for each fixed sufficiently small $\eta>0$,
+\begin{equation}\label{e:torus}
+ Q^{1/2}=O_\eta\big((s+\sqrt L+r_{d,\eta}^{1/4})^{-\delta}\big).
+\end{equation}
+Then the two original $SX^{12}$ overlaps agree in mean square in the limit.
+\end{corollary}
+\begin{proof}
+For each coordinate move along an oriented shortest arc by $\lfloor t u_i\rfloor$ at time $t$. In a step of length $h$ the coordinate displacements are bounded by $h u_i+1$. The estimate of \cite[Theorem 1.1]{rect} gives
+\[
+ M_3(h)\le C_\eta\big(s^2+hL+h^2Q\big)^{3/2}+C_\eta e^{-c_\eta H}
+ \le C'_\eta\big((s+\sqrt L)^3+(1+\sqrt Q)^3h^3\big).
+\]
+Indeed one integrates the tail to the fixed range bound, using $d/(kH)+d/k^2=o(1)$ for the rounding errors. Apply Theorem~\ref{t:finite} with $\eps=s+\sqrt L+r_{d,\eta}^{1/4}$ and $A=1+\sqrt Q$, choosing the dyadic mesh accordingly. This gives agreement of the clipped fields. The two $SX$ marginals converge to the SK law supported on $[a_*,1]$. The vanishing smoothing error and then $\eta\downarrow0$ prove agreement for $SX$.
+\end{proof}
+
+This gives a power of the reciprocal three-position error. A polynomial rate for $r_{d,\eta}$ together with polynomial decay of $L$ would allow $Q$ to grow by a positive power of $d$. The qualitative marked law alone supplies no such rate. The corollary gives a quantitative criterion with an unspecified diverging factor under that law. The Gaussian rotation result of \cite{rotation} covers bounded $L$ and $Q$ without requiring error rates. The two statements address different ranges.
+
+\begin{thebibliography}{99}
+\raggedright
+\bibitem{AC} A. Auffinger and W.-K. Chen. On properties of Parisi measures. \emph{Probab. Theory Relat. Fields} 161 (2015), 817--850. \href{https://arxiv.org/abs/1303.3573}{arXiv:1303.3573}.
+\bibitem{JT1} A. Jagannath and I. Tobasco. A dynamic programming approach to the Parisi functional. \href{https://arxiv.org/abs/1502.04398}{arXiv:1502.04398}.
+\bibitem{JT2} A. Jagannath and I. Tobasco. Some properties of the phase diagram for mixed $p$-spin glasses. \href{https://arxiv.org/abs/1504.02731}{arXiv:1504.02731}.
+\bibitem{paths} EA project. Rigidity of absolutely continuous paths of overlap arrays. \texttt{EA\_marked\_paths.tex}.
+\bibitem{rotation} EA project. Spatial agreement at bounded cost. \texttt{EA\_gaussian\_rotation.tex}.
+\bibitem{local} EA project. \texttt{EA\_local\_RPC.tex}.
+\bibitem{rect} EA project. \texttt{EA\_rectangular\_tori.tex}.
+\end{thebibliography}
+\end{document}

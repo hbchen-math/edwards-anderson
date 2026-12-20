@@ -1,0 +1,286 @@
+\documentclass[11pt]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,booktabs,microtype}
+\usepackage[a4paper,margin=1.00in]{geometry}
+\usepackage[colorlinks=true,allcolors=blue]{hyperref}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{proposition}[theorem]{Proposition}
+\newcommand{\E}{\mathbb E}
+\newcommand{\PP}{\mathbb P}
+\newcommand{\R}{\mathbb R}
+\newcommand{\Var}{\operatorname{Var}}
+\newcommand{\tr}{\operatorname{tr}}
+\newcommand{\op}{\mathrm{op}}
+\newcommand{\HS}{\mathrm{HS}}
+\newcommand{\one}{\mathbf 1}
+\newcommand{\av}[1]{\langle #1\rangle}
+\newcommand{\dd}{\,\mathrm d}
+\numberwithin{equation}{section}
+\setlength{\emergencystretch}{1em}
+\newcommand{\Cov}{\operatorname{Cov}}
+\newcommand{\pn}[1]{\|#1\|_{2,n}}
+\newcommand{\cG}{\mathcal G}
+\newcommand{\cD}{\mathcal D}
+\newcommand{\KL}{\operatorname{KL}}
+\newcommand{\eps}{\varepsilon}
+\title{What a Fourier cutoff gives for the critical window\\
+\large Two replicas and Gaussian integration by parts in the site fields}
+\author{EA project research draft}
+\date{December 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+Assume that the ordinary neighborhood overlap lies asymptotically in the top spectral band of simple random walk. The fraction of modes in that very band bounds the scale of both signs of the replica coupling and of four forms of disorder noise. A Gaussian field identity transfers projection control from an ordinary overlap to the mixed second difference. This avoids projecting nonlinear functions of the overlap array, which could widen the band. We include a direct comparison for independent field replacements and estimates uniform in the side length. The spectral hypothesis is a separate input.
+\end{abstract}
+
+\section{Single-band estimates}
+
+On $(\mathbb Z/L\mathbb Z)^d$, $L=L_d\ge3$, $d\to\infty$, $n=L^d$, take the Ising exponent
+\[
+ \beta\sum_{i\sim j} W_{ij}\sigma_i\sigma_j+\sum_i H_i\sigma_i,
+ \qquad \beta>0,\qquad H_i\sim N(0,v),\quad v>0,
+\]
+counting edges once. All inputs are independent. The bonds are centered with variance $1/(2d)$, and $n^{-1}\sum_e\E W_e^2\one_{\{|W_e|>\eps\}}\to0$ for every $\eps>0$. Write $S$ for simple random walk and $\cG$ for the Gibbs law. For ordinary independent replicas given disorder, put
+\[
+ X^{ab}=\sigma^a\sigma^b,\quad R^{ab}=SX^{ab},\quad Q^{ab}=n^{-1}\one^\top X^{ab},\quad
+ \pn z^2=n^{-1}|z|^2 .
+\]
+Products of spin vectors are entrywise. Drop indices for labels $1,2$. Brackets denote thermal means, and expectations of spin statistics include the samples. For the SK Parisi law $\mu$ at these parameters with covariance $\beta^2 q^2/2$, write $a,u$ for the support endpoints, $b,b_2$ for the first two moments and $V=b_2-b^2$.
+
+Let $h=h_d\to0$ be positive. Define the projection $P$ and rank fraction $r$, and assume
+\begin{equation}\label{e:band}
+ P=\one_{[1-h,1]}(S),\qquad r=\tr P/n,\qquad
+ \eps_d=\E\pn{(I-P)R}^2\longrightarrow0 .
+\end{equation}
+We have $1/n\le r\le 1/(2d(1-h)^2)$ eventually. In particular we can take $h=d^{-\delta}$ whenever \eqref{e:band} is proved at this cutoff.
+
+Let $p_n(\lambda)=n^{-1}\E\log\av{e^{n\lambda Q}}$, with normalized tilted brackets indexed by $\lambda$. For noise of size $s\in[0,1]$ choose either the fields or the bonds, leaving the other inputs fixed. Independently replace each chosen input with probability $s$ by a fresh copy. Alternatively, for Gaussian inputs one may replace all chosen variables $Y$ by $(1-s)Y+\sqrt{s(2-s)}\,Y'$ with independent copies. Take one independent sample per system given both disorders. Write $T=S(\sigma\tau)$ for their mixed overlap and $Q_{\rm mix}=n^{-1}\one^\top T$.
+
+\begin{theorem}\label{t:main}
+Under \eqref{e:band}, for $\chi=p_n''(0)$ and the thermal covariance $K$ of the spin vector,
+\begin{equation}\label{e:chi}
+ \chi\ge\chi_{\rm con}:=\frac1n\sum_{ij}\E K_{ij}^2
+ \ge\frac{V/3-o(1)}r,\qquad
+ |\chi-2\chi_{\rm con}|\le\frac{\sqrt{2n}}{2v}.
+\end{equation}
+If $s\to0$ and $r=o(s)$, then for each of the indicated noise operations,
+\[
+ \E\pn{T-a\one}^2\longrightarrow0 .
+\]
+For the same $s$, with $q_+=u$, $q_-=a$,
+\[
+ p_n'(\pm s)\to q_\pm,\qquad
+ p_n(\pm s)/(\pm s)\to q_\pm,\qquad
+ \E\av{|Q-q_\pm|}_{\pm s}\to0,\qquad
+ \E\av{\pn{R-a\one}^2}_{-s}\to0 .
+\]
+\end{theorem}
+
+Our previous proofs in \cite{finite,moving,negative} use the stronger assumption
+$\eta=n^{-1}\sum_{ij}S_{ij}\E(R_i-R_j)^2=o(h)$, which implies \eqref{e:band} by the spectral theorem. Conversely, \eqref{e:band} gives the bounds
+\[
+ \E\pn{(P-S)X}^2\le h^2+\eps_d,\qquad
+ \eta=2n^{-1}\E R^\top(I-S)R\le 2h+4\eps_d .
+\]
+The former estimate suffices for the susceptibility and positive tilt. In the other direction, the arguments for nonlinear tests in \cite{moving,negative} would first require additional control. Sections 2 and 3 below use just the projection of a single ordinary overlap.
+
+\paragraph{Inputs from the project.}
+For $I$ an independent uniform site, the ordinary array $R_I$ converges to the Ruelle cascade $\mathcal R$ of law $\mu$, with diagonal one. Furthermore
+\begin{equation}\label{e:field}
+ \E|(S(H\sigma))_I-v(1-b)|\to0
+\end{equation}
+for one sample. These are the local theorem and its one-sample field estimate in \cite{local}. Under any pair law of expected relative entropy $o(n)$ from $\cG^{\otimes2}$, $\E(a-R_I)_+\to0$ by \cite{lower}. We also use the upper endpoint and concentration result of \cite{upper} and the bond projection estimate of \cite{moving}.
+
+\section{Projecting a single difference}
+
+Start with independent replacement, for bonds or fields. From a base disorder $\cD$, form systems $A,B$ by two independent replacements at rate $p=1-\sqrt{1-s}$. They have the desired joint law. Use replicas $\sigma^\alpha$ in $A$, $\tau^b$ in $B$. Put $T^{\alpha b}=S(\sigma^\alpha\tau^b)$ and take $R$ in system $A$.
+
+\begin{lemma}\label{l:proj}
+If $s\to0$, $r=o(s)$, then
+\[
+ \E\pn{P((\sigma^1-\sigma^2)\tau^1)}^2\to0 .
+\]
+\end{lemma}
+\begin{proof}
+Use the conditional matrices $A_0=\E[K^A\mid\cD]$ and $M=\E[\av{\tau\tau^\top}_B\mid\cD]$. The left side equals
+\[
+ \frac2n\E\tr[(P\circ M)A_0]
+\]
+by independence given the base, with $\circ$ denoting the entrywise product. By the Schur product theorem $0\preceq P\circ M\preceq I$, and $\|P\circ M\|_{\HS}\le\sqrt{nr}$. It suffices for every fixed $\xi>0$ to find a base-measurable matrix $D$ such that eventually
+\begin{equation}\label{e:D}
+ \E\|A_0-D\|_{\rm tr}\le n\xi,\qquad
+ \E\|D\|_{\HS}^2\le C_\xi n/p ,
+\end{equation}
+where the first norm is the sum of singular values. Indeed the trace bound becomes $2\xi+2\sqrt{C_\xi r/p}$.
+
+For bond replacement the fresh-bond estimate in \cite[Section 3]{moving} gives a bounded vector $Z$ in system $A$ and a constant $m_*>0$ such that
+\[
+ \E\pn{Z-m_*\sigma}^2=o(1),\qquad
+ \|\E[\Cov_{\cG_A}(\sigma,Z)\mid\cD]\|_{\HS}^2\le C n/p .
+\]
+That estimate precedes the spectral argument and uses only the ordinary one-sample theorem and Lindeberg. Divide the conditional covariance by $m_*$ to define $D$. For the trace error use the trace norm of a rank-one matrix applied to the centered vectors $\sigma$ and $\sigma-Z/m_*$, followed by Cauchy--Schwarz.
+
+For field replacement we give a direct construction. Write $B_j$ for the refresh indicator in $A$, $Y_j$ for the fresh field, $x_j$ for the base field and $\phi_v$ for the $N(0,v)$ density. Let $k$ be a nonnegative smooth probability density supported on $[-\alpha,\alpha]$. For a fixed $M_0$ put
+\[
+ f_x(y)=-\one_{\{|x|\le M_0\}} k'(y-x)/\phi_v(y),\qquad
+ D_{ij}=p^{-1}\E[B_j f_{x_j}(Y_j)\av{\sigma_i}_A\mid\cD].
+\]
+Conditionally on the base, the multipliers before division by $p$ are centered, orthogonal and have second moments at most $C_{\alpha,M_0}p$ for a fixed bump. Bessel's inequality gives the second bound in \eqref{e:D}.
+
+At fixed other fields and bonds write $K_{ij}(y)$ for the thermal covariance when field $j$ is $y$. Integration by parts gives the average of $K_{ij}(y)$ against $k(y-x_j)$ on $|x_j|\le M_0$. Since
+$\partial_y K_{ij}(y)=-2\av{\sigma_j}_y K_{ij}(y)$,
+this average equals $K_{ij}(x_j) c_j$ with $e^{-2\alpha}\le c_j\le e^{2\alpha}$ independent of $i$. The multiplier $c_j$ depends only on the base and the other refresh variables. Thus
+\[
+ D=\E[K^A\operatorname{diag}(\theta_j)\mid\cD],\qquad
+ \theta_j=\one_{\{|x_j|\le M_0\}}\frac{1-B_j}{1-p}\, c_j .
+\]
+Factoring $K^A$ into two square roots and using the Hilbert--Schmidt bound for their product in trace norm gives
+\[
+ \frac1n\E\|A_0-D\|_{\rm tr}\le
+ \left(\frac1n\sum_j\E(1-\theta_j)^2\right)^{1/2}
+ \le C\big(\alpha^2+p+\PP(|H_1|>M_0)\big)^{1/2}
+\]
+for $\alpha\le1$, $p\le1/2$, since the diagonal entries of $K^A$ are at most one. Choose the cutoff and bump, then let $p\to0$. This proves \eqref{e:D}.
+\end{proof}
+
+\section{A field identity for the mixed second difference}
+
+\begin{proof}[Proof of the noise claim]
+Use independent replacement first. All overlaps in the next display are evaluated at the same independent uniform site $I$. Equation \eqref{e:field} and Gaussian integration by parts give
+\begin{align}
+ o(1)
+ &=v^{-1}\E\!\left[T^{11}\big(S(H^A(\sigma^1-\sigma^2))\big)_I\right]\notag\\
+ &=\E T^{11}\left[-2R^{13}+2R^{23}
+    +T^{11}-T^{12}-T^{21}+T^{22}\right]+O(s).
+ \label{e:ibp}
+\end{align}
+Indeed condition on the replacement masks. The derivative acting on the two Gibbs factors in $A$ inserts $\sigma^1_j+\sigma^2_j-2\sigma^3_j$. Multiplication by $\sigma^1_j-\sigma^2_j$ cancels the first two terms. The derivative on $B$ inserts $\tau^1_j-\tau^2_j$ multiplied by the conditional field correlation. This correlation is one for bond replacement. For field replacement it equals one where both systems retain the base, and zero elsewhere. Replacing it by one costs at most $4s$ after averaging, using the row sums.
+
+By interchanging labels 1 and 2 in $A$, the contribution from the ordinary terms is
+\[
+ -2\E R^{13}(T^{11}-T^{21})=o(1).
+\]
+In fact in this spatial inner product we may project $R^{13}$ by \eqref{e:band}. Then commute $S$ through $P$ on the second factor and use Lemma~\ref{l:proj}. With $\Gamma=T^{11}-T^{12}-T^{21}+T^{22}$, replica exchangeability gives
+\[
+ \tfrac14\E\Gamma^2=\E T^{11}\Gamma=o(1).
+\]
+Thus the mixed second difference itself vanishes in mean square. No tests involving products of local overlaps need be projected.
+
+For clarity, the pair law conditional on the first disorder, after averaging over the second, has expected relative entropy at most $Cns$ from the original product. By convexity one may keep both disorders in the comparison. Expected log normalizers cancel and the regression of each old input on its new value has coefficient $1-s$. For a changed input of variance $c$ multiplying a spin product with coefficient $\gamma$, its expected contribution is at most $s\gamma^2 c$ by centering and the derivative bound on the thermal mean. This applies also to Gaussian rotation.
+
+In a joint limit at $I$ all mixed entries are at least $a$ by \cite{lower}. All their mixed second differences vanish almost surely. The whole array is Gram since the row weights of $S$ are nonnegative. Here is the geometric step of \cite[Section 5]{moving}. In each ordinary block there are arbitrarily many labels from distinct classes at threshold $a+\eps<1$, where membership means overlap strictly above the threshold. Indeed given $j$ labels in $l$ classes, the conditional chance of a new class is $l\mu([0,a+\eps])/j$ by the cascade identities and ultrametricity. This gives infinitely many classes almost surely for a countable sequence $\eps\downarrow0$. If $a=1$ the conclusion is immediate.
+
+Realize the two blocks by unit vectors $x_\alpha,y_b$. An average over $k$ distinct classes has squared norm at most $a+\eps+1/k$. Every inner product between vectors in the two blocks or within either is at least $a$. Thus the two sequences of averages converge in norm to the same vector $z$ as $\eps\to0$, $k\to\infty$, by the squared distance bound. The scalar product with any fixed label tends to $a$ using its own block, since at most one representative is in its class. Averaging
+$\av{ x_\alpha-x_{\alpha'},y_b-y_{b'}}=0$
+over representatives for $\alpha',b'$ (using Euclidean inner products here) yields $\av{x_\alpha,y_b}=a$. This proves the replacement claim by boundedness.
+
+Finally for Gaussian inputs, conditional on the unchanged inputs, expand each single-system magnetization in multivariate Hermite polynomials. Its expected product in the two systems sums squared coefficients with multiplier $(1-s)^k$ for rotation and $(1-s)^l$ for replacement, where $k$ is total degree and $l\le k$ the number of occupied coordinates. Therefore $\E Q_{\rm mix}$ for rotation is at most its value for replacement. The entropy bound and \cite{lower} give $\E(a-T_I)_+\to0$, so $\E|T_I-a|\to0$ and boundedness finishes the proof.
+\end{proof}
+
+\section{Susceptibility and tilt}
+
+\begin{proof}[Proof of the remaining assertions of Theorem~\ref{t:main}]
+Put $m_i=\av{\sigma_i}$, $A_{ij}=\E K_{ij}^2$. Then
+$\chi=\chi_{\rm con}+2n^{-1}\E m^\top K m$.
+As in \cite[Section 3]{finite}, expand $\tr(PA)$ in four replicas. Since $P=P^\top P$ and $(P-S)X$ has vanishing normalized mean square, the local theorem gives
+\[
+ n^{-1}\tr(PA)\to
+ \E(\mathcal R_{12}^2-2\mathcal R_{12}\mathcal R_{13}+
+               \mathcal R_{12}\mathcal R_{34})=V/3
+\]
+by the two scalar cascade identities. Translation invariance of $S$ gives $P_{ij}\le P_{ii}=r$. Use $A_{ij}\ge0$ for the lower bound. Twice differentiating $m_i^2$ in $H_j$ gives $2K_{ij}^2-4m_i m_j K_{ij}$. Hence Gaussian integration by parts yields
+\[
+ 2(2\chi_{\rm con}-\chi)
+ =\frac1v\E\!\left[\pn m^2\sum_j(H_j^2/v-1)\right].
+\]
+Cauchy--Schwarz gives \eqref{e:chi}.
+
+For the positive tilt, the observation argument in \cite[Section 2]{finite} uses the band only through $\E\pn{(P-S)X}^2=o(1)$. Briefly, reveal spins of a reference sample independently at rate $z=\sqrt{rs}$ and draw another sample from the conditional Gibbs law given this information. Its joint entropy cost is at most $nz\log 2$. Its mean overlap is the average squared conditional mean. For each root $i$ rank $K_0$ auxiliary independent ordinary samples $\tau^j$ by
+\[
+ z^{-1}\sum_\ell P_{i\ell} B_\ell\sigma_\ell\tau_\ell^j ,
+\]
+where $B_\ell$ are the reveal indicators. The largest error from the true local overlaps has expected square averaged over roots at most $K_0(r/z+h^2+\eps_d)=o(1)$ for fixed $K_0$. Use the average of the top $M$ samples as a predictor at neighbors of $i$. Its twice mean correlation minus squared norm, with weights $S_{i\ell}$ and then averaged over roots, bounds the trial overlap from below by conditional least squares. In the limit it is at least twice the expected mean of the top $M$ cascade overlaps minus $u+1/M$, since distinct auxiliary overlaps are at most $u$ in the limit. Let $K_0\to\infty$ first, then $M\to\infty$. Infinitely many labels meet every threshold below $u$ against the reference label, by the cascade identities. Thus the trial gives $p'_n(s)\ge p_n(s)/s\ge u-o(1)$ since $z=o(s)$. The upper bound and concentration are those of \cite{upper}.
+
+For the negative tilt use replacement at rate $z$. Its mean overlap tends to $a$ and its entropy cost is $O(nz)$. The variational inequality gives $p'_n(-s)\le p_n(-s)/(-s)\le a+o(1)$. The tilted pair itself costs at most $2ns$ in entropy, so \cite{lower} gives $\E\av{(a-R_I)_+}_{-s}\to0$. Since $Q$ is the spatial mean of $R$, this proves the claimed limits.
+\end{proof}
+
+\section{Location of the transitions}
+
+Assume $V>0$. Let $s_*$ denote the first positive parameter reaching any prescribed level strictly between the corresponding limits in this table.
+\[
+ \begin{array}{lcc}
+ \toprule
+ \text{Observable}& ns\to0 & s\to0,\ r=o(s)\\
+ \midrule
+ p_n'(s)& b&u\\
+ p_n'(-s),\ \E Q_{\rm mix} & b&a\\
+ \E\pn T^2,\quad n^{-1}\E(\sigma\tau)^\top S(\sigma\tau) & b_2&a^2\\
+ \bottomrule
+ \end{array}
+\]
+For the link observable in the last row use $\pn{T-a\one}\to0$ in mean square and $Q_{\rm mix}\to a$. At $ns\to0$ use the entropy comparisons, Pinsker's inequality and the ordinary local limits (including the ordinary link limit in \cite{local}). The two noise observables on the last line are sums of squared expansion coefficients for thermal two-spin means with nonnegative spatial weights $S^2_{ij}/n$ and $S_{ij}/n$ respectively. Thus each noise observable is nonincreasing, by either the orthogonal subset expansion or the Hermite expansion. Monotonicity, continuity and a subsequence argument now give
+\begin{equation}\label{e:window}
+ \frac c n\le s_*\le C r .
+\end{equation}
+Indeed if $s_*/r\to\infty$ on a subsequence, use $s=\sqrt{r s_*}$ before the first crossing, restricting the search to $s\le1$. The crossing exists eventually by first taking $s=\sqrt r$.
+
+For the rank, set $g_L=1-\cos(2\pi/L)$ and $y=hL^2$. Uniformly over $L\ge3$,
+\begin{align}
+ \max\{1/L,c\sqrt h\}&\le r^{1/d}\le C(1/L+\sqrt h), \label{e:uniform}\\
+ \log(nr)&=\frac{dh}{g_L}\log(1/y)+O(dy+\log d)
+ \qquad (y\to0,\ dy\to\infty). \label{e:small}
+\end{align}
+Indeed $nr$ counts frequencies with $\sum_j(1-\cos(2\pi k_j/L))\le dh$. For \eqref{e:uniform}, include the cube $|k_j|_L\le L\sqrt h/(\sqrt2\pi)$, with $|\cdot|_L$ cyclic distance to zero. For the upper bound use
+\[
+ r^{1/d}\le e^{t h} L^{-1}\sum_{k=0}^{L-1}
+              e^{-t(1-\cos(2\pi k/L))}
+ \le e^{t h}(1/L+C/\sqrt t)
+\]
+at $t=1/h$, since $1-\cos(2\pi k/L)\ge 8 |k|_L^2/L^2$.
+For \eqref{e:small} take $t=g_L^{-1}\log(1/y)$. The sum is $1+O(y)$ uniformly, since the ratio of the frequency cost to $g_L$ is one at cyclic distance one and at least $4|k|_L^2/\pi^2$ thereafter. For the lower bound choose $M=\lfloor dh/g_L\rfloor$ nonzero frequencies, all at distance one. The count $\binom dM2^M$ gives the result by $g_L\asymp L^{-2}$ and $\binom dM\ge(d/M)^M$.
+
+Here are explicit consequences for $h=d^{-\delta}$ with $0<\delta<1$.
+\begin{enumerate}
+\item If $L$ stays bounded, let
+$B_d=(\delta/g_L)d^{1-\delta}\log d$. Then
+\[
+ \chi\ge n\exp(-B_d-O(d^{1-\delta})),\qquad
+ c/n\le s_*\le n^{-1}\exp(B_d+O(d^{1-\delta})).
+\]
+Here $r\sqrt n\to0$ in \eqref{e:chi} also gives $\chi\ge (2V/3-o(1))/r$.
+\item If $L\to\infty$, write $D_d=\min\{L,d^{\delta/2}\}$. Then
+\[
+ (c D_d)^d\le\chi\le n,\qquad
+ c/n\le s_*\le (C/D_d)^d.
+\]
+When $L=o(d^{\delta/2})$, \eqref{e:small} improves the error in the logarithms from $O(d)$ to $O(dy+\log d)$ after including the displayed correction there.
+\end{enumerate}
+The rank formulas also allow cutoffs much smaller than fixed powers. For instance, if \eqref{e:band} holds at $h=(\log d)^A/d$ for fixed $A>0$ and bounded $L$, then $\log(nr)=O((\log d)^{A+1})$.
+
+\paragraph{Degrees of the conditional expansions.}
+For each noise observable in the table write $f(s)=\sum_{j\ge0}\pi_j(1-s)^j$ via the expansion just described. Write $B$ and $A$ for the left and right limiting values in its row. Whenever $k\to\infty$, $kr\to0$, and $M\to\infty$,
+\[
+ \sum_{j\le k}\pi_j\to A,\qquad
+ \sum_{k<j\le M n}\pi_j\to B-A.
+\]
+Indeed at $s=k^{-1/2}$ the contribution above $k$ is negligible. At $s=\sqrt{r/k}$ all multipliers up to $k$ approach one uniformly. Both evaluations converge to $A$. The contribution to the total mass above $Mn$ vanishes by comparing $f(0)$ to $f(1/(n\sqrt M))$. This argument also covers the subset expansion in the fields alone.
+
+\paragraph{What happens at inverse volume.}
+For bond noise, \cite[Theorem 1.1]{profile} needs only the previous local results, including $\eta\to0$. Along any subsequence on which the ordinary link array $n^{-1}(X^{ab})^\top SX^{ab}$ has limit $D$, the two observables in the last row at $s=c/n$ have common limit $F_D(c)$ with
+\[
+ F_D(0)=b_2,\qquad -F_D'(0+)=\beta^2\Var(D_{12})/6 .
+\]
+Maximal slope magnitude $\beta^2\Var_\mu(q^2)/6$ characterizes the global cascade. Equivalently one may test $\chi/n\to2V/3$ by \cite[Theorem 1.1]{finite}. If the band contains only constants, \eqref{e:band} gives that conclusion directly. When $nr$ diverges, \eqref{e:chi} and \eqref{e:window} alone leave the normalized susceptibility and the exact shape of the inverse-volume crossover undetermined.
+
+\small\begin{thebibliography}{9}\raggedright
+\bibitem{local} EA project. \texttt{EA\_universal\_RPC.tex}. Local arrays and one-sample tests.
+\bibitem{lower} EA project. \texttt{EA\_lower\_endpoint.tex}. Lower endpoint at identical disorder.
+\bibitem{upper} EA project. \texttt{EA\_upper\_endpoint.tex}. Positive selection and concentration.
+\bibitem{finite} EA project. \texttt{EA\_finite\_tilt.tex}. The finite tilt and susceptibility.
+\bibitem{moving} EA project. \texttt{EA\_moving\_chaos.tex}. Fresh-bond covariance and mixed geometry.
+\bibitem{negative} EA project. \texttt{EA\_negative\_scale.tex}. Conditional covariance and moving tilts.
+\bibitem{profile} EA project. \texttt{EA\_critical\_profile.tex}. The bond noise profile at inverse volume.
+\end{thebibliography}
+\end{document}

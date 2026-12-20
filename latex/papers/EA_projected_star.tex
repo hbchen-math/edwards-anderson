@@ -1,0 +1,126 @@
+\documentclass[11pt]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,microtype}
+\usepackage[a4paper,margin=1.05in]{geometry}
+\usepackage[colorlinks=true,allcolors=blue]{hyperref}
+\newcommand{\E}{\mathbb E}
+\newcommand{\R}{\mathbb R}
+\newcommand{\dd}{\,\mathrm d}
+\newcommand{\one}{\mathbf 1}
+\newcommand{\cD}{\mathcal D}
+\newtheorem{theorem}{Theorem}
+\setlength{\emergencystretch}{1em}
+\title{Projecting the four-bond test onto Gaussian gradients}
+\author{EA project research addendum}
+\date{17 December 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+In the planar Gaussian Edwards--Anderson model, projecting a star test onto homogeneous gradients improves the lower cutoff for the degree of a relative spin from $1.01334$ to $1.031$ times the graph distance. The rescaled half-overlap deficit in a square window has upper limit strictly below $0.5715$. These are quantitative refinements of the companion terminal-score paper. The calculation uses only the first 49 vector degrees and an explicit bound on the remaining tail.
+\end{abstract}
+\section{Local energy}
+
+Let $X=(X_1,\ldots,X_4)$ be standard normal, $R_i=\{|X_i|>\sum_{j\ne i}|X_j|\}$, and let $g$ have Gaussian squared norm one. Suppose $g$ is odd separately in coordinates 1 and 2, even separately in 3 and 4, and constant in $X_i$ on each of the two rays of $R_i$ at fixed other coordinates, $i=1,2$. Write $\cD(g)$ for the Gaussian Dirichlet integral, infinite outside the Gaussian Sobolev space $H^1$.
+
+\begin{theorem}\label{local}
+Every such $g$ satisfies $\cD(g)\ge 2(1+0.03135)$.
+\end{theorem}
+\begin{proof}
+Assume finite energy. As in \cite[Section 3]{terminal}, write $g=cX_1X_2+h$ with $h$ supported on even Hermite degrees at least four. Put
+\[
+ u=\E X_2^2\one_{R_1}=\frac1{12}-\frac1{3\pi\sqrt3},\quad
+ V=(X_2\one_{R_1},X_1\one_{R_2},0,0),\quad
+ E=\cD(g)-2 .
+\]
+The derivatives vanish in the stated open regions. Thus $\langle\nabla h,V\rangle=-2cu$ and $E\ge2(1-c^2)$. Let $H_\gamma$ be the normalized product Hermite polynomials. Define, for $|\gamma|\ge1$,
+\[
+ v_{i,\alpha}=\E[V_i H_\alpha],\qquad
+ d_\gamma=\langle V,\nabla H_\gamma\rangle
+ =\sum_{i:\gamma_i>0}\sqrt{\gamma_i}\,v_{i,\gamma-\mathbf e_i}.
+\]
+For any odd integer $R\ge3$ define
+\[
+ B_R=\sum_{\substack{4\le|\gamma|\le R+1\\|\gamma|\ {\rm even}}}
+             \frac{d_\gamma^2}{|\gamma|-2}
+       +\frac{R+3}{R+1}
+        \left(2u-\sum_{|\alpha|\le R}\sum_i v_{i,\alpha}^2\right).
+\]
+Indeed the normalized gradients $\nabla H_\gamma/\sqrt{|\gamma|}$ form an orthonormal system in vector-valued Gaussian $L^2$, by the Hermite derivative formula. The sum of $d_\gamma^2/|\gamma|$ above degree $R+1$ is at most the squared norm of the vector tail above $R$, by Bessel's inequality. The factor $|\gamma|/(|\gamma|-2)$ on that tail is at most $(R+3)/(R+1)$. Weighted Cauchy--Schwarz in the scalar Hermite coefficients of $h$ now yields
+\[
+ 4u^2c^2
+ =|\langle\nabla h,V\rangle|^2
+ \le E B_R,\qquad
+ E\ge 2\,\frac{2u^2}{B_R+2u^2}.
+\]
+The interval calculation below gives $2u^2/(B_{49}+2u^2)>0.03135$.
+\end{proof}
+
+\section{An integral recurrence for reproducibility}
+
+Only $v_{1,\alpha}$ with $\alpha$ even except for odd $\alpha_2$ can be nonzero. The second component is obtained by swapping the first two coordinates. Put
+\[
+ Q(a)=\E[X^a\one_{R_1}]
+\]
+for nonnegative even multi-indices. The base value is $Q(0)=1/12$ by \cite[Section 3]{terminal}. All other moments are found by integration by parts on the positive orthant with $x_1>x_2+x_3+x_4$, using the half-normal density on all four coordinates. For $d=1,2,3$ set
+\[
+ I_d(b)=\int_{[0,\infty)^d}y^b
+   \exp\{-(|y|^2+(\textstyle\sum_i y_i)^2)/2\}\dd y .
+\]
+If $a_1\ge2$, writing $b=(a_2,a_3,a_4)$, the formula is
+\[
+ Q(a)=(a_1-1)Q(a-2\mathbf e_1)
+       +\frac4{\pi^2}\sum_{|\ell|=a_1-1}\binom{a_1-1}{\ell}I_3(b+\ell).
+\]
+When $a_1=0$ and $a_j\ge2$ for some $j>1$, use
+\[
+ Q(a)=(a_j-1)Q(a-2\mathbf e_j)
+          -\frac4{\pi^2} I_3(b-\mathbf e_{j-1}).
+\]
+The opposite boundary signs come from lower and upper integration limits respectively.
+
+For $I_d(b+\mathbf e_j)$, define $c_i=b_i I_d(b-\mathbf e_i)$ for $b_i>0$, and $c_i=I_{d-1}(b_{\hat i})$ otherwise, dropping coordinate $i$ in the latter case. Integrating the derivative in $y_i$ gives
+\[
+ I_d(b+\mathbf e_j)=c_j-\frac1{d+1}\sum_i c_i ,
+\]
+since the precision matrix is $I+\mathbf1\mathbf1^\top$. The recursion uses only $I_3$ at odd total powers, $I_2$ at even total powers and $I_1$ at odd powers. The base values are $I_0=1$ and $I_2(0)=\pi/(3\sqrt3)$, the latter by substituting $y_2=t y_1$ and integrating in $y_1$.
+
+The script \texttt{verify\_star\_gradient.py} converts the monomials $Q(\alpha+\mathbf e_2)$ one coordinate at a time using
+\[
+ H_j(x)=\sqrt{j!}\sum_{k=0}^{\lfloor j/2\rfloor}
+       \frac{(-1)^k x^{j-2k}}{2^k k!(j-2k)!}.
+\]
+It computes all terms through $R=49$ by interval arithmetic with 85 decimal digits of working precision. The enclosures at several cutoffs are
+\[
+\begin{array}{c|c}
+ R&2u^2/(B_R+2u^2)\\ \hline
+ 3 &(0.01588832,0.01588833)\\
+ 9 &(0.02253738,0.02253739)\\
+ 19&(0.02712814,0.02712815)\\
+ 29&(0.02921432,0.02921433)\\
+ 39&(0.03047860,0.03047861)\\
+ 49&(0.03135330,0.03135331)
+\end{array}
+\]
+
+\section{Consequences in a free square}
+
+For two vertices $x,y$ of graph distance $d$ in a free square, write $\pi_{xy}$ for the squared Hermite coefficients of the ground-state relative spin $\sigma_x\sigma_y$, and $D$ for total degree under this probability law. A black checkerboard vertex with two incident odd bonds satisfies the hypothesis of Theorem~\ref{local} after adding any missing coordinates and projecting to its parity. A vertex with four odd bonds has degree at least four. The compact compression and path argument of \cite[Sections 2--3]{terminal} therefore gives universal constants $c,C>0$ with
+\[
+ \pi_{xy}\{D\le1.031d\}\le C e^{-cd}.
+\]
+There is positive slack between $0.031$ and the local bound $0.03135$.
+
+Let $p_{1/2}(W)$ be the first correlation deficit for which the mean squared site overlap with its diagonal removed, in a window $W$ of side $r$, is at most $1/2$. In the discrete arcsine comparison of \cite[Section 4]{terminal} use $q=0.031$. With that paper's notation for $F_q$ and $G$, for $N=16384$ the interval script gives the left sum
+\[
+ \sum_{i=0}^{2N-1}F_q(0.5715\, i/N)\{G((i+1)/N)-G(i/N)\}
+ \in(0.49999570,0.49999571) .
+\]
+It bounds the integral from above. The strict inequality and continuity give
+\[
+\limsup_{r\to\infty}\sup_{L\ge r,W} r p_{1/2}(W)<0.5715 .
+\]
+This changes the numerical upper bound. Vanishing of the rescaled deficit remains open in this argument.
+\begin{thebibliography}{1}
+\bibitem{terminal} EA project, \emph{Boundary scores and low Hermite degrees in the planar Edwards--Anderson model}, \texttt{EA\_terminal\_scores\_v1.tex}, 17 December 2026.
+\end{thebibliography}
+\end{document}

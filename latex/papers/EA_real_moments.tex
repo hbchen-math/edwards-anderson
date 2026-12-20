@@ -1,0 +1,374 @@
+\documentclass[11pt]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,booktabs,microtype}
+\usepackage[a4paper,margin=1.08in]{geometry}
+\usepackage[colorlinks=true,allcolors=blue]{hyperref}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{proposition}[theorem]{Proposition}
+\newcommand{\E}{\mathbb E}
+\newcommand{\PP}{\mathbb P}
+\newcommand{\R}{\mathbb R}
+\newcommand{\Var}{\operatorname{Var}}
+\newcommand{\tr}{\operatorname{tr}}
+\newcommand{\op}{\mathrm{op}}
+\newcommand{\HS}{\mathrm{HS}}
+\newcommand{\one}{\mathbf 1}
+\newcommand{\av}[1]{\langle #1\rangle}
+\newcommand{\dd}{\,\mathrm d}
+\numberwithin{equation}{section}
+\setlength{\emergencystretch}{1em}
+\newcommand{\Cov}{\operatorname{Cov}}
+\newcommand{\pn}[1]{\|#1\|_{2,n}}
+\newcommand{\sech}{\operatorname{sech}}
+\newcommand{\KL}{\operatorname{KL}}
+\newcommand{\cG}{\mathcal G}
+\newcommand{\cL}{\mathcal L}
+\newcommand{\eps}{\varepsilon}
+\title{Real powers of the partition sum in a weak Gaussian field\\
+\large The upper Parisi endpoint and the information in a thermal sample}
+\author{EA project research draft}
+\date{December 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+We bound local overlaps when Gaussian observations of the spins are weighted by a real power of their likelihood. A projection argument for the Gaussian fields after deletion of one site allows additional groups of replicas, including those needed to represent the denominator of the real moment. Signed, spatially varying couplings give an exponentially small probability of local violations on a positive density of sites. The probability still vanishes under any change of the pair law costing sublinear relative entropy. For powers at least one, the upper endpoint of the Parisi support is selected whenever the field variance times the power vanishes more slowly than the mean squared row norm of the variance profile. The power can grow without bound. Power two gives the coupled two-replica pressure, and power one gives the mean square error and mutual information of a Gaussian observation. We specify the earlier project inputs used in the proof.
+\end{abstract}
+
+\section{Statements}
+Let $W_{ij}$, $1\le i<j\le n$, be independent centered variables with variances $C_{ij}$. Extend $W,C$ by symmetry with zero diagonal. For $d_i=\sum_j C_{ij}$ suppose $n^{-1}\sum_i|d_i-1|\to0$ and
+\[
+ n^{-1}\sum_{i<j}\E W_{ij}^2\one_{\{|W_{ij}|>\eps\}}\to0
+ \quad\text{for each }\eps>0.
+\]
+Set $S_{ij}=C_{ij}/\max(1,d_i,d_j)$, so $S\one\le\one$ and $\sum_{ij}(C_{ij}-S_{ij})\le 2\sum_i(d_i-1)_+=o(n)$. In particular $\one^\top S\one/n\to1$. We have $\Delta=\tr S^2/n\to0$, since at $C_{ij}>2\eps^2$ at least half of that variance comes from $|W_{ij}|>\eps$ and $S_{ij}\le1$. For a substochastic profile $S=C$. Take independent $H_i\sim\mathcal N(h,v)$ independent of the bonds, allowing $h=v=0$. The Ising law $\cG$ has exponent
+\[
+ \mathcal H(\sigma)=\beta\sum_{i<j}W_{ij}\sigma_i\sigma_j+H\cdot\sigma ,
+ \qquad B=\beta^2>0.
+\]
+Write $u$ for the maximum of the support of the scalar SK Parisi measure at these parameters, with covariance function $Bq^2/2$.
+
+Conditionally on the disorder define
+\[
+ L_t(y)=\av{\exp(\sqrt t\,y\cdot\sigma-nt/2)}_{\cG},
+ \qquad \pi_{m,t}(\dd y)=\frac{L_t(y)^m\gamma(\dd y)}{\int L_t^m\dd\gamma},
+\]
+where $\gamma$ is standard normal law on $\R^n$, $t\ge0$, $m\in\R$. Draw $y$ from $\pi_{m,t}$ and, given it and the disorder, draw independent replicas $\sigma^a$ from $\cG$ with the additional field $\sqrt t\,y$. Use $\E_{m,t}$ for this whole experiment and write
+\[
+ R^{ab}=S(\sigma^a\sigma^b),\qquad
+ Q_m(t)=n^{-1}\E_{m,t}(\sigma^1\cdot\sigma^2),\qquad
+ F_m(t)=\frac1{nm}\E\log\int L_t^m\,\dd\gamma\quad (m>1).
+\]
+Products inside $S$ are coordinatewise. The notation suppresses $n$, and $\pn x^2=n^{-1}|x|^2$.
+
+\begin{theorem}\label{t:real}
+For real $m=m_n$ and $t=t_n\ge0$ with $(1+|m|)t\to0$, one has
+\begin{equation}\label{e:bound}
+ \E_{m,t}\pn{(|R^{12}|-u)_+}^2\to0 .
+\end{equation}
+For arbitrary $m_n\ge1$, including diverging powers, and $t_n>0$ with $m_nt_n\to0$, one has $\limsup Q_{m_n}(t_n)\le u$. If in addition $\Delta/(m_nt_n)\to0$ then
+\begin{equation}\label{e:sel}
+ Q_{m_n}(t_n)\to u,\qquad
+ \frac{2F_{m_n}(t_n)}{(m_n-1)t_n}\to u\quad\text{when }m_n>1 .
+\end{equation}
+For any $m_n\ge1$ under the latter scale condition, $\E_{m,t}\pn{R^{12}-u\one}^2\to0$.
+\end{theorem}
+
+At $m=2$, integration gives $2F_2(t)=n^{-1}\E\log\av{e^{t\sigma^1\cdot\sigma^2}}_{\cG^{\otimes2}}$. Thus \eqref{e:bound} bounds the local absolute overlap also for couplings much smaller than $\Delta$. At $m=1$, $\pi_{1,t}$ is the law of $Y=\sqrt t\,\sigma+N$ given the disorder $\mathcal D$, with $\sigma$ thermal and $N\sim\gamma$ independent. Replicas conditionally on $Y$ are posterior samples. We obtain
+\begin{corollary}\label{c:info}
+For $t\to0$ and $\Delta/t\to0$,
+\[
+ \frac1n\E|\sigma-\E[\sigma\mid Y,\mathcal D]|^2\to 1-u,
+ \qquad
+ \frac{I(\sigma;Y\mid\mathcal D)}{nt}\to\frac{1-u}{2}.
+\]
+\end{corollary}
+
+\section{Inputs and stability of the single-sample law}
+Write $\rho_s$ for the SK scalar diffusion law in \cite{tail}, starting from $\mathcal N(h,v)$, and $d(s)=\int\tanh^2 x\,\rho_s(\dd x)$ for $s\in[u,1]$. We use
+\begin{equation}\label{e:scalar}
+ d(u)=u,\qquad d(s)<s\quad(u<s\le1)
+\end{equation}
+from \cite{tail}. For $s\ge u$,
+\[
+ \rho_1=\rho_s K_{B(1-s)},\qquad
+ K_c(x,\dd z)=e^{-c/2}\frac{\cosh z}{\cosh x}\gamma_c(\dd z-x)
+\]
+where $\gamma_c$ is the centered normal of variance $c$. This follows from the final depth one of the heat recursion. For fixed $c$ the map $\nu\mapsto\nu K_c$ is injective by multiplication by $\sech$ and Gaussian deconvolution. At $h=v=0$ we also use the result of \cite[Section~3]{zero} that the normalized measure $\sech(x)\rho_1(\dd x)$ cannot have a Gaussian convolution factor of variance larger than $B(1-u)$. This last input will be needed only for the lower bound in zero field.
+
+Call a vector admissible when its range lies in a bounded cube and has deterministic nets of size $\exp(o(n))$ in $\pn{\cdot}$ at each fixed radius. In particular $S[-1,1]^n$ is admissible by removing singular values below a fixed small threshold and covering the remaining ball of dimension $o(n)$. Continuous transformations on compact sets of finitely many such vectors are allowed. The vectors can be selected using the disorder and any sampled variables, before picking a uniform independent root $I$.
+
+\begin{lemma}\label{l:transfer}
+For bounded $m$ and $t\to0$, in each joint limit under $\E_{m,t}$ at $I$, the field
+\[
+ A_I^a=H_I+\beta\sum_j W_{Ij}\sigma_j^a
+\]
+has law $\rho_1$ independently of any fixed list of admissible marks at $I$.
+\end{lemma}
+\begin{proof}
+Given the disorder, the marginal density of one sample with respect to $\cG$ is
+\[
+ \frac{\int L_t^{m-1} e^{\sqrt t y\cdot\sigma-nt/2}\dd\gamma(y)}
+ {\int L_t^m\dd\gamma}.
+\]
+Its logarithm is bounded in absolute value by $C_M nt$ for $|m|\le M$. Indeed $\log L_t$ is $\sqrt{nt}$-Lipschitz with mean between $-nt/2$ and zero by Jensen in the two orders. Use Gaussian concentration for the numerators and denominators in logarithmic coordinates and Jensen for the lower bounds.
+
+We recall the precise earlier pressure estimates that allow this change of law. For a sine or cosine test $g$ of $A_i$ write $\bar g=\int g\dd\rho_1$. For a symmetric deterministic list $\mathcal N$ of $\exp(o(n))$ vectors bounded by one, including zero, and all sufficiently small $\lambda>0$,
+\begin{equation}\label{e:list}
+ \limsup n^{-1}\E\log\sum_{z\in\mathcal N,\,\sigma\in\mathcal A}
+ e^{\mathcal H(\sigma)+\lambda\sum_i z_i(g(A_i)-\bar g)}
+ \le P_{\rm SK}+C_g(\lambda^2+\eps).
+\end{equation}
+For $h^2+v>0$ use \cite[Section~2]{univ} with \cite{joint}. Here $\mathcal A$ requires $\pn{S\sigma-\bar m\one}\le\eps$ for the scalar mean magnetization $\bar m$. For each fixed $\eps>0$, its complement has Gibbs probability exponentially small in $n$ with probability tending to one over the disorder, and the restricted pressure converges to $P_{\rm SK}$ in mean. For $h=v=0$ use the unrestricted version with $\eps=0$. To recall its proof, for Gaussian bonds the centered field statistic at each fixed $z$ under disorder and one sample has variance proxy $C_g n$ in the exponential moment bound by \cite[Section~1]{zero}. Indeed, after multiplying bonds by the endpoint spin products, the resulting density is strongly log concave with curvature at least one in standard normal coordinates, and the signs are independent fair signs independent of those bonds. Condition on the signs for Gaussian concentration and use bounded differences for the sign average. The replacement of its site means by $\bar g$ costs $o(n)$ uniformly in $z$ by \cite[Section~4]{zero}, by comparison with a small positive constant field. Sum the exponential moments over the list and use Jensen in the disorder for the log of the normalized sum to get \eqref{e:list}. Taylor replacement as in \cite[Section~2]{univ} transfers the bound from Gaussian bonds of variances $S_{ij}$ to Lindeberg bonds of variances $C_{ij}$. The second-order mismatch costs $O(\sum_{ij}(C_{ij}-S_{ij}))=o(n)$. The first three derivatives of the unnormalized log sum in one bond are bounded since that coordinate affects only two field tests. Hence the remainder sum divided by $n$ is bounded by a constant times $n^{-1}\sum_{i<j}\E W_{ij}^2\min(1,|W_{ij}|)$ plus its Gaussian analogue, both vanishing.
+
+Under the new marginal the exceptional complement of $\mathcal A$ still has vanishing probability since its likelihood ratio is at most $\exp(o(n))$. Upon restriction to $\mathcal A$ the density bound changes at most by squaring it. Applying Jensen to the maximum of the normalized centered statistics in \eqref{e:list} now bounds its upper limiting expectation by $C_g(\lambda+\eps/\lambda)$. First send $\eps$ then $\lambda$ to zero. Net approximation for continuous functions of the marks and characteristic functions of the field gives the lemma.
+\end{proof}
+
+\section{A block of replicas and the cavity denominator}
+Suppose $m$ is bounded and pass to a subsequence with $m\to m_0$. For the moment fix any Lipschitz $f$ on $[-1,1]$. We take a joint limit at the uniform root of the fields and spins of the first two samples and the marks
+\begin{equation}\label{e:marks}
+ R_I^{12},\qquad T_I=(S f(R^{12}))_I .
+\end{equation}
+Both marks are admissible. The next argument applies as well to any fixed number of replicas with all their root overlaps.
+
+Delete the root and its incident bonds when sampling. Given the remaining disorder, draw countably many independent blocks, each with its own auxiliary field $y^b$ sampled from the deleted version of $\pi_{m,t}$. Add an independent standard normal $y_I^b$ to each block. In block $b$ take conditionally independent thermal samples on the remaining sites with that block's shifted field, indexed by $a=1,2,\ldots$. For indices $j=(b,a)$ write
+\[
+ A_j=H_I+\beta\sum_{k\ne I}W_{Ik}\sigma^j_k,\qquad
+ D_j=A_j+\sqrt t\, y_I^b,
+ \qquad V_b=\lim_{k\to\infty}k^{-1}\sum_{a=1}^k\cosh D_{(b,a)}.
+\]
+Keep the full Gram array
+\[
+ \mathsf R_{jl}=\sum_{k\ne I}S_{Ik}\sigma_k^j\sigma_k^l
+\]
+and the marks \eqref{e:marks} in the first block, omitting the deleted spin also inside $T_I$. The latter omission costs at most $\operatorname{Lip}(f)(S^2)_{II}$, vanishing on average.
+
+In finite volume write $D_*=\lim_{k\to\infty}k^{-1}\sum_{b=2}^{k+1} V_b^m$. These empirical means equal the appropriate conditional means. To recover the ordinary distribution for the first $l$ samples in block one, the exact multiplier in the deleted experiment is
+\begin{equation}\label{e:weight}
+ \frac{V_1^{m-l}}{D_*}\prod_{a=1}^l\cosh D_{(1,a)} .
+\end{equation}
+Then draw the root spins independently with means $\tanh D_{(1,a)}$ for these samples. Indeed reinstating the root multiplies the unnormalized partition sum at fixed auxiliary field by $2V_1$. The powers of two and any field-independent normalizations cancel. The auxiliary field law acquires the multiplier $V_1^m/D_*$, and the first $l$ conditional samples each acquire $\cosh D_{(1,a)}/V_1$. This also gives the correct normalization for noninteger powers.
+
+\begin{lemma}\label{l:cavity}
+Along a further subsequence the deleted experiment has a limit in which the diagonal of $\mathsf R$ is one, $D_j=A_j$, and conditionally on the Gram array, retained marks and $H_I$, the variables $(A_j-H_I)$ are centered Gaussian with covariance $B\mathsf R$. The ordinary limit for the first $l$ samples is recovered by \eqref{e:weight} with power $m_0$ and the empirical means in this limit, followed by the stated spin sampling. The multiplier is strictly positive and finite.
+\end{lemma}
+\begin{proof}
+Here and below empirical averages defining $V_1$ may omit the first $l$ terms. We justify the passage with only second moments of the bonds. Discard the roots of vanishing density with $d_I>2$ or
+$\sum_k\E |W_{Ik}|\one_{\{|W_{Ik}|>1\}}>1$. Replace the incident variables by $W_{Ik}\one_{\{|W_{Ik}|\le1\}}$ only. The probability of any change at a uniform root tends to zero by the Lindeberg assumption. This coupling applies to both the deleted and the ordinary experiments for bounded tests, since the disorder law itself is unchanged by sampling the auxiliary fields and spins. Under truncation, uniformly over the remaining roots and any deleted spin configuration, all fixed exponential moments of $|A_j|$ are bounded on averaging the independent incident bonds and $H_I$. Indeed the sum of absolute means of truncated bonds is at most one, and after subtracting the linear term each exponential costs at most a constant times the second moment. The same estimate holds for $D_j$.
+
+For the conditional Gaussian assertion, before truncation any fixed linear combination of the incident sums has coefficient at each bond bounded independently of the spin samples. Expanding each characteristic function to second order gives an error bounded by a constant times the root sum of $\E W_{Ik}^2\min(1,|W_{Ik}|)$ and the matching Gaussian terms. The averaged error tends to zero, and replacing $C_{Ik}$ by $S_{Ik}$ in the Gaussian covariance costs at most a constant times $\sum_k(C_{Ik}-S_{Ik})$, vanishing on average. The diagonal $\sum_k S_{Ik}$ tends to one in probability. Thus in any subsequential limit of the deleted variables the asserted conditional Gaussian law holds. Truncation does not alter it and $\sqrt t\,y_I^b\to0$. Tightness of all countably many coordinates follows from the marginal bounds.
+
+After truncation all fixed moments of $\cosh D_j$ are bounded. The conditional law of large numbers replaces each $V_b$ by its empirical mean with $L^2$ error $O(k^{-1/2})$ for $k$ samples and similarly for $D_*$ with $k$ blocks. For real powers these replacements still vanish in every fixed $L^p$ by interpolation, since the means are at least one and the power functions have polynomially bounded derivatives on $[1,\infty)$ uniformly over the fixed range of powers. For the denominator, both its empirical and exact reciprocals have bounded moments by Jensen applied to $x\mapsto x^{-1}$ and the same moment estimates for $V_b^{|m|}$. Thus the replacements in \eqref{e:weight} cost $o(1)$ in $L^1$ uniformly as the empirical counts grow, by H\"older. The empirical limits exist in the limiting array by exchangeability within blocks and among the other blocks. They have the same moment bounds and positive finite denominator. Passing first at fixed counts and then letting them increase proves the lemma.
+\end{proof}
+
+\section{Projection away from all other fields}
+The next observation permits an arbitrary countable family of extra indices even if their overlaps with block one have no prior upper bound below one.
+
+\begin{lemma}\label{l:project}
+Let a countable random Gram matrix of unit vectors $e_j$ have a law invariant under permutations of an infinite distinguished block, fixing the remaining indices. Suppose the inner products of distinct members of the block are at most $r$, where $r\in[0,1]$ is deterministic or is an invariant random variable with joint permutation invariance. Fix a finite subset $J$ of the block and project onto the closed span of all vectors outside $J$, with projection $P$. Almost surely
+\[
+ \|Pe_j\|^2\le r\quad(j\in J),\qquad
+ \langle (I-P)e_j,(I-P)e_l\rangle=0
+       \quad(j,l\in J,\ j\ne l).
+\]
+If all the within-block off-diagonal inner products equal $r$, then $\|Pe_j\|^2=r$.
+\end{lemma}
+\begin{proof}
+First project onto any fixed finite list of other vectors. For each $\eps>0$, cover the projected unit ball by finitely many sets of diameter less than $\eps/2$, with number bounded in terms of the list size and $\eps$ alone. Any two projected vectors in the same set whose squared norms exceed $r+\eps$ have inner product greater than $r+\eps/2$. Their residual vectors must have inner product at most $-\eps/2$. Positivity of the squared norm of their sum bounds the number of such vectors in a set by $1+2/\eps$. Thus the count violating the bound is uniformly bounded, and exchangeability of the infinitely many block indices outside the list forces it to be zero. Increasing finite lists gives the norm bound.
+
+For $j\in J$, the squared projection norm onto all other vectors except $j$ has the same law as $\|Pe_j\|^2$, since discarding finitely many other block indices and relabeling preserves the law of the countable array. The subspaces are nested, so the projections agree almost surely. Thus the residual is orthogonal to each $e_l$ for $l\ne j$, proving the second assertion. If the within-block value is constant, average $k$ block vectors outside $J$. Their mean has squared norm $r+(1-r)/k$ and inner product $r$ with $e_j$. The corresponding projection lower bound tends to $r$.
+\end{proof}
+
+\begin{proof}[Proof of \eqref{e:bound} for bounded powers]
+Take any subsequential ordinary limit of $R_I^{12}$ and let $r$ be the essential supremum of its absolute value. By the strictly positive multiplier in Lemma~\ref{l:cavity}, the same bound holds in the deleted limit for the first two members of block one, hence for every pair there by exchangeability. Lemma~\ref{l:project} applies to the unmarked Gram law with $J$ the first two labels in block one. Conditional on the Gram matrix, the marks and $H_I$, Gaussian projection shows that $A_j$ for $j\in J$ have independent Gaussian residuals after conditioning on all fields outside $J$, each with variance at least $B(1-r)$. Indeed the Gram construction is the Hilbert space of formal linear combinations modulo null vectors, and projection coefficients may be obtained by successive finite projections. Scale by $B$ for the covariance of the centered fields.
+
+Put $s=\max(r,u)$, $c=B(1-s)$. Split off an independent normal term of variance $c$ from each residual and call the remaining part of $A_j$ (including $H_I$) $Z_j$. All empirical denominators in \eqref{e:weight} can be computed without the two final noises. In the weighted law, conditional on the earlier variables and the $Z_j$, these two noises therefore give the independent transitions $K_c(Z_j,\cdot)$ for the two fields. Root spins are then drawn independently with means $\tanh A_j$. Integrating the transition, each mean becomes $\tanh Z_j$. This assertion includes $c=0$.
+
+By Lemma~\ref{l:transfer}, conditionally on the two marks, each field has law $\rho_1$. Injectivity of $K_c$ shows that each $Z_j$ in the weighted law has conditional distribution $\rho_s$. Thus for the root spin product $X$ we obtain
+\[
+ |\E[X\mid R_I^{12},T_I]|\le d(s)
+\]
+in the limiting law, by Cauchy--Schwarz. Write $R,T$ for the limiting marks. Symmetry and the row bounds on $S$ give
+\[
+ |\E R f(R)|=|\E XT|\le d(s)\E |T|\le d(s)\E |f(R)|.
+\]
+For each fixed $f$ the marked subsequence is taken from the same unmarked limit, so the inequality holds for all Lipschitz $f$ there. It implies $r\le d(s)$ by testing near either extreme. By \eqref{e:scalar} this forces $r\le u$, proving \eqref{e:bound}.
+\end{proof}
+
+\section{Signed sitewise couplings and the entropy bound}
+
+Write $X=\sigma^1\sigma^2$. Given any deterministic $a\in\R^n$ with $\|a\|_\infty\to0$, consider the pair law proportional to
+\[
+ e^{a\cdot X}\cG^{\otimes2}(\dd\sigma^1,\dd\sigma^2)
+\]
+at fixed disorder, and denote expectation including disorder by $\E_a$. We claim that for every deterministic sequence $|b_i|\le1$,
+\begin{equation}\label{e:signed}
+ \limsup \frac1n\E_a\sum_i (b_i X_i-u|b_i|)\le0 .
+\end{equation}
+The signs of both $a$ and $b$ may vary arbitrarily in space.
+
+Define $z_i=\sqrt{|a_i|}\,y_i$, where $y$ initially has law $\gamma$, and let $e_i$ be the sign of $a_i$, taking value one at zero. Call the two spin species red and blue. Tilt $y$ proportionally to $Z(z)Z(ez)$, where $Z$ is the partition function with the displayed increment to the external field. Given $y$ draw infinitely many red samples with added field $z$ and infinitely many blue samples with added field $ez$, all conditionally independent. The first red and first blue have the stated pair law by Gaussian integration. Each sample has marginal density at most $\exp(2n\|a\|_\infty)$ relative to $\cG$. Hence the single-sample law of Lemma~\ref{l:transfer} still holds for every label by precisely the same transfer argument.
+
+Repeat the deletion with independent auxiliary blocks and both species in each block. For a finite selection in the first block with $k_c$ samples of species $c$, $c=1,2$, the restoration multiplier is now
+\[
+ \frac{\prod_{c=1}^2 V_{1,c}^{1-k_c}}{\displaystyle
+  \lim_{N\to\infty}N^{-1}\sum_{b=2}^{N+1}V_{b,1}V_{b,2}}
+ \prod_{\text{selected }j}\cosh D_j.
+\]
+Here $D_j$ includes the auxiliary increment of its species at the deleted root and $V_{b,c}$ is the empirical mean of $\cosh D_j$ within that block and species. To verify the multiplier, the auxiliary tilt changes by $V_{1,1}V_{1,2}$ divided by its conditional mean, and each selected sample contributes $\cosh D_j/V_{1,c}$. The proof of Lemma~\ref{l:cavity} applies without any change to the truncation or characteristic function bounds. The root increments vanish in the deleted experiment by $\|a\|_\infty\to0$ and all fixed moments of the two empirical means are bounded after the same truncation.
+
+First select two members of one species. Apply Lemma~\ref{l:project} to that species in block one, treating all other labels as extra indices. The proof of \eqref{e:bound}, including its two marks, gives the identical local bound for these two samples. Consequently within each species in the deleted limit all off-diagonal overlaps are at most $u$, by positivity of the multiplier. Use a common subsequence for both species.
+
+Now select one member of each species. For either selected vector, projection onto the closed span of all the other vectors has squared norm at most $u$ by Lemma~\ref{l:project}. Discarding the other selected vector from this span does not change the projection. Indeed all infinitely many labels of the other species in the same block can be permuted fixing the target, so the two squared norms have identical laws and are ordered. Thus the two Gaussian residuals are again independent, with variances at least $B(1-u)$. Use the transition argument at $s=u$ with the deterministic mark $b_I$. In every joint limit the conditional mean of the root product given this mark is bounded in absolute value by $d(u)=u$. This proves \eqref{e:signed}.
+
+\begin{theorem}\label{t:entropy}
+Let $\mathcal B_n\subseteq[-1,1]^n$ be deterministic with nets of size $\exp(o(n))$ at each fixed radius in $\pn{\cdot}$. Write
+\[
+ T=\sup_{b\in\mathcal B_n}\frac1n\sum_i(b_i X_i-u|b_i|).
+\]
+For every fixed $\eps>0$ there exists $c_\eps>0$ such that
+\begin{equation}\label{e:exp}
+ \cG^{\otimes2}(T>\eps)\le e^{-c_\eps n}
+ \qquad\text{with probability tending to one over disorder}.
+\end{equation}
+In particular the conclusion holds for $T=n^{-1}\sum_i(|R_i^{12}|-u)_+$. The expectation of $T_+$ tends to zero under any disorder-dependent pair law $\nu$ satisfying $\E\KL(\nu\|\cG^{\otimes2})=o(n)$.
+\end{theorem}
+\begin{proof}
+For all sufficiently small fixed $\lambda>0$ and large $n$, uniformly for $|b_i|\le1$,
+\[
+ \frac1n\E\log\av{\exp\{\lambda\sum_i(b_i X_i-u|b_i|)\}}_{\cG^{\otimes2}}
+ \le\lambda\eps/8 .
+\]
+Indeed the left side is bounded by $\lambda$ times its derivative at $\lambda$ by convexity, and violation for arbitrarily small $\lambda$ and arbitrarily large $n$ would contradict \eqref{e:signed} with $a=\lambda b$. The estimate holds also in the Gaussian comparison model with variances $S_{ij}$ since the preceding proof applies there.
+
+Take a finite internal net of radius $\eps/8$ on $\mathcal B_n$ and sum the exponential moments over it. In the Gaussian model the expectation of the normalized log of the sum is at most $\lambda\eps/8+o(1)$. Indeed each log moment divided by $n$ is $C/\sqrt n$-Lipschitz in independent standard normals by the variance sums, so the expected maximum adds $o(1)$, and the normalized log cardinality also vanishes. For Lindeberg bonds the normalized expected log of the whole sum differs by $o(1)$ by Taylor replacement as in Section~2, since the new statistics are independent of the bonds at fixed spins. The normalized log concentrates in probability by Efron--Stein, with variance $O(1/n)$ from bounded coordinate derivatives of the unnormalized logs and the summed variances. Thus with high probability the normalized log sum is at most $\lambda\eps/4$. The net approximation costs at most $\eps/4$ in $T$. Exponential Markov proves \eqref{e:exp}.
+
+For the local assertion take $\mathcal B_n=S[-1,1]^n$. Maximizing $b\cdot R^{12}-u\sum|b_i|$ over the unit cube gives exactly $\sum_i(|R_i^{12}|-u)_+$. For each such $b$, $b\cdot R^{12}=(Sb)\cdot X$ and $\sum_i|(Sb)_i|\le\sum_i|b_i|$, so this statistic divided by $n$ is dominated by $T$ for the indicated family. Finally the binary entropy inequality gives
+\[
+ \nu(T>\eps)c_\eps n\le\KL(\nu\|\cG^{\otimes2})+\log 2
+\]
+on the high probability disorder event. Average and use boundedness to conclude.
+\end{proof}
+
+In particular \eqref{e:bound} extends to real powers satisfying $t(1+|m|)\to0$. To check this, the conditional marginal pair density relative to $\cG^{\otimes2}$ equals
+\[
+ e^{t\sigma^1\cdot\sigma^2}
+ \frac{\int L_t(y+\sqrt t(\sigma^1+\sigma^2))^{m-2}\dd\gamma(y)}
+      {\int L_t^m\dd\gamma}.
+\]
+The shift in $\log L_t$ has absolute value at most $2nt$. Put $\psi(p)=\log\int L_t^p\dd\gamma$. By Gaussian concentration and Jensen,
+\[
+ 0\le\psi(p)-p\int\log L_t\,\dd\gamma\le ntp^2/2,
+ \qquad -nt/2\le\int\log L_t\,\dd\gamma\le0.
+\]
+Convexity and secants of width $1+|p|$ on both sides show $|\psi'(p)|\le Cnt(1+|p|)$. Thus the pair log density is bounded in absolute value by $Cnt(1+|m|)=o(n)$, and Theorem~\ref{t:entropy} applies.
+
+\section{Monotonicity of the response}
+For fixed disorder let $B_t$ be a standard $n$-dimensional Brownian motion, and set
+\[
+ f(t,x)=\av{e^{x\cdot\sigma-nt/2}}_{\cG},\qquad
+ g=\nabla\log f,\qquad C=\nabla^2\log f.
+\]
+In Sections~6 and 7 we reuse $C$ for the spin covariance at field increment $x$, and $g$ is the spin mean. The weight $f(t,B_t)^m$ normalized at fixed disorder gives exactly the auxiliary law above after $x=\sqrt t\,y$. Let $\Var_{m,t}^{\mathcal D}$ be variance in that auxiliary law at fixed disorder. For $m\ge1$,
+\begin{align}
+ F_m'(t)&=\frac{m-1}{2}Q_m(t) \quad(m>1),\label{e:F}\\
+ Q_m'(t)&=\frac1n\E_{m,t}\big[\tr C^2+2(m-1)g^\top Cg\big]
+  +\frac{m(m-1)}{2n}\E\Var_{m,t}^{\mathcal D}(|g|^2)
+ \ge\frac1n\E_{m,t}\tr C^2 .\label{e:Q}
+\end{align}
+Indeed $(\partial_t+\frac12\Delta_x)f=0$, so this operator applied to $f^m$ gives $m(m-1)f^m|g|^2/2$, and applied to $g$ it gives $-Cg$. Differentiate the weighted average of $|g|^2$ by the product rule, retaining the normalization derivative. This proves both identities, with bounded spin moments and Gaussian integrability justifying all finite-volume derivatives. In particular $Q_m$ is nondecreasing.
+
+For $m=1$ define
+\[
+ D(t)=n^{-1}\E\int L_t\log L_t\,\dd\gamma.
+\]
+The same heat calculation gives $D'(t)=Q_1(t)/2$. Also $I(\sigma;Y\mid\mathcal D)=n(t/2-D(t))$ by splitting the expected log density of the observation given the signal relative to pure noise at the marginal observation density. This proves Corollary~\ref{c:info} once \eqref{e:sel} is established for $m=1$, using integration at each fixed fraction of $t$ and bounded convergence.
+
+\section{The lower bound at power one}
+Suppose $\Delta=o(t)$ and $t\to0$. By \eqref{e:bound} the upper limit of $Q_1(t)$ is at most $u$, since the mean row deficit vanishes. For $h^2+v>0$ use the ordinary local cascade result \cite[Theorem~1.1]{univ}. Draw $\sigma$ before its observation and take $K$ independent thermal references $\tau^j$ given the disorder, independent of $\sigma$ and its observation noise. The true and estimated local overlaps with those references are
+\[
+ r^j=S(\sigma\tau^j),\qquad
+ \hat r^j=S((Y/\sqrt t)\tau^j),\qquad
+ \E\max_{1\le j\le K}|\hat r_I^j-r_I^j|^2\le K\Delta/t .
+\]
+At each root $i$ average the $M$ reference vectors with the largest estimates there into $z^{(i)}$. The posterior mean stays unchanged by the references. Thus by the squared error identity,
+\[
+ Q_1(t)\ge\frac1n\E\sum_{i,k} S_{ik}
+ \big(2\sigma_k z^{(i)}_k-(z^{(i)}_k)^2\big)
+ \ge 2\E T_M((r_I^j)_{j\le K})-u-1/M-o(1),
+\]
+where $T_M$ is the average of the largest $M$ entries. The ranking error vanishes at fixed $K$. In the square, the diagonal terms cost at most $1/M$, while the positive part of the maximum reference pair overlap above $u$ tends to zero in mean by the local array result. For each $\eps>0$ the cascade has infinitely many references with overlap above $u-\eps$ with sample zero almost surely. Indeed, by the Ghirlanda--Guerra law the conditional success probability with $k$ old labels is at least $\mu((u-\eps,1])/k$, with $\mu$ the Parisi measure. The probability of no success from any fixed index onward vanishes by the divergent harmonic series. Thus sending $K$ and then $M$ to infinity proves the lower bound. This is the Gaussian observation version of the sparse estimator in \cite{global}.
+
+For $h=v=0$ we give a proof requiring no local cascade input. Choose $s\in[t/2,t]$ with $Q_1'(s)\le 2/t$ by monotonicity and boundedness. Conditional on the auxiliary field at $s$ and the disorder, write $q=S(g_i^2)_i$. For distinct labels in block one,
+\[
+ \E_{1,s}\pn{R^{ab}-q}^2
+ \le\frac3n\sum_{jk}(S^2)_{jk}\E_{1,s}|C_{jk}|
+ \le3\sqrt{\Delta Q_1'(s)}\to0 .
+\]
+The pair-product covariance is $C_{jk}^2+2g_jg_kC_{jk}$ and $\tr S^4\le\tr S^2$, giving the bounds. In an ordinary limiting root array every off-diagonal within-block overlap therefore has the same value $r\in[0,1]$, possibly random. The same assertion holds in the deleted experiment. Indeed for each fixed finite set of labels the restoration multiplier \eqref{e:weight} is strictly positive, and there are countably many such comparisons. By Lemma~\ref{l:project}, in the deleted experiment the squared projection norms for the first two labels equal $r$. Repeat the transition argument with the mark $R_I^{12}$ and now the exact variance $c=B(1-r)$. In the ordinary limit, conditionally on $r$, there is a probability $\nu_r$ such that
+\[
+ \nu_r K_{B(1-r)}=\rho_1 .
+\]
+The left side after multiplication by $\sech$ and normalization has a Gaussian factor of variance $B(1-r)$, so $r\ge u$ by the zero-field input of Section~2. The upper bound gives $r=u$. This holds for every subsequence, hence $Q_1(s)\to u$ and $Q_1(t)\to u$ by monotonicity and the upper bound.
+
+\section{Real powers and diverging powers}
+We finish the proof of Theorem~\ref{t:real}. First take $m\ge2$. The Gaussian hypercontractive inequality, with exponents $2$ and $m$, yields
+\begin{equation}\label{e:hyper}
+ F_m(t)\le F_2((m-1)t).
+\end{equation}
+Indeed the Gaussian averaging operator $T_a f(y)=\int f(ay+\sqrt{1-a^2}z)\gamma(\dd z)$ maps $L_s$ to $L_{a^2s}$ exactly, by the fixed squared length of the spin vector. Apply $\|T_a f\|_m\le\|f\|_2$ at $a=(m-1)^{-1/2}$. For completeness, this inequality follows by differentiating $\log\|T_{e^{-r}}f\|_{p(r)}$ with $p=1+e^{2r}$. Writing $w=T_{e^{-r}} f$ and $M=\int w^p\dd\gamma$, the derivative times $p^2 M$ is
+\[
+ p'\operatorname{Ent}_{\gamma}(w^p)
+ -p^2(p-1)\int w^{p-2}|\nabla w|^2\dd\gamma\le0
+\]
+by the Gaussian logarithmic Sobolev inequality applied to $w^{p/2}$.
+
+For each fixed $A>1$, monotonicity, \eqref{e:F} and \eqref{e:hyper} give
+\[
+ Q_m(t)\le\frac{2F_m(At)}{(m-1)(A-1)t}
+ \le\frac A{A-1}Q_2(A(m-1)t).
+\]
+For $mt\to0$ the upper limit is at most $Au/(A-1)$ by \eqref{e:bound}, and we send $A$ to infinity. Bounded powers were already covered directly by \eqref{e:bound}.
+
+For the lower bound suppose $\Delta/(mt)\to0$. For $m>1$ convexity in the power gives
+\[
+ Q_m(t)\ge\frac{2F_m(t)}{(m-1)t}\ge\frac{2D(t)}{mt}.
+\]
+Here the second inequality uses the tangent at power one of the log moment at fixed $t$. Thus for $m\to1$ both quantities tend to $u$ by Section~7 and integration at fixed fractions of $t$. It remains to handle sequences with $m-1$ bounded below by a positive constant. For any probability $\nu$ on spin configurations, apply H\"older with test $\exp(\theta\cdot y)$ and conjugate power $m/(m-1)$. Then use the entropy inequality to obtain, at fixed disorder,
+\begin{align*}
+ \log\|L_t\|_m
+ &\ge \log\av{e^{\sqrt t\,\theta\cdot\sigma}}_{\cG}
+         -\frac{|\theta|^2}{2(m-1)}\\
+ &\ge\sqrt t\,\theta\cdot\E_\nu\sigma-\KL(\nu\|\cG)
+         -\frac{|\theta|^2}{2(m-1)} .
+\end{align*}
+Choose $\theta=(m-1)\sqrt t\,\E_\nu\sigma$. Take $\nu$ to be the posterior from a separate Gaussian observation of strength $b=\delta(m-1)t$ for fixed $\delta>0$, and average. Its expected entropy cost is the conditional mutual information, at most $nb/2$. Consequently
+\[
+ \frac{2F_m(t)}{(m-1)t}\ge Q_1(b)-\delta .
+\]
+Since $b\to0$ and $\Delta/b\to0$, send $n$ to infinity and then $\delta$ to zero. The cases proved cover all subsequences. Finally the local upper bound and convergence of the first moment imply $\E_{m,t}\pn{R^{12}-u\one}^2\to0$ by boundedness. This completes the proof.
+
+\section{Smaller signals when the local overlap is predictable}
+Assume in addition that the ordinary Gibbs overlap array at the uniform site converges to the scalar cascade, with independent fair sign changes of its labels allowed in zero field. This holds in nonzero field by \cite{univ}. Take deterministic real matrices $P_n$ such that for two ordinary replicas
+\[
+ \E\pn{P_n X-R^{12}}^2\to0,\qquad
+ \delta_n=n^{-1}\tr(P_n^\top P_n)\to0 .
+\]
+Then all assertions of Theorem~\ref{t:real} and Corollary~\ref{c:info} hold with $\delta_n$ in place of $\Delta$ in the scale conditions. In the predictor of Section~7 replace $\hat r^j$ by $P_n((Y/\sqrt t)\tau^j)$. Its squared error at the uniform site has mean $\delta_n/t+o(1)$. The ranking proof is otherwise unchanged, since independent fair signs still give infinitely many positive hits when $u>0$. The case $u=0$ follows from the upper bound alone. The remaining steps use the scale condition only through power one.
+
+For instance on $(\mathbb Z/L\mathbb Z)^d$ with $L\ge3$, independent identically distributed centered bonds of variance $1/(2d)$ obeying the Lindeberg condition, and $h^2+v>0$, the spectral construction of \cite{global} gives $\delta_n\le e^{-c d}$ with an absolute $c>0$. For bounded $L$ it gives $\delta_n=n^{-1+o(1)}$ and for $L\to\infty$ it gives $\log\delta_n/d\to-\infty$. To see these estimates, let $\eta=2n^{-1}\E (R^{12})^\top(I-S)R^{12}\to0$ by spatial synchronization, $b=d^{-1/2}+\eta^{1/4}$, and take $P_n$ to be $S$ projected onto its spectrum in $[1-b,1]$. The mean squared approximation error is at most $\eta/(2b)$. With $j$ uniform in $\{0,\ldots,L-1\}$, the normalized rank of the spectral projection bounds $\delta_n$ and is at most
+\[
+ \left[e^{rb}\E e^{-r(1-\cos(2\pi j/L))}\right]^d
+ \qquad(r>0)
+\]
+by the Fourier eigenvalues. At $r=1$ the bracket is at most $e^{b-1/2}$ by Hoeffding. Taking first $d\to\infty$ and then $r\to\infty$ gives the sharper estimates by the atom of mass $1/L$ at frequency zero for fixed $L$ and the nonatomic limiting integral for $L\to\infty$. The constant mode supplies $\delta_n\ge1/n$. The same conclusion in zero field follows whenever the signed cascade and spatial synchronization hold.
+
+\begin{thebibliography}{9}
+\bibitem{tail} EA project. \emph{A strict inequality above the last SK support point}. \texttt{EA\_scalar\_tail.tex}.
+\bibitem{zero} EA project. \emph{Exponential tilting of a thermal field at zero field}. \texttt{EA\_zero\_tilt.tex}.
+\bibitem{univ} EA project. \emph{The local overlap array under a Lindeberg condition}. \texttt{EA\_universal\_RPC.tex}.
+\bibitem{joint} EA project. \emph{The joint law of the incident bonds, local field and spin}. \texttt{EA\_joint\_field.tex}.
+\bibitem{global} EA project. \emph{The global overlap on tori of diverging dimension}. \texttt{EA\_global\_overlap\_v2.tex}.
+\end{thebibliography}
+\end{document}

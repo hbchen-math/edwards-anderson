@@ -1,0 +1,169 @@
+\documentclass[11pt]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,booktabs,microtype}
+\usepackage[a4paper,margin=1.08in]{geometry}
+\usepackage[colorlinks=true,allcolors=blue]{hyperref}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{proposition}[theorem]{Proposition}
+\newcommand{\E}{\mathbb E}
+\newcommand{\PP}{\mathbb P}
+\newcommand{\R}{\mathbb R}
+\newcommand{\Var}{\operatorname{Var}}
+\newcommand{\tr}{\operatorname{tr}}
+\newcommand{\op}{\mathrm{op}}
+\newcommand{\HS}{\mathrm{HS}}
+\newcommand{\one}{\mathbf 1}
+\newcommand{\av}[1]{\langle #1\rangle}
+\newcommand{\dd}{\,\mathrm d}
+\numberwithin{equation}{section}
+\setlength{\emergencystretch}{1em}
+\newcommand{\Cov}{\operatorname{Cov}}
+\newcommand{\Lip}{\operatorname{Lip}}
+\title{A first moment bound for spatial overlap gradients\\
+\large An ordered scalar statistic and iteration at half the step length}
+\author{EA project research notes}
+\date{19 December 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+We combine the ordering theorem for incident overlap profiles and the rare profile count with a scalar statistic involving the signed squares of centered entries. On every dyadic range of the sum of absolute centered entries, two distinct ordered profiles of sufficiently large directional energy must differ in this statistic. The first moment of the centering cost is bounded by the gradient at half the step length. Iteration gives a first moment bound of order $d^{-1/2+\epsilon}$ for the Euclidean length of the vector of directional differences on arbitrary rectangular tori. The steps must be divisible by a fixed power of two depending only on $\epsilon$. No symmetry among the active axes is needed.
+\end{abstract}
+
+\section{Statement}
+
+Use the setting of \cite{rare,tag,poly}. On a product of $d$ cycles of lengths at least three, the nearest-neighbor Ising interactions in the exponent are independent $N(0,\beta^2/(2d))$ and the independent Gaussian fields have law $N(h,v)$, with $\beta,v>0$ and $|h|\le4\sqrt v/3$, or another mean allowed by all the input theorems. Expectations include disorder and two or more conditionally independent Gibbs replicas. Let $A$ be a set of between $d/3$ and $2d/3$ active axes and $k=\lfloor d/\log^4 d\rfloor$. Use the projected overlap field $P$ and the positive semidefinite field $Q$ of \cite{poly}. As in \cite{rare}, use a fixed bounded smooth $\psi$ of Lipschitz constant at most one, equal to zero through a fixed level $e$ strictly above the bottom of the limiting one-pair support and strictly increasing thereafter up to one. We take $0\le\psi\le1$ on $[-1,1]$ and a bounded smooth continuation with the same Lipschitz bound.
+
+At a site $x$ and for a deterministic list $\boldsymbol h=(h_i:i\in I)$ of integers $1\le h_i\le k/8$ indexed by any subset $I\subseteq A$, put
+\[
+ D_i(U)=\psi(U(x+h_i e_i))-\psi(U(x-h_i e_i)),\qquad
+ E_{\boldsymbol h}(U)=\sum_{i\in I}D_i(U)^2,
+\]
+where $e_i$ denotes the $i$th coordinate vector and $U=P^{ab}$ or $Q^{ab}$. The site and list are suppressed when unambiguous.
+\begin{theorem}\label{t:main}
+For every $\epsilon>0$ there is an integer $N=N(\epsilon)$ such that the fields can be chosen to satisfy
+\begin{equation}\label{e:gradient}
+ \E\sqrt{E_{\boldsymbol h}(P^{12})}
+ +\E\sqrt{E_{\boldsymbol h}(Q^{12})}\le d^{-1/2+\epsilon}
+\end{equation}
+for all sufficiently large $d$, uniformly over sites and all such deterministic lists with each $h_i$ divisible by $2^N$. Both fields differ from the nearest-neighbor overlap by $o(1)$ in ordinary second norm.
+\end{theorem}
+Uniformity means that the same fields give the expectation bound for every list. No expectation of a supremum over lists is asserted.
+
+\section{An ordered statistic}
+
+Let $X$ be the vector of all $2|I|$ endpoint entries $\psi(U(x\pm h_i e_i))$, allowing repetitions. Suppose $I$ is nonempty. Define
+\[
+ \mu_X=\frac1{2|I|}\sum_j X_j,\quad
+ a_j=X_j-\mu_X,\quad H_X=\sum_j |a_j|,\quad
+ T_X=\sum_j a_j|a_j|,\quad
+ S_B(X)=\mu_X+\frac{T_X}{24B}
+\]
+for $B>0$. On $H_X\le3B$ the last statistic is bounded by a constant depending only on $\psi$. We write $Y$ for a second such vector and $b_j$ for its centered entries.
+
+\begin{lemma}\label{l:ordered}
+If $H_X,H_Y\le3B$ and $X_j\ge Y_j-\eta$ for every $j$, with $\eta\ge0$, then
+\begin{equation}\label{e:order}
+ S_B(X)-S_B(Y)\ge \frac1{48B}\sum_j(a_j-b_j)^2-\eta .
+\end{equation}
+\end{lemma}
+\begin{proof}
+Put $u=\mu_X-\mu_Y$, so $u+\eta\ge0$ and $a_j-b_j\ge-(u+\eta)$. For $g(t)=t|t|$, write $g(a)-g(b)=(a-b)q$ with
+\[
+ \tfrac12(|a|+|b|)\le q\le |a|+|b|.
+\]
+For opposite signs this follows from $q=(a^2+b^2)/(|a|+|b|)$, and otherwise one can take $q=|a|+|b|$. Thus
+\[
+ g(a_j)-g(b_j)\ge \tfrac12 (a_j-b_j)^2
+   -\tfrac32(u+\eta)(|a_j|+|b_j|).
+\]
+Indeed for a negative difference its magnitude is at most $u+\eta$. Sum and use $H_X+H_Y\le6B$. The remaining contribution is at least $u-9(u+\eta)/24\ge-\eta$.
+\end{proof}
+
+\section{Counting at a fixed energy and centering cost}
+
+Fix $0<\gamma,\kappa<1$ and $0<\xi<(1-\gamma)/2$. Set $r_0=d^{-\gamma}$. We use the single-class lemma of \cite[Section 3]{rare} for the projected profiles $U=P^{12},V=P^{13}$ on the above list of endpoints. In its notation
+\[
+ L_U(V)=\frac{\sum_i D_i(U)D_i(V)}{\max(E(U),r_0/4)},\qquad
+ C_U(V)=\min(1,\max(0,3L_U(V)-1)).
+\]
+For clarity, if $0\le W\le1$ is a polynomially Lipschitz mark supported on $E(U)\ge r_0/2$, the lemma gives
+\begin{equation}\label{e:single}
+ \E W(U)\le C d^{-\kappa},
+\end{equation}
+under the following two assumptions, to sufficiently high fixed polynomial precision.
+First, $\E W(U)W(V)(1-C_U(V))$ must be small to that precision. Second, outside an exceptional event of that small probability depending only on $V$, whenever $W(U)>0$ and $\|U-V\|_\infty\le d^{-A_0}$ one must have $W(V)=1$, for a sufficiently large fixed $A_0$. The required powers in the assumptions are fixed before $A_0$ and the polynomial Lipschitz bound are set.
+
+\begin{lemma}\label{l:count}
+Uniformly for $r_0\le r\le C_1 d$ and $\sqrt r/2\le B\le C_1d$, with $C_1$ any fixed constant, the precision may be chosen so that
+\begin{equation}\label{e:count}
+ \PP\{r\le E(U)<2r,\ B\le H_X<2B\}
+ \le C d^{-\kappa}\frac B r +d^{-10}.
+\end{equation}
+\end{lemma}
+\begin{proof}
+If the event is nonempty then $r\le C B$, since
+\[
+ \sqrt{E(U)}\le \sum_i |D_i(U)|\le H_X,\qquad
+ E(U)\le 2\|\psi\|_\infty H_X.
+\]
+We may therefore suppose $r\le C B$.
+
+When both $E(U),E(V)\ge r/2$, the vectors $X,Y$ are ordered in one of the two directions up to $\eta=d^{-10}$, except with probability smaller than any prescribed inverse power. This follows by applying \cite[Theorem 1.1]{tag} to $Q$, with an energy exponent slightly larger than $\gamma$, a gap $d^{-12}$ and a fixed margin less than half the distance from the bottom of the support to $e$. Transfer back to $P$ using the arbitrarily accurate ordinary comparison of \cite{poly}. In fact any strict increase above the tolerance in a transformed entry requires the larger untransformed entry to exceed $e$ and the untransformed gap to exceed the tolerance, on the $Q$ scale. This is the same use of ordering as in \cite[Section 4]{rare}.
+
+Suppose in addition that $H_X,H_Y\le 3B$ and $C_U(V)<1$. Then $L_U(V)<2/3$, hence
+\[
+ \|D(U)-D(V)\|_2\ge \tfrac13\sqrt{E(U)},\qquad
+ \sum_j(a_j-b_j)^2\ge\tfrac12\|D(U)-D(V)\|_2^2\ge r/36 .
+\]
+The first inequality follows by taking the scalar product with $D(U)$. The second uses the cancellation of both means when subtracting the two endpoints in each direction. By Lemma~\ref{l:ordered} in the appropriate orientation,
+\[
+ |S_B(X)-S_B(Y)|\ge r/(1728B)-d^{-10}>r/(10000B).
+\]
+Partition the bounded range of $S_B$ for $H_X\le3B$ into intervals of length $\ell=r/(10000B)$. Thus each cell with the indicated energy and centering constraints satisfies the first assumption of \eqref{e:single}.
+
+To impose the second assumption, choose a grid offset uniformly on $[0,\ell]$ and independent thresholds for $E$ and $H_X$ uniformly on $[r/2,3r/4]$ and $[9B/4,3B]$, respectively. For $b=d^{-J}$ the expected ordinary mass within $3b$ of any boundary is at most $C b(1/\ell+1/r+1/B)$. Fix choices attaining this bound. In each interval let $W$ be the product of the cutoffs to the interior in $S_B$, above the energy threshold and below the $H_X$ threshold. Each cutoff vanishes on and beyond its boundary and increases linearly to one at distance $b$ inside. Take $J$ sufficiently large to give the required boundary precision and loss below $d^{-10}$. The three statistics have Lipschitz bounds $O(d^3)$ in the profile supremum norm, so $A_0>J+5$ suffices for the second assumption away from this boundary set. As in \cite{rare}, the constants of the fields are chosen to supply all these powers before the auxiliary grid is fixed. There are $O(B/r)$ intervals. Summing \eqref{e:single} and adding the omitted mass proves \eqref{e:count}.
+\end{proof}
+
+\section{Iteration}
+
+\begin{proof}[Proof of Theorem~\ref{t:main}]
+Write $G(\boldsymbol h)=\E\sqrt{E_{\boldsymbol h}(U)}$ and $J(\boldsymbol h)=\E H_X$. For a nonempty list, split $E\ge r_0$ into dyadic shells $[r,2r)$ starting at $r_0$ and $H_X$ into dyadic shells $[B,2B)$ starting at $\sqrt{r_0}/2$. These cover all cases of interest since $H_X\ge\sqrt E$, and a nonempty shell satisfies $B\ge\sqrt r/2$. Both statistics are bounded by a fixed multiple of $d$. Along with Lemma~\ref{l:count} use Markov's bound $J(\boldsymbol h)/B$ on the same event. Taking the geometric mean of these two bounds, with the additive $d^{-10}$ kept separate, gives
+\begin{align}
+ G(\boldsymbol h)
+ &\le \sqrt{r_0}+ C(\log d)^2d^{-\kappa/2}
+        \sqrt{J(\boldsymbol h)} +O(d^{-9}).
+ \label{e:recur}
+\end{align}
+Indeed each shell contributes at most $\sqrt{2r}$ times its probability. The factor $\sqrt r$ cancels the denominator $\sqrt r$ in the geometric mean.
+
+If all $h_i$ are even, put $c=\psi(U(x))$. By the triangle inequality, $H_X\le2\sum_j |X_j-c|$. Translation invariance gives
+\[
+ J(\boldsymbol h)\le 4\sum_{i\in I}
+   \E\big|\psi(U(x+(h_i/2)e_i))-\psi(U(x-(h_i/2)e_i))\big|
+ \le 4\sqrt d\,G(\boldsymbol h/2).
+\]
+This uses only separate first moments of the endpoint changes, so different translations for the different axes cause no difficulty.
+
+Take $0<\epsilon<1/4$, $\delta=\epsilon/8$, $\gamma=\kappa=1-\delta$ and $\xi=\delta/4$. For $M(\boldsymbol h)=\max(1,\sqrt d\,G(\boldsymbol h))$, \eqref{e:recur} implies, for sufficiently large $d$,
+\[
+ M(\boldsymbol h)\le d^\delta\sqrt{M(\boldsymbol h/2)}
+\]
+whenever the list is even. Here the fixed constants and $(\log d)^2$ are absorbed in $d^{\delta/2}$. The trivial bound is $M(\boldsymbol h)\le d^2$. Hence $N$ iterations on any list divisible by $2^N$ yield
+\[
+ M(\boldsymbol h)\le d^{2\delta+2^{1-N}} .
+\]
+Choose $N$ so that $2^{1-N}<\epsilon/4$. This proves the required bound with room to spare for $P$. The high-precision approximation to $Q$ in \cite{poly} and the triangle inequality for the Euclidean norm change $G$ by less than $d^{-2}$ if the field parameters are chosen sufficiently accurately. The same paper gives the ordinary approximation of each field to the nearest-neighbor overlap. The empty list is immediate.
+\end{proof}
+
+The parity condition in the theorem is compatible with approximation of long displacements. Rounding each coordinate to an integer multiple of $2^{N+1}$ leaves a remainder of total graph length at most $2^{N+1}d$. By division into $O_\epsilon(\log^4d)$ moves of length at most $k$, the ordinary short comparison of \cite[Section 2]{copy} bounds the expected change of $\psi(Q)$ over this remainder by $o(1)$ on the active slice.
+
+\begin{thebibliography}{9}
+\raggedright
+\bibitem{copy} EA project. \texttt{EA\_copy.tex}.
+\bibitem{poly} EA project. \texttt{EA\_polynomial\_marks.tex}.
+\bibitem{rare} EA project. \texttt{EA\_rare\_tag\_count.tex}.
+\bibitem{tag} EA project. \texttt{EA\_tag\_order.tex}.
+\end{thebibliography}
+\end{document}

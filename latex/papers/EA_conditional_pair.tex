@@ -1,0 +1,389 @@
+\documentclass[11pt]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,microtype}
+\usepackage[a4paper,margin=1in]{geometry}
+\usepackage[colorlinks=true,allcolors=blue]{hyperref}
+\newcommand{\E}{\mathbb E}
+\newcommand{\R}{\mathbb R}
+\newcommand{\PP}{\mathbb P}
+\newcommand{\tr}{\operatorname{tr}}
+\newcommand{\Var}{\operatorname{Var}}
+\newcommand{\Cov}{\operatorname{Cov}}
+\newcommand{\av}[1]{\langle #1\rangle}
+\newcommand{\dd}{\,\mathrm d}
+\newcommand{\pn}[1]{\|#1\|_{2,n}}
+\newcommand{\bn}[1]{\|#1\|_{1,n}}
+\newcommand{\one}{\mathbf 1}
+\newcommand{\CC}{\mathcal C}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\setlength{\emergencystretch}{1em}
+\newcommand{\st}{\mathcal S}
+\newcommand{\K}{\mathcal K}
+\newcommand{\Q}{\mathbb Q}
+\newcommand{\EE}{\mathcal E}
+\newcommand{\op}{\mathrm{op}}
+\newcommand{\KL}{\operatorname{KL}}
+\newcommand{\UU}{\mathcal U}
+\newcommand{\DD}{\mathcal D}
+\newcommand{\spec}{\operatorname{spec}}
+\numberwithin{equation}{section}
+\title{Products of finitely many spin systems at correlated disorder\\and the law of the magnetization after bond noise}
+\author{EA project research note}
+\date{17 December 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+For finitely many systems with a positive definite matrix of bond correlations we compute products of spins on a diffuse graph. After conditioning on all Gaussian site fields, the answer at a site depends only on the fields there. The conditional probability of any fixed error after diffuse spatial averaging decays exponentially in the number of sites. We also identify the finite-dimensional distributions of the local magnetization after averaging independent bond noise of different intensities. With positive site field variance we obtain the joint distribution of the cavity fields at a site, including perfectly shared external fields. The scalar Parisi pressure limit is an assumption. The proof uses a finite-level comparison at small correlations and an analytic continuation based on a complex-time Ornstein--Uhlenbeck contraction.
+\end{abstract}
+
+\section{Results}
+Assume the graph, single-system and scalar hypotheses of \cite[Section~1]{coupled}, including pressure equality. To specify them, take symmetric $S=S_n\ge0$ entrywise with zero diagonal, $S\one\le\one$, $n^{-1}\one^\top S\one\to1$, $n^{-1}\tr S^2\to0$, and $B=\beta^2>0$, $h\in\R$, $v\ge0$, $h^2+v>0$. The one-system Hamiltonian and pressure are
+\[
+ H(\sigma)=\beta\sum_{i<j}\sqrt{S_{ij}}J_{ij}\sigma_i\sigma_j+\sum_i U_i\sigma_i,
+ \qquad U_i=h+\sqrt v\,g_i,\qquad
+ \mathcal P_n=\frac1n\E\log\sum_{\sigma\in\{-1,1\}^n}e^{H(\sigma)},
+\]
+with independent standard normal $J_{ij},g_i$. Given a probability measure $\mu$ with $a=\min\operatorname{supp}\mu>0$ on $[0,1]$, let $\Phi$ solve the scalar Parisi equation with terminal value $\log(2\cosh x)$ and
+$\Phi_t=-B(\Phi_{xx}+\mu([0,t])\Phi_x^2)/2$. Assume
+\begin{align*}
+ \mathcal P_n&\longrightarrow \mathcal P(\mu)
+   =\E\Phi(0,U_1)-\tfrac B2\int_0^1 t\mu([0,t])\dd t,\\
+ F&=\Phi_x(a,\cdot),\quad D=v+Ba,\qquad
+ \E F(Y)^2=a,\quad B\E F'(Y)^2\le1,\qquad Y\sim N(h,D).
+\end{align*}
+For a Gaussian pair with these marginals and covariance $c$, let $\K(c)=\E F(Y_1)F(Y_2)$.
+
+Take $k\ge2$ fixed copies on the same graph, indexed by $\ell$. Couple the Gaussian inputs across copies with a positive definite bond correlation matrix $R$ and any positive semidefinite field correlation matrix $T$. Different edges and different sites are independent, and the two families are independent of each other. Put $U_i=(U_i^\ell)_{\ell\le k}$ for the field tuple. Given the disorders, take independent Gibbs draws with law denoted by brackets. Write $m_i^\ell=\av{\sigma_i^\ell}$, $X_i^A=\prod_{\ell\in A}\sigma_i^\ell$ for $A\subseteq[k]$, and $\pn z=\|z\|_2/\sqrt n$.
+
+Define $Q_{\ell\ell}=a$ and solve the off-diagonal equations
+\begin{equation}\label{eq:fixed}
+ Q_{\ell j}=\K(vT_{\ell j}+B R_{\ell j} Q_{\ell j})\qquad(\ell\ne j).
+\end{equation}
+These give unique solutions in $[-a,a]$ by contraction. The matrix $Q$ is positive semidefinite. Indeed iterate the equations from $aI$, updating all entries simultaneously. If $Q$ at an iterate is positive semidefinite, the next matrix is the second moment of the vector $F(Y)$ applied componentwise to a Gaussian vector with mean $h\one$ and covariance $vT+B R\circ Q$, where $\circ$ denotes entrywise product. Positivity follows from the Schur product theorem, and taking the limit proves the assertion. Thus
+\[
+ C=B R\circ Q\succeq Ba\lambda_{\min}(R) I,\qquad
+ b_A(x)=\E\prod_{\ell\in A}F(x_\ell+Z_\ell),\quad Z\sim N(0,C).
+\]
+In particular $\E b_{\{\ell,j\}}(U_1)=Q_{\ell j}$ for distinct indices. Write $b_A(U)$ for the vector of site evaluations.
+
+\begin{theorem}\label{thm:all}
+For almost every sequence of the external fields, every $\epsilon>0$, and each $A\subseteq[k]$, there is $c_\epsilon>0$ such that for all sufficiently large $n$,
+\begin{equation}\label{eq:probe}
+ \sup_{\|y\|_2\le\sqrt n}
+ \E_J\av{\one_{\{|y\cdot(X^A-b_A(U))|>\epsilon n\}}}\le e^{-c_\epsilon n}.
+\end{equation}
+The expectation averages the correlated bond arrays only. The supremum is outside the expectation. The bound holds also for the event
+\begin{equation}\label{eq:mat}
+ \|P(X^A-b_A(U))\|_2>\epsilon\sqrt n
+\end{equation}
+with a possibly different constant, for matrices of operator norm at most one with $n$ columns and $\tr(P^\top P)=o(n)$. Both probes and matrices may depend arbitrarily on all external fields. In particular,
+\begin{equation}\label{eq:means}
+ \E_U\pn{\E_J\prod_{\ell\in A}m^\ell-b_A(U)}^2\to0.
+\end{equation}
+\end{theorem}
+The constants and lower size cutoff in the almost sure statement may depend on the sequence of fields. For a deterministic field, $b_A(U)$ is already constant. For random fields and deterministic $P$, one can replace $b_A(U)$ in \eqref{eq:mat} by $\one\,\E b_A(U_1)$ in mean square by independence across sites and the trace assumption.
+
+\section{Comparison at small bond correlations}
+Here and below one may take $A=[k]$, since the same proof works for any nonempty subset, replacing the final spin observable by that subset's product. Write $\alpha=\max_{\ell\ne j}|R_{\ell j}|$.
+
+\begin{lemma}\label{lem:small}
+For all sufficiently small $\alpha$, a number $\lambda_*>0$ depending only on $k,B,h,v,a$ satisfies
+\begin{equation}\label{eq:small}
+ \lim_n \sup_{\|y\|_2\le\sqrt n}\frac1n\E_J
+ \log\av{\exp\{\lambda_* n^{-1}(y\cdot(X^A-b_A(U)))^2\}}=0
+\end{equation}
+almost surely over field sequences.
+\end{lemma}
+\begin{proof}
+We specify the changes to the finite Gaussian comparison in \cite[Sections~2--5]{coupled}. All external fields are held fixed in the comparison. Complete $S$ on the diagonal by row deficits, still denoting it by $S$. Supply the corresponding Gaussian constants with correlations $R$, leaving all expected log sums unchanged. Let $\st$ denote the direct sum of $k$ copies of $S$. Put $M=|S|=(S^2)^{1/2}$ for the completed matrix, so $\|M\|_{\op}\le1$, $\tr M=o(n)$ and $-M\preceq S\preceq M$. Write
+\begin{align}
+ A_{\ell j}&=(X^{\{\ell,j\}}-Q_{\ell j}\one)^\top M(X^{\{\ell,j\}}-Q_{\ell j}\one),\notag\\
+ \mathcal A&=\sum_{\ell<j} A_{\ell j}
+       +n^{-1}\big(y\cdot(X^A-b_A(U))\big)^2.\label{eq:penalty}
+\end{align}
+The paired terms will control changes of the bond covariance. The last term is the desired probe. They all have a common coefficient.
+
+Choose $\kappa=(k-1)B\alpha a$ and let $\Gamma$ have diagonal $\kappa$ and off-diagonal $\Gamma_{\ell j}=B R_{\ell j}Q_{\ell j}$. This matrix is positive semidefinite by diagonal dominance. Require $\kappa\le Ba/2$ and $\kappa\le Bm$, where $m$ is the lower cutoff in \cite[Section~2]{coupled}. Use the same mesh $w=1/(K+1)$, $q_1\le\cdots\le q_K$ in $[a,1]$, target path $x^*=Bq-\kappa$, and scalar trial with $\theta(t)=v+(1-t)\kappa$. The trial $V$ uses the averaged scalar law $N(h,v+\kappa)$ at initial time. This is deterministic. The inner products and normalization are over $kn$ sites.
+
+
+Use the recursion \cite[(3.1)--(3.2)]{coupled} on these $kn$ sites with these changes. At comparison time $t$ multiply the correlated bond inputs by $\sqrt t$ and add independent Gaussian field vectors of covariance $(1-t)\Gamma$ at each site, all at level one. The original field $U$ remains a fixed site potential. Add $\lambda(t)\mathcal A$ to the terminal exponent with $\lambda(t)=\lambda_0-tB\alpha>0$. Use the independent Gaussian increments from the auxiliary site paths $x=(x_i)_{i\le kn}$ as in that recursion. Normalize the level-zero log sum with a minus sign by $kn$, adding $Bt/4+\theta(t)/2+(2kn)^{-1}\sum_i x_{iK}$, and denote the result by $\mathcal F(t,x)$. The constant $v/2$ in this expression will cancel at the terminal comparison.
+
+\paragraph{Time derivative.}
+Given the first $l\ge1$ levels under the tilted law, replace the conditional law of all remaining inputs and spins by the product of its $k$ layer marginals. The future reference transitions factor by layer. The conditional relative entropy at each future transition can only decrease after this replacement, by dropping dependence between layers and averaging over the other layers' pasts. The terminal potential apart from $\lambda(t)\mathcal A$ is additive in the layers. The variational argument of \cite[Lemma~3.1]{coupled} gives
+\[
+ \EE\mathcal A^{\rm mix,l}\le\EE\mathcal A,
+\]
+where $\EE$ is the tilted expectation and the mixed law uses one conditionally independent continuation for each layer. This holds for the sum of the terms in \eqref{eq:penalty}, which is what is needed.
+
+For each pair $\ell<j$ the cross covariance derivative has the form
+\[
+ D_{\ell j}(z)=\tfrac B2R_{\ell j}
+    \big((z-Q_{\ell j}\one)^\top S(z-Q_{\ell j}\one)-nQ_{\ell j}^2\big)
+\]
+with $z=X^{\{\ell,j\}}$ or the corresponding mixed product. The quadratic parts of the sum of same-continuation terms minus the weighted sum of mixed terms are bounded above by
+\[
+ \tfrac{B\alpha}2\Big(\EE\mathcal A+
+       \sum_{l=1}^K w\EE\mathcal A^{\rm mix,l}\Big)\le B\alpha\EE\mathcal A.
+\]
+This bound is canceled by $\lambda'(t)\EE\mathcal A$. Since $1-Kw=w$, the residual constants after normalization are at most $O_k(Bw)$ in absolute value. The diagonal part of the derivative is unchanged. Thus in the notation of \cite[Lemmas~3.2 and 5.1]{coupled},
+\[
+ \nabla_x\mathcal F=p/2,\qquad
+ \partial_t\mathcal F\ge\tfrac B4\sum_{l=1}^K w L_l-\tfrac\kappa2[p,1]-O_k(Bw).
+\]
+Here $p$ is the array of squared conditional spin means averaged under the tilt and $L_l$ the normalized sum of squared conditional pair means weighted by $\st$. The bound on $\sum w L_l$ at a minimum holds as there. In particular all extra inputs occur at level one, the site increments used in the Gaussian integrations by parts are independent, and the field-dependent penalty is deterministic conditional on $U$.
+
+\paragraph{Initial time.}
+The minimum argument of \cite[Section~5]{coupled} needs the initial comparison only at arrays
+\begin{equation}\label{eq:image}
+ x=B\st z-\kappa,\qquad m\le z_{ij}\le2
+ \quad\text{with nondecreasing rows}.
+\end{equation}
+Indeed the quadratic penalty in that argument first replaces arbitrary paths by these paths, at cost $2\delta$ before sending its parameter $\delta$ to zero. At a site in layer $\ell$ define
+\[
+ \Psi_{U_i^\ell}(x_i^\ell)
+ =\tfrac12(v+\kappa+x_{iK}^\ell)
+   -\E\phi_{0,x_i^\ell}(U_i^\ell+\sqrt\kappa\,G)
+\]
+using the one-site recursion of \cite[Section~2]{coupled}. Its mean over $U_i^\ell$ is precisely the scalar $\Psi(x_i^\ell)$ there. Almost surely at each fixed mesh the difference of the empirical averages of $\Psi_{U_i^\ell}$ and $\Psi$ tends to zero uniformly over \eqref{eq:image}. For this, every fixed-radius net in normalized Euclidean distance can be chosen of size $\exp(o(n))$ by truncating the singular values of $S$ below a fixed small threshold and using $\tr S^2=o(n)$. The functions are uniformly Lipschitz in the path norm by the scalar derivative bound. At fixed paths the empirical average has Gaussian Lipschitz constant $O(n^{-1/2})$ since $k$ is fixed. Gaussian concentration, the union bound and summability prove the assertion, exactly as in \cite[Section~4]{field}.
+
+First replace the terminal penalty by a sum of linear probes $\sum_D l_D\cdot X^D$, one for each pair and one for $A$, treating repeated subsets as separate labels. At time zero the recursion splits by site tuples. Condition first on the added fields $G^\Gamma\sim N(0,\Gamma)$ at a site. The error in replacing the outermost logarithmic Gaussian average in these fields by expectation is $O_k(w)$ per site by Gaussian concentration, since all field derivatives are bounded by one and the tilt is $w$. The Hessian in the linear probe coefficients at a site is bounded as a quadratic form by $C_k I$. Indeed each linear combination of the spin observables has absolute value bounded by the sum of absolute coefficients, and the recursion bounds the Hessian by the conditional variance of that combination. At zero coefficients the layers decouple given the added fields. The expected linear coefficient for $D$ at the common target is therefore
+\begin{equation}\label{eq:mesh}
+ b_D^K(U_i)=\E\prod_{\ell\in D} f_{x^*}(U_i^\ell+G_\ell^\Gamma).
+\end{equation}
+At the actual paths its error is at most $2\sum_{\ell\in D}|x_i^\ell-x^*|_w$ by the scalar response estimate. Apply the uniform law of large numbers on \eqref{eq:image}, then absorb this last error times the probe coefficients by the strict quadratic remainder of \cite[Lemma~2.2]{coupled}. This yields for the normalized recursion with the linear probes
+\[
+ \mathcal F_{\rm lin}(0,x)\ge V(0,x)-\frac1{kn}
+       \sum_D l_D\cdot b_D^K(U)-C_k\sum_D\pn{l_D}^2-C_k w-o(1)
+\]
+uniformly in the coefficients. Constants here may also depend on the fixed one-system parameters.
+
+Linearize each quadratic of \eqref{eq:penalty} on a net, as in \cite[Lemma~4.1]{coupled}. The maps are $P_D=M^{1/2}$ for pairs, and $P_A=y^\top/\sqrt n$ for the last term, with respective centers $d_D=Q_{\ell j}\one$ and $d_A=b_A(U)$. Each has norm at most one. For a net point $u_D$ of $P_D[-2,2]^n$, the linear coefficient is $l_D=2\lambda_0P_D^\top u_D$ and the penalty in the upper bound on the log sum is $-\lambda_0\|u_D\|_2^2$. For every fixed accuracy in normalized norm the joint net costs $o(n)$ in the level-zero log sum at fixed $K$, uniformly in $y$, since $\tr M=o(n)$ and the last map has rank one. This follows by the subadditivity of the powers between successive levels. Choose $\lambda_0$ small enough that $4k C_k\lambda_0\le1$. Then the penalties absorb all coefficient squares. The remaining linear errors divided by $kn$ are bounded by a constant times
+\[
+ \sum_D \pn{P_D(b_D^K(U)-d_D)},
+\]
+where for a one-row map the norm means absolute value divided by $\sqrt n$. The use of $\pn{\cdot}$ here always divides by $\sqrt n$, regardless of the dimension of the image.
+
+Take quantile meshes as in \cite[Section~5]{coupled}. Uniformly in the fields, $b_D^K\to b_D$. In fact $f_{x^*}(x)\to\Phi_x(\kappa/B,x)=\E F(x+\sqrt{Ba-\kappa}\,G)$ uniformly by the scalar control estimate and heat flow below $a$. Adding the independent Gaussians in this formula to $G^\Gamma$ gives exactly covariance $C$. For every pair $D=\{\ell,j\}$,
+\[
+ \pn{M^{1/2}(b_D(U)-Q_{\ell j}\one)}\to0
+ \quad\text{almost surely}.
+\]
+Its squared expectation is at most $\tr M/n$ by independence across sites and \eqref{eq:fixed}, and the displayed norm is $O(n^{-1/2})$-Lipschitz in the Gaussian field inputs by the bounded derivative of $F$. For deterministic fields the expression is identically zero. For the final probe the center already equals $b_A(U)$. This proves the initial comparison up to errors vanishing first with $n$ at fixed mesh and net accuracy, then with net accuracy, then with mesh size.
+
+\paragraph{Conclusion of the comparison.}
+Take $\alpha$ sufficiently small that also $B\alpha\le\lambda_0/2$. The comparison at a minimum in \cite[Section~5]{coupled} applies with the same trial and quadratic penalty, replacing $2n$ by $kn$ and taking the time correction $T$ there with the error $O_k(Bw)$ just derived. All gradient and lower increment bounds hold uniformly over $y$ since the added potential does not enter their constants. At time one Jensen's inequality bounds the conditional expected log sum with penalty $(\lambda_0/2)\mathcal A$, divided by $kn$, above by $\mathcal P(\mu)+o(1)$ uniformly in $y$. More precisely, the upper bound on this supremum follows by taking limits in the order of \cite[Section~5]{coupled} on the probability-one event for the countable sequence of meshes. Each marginal expected log sum conditional on its fields divided by $n$ converges almost surely to $\mathcal P(\mu)$ by the pressure assumption and Gaussian concentration in $U$. Subtracting them and dropping the nonnegative paired penalties gives \eqref{eq:small}.
+\end{proof}
+
+
+\section{Dimension-free continuation in the correlations}
+We use a complex parameter only in the bond variables. For $0<s<1$ the Ornstein--Uhlenbeck operator is
+\[
+ T_s f(x)=\E f(sx+\sqrt{1-s^2}\,G)
+\]
+with standard Gaussian $G$ in any finite dimension. We record the needed complex contraction.
+
+\begin{lemma}\label{lem:complex}
+For each integer $p\ge2$, $T_s$ extends to a holomorphic family on a complex neighborhood of $(0,1)$ with norm at most one on Gaussian $L^p$, uniformly in the dimension.
+\end{lemma}
+\begin{proof}
+On polynomials define $T_z$ by multiplying the homogeneous Hermite component of degree $j$ by $z^j$. Put $z=e^{-(c+id)}$ with $c>0$ and $|d|(p-2)<2c\sqrt{p-1}$. For $u=T_{\exp(-t(c+id))} f$, $0\le t\le1$, the derivative in $t$ is $(c+id)(\Delta-x\cdot\nabla)u$. To differentiate the $p$th power of its norm, use Gaussian integration by parts. In each coordinate, at $u\ne0$ write $A+iB'=\bar u\,\partial_j u/|u|$. The contribution is the negative of $p$ times the integral of
+\[
+ |u|^{p-2}\big(c((p-1)A^2+(B')^2)-d(p-2)A B'\big),
+\]
+which is nonnegative inside the integral. At zeros use continuity of the derivative of $|u|^{p-2}\bar u$, with the usual squared-gradient expression if $p=2$. Thus the norm is nonincreasing. Density of polynomials in Gaussian $L^p$ and uniform convergence in that norm on the indicated neighborhood give the extension. The polynomial formula agrees with the real Gaussian averaging operator by the Hermite expansion.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:all}]
+Choose $s_*\in(0,1)$ and a positive definite correlation matrix $R_0$ with $R=(1-s_*)I+s_* R_0$ by taking $s_*$ sufficiently close to one. Write $R(s)=(1-s)I+s R_0$ for $0<s<1$, and mark all scalar quantities depending on this matrix by $s$.
+
+The solutions of \eqref{eq:fixed} extend holomorphically near the interval $0<s<1$. Indeed each covariance argument lies strictly in $(-D,D)$, where $\K$ is analytic by its Hermite expansion, and the scalar implicit derivative is nonzero by contraction. Thus $C(s)$ has an analytic extension as well. Its eigenvalues stay strictly positive on compact real intervals. Locally the formulas
+\[
+ b_{A,s}(x)=\int_{\R^k}\prod_{\ell\in A}F(x_\ell+z_\ell)
+ \frac{\exp(-z^\top C(s)^{-1}z/2)}{(2\pi)^{k/2}\sqrt{\det C(s)}}\dd z
+\]
+extend holomorphically, taking the branch positive on the real interval. The integrand is bounded in absolute value by $C_1e^{-c_1\|z\|_2^2}$ locally, uniformly over real $x$.
+
+Fix the fields. For any spin monomial in the $k$ samples, its conditional expected value is a product average of $k$ bounded one-layer Gibbs means $f_\ell(J^\ell)$, with the fields held fixed. To realize $R(s)$ use correlated Gaussian arrays $L^\ell$ of correlation $R_0$ and add independent private Gaussian arrays of variance $1-s$. The average is therefore
+\[
+ \E_L\prod_{\ell=1}^k (T_{\sqrt s} f_\ell)(L^\ell).
+\]
+Apply Lemma~\ref{lem:complex} with $p=k$ and H\"older's inequality to see that it extends holomorphically near $(0,1)$, with bound one uniformly over the monomial, fields and $n$.
+
+For any sequence of probes $\|y\|_2\le\sqrt n$ held fixed as $s$ varies and even integers $p_n\to\infty$ with $p_n=o(n)$, consider
+\[
+ Z_{n,s}=n^{-1}y\cdot(X^A-b_{A,s}(U)),\qquad
+ H_n(s)=\E_{J,R(s)}\av{Z_{n,s}^{p_n}}.
+\]
+Expanding into monomials and using $n^{-1}\|y\|_1\le1$, we find $|H_n(s)|^{1/p_n}$ locally uniformly bounded on a common complex neighborhood. By Lemma~\ref{lem:small} and Fubini, almost every field sequence satisfies \eqref{eq:small} for almost every $s$ in a fixed positive interval next to zero. We henceforth work with any such field sequence. Measurability of the supremum follows by continuity in the probe on a compact ball.
+
+For each such $s$, the sample log moment in \eqref{eq:small} divided by $n$ is $O_k(n^{-1/2})$-Lipschitz in the independent normals representing the bonds. Indeed it is a difference of two log partition sums with identical Gaussian couplings and bounded spin products. Its conditional expectation tends to zero uniformly in the probes. Gaussian concentration followed by exponential Markov's inequality gives an exponentially small conditional error probability at every fixed accuracy for $Z_{n,s}$. Since $|Z_{n,s}|\le2$ and $p_n=o(n)$, this implies $H_n(s)^{1/p_n}\to0$ there.
+
+We use the open-interval propagation argument of \cite[Lemma~2.1]{moments}, which also applies when convergence holds almost everywhere on the starting interval. For completeness, center a closed disk of radius $R'>0$ in the complex domain at a point of that interval. On its real segment of radius $\delta<R'/8$ inside the interval, for each fixed $b>0$ the set where $|H_n|\le b^{p_n}$ has length at least $\delta$ eventually. Pick $m+1$ nodes there separated by $\delta/(4m)$, with $m=\lceil L p_n\rceil$. Lagrange interpolation at the nodes bounds the interpolating polynomial on the disk of radius $R'/4$ by $b^{p_n}(C R'/\delta)^m$. Indeed the ordered denominators are bounded below by $(\delta/(4m))^m j!(m-j)!$. The contour remainder on the circle of radius $R'$ is at most $2C_2^{p_n}(3/7)^{m+1}$ by the local bound and the ratio $(R'/4+\delta)/(R'-\delta)$. First take $L$ large and then $b$ small. This proves uniform convergence of the $p_n$th roots to zero on the smaller disk. A finite chain of overlapping disks along any compact subinterval propagates the result to $s_*$.
+
+If \eqref{eq:probe} failed at some $\epsilon$, a subsequence of probes would give conditional probabilities at least $e^{-b_n}$ with $b_n=o(n)$. Choose even $p_n$ growing as $\sqrt{n(1+b_n)}$. Then $H_n(s_*)^{1/p_n}\ge\epsilon e^{-b_n/p_n}$ on that subsequence, a contradiction. The argument works on the same field event for all probes and all accuracies. To prove \eqref{eq:mat}, retain the singular directions of $P$ of singular value above $\epsilon/4$. Their number is $o(n)$, and the discarded part of the vector has norm at most $\epsilon\sqrt n/2$ after applying $P$. A half-net of the right singular subspace unit sphere costs $\exp(o(n))$ probes, giving the result. Finally use a probe in the direction of the conditional discrepancy of the mean to obtain \eqref{eq:means}, first for almost every field sequence and then by bounded convergence.
+\end{proof}
+
+
+\section{A magnetization process under partial bond noise}
+For one system with all fields $U$ fixed define
+\[
+ M_i(s)=\E_{\widetilde J} m_i\big(sJ+\sqrt{1-s^2}\,\widetilde J,U\big),
+ \quad 0\le s<1,
+\]
+using fresh independent standard normal bonds $\widetilde J$. Write $r(t)$ for the solution of $r=\K(v+Bt r)$ for $0\le t<1$. Define
+\[
+ \Lambda(s,t)=Bst\,r(st).
+\]
+
+\begin{corollary}\label{cor:process}
+Let $I$ be a uniform site independent of all disorder. For any fixed $s_1,\ldots,s_p\in[0,1)$ the conditional law of $(M_I(s_j))_{j\le p}$ over the original bonds given $I,U$ approaches, in probability in the weak topology, the law at $x=U_I$ of
+\begin{equation}\label{eq:process}
+ M^*(s,x)=\E_G F\big(x+W(s)+\sqrt{Ba-\Lambda(s,s)}\,G\big),
+\end{equation}
+where $W$ is a centered Gaussian process with covariance $\Lambda$ and the displayed expectation is only over an independent standard normal $G$. This includes the deterministic field $v=0$, $h\ne0$.
+
+The same conclusion holds for the joint conditional distribution of the coefficients of any fixed finite set of Hermite degrees of $m_I$ in the bonds. More precisely the random variable of degree $j$ is the orthogonal projection of $m_I$ onto that degree, and the limiting variables are the Taylor coefficients at zero of an analytic version of \eqref{eq:process}. As $s\uparrow1$, $M^*(s,x)$ tends in law to $F(x+\sqrt{Ba}\,G)$. This last conclusion concerns an iterated limit.
+\end{corollary}
+\begin{proof}
+Take any finite list of the $s_j$, with repetitions. To compute a joint moment of the $M_i(s_j)$, draw one independent private bond array for each factor, with the same original $J$. This gives a positive definite correlation matrix with entries $R_{\ell j}=s_\ell s_j$ off the diagonal and diagonal one, since its independent diagonal part has entries $1-s_\ell^2>0$. The fields are identical. Theorem~\ref{thm:all} computes this moment in empirical mean square over the site and fields, using a Gaussian vector of diagonal variance $Ba$ and off-diagonal covariance $\Lambda(s_\ell,s_j)$. A single factor is covered by adjoining another copy and leaving it out of $A$.
+
+The kernel $\Lambda$ is positive semidefinite. Indeed repeat each $s_j$ a total of $N$ times, average the corresponding Gaussian coordinates and take $N\to\infty$ in the covariance of these averages. The result has the indicated entries, including on the diagonal. Therefore the Gaussian vector for the moment calculation decomposes into $W(s_j)$ and independent noises of variance $Ba-\Lambda(s_j,s_j)$, even for repetitions. This gives precisely the moments of \eqref{eq:process}. Polynomial approximation on the compact cube proves the first assertion.
+
+For the coefficient assertion let $\Pi_j$ denote orthogonal projection in the bonds onto Hermite degree $j$. At almost every realization
+\[
+ M_i(z)=\sum_{j\ge0}z^j\,\Pi_j m_i
+\]
+is analytic in the open unit disk and agrees with the original expression at each real parameter by Gaussian averaging. For every $0<b<1$,
+\[
+ \E_J\sup_{|z|\le b}|M_i(z)|^2
+ \le (1-b^2)^{-1}\sum_{j\ge0}\E_J|\Pi_j m_i|^2\le(1-b^2)^{-1}.
+\]
+This gives tightness of all the conditional laws for uniform convergence on compact subsets by Montel's theorem. To detail the passage with a random field value, take any subsequence and a further subsequence along which all the moment comparisons for rational parameters hold almost surely in the site and field arrays. For each such array, any subsequence on which $U_I$ converges to a finite $x$ has only one possible analytic limiting law. Its real evaluations at rational parameters agree with \eqref{eq:process} at $x$, and these determine an analytic function. The real process in \eqref{eq:process} is continuous in probability by continuity of $\Lambda$, so this law supplies an analytic version on that real interval.
+
+For precision about existence for each $x$ in the field support, one can select deterministic site and field arrays where $U_I\to x$ and the countable moment comparisons hold. Each fixed neighborhood of $x$ has positive probability independent of $n$, and the probability of a fixed finite list of comparison errors tends to zero. A diagonal choice gives the arrays. The analytic limiting laws are tight uniformly in $x$ by the same compact bounds, inherited by lower semicontinuity. They vary weakly continuously with $x$ by uniqueness from rational evaluations. On each compact range of $U_I$, the subsequence argument therefore gives convergence of the conditional laws in weak distance to those at $U_I$. The tails of $U_I$ are uniformly small, yielding convergence in probability and hence the coefficient assertion by continuity of Taylor evaluation.
+
+Finally $\K(v+Bt)-t$ is strictly decreasing on $[0,a)$ and vanishes at $a$, by the Hermite expansion and \eqref{eq:fixed} at the endpoint, as in \cite[Corollary~6.1]{coupled}. Thus $r(s^2)\to a$ and the independent noise variance in \eqref{eq:process} tends to zero. This proves the last assertion.
+\end{proof}
+
+\section{Conditional joint cavity laws}
+Return to $k$ systems and now assume $v>0$. Define the cavity field
+\[
+ \xi_i^\ell=\operatorname{atanh} m_i^\ell-U_i^\ell .
+\]
+For each layer it is the half log ratio of the two spin-restricted partition functions after removing the external field at that site. In particular it is measurable in the bonds and the other fields.
+
+\begin{theorem}\label{thm:cavity}
+There is a unique probability measure $\rho_{R,T}$ on $\R^k$ such that for every $x\in\R^k$,
+\begin{equation}\label{eq:transform}
+ \int\prod_{\ell=1}^k\tanh(x_\ell+z_\ell)\,\rho_{R,T}(\dd z)
+   =\E\prod_{\ell=1}^k F(x_\ell+Z_\ell),\qquad Z\sim N(0,C).
+\end{equation}
+The conditional law of $(\xi_I^\ell)_{\ell\le k}$ over the correlated bonds given $I,U$ converges weakly in probability to $\rho_{R,T}$, including for singular $T$. In particular, for every continuous function $G$ on $[-1,1]^k$,
+\[
+ \E_{I,U}\left|\E_J G((m_I^\ell)_{\ell\le k})-
+ \int G((\tanh(U_I^\ell+z_\ell))_{\ell\le k})\,\rho_{R,T}(\dd z)\right|^2\to0.
+\]
+\end{theorem}
+
+\begin{proof}
+First suppose $T$ is positive definite. Let $\pi_i$ be the conditional law of $(\tanh\xi_i^\ell)_\ell$ over the bonds at the given fields. For a probability measure $\pi$ on the compact cube write
+\[
+ L_\pi(x)=\int \prod_{\ell=1}^k
+ \frac{c_\ell+\tanh x_\ell}{1+c_\ell\tanh x_\ell}\,\pi(\dd c).
+\]
+Because $\pi_i$ is independent of the removed field tuple $U_i$, \eqref{eq:means} gives
+\begin{equation}\label{eq:ident}
+ \E_{I,U}\int |L_{\pi_I}(x)-b_{[k]}(x)|^2\,
+                 N(h\one,vT)(\dd x)\to0.
+\end{equation}
+Apply \eqref{eq:means} also to every subset and sum the corresponding nonnegative integrals in \eqref{eq:ident}. This sum is continuous on the compact space of laws on the cube. Its zero set is nonempty and consists of a single law. In fact full support identifies $L_\pi$ and the transform of each marginal everywhere by continuity. These marginal transforms together give
+\[
+ \int\prod_{\ell=1}^k(1+c_\ell t_\ell)^{-1}\pi(\dd c),\qquad |t_\ell|<1,
+\]
+by expanding the product of $(1-t_\ell(c_\ell+t_\ell)/(1+c_\ell t_\ell))/(1-t_\ell^2)$. This determines every mixed moment. There is no mass on cube faces for a limiting cavity law. Indeed conditional on the other bonds in one layer, the cavity field is an odd function of the incident standard normals and is $\beta$-Lipschitz, by differentiating the half log ratio. Consequently $\PP_J(|\xi_i^\ell|>u)\le2e^{-u^2/(2B)}$ uniformly in the fields. The inverse hyperbolic tangent thus gives a law on $\R^k$. Among such laws the full transform alone determines the marginals by sending the unused $x_\ell$ to positive infinity and applying dominated convergence. This proves uniqueness in \eqref{eq:transform} and convergence by compactness.
+
+
+Now allow singular $T$. Couple $U$ to $U'$ by replacing the centered standardized field vectors $g$ with $\sqrt{1-\delta}\,g+\sqrt\delta\,\widetilde g$, where $\widetilde g$ has independent standard normal entries in every layer and site. The new field correlation matrix is $T_\delta=(1-\delta)T+\delta I$. For fixed $0<s<1$ the bond-smoothed one-system means satisfy
+\begin{equation}\label{eq:stability}
+ \lim_{\delta\downarrow0}\limsup_n
+ \E_{I,U,U',J}|M_I(s;U^\ell)-M_I(s;U'^\ell)|^2=0 .
+\end{equation}
+Indeed the two squares in the expansion have limiting expectation $r(s^2)$ and the cross term has limiting expectation given by the pair solution of \eqref{eq:fixed} at bond correlation $s^2$ and field correlation $\sqrt{1-\delta}$. This follows from Theorem~\ref{thm:all} by taking independent private bonds for each of the two factors. Continuity of the fixed point proves \eqref{eq:stability}.
+
+The same conclusion holds when the two fields at site $I$ are both set to any fixed real $x$. To see this, first condition on $I$ and all input fields away from $I$, and consider the event that both original fields at $I$ are within $\epsilon$ of $x$. Its probability is independent of the other inputs and has positive lower limit as $\delta\downarrow0$. On this event the difference of the two modified smoothed means differs from the original difference by at most $2\epsilon$. Indeed the single-site response to its own field is a translated hyperbolic tangent, a bound preserved by smoothing. After multiplying the squared comparison by the event indicator and taking expectations, divide by the event probability. Use \eqref{eq:stability} and then send $\epsilon$ to zero.
+
+Choose $s\in(0,1)$ sufficiently close to one that $R=(1-s^2)I+s^2R_0$ for a correlation matrix $R_0$. Conditional product expectations at any prescribed field tuple $x$ can be evaluated using the product of these smoothed means on bonds of correlation $R_0$. Since the factors are bounded by one, the preceding comparison and telescoping imply
+\[
+ \lim_{\delta\downarrow0}\limsup_n
+ \E_{I,U,U'}|L_{\pi_I(U)}(x)-L_{\pi_I(U')}(x)|^2=0
+\]
+for all $x$, and likewise for every subset. For every fixed $\delta>0$ the positive definite case gives convergence of $L_{\pi_I(U')}(x)$ to the corresponding scalar transform. Those transforms converge to $b_{[k]}(x)$ by continuity of \eqref{eq:fixed} and of Gaussian integration. Thus the same conclusions hold for $U$, including for all subsets. Applying the compactness argument with any full-support Gaussian test law in \eqref{eq:ident} proves existence, uniqueness and the conditional cavity convergence at singular $T$. Finally the translated hyperbolic tangents are uniformly Lipschitz in their cavity arguments, uniformly in the fields. Approximation of $G$ by Lipschitz functions and boundedness now give the stated squared-error conclusion.
+\end{proof}
+
+\section{Independent residuals in the cavity fields}
+The preceding transforms have a more specific consequence. Throughout this section $v>0$. The support of $\mu$ need not be an interval.
+
+\begin{theorem}\label{thm:residual}
+There exists a unique symmetric probability law $\nu$ on $\R$ satisfying
+\begin{equation}\label{eq:residual}
+ F(x)=\int\tanh(x+y)\,\nu(\dd y),\qquad x\in\R.
+\end{equation}
+For every $k,R,T$ of Theorem~\ref{thm:cavity} the limiting cavity law is
+\[
+ \rho_{R,T}=\operatorname{Law}(Z_1+V_1,\ldots,Z_k+V_k),
+ \qquad Z\sim N(0,C),\qquad V_\ell\ \text{independent of law }\nu,
+\]
+with the two families independent. The residual law $\nu$ is a point mass if and only if $\mu=\delta_a$.
+
+Moreover the convergence in Corollary~\ref{cor:process} holds jointly with the unsmoothed magnetization $m_I$. The extra limiting variable at field $x=U_I$ is
+\begin{equation}\label{eq:unsmoothed}
+ \tanh(x+W(1)+V),\qquad V\sim\nu\ \text{independent of }W,
+\end{equation}
+where the covariance $\Lambda$ is extended continuously to $[0,1]^2$ with $\Lambda(1,1)=Ba$. This joint statement also holds for the Hermite coefficients in that corollary.
+\end{theorem}
+
+\begin{proof}
+For each $N$ take $k=N$, $T$ the all-ones matrix and $R$ with common off-diagonal $s_N\in(0,1)$ tending to one. Draw $Y_1,\ldots,Y_N$ with the limiting law $\rho_{R,T}$, which is exchangeable by uniqueness. Its Gaussian covariance parameter in \eqref{eq:transform} has diagonal $Ba$ and off-diagonal $B s_N r(s_N)\to Ba$. This construction is entirely after the graph limit, at each fixed $N$.
+
+Let $\pi_N=N^{-1}\sum_{j\le N}\delta_{\tanh Y_j}$ and pass to a subsequential weak limit in distribution of these random probability measures on the compact interval $[-1,1]$. Denote that random law by $\pi$. The uniform Gaussian tails of the one-coordinate cavity laws in the proof of Theorem~\ref{thm:cavity} apply also to the limits at each $N$. Thus $\pi$ has almost surely no mass at either endpoint. Write
+\[
+ G_\pi(x)=\int\frac{c+\tanh x}{1+c\tanh x}\,\pi(\dd c).
+\]
+For any fixed list $x_1,\ldots,x_p$ the expected product $\E\prod_{l\le p}G_{\pi_N}(x_l)$ differs from $\E\prod_{l\le p}\tanh(x_l+Y_l)$ by at most $p(p-1)/N$, by excluding repeated indices in the empirical product. Sending the unused arguments to infinity in \eqref{eq:transform} computes the latter expectation. Since the Gaussian covariances converge to $Ba$ in every entry, we obtain
+\[
+ \E\prod_{l\le p}G_\pi(x_l)=\E\prod_{l\le p}F(x_l+\sqrt{Ba}\,G).
+\]
+Repetitions are allowed in the list of arguments. Moment determinacy on compact cubes and continuity identify the laws of the two random functions on the real line. In particular $G_\pi$ almost surely equals a translate of $F$. One may extract the translate as $F^{-1}(G_\pi(0))$ since $F$ is strictly increasing, and check the equalities on the rationals.
+
+Choose one such realization with translate $b$. If $c$ has law $\pi$ in this realization, the law of $\operatorname{atanh}c-b$ satisfies \eqref{eq:residual}. The one-dimensional transform argument gives uniqueness. Oddness of $F$ yields symmetry by reflecting this law. Inserting independent residuals in \eqref{eq:transform} and applying uniqueness there proves the joint representation.
+
+For the assertion about point masses, let $\alpha(t)=\mu([0,t])$, and use the scalar diffusion
+\[
+ dX_t=B\alpha(t)\Phi_x(t,X_t)\dd t+\sqrt B\,\dd B_t,\qquad X_a=x .
+\]
+The processes $m_t=\Phi_x(t,X_t)$ and $D_t=\Phi_{xx}(t,X_t)$ have respective drifts zero and $-B\alpha(t)D_t^2$, and $m_t$ has diffusion coefficient $\sqrt B\,D_t$. Consequently
+\begin{equation*}
+ \Var_\nu(\tanh(x+V))=1-F(x)^2-F'(x)
+     =B\int_a^1 (1-\alpha(t))\E D_t^2\dd t .
+\end{equation*}
+The first identity differentiates \eqref{eq:residual}, and the second applies It\^o's formula to $1-m_t^2-D_t$ using the terminal identity for $\tanh$. The scalar regularity and strict positivity of $D_t$ are as in \cite[Section~7]{pressure}. The integral is positive exactly when there is mass above $a$.
+
+Finally consider moments involving the original magnetization and any number of smoothed values. Retain one layer representing the original bonds, including all powers of its magnetization in its one-site test function. For each occurrence of a smoothed factor take a separate private array. The bond covariance matrix now has parameters $s_0=1$ and $s_j<1$ for $j\ge1$ with correlations $s_i s_j$ for $i\ne j$. It is positive definite since its quadratic form is
+$(\sum_i s_i z_i)^2+\sum_{j\ge1}(1-s_j^2)z_j^2$. Apply the last assertion of Theorem~\ref{thm:cavity} with all fields identical and the joint representation just proved. The Gaussian vector decomposes as in Corollary~\ref{cor:process}, now with no private Gaussian at index zero. This follows also by continuity of the covariance as $s_0\uparrow1$. Averaging the private residuals by \eqref{eq:residual} yields precisely the mixed moments of \eqref{eq:process} and \eqref{eq:unsmoothed}. The compactness and analytic tightness argument of that corollary works unchanged with the extra bounded variable.
+\end{proof}
+
+The endpoint variable $W(1)$ is measurable with respect to the limiting smoothed process. Indeed \eqref{eq:process} approaches $F(x+W(1))$ in mean square as $s\uparrow1$ by continuity of the covariance, and $F$ is strictly increasing. Thus \eqref{eq:unsmoothed} specifies the residual distribution after observing the whole limiting process. This is a statement about the limiting law. It gives no uniform assertion as the smoothing parameter tends to one with the system size.
+
+\paragraph{Boundaries of the result.}
+Positive definiteness of the bond correlation matrix is used both to perform the continuation strictly inside the Ornstein--Uhlenbeck parameter range and to retain a positive definite covariance in the scalar transform. The assertions do not include repeated samples from identical disorder. The requirement $v>0$ is used for the cavity inversion and is absent from the noisy magnetization process. All assertions use one-system pressure equality, with its separate support dependencies in the available lower-bound proof.
+
+\begin{thebibliography}{9}
+\bibitem{coupled} EA project. \emph{A coupled Parisi upper bound on diffuse graphs with a constant or Gaussian external field}, companion \texttt{EA\_coupled\_trial.tex}.
+\bibitem{field} EA project. \emph{What do all the site fields predict? A conditional Parisi bound on diffuse graphs}, companion \texttt{EA\_field\_only.tex}.
+\bibitem{pressure} EA project. \emph{A criterion for the Sherrington--Kirkpatrick pressure and a bound for estimating the magnetization}, companion \texttt{EA\_pressure\_criterion.tex}.
+\bibitem{moments} EA project. \emph{Exponential overlap tails from analytic continuation of high moments}, companion \texttt{EA\_chaos\_high\_moments.tex}.
+\end{thebibliography}
+\end{document}

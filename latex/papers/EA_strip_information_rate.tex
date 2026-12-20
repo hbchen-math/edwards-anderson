@@ -1,0 +1,193 @@
+\documentclass[11pt]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,microtype}
+\usepackage[a4paper,margin=1.02in]{geometry}
+\usepackage[colorlinks=true,allcolors=blue]{hyperref}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{proposition}[theorem]{Proposition}
+\numberwithin{equation}{section}
+\newcommand{\E}{\mathbb E}
+\newcommand{\PP}{\mathbb P}
+\newcommand{\R}{\mathbb R}
+\newcommand{\one}{\mathbf 1}
+\newcommand{\cD}{\mathcal D}
+\newcommand{\clip}{\operatorname{clip}}
+\setlength{\emergencystretch}{1.5em}
+\title{Information per row of a zero-temperature transfer matrix\\
+\large An exact renewal formula and a test for the planar overlap scale}
+\author{EA project research note}
+\date{December 2026}
+\begin{document}
+\maketitle
+
+\begin{abstract}
+We perturb one entire column of horizontal bonds of a tall Gaussian strip, holding all other bonds fixed. The mutual information of the two optimized rim score tables per row, conditional on the background, has a limit which decreases with the width. We give an exact series for the limit using only finite strips, with an explicit truncation error. An event involving three consecutive rows of the background separates the two tables into independent contributions. It works for every value of the unknown line inputs, including unbounded Gaussians. We show that the product of width and limiting information rate must tend to infinity if the ordinary square spin overlap persists at the inverse-side noise scale. The required upper bound on this rate is open.
+\end{abstract}
+
+\section{Two experiments}
+
+Consider the nearest-neighbor rectangle
+\[
+             Q_{m,h}=\{0,\ldots,m\}\times\{0,\ldots,h\},
+                  \qquad m\ge3,\quad h\ge1 .
+\]
+Omit bonds on the perimeter and take independent standard Gaussian couplings on all other bonds. For each rim spin assignment $\tau$ let $S_\tau$ denote the maximum of $\sum_{e=uv} J_e \sigma_u\sigma_v$ among sign configurations with that assignment. Use the record $(S_\tau-S_+)_{\tau}$, with $+$ the all-plus assignment. Equivalently one may subtract the mean over all assignments. For $h=1$ this is the zero record.
+
+Use the middle separator $j=\lfloor m/2\rfloor$ and denote by $D$ its horizontal bonds $(j,y)(j+1,y)$ at rows $1\le y<h$. Write $U,V$ for two records in a common background $K$ with inputs $X,Y$ on $D$. We use the following two laws, fixing the correlation parameter throughout.
+\begin{itemize}
+\item In the Gaussian experiment $K$ consists of the bonds off $D$. The vectors $X,Y$ are standard Gaussian, independent of $K$, with independent pairs at different rows and correlation $0<\rho<1$ within each pair.
+\item In the sign experiment $K$ also includes the magnitudes on $D$. The inputs $X,Y$ are now the signs on $D$. They have fair marginals, independent pairs at different rows and correlation $0<\rho\le1$ within each pair, independently of $K$.
+\end{itemize}
+The conditional mutual information in nats, \emph{averaged} over the background, is denoted by
+\[
+         a_{m,h}= I(U;V\mid K).
+\]
+For the information in one input pair write $\kappa=I(X_y;Y_y)$. It equals $-\log(1-\rho^2)/2$ for Gaussian inputs, and $\log 2-H_2((1-\rho)/2)$ for signs, with $H_2$ binary entropy in nats. In both experiments $0<\kappa<\infty$ and $a_{m,h}\le(h-1)\kappa$ by data processing.
+
+\begin{theorem}\label{t:main}
+For either experiment the limit
+\begin{equation}\label{e:rate}
+        i_m=\lim_{h\to\infty}\frac{a_{m,h}}{h}
+             =\inf_{h\ge1}\frac{a_{m,h}+\kappa}{h}
+\end{equation}
+exists. It is nonincreasing in $m$ and $0<i_m\le\kappa$. Section~\ref{s:series} gives a convergent series for $i_m$ and an error bound for finite truncations.
+
+Suppose that on a sequence of free Gaussian squares the relative ground-state spin $f=\sigma_x\sigma_y$ satisfies, for some $C,\xi>0$ with $d=|x-y|_1\to\infty$ and $x$ at distance at least $\xi d$ from the rim,
+\begin{equation}\label{e:hyp}
+        \limsup\sum_{|\alpha|\le Cd}(\E f H_\alpha)^2>0
+\end{equation}
+in the normalized product Hermites. Using the stationary crossing theorem \cite[Theorem 1.1]{st}, let $\epsilon_m\downarrow0$ be any sequence of accuracies at which that theorem supplies its rectangles with half-width $10m$ and arbitrary greater heights. Then
+\begin{equation}\label{e:lower}
+          i_m\ \ge\ \frac{c}{1+\epsilon_m m}
+           \quad\text{for all large }m,\qquad
+          m i_m\longrightarrow\infty .
+\end{equation}
+The constant $c>0$ can depend on the parameters of \eqref{e:hyp} and on $\rho$.
+\end{theorem}
+
+\begin{corollary}\label{c:test}
+A finite $\liminf_{m\to\infty}m i_m$ for \emph{one} of the experiments at \emph{one} fixed allowed $\rho$ would imply $r p_q\to0$ at every fixed level $0<q<1$ uniformly over side-$r$ square windows in arbitrary larger free squares. Here $p_q$ is the Gaussian correlation deficit at which the mean distinct-pair ground-state response in the window reaches $q$.
+\end{corollary}
+\begin{proof}
+Such a bound excludes \eqref{e:hyp}. For fixed $z>0$ take deficit $z/r$, and omit the $O(u+r^{-1})$ fraction of pairs at distance below $ur$ or with the first probe within $ur$ of the window boundary. For the other pairs the mass below $Cd$ tends uniformly to zero, and the rest of the Hermite expansion contributes at most $e^{-zCu}$. Send $C\to\infty$ then $u\downarrow0$ and use monotonicity.
+\end{proof}
+
+\section{Composition and the lower bound}
+
+\paragraph{Existence and monotonicity.}
+Split the rectangle horizontally at row $h_1$, with $h=h_1+h_2$. The full record is a function of the two smaller records, all horizontal bonds on the dividing row and the background. Indeed one maximizes the sum of the two tables and the dividing row score over their common unfixed spins. The subtracted constants do not affect the normalized result. Given $K$, the two subproblems and the dividing row input use three independent sets of input pairs. Thus
+\[
+             a_{m,h_1+h_2}\le a_{m,h_1}+a_{m,h_2}+\kappa .
+\]
+Subadditivity of $a_{m,h}+\kappa$ proves \eqref{e:rate}. On increasing $m$ by one, add a column on the appropriate side so the smaller middle separator agrees with the larger one. The added bonds are known in the new background, and optimization over the old boundary spins gives the larger record from the smaller one. Since the extra couplings are independent of the old experiment, data processing gives $a_{m+1,h}\le a_{m,h}$.
+
+\paragraph{Tests at arbitrary height.}
+We give the adaptation of \cite{line} to this geometry. Under \eqref{e:hyp} use the rectangle of \cite{st} with columns $0,\ldots,2w$, $w=10m$, and rows $-H',\ldots,H'$ where $H'\ge Hw+2h+10$. It has no vertical end bonds. The constants $M,H$ and slope $\lambda$ with $|\lambda|\le H-5$ are fixed. The supplied Hilbert-valued function $g$ of optimized rim score differences satisfies
+\[
+ \|g\|\le1,\quad \E\|g\|^2\ge1-\epsilon_m,\quad
+ \cD(g)\le Mw,\quad \cD_{\rm off}(g)\le\epsilon_m w .
+\]
+Here $\cD$ sums expected squared Gaussian derivatives, with the subscript restricting to bonds at vertical distance greater than $\epsilon_m w$ from $v=\lambda(u-w)$ in midpoint coordinates $(u,v)$. Reversing all horizontal bonds at a single separator negates $g$ by its vertex gauge identities.
+
+Among the separators with first column between $w-2m$ and $w+2m$ some deterministic one has energy $O(1)$ and energy outside the strip $O(\epsilon_m)$ by averaging the sum of the first energy and $\epsilon_m^{-1}$ times the second. Align the separator $D$ with this one by horizontal translation. Divide the $h-1$ rows on $D$ into $n=\lfloor(h-1)/l_m\rfloor$ disjoint intervals $D_i$ of length $l_m=\lceil 2\epsilon_m w+6\rceil$, dropping the remainder. Translate vertically so each $D_i$ in turn is centered on the chosen line up to rounding. Every in-strip bond of the complete separator is then in $D_i$. The height $H'$ permits all placements even when $h$ is arbitrarily large compared with $m$.
+
+Complete the rectangle outside each placement with fresh Gaussian bonds including the omitted perimeter, using the same completion for the two copies. Write $K_*$ for $K$ and all these independent completions. The resulting vectors $G_i(X,K_*)$ and $G_i(Y,K_*)$ are computable from $U,K_*$ and $V,K_*$ respectively by the same composition of scores. Let $F_i(X_{D_i},K_*)$ be the conditional expectation of $G_i$ given $X_{D_i},K_*$ followed by projection onto the odd part under simultaneous reversal of $X_{D_i}$. Then
+\begin{equation}\label{e:norm}
+       \|F_i\|\le1,\qquad \E\|G_i-F_i\|^2\le C_0\epsilon_m,\qquad
+          \E\cD_i(F_i)\le C_0 .
+\end{equation}
+Here $\cD_i$ is the conditional sum of squared Hermite or Walsh coefficients times degree on $D_i$. Indeed odd parity on the full separator forces every discarded term to have positive degree outside $D_i$ on that separator. In the sign case take Walsh coefficients in all separator signs first. A term with a mark outside $D_i$ is charged to the sign half-difference energy there, bounded after averaging by the Gaussian derivative energy. The retained energy is bounded by the same full separator estimate, as in \cite{line}.
+
+\paragraph{Information from a single bounded statistic.}
+By \eqref{e:norm} the coefficient mass of $F_i$ averaged over $K_*$ tends to one. Its mean degree energy is bounded, so for some fixed $R$ at least half its mass lies at degrees at most $R$ for all large $m$. The conditional input pair acts at degree $k$ by $\rho^k$. Consequently
+\[
+  \E\langle F_i(X_{D_i},K_*),F_i(Y_{D_i},K_*)\rangle\ge \rho^R/2 .
+\]
+This estimate is uniform in $h,i$. Given $(K,U,V)$ sample independently $\widetilde X$ from the posterior of $X$ given $K,U$ and $\widetilde Y$ from that of $Y$ given $K,V$, and generate the completions independently. The statistic
+\[
+        Z=\sum_{i=1}^n\langle F_i(\widetilde X_{D_i},K_*),
+                                  F_i(\widetilde Y_{D_i},K_*)\rangle
+\]
+has expectation at least $n\rho^R/4$ under the true law for large $m$. Indeed the original and the resampled summands are both within $O(\sqrt{\epsilon_m})$ in mean absolute difference of the same inner product of the two $G_i$ vectors, by \eqref{e:norm} and unchanged single-record marginals.
+
+Under the comparison law with conditionally independent records, using precisely the same posterior sampling kernels, the resampled lines are independent with their original product laws given $K_*$. The summands are independent given $K_*$, centered by oddness and bounded by one in absolute value. Thus the comparison expectation of $\exp(tZ)$ is at most $\exp(nt^2/2)$. The relative entropy between the two extended laws is $a_{m,h}$, since the extra sampling kernels are identical. Tilting the comparison law by $\exp(tZ)$ and using nonnegativity of relative entropy gives $a_{m,h}\ge n(t\rho^R/4-t^2/2)$. Taking $t=\rho^R/4$ and then letting $h\to\infty$ proves \eqref{e:lower}.
+
+\section{A cut visible from the background and the table}
+\label{s:series}
+
+We now derive the series without assuming \eqref{e:hyp}. All statements about information at fixed $K=k$ use the conditional law at that background.
+
+\paragraph{A three-row event.}
+For a candidate $y$ divisible by four, $2\le y\le h-2$, impose the following conditions on $K$.
+\begin{enumerate}
+\item The sum of absolute values of all vertical bonds incident to rows $y-1,y,y+1$ is less than $1/4$.
+\item On each of these three rows, leave the input bond at $j$ unrestricted. On row $y$ require the horizontal bond at $m-1$ to have absolute value in $[1,2]$, and on rows $y\pm1$ impose this requirement at $0$. All remaining horizontal bonds in the three rows have absolute value greater than ten.
+\end{enumerate}
+Here a horizontal bond at $x$ joins columns $x,x+1$. Call the $[1,2]$ bonds tethers and the bonds of magnitude greater than ten in the last requirement strong bonds. We call a successful candidate a reset. These events use disjoint background bonds and are independent with common probability $p=p_m>0$.
+
+In each of the three rows every optimizer satisfies every strong bond, uniformly over the line inputs and rim assignments. Otherwise one can reassign the row to satisfy every horizontal bond except possibly its tether, by propagating from the other end of the row. This gains more than twenty from the strong bonds, cannot lose on the input, and loses at most $4+1/2$ on the tether and incident vertical bonds.
+
+Write $a,b$ for the left and right rim spins at $y$, and $c,d$ for the right rim spins at $y-1,y+1$. At the reset, columns $1,\ldots,j$ have spins fixed up to known signs by $a$. Columns $j+1,\ldots,m-1$ similarly have spins given by the spin at $j+1$ up to known signs. In the adjacent rows these latter columns are fixed up to known signs by $c,d$. Thus maximizing over the spin at $j+1$ on row $y$ gives the term
+\begin{equation}\label{e:table}
+ T_y(\xi;a,b,c,d)=
+           |\theta \xi a+B b+V^- c+V^+d|,\qquad
+    1\le |B|\le2,\quad W=|V^-|+|V^+|<1/4 .
+\end{equation}
+Here $\xi$ is the actual signed input coupling, namely $X_y$ or its product with the known magnitude, and similarly for $Y_y$. The coefficients are known given $K$. The sign $\theta$ comes from propagating $a$, $B$ is the tether with its propagation sign, and $V^-,V^+$ are the sums of vertical couplings on the right half with their propagation signs. The spin $b$ appears nowhere else, because vertical perimeter bonds were omitted.
+
+\begin{lemma}\label{l:extract}
+From $K$ and one record one recovers at every reset the clipped input
+\begin{equation}\label{e:clip}
+          C_y=\clip_{|B|+W}(\xi),\qquad
+          \clip_r(t)=\max(-r,\min(t,r)).
+\end{equation}
+Conversely this value and $K$ give the table \eqref{e:table} up to an assignment-independent constant.
+\end{lemma}
+\begin{proof}
+Subtract the score at $b=-1$ from that at $b=1$ with all other spins fixed, and divide by $2\operatorname{sgn}(B)$. This gives $\clip_{|B|}(\theta \xi a+V^-c+V^+d)$. Taking $a=\theta$ and choosing $c,d$ for shifts $\pm W$ gives the two clips $\clip_{|B|}(\xi\pm W)$. Their sum is strictly increasing on $[-|B|-W,|B|+W]$ and constant on either exterior tail, since $W<|B|$. This determines \eqref{e:clip}. Conversely replacing $\xi$ in \eqref{e:table} by its clip only subtracts $(|\xi|-|B|-W)_+$ from every entry.
+\end{proof}
+
+\paragraph{Independent blocks given the background.}
+At every reset remove the horizontal row and the right-half incident vertical bonds after extracting \eqref{e:table}, discarding the constants from the satisfied strong bonds. Assign the left-half vertical bonds to the blocks on their respective sides, with their reset endpoints given by known multiples of $a$. In the remaining rows retain the forced strong-bond constraints at neighbors of resets. The residual score is a sum of optimized scores on the consecutive blocks between resets, including the two end blocks. In the absence of any reset there is just one block. These optimized scores use only the ordinary rim spins in the block and the left terminal $a$ at either bordering reset. Two distinct blocks share at most one terminal.
+
+Each block score is invariant under simultaneous reversal of all its terminals. Thus its Walsh expansion in the terminal spins contains only even sets. The nonconstant Walsh coefficients of distinct blocks have disjoint supports, since a nonempty even set requires at least two common terminals to occur in both blocks. By Lemma~\ref{l:extract}, one can first subtract all reset tables up to constants from the original record. One can then read every centered block table separately by Walsh projection. Conversely the centered block tables and all clipped inputs determine the original record.
+
+For a fixed $k$, let $J_y(k)$ be the mutual information between the two clipped inputs at a reset and $J_{s,t}(k)$ the mutual information between the two centered block tables on a block with endpoints $s,t$, where endpoints can be resets or the outer rows $0,h$. Conditional on $K=k$ these pieces use disjoint input pairs from the two experiments. Independence and the two-way reconstruction give
+\begin{equation}\label{e:add}
+ I(U;V\mid K=k)=
+       \sum_{y\text{ reset}}J_y(k)+\sum_{(s,t)\text{ block}} J_{s,t}(k).
+\end{equation}
+The summands are bounded respectively by $\kappa$ and $(t-s-1)\kappa$ by data processing. Moreover $J_y(k)$ is at least the information of the two input signs, which is strictly positive. In the sign experiment it equals $\kappa$.
+
+\paragraph{Renewal sum.}
+For the next expectations take a background with rows indexed by $\mathbb Z$ and candidates at multiples of four. Only finite sets of rows enter each expectation. Define
+\begin{align*}
+     \zeta_m&=\E[J_0(K)\mid 0\text{ reset}],\\
+     \Gamma_{m,t}&=\E[J_{0,4t}(K)\mid
+        0,4t\text{ resets with no reset strictly between them}],\qquad t\ge1 .
+\end{align*}
+In the second line both block ends are reset ends. Write $q=1-p$.
+\begin{proposition}\label{p:series}
+For either experiment,
+\begin{equation}\label{e:sum}
+     i_m=\frac{p}{4}\left(\zeta_m+
+                 \sum_{t=1}^\infty p q^{t-1}\Gamma_{m,t}\right).
+\end{equation}
+If $i_m^{(N)}$ keeps the reset term and the first $N$ terms of the sum, then
+\begin{equation}\label{e:err}
+         0\le i_m-i_m^{(N)}\le\kappa q^N(1+pN).
+\end{equation}
+\end{proposition}
+\begin{proof}
+Take expectations in \eqref{e:add}. Divided by $h$, reset terms tend to $p\zeta_m/4$. A pair of candidates at distance $4t$ are successive resets with probability $p^2 q^{t-1}$. For fixed $t$ there are $h/4+O(t+1)$ candidate pairs at this distance. The conditional expectation of the block contribution on that event is precisely $\Gamma_{m,t}$, by independence of the background outside the rows used in the construction. This yields the series by dominated convergence using $\Gamma_{m,t}\le (4t-1)\kappa$. The expected lengths of the end pieces are bounded by $O(1/p)$ uniformly in $h$ by the geometric waiting-time bound from either end. This bound also covers the case of no resets. Their contribution per row vanishes as $h\to\infty$. Finally $p^2\sum_{t>N}t q^{t-1}=q^N(1+pN)$, proving \eqref{e:err}.
+\end{proof}
+
+The strictly positive reset term proves the remaining assertion of Theorem~\ref{t:main}. To use Corollary~\ref{c:test}, one could take $N=\lceil 3\log(m)/p_m\rceil$ and seek $m i_m^{(N)}=O(1)$ along a subsequence. The truncation error is $o(1/m)$. The direct reset contribution decays at least exponentially with $m$, by the number of required strong bonds. The unresolved estimate is on the information transmitted within the intervening blocks, which can be extremely long. The series gives a finite criterion at each width with controlled error, without a claim of practical computational complexity.
+
+\begin{thebibliography}{9}\raggedright
+\bibitem{st} EA project, \emph{A stationary crossing process for the odd Hermite support}, research draft \texttt{EA\_stationary\_corridors.tex}.
+\bibitem{line} EA project, research note \texttt{EA\_line\_information.tex}.
+\end{thebibliography}
+\end{document}

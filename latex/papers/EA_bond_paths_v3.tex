@@ -1,0 +1,336 @@
+\documentclass[11pt]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,booktabs,microtype}
+\usepackage[a4paper,margin=1.08in]{geometry}
+\usepackage[colorlinks=true,allcolors=blue]{hyperref}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}{Lemma}[section]
+\newtheorem{corollary}{Corollary}[section]
+\newtheorem{proposition}{Proposition}[section]
+\newcommand{\E}{\mathbb E}
+\newcommand{\PP}{\mathbb P}
+\newcommand{\R}{\mathbb R}
+\newcommand{\Var}{\operatorname{Var}}
+\newcommand{\Cov}{\operatorname{Cov}}
+\newcommand{\tr}{\operatorname{tr}}
+\newcommand{\op}{\mathrm{op}}
+\newcommand{\one}{\mathbf 1}
+\newcommand{\av}[1]{\langle #1\rangle}
+\newcommand{\dd}{\,\mathrm d}
+\newcommand{\pn}[1]{\|#1\|_{2,n}}
+\newcommand{\cut}[1]{\|#1\|_{\infty\to1}}
+\newcommand{\cP}{\mathcal P}
+\newcommand{\cL}{\mathcal L}
+\newcommand{\cA}{\mathcal A}
+\numberwithin{equation}{section}
+\setlength{\emergencystretch}{1em}
+\title{Universal overlap tails and a functional central limit theorem\\for spin glasses with finite-variance bonds}
+\author{EA project research draft}
+\date{17 December 2026}
+\begin{document}
+\maketitle
+
+\begin{abstract}
+We transfer exponentially small Gibbs probabilities from Gaussian bonds to independent bonds under an averaged Lindeberg condition. The transfer holds for the disorder average, even in the presence of heavy tails. It suffices to match covariance matrices in the norm from $\ell^\infty$ to $\ell^1$ up to a sublinear error. Applied to the Gaussian spatial overlap theorem this gives a universal joint central limit theorem at different temperatures and fields. For stationary resampling of the bonds we prove convergence of the free-energy process on compact time intervals. Its limit is a continuous Gaussian process. Under equality of the marginal pressure with the SK value, the two orders of taking infinitesimal time and graph limits give different mean squared increments exactly when the Parisi measure is nontrivial.
+\end{abstract}
+
+\section{Results}
+
+Let $S=S_n$ be symmetric, entrywise nonnegative, with zero diagonal and
+\begin{equation}\label{eq:graph}
+ S\one\le\one,\qquad \lim_{n\to\infty}\one^\top S\one/n=1\quad\text{and}\quad \lim_{n\to\infty}\tr S^2/n=0.
+\end{equation}
+For example, normalized adjacency on a growing-dimensional torus satisfies \eqref{eq:graph}, as does any sequence of regular graphs of diverging degree. Consider $k$ fixed systems with spin exponents
+\begin{equation}\label{eq:H}
+ H_i(\sigma):=\beta_i\sum_{e=\{x,y\}}W_e^i\sigma_x\sigma_y+\sum_x(h_i+\sqrt{v_i}\,g_x^i)\sigma_x,\qquad \sigma\in\{-1,1\}^n.
+\end{equation}
+Here $i\in\{1,\dots,k\}$, $\beta_i>0$, $h_i\in\R$, $v_i\ge0$, and $e$ ranges over all unordered pairs of distinct sites. Write $Z_i:=\sum_\sigma e^{H_i(\sigma)}$. The brackets denote independent Gibbs samples from the specified systems given the inputs. Expectation over the inputs is denoted by $\E$.
+
+The vectors $g_x$ are independent centered Gaussian with a fixed correlation matrix $(\eta_{ij})$. The bond vectors $W_e$ are independent and centered, independent of the fields, with possibly different laws. Write $C^{ij}_{xy}=C^{ij}_{yx}:=\E W_e^i W_e^j$ at $e=\{x,y\}$ and set $C^{ij}_{xx}:=0$. For a real matrix $A$ put $\cut{A}:=\sup_{u,w\in[-1,1]^n}|u^\top A w|$. For a fixed correlation matrix $(\rho_{ij})$ assume
+\begin{equation}\label{eq:lin}
+ \max_{i,j}\cut{C^{ij}-\rho_{ij}S}=o(n)\quad\text{and}\quad \sum_e\E\big[|W_e|^2\min(1,|W_e|)\big]=o(n),
+\end{equation}
+where $|\cdot|$ is the Euclidean norm. In particular, $\sum_e\E|W_e|^2=O(n)$ by testing the diagonal blocks on $\one$. Neither correlation matrix needs to be invertible. The second condition is equivalent to $\sum_e\E[|W_e|^2\one_{\{|W_e|>\delta\}}]=o(n)$ for each fixed $\delta>0$ by splitting at $\delta$. It holds for $W_e=\sqrt{S_{xy}}J_e$ whenever the $J_e$ have a common law with finite second moment. Indeed after truncating $|J_e|$ at $L$, the contribution from $|J_e|\le L$ is at most $L^3\sum_e S_{xy}^{3/2}=o(n)$ by \eqref{eq:graph}. Divide by $n$ and send $L$ to infinity for the remaining term.
+
+Set $B_i:=\beta_i^2$. Let $\mu_i$ minimize the SK Parisi functional
+\begin{equation}\label{eq:Parisi}
+ \cP_i(\mu):=\E\Phi_{i,\mu}(0,h_i+\sqrt{v_i}G)-\frac{B_i}2\int_0^1 t\mu([0,t])\dd t
+\end{equation}
+over probability measures on $[0,1]$. Here $G$ is standard normal, and $\Phi=\Phi_{i,\mu}$ solves $\partial_t\Phi=-B_i(\Phi_{xx}+\mu([0,t])\Phi_x^2)/2$ with $\Phi(1,x)=\log(2\cosh x)$. The thermodynamic hypothesis for each system with $h_i^2+v_i>0$ is
+\begin{equation}\label{eq:contact}
+ \lim_{n\to\infty}n^{-1}\E\log Z_i=\cP_i(\mu_i).
+\end{equation}
+We use this equality only at the displayed parameters. For the profiles here it follows from the activation argument of \cite[Theorem~1.1]{activation} and Lemma~\ref{lem:press} below. Indeed the Gaussian pressure error is bounded by a constant times the mean row deficit plus a term tending to zero with $\tr S^2/n$. The replacement in Lemma~\ref{lem:press} then costs $o(1)$ in the normalized pressure. We retain \eqref{eq:contact} in the statements to distinguish that input from the transfer argument. No assumption on support intervals enters the proof.
+
+For $h_i^2+v_i>0$ put $a_i:=\min\operatorname{supp}\mu_i$, $D_i:=v_i+B_i a_i$, $F_i:=\partial_x\Phi_{i,\mu_i}(a_i,\cdot)$. For a pair of such systems abbreviate $b:=\beta_i\beta_j$ and $v:=\sqrt{v_i v_j}$. For $|\rho|<1$, $|\eta|\le1$ define $r_{ij}(\rho,\eta)$ by
+\begin{equation}\label{eq:fixed}
+ r=\E F_i(h_i+Y) F_j(h_j+Y'),\qquad |r|\le\sqrt{a_i a_j},
+\end{equation}
+where $(Y,Y')$ is centered Gaussian with variances $D_i,D_j$ and covariance $v\eta+b\rho r$. By \cite[Section~1]{mix}, $\E F_i(h_i+\sqrt{D_i}G)^2=a_i>0$ and $B_i\E F_i'(h_i+\sqrt{D_i}G)^2\le1$. Cauchy--Schwarz and differentiation in the covariance give the stated range and contraction constant at most $|\rho|$. If $h_i=v_i=0$ or $h_j=v_j=0$, set $r_{ij}(\rho,\eta):=0$.
+
+\begin{theorem}\label{thm:all}
+Assume \eqref{eq:graph}, \eqref{eq:lin} and \eqref{eq:contact} as specified above.
+\begin{enumerate}
+\item For $|\rho_{ij}|<1$ put $r:=r_{ij}(\rho_{ij},\eta_{ij})$ and let $X_x:=\sigma_x^i\sigma_x^j$. For every deterministic sequence of real matrices $P$ with $n$ columns, operator norm at most one and $\tr(P^\top P)=o(n)$, and for each $\epsilon>0$, there is $c>0$ such that eventually
+\begin{equation}\label{eq:tail}
+ \E\av{\one_{\{\|P(X-r\one)\|_2>\epsilon\sqrt n\}}}\le e^{-cn}.
+\end{equation}
+If one system is in zero field, this assertion needs no pressure hypothesis on either system.
+\item The vector with coordinates $L_i:=(\log Z_i-\E\log Z_i)/\sqrt n$ converges in distribution to a centered Gaussian vector. Its covariance also converges, with limit
+\begin{equation}\label{eq:V}
+ V_{ij}:=\int_0^1\left(v\eta_{ij}r_t+\frac{b\rho_{ij}}2 r_t^2\right)\dd t,\qquad r_t:=r_{ij}(t\rho_{ij},t\eta_{ij}).
+\end{equation}
+The integrand at $t=1$ is immaterial. This includes identical inputs in different systems. At nonzero field,
+\begin{equation*}
+ V_{ii}=\Var\Phi_{i,\mu_i}(a_i,h_i+\sqrt{D_i}G)-B_i a_i^2/2.
+\end{equation*}
+\end{enumerate}
+\end{theorem}
+
+The Gaussian input for the first assertion is precisely \cite[Theorems~1.1 and~5.1, Corollary~4.1]{mix}. With $W_e$ Gaussian of covariance $S_{xy}(\rho_{ij})$ at each edge and the same fields, it supplies \eqref{eq:tail} for the profiles, parameters and pressure conditions just stated. We use this input only for pairs with strict bond decorrelation. The proof of the second assertion uses a covariance identity based on resampling. Direct comparison of the expected logarithms gives an error $o(n)$, which can exceed the fluctuation scale.
+
+For one system drop the subscript $i$ and write $B:=\beta^2$. Start in equilibrium. Independently at each edge, at each ring of a rate-one Poisson clock, replace its bond by an independent sample from its own law. Hold the fields fixed. Write $L_n(t)$ for the centered normalized logarithm along this process and $C_n(t):=\E L_n(0)L_n(t)$.
+
+\begin{theorem}\label{thm:paths}
+Assume \eqref{eq:graph} and \eqref{eq:lin}. In nonzero field assume \eqref{eq:contact}. For every $T>0$ the processes $L_n$ converge in distribution on $D([0,T])$ with the Skorokhod $J_1$ topology to a continuous stationary centered Gaussian process. Its covariance $C(t)$ at lag $t\ge0$ is \eqref{eq:V} for two copies of the system with $(\rho,\eta)=(e^{-t},1)$. It vanishes in zero field.
+
+Suppose in addition that \eqref{eq:contact} holds also if the system is in zero field. Put $a:=0$ in zero field. The two orders of limits of the mean squared increments satisfy
+\begin{align}
+ \lim_{n\to\infty}\lim_{t\downarrow0}\frac{\E|L_n(t)-L_n(0)|^2}{t}&=B\int q^2\,\mu(\mathrm d q),\label{eq:micro}\\
+ \lim_{t\downarrow0}\lim_{n\to\infty}\frac{\E|L_n(t)-L_n(0)|^2}{t}&=B a^2.\label{eq:macro}
+\end{align}
+In nonzero field their equality is equivalent to $\mu$ being a point mass. In zero field it is equivalent to $\mu=\delta_0$.
+\end{theorem}
+
+\section{Transferring exponential probabilities}\label{sec:transfer}
+
+We prove the stronger fact that any event depending on a fixed finite number of spin samples with exponentially small Gaussian probability has exponentially small probability under \eqref{eq:lin}. A large individual coupling can preclude exponential concentration of the log partition function. We first delete the large couplings and then bound the cost of prescribing all spins they touch.
+
+Let $\E_G$ refer to independent Gaussian bond vectors of covariance $S_{xy}(\rho_{ij})$ at each edge, leaving the law of the fields unchanged. When fields are fixed we average only the bonds under $\E$ and $\E_G$. Write $\Omega_n:=(\{-1,1\}^n)^k$. For a deterministic nonempty $A\subseteq\Omega_n$ put $Z_A:=\sum_{\boldsymbol\sigma\in A}\exp\{\sum_i H_i(\sigma^i)\}$ and $p_A:=Z_A/Z_{\Omega_n}$.
+
+\begin{lemma}\label{lem:press}
+Under \eqref{eq:graph} and \eqref{eq:lin},
+\begin{equation}\label{eq:replace}
+ \sup_{A\ne\varnothing}\left|\E\log Z_A-\E_G\log Z_A\right|=o(n).
+\end{equation}
+The same estimate holds with arbitrary deterministic potentials on $\Omega_n$ added to both exponents, uniformly in these potentials. It holds also if each bond $W_e$ on the left is replaced by $W_e\one_{\{|W_e|\le\delta\}}$ for fixed $\delta>0$.
+\end{lemma}
+\begin{proof}
+First condition on the fields. Replace each vector by a centered Gaussian of the same covariance. As a function of a single vector $w$, the first three derivatives of $\log Z_A$ have norms bounded by constants depending only on $k$ and the temperatures. They are cumulants through order three of a uniformly bounded coefficient vector. Taylor expansion to order two at zero thus costs at most $C|w|^2\min(1,|w|)$ beyond the matching terms, using just the bounded Hessian for $|w|\ge1$. The total expected error for the original variables is $o(n)$ by \eqref{eq:lin}. For the Gaussian variables put $s_e:=\E|W_e|^2$. The Gaussian contribution is at most $C\sum_e s_e\min(1,\sqrt{s_e})$ by the second and fourth moment bounds of a normal vector. The part of $\E|W_e|^2$ on $|W_e|\ge\sqrt{s_e/2}$ is at least $s_e/2$. This bounds the last sum by a constant times the cost in \eqref{eq:lin}.
+
+Interpolate the resulting Gaussian Hamiltonian covariance linearly to that of the reference. Between any two configurations, the covariance difference is
+\begin{equation*}
+ \frac12\sum_{i,j}\beta_i\beta_j\,z_{ij}^\top(C^{ij}-\rho_{ij}S)z_{ij},\qquad (z_{ij})_x:=\sigma_x^i\tau_x^j.
+\end{equation*}
+It is $o(n)$ uniformly by \eqref{eq:lin}. The derivative of the expected log sum equals half the expected self covariance change minus half the expected change on two independent Gibbs configurations, by Gaussian integration by parts. This proves \eqref{eq:replace}. Finally the change in the expected log sum upon truncating the original bonds is at most $C\delta^{-1}\sum_e\E[|W_e|^2\one_{\{|W_e|>\delta\}}]=o(n)$. All bounds are independent of the fixed fields and hence hold after averaging.
+\end{proof}
+
+\begin{proposition}\label{prop:transfer}
+Assume \eqref{eq:graph} and \eqref{eq:lin}. For deterministic spin events $A_n$, if $\E_G p_{A_n}\le e^{-cn}$ eventually for some $c>0$, then $\E p_{A_n}\le e^{-c'n}$ eventually for some $c'>0$. The conclusion is uniform over events with the same $c$. The statement holds with random Gaussian fields averaged as in \eqref{eq:H}, and also with fixed site fields $U_x^i$ replacing $h_i+\sqrt{v_i}g_x^i$, provided
+\begin{equation}\label{eq:field}
+ \lim_{\alpha\downarrow0}\limsup_{n\to\infty}\frac1n\max_{|I|\le\alpha n}\sum_{x\in I}\sum_i |U_x^i|=0 .
+\end{equation}
+In the fixed-field version the events may depend arbitrarily on the fields.
+\end{proposition}
+\begin{proof}
+Empty events are immediate. Fix a nonempty event $A$. A tilde denotes truncation of the whole vector at $|W_e|\le\delta$, keeping the truncated variables uncentered. The parameter $\delta>0$ will be chosen small but independent of size.
+
+\paragraph{Step 1. The truncated system.}
+By Lemma~\ref{lem:press} and Jensen's inequality,
+\begin{equation*}
+ \E\log\widetilde p_A\le\log\E_G p_A+o(n)\le-cn+o(n).
+\end{equation*}
+The map $\log\widetilde p_A$ is Lipschitz in each truncated vector with a fixed constant $K$ depending only on the temperatures and $k$. The Doob increments revealing these vectors one by one have absolute values at most $2K\delta$ and conditional variances at most $K^2s_e$ by comparison with the value at zero. For random fields first take the conditional expectation over the bonds. This expectation is $O(\sqrt n)$-Lipschitz in the independent normals generating the fields, by the spin bounds and the fixed field correlation matrix. Gaussian concentration controls its deviations of order $n$ by $e^{-c_1 n}$ for a positive constant depending on the deviation. Conditional on the fields the bond increments satisfy the Bernstein bound
+\begin{equation}\label{eq:bern}
+ \PP\Big(\Big|\sum_e D_e\Big|\ge x\Big)\le 2\exp\Big(-\frac{x^2}{2(V+Mx/3)}\Big)
+\end{equation}
+with $M=2K\delta$ and $V=K^2\sum_e s_e=O(n)$. In general \eqref{eq:bern} follows for martingale differences $D_e$ bounded in absolute value by $M$ with a deterministic upper bound $V$ on the sum of conditional variances, by bounding $e^{\lambda D_e}$ above by $1+\lambda D_e+\lambda^2 D_e^2/(2(1-\lambda M/3))$ for $0<\lambda<3/M$, iterating conditional expectations with the variance compensator and taking $\lambda=x/(V+Mx/3)$. Consequently
+\begin{equation}\label{eq:trunc}
+ \PP(\widetilde p_A>e^{-cn/2})\le e^{-c_2 n}
+\end{equation}
+eventually, for some $c_2>0$.
+
+\paragraph{Step 2. Uniform cost of prescribing a small set of spins.}
+For $I\subseteq[n]$ let $R_I(\boldsymbol\sigma)$ be the sum of the truncated bond terms with at least one endpoint in $I$. At fixed $\boldsymbol\sigma$, its mean has magnitude $o(n)$ uniformly in $I$, since centering the truncated vectors costs at most $C\sum_e\E[|W_e|\one_{\{|W_e|>\delta\}}]=o(n)$. For $|I|\le\alpha n$, its variance satisfies
+\begin{equation*}
+ \Var R_I(\boldsymbol\sigma)\le C\sum_{x\in I,y}\sum_i C^{ii}_{xy}\le C' \alpha n+o(n).
+\end{equation*}
+The last bound uses \eqref{eq:lin} with $u=\one_I$, $w=\one$ and \eqref{eq:graph}. The centered summands have magnitude at most $C\delta$. For any fixed $d>0$ choose first $\delta$ and then $\alpha$ sufficiently small. At $x=dn/2$ the exponent in \eqref{eq:bern} then exceeds $((k+1)\log 2+1)n$ eventually. A union bound over $I,\boldsymbol\sigma$ gives
+\begin{equation*}
+ \PP\left(\max_{|I|\le\alpha n,\boldsymbol\sigma}|R_I(\boldsymbol\sigma)|>dn\right)\le 2e^{-n}.
+\end{equation*}
+By decreasing $\alpha$, the field contribution on these sets is at most $dn$ as well. This follows from \eqref{eq:field} for fixed fields. For random fields it holds outside an exponentially small event by Cauchy--Schwarz and $\sum_{x,i}|h_i+\sqrt{v_i}g_x^i|^2\le Cn$, the latter with exponentially high probability by the Gaussian square moment generating function.
+
+On this event, changing all the spins over $I$ at a fixed exterior configuration changes the truncated exponent by at most $4dn$. Every prescribed assignment there has truncated Gibbs probability at least $2^{-k|I|} e^{-4dn}$, first conditionally on the exterior spins and hence also unconditionally at fixed disorder.
+
+\paragraph{Step 3. Restoring the bonds.}
+The number $N$ of deleted vectors is a sum of independent indicators with $\E N=o(n)$ by \eqref{eq:lin}. Hence $\PP(2N>\alpha n)\le\exp(-\alpha n/2+(e-1)\E N)$. Except on this event, their endpoints form a set $I$ of at most $\alpha n$ sites. The exponent restored depends only on the spins over $I$. Given any assignment there, the conditional laws on the remaining sites coincide before and after restoration. The original law is a mixture of these conditional laws and therefore
+\begin{equation*}
+ p_A\le 2^{k|I|}e^{4dn}\widetilde p_A
+\end{equation*}
+on the event of Step~2. Take $d,\alpha$ so that $4d+k\alpha\log 2<c/4$. Apply \eqref{eq:trunc} and add the exponentially small exceptional probabilities to conclude.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:all}, part 1]
+Lemma~\ref{lem:press} transfers the marginal pressure hypotheses to the Gaussian reference. The Gaussian estimate stated after Theorem~\ref{thm:all} applies there. Its event is a deterministic spin event, so Proposition~\ref{prop:transfer} proves \eqref{eq:tail}.
+\end{proof}
+
+\begin{corollary}\label{cor:pair}
+Take two systems in nonzero fields and assume the hypotheses of Theorem~\ref{thm:all}, allowing $|\rho_{12}|=1$. In this corollary the pairs of site fields $(U_1,U_2)$ are independent and identically distributed across sites, independent of the bonds, and may have any joint law with marginals $N(h_i,v_i)$. Exclude $\rho_{12}=1$, $\beta_1=\beta_2$ and $U_2=eU_1$ almost surely for a fixed $e\in\{-1,1\}$ simultaneously. Then \eqref{eq:tail} holds with the unique solution in $[-\sqrt{a_1a_2},\sqrt{a_1a_2}]$ of
+\begin{equation*}
+ r=\E F_1(U_1+Z_1^*)F_2(U_2+Z_2^*),
+\end{equation*}
+where $Z^*$ is a centered Gaussian pair independent of the fields with marginal variances $B_i a_i$ and covariance $\beta_1\beta_2\rho_{12}r$.
+\end{corollary}
+\begin{proof}
+In the Gaussian bond reference this is the common-bond theorem and its interior extension \cite[Theorem~1.1 and Corollary~6.2]{common}. The pressure hypothesis is transferred by Lemma~\ref{lem:press} separately for each marginal. The joint field law needs a small change in Proposition~\ref{prop:transfer}. For the deterministic spin event of \eqref{eq:tail}, the conditional reference probability given the fields is at most $e^{-cn/2}$ outside an event of field probability at most $e^{-cn/2}$ by Markov's inequality, where $e^{-cn}$ bounds the unconditional reference probability. Also $\sum_{i,x}|U_{ix}|^2\le Cn$ except with exponentially small probability, by a union bound over the two Gaussian marginals, with $U_{ix}$ the field at site $x$ of system $i$. On these two conditions apply the fixed-field proof of Proposition~\ref{prop:transfer}. Its rate is uniform here because the total field contribution on $|I|\le\alpha n$ is at most $\sqrt{2C\alpha}\,n$ and all other estimates are uniform in the fixed fields. Adding the exceptional probabilities proves the claim.
+\end{proof}
+
+\section{A covariance identity with independent bond replacement}
+
+Let $Y:=\sum_i u_i L_i$ for fixed real coefficients $u_i$. Choose a test $\varphi:\R\to\mathbb C$ equal to the identity or $y\mapsto e^{isy}$ for real $s$. We couple two copies of the entire family \eqref{eq:H}. At parameter $t\in[0,1]$, copy two uses each entire bond vector from copy one with probability $t$, and an independent vector of the same law otherwise. The decisions and new vectors are independent across edges and independent of all original inputs. Its fields are generated by $g'_x=tg_x+\sqrt{1-t^2}\,\widehat g_x$ with an independent copy $\widehat g$ of the full field array, independent of all bond choices. Write $Y'$ for the second evaluation. The two systems at $(i,j)$ across copies have bond covariance matrix $tC^{ij}$ and field correlation $t\eta_{ij}$. Put $X^{ij}_x:=\sigma_x^i(\sigma_x^j)'$ for independent conditional draws from the indicated copies.
+
+\begin{lemma}\label{lem:cov}
+Uniformly for $0<t<1$ and $s$ in bounded intervals, one has
+\begin{equation}\label{eq:der}
+ \frac{\dd}{\dd t}\E[\varphi(Y)Y']=\E\left[\varphi'(Y)\sum_{i,j}u_i u_j\av{v\eta_{ij}\frac{\one^\top X^{ij}}n+\frac b{2n}(X^{ij})^\top C^{ij} X^{ij}}\right]+o(1).
+\end{equation}
+Here $v=\sqrt{v_i v_j}$ and $b=\beta_i\beta_j$ inside each summand.
+\end{lemma}
+\begin{proof}
+For each $n$, the bond-choice average is a finite sum with polynomial weights in $t$. Conditional on a choice, differentiating the Gaussian field covariance gives the first term in \eqref{eq:der} exactly by integration by parts. In fact the derivative of $Y$ in $g_x^i$ is $u_i\sqrt{v_i}\av{\sigma_x^i}/\sqrt n$ and the cross covariance derivative is $\eta_{ij}$ at the same site and zero at distinct sites. This argument uses a square root of the field correlation matrix and also holds for singular matrices. Linear growth and bounded first and second derivatives in the fields at each fixed size justify the differentiation even for the identity test.
+
+To differentiate a single bond choice, condition on all inputs except that edge in both copies. Let $f(w)$ denote $\varphi(Y)$ and $g(w)$ denote $Y'$ with their respective edge vectors set to $w$. The derivative contribution conditional on the other inputs is
+\begin{equation*}
+ \frac12\E\big[(f(W_e)-f(\widehat W_e))(g(W_e)-g(\widehat W_e))\big],
+\end{equation*}
+where $\widehat W_e$ is an independent copy. This is the difference between using the same vector and independent vectors. First and second derivatives of both functions are bounded by $C/\sqrt n$ since the temperature parameters and $k$ are fixed. In the product of the two differences replace each difference by its linearization at zero. The expected error is bounded by
+\begin{equation*}
+ \frac Cn\E\big[|W_e|^2\min(1,|W_e|)\big].
+\end{equation*}
+Indeed each difference is bounded by $C(|W_e|+|\widehat W_e|)/\sqrt n$ and the linearization error has an additional factor $\min(1,|W_e|+|\widehat W_e|)$ up to a constant. Bound the sum of the two norms by twice their maximum.
+
+The linearized contribution is $\nabla f(0)^\top(\E W_e W_e^\top)\nabla g(0)$. In the gradients restore the current edge vectors with their given coupling at time $t$. The expected cost is at most $Cs_e\min(1,\sqrt{s_e})/n$, by the derivative bounds and Cauchy--Schwarz. Both errors sum to $o(1)$ by \eqref{eq:lin} and the estimate in Lemma~\ref{lem:press}. The derivative of $Y$ with respect to $W_e^i$ is $u_i\beta_i\av{\sigma_x^i\sigma_y^i}/\sqrt n$. Thus the restored product, summed over unordered edges, gives precisely the second term in \eqref{eq:der}.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:all}, part 2]
+For each fixed $t<1$, apply part~1 to each pair across copies. The doubled bond vectors have the same Lindeberg bound up to a fixed factor by bounding their joint norm by twice the larger norm. The covariance condition follows with reference block matrix having diagonal blocks $(\rho_{ij})$ and off-diagonal blocks $(t\rho_{ij})$. In particular, $\one^\top X^{ij}/n$ converges in $L^1$ to $r_t$ by taking $P=\one\one^\top/n$. Taking $P=S$ gives
+\begin{equation*}
+ \frac1n(X^{ij})^\top C^{ij}X^{ij}=\frac{\rho_{ij}}n(X^{ij})^\top S X^{ij}+o(1)\ \longrightarrow\ \rho_{ij}r_t^2
+\end{equation*}
+in $L^1$ as $n\to\infty$. Here the first error is uniform by \eqref{eq:lin}. For the convergence use $\|X^{ij}\|_2=\sqrt n$, $\|(S-I)\one\|_2=o(\sqrt n)$ and boundedness of the normalized observables. The estimates persist under conditional Gibbs expectation.
+
+At $t=0$ the families are independent, and at $t=1$ the two evaluations agree. Integrating \eqref{eq:der} and using dominated convergence gives
+\begin{equation*}
+ \E[Y\varphi(Y)]=(u^\top Vu)\E\varphi'(Y)+o(1).
+\end{equation*}
+The derivative formula is bounded uniformly, and continuity at both endpoints follows from the finite bond mixture and Gaussian coupling. The identity test gives convergence of variances and hence of covariances by polarization. For $f_n(s):=\E e^{isY}$ the exponential tests yield $f_n'(s)+s(u^\top Vu)f_n(s)=o(1)$ uniformly on compact intervals. Multiplying by $e^{s^2(u^\top Vu)/2}$ and integrating from zero proves the Gaussian convergence by characteristic functions. Varying $u$ gives the joint law. The diagonal formula depends only on the scalar covariance integral and is evaluated in \cite[Section~4]{mix}.
+\end{proof}
+
+\section{Stationary resampling and tightness}\label{sec:tight}
+
+At fixed times $t_1,\ldots,t_k$, the bond vectors from the stationary dynamics are independent across edges with covariance $C^{11}_{xy}(e^{-|t_i-t_j|})_{ij}$ at each edge. Their Lindeberg costs are at most a constant times the one-time cost, by comparison with the largest coordinate. The fields are identical across times. Theorem~\ref{thm:all} therefore gives all finite-dimensional limits in Theorem~\ref{thm:paths}. To obtain tightness we use reversibility, since the drift of the log partition function need not be uniformly bounded.
+
+For fixed fields let $f(w)$ be the centered normalized logarithm evaluated at bond array $w$, where centering still uses the full expectation. Write $w^{e,z}$ for replacement of one coordinate, $\nu_e$ for its law, and define
+\begin{equation*}
+ D_e(w,z):=f(w^{e,z})-f(w),\qquad Af(w):=\sum_e\int D_e(w,z)\,\nu_e(\mathrm d z).
+\end{equation*}
+The bound $|D_e(w,z)|\le\beta|z-w_e|/\sqrt n$ makes the compensated jump sum
+\begin{equation*}
+ M_t:=f(W(t))-f(W(0))-\int_0^t Af(W(s))\dd s
+\end{equation*}
+a square-integrable martingale, with predictable quadratic variation rate bounded by
+\begin{equation}\label{eq:bracket}
+ \sum_e\int D_e(w,z)^2\,\nu_e(\mathrm d z)\le\frac Bn\left(\sum_e s_e+\sum_e w_e^2\right).
+\end{equation}
+Here $s_e=\E W_e^2$. The formulas follow by compensating each independent Poisson clock with intensity $\dd s\,\nu_e(\mathrm d z)$. The expected supremum of the right hand side of \eqref{eq:bracket} on $[0,T]$ is bounded independently of $n$, since the supremum of each squared coordinate is at most the sum of its initial square and all fresh squares before $T$, of mean $(1+T)s_e$.
+
+We give the modulus estimate explicitly. For $b_0>0$, decompose $M$ into compensated jumps of size at most $b_0$ and larger jumps. The latter martingale has expected terminal square at most
+\begin{equation*}
+ \frac{C_\beta T}n\sum_e\E\left[W_e^2\one_{\{|W_e|> b_0\sqrt n/(2\beta)\}}\right]=o(1).
+\end{equation*}
+This follows by stationarity and bounding $|z-w_e|$ by twice the larger magnitude. Thus its maximum vanishes in probability at fixed $b_0$ by the martingale maximal inequality.
+
+For the martingale of small jumps, stop when the right hand side of \eqref{eq:bracket} exceeds $K$. The probability of stopping by $T$ is at most $C_T/K$. Before stopping the bracket on any interval of length $2\delta$ grows by at most $2K\delta$. For increments from the left endpoint of such an interval, the probability that the absolute maximum exceeds $u>0$ is at most
+\begin{equation*}
+ 2\exp\left(-\frac{u^2}{2(2K\delta+b_0 u/3)}\right).
+\end{equation*}
+Indeed for the stopped compensated sum with integrand $D$ bounded by $b_0$, the exponential of $\lambda$ times its increment less the integrated compensator of $e^{\lambda D}-1-\lambda D$ is a positive local martingale, by the jump formula for the exponential. It is a supermartingale by localization and Fatou's lemma. Apply the exponential bound in the proof of \eqref{eq:bern}, stop at the first crossing and optimize as there, using both signs.
+
+At fixed $\delta$ take $b_0=\delta$. Cover $[0,T]$ by intervals starting at multiples of $\delta$ of length $2\delta$ clipped at $T$. Every two times within distance $\delta$ are in one interval. The union bound, followed by $n\to\infty$, $\delta\downarrow0$ and $K\to\infty$ in order, proves for each $u>0$ that
+\begin{equation}\label{eq:mod}
+ \lim_{\delta\downarrow0}\limsup_{n\to\infty}\PP\left(\sup_{|t-s|\le\delta}|M_t-M_s|>u\right)=0.
+\end{equation}
+
+The process is stationary and reversible since each replacement kernel is integration against its own coordinate law. Let $\widehat M$ be the corresponding martingale for the reversed path, using left limits to make that path right-continuous. For deterministic $s<t$ almost surely
+\begin{equation*}
+ 2(L_n(t)-L_n(s))=M_t-M_s-(\widehat M_{T-s}-\widehat M_{T-t}),
+\end{equation*}
+by cancellation of the two generator integrals. Apply this identity on a countable dense set including the endpoints and then use right continuity, with $2\delta$ in place of $\delta$ on the martingale side if needed. Equation~\eqref{eq:mod} holds for $L_n$ as well. Together with tightness at time zero this gives tightness with continuous limits. For example the piecewise linear interpolations on uniform deterministic meshes approximate $L_n$ in supremum norm in probability in the iterated limit by \eqref{eq:mod}, and for fixed mesh their laws converge by the finite-dimensional result. The same modulus estimate on the limiting rational-time process gives an almost surely uniformly continuous version, by taking finite sets of times followed by a countable union and then $\delta\downarrow0$. Thus the interpolations converge to that version as the mesh vanishes, proving the process convergence in Theorem~\ref{thm:paths}.
+
+\section{The derivative at zero time}\label{sec:slope}
+
+We first identify the edge correlation at matching disorder. Put $m_e:=\av{\sigma_x\sigma_y}$ at edge $e=\{x,y\}$ for a single system. In this section assume \eqref{eq:contact} for the system, also when its field vanishes.
+
+\begin{lemma}\label{lem:link}
+For $s_e=\E W_e^2$ one has
+\begin{equation}\label{eq:link}
+ \lim_{n\to\infty}\frac{2}{n}\sum_e s_e\E m_e^2=\int q^2\,\mu(\mathrm d q).
+\end{equation}
+\end{lemma}
+\begin{proof}
+Write $p_n(\beta')$ for the expected pressure with $\beta'$ replacing $\beta$. By Lemma~\ref{lem:press} and the finite Gaussian upper bound \cite[Theorem~1.1]{upper}, $\limsup_n p_n(\beta')\le\cP_{\beta'}(\nu)$ for each $\beta'$ and trial law $\nu$, with unchanged external field. Indeed the Gaussian upper error is $O((1+(\beta')^2+v)(\tr S^2/n)^{1/6})$ under \eqref{eq:graph}.
+
+Let $B'=(\beta')^2$ and take $\nu$ to be the image of $\mu$ by $q\mapsto Bq/B'$. This is admissible for all nearby $\beta'$ because $\sup\operatorname{supp}\mu<1$. The endpoint fact follows from the scalar first variation \cite[Section~7]{criterion}. In its notation $Q(t)=\E\Phi_x(t,X_t)^2$ along the Parisi diffusion and the support minimizes $\frac B2\int_t^1(Q(s)-s)\dd s$. Since $Q(1)=\E\tanh^2(X_1)<1$, the function is strictly increasing near one. This argument uses no positivity of $Q(0)$ and applies also in zero field.
+
+In the time coordinate $s=Bq$ the two scalar equations have the same distribution function coefficient up to the earlier terminal time. Beyond the support this coefficient is one, so the solution there is $\log(2\cosh x)$ plus half the remaining variance. By translation of the solution by a constant, the initial scalar value thus changes by $(B'-B)/2$. Writing $m_2:=\int q^2\,\mu(\mathrm d q)$, the penalty at $B'$ is $B'/4-B^2m_2/(4B')$. Consequently
+\begin{equation*}
+ \cP_{\beta'}(\nu)=\cP_\beta(\mu)+(B'-B)/4+(B^2/B'-B)m_2/4 .
+\end{equation*}
+Convexity of $p_n$ in $\beta'$ and equality at $\beta$ in the limit squeeze $p_n'(\beta)$ between the two limiting secants as their lengths decrease to zero. This gives $\lim_n p_n'(\beta)=\beta(1-m_2)/2$.
+
+On the other hand
+\begin{equation*}
+ p_n'(\beta)=n^{-1}\sum_e\E W_e m_e=\frac\beta n\sum_e s_e(1-\E m_e^2)+o(1).
+\end{equation*}
+For the second equality, if $f$ and its first two derivatives are uniformly bounded, centering and Taylor expansion at zero give
+\begin{equation}\label{eq:ibp}
+ |\E W_e f(W_e)-s_e\E f'(W_e)|\le C\big(\E W_e^2\min(1,|W_e|)+s_e\min(1,\sqrt{s_e})\big).
+\end{equation}
+Use $|f(w)-f(0)-w f'(0)|\le C|w|\min(1,|w|)$ and $\E|f'(W_e)-f'(0)|\le C\min(1,\sqrt{s_e})$. Conditional on the other inputs, $m_e'=\beta(1-m_e^2)$, so \eqref{eq:ibp} applies with uniform bounds. Its errors sum to $o(n)$ as in Lemma~\ref{lem:press}. The conclusion follows since $2\sum_e s_e/n\to1$.
+\end{proof}
+
+\begin{proof}[Completion of Theorem~\ref{thm:paths}]
+At finite size, differentiating the independent replacement probabilities at zero time gives
+\begin{equation*}
+ -C_n'(0+)=\frac12\sum_e\E\big[\big(f(W^{e,\widehat W_e})-f(W)\big)^2\big]
+ =\frac Bn\sum_e s_e\E m_e^2+o(1).
+\end{equation*}
+Here $\widehat W_e$ is an independent copy of the bond. The last equality is the one-edge Taylor calculation of Lemma~\ref{lem:cov} with the identity test and identical inputs off that edge. Its error was uniform in the coupling. Equation~\eqref{eq:micro} follows from Lemma~\ref{lem:link} since the squared increment has mean $2(C_n(0)-C_n(t))$.
+
+At positive fixed time one may integrate the same replacement derivative in the retention probability $u\in[0,1]$, keeping all fields identical. At $u<1$ the expected spatial product is controlled by \eqref{eq:tail} with $P=S,\one\one^\top/n$. The derivative equals $B r(u,1)^2/2+o(1)$ pointwise there by the bond part of Lemma~\ref{lem:cov}, with a uniform bound throughout. Hence
+\begin{equation}\label{eq:lag}
+ C(0)-C(t)=\frac B2\int_{e^{-t}}^1r(u,1)^2\dd u.
+\end{equation}
+In zero field the integrand vanishes. In nonzero field $r(u,1)\to a$ as $u\uparrow1$. Indeed the scalar map at $u=1$ has $a$ as a fixed point. Its derivative has magnitude strictly less than one on $(-a,a)$ by strict Cauchy--Schwarz for the two nonlinear responses $F'$ at a nonsingular Gaussian pair. Thus there is no other fixed point in $[-a,a]$. Compactness and continuity give the limit. Equation~\eqref{eq:lag} proves \eqref{eq:macro}. The last assertion follows by positivity of $q^2-a^2$ for $q>a$.
+\end{proof}
+
+\begin{corollary}\label{cor:degrees}
+For fixed fields decompose $L_n$ orthogonally by the set of bonds involved, and write $c_{n,j}$ for the expected squared norm of its part using exactly $j$ distinct bonds, including expectation over the fields. Then $c_j:=\lim_n c_{n,j}$ exists for every fixed $j$. Under the hypotheses of \eqref{eq:micro},
+\begin{equation*}
+ \sum_{j\ge1}j c_j=B a^2/2\quad\text{and}\quad
+ \lim_{K\to\infty}\lim_{n\to\infty}\sum_{j>K}j c_{n,j}=\frac B2\left(\int q^2\,\mu(\mathrm d q)-a^2\right).
+\end{equation*}
+\end{corollary}
+\begin{proof}
+For each bond take the projection integrating it out and its complementary projection. Products selecting the complement exactly on a prescribed set give orthogonal components summing to the original function. The conditional resampling operator multiplies such a component by $e^{-jt}$ when the set has size $j$. Thus $C_n(t)=\sum_{j\ge0}e^{-jt}c_{n,j}$. Since $C_n(0)$ is bounded, every subsequential limit of the individual coefficients has generating function $C(-\log u)$ on $0<u<1$, by a uniform geometric tail bound. Uniqueness of power series yields convergence. Continuity at zero gives $\sum c_j=C(0)$ by monotone convergence. Taking right difference quotients in time and using monotone convergence again gives the first identity by \eqref{eq:macro}. Subtract the finite sums from $-C_n'(0+)$ and apply \eqref{eq:micro} for the second identity.
+\end{proof}
+
+\begin{thebibliography}{9}
+\bibitem{common} EA project. \emph{Temperature and field chaos with common Gaussian bonds on diffuse graphs}.
+\bibitem{activation} EA project. \emph{A cavity lower bound by random activation of sites}.
+\bibitem{mix} EA project. \emph{Disorder chaos and a joint free-energy central limit theorem at different temperatures and fields}. \texttt{EA\_mixed\_fluctuations.tex}.
+\bibitem{upper} EA project. \emph{A quantitative Parisi upper bound by Gaussian differentiation on diffuse variance profiles}. \texttt{EA\_finite\_Parisi\_upper.tex}.
+\bibitem{criterion} EA project. \emph{A criterion for the Sherrington--Kirkpatrick pressure and a bound for estimating the magnetization}. \texttt{EA\_pressure\_criterion.tex}.
+\end{thebibliography}
+\end{document}

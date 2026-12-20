@@ -1,0 +1,321 @@
+\documentclass[11pt]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,booktabs,microtype}
+\usepackage[a4paper,margin=1.08in]{geometry}
+\usepackage[colorlinks=true,allcolors=blue]{hyperref}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{proposition}[theorem]{Proposition}
+\newcommand{\E}{\mathbb E}
+\newcommand{\PP}{\mathbb P}
+\newcommand{\R}{\mathbb R}
+\newcommand{\Var}{\operatorname{Var}}
+\newcommand{\tr}{\operatorname{tr}}
+\newcommand{\op}{\mathrm{op}}
+\newcommand{\HS}{\mathrm{HS}}
+\newcommand{\one}{\mathbf 1}
+\newcommand{\av}[1]{\langle #1\rangle}
+\newcommand{\dd}{\,\mathrm d}
+\numberwithin{equation}{section}
+\setlength{\emergencystretch}{1em}
+\newcommand{\Cov}{\operatorname{Cov}}
+
+\newcommand{\pn}[1]{\|#1\|_{2,n}}
+\newcommand{\dprod}[2]{(#1,#2)_n}
+\newcommand{\sgn}{\operatorname{sgn}}
+\newcommand{\SK}{\mathrm{SK}}
+\title{The signed local overlap array at zero field\\
+\large A coupled comparison with a different splitting time at each site}
+\author{EA project research draft}
+\date{December 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+We give a proposed proof of the signed Ruelle cascade law for the overlap averaged over a row of a diffuse resolvent of a graph Laplacian. The comparison uses the full physical fields, so its last covariance time is $\beta^2$ even when the largest point of the Parisi support is smaller. An exact Lipschitz constant for the coupled Parisi paths pays for the variation of the splitting time in space. To identify the array we use the conditional-field argument of Aronow and Lopatto. We specify its inputs and derive them directly for the physical fields. A spectral gap gives the global array. The geometry assumed in this paper excludes a general nearest-neighbor variance matrix.
+\end{abstract}
+
+\section{Result}
+
+Let $S=S_n$ be the inverse of $I+D$, where
+\[
+ D_{ij}=-c_{ij}\quad(i\ne j),\qquad
+ c_{ij}=c_{ji}\ge0,\qquad D\one=0.
+\]
+Thus $S$ is symmetric, entrywise nonnegative and stochastic by the representation
+$S=\int_0^\infty e^{-t}\exp(-tD)\dd t$. Assume $\tr S^2=o(n)$, whence $\tr S=o(n)$. Take a symmetric nonnegative matrix $C$ with zero diagonal such that for some symmetric $C'$,
+\begin{equation}\label{e:op}
+ \|C'-S\|_{\op}\to0,\qquad n^{-1}\sum_{ij}|C'_{ij}-C_{ij}|\to0 .
+\end{equation}
+In particular $C$ can be $S$ with its diagonal removed, irrespective of its maximum diagonal.
+
+Use independent centered bonds $W_{ij}$ of variances $C_{ij}$, $i<j$, satisfying
+\begin{equation}\label{e:lind}
+ \forall v>0,\qquad n^{-1}\sum_{i<j}\E W_{ij}^2\one_{\{|W_{ij}|>v\}}\to0 .
+\end{equation}
+Extend the bonds by symmetry and set the diagonal equal to zero. The exponent, the physical fields and the local overlap of thermal replicas are
+\[
+ H(\sigma)=\beta\sum_{i<j}W_{ij}\sigma_i\sigma_j,\quad
+ U_i^a=\beta\sum_j W_{ij}\sigma_j^a,\quad
+ X_i^{ab}=\sigma_i^a\sigma_i^b,\quad R^{ab}=S X^{ab}.
+\]
+The spins take values $\pm1$, with no external field. The expectation includes both disorder and replicas unless indicated otherwise. Use $B=\beta^2>0$ and the Parisi minimizer $\mu$ of the SK model with covariance function $Bq^2/2$. Denote by $\mathcal R$ its nonnegative cascade array with microscopic diagonal one. For independent fair signs $(e_a)$ independent of $\mathcal R$, put $\mathcal T^{ab}=e_ae_b\mathcal R^{ab}$.
+
+\begin{theorem}\label{t:main}
+At each fixed finite $\beta>0$ and for every continuous function $f$ of finitely many entries in $[-1,1]$,
+\begin{equation}\label{e:local}
+ \frac1n\sum_i|\E f(R_i)-\E f(\mathcal T)|\longrightarrow0,\qquad
+ \frac1n\sum_{ij}S_{ij}\E(R_i^{12}-R_j^{12})^2\longrightarrow0 .
+\end{equation}
+One may instead average the spin products with the rows of $C$ normalized by their sums, choosing zero on empty rows. In the second assertion one can use $C$ as the edge weights. If $S$ has a uniform spectral gap below the constant vector, $Q_{ab}=n^{-1}\sum_i X_i^{ab}$ converges jointly to $\mathcal T$.
+\end{theorem}
+The proof uses \cite[Sections 6--7]{al} and the earlier scalar pressure theorem of this project \cite{act,upper}. In fact only the scalar lower bound is essential.
+
+
+\paragraph{Examples.}
+For a symmetric stochastic kernel $P$ take $D=a(I-P)$ with $a\to\infty$. The trace condition holds if for every fixed $M$ the fraction of eigenvalues of $P$ above $1-M/a$ tends to zero. Split the normalized trace at that threshold and then send $M$ to infinity. This gives, for instance, a simple random walk on a growing cycle observed at an independent geometric time of diverging mean. The mean can be much smaller than the square of the circumference. The nonconstant spectrum can then approach one.
+
+Another example takes a fixed symmetric weighted graph on $m$ vertices and replaces every vertex by $k$ copies. Use the Laplacian with intergroup rates $c_{ij}/k$ and additional within-group rates $a_k/k$ per pair, $a_k\to\infty$. On block constants $S$ acts as the fixed $m$-vertex resolvent. On the remaining subspace its norm is at most $(1+a_k)^{-1}$. If the original graph is connected the global conclusion holds, even when the second eigenvalue stays away from zero. The hypothesis also covers matrices approaching block averaging in operator norm, by taking the within-block rates large.
+
+\paragraph{Reduction of the profile.}
+Write $\dprod xy=n^{-1}x^\top y$ and $\pn x^2=\dprod xx$. For arrays of matrices these operations include a sum over entries. Uniformly over bounded vectors $x$, $n^{-1}\|(C-S)x\|_1=o(1)$ by \eqref{e:op}. In particular the row sums $d_i$ satisfy $\sum_i|d_i-1|=o(n)$. For bounded vectors the normalized rows therefore give $o(1)$ error in normalized $L^2$. A bounded vector with vanishing normalized $L^1$ norm also has vanishing $d_i$-weighted mean absolute value. These facts justify the changes of profile in the theorem and allow the use of $C$ in place of $S$ in bounded bilinear forms at cost $o(1)$.
+
+\section{The coupled scalar trial}
+
+Set $\alpha(t)=\mu([0,t])$, and let $q(s)$ be the increasing quantile of $\mu$. We use the solution
+\[
+ \partial_t\Phi=-\tfrac B2(\partial_{xx}\Phi+\alpha(t)(\partial_x\Phi)^2),
+ \qquad \Phi(1,x)=\log(2\cosh x),\qquad u=\partial_x\Phi .
+\]
+Thus $P_{\SK}=\Phi(0,0)-B(1-\int q(s)^2\dd s)/4$, with integrals over $[0,1]$ unless specified. Define a probability kernel $\mathcal K_r$ on two fields and two signs for $-1\le r\le1$. Start two copies of
+\begin{equation}\label{e:sde}
+ dY_t=\sqrt B\,dW_t+B\alpha(t)u(t,Y_t)\dd t,\qquad Y_0=0 ,
+\end{equation}
+on the same path up to $|r|$, then continue independently. At time one reflect the second field when $r<0$. Given the fields draw signs independently with means equal to the hyperbolic tangents of their fields. This kernel varies weakly continuously in $r$, including at zero by symmetry and independence. Continuity follows from the common Brownian construction and bounded Lipschitz drift in the space variable.
+
+For $a=|r|$ and $p=\alpha(a)$, set $J_r$ equal to the $2$ by $2$ matrix with diagonal one and off-diagonal $\sgn r$ (take the sign to be one at zero here). Define the nondecreasing path in positive semidefinite order, ignoring single depth values, by
+\begin{equation}\label{e:path}
+ \pi_r(s)=
+ \begin{cases}
+ q(2s)J_r,&0<s<p/2,\\
+ aJ_r,&p/2<s<p,\\
+ \begin{pmatrix}q(s)&r\\r&q(s)\end{pmatrix},&p<s<1.
+ \end{cases}
+ \qquad
+ \pi_r^{\rm end}=\begin{pmatrix}1&r\\r&1\end{pmatrix}.
+\end{equation}
+An increment up to the specified endpoint is included at depth one. In particular this endpoint need not equal the left limit.
+
+
+\begin{lemma}\label{l:path}
+With Frobenius norms,
+\[
+ \int|\pi_r|^2=2\int q^2+2r^2,\qquad
+ \int|\pi_r-\pi_{r'}|^2\le 2|r-r'|^2 .
+\]
+Consequently for a vector $r\in[-1,1]^n$ and the sitewise path $\pi_i=\pi_{r_i}$,
+\begin{equation}\label{e:dir}
+ \int\dprod{\pi}{D\pi}\le 2\dprod r{Dr}.
+\end{equation}
+\end{lemma}
+\begin{proof}
+Integrating \eqref{e:path} directly gives the first identity. For fixed $s$ write $l=q(s)$ and $h=q(2s)$ if $s<1/2$, $h=1$ otherwise. The diagonal equals $\min(h,\max(l,|r|))$, and the off-diagonal is $r$ clipped to $[-h,h]$. In particular the paths are absolutely continuous in $r$ at each depth. For almost every $0<a<1$ the two diagonal derivatives have absolute value one on a set of length $\alpha(a)/2$ and zero elsewhere. The two off-diagonal derivatives have absolute value one on a set of length $1-\alpha(a)/2$ and zero elsewhere. The integrated squared speed is exactly two. Cauchy--Schwarz gives the second claim, including a change of sign. Multiply by $c_{ij}/(2n)$ and sum over ordered pairs to get \eqref{e:dir}.
+\end{proof}
+
+\begin{lemma}\label{l:site}
+Take a finite Gaussian recursion with field covariance path $B\pi_r$, initially for finitely supported $\mu$. In the terminal sum over the two spins $\eta=(\eta^1,\eta^2)$ with exponent $z\cdot\eta$ at total field $z$, insert $\lambda g(z,\eta)$ in the exponent, for $|g|\le M$. Its initial log value is
+\[
+ 2\Phi(0,0)+\lambda\mathcal K_r g+O_M(\lambda^2).
+\]
+\end{lemma}
+\begin{proof}
+At a jump at depth $s$ the recursion replaces a function $V$ by $s^{-1}\log\E\exp(sV)$ after addition of the independent Gaussian jump, with ordinary expectation at zero. At $\lambda=0$ the two branches separate above the split in covariance time. Their values at the split sum to $2\Phi(a,x)$ by reflection symmetry. On the common branch the depth is divided by two, so the factor two in the value is preserved by every step. Splitting an increment at a covariance time inside a quantile gap leaves the original scalar recursion unchanged by the Gaussian semigroup property. Differentiation samples the terminal spins and tilts each Gaussian step by its normalized exponential weight. On a constant-$\alpha$ interval this transition is the Gaussian kernel times $\exp(\alpha(\Phi_{\rm end}-\Phi_{\rm start}))$, which is the transition of \eqref{e:sde} by the heat equation. This gives exactly $\mathcal K_r$. The second derivative is bounded by $M^2$ since it adds conditional variances of the conditional means of $g$ with weights at most one, including the spin variance at the last step.
+\end{proof}
+
+
+\section{A constrained pressure bound}
+
+Take a representative product $x\in\{-1,1\}^n$, $r=Sx$, and a deterministic nonempty set $A$ of spin pairs such that
+\begin{equation}\label{e:band}
+ \pn{SX^{12}-r}\le\epsilon\qquad\text{on }A .
+\end{equation}
+Let $g$ be bounded with bounded continuous field derivatives up to order three, for each spin value. Take deterministic $|b_i|\le1$. With $U_i=(U_i^1,U_i^2)$ and $\eta_i=(\sigma_i^1,\sigma_i^2)$ define
+\[
+ Z_A(\lambda,b)=\sum_{(\sigma^1,\sigma^2)\in A}
+ \exp\left\{H(\sigma^1)+H(\sigma^2)
+  +\lambda\sum_i b_i\big(g(U_i,\eta_i)-\mathcal K_{r_i}g\big)\right\}.
+\]
+
+\begin{proposition}\label{p:press}
+Uniformly for these choices and $|\lambda|\le1$,
+\[
+ n^{-1}\E\log Z_A(\lambda,b)
+ \le 2P_{\SK}+C_g(\epsilon+\lambda^2)+o(1).
+\]
+The result still holds with $\E\log\sum_{A,b} Z_A$ in place of $\E\log Z_A$ for a deterministic list of $\exp(o(n))$ such choices, with their own representatives.
+\end{proposition}
+\begin{proof}
+First use Gaussian bonds of variances $C_{ij}$. We prove the inequality with any finite trial measure in place of $\mu$, with its own Parisi functional and kernel. All sites use a common refinement of the jump depths. Interpolate between independent site fields $z_i$ of covariance paths $B\pi_i$ and the physical Hamiltonian. Inside the terminal sum use
+\[
+ \sqrt t\sum_a H(\sigma^a)+\sqrt{1-t}\sum_i z_i\cdot\eta_i,\qquad
+ V_i=\sqrt t\, U_i+\sqrt{1-t}\,z_i
+\]
+as the base exponent and fields in $g$, respectively. Use the same centering throughout. The physical Gaussians enter at depth zero. Write $F(t)$ for the normalized initial log value. At $t=1$ it is the desired normalized expectation, and at $t=0$ dropping $A$ gives $F(0)\le2\Phi(0,0)+C_g\lambda^2$ by Lemma~\ref{l:site}.
+
+
+Sample a terminal pair under the tilted recursion and let primed variables be a second pair with common Gaussian history through depth $s$, independent thereafter, including the terminal spin sampling. Write
+\[
+ v_i^a=\sigma_i^a+\lambda b_i\partial_a g(V_i,\eta_i),\quad
+ M_i^{ab}=\sigma_i^a\sigma_i^b,\quad
+ N_i^{ab}=v_i^a(v_i^b)',\qquad E_i=\pi_i^{\rm end}.
+\]
+Here $M$ and $E$ denote arrays of matrices, and $S$ acts on their site index. Gaussian differentiation gives
+\begin{align}
+ F'(t)&\le \frac B4\E\big[\dprod M{SM}-2\dprod M E\big]\nonumber\\
+ &\quad+\frac B4\int_0^1\E\big[-\dprod N{SN}+2\dprod N\pi\big]\dd s
+   +C_g(\lambda^2+|\lambda|\epsilon)+o(1).
+ \label{e:flow}
+\end{align}
+To verify this formula, consider an input at depth $d$ with varying covariance. Contract half its covariance derivative with the expected exponent Hessian plus its gradient square, less the integral from $d$ to one of the expected outer product of the gradients at two samples with common depth $s$. This identity follows from the Gaussian heat equation at the input level. At each recursion step of depth $u$ the log Hessian adds $u$ times the covariance of the next gradient, and at the terminal spin sum the corresponding weight is one. The heat equation adds the gradient square at the input with weight $d$. Telescoping leaves the stated integral. Thus the site covariance for the single sample is $BE_i$, and for two samples it is $B\pi_i(s)$, with a minus sign in the covariance derivative.
+
+In units where the physical input is the coefficient of the spin product, the gradient on bond $ij$ is $v_i\cdot v_j+O_g(\lambda^2)$. The site gradient is $v_i$. Their two-sample terms give the integral in \eqref{e:flow} after replacing $C$ by $S$. For one sample the squared gradients give the first line with $M$ replaced by $vv^\top$ sitewise. The linear correction is bounded by a constant times $|\lambda|\pn{SM-E}$, since the derivative of the quadratic expression at $M$ is $2(SM-E)$. This norm is at most $\sqrt2\epsilon$. The exponent Hessian terms are exactly
+\[
+ \frac{B\lambda}{2n}\E\sum_i b_i\,\nabla^2g(V_i,\eta_i):
+        \big((CM)_i-E_i\big),
+\]
+where the colon denotes the Frobenius inner product. This is $O_g(|\lambda|\epsilon)+o(1)$, proving \eqref{e:flow}. All coefficient errors are uniform by \eqref{e:op}.
+
+
+Now set $M_*^{12}=M_*^{21}=x$ with both diagonals identically one. Then $SM_*=E$ and
+\[
+ \dprod M{SM}-2\dprod ME
+ =-2-2\dprod x{Sx}+\dprod{M-M_*}{S(M-M_*)}
+ \le -2-2\dprod x{Sx}+4\epsilon .
+\]
+For the integral complete the square separately at every depth. By Lemma~\ref{l:path},
+\begin{align*}
+ \int\E[-\dprod N{SN}+2\dprod N\pi]
+ &\le \int\dprod\pi{S^{-1}\pi}
+ \le 2\int q^2+2\pn r^2+2\dprod r{Dr}\\
+ &=2\int q^2+2\dprod x{Sx}.
+\end{align*}
+This is the cancellation. In particular the norm of $S^{-1}$ need not be controlled. Integrate in $t$ to obtain the result for the finite trial. Approximation by finite measures gives the stated formula. Indeed the distribution functions converge in $L^1$, and the scalar values and spatial derivatives converge uniformly by the scalar recursion estimates (see \cite[Section 2]{al}). For the derivatives one may also use uniform boundedness of the second derivatives and difference quotients. Coupling \eqref{e:sde} with the same Brownian motions gives convergence of the kernels on our tests uniformly over split times.
+
+The unnormalized log sums have Gaussian Lipschitz constants $O_g(\sqrt n)$, by the gradient bound and $\sum C_{ij}=O(n)$. Gaussian concentration and the maximum bound therefore give the list version. Finally the logarithm of the whole list sum has uniformly bounded first three derivatives in each bond coordinate, as does the exponent, since a bond occurs in just two fields. Taylor replacement of one coordinate at a time costs at most a constant times $\E W_{ij}^2\min(1,|W_{ij}|)$ plus its Gaussian analogue. Their sum is $o(n)$ by \eqref{e:lind} and $\sum C_{ij}=O(n)$. Indeed for $C_{ij}>2v^2$ at least half its mass comes from $|W_{ij}|>v$. This also gives the Gaussian Lindeberg condition by first restricting the variances to be small. This proves the proposition.
+\end{proof}
+
+
+\section{The fields at a sampled site}
+
+Call a bounded family of vectors admissible if its range has deterministic nets of size $\exp(o(n))$ at each fixed radius in $\pn{\cdot}$. The set $S[-1,1]^n$ is admissible. Indeed, removing the eigenvalues below any fixed positive threshold introduces at most that threshold of error and leaves dimension $o(n)$, where a volumetric net suffices. Recenter in the set at twice the radius if needed. Finitely many such families, composed coordinatewise with continuous functions on compact sets, give admissible families by uniform continuity. Multiplication by a bounded deterministic vector is allowed.
+
+\begin{lemma}\label{l:mark}
+For $b$ in any admissible family, even chosen using the samples and disorder,
+\[
+ \E\left|\frac1n\sum_i b_i\big(g(U_i,\eta_i)-\mathcal K_{R_i^{12}}g\big)\right|\to0 .
+\]
+This holds for bounded continuous $g$.
+\end{lemma}
+\begin{proof}
+First take the smooth tests of Proposition~\ref{p:press}. Scale the family to be bounded by one and use a symmetric net at radius $\epsilon$. Partition the pairs into bands \eqref{e:band} by an internal net on their images, and use all combinations of bands and net vectors. Under the Gibbs pair law the exponential of $\lambda n$ times the maximal net statistic, centered using the representative in its band, has conditional expectation at most the list sum divided by $Z^2$, where $Z$ is the original partition sum. Take logs and apply Jensen. The earlier scalar pressure result gives $\liminf n^{-1}\E\log Z\ge P_{\SK}$ by \eqref{e:lind} and $\sum_i|d_i-1|=o(n)$. Indeed, replace the bonds by Gaussians as in the proposition, then trim $C_{ij}$ by division by $\max(1,d_i,d_j)$. The total removed mass is $o(n)$ and hence so is the change of expected log sum by Gaussian interpolation. The trimmed matrix has normalized trace of its square tending to zero by the large-variance bound above, as required in \cite{act}. The resulting upper bound for the limiting expected maximum is $C_g(\epsilon/\lambda+\lambda)$ for $\lambda>0$. The net and centering errors tend to zero with $\epsilon$ by uniform continuity. Send $\epsilon$ and then $\lambda$ to zero. Smooth compactly supported cutoffs first imply tightness at the uniform site since the scalar fields have uniform Gaussian tails up to a bounded shift. Approximation on compact sets proves the general case.
+\end{proof}
+
+
+Let $I$ be an independent site with any deterministic sampling probabilities bounded by $C_0/n$. Pass to a joint subsequential limit of the arrays at $I$, denoted by $R$, fields $W^a$ and spins $\eta^a$ (here $W^a$ denotes a scalar field). These arrays are exchangeable in replica labels. Use $\mathcal A_m=\sigma(R^{ab}:a,b\le m)$ and $T=B R$. For $a\ne b\le m$, Lemma~\ref{l:mark} applied with the site sampling weights times continuous tests of the old array gives
+\begin{equation}\label{e:kernel}
+ \mathcal L(W^a,W^b,\eta^a,\eta^b\mid\mathcal A_m)=\mathcal K_{R^{ab}} .
+\end{equation}
+Each one-field law is the scalar endpoint law also for $m=1$. All exponential moments of finite sums of absolute fields exist by H\"older's inequality.
+
+\begin{lemma}\label{l:ibp}
+Write $M^a=\tanh W^a$. For $a\le m$ and smooth $G$ of the first $m$ fields with at most exponential growth, including its first derivatives, one has
+\begin{align}
+ \E[W^a G\mid\mathcal A_m]
+ =\E\left[\sum_{b=1}^m T^{ab}\partial_b G
+   +G\left(\sum_{b=1}^m T^{ab}M^b
+                 -m T^{a,m+1}M^{m+1}\right)\,\middle|\,\mathcal A_m\right].
+ \label{e:ibp}
+\end{align}
+\end{lemma}
+\begin{proof}
+First use a smooth compactly supported $G$ of all $m$ fields and multiply by a continuous function of the old overlaps. Expand $U_i^a$ at fixed $i$. Integration by parts on $W_{ij}$ in the term with $\beta\sigma_j^a$ differentiates the fields with factors $\beta\sigma_j^b$ and the replicas with factors $\beta(\sum_{b\le m}\sigma_i^b\sigma_j^b-m\sigma_i^{m+1}\sigma_j^{m+1})$. The overlap test at fixed spins is bond independent. Thus the resulting entries are $B(CX^{ab})_i$.
+
+
+For completeness, the error in $\E[W f(W)]=C_{ij}\E f'(W)$ is bounded by a constant times
+\[
+ \E W^2\min(1,|W|)+C_{ij}\min(1,\sqrt{C_{ij}})
+\]
+when $f$ has bounded first two derivatives. Expand at zero and use $\E W=0$. The differentiated Gibbs averages have these derivative bounds, and the sum of the errors after site sampling tends to zero as above. Replace $C$ by $S$ using \eqref{e:op}. In each term containing $\sigma_i^b$, condition on all spins off $i$ and the disorder, including for the extra replica. The fields do not depend on any spin at $i$, and removing site $i$ from the old overlaps and the multiplying coefficient changes them by at most $S_{ii}$ per entry. By uniform continuity and $\tr S=o(n)$ the replacement $\sigma_i^b\mapsto\tanh U_i^b$ has vanishing error. The left side also passes to the limit because of the compact support. Remove cutoffs only in the limit, where exponential integrability holds. The conditional identity follows by arbitrary continuous multipliers.
+\end{proof}
+
+
+\section{From the conditional fields to the signed array}
+
+We give the reduction to the reconstruction argument of Aronow and Lopatto \cite[Section 6]{al} in some detail. In particular we do not assume that a directing measure is carried by a sphere of squared radius one. Their Proposition 6.1 uses a restriction to a prescribed sphere to produce certain field identities. We enter the proof \emph{after} that step, at their formulas (6.5) and (6.12). The equalities here are \eqref{e:kernel} and \eqref{e:ibp}. To check the time conventions, put $K=B$, $\rho=(q\mapsto Bq)_\#\mu$, $A(t)=\int_t^K\rho([0,s])\dd s$, $V_{ab}=|T^{ab}|$. The process $Z_t=Y_{t/B}$ of \eqref{e:sde} has unit diffusion coefficient and drift $\rho([0,t])u(t/B,Z_t)$. The function $u(t/B,Z_t)$ is a martingale. These are the scalar parameters of \cite{al} with their deterministic parameter $S=1$.
+
+For an odd smooth test $f$ of at most exponential growth, including its derivative, define
+\[
+ C(t)=\E[u(t/B,Z_t) f(Z_K)],\qquad
+ L(t)=A(t)C(t)+tC(K)-\int\min(t,s)C(s)\rho(\dd s).
+\]
+Extend both functions oddly to signed arguments. From the scalar pair formula \cite[(6.14)--(6.16)]{al}, they are the conditional expectations of $M^a f(W^b)$ and $W^a f(W^b)-T^{ab} f'(W^b)$, respectively, at $T^{ab}$. This includes $a=b$. Thus \eqref{e:ibp} yields
+\begin{equation}\label{e:al}
+ m\E[T^{a,m+1} C(T^{b,m+1})\mid\mathcal A_m]
+ =\sum_{l\le m}T^{al} C(T^{bl})-L(T^{ab}).
+\end{equation}
+In the extra term first condition on $\mathcal A_{m+1}$. At $a=b$ one obtains the conditional sampling rule for the test $tC(t)$ of $V_{a,m+1}$ with reference measure
+\[
+ \Pi_{a,m}=\frac1m\left(\rho+\sum_{l\le m,\ l\ne a}\delta_{V_{al}}\right).
+\]
+
+
+Choose $f(x)=\sinh(yx/K)$ normalized by $\E[\tanh(Z_K)\sinh(yZ_K/K)]$. Write $C_y$ for the corresponding function. The scalar estimates of \cite[Lemma 6.3]{al} give $C_y(K)=1$, monotonicity, convergence to one on $(0,K]$ and, for $s>t\ge0$,
+$(1-C_y(s))/(1-C_y(t))\to0$. Hence the conditional rule also holds for the linear test $t$.
+
+Here is how the two further uses of the identities work.
+\begin{enumerate}
+\item For $m=2$ put $r=V_{12}, X=V_{13}, Y=V_{23}$. On $r>0$ the diagonal and signed cross equations as $y\to\infty$ give
+\[
+ \E[X-\sgn(T^{12})T^{13}\sgn(T^{23})\mid T^{12}]=0 .
+\]
+This forces consistency of all signs within a nonzero triangle and transitivity of nonzero overlap. Subtracting the cross equations at finite $y$ from the diagonal ones now gives
+\[
+ \E[(X-Y)(C_y(X)-C_y(Y))\mid T^{12}]
+ =\int_{(r,K]} (s-r)(C_y(s)-C_y(r))\rho(\dd s).
+\]
+For $0<r<K$ division by $1-C_y(r)$ rules out $X\ne Y$ with $\min(X,Y)<r$ by Fatou's lemma. For $r=K$ use strict monotonicity, and for $r=0$ use transitivity. This is the ultrametricity step of \cite[Lemmas 6.4--6.5]{al}.
+\item For a common continuity threshold $\tau$ of $\rho$ and the law of $V_{12}$, on $0<r<\tau$ orient replica two so $T^{12}=r$. Tilt by $\exp(z(W^1-(\tau/r)W^2))$. The normalization given $\mathcal A_k$ is the same function of $r$ for all $k\ge2$ by \eqref{e:kernel}. Thus this tilt preserves the conditional distribution of later overlaps. Under the normalized tilt given $\mathcal A_k$, $W^j-z(T^{1j}-(\tau/r)T^{2j})$ has uniformly bounded exponential moments of its absolute value for fixed $k$, $j\le k$. Indeed insert the tilt times $\exp(sW^j)$ in \eqref{e:ibp} and integrate the logarithmic derivative in $s$. The resulting centered moment generating function is at most $\exp(Ks^2/2+2kK|s|)$. Conditional versions for arbitrary parameters follow from rational ones by exponential integrability.
+
+
+Consequently for $j\ge3$ the tilted conditional mean of $T^{2j}M^j$ tends to $2r\one_{\{V_{1j}>\tau\}}-V_{2j}$ given $\mathcal A_j$, by the preceding triangle rules. For $j\le m$ one uses $\mathcal A_m$ as well. After subtracting the terms at labels one and two in \eqref{e:ibp} with $a=2$, the remaining scalar term is exactly that of \cite[(6.33)--(6.35)]{al}, since it uses only the pair law. Its limit by \cite[(6.39)]{al} is
+$-\int s\,\rho(\dd s)-r+2r\rho((\tau,K])$. Substituting and using the linear rule at replica two leaves
+\[
+ \PP(V_{1,m+1}>\tau\mid\mathcal A_m)=\Pi_{1,m}((\tau,K]).
+\]
+This applies whenever any older entry in row one lies strictly between zero and $\tau$.
+\end{enumerate}
+We can now apply \cite[Lemma 6.9]{al} directly. Its hypotheses are the diagonal identities for $tC_y(t)$ and $t$ with $1,m,m+1$ old labels and the threshold identity just obtained with $m+1$ old labels. Its conclusion is the full conditional law $\Pi_{1,m}$, even if $\rho$ has a gap at zero. The proof uses only these identities and exchangeability. If $\mu=\delta_0$ the linear identity with $m=1$ already forces every off-diagonal entry to vanish.
+
+The resulting unsigned array is ultrametric with the Ghirlanda--Guerra sampling law and marginal $\mu$ after division by $B$. Its law is therefore that of $\mathcal R$ by the finite-threshold reconstruction, for example \cite[Section 7]{al}. The product of the edge signs around each nonzero triangle is one and the nonzero components are complete. The finite Gibbs law is invariant under independent replica sign changes. Conditional on the unsigned array these act transitively on the possible sign patterns on every finite subset, proving the signed law $\mathcal T$.
+
+
+\section{Spatial conclusion}
+
+Every deterministic site sampling law of the stated type gives the same limit. If the first assertion of \eqref{e:local} failed, one could take uniform sampling on a set of positive limiting lower density where the discrepancy has constant sign and is bounded away from zero. This would contradict the identification just proved.
+
+For the second assertion write $X=X^{12}$ and $R=SX$. By Lemma~\ref{l:mark} with $g=\eta^1\eta^2$, the spin product is replaceable against every admissible family by
+\[
+ d(R_i),\qquad d(r)=\sgn(r)\E u(|r|,Y_{|r|})^2.
+\]
+Here we used the martingale property in the two continuations. The scalar stationarity identity gives $d(r)=r$ when $|r|\in\operatorname{supp}\mu$. Indeed the first variation towards a point mass at $s$ is a constant plus $(B/2)\int_s^1(\E u(t,Y_t)^2-t)\dd t$, by linearizing the scalar equation. This function is minimized on the support. Its derivative vanishes at interior support points, zero satisfies the identity by symmetry, and one is excluded since the derivative there is strictly positive. Thus $\E\pn{d(R)-R}^2\to0$ by the marginal law and continuity. Use $b=S(R-SR)/2$, which is admissible since the input is bounded. Then
+\[
+ \E\pn{R-SR}^2=\E\dprod{X-R}{S(R-SR)}\to0.
+\]
+Cauchy--Schwarz gives $\E\dprod R{(I-S)R}\to0$, half the desired edge sum. A uniform spectral gap gives $\E\pn{R-Q_{12}\one}^2\to0$ and hence the joint global law, completing the proof of Theorem~\ref{t:main}.
+
+\begin{thebibliography}{9}
+\bibitem{al} P.~M. Aronow and P.~Lopatto. \emph{Overlap structure of mixed even $p$-spin models}. \href{https://arxiv.org/abs/2609.17442}{arXiv:2609.17442}, 2026.
+\bibitem{act} EA project. \emph{A cavity lower bound by random activation of sites}. Research draft \texttt{EA\_activation\_v2.tex}.
+\bibitem{upper} EA project. \emph{A direct Parisi upper bound by Gaussian differentiation on diffuse variance profiles}. Research draft \texttt{EA\_direct\_Parisi\_upper.tex}.
+\end{thebibliography}
+\end{document}

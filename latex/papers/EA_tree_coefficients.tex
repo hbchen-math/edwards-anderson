@@ -1,0 +1,307 @@
+\documentclass[11pt]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,booktabs,microtype}
+\usepackage[a4paper,margin=1.08in]{geometry}
+\usepackage[colorlinks=true,allcolors=blue]{hyperref}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{proposition}[theorem]{Proposition}
+\newcommand{\E}{\mathbb E}
+\newcommand{\PP}{\mathbb P}
+\newcommand{\R}{\mathbb R}
+\newcommand{\Var}{\operatorname{Var}}
+\newcommand{\tr}{\operatorname{tr}}
+\newcommand{\op}{\mathrm{op}}
+\newcommand{\HS}{\mathrm{HS}}
+\newcommand{\one}{\mathbf 1}
+\newcommand{\av}[1]{\langle #1\rangle}
+\newcommand{\dd}{\,\mathrm d}
+\numberwithin{equation}{section}
+\setlength{\emergencystretch}{1em}
+\newcommand{\Cov}{\operatorname{Cov}}
+
+\newcommand{\nn}[1]{\|#1\|_{2,n}}
+\newcommand{\cP}{\mathcal P}
+\newcommand{\PX}{\mathsf P}
+\newcommand{\Ty}{\mathcal T}
+\newcommand{\au}{\operatorname{aut}}
+\title{The finite bond degrees of the magnetization\\
+\large Tree coefficients by successive Gaussian observations}
+\author{EA project research draft}
+\date{17 December 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+We compute the orthogonal projection onto each fixed polynomial degree in the Gaussian bonds of a spin glass with a nonzero field on a diffuse graph. Up to vanishing mean square error only injectively embedded rooted trees survive. Their weights use derivatives at the bottom of the scalar Parisi equation. An auxiliary Gaussian experiment observes one layer of a tree at a time. Its first possible Taylor coefficient reads precisely the desired tree. Summing the resulting norms exhausts the two-system overlap at any strictly positive amount of bond noise. This gives explicit asymptotically optimal prediction without an interval assumption on the support of the Parisi measure.
+\end{abstract}
+
+\section{The statement}
+
+Let $S=S_n$ be symmetric, nonnegative with zero diagonal, $S\one\le\one$,
+$n^{-1}\one^\top S\one\to1$, and $\Delta=n^{-1}\tr S^2\to0$. Use independent standard Gaussian variables $J_{ij}$ on unordered edges and $g_i$ at sites. Take the exponent
+\[
+ \beta\sum_{i<j}\sqrt{S_{ij}}J_{ij}\sigma_i\sigma_j+\sum_i H_i\sigma_i,\qquad
+ H_i=h+\sqrt v\,g_i,\qquad \beta>0,\quad v\ge0,\quad h^2+v>0.
+\]
+Write $m_i=\av{\sigma_i}$ for the Gibbs means and $\nn{x}^2=n^{-1}\sum_i x_i^2$. Let $\PX_k$ denote orthogonal projection onto bond Hermite degree exactly $k$, keeping arbitrary dependence on the entire field vector. For $B=\beta^2$ let $\mu$ be the SK Parisi minimizer and set
+\[
+ a=\min\operatorname{supp}\mu>0,\quad F(x)=\Phi_x(a,x),\qquad
+ L(x)=\Phi_x(0,x)=\E F(x+\sqrt{Ba}\,G),
+\]
+where $G$ is a standard Gaussian and $\Phi$ solves the backward scalar equation
+$\Phi_t=-B(\Phi_{xx}+\mu([0,t])\Phi_x^2)/2$ with $\Phi(1,x)=\log(2\cosh x)$. The heat representation gives bounded derivatives of $L$ of every fixed order.
+
+
+For a finite rooted unordered tree $T$ with root $o$ write $d_u$ for the number of children of $u$, $\au(T)$ for the number of root-preserving automorphisms and $k=|E(T)|$. Let $\Ty_k$ be the set of such trees up to isomorphism. Define
+\begin{align}
+ U_{T,i}
+ &=\sum_{\substack{\iota:V(T)\hookrightarrow[n]\\ \iota(o)=i}}
+ \prod_{u\in V(T)} L^{(d_u)}(H_{\iota(u)})
+ \prod_{uw\in E(T)}\sqrt{S_{\iota(u)\iota(w)}}J_{\iota(u)\iota(w)},\label{e:tree}\\
+ P_{k,i}&=\sum_{T\in\Ty_k}\frac{\beta^k}{\au(T)}U_{T,i} .\label{e:Pk}
+\end{align}
+In particular $P_{0,i}=L(H_i)$ and
+$P_{1,i}=\beta L'(H_i)\sum_j\sqrt{S_{ij}}J_{ij}L(H_j)$.
+\begin{theorem}\label{t:main}
+For every fixed $k\ge0$,
+\[
+ \E\nn{\PX_k m-P_k}^2\longrightarrow0,\qquad
+ \E\nn{\PX_k m}^2\longrightarrow
+ c_k:=\sum_{T\in\Ty_k}\frac{B^k}{\au(T)}
+ \prod_{u\in V(T)}\E L^{(d_u)}(H)^2,
+\]
+where $H$ has law $N(h,v)$. In particular multiple uses of one edge, cycles and disconnected graphs have vanishing total mass at fixed degree. Moreover
+\[
+ \sum_{k\ge0} c_k=a,\qquad
+ \lim_{K\to\infty}\lim_{n\to\infty}\E\nn{m-\sum_{k=0}^K P_k}^2
+ =\int t\,\mu(\dd t)-a .
+\]
+\end{theorem}
+
+We use the scalar support identities, the single-system pressure formula of \cite{act}, the single-system Gaussian comparison in \cite{const,cond}, and the noisy overlap and site second moment from \cite[Theorem 1.1]{risk}. The latter theorem precedes the construction by a planted channel in that paper. We do not use the planted channel, the algorithmic result of that paper or any condition that the support be an interval.
+
+
+\section{Successive Gaussian observations}
+
+Write $c(\sigma)_{ij}=\sqrt{S_{ij}}\sigma_i\sigma_j$ and set
+\[
+ (D_y z)_{ij}=\sqrt{S_{ij}}(y_j z_i+y_i z_j),\qquad
+ D_y^\top c(\sigma)=\sigma S(y\sigma),
+\]
+where products on the right are coordinatewise except for the matrix action. The squared operator norm of $D_y$ is at most $2\|y\|_\infty^2$ by the row bounds.
+
+Use a fixed number $l$ of independent standard normal vectors $Z^1,\ldots,Z^l$ at the sites, independent of $H$. Let
+$y_i^j=y^j(H_i,Z_i^1,\ldots,Z_i^{j-1})$ be bounded measurable functions, with a common bound $M\ge1$. Fix $\gamma>0$ small enough that $2l\gamma^2M^2<1$. Given the labels $H,Z^1,\ldots,Z^l$, take a Gaussian edge vector $J$ with
+\begin{equation}\label{e:conditional}
+ \E[J\mid H,Z]=\gamma\sum_j D_{y^j}Z^j,\qquad
+ \Cov(J\mid H,Z)=I-\gamma^2\sum_j D_{y^j}D_{y^j}^\top .
+\end{equation}
+Given any prefix of the labels the same formula holds with the sums restricted to that prefix. Indeed integrate the last vector first, adding back exactly the last covariance subtraction. Thus $J$ is standard Gaussian independent of $H$. For $0\le s<1$ put $J_s=sJ+\sqrt{1-s^2}\,J'$ with $J'$ fresh. Its conditional law is \eqref{e:conditional} with $\gamma$ replaced by $\lambda=s\gamma$.
+
+The following deterministic quantities use the one-site law of the labels, suppressing their site index. Take $u_0=0$, $A_0=H$, and recursively put
+\begin{align}
+ G_u(x)&=\E_G F(x+\sqrt{Ba-u}\,G),\qquad
+ b_j=\E[y^j G_{u_{j-1}}(A_{j-1})],\nonumber\\
+ A_j&=A_{j-1}+\beta\lambda b_j Z^j,\qquad
+ u_j=u_{j-1}+B\lambda^2 b_j^2.\label{e:scalar}
+\end{align}
+Use $\gamma$ small enough that $u_l\le Ba/2$. All $b_j$ are deterministic. We denote site evaluations of $A_j$ by $A_{j,i}$.
+
+
+\begin{lemma}\label{l:observe}
+For $\gamma$ sufficiently small, at every fixed $s\in[0,1)$ and every bounded measurable function $w$ of the one-site labels,
+\[
+ \lim_n\frac1n\sum_i\E w_i m_i(J_s,H)
+ =\E w G_{u_l}(A_l).
+\]
+\end{lemma}
+\begin{proof}
+After each prefix of length $j$, the stronger assertion is that conditional on this prefix and $H$, in probability over these labels,
+\begin{equation}\label{e:probes}
+ \sup_{|z|\le\sqrt n}\E_{\rm res}
+ \av{\one_{\{|z^\top(\sigma-G_{u_j}(A_j))|>\delta n\}}}
+ \longrightarrow0
+\end{equation}
+for every $\delta>0$, with an exponentially small bound on label sets of probability tending to one. Here $|\cdot|$ is Euclidean norm, and the expectation is over the remaining Gaussian disorder in $J_s$ only. At $j=0$ this follows from \cite[Theorem 1.1, two independent layers and a singleton observable]{cond}. The uniform conditional exponential estimate on typical labels follows from the deterministic quadratic probe bound of Lemma 2.1 there, taking independent layers.
+
+Assume the result for all shorter prefixes. For any fixed $\epsilon>0$ the restricted set
+\[
+ \mathcal A=\{\sigma:\nn{S(y^t\sigma)-b_t\one}\le\epsilon,\ 1\le t\le j\}
+\]
+has Gibbs mass tending to one in probability. Indeed apply \eqref{e:probes} at $t-1$ to the right singular directions for $S\operatorname{diag}(y^t)$ in a net of its image. More precisely the operator is bounded by $M$ and its squared Hilbert--Schmidt norm is $o(n)$. Discard singular values below $\epsilon/8$ and take a half-net of the remaining left singular unit sphere. Applying the adjoint to its points costs a bounded factor and there are $\exp(o(n))$ probes. The vector $S(y^tG_{u_{t-1}}(A_{t-1}))$ tends to $b_t\one$ in normalized mean square by site independence, the row deficit and $\Delta\to0$. The prefix law is unchanged by subsequent exposures.
+
+
+Given the prefix of length $j$, replace the conditional mean part of the exponent including the fields by $A_j\cdot\sigma$. The error on $\mathcal A$ is bounded by $\beta\lambda n\epsilon\sum_{t\le j}\nn{Z^t}$. The conditional covariance of the residual exponent at $\sigma,\tau\in\mathcal A$, with $X=\sigma\tau$, satisfies
+\begin{equation}\label{e:cov}
+ \left|\Cov_{\rm res}(\beta J_s\cdot c(\sigma),\beta J_s\cdot c(\tau))
+ -\left(\tfrac B2 X^\top S X-u_j\one^\top X\right)\right|
+ \le 2Bj\lambda^2 M n\epsilon .
+\end{equation}
+This follows by comparing each factor $S(y^t\sigma)$ to $b_t\one$. The covariance used for integration is always the positive semidefinite residual covariance in \eqref{e:conditional}.
+
+We record precisely the single-layer comparison used here. With $u=u_j$, $A=A_j$, write $\mathcal H$ for the centered residual exponent plus $A\cdot\sigma$. On typical labels, for linear fields $z$ with $\nn z\le1$,
+\begin{equation}\label{e:bound}
+ \frac1n\E_{\rm res}\log\sum_{\sigma\in\mathcal A}
+ e^{\mathcal H(\sigma)+z\cdot(\sigma-G_u(A))}
+ \le \cP+C\nn z^2+C\epsilon+o(1),
+\end{equation}
+uniformly, where $\cP$ is the marginal Parisi pressure. The error $o(1)$ here denotes an upper error tending to zero in probability. We can restrict to nonempty bands. Here are the substitutions in the proof of \cite[Section 2]{const} and its Gaussian-field version \cite[Section 2]{cond}.
+
+
+\begin{enumerate}
+\item Use one layer, zero cross covariance, $\kappa=0$, $\zeta=u$, $\theta(t)=-tu$ in the trial function of \cite{const}. Use its quantile mesh $q$ and target path $x^*=Bq-u$ on positive depths. Replace the initial scalar function by
+\[
+ \Psi(x)=x_K/2-\E\phi_{0,x}(h+\sqrt{v+u}\,G),
+\]
+with $\phi_{0,x}$ the scalar mesh recursion of \cite{coupled}. The trial vector is $2\nabla\Psi(x^*)$ times $\sqrt{Bq-u}$ coordinatewise. Its entries have a uniform positive lower bound for small $u$, by \cite[Lemma 2.1]{coupled} since $h^2+v>0$. The strict initial estimate of \cite{const} thus holds, using $v+u$ as the initial variance and offset zero for the square roots. Indeed $\sqrt{(c+p)(c+r)}-(c+p)\ge\sqrt{pr}-p$ for $c,p,r\ge0$. Choose $\gamma$ so all $u$ obey the smallness bounds there. At time one the term $\Psi(x^*)$ has the scalar log recursion with the extra $u$ restored by the initial Gaussian integration in the mesh limit. The subtracted $u/2$ from the last path coordinate cancels the deterministic correction $-u/2$ in the pressure comparison.
+
+\item The derivative of the residual covariance in the interpolation uses \eqref{e:cov}, exactly the single-layer replacement of \cite{const}. Complete the rows of $S$ by diagonal entries as in that comparison with independent spin-independent Gaussian constants. All derivative and conditional covariance estimates of the minimum comparison in \cite[Section 5]{coupled} hold for the nonempty restricted sign prior with the linear term added. Its spin coordinates are bounded by one. The only new time error in addition to the mesh errors is $O(\epsilon)$ from \eqref{e:cov}.
+
+
+\item At time zero remove the band for the upper bound. The sites $A_i$ are iid $N(h,v+u)$ irrespective of the adaptive choice, by the deterministic recursion \eqref{e:scalar}. For each fixed mesh the uniform law of large numbers of \cite[Section 2]{const} applies on the family of paths $x=BS_0 z'-u$ used at the minimum, with $S_0$ the completed matrix. These paths have nets of size $\exp(o(n))$ at fixed normalized radius. The unperturbed functions are Lipschitz in the label and the path. For the linear perturbation use the sitewise Taylor estimate in \cite[Section 2]{cond}. The second derivative is bounded by one, and the first derivative at zero is $\phi_{0,x_i}'(A_i)$. Changing $x_i$ to $x^*$ in that derivative costs at most twice their weighted mesh distance. The product of this error with $|z_i|$ is absorbed by the strict scalar remainder plus $Cz_i^2$. Finally $\phi_{0,x^*}'$ tends uniformly to $G_u$ by heat flow below $a$ and the mesh limit. This leaves $C\nn z^2$ after the mesh limit. These three substitutions give \eqref{e:bound}.
+\end{enumerate}
+
+The marginal expected log sum divided by $n$ tends to $\cP$ by \cite{act}, and the sample value converges in $L^1$ by Gaussian concentration under the unconditional input law. Thus its conditional expectation tends to $\cP$ in probability over labels. Conditionally both normalized log sums have Lipschitz constant at most $C/\sqrt n$ in the remaining standard Gaussian input. Use \eqref{e:bound} with either sign of a small multiple of the unit probe in normalized norm. First take this multiple sufficiently small in terms of $\delta$, then $\epsilon$ sufficiently small, with $\nn{Z^t}\le2$ for every exposed label. Gaussian concentration and exponential Markov give the required exponential bound inside $\mathcal A$. The mass outside the band also has this bound on typical prefixes. Indeed the preceding net argument gives an exponential bound conditional on each earlier prefix on a set of probability tending to one, including the condition on the empirical deterministic vector there. By conditional Markov the bound persists with half its exponent on typical longer prefixes. This proves \eqref{e:probes}. Taking the linear probe proportional to $w$ proves the lemma.
+\end{proof}
+
+
+\section{Reading a tree from a Taylor coefficient}
+
+Fix $T$ with $k\ge1$ edges. Give every nonroot vertex its own independent observation vector $Z^u$, ordering these vertices with descendants before ancestors. Write $\mathcal C(u)$ for the children of $u$ and use the bounded functions
+\[
+ y^u_i=w_u(H_i)\prod_{v\in\mathcal C(u)}\operatorname{sgn}Z_i^v
+\]
+at all vertices including the root. The functions $w_u$ are arbitrary bounded measurable functions. Use only the nonroot $y^u$ as directions in \eqref{e:conditional}. Write $c=\E|G|$. Consider
+\[
+ A_n(s)=\frac1n\sum_i\E y^o_i m_i(J_s,H).
+\]
+By the bond Hermite expansion this extends to an analytic function on $|s|<1$ with the sum of absolute coefficient values bounded by $\|w_o\|_\infty$, by orthogonality and Cauchy--Schwarz applied after conditioning the root test on $(J,H)$. Its coefficient at degree $t$ pairs $y^o$ with $\PX_t m(J,H)$. Hence its pointwise limit from Lemma~\ref{l:observe} determines the limit of every coefficient by compactness and analytic uniqueness.
+
+For each vertex $u$, use $b_u$ from \eqref{e:scalar} at its exposure, and use the right side of Lemma~\ref{l:observe} for $b_o$. Since all coefficients in $A_j$ are deterministic we may integrate out labels other than its children. This gives
+\[
+ b_u=\E\left[w_u(H)\left(\prod_{v\in\mathcal C(u)}\operatorname{sgn}Z^v\right)
+ G_{\sum_v t_v^2}\left(H+\sum_{v\in\mathcal C(u)}t_v Z^v\right)\right],
+ \qquad t_v=\beta\gamma s b_v .
+\]
+The sum in the subscript is also over children. The right side vanishes when any $t_v=0$ for a nonleaf. It is smooth near zero since the remaining heat variance is bounded below. Integrate the mixed first derivative in each variable from zero to $t_v$. At the origin this derivative is $c^{d_u}\E[w_u(H)L^{(d_u)}(H)]$, since the variance argument has no terms linear in any individual variable. For a leaf the same expression with $d_u=0$ gives its exact value. Induction yields
+\begin{equation}\label{e:leading}
+ \lim_n [s^k]A_n(s)=(\beta\gamma c)^k\prod_u\E[w_u(H)L^{(d_u)}(H)] .
+\end{equation}
+The argument evaluates the coefficient even if one of these factors vanishes.
+
+
+To evaluate the same coefficient directly use the Wick exponential in formal edge variables $z$. By \eqref{e:conditional},
+\[
+ \E[e^{z\cdot J-|z|^2/2}\mid H,Z]
+ =\prod_{u\ne o}\exp\!\left\{\gamma (D_{y^u}^\top z)\cdot Z^u
+                    -\frac{\gamma^2}2|D_{y^u}^\top z|^2\right\}.
+\]
+Multiply by $y^o_i$ and integrate the labels in reverse order. For a child of the root, the factor $\operatorname{sgn} Z_i^u$ kills the constant in its Gaussian exponential. Any positive order term carries at least one $y_j^u$ for some $j$. Even repetitions of the same $j$ can remove signs, so we track the parity of the whole order.
+
+
+In fact, write $r_u$ for the order taken from the factor indexed by $u$. Its dependence on $Z^u$ has parity $(-1)^{r_u}$ under simultaneous negation of that vector. The only other dependence on $Z^u$ is through its parent's $y$, entering with the parity of the parent order, and the root order is one by convention. Thus every $r_u$ must be odd, and at total degree $k$ all must be exactly one. Using
+$(D_y^\top z)_i=\sum_{j\ne i}\sqrt{S_{ij}}z_{ij}y_j$,
+integration of the linear terms gives
+\[
+ [\text{degree }k]\,\E[y^o_i e^{z\cdot J-|z|^2/2}\mid H]
+ =(\gamma c)^k\!
+ \sum_{\iota(o)=i}\prod_{u} w_u(H_{\iota(u)})
+ \prod_{uw\in E(T)}\sqrt{S_{\iota(u)\iota(w)}}z_{\iota(u)\iota(w)} .
+\]
+All maps are allowed with adjacent vertices distinct. Indeed $\E[\operatorname{sgn} Z_i^u\, Z_j^u]=c\one_{i=j}$ fixes each next source. For a multi-index $\alpha$, replacing $z^\alpha$ by the unnormalized probabilists' Hermite polynomial $\mathrm{He}_\alpha(J)$ converts this homogeneous polynomial into $\PX_k\E[y_i^o\mid J,H]$, since $\E\mathrm{He}_\alpha^2=\alpha!$.
+
+
+The noninjective terms after replacement vanish in normalized mean square. For a fixed root and edge multiset there are only $O_T(1)$ maps, and $\alpha!\le k!$. By orthogonality and bounded weights it suffices to bound
+\[
+ \frac1n\sum_{\iota\ {\rm noninjective}}\prod_{uw\in E(T)} S_{\iota(u)\iota(w)} .
+\]
+For each identified pair at tree distance $r\ge2$, remove all branches off its connecting path, using the row sums. The remainder is $\tr(S^r)/n\le\Delta$ by symmetry and the spectral bound. This proves the claim. Without identifications the corresponding total weight tends to one by peeling off leaves. Indeed at each step replacing the row sum by one costs at most $n^{-1}\sum_i(1-\sum_j S_{ij})$, by removing all other branches toward that row.
+
+Take $w_u=L^{(d_u)}$. Pair the projection with $m$ and divide \eqref{e:leading} by $(\gamma c)^k$ to obtain
+\begin{equation}\label{e:pair}
+ \lim_n\frac1n\E m\cdot U_T=\beta^k\prod_u \E L^{(d_u)}(H)^2.
+\end{equation}
+The same statement at $k=0$ follows from Lemma~\ref{l:observe} with no observations. Distinct rooted tree shapes in \eqref{e:tree} are orthogonal, since the root is fixed at the output coordinate and the images are injective. For the same tree, each edge set at fixed root occurs $\au(T)$ times with the same weight. Site independence thus gives
+\[
+ \lim_n\E\nn{U_T}^2=\au(T)\prod_u\E L^{(d_u)}(H)^2 .
+\]
+In particular the squared norm of $P_k$ and its inner product with $m$ both tend to $c_k$.
+
+
+\section{Exhaustion and prediction}
+
+Set $M_j=\E L^{(j)}(H)^2$. For $t\in[0,1)$, by \cite[Theorem 1.1]{risk} applied with observation correlation $\sqrt t$ on the bonds and perfect fields,
+\[
+ \sum_{k\ge0}t^k\E\nn{\PX_k m}^2
+ \ \longrightarrow\ r(t),\qquad
+ r(t)=\E F(H+X)F(H+Y),
+\]
+where the centered Gaussian pair $X,Y$ has variances $Ba$, covariance $Bt r(t)$ and is independent of $H$. At zero correlation use independent $X,Y$. The solution is unique in $[0,a]$ by the support inequality $B\E F'(H+\sqrt{Ba}\,G)^2\le1$. Conditional Hermite expansion given the field gives
+\begin{equation}\label{e:series}
+ r(t)=\sum_{j\ge0}\frac{M_j}{j!}(Bt r(t))^j .
+\end{equation}
+Indeed for a standard normal $G$ the $j$th unnormalized Hermite moment of $F(H+\sqrt{Ba}\,G)$ is $(Ba)^{j/2}L^{(j)}(H)$ by Gaussian convolution.
+
+The power series with coefficients $c_k$ solves \eqref{e:series} formally by decomposing the tree at the root. An ordered list of $j$ subtrees divided by $j!$ gives the reciprocal factorial for every multiplicity of a repeated shape, exactly the extra automorphism denominator. The series on the left of the preceding limit is bounded by one in the unit disk, so its coefficients converge by analytic uniqueness. Equation \eqref{e:series} determines them recursively, giving exactly $c_k$. This and \eqref{e:pair} prove mean square approximation.
+
+At $t=1$, the right side of \eqref{e:series} as a function of $r$ equals $a$ at $a$ by the scalar support identity, has derivative there at most one, and is strictly convex since $F$ is bounded and nonconstant and hence nonaffine. Thus $r(t)\uparrow a$ as $t\uparrow1$. Since $\E\nn m^2\to\int q\,\mu(\dd q)$ by \cite{risk}, this proves the remaining assertions of Theorem~\ref{t:main}.
+
+
+\begin{corollary}\label{c:prediction}
+Observe the bonds and fields with independent Gaussian noises of correlations $\rho,\eta\in[0,1]$ to the corresponding true standard inputs. Assume $\rho<1$ or $v>0$ and $\eta<1$. Use \eqref{e:tree} on the observed variables, replacing $L^{(j)}(H_i)$ by
+\[
+ L^{(j)}_\eta(\widetilde g_i)=
+ \E_G L^{(j)}(h+\sqrt v(\eta\widetilde g_i+\sqrt{1-\eta^2}\,G)).
+\]
+Write $\widetilde P_k$ for the resulting version of \eqref{e:Pk}. Then
+\[
+ \lim_{K\to\infty}\limsup_n
+ \E\nn{\E[m\mid\widetilde J,\widetilde g]-\sum_{k=0}^K\rho^k\widetilde P_k}^2=0 .
+\]
+\end{corollary}
+\begin{proof}
+At fixed degree the assertion follows by conditional expectation of \eqref{e:tree}, using injectivity and Theorem~\ref{t:main}. For $\rho<1$ the remaining squared norm of the conditional expectation is at most $\rho^{2K+2}$. When $\rho=1$, compare with a fixed smaller $\rho'$. By bond orthogonality the squared distance of the two conditional means as functions on the same observation space is at most the difference of their squared norms in expectation. By \cite[Theorem 1.1]{risk} this difference tends to zero after $n\to\infty$ then $\rho'\uparrow1$, by continuity of the noisy scalar root. Applying the same bound to the high-degree projection proves the result.
+\end{proof}
+
+\section{A branching process at the first support point}
+
+Define an integer-valued random variable $D$ by
+\[
+ \PP(D=j)=\frac{(Ba)^j M_j}{a\,j!},\qquad j\ge0.
+\]
+This is a probability distribution by the support identity. Its mean and second factorial moment are
+\[
+ m_* = B\E F'(H+\sqrt{Ba}\,G)^2\le1,\qquad
+ l_*=B^2 a\,\E F''(H+\sqrt{Ba}\,G)^2>0 .
+\]
+Indeed apply the Hermite expansion to the first and second derivatives, using Gaussian integration by parts. These derivatives are bounded. For example the representation $F(x)=\int\tanh(x+z)\,\nu(\dd z)$ follows from the single-site cavity law \cite{const,cond}. It also gives all higher fixed factorial moments. The mass at zero is positive by nontriviality of the field and the mass at one by strict monotonicity.
+
+
+\begin{corollary}
+Let $N$ be the total progeny of a Galton--Watson process with one ancestor and offspring law $D$. Then $c_k=a\,\PP(N=k+1)$. In the marginal case $m_*=1$,
+\[
+ c_k\sim\frac{a}{\sqrt{2\pi l_*}} k^{-3/2},\qquad
+ \sum_{k>K}c_k\sim a\sqrt{\frac2{\pi l_*}}\,K^{-1/2}.
+\]
+When $m_*<1$ one has $\sum k c_k=a m_* /(1-m_*)$.
+\end{corollary}
+\begin{proof}
+The generating function of $N$ solves $G(t)=t\E G(t)^D$ by branching. Equation \eqref{e:series} identifies it with $t r(t)/a$. The subcritical formula follows by summing expected generation sizes. In the marginal case use
+\[
+ \PP(N=k+1)=\frac1{k+1}\PP(D_1+\cdots+D_{k+1}=k)
+\]
+for independent copies, the Otter--Dwass formula \cite{dwass}. Indeed among cyclic shifts of increments $D_i-1$ summing to $-1$ precisely one keeps partial sums nonnegative until the last step, by starting just after the first overall minimum with cyclic indexing. This is the exploration queue criterion. Since zero and one have positive mass and the variance equals $l_*$, the lattice local central limit theorem and summation give the result.
+\end{proof}
+
+The limits in the degree statements are taken after the graph limit. The power law applies only at equality in the scalar derivative test. The construction has no assertion of computational efficiency uniformly in the degree cutoff.
+
+\begin{thebibliography}{9}
+\bibitem{act} EA project. A cavity lower bound by random activation of sites. \texttt{EA\_activation\_v2.tex}.
+\bibitem{const} EA project. The single-site cavity law in a constant field. \texttt{EA\_cavity\_constant.tex}.
+\bibitem{cond} EA project. Products of finitely many spin systems at correlated disorder. \texttt{EA\_conditional\_pair.tex}.
+\bibitem{coupled} EA project. A coupled Gaussian trial. \texttt{EA\_coupled\_trial.tex}.
+\bibitem{risk} EA project. Prediction from noisy bonds and fields. \texttt{EA\_optimal\_prediction.tex}.
+\bibitem{dwass} M. Dwass. The total progeny in a branching process and a related random walk. \emph{J. Appl. Probab.} 6 (1969), 682--686.
+\end{thebibliography}
+\end{document}

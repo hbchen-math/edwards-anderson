@@ -1,0 +1,129 @@
+\documentclass[11pt]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,microtype}
+\usepackage[a4paper,margin=1.04in]{geometry}
+\usepackage[colorlinks=true,allcolors=blue]{hyperref}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\numberwithin{equation}{section}
+\newcommand{\E}{\mathbb E}
+\newcommand{\PP}{\mathbb P}
+\newcommand{\R}{\mathbb R}
+\newcommand{\one}{\mathbf 1}
+\newcommand{\dd}{\,\mathrm d}
+\newcommand{\sgn}{\operatorname{sgn}}
+\newcommand{\osc}{\operatorname{osc}}
+\newcommand{\cH}{\mathcal H}
+\setlength{\emergencystretch}{1em}
+\title{Expanding normal rays from optimality faces\\
+\large A weighted choice of sign reversals by exponential clocks}
+\author{EA project research note}
+\date{19 December 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+A normal reflection through a face of codimension $k$ can be continued by a factor $s\ge1$. In a small ball this discounts the contribution to the output density by essentially $s^{-k}$. We bound the number of branches by a binomial coefficient, give a restriction preserving intersection of competing cuts, and combine several factors by exponential clocks. These procedures yield sufficient conditions for the planar half level. We give no estimate here of how often the conditions hold in a growing square.
+\end{abstract}
+
+\section{Continuing the normal displacement}
+
+We use the notation of \cite{reflect}. Briefly, for two probes in a graph with $m$ independent standard Gaussian bonds, $z$ is the best bond word with sign opposite to that of the ordinary optimizer. Gauge the input to $X=zJ$, which has standard Gaussian law conditioned on $K_0\setminus K$. The cone $K$ requires all cut sums nonnegative and $K_0$ requires this only for cuts not separating the probes. They satisfy $\gamma(K_0\setminus K)=\gamma(K)$ for standard Gaussian measure $\gamma$. Put $\nu=\gamma(\cdot\mid K)$, let $G$ be half the score deficit of $z$, and let $L_*$ be the minimum size of a cut with negative sum in $X$.
+
+Let $P$ be the Euclidean projection of $X$ onto $K$. Write $v=P-X$ and let $\mathcal F$ consist of the inclusion-minimal cuts $D$ with $P(D)=0$, where $P(D)$ denotes a cut sum. All members separate the probes almost surely. By projection onto a polyhedron, $v$ is a nonnegative linear combination of their indicators and is orthogonal to $P$. For $s\ge1$ put
+\begin{equation}\label{eq:map}
+ Y_s=P+s v .
+\end{equation}
+As $v$ is coordinatewise nonnegative, $Y_s\in K$. Use the branch when
+\begin{equation}\label{eq:allowed}
+ G\le g,\qquad L_*\ge l,\qquad (1+s)\|v\|<a,
+\end{equation}
+possibly with further restrictions. With only these restrictions the failure probability is at most
+\begin{equation}\label{eq:failure}
+ \PP(G>g\text{ or }L_*<l)+
+ \sqrt{2/\pi}\,\frac{(1+s)^2mg^3}{l^2a^2}
+\end{equation}
+by \cite[Theorem 1.1]{reflect} and Markov's inequality.
+
+Let $k$ be the dimension of the span of the cut indicators in $\mathcal F$. On the piece of this fixed family, $P$ is orthogonal projection onto its perpendicular subspace. Thus \eqref{eq:map} multiplies the $k$ normal coordinates by $-s$ and leaves the other coordinates fixed. It is nonsingular, so $Y_s$ belongs to the interior of $K$ almost surely. In original coordinates $zY_s$ has optimizer $z$, reversing the tested product. Its displacement is $\|Y_s-X\|$. The density contribution of this piece at an output $Y$ with a valid preimage on it, measured relative to $\nu$ without renormalizing, is exactly
+\begin{equation}\label{eq:jac}
+ s^{-k}\exp\left(\frac{s^2-1}{2}\|v\|^2\right)\le e^{a^2/2}s^{-k}.
+\end{equation}
+This follows from the Jacobian and the ratio of the Gaussian densities. The preimage, if valid, is recovered by orthogonal decomposition of $Y$ and multiplication of its normal coordinates by $-1/s$.
+
+\begin{proposition}\label{prop:count}
+For fixed $s$ and output $Y$, let $j_s(Y)$ be the number of distinct minimal cuts in the combined active families of the valid preimages. The successful output density $r_s$ satisfies
+\begin{equation}\label{eq:density}
+ r_s(Y)\le e^{a^2/2}\left((1+1/s)^{j_s(Y)}-1\right)
+ \quad\text{almost everywhere}.
+\end{equation}
+One may add the admissibility condition
+\begin{equation}\label{eq:order}
+ Y_s(B)>Y_s(D)\quad\text{for all }D\in\mathcal F
+ \text{ and all disjoint minimal separating cuts }B .
+\end{equation}
+It is automatic at $s=1$. Under this condition the combined cuts from preimages at a common output are pairwise intersecting, even across different $s$.
+\end{proposition}
+
+\begin{proof}
+A family of rank $k$ is determined by any basis of its indicators. In fact every minimal cut whose indicator lies in the span has zero cut sum at $P$, and every active indicator belongs to that span. Thus for fixed $s,Y$ there are at most $\binom{j_s(Y)}{k}$ such families and each gives at most one preimage. Summing \eqref{eq:jac} gives \eqref{eq:density}. For $s=1$, $Y_1(D)=-X(D)$ on an active cut, and $Y_1(B)\ge X(B)>-X(D)$ because $B\cup D$ is a nonseparating cut when the two are disjoint. Under \eqref{eq:order} two disjoint cuts from valid preimages would give contradictory strict orders.
+\end{proof}
+
+There is a version of the bound testable on the ordinary input. At fixed $s$ define $j^*(X)$ to be the largest size of a family of pairwise intersecting minimal separating cuts satisfying
+\begin{equation*}
+ |D|\ge l,\qquad |X(D)|\le\min(sg,a\sqrt{|D|}) .
+\end{equation*}
+If \eqref{eq:order} is imposed, then $j_s(Y_s)\le j^*(X)$ at every successful input outside a null set. Indeed at a preimage where $D$ is active, $0<Y_s(D)=-sX(D)\le sg$, $Y_s(D)\le a\sqrt{|D|}$ and $|D|\ge l$. At any preimage $X'$ of that output we have $X'\le Y_s$ coordinatewise, all cut sums at least $-g$, and $\|X'-Y_s\|<a$. These facts give the required bounds.
+
+For example, keep only inputs with $j^*(X)\le \log(4)/\log(1+1/s)$ as well as \eqref{eq:allowed} and \eqref{eq:order}. Then $r_s\le3 e^{a^2/2}$. For an averaged side-$r$ square window, if $a=o(r^{-1/2})$ and the combined failure probability has limit superior at most $1/4$, this suffices for $rp_{1/2}\to0$ by the directed criterion of \cite{directed} as in \cite[Theorem 3.1]{reflect}. At $s=1$ the integer cutoff is two, and at $s=2$ it is three. The longer displacement and the ordering restriction both contribute to the failure probability.
+
+\section{Several factors and one density cap}
+
+Use a finite deterministic list of factors. For each one, fix admissibility by \eqref{eq:allowed} and any further measurable restrictions, for example \eqref{eq:order}. Denote by $\mathcal S(X)$ the indices available at $X$. For each index $s$ let $b_s(X)>0$ be a bounded measurable weight where it is available. Define
+\begin{equation}\label{eq:load}
+ R(Y)=\sum_s\sum_{X:\,s\in\mathcal S(X),\,Y_s(X)=Y}
+ b_s(X) s^{-k(X)}\exp\left(\tfrac12(s^2-1)\|v(X)\|^2\right).
+\end{equation}
+The inner sum is finite, over valid inverse faces for that factor. This is the output density if one sends weight $b_s(X)$ simultaneously down each available branch. These weights need not sum to one. Define the input statistic
+\begin{equation}\label{eq:clock}
+ c(X)=\sum_{s\in\mathcal S(X)}\frac{b_s(X)}{R(Y_s(X))}.
+\end{equation}
+Denominators are positive on every used branch, with null sets discarded. In these formulas the probes are held fixed, with all measures augmented by their law if random.
+
+\begin{theorem}\label{thm:race}
+For every $M\ge1$ there is a directed proposal of radius $a$ with output density bounded by $M$ and success probability
+\begin{equation*}
+ \alpha_M=\E\min(1,M c(X)).
+\end{equation*}
+Its directed cost, using $\Psi(v)=(v-1)_+^2/(v+1)$, is at most
+\begin{equation}\label{eq:cost}
+ 1-\left(1-\frac{\Psi(M)}{M}\right)\alpha_M .
+\end{equation}
+The same conclusion holds with a measurable positive upper bound on $R$ in \eqref{eq:clock}.
+\end{theorem}
+
+\begin{proof}
+At $X$ accept with probability $\min(1,M c(X))$. If this is zero, declare failure. Upon acceptance use the first of independent exponential clocks with rates $b_s(X)/R(Y_s(X))$ over the available indices. The probability of using any given index, including acceptance, is bounded by $M b_s(X)/R(Y_s(X))$. Applying \eqref{eq:jac} and summing over preimages therefore bounds the successful output density $w(Y)$ by $M$ using \eqref{eq:load}. The same proof works with the indicated upper bound. The function $\Psi(v)/v$ is nondecreasing on $v>0$, so
+\begin{equation*}
+ 1-\alpha_M+\E_\nu\Psi(w)
+ \le1-\alpha_M+\alpha_M\Psi(M)/M.
+\end{equation*}
+This proves \eqref{eq:cost}.
+\end{proof}
+
+In particular $M=3$ and $\liminf\alpha_3\ge3/4$ suffice for the planar half level at radii $a=o(r^{-1/2})$. For $M=1$, $\alpha_1\to1$ suffices for escape of the averaged Hermite degree from every linear cutoff. Both conclusions are applications of \cite[Theorem 1.1]{directed}. For equal weights a usable upper bound in \eqref{eq:clock} is the sum of the right sides of \eqref{eq:density}. The exact expression also gives
+\begin{equation*}
+ \E c(X)=\nu\{Y:R(Y)>0\}
+\end{equation*}
+by change of variables. Thus the truncation in $\alpha_M$ measures how evenly the accessible output mass is distributed among inputs.
+
+\paragraph{Limitations.}
+Expansion need not improve the proposal on every input. For example, an output of the ordinary reflection may violate \eqref{eq:order} after the normal direction is continued. The clocks put less weight on choices with high incoming density, but if there is only one available choice they leave that choice unchanged on acceptance. We have not shown that the required success probability is attained in the free square.
+
+\begin{thebibliography}{9}
+\raggedright
+\bibitem{reflect} EA project. \emph{Projection toward the opposite ground state}, \texttt{EA\_cone\_reflection\_v1.tex}, December 2026.
+\bibitem{directed} EA project. \emph{Moving ordinary disorder across a change of ground state}, \texttt{EA\_directed.tex}, December 2026.
+\end{thebibliography}
+\end{document}

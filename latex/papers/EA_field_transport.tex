@@ -1,0 +1,216 @@
+\documentclass[11pt]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,microtype}
+\usepackage[a4paper,margin=1.04in]{geometry}
+\usepackage[colorlinks=true,allcolors=blue]{hyperref}
+\newcommand{\E}{\mathbb E}
+\newcommand{\R}{\mathbb R}
+\newcommand{\Var}{\operatorname{Var}}
+\newcommand{\dd}{\,\mathrm d}
+\newcommand{\one}{\mathbf 1}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\numberwithin{equation}{section}
+\setlength{\emergencystretch}{1.5em}
+\title{A change of variables for the gauged Gaussian field\\
+\large Concentration and global overlaps beyond the log-concave range}
+\author{EA project research draft}
+\date{19 December 2026}
+\begin{document}
+\maketitle
+
+\begin{abstract}
+We prove dimension-free concentration for the disorder gauged by a Gibbs sample in a Gaussian field of mean $h$ and variance $v>0$ whenever $|h|\le(4/3)\sqrt v$. A one-dimensional criterion extends the conclusion to every fixed ratio $|h|/\sqrt v$ for sufficiently small $v$. The argument changes each gauged field coordinate by the same increasing map. The map makes two scalar densities strongly log-concave simultaneously. Convexity of the log partition function then gives the result at every bond strength. This extends the range of the connected deletion identities and hence of the polynomial-side torus result in the preceding project papers.
+\end{abstract}
+
+\section{The criterion and its consequence}
+
+On a finite graph take independent standard Gaussian bond variables $J_{ij}$ and independent fields $H_i\sim N(h,v)$, $v>0$, independent of the bonds. The Gibbs exponent is
+\begin{equation*}
+ \sum_{i<j}s_{ij}J_{ij}\sigma_i\sigma_j+\sum_i H_i\sigma_i,\qquad
+ \sigma\in\{-1,1\}^n,
+\end{equation*}
+with arbitrary deterministic real $s_{ij}$, including zeros. For one Gibbs sample $e$, set $y_{ij}=J_{ij}e_i e_j$ and $x_i=H_i e_i/\sqrt v$. Write $\pi$ for the law of $(y,x)$.
+
+Put $a=|h|/\sqrt v$, $c=2\sqrt v$ and define
+\begin{equation*}
+ r(x)=e^{-x^2/2}\cosh(ax),\qquad r_c(x)=e^{cx}r(x)
+ \qquad\text{and}\qquad f(x)=(\log r)'(x)=-x+a\tanh(ax).
+\end{equation*}
+For $a\ge1$ let $t=\operatorname{arcosh}(a)/a$. We use the following condition on $a,c$. Either $0\le a<1$, or $a\ge1$ and for some $u\in[-t,0]$,
+\begin{equation}\label{e:cut}
+ r_c(u)>(f(u)+c)\int_{-\infty}^{u}r_c(s)\dd s
+ \qquad\text{and}\qquad
+ r(u)>-f(u)\int_u^\infty r(s)\dd s .
+\end{equation}
+
+\begin{theorem}\label{t:concentration}
+Under the preceding condition there is $C=C(h,v)<\infty$ such that every Euclidean $L$-Lipschitz $G$ and every $\lambda\in\R$ satisfy
+\begin{equation}\label{e:mgf}
+ \E_\pi \exp\big(\lambda(G-\E_\pi G)\big)\le \exp(C\lambda^2 L^2/2).
+\end{equation}
+For a function of the bonds $y$ alone one can take $C=1$. In particular, $\Var_\pi(\sum_{i<j}d_{ij}y_{ij})\le\sum_{i<j}d_{ij}^2$.
+\end{theorem}
+
+\begin{proposition}\label{p:range}
+The condition holds for $0\le a\le4/3$ and every $c>0$. For any fixed $a\ge1$ it also holds if
+\begin{equation}\label{e:easy}
+ c\int_0^\infty e^{-cs-s^2/2}\cosh(as)\dd s<1.
+\end{equation}
+In particular $2\sqrt v<\sqrt{2/\pi}\exp(-h^2/(2v))$ suffices.
+\end{proposition}
+
+We first give the scalar construction and prove the theorem, then check the range and specify the use of the result in the torus argument. In the final section we give an obstruction to extending the same scalar construction to every mean.
+
+\section{Simultaneous change of two densities}
+
+For $a\ge1$ and a cut $u$ satisfying \eqref{e:cut}, we construct an increasing change $x=\phi(z)$ with speed $b(x)=\phi'(\phi^{-1}(x))$. The two densities to be transformed are $r(x)\dd x$ and $r_c(x)\dd x$. In the $z$ coordinate their logarithmic derivatives are $b'+fb$ and $b'+(f+c)b$, respectively.
+
+\begin{lemma}\label{l:scalar}
+There is a continuous function $b$ bounded above and bounded away from zero, smooth off $u$, with $b'(u-)>0>b'(u+)$. For some $\delta>0$ and every $x\ne u$,
+\begin{equation}\label{e:speed}
+ (b'+fb)'(x)+c\max(b'(x),0)\le-\delta.
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+For $\epsilon\ge0$ put
+\begin{equation*}
+ B_-(x)=\frac{\int_{-\infty}^x (1+\epsilon(u-s))r_c(s)\dd s}{r_c(x)}
+ \,(x\le u)\quad\text{and}\quad
+ B_+(x)=\frac{\int_x^\infty (1+\epsilon(s-u))r(s)\dd s}{r(x)}
+ \,(x\ge u).
+\end{equation*}
+We show that $B_-'$ is positive and $B_+'$ is negative, including at the respective one-sided endpoints, for sufficiently small $\epsilon>0$.
+
+First let $\epsilon=0$. The signs to be checked are positivity of
+\begin{equation*}
+ D_-(x)=r_c(x)-(f(x)+c)\int_{-\infty}^x r_c(s)\dd s
+ \quad\text{and}\quad D_+(x)=r(x)+f(x)\int_x^\infty r(s)\dd s
+\end{equation*}
+on the left and right half-lines, respectively. Their derivatives are
+\begin{equation*}
+ D_-'(x)=-f'(x)\int_{-\infty}^x r_c(s)\dd s
+ \qquad\text{and}\qquad D_+'(x)=f'(x)\int_x^\infty r(s)\dd s.
+\end{equation*}
+Since $f'=-1+a^2\operatorname{sech}^2(ax)$, the first function increases from its limit zero on $(-\infty,-t]$, then decreases on $[-t,u]$. The second increases on $[u,t]$ and decreases to zero on $[t,\infty)$. Both endpoint values at $u$ are positive by \eqref{e:cut}. The limits at the infinite endpoints follow from Gaussian tails. This proves the signs at $\epsilon=0$.
+
+The strict inequalities persist on each fixed compact interval by continuity. For uniformity at infinity, reflect the left half-line by $x\mapsto-x$ and $u\mapsto-u$. Either quotient now has a Gaussian mixture with two fixed means $m_1<m_2$ and positive weights in its numerator and denominator. For a single Gaussian of mean $m$ and variance one, the right quotient with cut $w$ equals
+\begin{equation*}
+ \epsilon+(1+\epsilon(m-w))M(x-m)
+ \qquad\text{where}\qquad
+ M(p)=\int_0^\infty e^{-ps-s^2/2}\dd s.
+\end{equation*}
+Indeed subtract $m$ inside the first moment and integrate the derivative of the density. For $p\ge1$, $M(p)\le1/p$ and
+\begin{equation*}
+ e^{-3/2}/(2p^2)\le -M'(p)=\int_0^\infty s e^{-ps-s^2/2}\dd s\le1/p^2,
+\end{equation*}
+where the lower bound uses $0\le s\le1/p$. Take $\epsilon$ sufficiently small that all the coefficients of $M$ are between $1/2$ and $2$. The mixture quotient is the average of the two single Gaussian quotients with weights proportional to their densities at $x$ times the mixture weights. The weight of $m_1$ and its derivative are $O(e^{-(m_2-m_1)x})$ at infinity. Hence the derivative is negative for all sufficiently large $x$, uniformly in this range of $\epsilon$. The limit of the quotient is $\epsilon$. Choosing a sufficiently small fixed $\epsilon>0$ on the remaining compact intervals proves the required signs.
+
+Set $b=B_-/B_-(u)$ on the left and $b=B_+/B_+(u)$ on the right. Its limits at both infinities are positive, and $b(u)=1$. Differentiating the two integrals gives
+\begin{equation*}
+ (B_-'+(f+c)B_-)'=-\epsilon
+ \qquad\text{and}\qquad
+ (B_+'+fB_+)'=-\epsilon.
+\end{equation*}
+By the signs just proved, \eqref{e:speed} holds with $\delta=\epsilon/\max(B_-(u),B_+(u))$.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{t:concentration}]
+With $Z(y,\sqrt v x)$ denoting the partition function at bonds $s_{ij}y_{ij}$ and fields $\sqrt v x_i$, the transformed density is proportional to
+\begin{equation}\label{e:density}
+ \exp\Big(-\tfrac12|y|^2+\sum_{i<j}s_{ij}y_{ij}+\sqrt v\sum_i x_i-\log Z(y,\sqrt v x)\Big)\prod_i r(x_i).
+\end{equation}
+Indeed, at each fixed sample $e$ the Gaussian field densities contribute a sign-dependent factor $\exp((h/\sqrt v)\sum_i x_i e_i)$. The partition function is invariant under the change of spins by $e$. Summing over $e$ gives \eqref{e:density}. The conditional laws of $e_i$ are independent with means $\tanh(hx_i/\sqrt v)$. If $a<1$, the Hessian of the negative log density is bounded below by $\operatorname{diag}(I,(1-a^2)I)$ by convexity of $\log Z$.
+
+For $a\ge1$ let $b$ be as in Lemma~\ref{l:scalar} and set
+\begin{equation*}
+ \phi^{-1}(x)=\int_u^x\frac{\dd s}{b(s)}.
+\end{equation*}
+This defines a bi-Lipschitz increasing map of $\R$ onto itself. Change every field coordinate by $x_i=\phi(z_i)$. Write $m_i$ for the Gibbs spin mean at the inputs $y,\sqrt v x$ and let $k_i=\sqrt v(1-m_i)\in[0,c]$. The derivative in $z_i$ of the transformed log density is $(b'+fb)(x_i)+k_i b(x_i)$. Let $A$ denote the diagonal matrix with entries $1$ on the bonds and $b(x_i)$ on the fields. Away from the coordinate hyperplanes $z_i=0$, the Hessian of the negative log density equals
+\begin{equation*}
+ A\,\nabla^2_{y,x}\log Z(y,\sqrt v x)\,A+
+ \operatorname{diag}\Big(I,\big(-b(x_i)[(b'+fb)'(x_i)+k_i b'(x_i)]\big)_{i=1}^n\Big).
+\end{equation*}
+The first term is positive semidefinite. The second is at least $\operatorname{diag}(I,\kappa I)$ with $\kappa=\delta\inf b>0$ by \eqref{e:speed}. At each hyperplane the normal derivative of the negative log density jumps upwards by $b'(u-)-b'(u+)>0$. The lower curvature bound holds globally by restriction to lines, using continuity for lines contained in the hyperplanes.
+
+In either case denote the field coordinates by $z$ and their curvature bound by $\kappa$, with $z=x$ and $\kappa=1-a^2$ if $a<1$. Rescaling to $(y,\sqrt\kappa z)$ gives a potential with curvature at least one. The logarithmic Sobolev inequality and Herbst's argument give \eqref{e:mgf} in these coordinates with constant one. For the nonsmooth potential one can first convolve the potential with smooth compactly supported approximate identities. The convolution preserves the curvature bound and a common quadratic lower bound up to a linear term. Dominated convergence passes the moment estimate to the limit. Returning to $(y,x)$ costs at most $\max(1,\sup b/\sqrt\kappa)$ in the Lipschitz constant, with $b=1$ when $a<1$. Functions of $y$ alone have unchanged Lipschitz constants. Taking the second derivative at $\lambda=0$ proves the variance bound.
+\end{proof}
+
+\section{The range of the field}
+
+\begin{proof}[Proof of Proposition~\ref{p:range}]
+For $1\le a\le4/3$, take $u=-t$. The first inequality of \eqref{e:cut} is strict since $D_-$ in the preceding proof increases strictly on $(-\infty,-t)$ from zero. For the second one,
+\begin{equation*}
+ -f(-t)=\sqrt{a^2-1}-t
+ \qquad\text{and}\qquad
+ \frac{\int_{-t}^{\infty}r(s)\dd s}{r(-t)}
+ \le t+\sqrt{\frac\pi2}\frac{e^{(a^2+t^2)/2}}{a}.
+\end{equation*}
+Here $r$ is increasing on $[0,t]$ since $f(0)=0$ and $f'\ge0$ on this interval. Also $r(t)=a e^{-t^2/2}$. Both $t$ and $\sqrt{a^2-1}-t$ are increasing on $[1,4/3]$. Indeed $t'=(1/\sqrt{a^2-1}-t)/a>0$ on $(1,4/3]$ and $(\sqrt{a^2-1}-t)'=(\sqrt{a^2-1}+t)/a$. The function $e^{a^2/2}/a$ is increasing as well. At $a=4/3$ one has $0.596<t<0.597$ and
+\begin{equation*}
+ \sqrt{a^2-1}-t<0.287
+ \qquad\text{and}\qquad
+ \sqrt{\pi/2}\,e^{(a^2+t^2)/2}/a<2.75.
+\end{equation*}
+For example the bounds on $t$ follow by testing $\cosh(4t/3)$ at the two rational endpoints. The displayed bounds also follow from $\pi<22/7$ and the exponential series through degree ten with the tail bounded by twice the next term for arguments in $[0,1.1]$. Since $0.287(0.597+2.75)<1$, the second inequality of \eqref{e:cut} follows.
+
+Taking $u=0$ instead makes the second inequality automatic. By symmetry the first one becomes \eqref{e:easy}, whose left side is bounded above by $c\sqrt{\pi/2}\,e^{a^2/2}$.
+\end{proof}
+
+\section{Application to the product torus}
+
+Let $V=(\mathbb Z/L\mathbb Z)^d$ with $L\ge3$ and $n=L^d$. Take $s_{ij}=\beta/\sqrt{2d}$ on nearest-neighbor edges and zero otherwise. For independent Gibbs replicas at the same disorder put $X_i^{ab}=\sigma_i^a\sigma_i^b$ and $Q^{ab}=n^{-1}\sum_i X_i^{ab}$. Let $S$ be the nearest-neighbor averaging matrix.
+
+\begin{corollary}\label{c:torus}
+Assume the project results in \cite{local,bridge,shift,poly} with the concentration steps replaced as below. Under the condition of Theorem~\ref{t:concentration}, for each fixed $\beta>0$ there is $\eta=\eta(\beta,h,v)>0$ such that for $3\le L\le d^\eta$,
+\begin{equation*}
+ \frac1n\sum_i \E\big((S X^{12})_i-Q^{12}\big)^2\longrightarrow0 .
+\end{equation*}
+The global overlap array on each fixed finite set of replicas converges in law to the Ruelle probability cascade with the SK Parisi measure at $(\beta^2,h,v)$.
+\end{corollary}
+
+\begin{proof}
+We verify the uses of the field restriction in the project papers. In the local proof \cite[Lemma~2.1]{local}, the test is $n^{-1}\sum_i d_i\psi(H_i,U_i^1,e_i)$, where $|d_i|\le1$, $U_i^1=\sum_j s_{ij}J_{ij}e_j$ and $\psi$ is bounded Lipschitz. Given $(y,x)$ each sign enters only its own summand, since $H_i=\sqrt v x_i e_i$ and $U_i^1=e_i\sum_j s_{ij}y_{ij}$. The conditional mean is $O(n^{-1/2})$-Lipschitz by the sign law in the proof of Theorem~\ref{t:concentration} and the row sum bound
+\begin{equation*}
+ \sum_i\Big(\sum_j s_{ij}\Delta y_{ij}\Big)^2\le2\beta^2\sum_{i<j}(\Delta y_{ij})^2.
+\end{equation*}
+Thus Hoeffding's inequality conditionally and \eqref{e:mgf} give exponentially small tails in $n$ at each fixed positive deviation. This supplies the required net estimate. The other local inputs on pressure, single-spin tests and two moments apply to all the present fields as explained in the final section of \cite{poly}.
+
+For the connected-set identities take the marks of \cite[Section~2]{bridge} with projection rank at most $ne^{-\gamma d}$, $0<\gamma\le1/2$. Let $\lambda=\gamma/100$. If the local tests $G_i$ in the gauged inputs have supremum and Lipschitz norms at most $e^{\lambda d}$ and the coordinate lists have multiplicity at most $d^{10}$, then $n^{-1}\sum_i d_i G_i$ has Lipschitz constant at most $d^5e^{\lambda d}/\sqrt n$. By \eqref{e:mgf} its centered tails at $e^{-4\lambda d}$ are at most
+\begin{equation*}
+ 2\exp\big(-C_1 n d^{-10}e^{-10\lambda d}\big).
+\end{equation*}
+As in \cite[Section~2]{shift}, take internal nets of the signed mark vectors of normalized Euclidean radius $e^{-6\lambda d}$ and log cardinality at most $n\exp(-\gamma d+o(d))$. Use the tail bound for each net vector, bound the maximum by $2e^{\lambda d}$ on the exceptional set, and pay $2e^{-5\lambda d}$ for the approximation. Choosing the signs to remove the absolute values gives
+\begin{equation*}
+ n^{-1}\sum_i\big|\E[(F_i-\E F_i)G_i]\big|\le e^{-3\lambda d}
+\end{equation*}
+for all sufficiently large $d$. This is the assertion needed in \cite[Lemma~2.1]{shift}. Its compensation and conditional sign calculation in Section~3 uses only fixed $h$, $v>0$ after this estimate. The path comparison in Section~4 there already holds at every fixed mean. Hence the deletion and raw product identities in \cite[Theorem~1.1]{bridge} apply. The rare-event comparison and the proof of the bottom atom in \cite{poly} also allow every fixed mean. The result follows from \cite[Theorem~1.1 and the final section]{poly}.
+\end{proof}
+
+\section{A limitation of the change of variables}
+
+For any increasing smooth change of variable $x=\phi(z)$ with positive speed $b(x)$ making both scalar densities log-concave, one necessarily has
+\begin{equation}\label{e:nec}
+ c\le \frac{r(x)}{\int_x^\infty r(s)\dd s}
+      +\frac{r_c(x)}{\int_{-\infty}^x r_c(s)\dd s}
+ \qquad(x\in\R).
+\end{equation}
+Indeed the right tail of the first transformed density and the left tail of the second are log-concave, by integration of log-concave functions over half-lines. Their hazard rate and reverse hazard rate are respectively increasing and decreasing in $x$. Taking logarithmic derivatives gives
+\begin{equation*}
+ -f(x)-\frac{r(x)}{\int_x^\infty r(s)\dd s}
+ \le\frac{b'(x)}{b(x)}
+ \le -f(x)-c+\frac{r_c(x)}{\int_{-\infty}^x r_c(s)\dd s}.
+\end{equation*}
+This proves \eqref{e:nec}. The same argument applies to a positive continuous piecewise smooth speed by continuity of \eqref{e:nec}. At $x=0$ and fixed $c>0$ the right side of \eqref{e:nec} tends to zero as $a\to\infty$. For the second denominator this follows by integrating over $[-a-1,-a]$. Thus the two-density condition has a genuine obstruction at large mean. This calculation leaves open concentration of the full gauged law outside the range of Theorem~\ref{t:concentration}.
+
+\begin{thebibliography}{9}
+\raggedright
+\bibitem{local} EA project. The local overlap array at identical disorder. \texttt{EA\_local\_RPC.tex}.
+\bibitem{bridge} EA project. Long paths as probes of joint overlaps. \texttt{EA\_bridge.tex}.
+\bibitem{shift} EA project. Shifted Gaussian fields in the connected-set identities. \texttt{EA\_shifted\_bridge.tex}.
+\bibitem{poly} EA project. The polynomial-side torus argument. \texttt{EA\_polynomial\_torus.tex}.
+\end{thebibliography}
+\end{document}

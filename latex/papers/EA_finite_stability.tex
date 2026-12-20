@@ -1,0 +1,205 @@
+\documentclass[11pt]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,microtype}
+\usepackage[margin=1.02in]{geometry}
+\usepackage[hidelinks]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{proposition}[theorem]{Proposition}
+\newcommand{\E}{\mathbb E}
+\newcommand{\Prob}{\mathbb P}
+\newcommand{\N}{\mathbb N}
+\newcommand{\R}{\mathbb R}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\1}{\mathbf 1}
+\newcommand{\TV}{\mathrm{TV}}
+\newcommand{\dist}{\mathrm{dist}}
+\newcommand{\dd}{\,\mathrm d}
+\title{A finite test for uniform stability of Gaussian Edwards--Anderson ground states}
+\author{Research note}
+\date{17 December 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+A calculation in a single free cube gives a simultaneous lower bound for the squared site overlap threshold in every larger window and every containing free cube. The two statistics are a short displacement tie density and the distance of an ordinary conditional bond probability from a finite grid. The bound is unconditional in every dimension. Under the two archived planar stationary inputs, the resulting computable factor multiplying the lower scale $1/(mr)$ tends to infinity, with $m$ the number of ambient bonds and $r$ the side of the window. The argument transfers whole lists of local bond changes at a tie by coupling quantiles of a single switching threshold. It supplies a way of certifying a requested factor by finite computations. We do not obtain a power law or a numerical evaluation of the factor.
+\end{abstract}
+
+\section{The finite test}\label{sec:test}
+Let $d\ge2$, let $\Lambda_L:=\{1,\dots,L\}^d$ carry $m$ nearest-neighbor bonds and let $J$ be independent standard Gaussian scores on them. A word $u$ consists of products $u_{xy}=\sigma_x\sigma_y$ of Ising spins on these bonds. Write $u(J)$ for the maximizing word of $J\cdot u$. This word is almost surely unique by the Gaussian density. The boundary is free. For a contained cube $W$ of side $r\ge2$, let $n:=r^d$ and set
+\begin{equation*}
+ K:=(1-p)J+\sqrt{p(2-p)}Z,\qquad Q:=n^{-1}\sum_{x\in W}\sigma_x(J)\sigma_x(K),\qquad \widehat C(p):=\frac{\E Q^2-1/n}{1-1/n},
+\end{equation*}
+where $p\in[0,1]$, $Z$ is an independent copy of $J$ and the spin representatives are arbitrary. For $a\in(0,1)$ let $p_a:=\inf\{p\in[0,1]:\widehat C(p)\le a\}$. Independent disorder gives $\widehat C(1)=0$ by the vertex sign symmetry.
+
+For distinct $x,y$, write $d_J(x,y)$ for the right density at zero of half the absolute difference of the two maximum scores with $\sigma_x\sigma_y=1$ and $-1$, respectively. The subscript specifies the ensemble and this density is deterministic. Put $d_J(x,x):=0$ and
+\begin{equation*}
+ D_W:=n^{-2}\sum_{x,y\in W}d_J(x,y).
+\end{equation*}
+We recall the tie formula in Section~\ref{sec:ties}.
+
+Choose integers $1\le k\le b$ and $4b\le R\le r$. Perform the following experiment in the \emph{free cube of side $R$}. Translate $B_b:=\{-b,\dots,b\}^d$ by a uniformly chosen center for which it fits, independently of the disorder. All observations in the experiment use coordinates relative to that center. Let $X$ be the vector of raw scores of the $q:=2bd(2b+1)^{d-1}$ bonds in $B_b$, and let $U$ be the restriction of the optimizing word to those bonds. The center is omitted from $X$. Write $e_i$ for the $i$th coordinate vector, $f_{ij}:=\{j e_i,(j+1)e_i\}$ and $G_M:=\{0,1/M,\dots,1\}$ for $M\in\N$. Define
+\begin{align*}
+ a_{R,b,i}(k)&:=\frac{1}{k}\E_{\rm center} d_J(0,k e_i),\\
+ A_{R,b,i}(k,M)&:=\frac{1}{k}\sum_{j=0}^{k-1}\E\dist\big(\Prob(U_{f_{ij}}=1\mid X),G_M\big).
+\end{align*}
+Thus $A$ uses the actual optimizer in an ordinary experiment, with no conditioning on a tie. Set
+\begin{equation*}
+ c_d:=2+4\sqrt{2^{d+1}d}\qquad\text{and}\qquad \Delta_{R,b}:=2c_d q^{3/4}R^{-1/4}.
+\end{equation*}
+
+\begin{theorem}\label{th:finite}
+For every $M\in\N$ and the sizes above, put
+\begin{equation}\label{eq:B}
+ B:=\frac{2d^2 b+2dk}{R}+\sum_{i=1}^d\left[a_{R,b,i}(k)+10\sqrt{Mk\big(2A_{R,b,i}(k,M)+\Delta_{R,b}\big)}\right].
+\end{equation}
+For all $L\ge r\ge R$ and all placements of $W$,
+\begin{equation*}
+ \frac{D_W}{r}\le B,\qquad 1-\widehat C(p)\le4\sqrt{pmrB}\qquad\text{and}\qquad p_a\ge\frac{(1-a)^2}{16mrB}.
+\end{equation*}
+\end{theorem}
+
+The next consequence uses two explicit hypotheses about the square, recorded as inputs (i) and (ii) in the section on sparse spin constraints in \cite{square}. They are earlier project conclusions J27, J33--J34 and S10, S13. Their proofs are outside this note. We state exactly what is needed.
+\begin{enumerate}
+\item[(H1)] In the stationary local limit of the rooted free-square experiment, given all the raw disorder, the probability of a positive product on each bond belongs to $G_6$ almost surely. This follows, in particular, from uniform weights on a deterministic number $N\in\{1,2,3\}$ of words.
+\item[(H2)] For fixed $k$, the density $d_J(x,x+k e_i)$ averaged over all fitting translates in a free square tends to $d_*(k e_i)$ as the side tends to infinity, with $\lim_{k\to\infty}d_*(k e_i)/k=0$ in both directions.
+\end{enumerate}
+
+\begin{corollary}\label{cor:effective}
+Assume (H1)--(H2). Given any rational $F>0$, there is a terminating algorithm returning a finite $R_F$ that certifies
+\begin{equation*}
+ mr p_a\ge F(1-a)^2
+\end{equation*}
+simultaneously for every $a\in(0,1)$, every $L\ge r\ge R_F$ and every window. Equivalently one can compute a nondecreasing unbounded sequence of certified factors from increasingly large free cubes. One can restrict the reference cube sides used at $r$ to $R\le h(r)$ for any prescribed computable nondecreasing unbounded $h(r)\le r$.
+\end{corollary}
+The point of Theorem~\ref{th:finite} is the uniformity beyond the reference size. Even without (H1)--(H2), any individual successful test in \eqref{eq:B} certifies the displayed inequality of Corollary~\ref{cor:effective}. No lower bound on the growth rate of the factors follows from the two qualitative inputs alone in our proof. The same implication applies in other dimensions with $G_6$ replaced by a fixed $G_M$, if the corresponding two inputs hold.
+
+\section{Density and rotation}\label{sec:ties}
+For a mark $e$, let $u^+$ and $u^-$ maximize the score off $e$ subject to $u_e=1$ and $-1$, respectively. They depend only on the off-mark scores. Let
+\begin{equation*}
+ T_e:=\frac12\sum_{f\ne e}J_f(u^-_f-u^+_f)\qquad\text{and}\qquad I_e:=\{f:u^+_f\ne u^-_f\}.
+\end{equation*}
+The optimizer at $e$ has sign $+1$ if and only if $J_e>T_e$ off a null set. Denote the standard normal density and distribution function by $\phi$ and $\Phi$. On an ordered simple path $P$ from $x$ to $y$ and $e\in P$, let $H_{P,e}(I)$ be the indicator that $e$ is the first member of $I$ on $P$ and $|P\cap I|$ is odd.
+
+\begin{lemma}\label{lem:ties}
+For all such paths,
+\begin{equation}\label{eq:tie}
+ d_J(x,y)=2\sum_{e\in P}\E\big[\phi(T_e)H_{P,e}(I_e)\big].
+\end{equation}
+The densities form a pseudometric, with $d_J(x,y)\le\|x-y\|_1$. Also $1-\widehat C(p)\le4\sqrt{pmD_W}$.
+\end{lemma}
+
+\begin{proof}
+Each unordered maximizing facet $F$ ties exactly two words in its relative interior up to surface null sets. Indeed, three distinct cube vertices are affinely independent. Write $I_F$ for their differing coordinates, $k_F:=|I_F|$, $\nu_F$ for the standard Gaussian measure in the supporting hyperplane of the facet and $w_F:=\nu_F/\sqrt{2\pi k_F}$. In the two pair sectors, fix the two winning words in advance. On the resulting polyhedral cell the signed half-difference of the optimal scores is linear with gradient of norm $\sqrt{k_F}$ when the words differ on $k_F$ bonds. Slicing the cell at signed half-difference zero gives $w_F$ per side for the corresponding maximizing facet. This follows by orthogonal coordinates and dominated convergence, since other tie planes have null measure on this slice. Cells meeting the slice only in lower dimension give zero. Thus $d_J(x,y)=2\sum_F w_F\delta_F(x,y)$ where $\delta_F$ indicates opposite pair products. It is a cut pseudometric because the ratio of the two spin words assigns one of two signs to every vertex.
+
+For $e\in I_F$, expressing $F$ as a graph over the scores off $e$ has area multiplier $\sqrt{k_F}$. Hence $w_F$ is the integral of $\phi(T_e)$ over the off-mark inputs giving this facet, under their product Gaussian law. The unique two sector optima at a fixed off-mark input show that $\sum_{F:e\in I_F}w_F\le\phi(0)$. Assign a separating facet to its first changed bond to get \eqref{eq:tie} and the distance bound.
+
+Set $\theta:=\arccos(1-p)$. The arc $J\cos t+Z\sin t$ for $0\le t\le\theta$ crosses the supporting hyperplane of $F$ with probability $\theta/\pi$, by the uniform phase of the one-dimensional projection. At the crossing time the independent tangential coordinates are standard Gaussian, giving crossing probability $(\theta/\pi)\nu_F$ for $F$. Multiple ties have probability zero on the arc by the same conditioning. With $\bar\delta_F:=n^{-2}\sum_{x,y\in W}\delta_F(x,y)$, a union bound and Cauchy--Schwarz give
+\begin{equation*}
+ 1-\E Q^2\le\frac{2\theta}{\pi}\sum_F\nu_F\bar\delta_F\le\frac{2\theta\sqrt{2\pi}}{\pi}\sqrt{m\phi(0)D_W/2}\le 2\sqrt{pmD_W},
+\end{equation*}
+where $\theta\le\pi\sqrt{p/2}$. Divide by $1-1/n\ge1/2$.
+\end{proof}
+
+\section{Total variation in a finite cube}\label{sec:tv}
+Write $\mathcal L_{s,b}$ for the ordinary law of $(X,U)$ in the experiment of Section~\ref{sec:test}, using a uniform fitting center in a window of side $s$ in any free ambient cube. The ambient cube and placement are implicit. Total variation is the supremum over events.
+
+\begin{lemma}\label{lem:tv}
+There is a common stationary limit $\mathcal L_{\infty}$ of the ordinary experiments, with
+\begin{equation}\label{eq:tv}
+ \|\mathcal L_{s,b}-\mathcal L_{\infty}|_{B_b}\|_{\TV}\le c_d q^{3/4}s^{-1/4}\qquad(s\ge4b).
+\end{equation}
+In particular two such laws at sides $s,s'\ge R$ differ by at most $\Delta_{R,b}$.
+\end{lemma}
+
+\begin{proof}
+Gauge the raw scores by the optimizer, writing $Y_f:=J_f u_f(J)$. Multiplication by any vertex sign pattern acts transitively and freely on bond words modulo a global sign. Consequently $u(J)$ is uniform and independent of $Y$. On a window of side $s$, the density of the restricted $Y$ relative to product Gaussian is bounded by $2^{s^d-1}$ by summing over the possible local vertex gauges. It is supported on the convex cone $C$ of scores where no flip of strictly interior sites improves the all-plus state. The Gaussian probability of $C$ is $2^{-(s-2)^d}$ by the same symmetry for the strictly interior spins with fixed plus perimeter. Thus the entropy of the restriction relative to the Gaussian conditioned on $C$ is at most $2d s^{d-1}$.
+
+For clarity, a Gaussian measure $P$ restricted and normalized on a convex cone satisfies $\E_P e^{\lambda(g-\E_Pg)}\le e^{\lambda^2 a^2}$ for any $a$-Lipschitz $g$. Indeed, for $x,y\in C$,
+\begin{equation*}
+ \frac{\lambda(g(x)-g(y))}{2}-\frac{\|x-y\|^2}{8}\le\frac{\lambda^2 a^2}{2}.
+\end{equation*}
+The midpoint Pr\'ekopa--Leindler inequality states that $h((x+y)/2)\ge\sqrt{f(x)j(y)}$ on Euclidean space for nonnegative integrable functions implies $\int h\ge\sqrt{\int f\int j}$. Apply this with the density of $P$ multiplied by $e^{\lambda g}$, $e^{-\lambda g}$ and $e^{\lambda^2a^2/2}$ for $f,j,h$, respectively, and use Jensen. The entropy inequality obtained by applying Jensen to the density ratio then bounds the change of mean under entropy $H$ by $2a\sqrt H$, optimizing in $\lambda$ in both directions.
+
+For an event test of $(X,U)$, smooth in $X$ only by adding independent Gaussian noise of standard deviation $t>0$. Its mean changes by at most $qt$. In fact, for a fixed increment $v$ in one coordinate, replacing $X$ by the shifted scores and recomputing the word changes the joint law by at most $\phi(0)|v|$ in total variation. Keeping the old word costs at most another $\phi(0)|v|$ because the full word switches only at its one threshold. Translation invariance of total variation, telescoping coordinate shifts and $2\phi(0)\E|Z_1|\le1$ give the claim. Here $Z_1$ denotes one standard Gaussian coordinate. The smoothed test has Euclidean Lipschitz constant at most $1/t$ at each word by projection onto the displacement direction. Average over the independent uniform vertex gauge to obtain the same Lipschitz bound as a function of $Y$.
+
+The spatial average of this test over $(s-2b)^d$ centers has Lipschitz constant at most $\sqrt q/(t(s-2b)^{d/2})$ by Cauchy--Schwarz, since each coordinate occurs at most $q$ times. Its expectations under two restrictions to the same window thus differ by at most $4\sqrt{2^{d+1}dq}/(t\sqrt s)$ by the common cone estimate. The second restriction may be taken from a uniform fitting translate of this window in a much larger free cube. As the larger side tends to infinity with $s,b$ fixed, its two-stage center distribution differs in total variation by $o(1)$ from the uniform fitting center for $B_b$ there, since only a boundary fraction $O_d(s/\text{side})$ can affect the comparison. Removing both smoothings and taking $t=q^{-1/4}s^{-1/4}$ gives the right side of \eqref{eq:tv} for the limit superior of this distance. Taking the first window to be a free cube shows the family is Cauchy at each fixed $b$. Its total variation limits are consistent and stationary because translating the root by any fixed displacement or changing the fixed margin affects a vanishing fraction of centers. This proves \eqref{eq:tv}.
+\end{proof}
+
+\section{Transferring the changed bonds at a tie}\label{sec:quantiles}
+Take two experiments as in Lemma~\ref{lem:tv}, calling the reference experiment $0$ and the other $1$. For a bond $e$ of $B_b$ write $Y$ for the observed raw scores other than $e$. Its distribution is common to the experiments. Set
+\begin{equation*}
+ A_e:=\E_0\dist\big(\Prob_0(U_e=1\mid X),G_M\big)\qquad\text{and}\qquad \Delta:=\|\mathcal L_0-\mathcal L_1\|_{\TV},
+\end{equation*}
+where $\mathcal L_l$ denotes the ordinary experiment law on $B_b$. Expectations of functions of $T_e,I_e$ in these experiments include the uniform choice of center.
+
+\begin{lemma}\label{lem:match}
+Let $S$ be any set of $k\ge1$ observed bonds. For every measurable $0\le H(y,A)\le1$ of the off-mark observations and $A\subseteq S$,
+\begin{equation}\label{eq:match}
+ \left|\E_0\big[2\phi(T_e)H(Y,I_e\cap S)\big]-\E_1\big[2\phi(T_e)H(Y,I_e\cap S)\big]\right|\le 10\sqrt{Mk(2A_e+\Delta)}.
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+\emph{Step 1. A coupling of scalar thresholds.}
+In experiment $l\in\{0,1\}$ put $W_l:=\Phi(T_e)$ and let $F_l(y,s):=\Prob_l(W_l\le s\mid Y=y)$. Up to Lebesgue null sets in $s$, this equals the conditional probability of $U_e=1$ when $\Phi(J_e)=s$ and $Y=y$. Since $\Phi(J_e)$ is independent uniform, marginalizing the ordinary law to $(X,U_e)$ gives
+\begin{equation*}
+ \E\int_0^1|F_0(Y,s)-F_1(Y,s)|\dd s\le\Delta\qquad\text{and}\qquad A_e=\E\int_0^1\dist(F_0(Y,s),G_M)\dd s.
+\end{equation*}
+Round $F_0(y,\cdot)$ pointwise to the nearest grid value, rounding ties up. This is a distribution function $F_*(y,\cdot)$ of $M$ equally weighted points with repetitions allowed. Indeed it jumps when $F_0$ first reaches successive half-grid levels. For any two distribution functions on $[0,1]$, the integral of their absolute difference equals the integral of the absolute difference of their generalized inverses. This is Fubini applied to the area between the graphs.
+
+Given $y$, choose $j$ uniformly in $\{1,\dots,M\}$ and two independent uniform variables $V_0,V_1$ on $((j-1)/M,j/M)$. Set $W_l=F_l^{-1}(y,V_l)$ and complete each sample independently using its conditional law given $(y,W_l)$. The values $F_*^{-1}(y,V_l)$ are identical, so by the area identity
+\begin{equation}\label{eq:distance}
+ \E |W_0-W_1|\le 2A_e+\Delta=:u.
+\end{equation}
+Conditional on $y$, the joint sample law is dominated by $M$ times the independent product of the two conditional laws. This holds first for $(V_0,V_1)$ relative to independent uniforms on the full unit interval, then after applying the two separate sampling kernels.
+
+\smallskip
+\noindent\emph{Step 2. A transverse derivative bound.}
+Write $g(s):=2\phi(\Phi^{-1}(s))$ on $(0,1)$ with zero endpoint values. Temporarily use the independent conditional product given $y$, still integrating over the common $y$. For $f\ne e$ in $S$, expose both centers and both exteriors and all observed scores other than $e,f$. The remaining common $J_f=x$ is standard Gaussian. In each experiment the two optimized $e$-sector scores, with $J_e$ removed, are maxima of at most two affine functions of $x$ with slopes in $\{-1,1\}$. Thus the two thresholds are affine on a common partition with at most five intervals. The slope $a_l$ is in $\{0,1,-1\}$ and satisfies $|a_l|=\1_{\{f\in I_e^{(l)}\}}$ almost everywhere, with $I_e^{(l)}$ the changed set of experiment $l$.
+
+On any interval with different slopes the function $W_0-W_1$ is strictly monotone and
+\begin{equation*}
+ \left|\frac{\mathrm d}{\mathrm d x}(W_0-W_1)\right|=\frac12|a_0g(W_0)-a_1g(W_1)|\ge\frac12\min(g(W_0),g(W_1)).
+\end{equation*}
+For any $v>0$, integrating on $|W_0-W_1|\le v$ therefore costs at most $4\phi(0)v$ per interval for the minimum weight. This estimate avoids a Gaussian tail cutoff. Summing the five intervals, the $k$ bonds and restoring the factor $M$ yields, in our coupling,
+\begin{equation*}
+ \E\left[\min(g(W_0),g(W_1))\1_{\{|W_0-W_1|\le v,\ I_e^{(0)}\cap S\ne I_e^{(1)}\cap S\}}\right]\le10Mkv.
+\end{equation*}
+If $e\in S$ it always belongs to both changed sets.
+
+\smallskip
+\noindent\emph{Step 3. The weighted comparison.}
+The derivative of $g$ is $-2\Phi^{-1}(s)$ and has $L^2(0,1)$ norm $2$. Hence $|g(s)-g(s')|\le2|s-s'|^{1/2}$. The common observation $y$, the bound $0\le g\le1$, Step 2 and \eqref{eq:distance} bound the left side of \eqref{eq:match} by $2\sqrt u+u/v+10Mkv$. Taking the infimum over $v>0$ gives \eqref{eq:match}.
+\end{proof}
+
+\section{Proofs and computation}\label{sec:proof}
+\begin{proof}[Proof of Theorem~\ref{th:finite}]
+For each $i$ use the path from $0$ to $ke_i$ in the uniformly centered experiments at $R$ and at $r$. Apply Lemma~\ref{lem:match} with $S$ the path bonds and $H$ the first-change indicator of \eqref{eq:tie}. Lemma~\ref{lem:tv} and Jensen's inequality show that the average of $d_J(0,k e_i)/k$ in the window experiment is at most the $i$th bracket in \eqref{eq:B}.
+
+Route two independent uniform vertices of $W$ one coordinate at a time in a fixed order. Along the $i$th leg, measure distance from the smaller coordinate to the larger one. Starting after an independent uniform offset in $\{0,\dots,k-1\}$ use successive complete $k$-steps and discard at most $2k$ unit steps at the ends, discarding the entire leg when it is shorter than the offset. Lemma~\ref{lem:ties} bounds the discarded cost by $2k$. A particular positive $k$-step can be used with probability at most $1/(kr^{d-1})$ since the other coordinates are uniform and the offset must lie in one residue class. After dividing by $r$, the bound from all steps with a fitting $B_b$ at the lower endpoint is at most the centered mean density divided by $k$. For all other steps it is at most $1-(1-2b/r)^d\le2db/r$ by the unit distance bound. Sum over $i$ and use $r\ge R$. This proves $D_W/r\le B$. The other conclusions follow from Lemma~\ref{lem:ties}.
+\end{proof}
+
+\begin{proof}[Proof of Corollary~\ref{cor:effective}]
+For fixed $k$ and $b=b(R)\to\infty$ with $b=o(R^{1/(3d)})$, we have $\Delta_{R,b}\to0$. Under (H2), $a_{R,b,i}(k)\to d_*(k e_i)/k$ as $R\to\infty$, since the fraction of omitted centers vanishes and the normalized density is bounded by one. For $M=6$, replacing the reference law by $\mathcal L_\infty|_{B_b}$ changes each summand of $A_{R,b,i}$ by at most the total variation bound in \eqref{eq:tv}. Indeed both laws have the same raw marginal and distance to the grid is $1$-Lipschitz. Conditional expectations of the sign indicator given the raw scores in $B_b$ converge in $L^1$ to its conditional expectation given all scores by martingale convergence. Hypothesis (H1) therefore gives $A_{R,b,i}(k,6)\to0$. First choose fixed $k$ large using (H2), then let $R$ grow. The infimum of \eqref{eq:B} over these finite tests is zero.
+
+To make the search effective, enumerate the triples $(R,b,k)$ satisfying the size conditions, and approximate their tests from above to error tending to zero, for example $1/R$. Stop once the certified upper bound is less than $1/(16F)$. We justify finite evaluation below. Taking the largest certified factor so far gives an unbounded nondecreasing sequence, using zero before any tests. Restricting to $R\le h(r)$ preserves the conclusion by eventual inclusion of every fixed triple.
+\end{proof}
+
+\begin{proposition}\label{prop:compute}
+Both reference statistics admit deterministic finite upper and lower approximations with arbitrarily prescribed rational error. For fixed $d$ and $M=6$, the number of bit operations sufficient for an upper approximation of \eqref{eq:B} to error $1/R$ is at most $\exp(C_d R^{2d})$ for a dimension-dependent constant $C_d$.
+\end{proposition}
+\begin{proof}
+Let $N:=R^d$ and $m_0:=d(R-1)R^{d-1}$. Truncate and round each raw score to a grid of mesh $h$ between $-T$ and $T$, with deterministic endpoint saturation and a fixed tie rule for maximizing the rounded score. Outside a set of probability at most $2m_0e^{-T^2/2}$ every coordinate changes by at most $h$. Each distinct pair of words has a raw score difference of variance at least four. The chance that any gap between distinct words is at most $2m_0h$ in absolute value is at most $4^N m_0 h$ by the Gaussian density. Outside the union of these exceptions the optimizer and both prescribed-sign sector winners of every marked bond are unchanged. For each $e$ the switching threshold changes by at most $m_0h$. Thus \eqref{eq:tie}, divided by $k$, incurs error at most $2m_0e^{-T^2/2}+4^N m_0h+m_0h$, using that $2\phi$ is bounded by one and $1$-Lipschitz.
+
+For the statistic $A$ let $U'$ be the rounded optimizer. Conditional on the continuous observations $X$, the conditional law of $U'$ depends on $X$ only through its rounding. Indeed the center and all unobserved scores in relative coordinates are independent of $X$, with the off-patch scores sampled according to the chosen center. The change from $\Prob(U_e=1\mid X)$ to $\Prob(U'_e=1\mid X)$ has mean absolute value at most the probability of the preceding exceptions. The distance to the grid is $1$-Lipschitz. To evaluate the rounded statistic, if a particular rounded observation has probability $p$ and its joint probability with a positive rounded product is $p_+$, its contribution is $\min_{g\in G_M}|p_+-gp|$. This expression avoids divisions by small probabilities.
+
+The finite grid probabilities are normal integrals of intervals. One may approximate them, and the weights $2\phi$ in \eqref{eq:tie}, by rational intervals using the exponential power series with remainder and ordinary interval arithmetic. In particular $T=N$ and a dyadic mesh of order $2^{-4N}$ give exponentially small errors for fixed $d$ as $R\to\infty$. The grid has $\exp(O_d(N))$ points per bond. Enumerating complete rounded arrays, centers and words, and grouping the resulting observations costs $\exp(O_d(N^2))$ arithmetic operations even with naive pairwise grouping. Using $C_d' N^2$ bits of absolute accuracy per grid probability and density, with $C_d'$ sufficiently large, bounds the accumulated error by $e^{-N}$, since all probabilities and weights are bounded by one and the number of terms is at most $\exp(O_d(N^2))$. The arguments of the exponentials are polynomially bounded in $N$, including the rounded thresholds. Power series with polynomially many terms and working bits suffice on such a range by the factorial remainder bound. Fixed constants such as $\pi$ can for instance be evaluated by the convergent arctangent series at $1/2$ and $1/3$, using $\pi/4=\arctan(1/2)+\arctan(1/3)$. Square roots propagate an input error $\epsilon$ to at most $\sqrt\epsilon$, and ordinary bisection handles rounding. Consequently the error in \eqref{eq:B} is less than $1/R$ for large $R$. The finitely many smaller sizes, or a requested higher accuracy, are handled by increasing $T$ and decreasing $h$ and the arithmetic error until the explicit bounds suffice.
+\end{proof}
+
+In particular one can take $h(r)=\lfloor(\log r)^{1/(2d)}\rfloor$ in Corollary~\ref{cor:effective}, testing all reference cubes up to this side with a number of operations polynomial in $r$. This is a complexity bound for a search. The mesh sizes and transport constants make direct enumeration unattractive. A cheaper statistical estimate of $A$ uses $t$ independent completions at each sampled $X$, including an independent center at each completion. Replacing the conditional probability by the frequency costs at most $1/(2\sqrt t)$ in expected absolute error by the binomial variance. Averaging over $s$ independent observations then has expected absolute sampling error at most $1/(2\sqrt s)$ for the bounded statistic. Such estimates require uncertainty bounds before use as certificates.
+
+\begin{thebibliography}{1}
+\bibitem{square} EA model project, \emph{EA\_square\_v5.tex}, Section \emph{Sparse spin constraints and boundary traces}, inputs (i)--(ii), and \texttt{PLANAR\_NOTES.md}, entries J27, J33--J34, S10 and S13.
+\end{thebibliography}
+\end{document}

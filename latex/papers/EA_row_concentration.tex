@@ -1,0 +1,281 @@
+\documentclass[11pt]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,microtype,amsthm}
+\usepackage[a4paper,margin=1.05in]{geometry}
+\usepackage[colorlinks=true,allcolors=blue]{hyperref}
+\newcommand{\E}{\mathbb E}
+\newcommand{\Cov}{\operatorname{Cov}}
+\newcommand{\Var}{\operatorname{Var}}
+\newcommand{\av}[1]{\langle #1\rangle}
+\newcommand{\dd}{\,\mathrm d}
+\newcommand{\one}{\mathbf 1}
+\newcommand{\sech}{\operatorname{sech}}
+\newcommand{\pn}[1]{\|#1\|_{2,n}}
+\newcommand{\bn}[1]{\|#1\|_{1,n}}
+\newcommand{\R}{\mathbb R}
+\newcommand{\HH}{\mathcal H}
+\newcommand{\FF}{\mathcal F}
+\newcommand{\LL}{\mathcal L}
+\newcommand{\CC}{\mathcal C}
+\newcommand{\PP}{\mathbb P}
+\newcommand{\tr}{\operatorname{tr}}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\numberwithin{equation}{section}
+\setlength{\emergencystretch}{1em}
+\newcommand{\Ev}{\mathcal E}
+\newcommand{\HS}{\mathrm{HS}}
+\newcommand{\op}{\mathrm{op}}
+\title{Concentration of local overlaps in a finite Gaussian recursion}
+\author{EA project research draft}
+\date{17 December 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+We prove that local overlaps concentrate around a deterministic nondecreasing profile conditional on the level at which two samples separate. The potential at the first level can contain Bernoulli activation variables as well as Gaussian disorder. A summation by parts controls the conditional magnetizations at a minimum of the penalized negative pressure. Splitting a Gaussian increment controls the remaining covariance by martingale variation. The proof is finite dimensional.
+\end{abstract}
+
+\section{The recursion and the estimate}
+
+Fix $n,K\ge1$, write $w=1/(K+1)$, $\nu_j=jw$ for $0\le j\le K+1$, and put $\ell=w^2$. Let $H=(H(\sigma))_{\sigma\in\{-1,1\}^n}$ be any random vector with
+$\E\exp(\lambda\max_\sigma |H(\sigma)|)<\infty$ for each $\lambda>0$. In particular $H$ can be a Hamiltonian on a Bernoulli sample of active sites, interpreted as a function of all $n$ signs. Inactive signs remain in the spin sum. Let the $g_{ij}$ be independent standard Gaussians independent of $H$. Level one consists of $H$ and $(g_{i1})_{i\le n}$, and each later level $j$ consists of $(g_{ij})_{i\le n}$. Given nonnegative increments $a_{ij}$ put $y_{ij}=\sum_{l\le j}a_{il}$. Define
+\begin{align*}
+ X_K&=\log\sum_{\sigma\in\{-1,1\}^n}
+       \exp\left(H(\sigma)+\sum_{i=1}^n\sum_{j=1}^K
+                        \sqrt{a_{ij}}g_{ij}\sigma_i\right),\\
+ X_{j-1}&=\nu_j^{-1}\log\E_j\exp(\nu_j X_j),\qquad 1\le j\le K,
+\end{align*}
+where $\E_j$ integrates the original law at level $j$. The path law tilts each successive conditional distribution by $\exp(\nu_j(X_j-X_{j-1}))$. After drawing the path, draw a spin from the terminal Gibbs distribution given by the summands defining $X_K$. Write $\Ev$ for expectation under this law and $\Ev_j$ for conditional expectation given the first $j$ levels. The initial sigma field is trivial. Set
+\[
+ m_i^j=\Ev_j\sigma_i,\quad P_{il}^j=\Ev_j\sigma_i\sigma_l,\quad
+ C^j=P^j-m^j(m^j)^\top,\quad p_i^j=\Ev (m_i^j)^2 .
+\]
+The profiles $p_i^j$ are nondecreasing by the martingale property. At a prescribed level $j$, draw two independent continuations from the same first $j$ levels, with independent terminal spin draws also when $j=K$. Write $U^j_i=\sigma_i^1\sigma_i^2$ and keep $\Ev$ for this two-sample expectation. Then $\Ev U^j=p^j$ and $\Ev U_i^j U_l^j=\Ev(P_{il}^j)^2$.
+
+For $0<c\le\max(1/4,w)$ minimize over the increments
+\begin{equation}\label{e:contact}
+ \frac1{2n}\sum_i y_{iK}-\frac{X_0}n+
+ \frac1n\sum_{i,j}\big(c a_{ij}+\ell e^{-a_{ij}/\ell}\big).
+\end{equation}
+This is a variant of the contact argument of \cite[Sections 2--4]{upper} with zero comparison function. We give all estimates needed here. Write $\|u\|_{2,n}=|u|/\sqrt n$.
+\begin{theorem}\label{t:row}
+A minimum exists. At any local minimum,
+\begin{equation}\label{e:field}
+ w^2\log(4/3)\le a_{ij}\le w^2\log(1/c).
+\end{equation}
+For any symmetric matrix $S$ with nonnegative entries and row sums at most one put $a=\tr(S^2)/n$. At the same point,
+\begin{equation}\label{e:row}
+ \sum_{j=1}^K w\,\Ev\pn{S(U^j-p^j)}^2
+ \le C\big(w+\sqrt a\,w^{-2}\big)
+\end{equation}
+with an absolute constant $C$. In particular the bound is uniform in $H$ and $c$. Taking $c=w$ gives $y_{iK}\le w\log(1/w)$ and taking $c=1/4$ gives $y_{iK}\le w\log 4$.
+\end{theorem}
+
+\section{Magnetizations at the minimum}
+
+Let $A^j$ be the Hessian of $X_j$ in the accumulated site fields. Its gradient is $m^j$ and
+\begin{equation}\label{e:A}
+ A^j=\nu_{j+1} C^j+\sum_{k>j} w \Ev_j C^k,\qquad 1\le j\le K.
+\end{equation}
+Indeed $A^K=C^K$ and differentiation of the logarithmic average gives
+$A^j=\Ev_j A^{j+1}+\nu_{j+1}(C^j-\Ev_j C^{j+1})$.
+In particular $A^j$ is positive semidefinite with entries of absolute value at most one. All differentiations follow from finite spin sums and the exponential moment assumption, using that the accumulated fields enter the exponent linearly with bounded coefficients.
+
+At a positive increment write $\chi_i^j=g_{ij}m_i^j/\sqrt{a_{ij}}$. Gaussian integration by parts with the level $j$ tilt gives
+\begin{equation}\label{e:conditional}
+ \Ev_{j-1}\chi_i^j
+ =\Ev_{j-1}\left(A^j_{ii}+\nu_j(m_i^j)^2\right)
+ =1-\sum_{k\ge j}w \Ev_{j-1}(m_i^k)^2 .
+\end{equation}
+For $j=1$ the derivative acts only on the Gaussian, even when $H$ has atoms. In particular
+\[
+ 2\partial_{a_{ij}}X_0=\Ev\chi_i^j
+ =1-\sum_{k\ge j} w p_i^k .
+\]
+The right derivative at a zero increment follows by continuity of the last expression. Thus the first two terms in \eqref{e:contact} combined are nondecreasing in each increment, proving coercivity and existence of a minimum. At a zero increment the right derivative of $n$ times the objective is at most $(1-w)/2+c-1<0$. The stationarity identity
+\[
+ e^{-a_{ij}/\ell}=c+\tfrac12\sum_{k\ge j}w p_i^k
+\]
+gives \eqref{e:field}, since $c+(1-w)/2\le3/4$.
+
+Let $z_i^j=\chi_i^j-\Ev\chi_i^j$. We next show
+\begin{equation}\label{e:score}
+ \Ev z^j(z^j)^\top\preceq Cw^{-3} I,\qquad
+ \Ev\pn{S z^j}^2\le C a w^{-3}.
+\end{equation}
+Here $\preceq$ is the positive semidefinite order. At the minimum fix a vector $b\in\R^n$ and vary just the amplitudes at level $j$ along
+\[
+ s_{ij}(\theta)=\sqrt{a_{ij}}+\theta b_i/(2\sqrt{a_{ij}}).
+\]
+Dots denote derivatives at zero with the Gaussian variables held fixed. Then
+$\dot X_j=b\cdot\chi^j/2$ and $\ddot X_j\ge0$ by \eqref{e:A}. At each earlier step
+\[
+ \dot X_{l-1}=\Ev_{l-1}\dot X_l,\qquad
+ \ddot X_{l-1}=\Ev_{l-1}\ddot X_l+
+               \nu_l\Ev_{l-1}(\dot X_l-\dot X_{l-1})^2 .
+\]
+Orthogonality of the martingale differences gives
+$w\Ev(b\cdot z^j)^2/4\le\ddot X_0$. By the second derivative test in \eqref{e:contact},
+\[
+ \ddot X_0\le\sum_i b_i^2
+ \left(\frac{1+2c}{4a_{ij}}+\frac1\ell\right)\le Cw^{-2}|b|^2.
+\]
+The second assertion of \eqref{e:score} follows from the first by taking the trace against $S^2/n$.
+
+Define $x_i^j=(m_i^j)^2-p_i^j$, including $x^0=0$, and set $z^{K+1}=0$. Subtracting \eqref{e:conditional} for consecutive levels after centering and conditioning on the earlier history gives
+\[
+ w\Ev_{j-1}x^j=\Ev_{j-1}(z^{j+1}-z^j).
+\]
+Use the bilinear form $(u,v)=n^{-1}\Ev (Su)\cdot(Sv)$ and write $\delta x^j=x^j-x^{j-1}$. Summation by parts gives
+\begin{align*}
+ \sum_{j=1}^K w(x^j,x^j)
+ &= w\sum_{j=1}^K (x^j,\delta x^j)
+       +\sum_{j=1}^K(z^{j+1}-z^j,x^{j-1})\\
+ &=\frac w2\left((x^K,x^K)+\sum_{j=1}^K(\delta x^j,\delta x^j)\right)
+       -\sum_{j=1}^K(z^{j+1},\delta x^j).
+\end{align*}
+For every site, $\sum_j\Ev|\delta x_i^j|^2\le4\sum_j\Ev|m_i^j-m_i^{j-1}|^2\le4$. The first inequality uses centering and the Lipschitz constant of the square on $[-1,1]$, and the second follows by martingale orthogonality. Since $\|S\|_{\op}\le1$, the first term on the last line is bounded by $5w/2$. The final sum is at most $C\sqrt{K a/w^3}$ in absolute value by \eqref{e:score} and Cauchy--Schwarz. We have obtained
+\begin{equation}\label{e:centered}
+ \sum_{j=1}^K w\Ev\pn{S x^j}^2\le C\big(w+\sqrt a\,w^{-2}\big).
+\end{equation}
+
+\section{Splitting a Gaussian increment}
+
+In this section no minimum condition is needed beyond a lower bound $a_{ij}\ge w^2\log(4/3)$. Fix $j$ and realize $g_{ij}=W_i(1)$ with independent standard Brownian motions $W_i$ under the untilted path law. Reveal these motions in continuous time $s\in[0,1]$ during level $j$. For $j=1$ reveal $H$ just before $s=0$. Use the tilted path law, including independent standard Brownian bridges given the endpoints, and write $m(s),P(s),C(s)$ for the same conditional quantities as above with this finer filtration. Thus $m(1)=m^j$, $P(1)=P^j$. The variables at $s=0$ already include the variables at level $j-1$.
+
+Let $Y(s,u)$ be the logarithmic average at parameter $\nu_j$ of $X_j$ over the remaining Gaussian increments of variances $(1-s)a_{ij}$ with accumulated site fields $u$. Along the path use
+$u_i=\sum_{k<j}\sqrt{a_{ik}}g_{ik}+\sqrt{a_{ij}}W_i(s)$. Conditional on the fixed earlier variables, the density of the revealed Brownian segment relative to its original law is
+$\exp(\nu_j(Y(s,u)-Y(0,u(0))))$, by integration of the remaining tilt. Differentiating the logarithmic average therefore gives $\nabla_uY=m(s)$ and
+\[
+ A(s):=\nabla_u^2Y=\Ev[A^j\mid s]+\nu_j\big(C(s)-\Ev[C^j\mid s]\big)
+ \succeq \nu_j C(s)\succeq0,
+\]
+where conditioning on $s$ means the finer history through time $s$, and the inequality follows from \eqref{e:A}. Indeed the extra covariance in the differentiated logarithm is the conditional covariance of $m^j$. The bounded martingale $m_i(s)$ has quadratic variation
+$\int_0^s\sum_l a_{lj} A_{il}(u')^2\dd u'$
+by the ordinary chain rule for quadratic variation. It holds under the tilt because the path laws are equivalent and the tilt changes only the drift. Equivalently, the density process above has bounded stochastic logarithm coefficients $\nu_j\sqrt{a_{ij}}m_i(s)$. The martingale isometry gives
+\begin{equation}\label{e:int}
+ \int_0^1 \frac1n\Ev\|C(s)\|_{\HS}^2\dd s
+ \le \frac{C d_j}{w^2\nu_j^2},\qquad
+ d_j=\frac1n\sum_i\Ev|m_i^j-m_i^{j-1}|^2,\qquad \sum_j d_j\le1 .
+\end{equation}
+Here $\|\cdot\|_{\HS}$ denotes the Hilbert--Schmidt norm. Its monotonicity on positive semidefinite matrices follows by taking traces of the difference times the sum. The possible revelation of $H$ only reduces the variation to be counted on the continuous interval.
+
+\begin{proof}[Completion of the proof of Theorem~\ref{t:row}]
+Put $T=S^2$, so $T$ is symmetric with nonnegative entries and row sums at most one, and $\tr(T^2)\le na$. For each $j$ define
+\[
+ R_j=\Ev\pn{S(U^j-p^j)}^2-\Ev\pn{S x^j}^2
+ =\frac1n\sum_{i,l}T_{il}\Ev\left((P_{il}^j)^2-(m_i^j m_l^j)^2\right).
+\]
+At any $s$ in the refinement of level $j$, the martingale identity gives
+\[
+ \Ev(P_{il}^j)^2
+ \le \Ev P_{il}(s)^2+\Ev(P_{il}^j-P_{il}^{j-1})^2.
+\]
+Also
+\[
+ \big|\Ev(m_i^jm_l^j)^2-\Ev(m_i(s)m_l(s))^2\big|
+ \le C\Ev\big((m_i^j-m_i^{j-1})^2+(m_l^j-m_l^{j-1})^2\big).
+\]
+Indeed the function $(x,y)\mapsto x^2y^2$ has bounded Hessian on $[-1,1]^2$, the linear term of the Taylor expansion at time $s$ has conditional mean zero, and the remaining martingale variation is at most that of the full step. Finally,
+$P_{il}(s)^2-(m_i(s)m_l(s))^2\le2|C_{il}(s)|$.
+Integrating over $s$, using \eqref{e:int} and Cauchy--Schwarz, gives
+\[
+ R_j\le \frac1n\sum_{i,l}T_{il}\Ev(P_{il}^j-P_{il}^{j-1})^2
+       +C d_j+\frac{C\sqrt{a d_j}}{w\nu_j}.
+\]
+The first sum over all $j$ is at most one by martingale orthogonality for each pair and the row bound. Since $\sum_j\nu_j^{-2}\le2/w^2$,
+\[
+ \sum_{j=1}^K w R_j\le C\big(w+\sqrt a/w\big).
+\]
+Combine with \eqref{e:centered} to obtain \eqref{e:row}.
+\end{proof}
+
+
+\section{A sharper bound at a global minimum}
+
+The preceding argument uses the Hessian at a local minimum. If the point is a global minimum there is a useful improvement, including the option of a different field scale.
+
+\begin{proposition}\label{p:sharp}
+Let $\ell>0$ be arbitrary in \eqref{e:contact}. At a global minimum the increments satisfy
+$\ell\log(4/3)\le a_{ij}\le\ell\log(1/c)$, and
+\begin{equation}\label{e:sharp}
+ \sum_{j=1}^K w\,\Ev\pn{S(U^j-p^j)}^2
+ \le C\left(w+\sqrt{\frac{a\log(e/w)}{w\ell}}\right).
+\end{equation}
+For example, if $c=1/4$, $\ell=w^2$ and $a>0$, choosing $w$ comparable to $(a\log(e/a))^{1/5}$ makes both the right side and the maximum total variance $O((a\log(e/a))^{1/5})$.
+\end{proposition}
+
+\begin{proof}
+The stationarity argument is unchanged. In \eqref{e:int} replace $w^2$ in the denominator by $\ell$. Thus the contribution of the conditional covariance is at most $C(w+\sqrt{a/\ell})$. It remains to improve the estimate of the final sum in the summation by parts for $x^j$.
+
+First, for any $b\in\R^n$ and any $j$ we have
+\begin{equation}\label{e:strong}
+ \Ev\exp(\lambda b\cdot z^j)\le \exp(C\lambda^2 |b|^2/(w\ell))
+ \quad(\lambda\in\R),\qquad
+ \Ev\big(b\cdot(\Ev_l-\Ev_{l-1})z^j\big)^2
+ \le C |b|^2/(\nu_l\ell),\quad 1\le l\le j .
+\end{equation}
+The second bound follows by retaining the term with coefficient $\nu_l$ in the expression for $\ddot X_0$. For the first, use the same line of amplitudes as for \eqref{e:score}, now with arbitrary real $\theta$. Negative amplitudes are allowed since changing their signs leaves $X_0$ unchanged. Write $\Delta X_l=X_l(\theta)-X_l(0)$ on the same Gaussian inputs and use the original tilt at zero. For $1\le l\le j$,
+\[
+ e^{w\Delta X_{l-1}}=\big(\Ev_{l-1}e^{\nu_l\Delta X_l}\big)^{w/\nu_l}
+ \ge \Ev_{l-1}e^{w\Delta X_l}.
+\]
+At level $j$, convexity gives $\Delta X_j\ge\theta b\cdot\chi^j/2$. At the root, global minimality gives
+\[
+ \Delta X_0\le\tfrac\theta2\Ev b\cdot\chi^j+C\theta^2 |b|^2/\ell.
+\]
+Indeed the function $(1/2+c)s^2+\ell e^{-s^2/\ell}$ of each amplitude $s$ has uniformly bounded second derivative, and the line has squared speed bounded by $C|b|^2/\ell$. The derivatives agree at zero by stationarity. Combining these bounds with $\lambda=w\theta/2$ yields \eqref{e:strong}.
+
+Split $\delta x^j=b^j+r^j$ into a martingale difference and its predictable part $r^j=\Ev_{j-1}\delta x^j$. By \eqref{e:strong} and $\sum_j\Ev\pn{b^j}^2\le4$,
+\[
+ \left|\sum_j(z^{j+1},b^j)\right|
+ =\left|\sum_{j<K}((\Ev_j-\Ev_{j-1})z^{j+1},b^j)\right|
+ \le C\left(\sum_{j<K}\frac{a}{\nu_j\ell}\right)^{1/2}
+ \le C\sqrt{\frac{a\log(e/w)}{w\ell}} .
+\]
+To bound $r^j$, put $V_{ij}=\Ev_{j-1}(m_i^j-m_i^{j-1})^2$. Then $r_i^j=V_{ij}-\Ev V_{ij}$ and
+$\Ev_{j-1}\sum_{k\ge j}V_{ik}\le1$
+by conditional martingale orthogonality. Consequently
+\[
+ \Ev\left(\sum_j V_{ij}\right)^2
+ \le 2\sum_j \Ev\left[V_{ij}\Ev_{j-1}\sum_{k\ge j}V_{ik}\right]\le2 .
+\]
+By nonnegativity and the row bound of $S$, $\Ev(\sum_j |(Sr^j)_i|)^2\le C$ for every $i$. Also \eqref{e:strong}, applied to row $i$ of $S$, implies
+\[
+ \Ev\max_{j\le K}|(Sz^j)_i|^2
+ \le \frac{C\log(e/w)}{w\ell}\sum_l S_{il}^2 .
+\]
+For a nonzero row, this follows by integrating the smaller of one and the sum over $K$ levels of the two Gaussian tail bounds, and a zero row is immediate. Thus
+\[
+ \left|\sum_j(z^{j+1},r^j)\right|
+ \le\frac1n\sum_i
+ \left(\Ev\max_j|(Sz^j)_i|^2\right)^{1/2}
+ \left(\Ev\left(\sum_j|(Sr^j)_i|\right)^2\right)^{1/2}
+ \le C\sqrt{\frac{a\log(e/w)}{w\ell}}.
+\]
+This proves \eqref{e:sharp}.
+\end{proof}
+
+
+\begin{corollary}\label{c:sparse}
+At a global minimum, assume for some $0\le u\le1$ that
+\[
+ \max_i p_i^K\le u,\qquad \max_{i,l}\Var_{\Ev}(P_{il}^K)\le u.
+\]
+Then the right side of \eqref{e:sharp} can be replaced by
+\[
+ C\left(wu+\sqrt{\frac{u a\log(e/w)}{w\ell}}\right).
+\]
+At a local minimum with $\ell=w^2$ the right side of \eqref{e:row} can be replaced by $C(wu+\sqrt{u a}/w^2)$.
+\end{corollary}
+
+\begin{proof}
+The assumption bounds the total expected martingale variation of each $m_i^j$ and $P_{il}^j$ by $u$. Thus $\sum_j d_j\le u$ and $\sum_j\Ev\pn{\delta x^j}^2\le4u$, while $\Ev\pn{x^K}^2\le u$. In the predictable part above, $\sum_j\Ev V_{ij}\le u$ gives $\Ev(\sum_j V_{ij})^2\le2u$, hence $\Ev(\sum_j|(Sr^j)_i|)^2\le Cu$. Substitution in the bounds for the final sum in the summation by parts and for the covariance contribution proves both estimates.
+\end{proof}
+
+\begin{thebibliography}{9}
+\bibitem{upper} EA project. \emph{A quantitative Parisi upper bound by Gaussian differentiation on diffuse variance profiles}. Companion research draft, \texttt{EA\_finite\_Parisi\_upper.tex}.
+\end{thebibliography}
+\end{document}

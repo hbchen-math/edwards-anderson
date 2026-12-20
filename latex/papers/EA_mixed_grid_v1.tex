@@ -1,0 +1,146 @@
+\documentclass[11pt]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,booktabs,microtype}
+\usepackage[a4paper,margin=1.08in]{geometry}
+\usepackage[colorlinks=true,allcolors=blue]{hyperref}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{proposition}[theorem]{Proposition}
+\newcommand{\E}{\mathbb E}
+\newcommand{\PP}{\mathbb P}
+\newcommand{\R}{\mathbb R}
+\newcommand{\Var}{\operatorname{Var}}
+\newcommand{\tr}{\operatorname{tr}}
+\newcommand{\op}{\mathrm{op}}
+\newcommand{\HS}{\mathrm{HS}}
+\newcommand{\one}{\mathbf 1}
+\newcommand{\av}[1]{\langle #1\rangle}
+\newcommand{\dd}{\,\mathrm d}
+\numberwithin{equation}{section}
+\setlength{\emergencystretch}{1em}
+\newcommand{\Cov}{\operatorname{Cov}}
+\newcommand{\Lip}{\operatorname{Lip}}
+\title{A simultaneous estimate for all interpolation orders\\in connected Gaussian deletions}
+\author{EA project research notes}
+\date{December 2026}
+\begin{document}
+\maketitle
+
+\section{The estimate}
+
+Use the product torus with side lengths at least three, independent bonds of law $N(0,\beta^2/(2d))$ on nearest-neighbor edges, and independent fields of law $N(h,v)$ with $\beta,v>0$. Assume the concentration input of \cite[Sections~2--3]{bridge}, with the modifications of \cite[Section~4]{field} if $h\ne0$. A connected set $D$ of $k$ sites is deleted, and $U$ is a subset of its exterior vertex boundary. Write $\E_D$ for ordinary expectation over the remaining disorder and independent thermal samples extended by plus on $D$. Write $\E_0$ for the full law. Put $X_j^{ab}=\sigma_j^a\sigma_j^b$ and $X_U^{ab}=\prod_{j\in U}X_j^{ab}$.
+
+Take $l\ge r\ge2$ labels. A projected mark uses the coordinates at a prescribed root of translation-invariant linear contractions applied to $PX^{ab}$, as in \cite[Theorem~1.1]{bridge}, with at most $d^{10}$ such coordinates per pair. Here $P$ is a translation-invariant orthogonal projector of rank at most $n e^{-\gamma d}$ for fixed $\gamma>0$ and $n$ vertices. We take either an arbitrary projected mark $F$ bounded by one with $r=l$, or the repeated form in \cite[Lemma~2.1]{align},
+\begin{equation*}
+ F=F_0(\sigma^1,\ldots,\sigma^r)\prod_{i=r+1}^l(1-H(\sigma^1,\sigma^i)),
+ \qquad |F_0|\le1,\qquad 0\le H\le1,
+\end{equation*}
+with projected factors. Require the positive parts of the logarithms of the factor Lipschitz constants in maximum norm to be $o(d)$.
+
+\begin{theorem}\label{t:main}
+Suppose $\log l=o(d)$ and
+\begin{equation}\label{e:size}
+ k\log^2(dr)+|U|\log d=o(d).
+\end{equation}
+For some $c>0$ and all sufficiently large $d$,
+\begin{align*}
+ |\E_D F-\E_0 F|&\le e^{-cd},\\
+ \left|l\E_D[F X_U^{1,l+1}]-\sum_{i=2}^l\E_D[F X_U^{1i}]-\E_D F\,\E_D X_U^{12}\right|&\le e^{-cd}.
+\end{align*}
+\end{theorem}
+
+The gain is obtained by making all dyadic orders active in the same polydisc. A direct moment bound on a coefficient indexed by $S$ gives a tail exponent proportional to $(\sum_{i\in S}m_i)^2/|S|$, which can be much smaller than $\sum_{i\in S}m_i^2$. The latter exponent holds when the coefficient exceeds its threshold and all its proper subsets pass their own tests.
+
+\section{A minimal failing set}
+
+In the field extrapolation of \cite[Sections~3--4]{bridge}, internal interactions have been restricted so their total absolute value at any site is at most four. The exterior fields are compensated by subtracting all crossing row sums. For an unresolved subset $I$ of the deleted vertices, all other fugacities are fixed at positive real values and all crossing rows outside $I$ are exposed. A row is the vector $(w_{ij})_{j\notin D,\ j\sim i}$ for $i\in D$. These rows are independent over $i$.
+
+Normalize the single-sample partition sum with the common positive-spin factor removed by its value when all spins on $I$ are plus. Let $r_S$ be the coefficient of the negative set $S\subseteq I$ in the resulting polynomial, so $r_\varnothing=1$. In the repeated case, also consider the single-sample polynomial with weight $H(\omega,\sigma)$ for a fixed exterior anchor $\omega$, putting all overlap products on $D$ equal to one in the mark. Normalize this polynomial by its own constant coefficient if positive. If its constant coefficient is zero, then it vanishes identically by strict positivity on the exterior and may be omitted. In both cases the coefficient is an average against a probability law independent of the rows on $I$. For ordinary or weighted coefficients, use the notation $r_S$ within one family.
+
+\begin{lemma}\label{l:bad}
+Choose any deterministic orders $m_i\ge1$ for $i\in I$. For fixed nonempty $S\subseteq I$, order its vertices $i_1,\ldots,i_q$ by nondecreasing $m_i$, breaking ties deterministically. Write $S_j=\{i_1,\ldots,i_j\}$ and $S_0=\varnothing$. With $C_1$ sufficiently large, the event
+\begin{equation}\label{e:event}
+ \log r_S>C_1\sum_{i\in S}m_i,\qquad
+ \log r_{S_j}\le C_1\sum_{i\in S_j}m_i\quad (j<q)
+\end{equation}
+uses only the rows of $S$ among the unresolved rows and has conditional probability at most $\exp(-c_1\sum_{i\in S}m_i^2)$.
+\end{lemma}
+
+\begin{proof}
+The positive-spin compensation means that in the numerator for $r_T$ only the rows of $T$ enter. When passing from $S_{j-1}$ to $S_j$ one changes just the spin at $i_j$. The ratio $r_{S_j}/r_{S_{j-1}}$ is the average, under the reference law tilted by the preceding negative set, of
+\begin{equation*}
+ \exp\left(-2\sum_{a\notin D,\ a\sim i_j}w_{i_j a}\sigma_a-2\sum_{a\in D,\ a\sim i_j}w_{i_j a}\sigma_a\right).
+\end{equation*}
+Here the already prescribed signs are those before the flip. The internal sum has absolute value at most four. The tilted law is independent of the fresh row at $i_j$, also for the weighted family since the factor $H$ ignores the deleted spins. Conditional on the previous rows in this ordering, Jensen and the row variance bound $\beta^2$ give
+\begin{equation}\label{e:increment}
+ \E\left[\left(\frac{r_{S_j}}{r_{S_{j-1}}}\right)^u\ \middle|\ \text{previous rows}\right]
+ \le e^{8u+2\beta^2u^2}\quad (u\ge1).
+\end{equation}
+Set $a_j=m_{i_j}$. On \eqref{e:event}, summation by parts gives
+\begin{align*}
+ \sum_{j=1}^q a_j\log\frac{r_{S_j}}{r_{S_{j-1}}}
+ &=a_q\log r_S-\sum_{j<q}(a_{j+1}-a_j)\log r_{S_j}\\
+ &> C_1\left(a_q\sum_{j=1}^q a_j-\sum_{j<q}(a_{j+1}-a_j)\sum_{b\le j}a_b\right)
+ = C_1\sum_{j=1}^q a_j^2.
+\end{align*}
+The nonnegative increments $a_{j+1}-a_j$ are essential in the inequality. Applying \eqref{e:increment} from the last row to the first with $u=a_j$ bounds the expectation of the exponential of the left side by $\exp((8+2\beta^2)\sum_j a_j^2)$. Markov's inequality proves the claim for any $C_1>8+2\beta^2$.
+\end{proof}
+
+\section{The tensor estimate and the bridge}
+
+We recall the relevant extrapolation notation. Put $h_0=\lceil\log(dr)\rceil$. For $m=h_0,2h_0,\ldots$ let $D_m$ be the signed rule matching coefficient $b=0$ or $1$ through degree $m$, supported on $[e^{-C_*m},4e^{-C_*m}]$. By the interpolation of \cite[Section~4]{bridge}, $\|D_m\|_{\rm TV}\le e^{Cm}$ and its field density ratio and first derivative relative to $N(h,v)$ cost at most $e^{Cm^2}$. Put $D_{h_0/2}=0$ and $B_m=D_m-D_{m/2}$. For a list $\mathbf m$ of orders on $D$ write $I_*=\{i:m_i>h_0\}$. Let $g$ denote the centered expectation of the mark with the first sample pinned positive by an indicator on $D$, the internal signed densities and the crossing polynomial probe of \cite[Section~3]{bridge}. As there, the mark itself uses plus-extension values on $D$.
+
+\begin{proposition}\label{p:tensor}
+For all such lists with $I_*\ne\varnothing$,
+\begin{equation}\label{e:tensor}
+ \left|\left(\bigotimes_{i\in D} B_{m_i}\right)g\right|
+ \le \exp\left(C(k\log^2 d+|U|\log d+\sum_{i\in D}m_i)-c_2\sum_{i\in I_*}m_i^2\right).
+\end{equation}
+\end{proposition}
+
+\begin{proof}
+As in \cite[Lemma~2.1]{align}, fix the exterior spin of the pinned first sample under the ordinary compensated reference law, independently of the crossing rows. First handle the mark and the constant centering term separately. Keep the probe signs inside the thermal sum and remove the bond factors for a final Cauchy--Schwarz estimate. Condition on internal bonds, the reference exterior disorder and the rows and real arguments outside an unresolved $I\subseteq I_*$. Use the one or two coefficient families in Lemma~\ref{l:bad}.
+
+If all nonempty $S\subseteq I$ satisfy $\log r_S\le C_1\sum_{i\in S}m_i$ in each family, take the polydisc $|x_i|\le e^{-(C_1+5)m_i}$. The nonconstant sum of absolute values in either normalized polynomial is at most
+\begin{equation*}
+ \prod_{i\in I}(1+e^{-5m_i})-1\le(1+e^{-5h_0})^k-1\le 1/(10r)
+\end{equation*}
+for large $d$. The normalized thermal test is bounded by ten on this polydisc. In detail the first $r$ samples cost at most $(1+1/(10r))^r/(1-1/(10r))^r$, since the anchor also has a real pinning factor at most one. If the two normalized polynomials are $Z,Z'$ and the weighted mass at zero relative to the ordinary mass is $p$, then $0\le p\le1$ and $|pZ'/Z-p|\le p/2$. Hence the repeated factor $(1-pZ'/Z)^{l-r}$ has modulus at most one. When $p=0$ it is one.
+
+Choose $C_*>4(C_1+6)$. Each $B_{m_i}$ annihilates degrees zero through $m_i/2$, and its support is bounded by $4e^{-C_*m_i/2}$. The Cauchy coefficient bound followed by the geometric series in each variable gives a bound $\exp(C\sum_{i\in I}m_i-c\sum_{i\in I}m_i^2)$ on the integral over these rules, including their total variations.
+
+If a test fails, take a failing set $S$ of least cardinality among both families, with fixed tie breaking. In the selected family every strict prefix passes. Partition by this choice and take absolute variation on the variables of $S$, keeping the absolute value of the integral over the remaining variables. On squaring, Cauchy--Schwarz against the absolute measures costs at most $\exp(2C\sum_{i\in S}m_i)$, using their normalized versions for integration. In this nonnegative expression discard the selection requirements except for \eqref{e:event}. Conditional on the rows on $S$, the other unresolved rows remain independent because the retained event uses only $S$. They can be treated recursively for every fixed realization of the exposed rows and positive arguments. This is where keeping the proper-prefix tests, while discarding tests involving other rows, yields the full sum of squares.
+
+More explicitly, let $P(I)$ be the supremum of the row second norm of the tensor integral over $I$ before restoring the bond factors, over all the indicated fixed conditions. For some constants $C,c>0$ and $P(\varnothing)\le2$, the preceding argument gives
+\begin{align*}
+ P(I)^2&\le 100\exp\left(C\sum_{i\in I}m_i-c\sum_{i\in I}m_i^2\right)\\
+ &\quad+2\sum_{\varnothing\ne S\subseteq I}
+   \exp\left(C\sum_{i\in S}m_i-c\sum_{i\in S}m_i^2\right)P(I\setminus S)^2.
+\end{align*}
+There are at most $(2|I|+2)^{|I|}$ histories with family choices, by recording each removal time and family or survival. Their log count is absorbed by $C\sum_{i\in I}m_i$ since $k\le d$. Restore the base-level rules in absolute variation. The internal densities cost $e^{O(k\log^2 d)}$ and the second norm of the crossing polynomial costs $e^{O(|U|\log d)}$ by independence of the selected bonds. Cauchy--Schwarz gives \eqref{e:tensor}.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{t:main}]
+The local likelihood estimate in \cite[Sections~2--3]{bridge} bounds the integral of $g$ by $e^{-\lambda_1 d}$ against a signed field density supported in the positive orthant with density ratio and first derivative bounded by $e^{\lambda_1d}$ for a fixed $\lambda_1>0$. Its proof needs $k\log^2 d+|U|\log d=o(d)$, $\log l=o(d)$ and $\log\Lip_+(F)=o(d)$, where $\Lip_+=\max(1,\Lip)$. Indeed the covering log cardinality remains $ne^{-\gamma d+o(d)}$, the exterior shift variances have maximum $O(k/d)=o(1)$ and sum $O(k)$, and all remaining factors in that likelihood argument cost $e^{o(d)}$. For the repeated case the product increases the largest factor Lipschitz constant by at most $l$. This verifies the use of the likelihood estimate under \eqref{e:size}.
+
+Telescope dyadically in each variable. The coefficient is recovered at fixed graph and fixed $l$ by Taylor expansion to any fixed order exceeding $C k/C_*+k+1$, as in \cite[Section~4]{bridge}. If $\sum_i m_i^2\le c_0d$ for sufficiently small $c_0>0$, the field density ratio and first derivative of the tensor rule are bounded by $\exp(C\sum_i m_i^2)\le e^{\lambda_1d}$. The number of these terms is at most $(C\log d)^k=e^{o(d)}$.
+
+For the dyadic shell $N<\sum_i m_i^2\le 2N$ with $N\ge c_0d$, the base levels contribute at most $k h_0^2=o(d)$. Thus $\sum_{i\in I_*}m_i^2\ge N/2$. The positive errors in \eqref{e:tensor}, including $\sum_i m_i\le\sqrt{2kN}$ and the log count at most $Ck\log(2N)$, are $o(N)$ uniformly in these shells. Summation over $N=c_0d,2c_0d,\ldots$ gives a bound $e^{-cd}$ for the coefficient.
+
+For the constant coefficient the pinned law reduces to the ordinary exterior law. For the multilinear coefficient the tree densities in \cite[Section~5]{bridge} kill every partition with more than one block by their zero moment against $e^{-4w}$. The remaining coefficient is
+\begin{equation*}
+ e^{2s_b^2|\partial D|}
+ \E_D\left[(F-\E_0F)\left(\sum_{i=2}^l X_U^{1i}-l X_U^{1,l+1}\right)\right],
+ \qquad s_b^2=\beta^2/(2d),
+\end{equation*}
+where $\partial D$ is the edge boundary. The factor is at least one and the bracketed sum has expectation $-\E_D X_U^{12}$ by exchangeability. The constant coefficient estimate therefore gives the second assertion as well.
+\end{proof}
+
+\begin{thebibliography}{9}
+\raggedright
+\bibitem{bridge} EA project. Long paths as probes of joint overlaps. \texttt{EA\_bridge.tex}.
+\bibitem{align} EA project. Rare disagreements of smoothed overlap arrays on high-dimensional tori. \texttt{EA\_rare\_alignment.tex}.
+\bibitem{field} EA project. Field transport note. \texttt{EA\_field\_transport.tex}.
+\end{thebibliography}
+\end{document}

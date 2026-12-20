@@ -1,0 +1,431 @@
+\documentclass[11pt]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,mathtools,microtype}
+\usepackage[margin=1.06in,headheight=14pt]{geometry}
+\usepackage[colorlinks=true,allcolors=blue]{hyperref}
+\newcommand{\E}{\mathbb E}
+\newcommand{\PP}{\mathbb P}
+\newcommand{\R}{\mathbb R}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\Var}{\operatorname{Var}}
+\newcommand{\dd}{\,\mathrm d}
+\newcommand{\one}{\mathbf 1}
+\newcommand{\cF}{\mathcal F}
+\newcommand{\cN}{\mathcal N}
+\newcommand{\cL}{\mathcal L}
+\newcommand{\pr}{\partial}
+\newcommand{\wt}{\widetilde}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{proposition}[theorem]{Proposition}
+\numberwithin{equation}{section}
+\setlength{\emergencystretch}{1em}
+\title{Conditional Gaussian approximation for the planar Edwards--Anderson overlap}
+\author{}
+\date{}
+\begin{document}
+\maketitle
+\vspace{-2em}
+\begin{abstract}
+We study two free systems with Gaussian bonds of correlation $1-p$. For a square window of side $r$, let $Q$ be their signed site overlap. We measure a random scale $V$ by averaging squared local sums of the same overlap field. If $r p^{47/12}/(1+\log r)^4\to\infty$, then $rQ/\sqrt V$ is asymptotically standard normal conditionally on the first disorder and spin sample. Moreover the conditional distribution of $rQ$ is approximated in Kolmogorov distance by a Gaussian mixture with the conditional law of $V$ as mixing law for the variance. Both conclusions hold uniformly over temperature, window placement and ambient size, including at zero temperature. The proof compares a quadratic form produced by local deletion with a positive quadratic form defined by smooth spatial weights. A discrete Sobolev estimate controls the nonlinear terms simultaneously.
+\end{abstract}
+
+\section{Measuring the scale in one realization}
+Let $\Lambda$ be a finite square in $\Z^2$ with nearest-neighbor edges, with a deterministic square $W\subseteq\Lambda$ of side $r$. The two independent standard Gaussian bond arrays $J,Z$ give
+\begin{equation*}
+ K=(1-p)J+\sqrt{p(2-p)}Z,\qquad 0<p\le1 .
+\end{equation*}
+At common inverse temperature $\beta\in[0,\infty]$ take conditionally independent spin samples $\sigma,\tau$ at $J,K$ respectively. The free Gibbs weights for $\sigma$ are proportional to $\exp(\beta\sum_{xy}J_{xy}\sigma_x\sigma_y)$, and similarly for $\tau$. At zero temperature use the uniform law on maximizers. Almost surely there are precisely two, related by a global sign, by connectivity and the nondegeneracy of every difference between distinct bond scores. Use independent fair choices of sign. Write
+\begin{equation*}
+ s_x=\sigma_x\tau_x,\qquad Q=r^{-2}\sum_{x\in W}s_x,\qquad X=r Q,\qquad
+ \cF=\sigma(J,\sigma).
+\end{equation*}
+The letter $\sigma$ in the definition of $\cF$ also denotes generation of a sigma field.
+
+Fix a smooth nonnegative even function $\psi$ on $\R^2$, supported in the square of maximum-norm radius $1/8$ and at least one on the square of radius $1/16$. For each dyadic integer $b\ge1$ put
+\begin{equation*}
+ \psi_b(x)=c_b\psi(x/b),\qquad
+ \sum_{x\in\Z^2}\psi_b(x)^2=1,\qquad c_b>0 .
+\end{equation*}
+For the largest dyadic side $a$ specified below, use the weights
+\begin{equation*}
+ w_b=\frac{b^2}{\sum_{b'\le a}(b')^2}\quad(b\le a).
+\end{equation*}
+Here and throughout, these scale sums are over $1,2,4,\ldots,a$. Our statistic is
+\begin{equation}\label{eq:stat}
+ V=\frac1{r^2}\sum_{b\le a} w_b\sum_{z\in\Z^2}
+       \left(\sum_{x\in W}\psi_b(x-z)s_x\right)^2 .
+\end{equation}
+Only the overlap within $W$ is used, also when $W$ meets the outer boundary. The term $b=1$ ensures $V\ge w_1>0$. Set
+\begin{equation}\label{eq:parameters}
+ \ell=1+\log r,\quad R=\frac{r p^{47/12}}{\ell^4},\quad t=R^{1/10},
+ \quad a=\min\{2^j:j\ge0,\ 2^j\ge p^{-8/3}\ell t^2\}.
+\end{equation}
+For probability laws on $\R$ denote the supremum distance of their distribution functions by $d_{\rm K}$. Let $G$ be a standard normal independent of both samples and disorders, and $\Phi$ its distribution function.
+
+\begin{theorem}\label{thm:main}
+Suppose $R\to\infty$. Uniformly over the ambient square, the placement of $W$ and the choice of $\beta$, there is a constant $c>0$ depending only on $\psi$ such that
+\begin{equation}\label{eq:lower}
+ \PP(V<c\sqrt p\, t^{-1/3})\to0 .
+\end{equation}
+At $\beta=\infty$ one may replace $t^{-1/3}$ here by one. In addition,
+\begin{align}
+ \E\sup_{u\in\R}\left|\PP(X/\sqrt V\le u\mid\cF)-\Phi(u)\right|&\longrightarrow0 ,\label{eq:pivot}\\
+ \E\,d_{\rm K}\big(\cL(X\mid\cF),\cL(\sqrt V\,G\mid\cF)\big)&\longrightarrow0 .\label{eq:kol}
+\end{align}
+\end{theorem}
+
+The hypothesis is unchanged if $\ell^4$ in $R$ is replaced by $(1+\log(1/p))^4$. To see the converse implication, split into $p\ge r^{-1/8}$, where the original $R$ diverges automatically, and its complement, where the logarithms are comparable. For instance $p=r^{-\alpha}$ is allowed for $0<\alpha<12/47$. The second law in \eqref{eq:kol} uses the entire conditional distribution of $V$ given $\cF$. Its distribution function is the conditional average of $\Phi(u/\sqrt V)$. Thus \eqref{eq:kol} is a statement about the unscaled overlap variable $rQ$. Neither \eqref{eq:pivot} nor a comparison in a weak metric after multiplication by $p$ alone would imply it. We do not assume concentration of $V$.
+
+\begin{corollary}\label{cor:squared}
+In the same regime the conditional law of $r^2 Q^2/V$ tends to $\chi^2_1$, and
+\begin{equation*}
+ \E\,d_{\rm K}\big(\cL(r^2 Q^2\mid\cF),\cL(V G^2\mid\cF)\big)\to0 .
+\end{equation*}
+Moreover, for any deterministic $h_r=o(p^{1/4})$ at zero temperature,
+\begin{equation*}
+ \E\sup_{u\in\R}\PP(|rQ-u|\le h_r\mid\cF)\to0 .
+\end{equation*}
+\end{corollary}
+\begin{proof}
+The preimage of a half-line under squaring is an interval or empty. Probabilities of intervals differ by at most twice the distance of the distribution functions, by taking one-sided limits. For the last claim use \eqref{eq:lower} at zero temperature and the Gaussian density bound $C/\sqrt V$ on $V\ge c\sqrt p$.
+\end{proof}
+
+The proof develops the separated-block argument of the companion note \cite{block}. With blocks separated by wide corridors the effect of the omitted sites has to be estimated at the smallest possible normalization. Here all sites are retained. We remove a neighborhood of one site in a single term of a moment expansion and then restore it by Taylor's formula. The linear term gives a quadratic expression whose sign is unknown. The statistic \eqref{eq:stat} is positive and accurate enough to replace that expression. We use weights at several scales so that the inverse of the averaging matrix defines a discrete Sobolev norm of order two. This allows us to control the complete nonlinear error after summing over the sites. The final comparison for a random threshold proves \eqref{eq:kol} despite the absence of a deterministic lower bound on the scale.
+
+\section{A spatial average and a deletion mask}
+To use discrete Fourier transforms embed $W$ in a torus $\mathcal T$ of side $4r$, with zero extension of all site fields outside $W$. This changes no boundary conditions on the spins. For the proof take $R\to\infty$. In particular $a/r\to0$. In addition to \eqref{eq:parameters} set
+\begin{equation}\label{eq:lambda}
+ \lambda=p^{5/2}/t,\quad D=\lceil p^{-5/4}\ell t\rceil,\quad
+ d=\lceil p^{-9/4}\ell t^2\rceil,\quad \epsilon=a/r .
+\end{equation}
+Here $d$ is a length. Simple substitutions give, for large $r$,
+\begin{gather}
+ d\le a,\quad d/a\le 2p^{5/12},\quad
+ \epsilon\le 2p^{5/4}/(\ell^3t^8),\qquad
+ \frac{\ell^3\epsilon}{\sqrt\lambda}\longrightarrow0,\label{eq:order}\\
+ D\sqrt\lambda\ge\ell\sqrt t,\qquad pd\ge p^{-5/4}\ell t^2,\qquad
+ D\le\lfloor r/a\rfloor^2,\qquad
+ \frac{\ell}{\lambda}\left((pa)^{-2}+\frac{d^3}{a^2r}\right)\longrightarrow0 .
+ \label{eq:rates}
+\end{gather}
+For the last assertion use $(pa)^{-2}\le p^{10/3}\ell^{-2}t^{-4}$ and $d^3/(a^2 r)=\epsilon(d/a)^3$.
+
+Put $y_x=(p/r)s_x$ on $W$, and $y_x=0$ outside. Write $S=\sum_x y_x=pX$. We use torus convolution with counting measure, and use the same notation for a kernel and its convolution matrix. Define
+\begin{equation}\label{eq:kernel}
+ K_0=\sum_{b\le a}w_b\,\psi_b*\psi_b,\qquad U=\langle y,K_0 y\rangle=p^2 V .
+\end{equation}
+The subscript distinguishes the kernel from the second disorder $K$. Evenness gives $K_0(0)=1$, and Cauchy--Schwarz gives $0\le K_0(x)\le1$. Let $\phi$ be smooth, even, between zero and one, equal to one at maximum-norm distances at most one and supported within distance two. Define
+\begin{equation}\label{eq:mask}
+ L(x)=K_0(x)+(1-K_0(x))\phi(x/d).
+\end{equation}
+The kernels use representatives near zero and vanish before reaching the torus seam. The mask $L$ equals one on the square of radius $d$. It takes values in $[0,1]$, is supported within radius $2a$, and need not be positive definite.
+
+Write $\widehat f(\xi)=\sum_{x\in\mathcal T} f(x)e^{-ix\cdot\xi}$ at frequencies on the dual grid in $[-\pi,\pi)^2$, and let $\int_\xi$ denote normalized summation on that grid. For coordinate forward differences use $\nabla^\nu$, with $\nu$ a two-dimensional multi-index. We use $|\xi|$ for Euclidean norm on the indicated representatives.
+
+\begin{lemma}\label{lem:kernels}
+For constants depending only on the chosen smooth functions one has
+\begin{align}
+ c\frac{a^2}{(1+a|\xi|)^4}
+ \le \widehat K_0(\xi)&\le C\frac{a^2}{(1+a|\xi|)^4},
+ &|\widehat L(\xi)|&\le C \ell\,\widehat K_0(\xi),\label{eq:Fourier}\\
+ \int_\xi \widehat K_0(\zeta-\xi)\widehat K_0(\xi)&\le C\widehat K_0(\zeta),
+ &|1-K_0(x)|&\le C \ell |x|^2/a^2 .\label{eq:conv}
+\end{align}
+For $0\le|\nu|\le2$, $a^{|\nu|}\big(\|\nabla^\nu K_0\|_\infty+\|\nabla^\nu L\|_\infty\big)\le C\ell$.
+\end{lemma}
+\begin{proof}
+Write $k_b=\psi_b*\psi_b$. Scaling the smooth bump gives $c_b\asymp b^{-1}$, $\|\nabla^\nu k_b\|_\infty\le C_\nu b^{-|\nu|}$ and support of $k_b$ within $b/4$. Summation by parts in the coordinate of largest frequency gives
+\begin{equation*}
+ |\widehat\psi_b(\xi)|\le C_j b (1+b|\xi|)^{-j}
+\end{equation*}
+for every fixed $j$, since $|e^{iu}-1|\ge 2|u|/\pi$ on $[-\pi,\pi]$. Conversely $\widehat\psi_b(\xi)\ge c b$ for $b|\xi|\le c_0$ by the cosine bound. Summing $w_b|\widehat\psi_b|^2$ gives the upper bound by geometric series with $j=4$. For the lower bound take the largest scale with $b|\xi|\le c_0$, or $b=1$ if there is none. In the latter case $\psi_1$ is the unit point mass. To obtain the convolution bound, either $|\xi|$ or $|\zeta-\xi|$ is at least $|\zeta|/2$ in the torus metric. Bound the corresponding factor by $C\widehat K_0(\zeta)$ and integrate the other factor, whose integral is one.
+
+The bound on $1-K_0$ follows from
+\begin{equation*}
+ 1-k_b(x)=\tfrac12\|\psi_b(x-\cdot)-\psi_b(\cdot)\|_2^2\le C |x|^2/b^2
+\end{equation*}
+by translating one step at a time and summing $w_b/b^2$. The second differences of $K_0$ are bounded by $C\ell/a^2$, and on $|x|_\infty\le 3d$ its first differences are bounded by $C\ell d/a^2$ by telescoping from zero. These estimates and the product rule prove the asserted pointwise bounds on $L$ as well.
+
+For the Fourier bound on the correction $L-K_0$ its $\ell^1$ norm is at most $C \ell d^4/a^2$. We claim that its differences of order four have $\ell^1$ norm at most $C\ell/a^2$. When at most two differences land on $1-K_0$, use the preceding three local bounds, the scale $d$ for differences of $\phi(x/d)$, and the support of size $O(d^2)$. When $j=3,4$ land on that factor, sum the bound
+\begin{equation*}
+ C d^{j-4} a^{-2}\sum_{b\le a} b^{2-j}\min(b^2,d^2)
+\end{equation*}
+from the supports and difference bounds for $k_b$. This is $O(\ell/a^2)$ in both cases. Finite shifts in a product rule cost only a constant here. Summation by parts to order four for $|\xi|>1/a$ and the $\ell^1$ bound elsewhere prove \eqref{eq:Fourier}.
+\end{proof}
+
+For a scalar or finite-dimensional Hilbert-space-valued function $f$ on $\mathcal T$ put
+\begin{equation*}
+ \mathcal E(f)=\|K_0^{-1/2}f\|_2,\qquad
+ \mathcal B(f)=\sum_{|\nu|\le2}a^{|\nu|}\|\nabla^\nu f\|_\infty .
+\end{equation*}
+Here the norms over the torus use counting measure, with Hilbert norm at each site. By \eqref{eq:Fourier} and Parseval,
+\begin{equation}\label{eq:equiv}
+ \mathcal E(f)\asymp
+ \left(a^{-2}\sum_{|\nu|\le2}a^{2|\nu|}\|\nabla^\nu f\|_2^2\right)^{1/2}.
+\end{equation}
+In particular, for multiplication, or a Hilbert inner product in the second estimate,
+\begin{equation}\label{eq:product}
+ \mathcal B(fg)\le C\mathcal B(f)\mathcal B(g),\qquad
+ \mathcal E(fg)\le C\mathcal B(f)\mathcal E(g).
+\end{equation}
+Indeed use the discrete product rule up to order two, putting all differences on the first factor in the supremum norm. Translations preserve the norms. By duality the second estimate implies
+\begin{equation}\label{eq:dual}
+ \|K_0^{1/2}(fy)\|_2\le C\mathcal B(f)\sqrt U .
+\end{equation}
+For clarity, test $fy$ against functions $g$ with $\mathcal E(g)\le1$ and use $|\langle y,fg\rangle|\le\sqrt U\,\mathcal E(fg)$.
+
+\section{Deleting a neighborhood of one site}
+Define
+\begin{align*}
+ N&=L*y,\qquad H_0=K_0*y,\qquad S_x=S-N(x),\\
+ y^{(x)}_u&=(1-L(x-u))y_u,\qquad
+ U_x=\langle y^{(x)},K_0 y^{(x)}\rangle,\qquad F(x)=U-U_x,\\
+ T(x)&=K_0^{1/2}\big(L(x-\cdot)y\big).
+\end{align*}
+Thus $T$ takes values in $\ell^2(\mathcal T)$, and
+\begin{equation}\label{eq:F}
+ F(x)=2(L*(y H_0))(x)-\|T(x)\|_2^2 .
+\end{equation}
+The kernel $K_0$ ensures $U_x\ge0$. Both $S_x$ and $U_x$ use only overlap sites at maximum-norm distance greater than $d$ from $x$.
+
+For any even list $\boldsymbol x$ of sites let $d_*(\boldsymbol x)$ be the least total $\ell^1$ length of a pairing of its entries. We recall the gauge bound underlying the two-site estimate in \cite{Ch}. Namely
+\begin{equation}\label{eq:gauge}
+ \E\left|\E\left[\prod_{x\in\boldsymbol x}s_x\,\middle|\,\cF\right]\right|
+ \le e^{-p d_*(\boldsymbol x)} .
+\end{equation}
+For a spin product in the second system take its Gibbs mean as a function of the disorder. Under flips of the incident bonds at a vertex this function acquires the sign given by that vertex's multiplicity. Consequently in its Gaussian Hermite expansion, an index $\alpha$ can occur only if the multigraph with $\alpha_e$ copies of edge $e$ has odd incidence at precisely the odd entries. Decomposition into paths and cycles gives $\sum_e\alpha_e\ge d_*(\boldsymbol x)$. Averaging at disorder $K$ conditional on $J$ multiplies that coefficient by $(1-p)^{\sum_e\alpha_e}$ by the generating function of the Hermite polynomials. Gaussian Parseval and the unit bound on the Gibbs mean give \eqref{eq:gauge}. The first spin product has absolute value one. Odd lists have zero conditional mean.
+
+For polynomials in $y_x$ with nonnegative coefficients and even degrees, \eqref{eq:gauge} bounds the mean absolute conditional expectation by the expectation on centered Gaussian variables $g_x$ of covariance
+\begin{equation}\label{eq:cov}
+ \Gamma_{xy}=(p/r)^2 e^{-p|x-y|_1/2},\qquad x,y\in W .
+\end{equation}
+Indeed the Wick sum contains the optimal pairing. The covariance is positive semidefinite by tensoring two one-dimensional stationary Gaussian autoregressions. Variables outside $W$ are zero. Row sums of $\Gamma$ are at most $C/r^2$. We write $\|\cdot\|_{L^q}$ for unconditional norms of random variables.
+
+\begin{lemma}\label{lem:bounds}
+For each fixed $q\in[1,\infty)$ one has
+\begin{equation}\label{eq:quadratic}
+ \|\langle y,L y\rangle-U\|_{L^q}
+ \le C_q \ell\left((pa)^{-2}+\frac{d^3}{a^2r}\right),\qquad
+ \|S\|_{L^q}\le C_q .
+\end{equation}
+For fixed integer $m\ge1$ and $0\le j\le\lfloor r/a\rfloor^2$,
+\begin{align}
+ \E[|y_x|\,|S_x|^{2m-1}U_x^j]&\le C_m C^j,\label{eq:high}\\
+ \E\big|\E[y_x S_x^{2m-1} U_x^j\mid\cF]\big|&\le C_m C^j e^{-pd/2},\label{eq:odd}
+\end{align}
+with $C$ independent of $m$.
+\end{lemma}
+\begin{proof}
+Use the comparison for even powers. The matrix $A=L-K_0$ has nonnegative entries and
+\begin{equation*}
+ \operatorname{tr}(A\Gamma)\le C \ell (pa)^{-2},\qquad
+ \|\Gamma^{1/2} A\Gamma^{1/2}\|_{\rm HS}
+ \le \|\Gamma\|_{\rm op}\|A\|_{\rm HS}\le C \ell d^3/(a^2 r).
+\end{equation*}
+Indeed sum $C \ell |x-y|^2/a^2$ against \eqref{eq:cov} for the first bound. In each row there are at most $C d^2$ entries, bounded by $C\ell d^2/a^2$. This gives the second. The Gaussian quadratic form has $L^q$ norm at most the absolute trace plus $C_q$ times the Hilbert--Schmidt norm. To see this, diagonalize and expand an even power of the centered form. Each eigenvalue in a contributing summand occurs at least twice, and $\sum |\lambda_j|^k\le(\sum\lambda_j^2)^{k/2}$ for $k\ge2$. This proves the first estimate and the second follows immediately from the row bound.
+
+To control the high powers of $U_x$, use rectangles from $\lfloor r/a\rfloor$ consecutive intervals of almost equal lengths on each axis. All sides lie in $[a,2a]$. On the Gaussian side write $G_i$ for the sum of $g$ over cell $i$. Coefficientwise domination in the Wick expansion bounds the $2j$-th moment of $U_x$ by that of the sum of $G_iG_{i'}$ over all cell pairs at index distance at most one, including both orders. The absolute value of that sum is bounded by $9\sum_i G_i^2$. For $M=\lfloor r/a\rfloor^2$ the covariance of $(G_i)$ has row sums at most $C/M$. Hence $\sum_iG_i^2$ is dominated in law by $C/M$ times a chi-square variable with $M$ degrees of freedom. Its $2j$-th moment is at most $C^{2j}$ when $j\le M$, by the product formula $\prod_{u=0}^{2j-1}(M+2u)$. The moments of $S_x$ of fixed even orders are bounded by the same Gaussian comparison. Cauchy--Schwarz proves \eqref{eq:high}. For \eqref{eq:odd} the single copy of $x$ in the expansion has to pair at distance at least $d$. Extract $e^{-pd/2}$ before the comparison and apply the same moment bounds on the Gaussian side.
+\end{proof}
+
+\begin{lemma}\label{lem:energy}
+Except on an event of probability at most $C e^{-c \ell^2}$,
+\begin{align}
+ \mathcal B(N)+\mathcal B(H_0)+\mathcal B(T)&\le C \ell^2\epsilon,\qquad
+ \mathcal B(F)\le C \ell^4\epsilon^2,\label{eq:sup}\\
+ \mathcal E(N)&\le C\ell\sqrt U,\qquad
+ \mathcal E(F)\le C\ell^3\epsilon\sqrt U .\label{eq:ener}
+\end{align}
+\end{lemma}
+\begin{proof}
+At fixed $x$ each normalized difference $a^{|\nu|}\nabla^\nu N(x)$, $|\nu|\le2$, is a linear combination of $y$ in at most $C a^2$ sites with coefficients bounded by $C\ell$. Its $2j$-th moment is at most $(C j \ell^2\epsilon^2)^j$ for every $j\ge1$, by \eqref{eq:cov} and absolute values of the coefficients. The same holds for $H_0$ and for the Hilbert norm of a normalized difference of $T$. In the latter case expand the squared norm as a quadratic form with entries bounded by $C\ell^2$ on that same square, since $|K_0(u-v)|\le1$. For $F$, by \eqref{eq:F} and the product rule, each normalized difference itself is a quadratic polynomial with coefficients bounded by $C\ell^2$ on a square of $O(a^2)$ sites. Thus its $2j$-th moment is at most $(C j \ell^2\epsilon^2)^{2j}$. These bounds follow by replacing coefficients after expansion by their absolute bounds and using Wick moments of the local Gaussian sum. Taking $j=\lceil \ell^2\rceil$ and applying a union bound over the torus and differences proves \eqref{eq:sup}.
+
+The first bound in \eqref{eq:ener} follows directly from \eqref{eq:Fourier}. For the first term in \eqref{eq:F} use
+\begin{equation*}
+ \mathcal E(L*(yH_0))\le C\ell\|K_0^{1/2}(yH_0)\|_2
+ \le C\ell\,\mathcal B(H_0)\sqrt U
+\end{equation*}
+by \eqref{eq:dual}. For the second term, taking the Fourier transform in $x$ gives
+\begin{align*}
+ \mathcal E(T)^2
+ &=\int_\xi \frac{|\widehat L(\xi)|^2}{\widehat K_0(\xi)}
+       \int_\eta \widehat K_0(\eta)|\widehat y(\eta+\xi)|^2\\
+ &\le C \ell^2 \int_\zeta |\widehat y(\zeta)|^2
+        \int_\xi \widehat K_0(\xi)\widehat K_0(\zeta-\xi)
+ \le C \ell^2 U .
+\end{align*}
+Indeed the transform of $T$ is $\widehat L(\xi)$ times $K_0^{1/2}$ applied to $y_u e^{-iu\cdot\xi}$. This proves the equality, and the inequalities are \eqref{eq:Fourier} and \eqref{eq:conv}. Apply \eqref{eq:product} to the pointwise Hilbert inner product of $T$ with itself and use \eqref{eq:sup}. This gives the remaining estimate.
+\end{proof}
+\section{Restoring one neighborhood}
+
+We prove a recursion allowing a threshold chosen from $\cF$. For any real $\cF$-measurable $\theta$, set
+\begin{equation}\label{eq:random}
+ H=U+\lambda+\theta^2,\qquad A=S/\sqrt H,\qquad B=\theta/\sqrt H .
+\end{equation}
+All estimates in this section hold uniformly over such choices.
+
+\begin{lemma}\label{lem:analytic}
+For fixed integers $m\ge1$ and $k\ge0$, put
+\begin{equation*}
+ f(s,u)=s^{2m-1}\theta^k(u+\lambda+\theta^2)^{-m-k/2}.
+\end{equation*}
+Then
+\begin{equation}\label{eq:distant}
+ \sum_{x\in W} \E\left|\E[y_x f(S_x,U_x)\mid\cF]\right|=o(1).
+\end{equation}
+\end{lemma}
+\begin{proof}
+We give the approximation argument, including the cost outside a compact interval. Fix $K_*\ge1$ large, to be chosen below. For $g(u)=\theta^k(u+\lambda+\theta^2)^{-m-k/2}$ there is a polynomial $P_D(u)=\sum_{j=0}^D c_j u^j$ such that, uniformly in $\theta$,
+\begin{align*}
+ \sup_{0\le u\le K_*}|g(u)-P_D(u)|
+ &\le C_{m,k,K_*}\lambda^{-m-1/2} e^{-c_{K_*}D\sqrt\lambda},\\
+ \sum_j |c_j|&\le C_{m,k}\lambda^{-m}(D+1)7^D,\\
+ |P_D(u)|&\le C_{m,k}\lambda^{-m}(D+1)(4u/K_*)^D\qquad (u>K_*).
+\end{align*}
+Indeed substitute $u=(K_*/2)(1+(z+z^{-1})/2)$ and expand in a Laurent series in the annulus $\big|\log |z|\big|\le c_{K_*}\sqrt\lambda$. The real part of $u+\lambda+\theta^2$ is at least $\lambda/2+\theta^2$ for a small enough constant. Use the principal branch of the power there. The coefficients of orders $j,-j$ agree and are bounded by $C_{m,k}\lambda^{-m} e^{-c_{K_*}j\sqrt\lambda}$ for $j\ge0$, by integration on the two circles. They are measurable in $\theta$. The paired terms give Chebyshev polynomials $T_j(2u/K_*-1)$ on the unit circle. Truncate at $D$ and use the geometric series. The coefficient sum of $T_j(2u/K_*-1)$ is at most $7^j$ in absolute values by the two-step recursion, and $|T_j(x)|\le(2x)^j$ for $x\ge1$ by the hyperbolic cosine formula. These prove all three estimates.
+
+For $U_x\le K_*$ apply \eqref{eq:high} with $j=0$. For $U_x>K_*$ apply it at $j=D$, using the last bound and $|g|\le\lambda^{-m}$. The total error over $x$ in replacing $g$ by $P_D$ is at most
+\begin{equation*}
+ C_{m,k,K_*} r^2\left(\lambda^{-m-1/2}e^{-c_{K_*} D\sqrt\lambda}
+       +\lambda^{-m}(D+1)(4C/K_*)^D\right)=o(1)
+\end{equation*}
+by \eqref{eq:rates}, taking $K_*>8C$. Since the polynomial coefficients can be taken outside the conditional expectation, \eqref{eq:odd} bounds the sum for the polynomial by
+\begin{equation*}
+ C_{m,k} r^2\lambda^{-m}(D+1)(7\max(C,1))^D e^{-pd/2}=o(1) ,
+\end{equation*}
+using $pd/D\to\infty$. This proves \eqref{eq:distant}.
+\end{proof}
+
+\begin{proposition}\label{prop:rec}
+For fixed $m\ge1$ and $k\ge0$,
+\begin{equation}\label{eq:rec}
+ \E\left|\E\left[A^{2m}B^k-(2m-1)A^{2m-2}B^k\,\frac{U}{H}\,\middle|\,\cF\right]\right|\to0.
+\end{equation}
+Moreover $\E|A|^{2m}$ stays bounded uniformly in $\theta$.
+\end{proposition}
+\begin{proof}
+Put $n=N/\sqrt H$ and $v=F/H$ as functions on $\mathcal T$. On the event of Lemma~\ref{lem:energy} we have
+\begin{align*}
+ \mathcal B(n)&\le C\ell^2\epsilon/\sqrt H,\qquad
+ \mathcal B(v)\le C\ell^4\epsilon^2/H,\\
+ \mathcal E(n)&\le C\ell\sqrt{U/H},\qquad
+ \mathcal E(v)\le C\ell^3(\epsilon/\sqrt H)\sqrt{U/H}.
+\end{align*}
+Both $\mathcal B$ bounds tend uniformly to zero by \eqref{eq:order}. Define a scalar function on the torus by
+\begin{equation*}
+ g=A^{2m-1}-(A-n)^{2m-1}(1-v)^{-m-k/2}
+                 -(2m-1)n A^{2m-2}.
+\end{equation*}
+Separating the $v=0$ polynomial part shows that $g$ is a sum of $n^2$ times a polynomial in $(n,A)$ and $v$ times a smooth function of $(n,v)$ polynomial in $A$. The latter uses the divided difference of $(1-v)^{-m-k/2}$ at zero. Both multipliers have $\mathcal B$ norm bounded by $C_{m,k}(1+|A|^{2m-1})$. Indeed on $|n|,|v|\le1/2$ their partial derivatives through order two obey that bound. A first difference is bounded by the supremum of the gradient times the increment. Taking one more difference of the integral formula for the first gives a bound by the second increments and the squares of first increments, with the corresponding derivative bounds. This verifies the assertion for the scaled differences in $\mathcal B$.
+By \eqref{eq:product},
+\begin{align*}
+ \mathcal E(g)
+ &\le C_{m,k}(1+|A|^{2m-1})
+       \big(\mathcal B(n)\mathcal E(n)+\mathcal E(v)\big)\\
+ &\le C_{m,k}(1+|A|^{2m-1})\, \ell^3\frac{\epsilon}{\sqrt H}\sqrt{U/H}.
+\end{align*}
+Consequently the entire nonlinear error in the identity below is small after summation.
+\begin{align}
+ \sum_x y_x\big(f(S,U)-f(S_x,U_x)\big)
+ &=(2m-1) A^{2m-2}B^k\,\frac{\langle y,L y\rangle}{H}
+       +\frac{B^k}{\sqrt H}\langle y,g\rangle .\label{eq:identity}
+\end{align}
+Indeed $|\langle y,g\rangle|\le\sqrt U\,\mathcal E(g)$ and $U\le H$. Thus on the stated event the absolute value of the last term is bounded by
+\begin{equation*}
+ C_{m,k}(1+|A|^{2m-1})\,\ell^3\epsilon/\sqrt\lambda .
+\end{equation*}
+Off that event use the identity itself. The terms on the left and the first on the right are bounded deterministically by a fixed power of $r$ depending only on $m,k$, since $\sum |y_x|\le r$, all kernels have entries bounded by one, $U,U_x\ge0$ and $\lambda^{-1}$ grows at most polynomially. Powers of $\theta$ are bounded by the corresponding powers of the square roots of the denominators. The probability $C e^{-c \ell^2}$ absorbs this bound. Thus the last term is bounded in $L^1$ by $o(1)(1+\|A\|_{L^{2m}}^{2m-1})$.
+
+By \eqref{eq:quadratic} and H\"older's inequality, replacing $\langle y,L y\rangle$ by $U$ in the first term costs at most
+\begin{equation*}
+ C_{m,k}\left(1+\|A\|_{L^{2m}}^{2m-2}\right)
+       \frac{\ell}{\lambda}\left((pa)^{-2}+\frac{d^3}{a^2 r}\right).
+\end{equation*}
+The deterministic multiplier tends to zero by \eqref{eq:rates}. Since $\sum_x y_x f(S,U)=A^{2m}B^k$, taking conditional expectations in \eqref{eq:identity} and using Lemma~\ref{lem:analytic} proves the bound $o(1)(1+\|A\|_{L^{2m}}^{2m-1})$ for the left side of \eqref{eq:rec}. To close the estimate take $k=0$. Then $0\le U/H\le1$ gives
+\begin{equation*}
+ \|A\|_{L^{2m}}^{2m}\le(2m-1)\|A\|_{L^{2m}}^{2m-2}
+  +o(1)(1+\|A\|_{L^{2m}}^{2m-1}).
+\end{equation*}
+Every moment is finite at fixed $r$. This inequality bounds $\|A\|_{L^{2m}}$ uniformly, proving \eqref{eq:rec} for every fixed $k$.
+\end{proof}
+\section{A lower bound using random centers}
+We prove \eqref{eq:lower}. A small but uniform source of variance is provided by a local ring as in \cite{block}. The argument at positive temperature needs a choice between thermal randomness and the randomness of the innovation.
+
+Take $m_0=\lfloor t\rfloor$ independent uniform sites $z_j$ in the concentric square of $W$ obtained by removing $a$ layers. They are independent of the systems. With probability $1-o(1)$ their maximum-norm separations are all larger than $2a$, by $C m_0^2 a^2/r^2=o(1)$. Work first with such positions. In each square of radius $a/16$ around $z_j$ choose a deterministic packing of at least $c a^2$ disjoint $5$ by $5$ squares. At each center $x$ of one of the latter squares we have $\psi_a(x-z_j)\ge c/a$. The eight surrounding neighbors at maximum-norm distance one form a ring with eight nearest-neighbor edges. There are four spokes from $x$ to the ring and twelve edges leading from the ring to the outside, all still in the $5$ by $5$ square. Our selections at distinct squares use disjoint bonds.
+
+Write $\delta=\sqrt p\,t^{-1/3}$, taking $\delta=\sqrt p$ at zero temperature. We show that with probability tending to one, at least a fixed positive fraction of the sampled sites satisfy
+\begin{equation}\label{eq:good}
+ \left(\sum_{x\in W}\psi_a(x-z_j)s_x\right)^2\ge c\delta .
+\end{equation}
+Here is a fact used in both cases. Suppose that, after revealing part of the data, at least half the sampled sites have at least $c a^2\delta$ selected centers each. Suppose that, up to a common sign, the only unexposed variables contributing to each sum in \eqref{eq:good} are independent signs at its selected centers, independent also across the sampled sites, with variances at least $c_0>0$. Then the variance of each such sum is at least $c'\delta$. Its fourth moment is bounded by $C_{c_0}$ times the square of its second moment. Indeed subtract the conditional mean, expand the fourth power of the independent centered sum, and use the bounded fourth moments and the variance lower bound for each sign. Adding the mean preserves the estimate with a changed constant. Cauchy--Schwarz above half the second moment now gives \eqref{eq:good} with probability bounded below for each such site. Conditional independence and $m_0\to\infty$ prove the assertion.
+
+\emph{Case 1. $\beta\le t^{1/3}/\sqrt p$.}
+If $\beta\le1$, select all centers whose four $K$-spokes have absolute values at most $1/4$. Conditional on all disorders, the first sample and the second spins off those centers, the remaining spins are independent and their variances are bounded below, since their absolute local fields times $\beta$ are at most one. If $\beta>1$, require the same spoke bounds and $|\sum_{\rm spokes}K_e|\le 1/\beta$. Also require $K_e\ge20$ on the ring and $|K_e|\le1$ on its twelve outgoing edges. Each square has this event with probability at least $c/\beta\ge c\delta$. For the sum constraint, take three spokes in $[-1/32,1/32]$ and the fourth within $1/(8\beta)$ of minus their sum. All these events are independent across the squares.
+
+For this latter selection also require equal second spins along the ring. A nonconstant ring has at least two broken ring bonds. Making it constant gains at least $80$ on ring edges and costs at most $2(12+4/4)$ elsewhere. Conditional on the exterior spins of the disjoint ring-and-center regions and the disorders, these regions are independent, and the conditional probability of alignment is bounded below, by comparison of the at most $2^9$ assignments. Thus with probability tending to one at least half the sampled sites have at least $c a^2\delta$ aligned selected centers. In detail, the count of eligible squares before testing the spins has mean at least $c a^2\delta\to\infty$ per site and variance at most its mean, and the same lower estimate for counts follows after testing alignment by conditional independence. Markov's inequality for the fraction of sites failing either test suffices. The same count applies for $\beta\le1$ without the alignment test. Revealing the spins outside the finally selected centers does not constrain their values, since selection uses only disorders and ring spins. With aligned rings the bound on the sum of the spokes gives variance bounded below for those independent centers as well. This proves \eqref{eq:good} in the first case.
+
+\emph{Case 2. $\beta>t^{1/3}/\sqrt p$, including $\beta=\infty$.}
+Put $q=\sqrt{p(2-p)}$. Select squares with the same ring and outgoing $K$ bounds as in Case~1. On the spokes now require $|J_e|\le1/4$, $|\sum J_e|\le q$, and that the four $Z_e$ lie all in $[1,2]$ or all in $[-2,-1]$. These events have probability at least $c\sqrt p$ by the preceding interval argument and independence, so the count condition holds even with $\sqrt p$ in place of $\delta$. Reveal the first sample and all disorders except for the common sign of the four spoke innovations at each selected center, retaining their absolute values. Those signs are independent and fair. The $K$-spokes have magnitude at most $9/4$, and their sum has absolute value at least $3q$ with the indicated sign.
+
+At zero temperature each selected ring is constant, since aligning it gains at least $80-2(12+4\cdot9/4)=38$. At finite temperature impose the same equalities in the second law, for the selected rings in our sampled regions only. The total variation cost given the disorders is at most $C m_0 a^2 e^{-38\beta}=o(1)$ by the finite assignment comparison and a union bound. Indeed $\ell=1+\tfrac{47}{12}\log(1/p)+4\log\ell+10\log t$, so $\log(m_0 a^2)=O(1+\log(1/p)+\log t)$ whereas $\beta>t^{1/3}/\sqrt p$, and $\sqrt p\log(1/p)$ is bounded. The imposed law leaves the disorder distribution unchanged.
+
+With these equalities the optimized contribution of the center is $|\sum K_e|$, independent of the common ring spin. At finite temperature summing out that center similarly gives $2\cosh(\beta\sum K_e)$. Consequently the entire law off the selected centers is independent of the unrevealed signs. At zero temperature this follows by uniqueness up to reversal, using a representative fixed outside the selected centers. At finite temperature the conditional center spin relative to its ring has mean $\tanh(\beta\sum K_e)$. After averaging the unrevealed sign this mean has absolute value at most $(1-\tanh(3\beta q))/2\le 1/2$, because the two sums have opposite signs and absolute values at least $3q$. The center signs relative to their rings remain independent. At zero temperature they are fair. Absorbing the first spin and the common ring spin in the signs proves the assertion in this case.
+
+Finally, conditional on the two systems, the fraction of the $m_0$ independent uniform sites satisfying \eqref{eq:good} differs in probability by $o(1)$ from the spatial fraction on the trimmed square, by the binomial variance bound. The event of insufficient separation had probability $o(1)$, so the spatial fraction is bounded below with probability tending to one. The trimmed square contains $(1-o(1))r^2$ sites. Summation of the term at scale $a$, with $w_a\ge3/4$, gives \eqref{eq:lower}. In particular
+\begin{equation}\label{eq:ratiovan}
+ \frac{\lambda}{U+\lambda}\longrightarrow0\quad\text{in probability}.
+\end{equation}
+
+\section{Conditional distribution functions}
+\begin{proof}[Proof of Theorem~\ref{thm:main}]
+Use \eqref{eq:random} with a possibly random threshold $\theta$. We show for each fixed $j,k\ge0$ that
+\begin{equation}\label{eq:limitmom}
+ \E\left|\E[A^j B^k\mid\cF]
+ -\gamma_j\E[(1-B^2)^{j/2} B^k\mid\cF]\right|\longrightarrow0 ,
+ \qquad \gamma_j=\E G^j .
+\end{equation}
+For odd $j$ this follows from the sign of the second spin. For even $j$ use Proposition~\ref{prop:rec} and
+\begin{equation*}
+ U/H=1-B^2-\lambda/H.
+\end{equation*}
+The last term contributes $o(1)$ in $L^1$ by \eqref{eq:ratiovan}, the bounded moments of $A$ and $|B|\le1$. Induction on $j$ for all fixed $k$ gives \eqref{eq:limitmom}.
+
+Taking $\theta=0$ gives convergence in probability of all conditional moments of $S/\sqrt{U+\lambda}$ to the standard normal moments. Along any subsequence take a further subsequence with simultaneous almost sure convergence. Bounded higher moments give tightness and uniform integrability of every fixed power. Since the Gaussian moments determine the law, this yields conditional weak convergence in probability. By \eqref{eq:ratiovan} and tightness, $S/\sqrt U-S/\sqrt{U+\lambda}\to0$ in probability. The conditional probabilities of discrepancies greater than any positive tolerance thus tend to zero in $L^1$. Continuity of $\Phi$ gives uniform convergence of the distribution functions in probability and hence in mean, proving \eqref{eq:pivot}.
+
+For the second assertion first compare $X$ and $\sqrt{V+\lambda/p^2}\,G$. At each $r$ let $u$ be an arbitrary real $\cF$-measurable threshold and put $\theta=pu$. Then
+\begin{equation*}
+ \{X\le u\}=\{A\le B\},\qquad
+ \{\sqrt{V+\lambda/p^2}\,G\le u\}=\{\sqrt{1-B^2}\,G\le B\}.
+\end{equation*}
+Here the Gaussian is independent of all other variables. Compare the two conditional joint laws of $(A,B)$ and $(\sqrt{1-B^2}\,G,B)$. On a further subsequence the differences of all their mixed moments tend to zero almost surely by \eqref{eq:limitmom}. This subsequence argument can be made on the product space of the successive experiments. Fix an outcome of this convergence. On any subsequence one can further arrange convergence of the marginal of $B$ to a probability law $\nu$ on $[-1,1]$. The second joint law then converges in moments and weakly to the law of $(\sqrt{1-b^2}\,G,b)$, $b\sim\nu$ independent of $G$. The latter law has exponential moments of all orders and is moment determinate. Tightness and uniform integrability by the higher even moments therefore imply the same weak limit for the first joint law. This limit gives zero mass to the diagonal. For $|b|<1$ this follows from the Gaussian density, and for $|b|=1$ the first coordinate is zero. Hence the conditional distribution functions at $u$ differ by $o(1)$ in probability and in $L^1$.
+
+By right continuity the supremum of the absolute differences can be taken over the rationals. A measurable choice within $1/r$ of that supremum is obtained from the first such rational in an enumeration. Our argument applies to this choice. Finally the expected conditional distance between the laws of $\sqrt{V+\lambda/p^2}\,G$ and $\sqrt V\,G$ is bounded above by the average distance between the two Gaussian laws at fixed $V$. This tends to zero by \eqref{eq:ratiovan}, continuity under multiplicative changes of positive scale and boundedness of the distance by one. This proves \eqref{eq:kol}.
+\end{proof}
+
+\section{A deterministic normalization test}
+The result gives a criterion for replacing $V$ by the finite-volume second moment, with no infinite-volume hypothesis. Set $\chi_W=\E X^2$. By the same Hermite expansion as in \eqref{eq:gauge}, $\E s_xs_y$ is a sum of squared coefficients with nonnegative multipliers. Thus $1\le\chi_W\le Cp^{-2}$. In fact
+\begin{equation}\label{eq:unbiased}
+ 0\le\chi_W-\E V\le C\ell p^{-2}(pa)^{-2}=o(1)
+\end{equation}
+by summing \eqref{eq:conv} against \eqref{eq:gauge}. Equality of the limiting means alone does not give the concentration needed below.
+
+\begin{corollary}\label{cor:test}
+Under the hypotheses of Theorem~\ref{thm:main} the following statements are equivalent.
+\begin{enumerate}
+ \item $X/\sqrt{\chi_W}$ converges in distribution to a standard normal.
+ \item $V/\chi_W\to1$ in probability.
+ \item The conditional law of $X/\sqrt{\chi_W}$ given $\cF$ converges in probability to a standard normal.
+\end{enumerate}
+\end{corollary}
+\begin{proof}
+The second assertion gives the third by \eqref{eq:pivot}, and the third implies the first. Under the first assertion, \eqref{eq:kol} gives convergence of $\sqrt{V/\chi_W}\,G$ to a standard normal. Its characteristic function at $\sqrt{2s}$ equals $\E\exp(-s V/\chi_W)$ for every $s>0$. The limits at $s=1,2$ give convergence of $\exp(-V/\chi_W)$ to $e^{-1}$ in mean square, proving the second assertion.
+\end{proof}
+
+The theorem leaves open the concentration of the measured scale in the entire polynomial regime. It also leaves open the location of the half-overlap threshold. Its assumption implies $rp\to\infty$, where the elementary gauge bound already gives $\E Q^2\to0$.
+
+\begin{thebibliography}{9}
+\bibitem{Ch} S.~Chatterjee. \emph{Spin glass phase at zero temperature in the Edwards--Anderson model}. \href{https://arxiv.org/abs/2301.04112v6}{arXiv:2301.04112v6}, 2026.
+\bibitem{block} \emph{A conditional normal limit for the planar spin overlap with a scale measured in blocks}. Companion research note, December 2026. The independent block argument, the Chebyshev approximation and the protected centers used here are developed there for disjoint blocks.
+\end{thebibliography}
+\end{document}

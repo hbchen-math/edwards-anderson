@@ -1,0 +1,170 @@
+\documentclass[11pt]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,booktabs,microtype}
+\usepackage[a4paper,margin=1.08in]{geometry}
+\usepackage[colorlinks=true,allcolors=blue]{hyperref}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{proposition}[theorem]{Proposition}
+\newcommand{\E}{\mathbb E}
+\newcommand{\PP}{\mathbb P}
+\newcommand{\R}{\mathbb R}
+\newcommand{\Var}{\operatorname{Var}}
+\newcommand{\tr}{\operatorname{tr}}
+\newcommand{\op}{\mathrm{op}}
+\newcommand{\HS}{\mathrm{HS}}
+\newcommand{\one}{\mathbf 1}
+\newcommand{\av}[1]{\langle #1\rangle}
+\newcommand{\dd}{\,\mathrm d}
+\numberwithin{equation}{section}
+\setlength{\emergencystretch}{1em}
+\newcommand{\Cov}{\operatorname{Cov}}
+\title{Disjoint separating cuts in Gaussian Ising graphs\\
+\large A bound on the movement of a bond threshold}
+\author{EA project research notes}
+\date{December 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+Suppose a finite graph has $k$ edge-disjoint sets separating two probes, of total size at most $kw$. For the free Gaussian ground state, the correlation deficit needed to reduce the relative-spin correlation to a fixed level $q$ is at most $Cq^{-5}w^6 k^{-1-1/d}$, where $d:=\max(1,w-1)$. No assumption on the geometry between cuts is needed. We order the cuts by a height function and perturb only bonds on selected levels. To estimate how far the switching threshold at one bond moves, we delete all but one edge of an intervening cut. The remaining edge can always be satisfied by a choice of relative orientation. For $w=2$ we instead use connectivity of the two sides of the cut on which the constrained optimizers differ. The resulting estimate localizes the derivative of the smoothed relative spin.
+\end{abstract}
+
+\section{Statement}
+
+Let $G=(V,E)$ be a finite connected loopless multigraph. For independent standard Gaussian couplings $J=(J_e)_{e\in E}$ let $\sigma$ maximize
+\begin{equation*}
+ H_J(\sigma):=\sum_{e=uv\in E}J_e\sigma_u\sigma_v,\qquad \sigma\in\{-1,1\}^V.
+\end{equation*}
+The maximizing bond products are unique almost surely, by comparison of finitely many distinct linear forms. They determine $\sigma$ up to global reversal. Fix distinct $x,y\in V$, put $f(J):=\sigma_x\sigma_y$, and let $Z$ be an independent copy of $J$. Write
+\begin{equation*}
+ C_{xy}(p):=\E f(J)f\big((1-p)J+\sqrt{p(2-p)}Z\big),\qquad C_{xy}(p_q)=q,\qquad 0<q<1.
+\end{equation*}
+Negating the couplings on the edge boundary of a vertex set containing exactly one probe reverses $f$, by flipping the spins of that set. Thus $\E f=0$ and the Hermite expansion gives existence and uniqueness of $p_q$.
+
+\begin{theorem}\label{thm:main}
+Suppose $k,w$ are positive integers and there are $k$ pairwise edge-disjoint sets, each of which disconnects $x$ from $y$ upon deletion, of total size at most $kw$. Put $d:=\max(1,w-1)$. There is a numerical constant $C$ such that
+\begin{equation}\label{eq:main}
+ C_{xy}(p)^5\le\frac{Cw^6}{p k^{1+1/d}}\quad (0<p\le1),\qquad
+ p_q\le\frac{Cw^6}{q^5 k^{1+1/d}} .
+\end{equation}
+\end{theorem}
+
+In particular, for every $c>0$ we have $\lim_{k\to\infty}C_{xy}(c/k)=0$ uniformly for fixed $w$. The same conclusion holds along sequences satisfying $w^6 k^{-1/d}\to0$, including $w=o(\log k/\log\log k)$. The proof allows arbitrarily many vertices and bonds between consecutive separating sets. Throughout, $C$ denotes a numerical constant that may change between occurrences.
+
+\section{Derivatives of the switching threshold}
+
+For $e=uv\in E$ and $\varepsilon\in\{-1,1\}$ define
+\begin{equation}\label{eq:threshold}
+ M_{e,\varepsilon}:=\max_{\sigma:\,\sigma_u\sigma_v=\varepsilon}\big(H_J(\sigma)-\varepsilon J_e\big),\qquad
+ \Theta_e:=\tfrac12(M_{e,-1}-M_{e,1}).
+\end{equation}
+Both constrained words are almost surely unique up to reversal, by the same finite comparison with $J_e$ omitted. In particular, with all other inputs fixed, $f$ is constant on each side of $\Theta_e$ as a function of $J_e$. The map $\Theta_e$ is Lipschitz and piecewise linear. Its derivative at another edge $g$ is half the difference of the corresponding bond products in the two constrained words.
+
+First order the separating sets. Replace each by the edge boundary of the component of $x$ after its deletion, a subset of the original set. Write $h(v)$ for the number of these boundaries for which $v$ lies on the side of $y$. Thus $h(x)=0$, $h(y)=k$ and heights of adjacent vertices differ by at most one, by disjointness. For $j\in\{1,\ldots,k\}$ the edges joining heights $j-1$ and $j$ form the boundary of $\{v:h(v)<j\}$. These $k$ boundaries are disjoint, each has at least one edge and their total size is at most $kw$. Select those having at most $w$ edges and denote them in increasing height order by $D_1,\ldots,D_n$. With $S:=\bigcup_{i=1}^n D_i$, we have
+\begin{equation}\label{eq:count}
+ n+(k-n)(w+1)\le kw,\qquad n\ge k/w,\qquad |S|\le nw.
+\end{equation}
+
+\begin{lemma}\label{lem:min}
+For $r$ disjoint nonempty sets of at most $w$ edges each, the minimum $A$ of their absolute weights $\sum_e|J_e|$ satisfies $\E A\le Cw r^{-1/w}$.
+\end{lemma}
+\begin{proof}
+For $0\le t\le1$ the probability that every magnitude in a given set is at most $t$ is at least $(ct)^w$ for some numerical $c\in(0,1)$. Independence gives $\PP(A>wt)\le\exp(-r(ct)^w)$. Integrating up to $1$ and substituting $s=cr^{1/w}t$ costs at most $C r^{-1/w}$ since $\int_0^\infty e^{-s^w}\dd s\le 1+e^{-1}$. For $t>1$ retain the survival probability of the first weight at $wt$ and bound the other factors by their product at $t=1$. The retained factor integrates to at most one. The product is at most $e^{-(r-1)c^w}\le C r^{-1/w}$ since $u^{1/w}e^{-u}$ is uniformly bounded on $[0,\infty)$. Multiplying by $w$ proves the claim.
+\end{proof}
+
+\begin{lemma}\label{lem:gradient}
+Every $e\in S$ satisfies
+\begin{equation}\label{eq:M}
+ 1+\E\|\nabla_S\Theta_e\|^2\le Cw^2 n^{1-1/d},\qquad d:=\max(1,w-1).
+\end{equation}
+\end{lemma}
+\begin{proof}
+When $w=1$, every selected edge is a bridge. Negating all spins on one of its sides interchanges the two constraints without changing the score off that edge, so $\Theta_e=0$.
+
+For $w=2$, let $B_e$ be the set of edges on which the two constrained maximizers differ, including $e$. It is the edge boundary between the vertices where the two spin words agree and those where they disagree. Both sides are connected almost surely. Indeed, set $J_e=\Theta_e$. At this value the two words are the only maximizers up to reversal, by uniqueness within each sector. In the gauge of one maximizer the signed sum on every cut is nonnegative, by comparison with the word obtained by a spin flip. On $B_e$ the sum is zero. If a side were disconnected, the boundaries of its components would partition $B_e$ into nonempty cuts of sum zero. Flipping one component would give a third maximizer.
+
+If $B_e$ meets two selected boundaries, both of its sides have vertices on opposite sides of every strictly intervening selected boundary. Connectivity then requires at least one edge internal to each side across every such boundary. These two edges exhaust the boundary, so it does not meet $B_e$. It follows that $B_e$ meets at most two selected boundaries. Hence $1+\|\nabla_S\Theta_e\|^2=|B_e\cap S|\le4$ almost surely.
+
+Now suppose $w\ge3$ and $e\in D_i$. Fix one designated edge of each selected boundary deterministically. For $g\in D_j$ with $|i-j|\ge2$, let $A$ be the minimum over selected boundaries strictly between $D_i$ and $D_j$ of the sum of the magnitudes on that boundary excluding its designated edge. An empty sum is zero. By Lemma~\ref{lem:min} with $d=w-1$ in place of $w$, or trivially if any of the sums is empty, we have
+\begin{equation}\label{eq:minimum}
+ \E A\le Cd(|i-j|-1)^{-1/d}.
+\end{equation}
+
+Fix all variables other than $t:=J_g$. On a minimizing boundary delete every edge except the designated one. The two sides contain $e$ and $g$ separately. Each side may be optimized on its own, with the prescribed product at $e$ on its side. A global spin flip on the side containing $g$ can then satisfy the remaining crossing edge. Thus the reduced score is the sum of the two separate maxima and the magnitude of this edge. In particular the difference of the two reduced maxima in \eqref{eq:threshold} is independent of $t$. Each maximum changes by at most $A$ upon deletion, uniformly in $t$.
+
+The endpoints of $e$ and $g$ are disjoint, so both products at $g$ are possible in either sector. Maximizing separately for the two products at $g$ gives constants $b_\varepsilon,T_\varepsilon$ independent of $t$ with
+\begin{equation*}
+ M_{e,\varepsilon}(t)=b_\varepsilon+|t-T_\varepsilon|,\qquad
+ 2|T_1-T_{-1}|=\operatorname{osc}_{t\in\R}(M_{e,1}-M_{e,-1})\le4A.
+\end{equation*}
+The derivative $\partial_g\Theta_e$ vanishes outside the interval between the two thresholds and has magnitude at most one everywhere it exists. Integrating the standard Gaussian density over the interval and then applying \eqref{eq:minimum} gives
+\begin{equation*}
+ \E |\partial_g\Theta_e|^2\le\sqrt{2/\pi}\,\E A\le Cw(|i-j|-1)^{-1/d}.
+\end{equation*}
+For $|i-j|\le1$ use $|\partial_g\Theta_e|\le1$. Summing over $g\in S$, we obtain
+\begin{equation*}
+ 1+\E\|\nabla_S\Theta_e\|^2\le 1+3w+Cw^2\sum_{r=1}^n r^{-1/d}\le Cw^2 n^{1-1/d},
+\end{equation*}
+where $1-1/d\ge1/2$ for $w\ge3$.
+\end{proof}
+
+\section{Localization after Gaussian averaging}
+
+The next estimate applies to any disjoint separating boundaries $D_1,\ldots,D_n$ of size at most $w$, with union $S$. No ordering is needed for this step. Put
+\begin{equation*}
+ M:=\max_{e\in S}\big(1+\E\|\nabla_S\Theta_e\|^2\big).
+\end{equation*}
+
+\begin{proposition}\label{prop:local}
+For $0<p<1$ we have
+\begin{equation}\label{eq:local}
+ C_{xy}(p)^5\le \frac{Cw^3 M}{pn^2}.
+\end{equation}
+\end{proposition}
+\begin{proof}
+Let $\rho:=\sqrt{1-p}$ and form $\widehat J$ by replacing $J_e$ by $\rho J_e+\sqrt p Z_e$ for $e\in S$ and keeping the other coordinates fixed. Set $u(J):=\E[f(\widehat J)\mid J]$. For each $e\in S$ the Hermite expansion in $S$ gives
+\begin{equation}\label{eq:noise}
+ C_{xy}(p)\le\E u^2,\qquad \E\|\nabla_S u\|^2\le 1/p,\qquad
+ \E|\Theta_e(\widehat J)-\Theta_e(J)|^2\le 2p M .
+\end{equation}
+Indeed a Hermite term of degree $d$ in $S$ and total degree $l$ has squared-mass multipliers $\rho^{2l}$ and $\rho^{2d}$ for the correlation and $\E u^2$, respectively. For the gradient bound use $d(1-p)^d\le1/p$ and $\E f^2=1$. The last estimate follows by applying $2(1-\rho^d)\le2pd$ to the squared coefficients of $\Theta_e$, whose Gaussian derivative energy is finite by Lipschitz continuity.
+
+Write $\phi$ for the standard Gaussian density. As a function of $J_e$, $f$ has a single possible jump of magnitude at most two, at the threshold \eqref{eq:threshold}. First averaging in $Z_e$ and differentiating the resulting Gaussian distribution function gives
+\begin{equation}\label{eq:kernel}
+ |\partial_e u(J)|\le \frac{2\rho}{\sqrt p}\E\left[\left.\phi\left(\frac{\rho J_e-\Theta_e(\widehat J)}{\sqrt p}\right)\right|J\right].
+\end{equation}
+The differentiated integrand is bounded for fixed $p$, justifying averaging the derivative. Both thresholds $\Theta_e(J)$ and $\Theta_e(\widehat J)$ are independent of $J_e$ and $Z_e$. For fixed values $b$ and $b'$ of the two thresholds, the substitution $s=(\rho t-b')/\sqrt p$ gives
+\begin{equation*}
+ \int_{\R}(\rho t-b)^2\frac{2\rho}{\sqrt p}\phi\left(\frac{\rho t-b'}{\sqrt p}\right)\phi(t)\dd t
+ \le 2\phi(0)\int_{\R}(\sqrt p\,s+b'-b)^2\phi(s)\dd s=2\phi(0)\big(p+(b'-b)^2\big).
+\end{equation*}
+Averaging and using \eqref{eq:noise} and \eqref{eq:kernel} yields
+\begin{equation}\label{eq:second}
+ \E\big[(\rho J_e-\Theta_e(J))^2|\partial_e u|\big]\le Cp M .
+\end{equation}
+
+For now suppose $p\le1/2$. For each $a>0$, the event $|\rho J_e-\Theta_e(J)|\le a$ has probability at most $Ca$, since $\rho\ge1/\sqrt2$. On this event use Cauchy--Schwarz and on its complement use \eqref{eq:second}. This gives
+\begin{equation}\label{eq:upper}
+ \E|\partial_e u|\le C\sqrt{a\,\E|\partial_e u|^2}+Cp M/a^2.
+\end{equation}
+
+Averaging commutes with negation on each $D_i$, so $u$ has conditional mean zero given all coordinates outside $D_i$. Replacing $J_{D_i}$ by an independent copy gives an expected absolute increment at least $\E|u|$ by conditional Jensen. Interpolate by rotating these coordinates to the copy through angle $\pi/2$. At every angle their velocity is an independent standard Gaussian vector given the current input. Integrating the absolute derivative and using $|u|\le1$ therefore gives
+\begin{equation*}
+ \E u^2\le \E|u|\le\sqrt{\pi/2}\,\E\|\nabla_{D_i}u\|\le\sqrt{\pi/2}\sum_{e\in D_i}\E|\partial_e u|.
+\end{equation*}
+Sum over $i$ and use \eqref{eq:upper}, Cauchy--Schwarz and \eqref{eq:noise}. Since $|S|\le nw$, we obtain
+\begin{equation*}
+ C_{xy}(p)\le\E u^2\le C\left(\sqrt{\frac{wa}{np}}+\frac{wp M}{a^2}\right).
+\end{equation*}
+Take $a=(nw p^3 M^2)^{1/5}$ to get \eqref{eq:local}. For $p>1/2$ apply the bound at $1/2$ and use monotonicity, increasing $C$ by a factor of two.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:main}]
+For the ordered boundaries selected in \eqref{eq:count}, Lemma~\ref{lem:gradient} and Proposition~\ref{prop:local} give
+\begin{equation*}
+ C_{xy}(p)^5\le \frac{Cw^5}{p n^{1+1/d}}\le \frac{Cw^{6+1/d}}{p k^{1+1/d}}\le \frac{C'w^6}{p k^{1+1/d}},
+\end{equation*}
+since $w^{1/d}\le2$. At $p=1$ the correlation is zero. Substituting $p_q$ yields the threshold estimate.
+\end{proof}
+\end{document}

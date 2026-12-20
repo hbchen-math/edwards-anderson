@@ -1,0 +1,195 @@
+\documentclass[11pt]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,booktabs,microtype}
+\usepackage[a4paper,margin=1.08in]{geometry}
+\usepackage[colorlinks=true,allcolors=blue]{hyperref}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{proposition}[theorem]{Proposition}
+\newcommand{\E}{\mathbb E}
+\newcommand{\PP}{\mathbb P}
+\newcommand{\R}{\mathbb R}
+\newcommand{\Var}{\operatorname{Var}}
+\newcommand{\tr}{\operatorname{tr}}
+\newcommand{\op}{\mathrm{op}}
+\newcommand{\HS}{\mathrm{HS}}
+\newcommand{\one}{\mathbf 1}
+\newcommand{\av}[1]{\langle #1\rangle}
+\newcommand{\dd}{\,\mathrm d}
+\numberwithin{equation}{section}
+\setlength{\emergencystretch}{1em}
+\newcommand{\Cov}{\operatorname{Cov}}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\cL}{\mathcal L}
+\title{The boundary scaling law for a tilted Ruelle cascade\\
+\large A universal zero-field limit and the leading constant in a field}
+\author{EA project research draft}
+\date{December 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+We use the projection onto a truncated Poisson tree to compute the large-time behavior of Gaussian reweighting near the lowest overlap. Without an atom there, a power law for the initial distribution gives a scaling limit for the full tilted overlap. With an atom, we compute the asymptotic intensity of positive excesses above it. For the squared SK cascade in a fixed nonzero field this gives an explicit leading constant. The applications use the endpoint density and atom statements of Lopatto's preprint. The limit in the number of spins precedes the limit in the noise parameter.
+\end{abstract}
+
+\section{The two limits}
+
+Let $A$ be the Ruelle array with diagonal one and off-diagonal law $\theta$ on $[0,1]$. Write $d=\min\operatorname{supp}\theta$, $m(x)=\theta([0,x])$, $b=m(d)$. We use the tilted overlap $X_t$ characterized by
+\[
+ \E f(X_t)=\lim_{M\to\infty}\E
+ \frac{\sum_{j=1}^M f(A_{0j})e^{\sqrt t Z_j}}
+      {\sum_{j=1}^M e^{\sqrt t Z_j}},\qquad Z\mid A\sim N(0,A).
+\]
+The limit exists for every bounded measurable $f$ by the empirical estimate of \cite[Section~2]{cascade}. Put $P^\theta_p(t)=\PP(X_t\ge p)$ and $F_\theta(t)=\E X_t$. Suppose
+\begin{equation}\label{e:initial}
+ \theta((d,d+x])\sim a x^\gamma\quad (x\downarrow0),\qquad
+ a,\gamma>0 .
+\end{equation}
+
+\begin{theorem}\label{t:none}
+If $b=0$, then with $h_t=(a^2t)^{-1/(1+2\gamma)}$,
+\[
+ \frac{X_t-d}{h_t}\ \Longrightarrow\ Y_\gamma
+\]
+with convergence of every positive moment. The limit is strictly positive and has continuous distribution and unbounded support. It depends only on $\gamma$. For $\theta_\gamma([0,z])=z^\gamma$ on $[0,1]$, its tail is specified with the error bound
+\begin{equation}\label{e:univ}
+ 0\le\PP(Y_\gamma\ge y)-
+ P^{\theta_\gamma}_{y/R}(R^{1+2\gamma})
+ \le \exp\!\left(-\frac{R^{1+2\gamma}}{8(1+2\gamma)}\right),
+ \qquad 0\le y\le R,\quad R>0 .
+\end{equation}
+\end{theorem}
+
+\begin{theorem}\label{t:atom}
+If $b>0$, then for every $y>0$,
+\begin{equation}\label{e:tail}
+ t^\gamma\PP\big(t(X_t-d)\ge y\big)
+ \ \longrightarrow\ \frac{a\gamma}{b}
+   \int_y^\infty z^{\gamma-1}g(b^2z)\dd z ,
+\end{equation}
+where $g(s)=\E[W\log W/(W-1)]$ for $W=\exp(\sqrt s\,N-s/2)$ with $N$ standard Gaussian and the integrand extended by continuity. For every $k>0$,
+\begin{equation}\label{e:mom}
+ t^{\gamma+k}\E (X_t-d)^k
+ \ \longrightarrow\
+ \frac{a\gamma}{b^{1+2\gamma+2k}}\int_0^\infty z^{\gamma+k-1}g(z)\dd z.
+\end{equation}
+In particular for $\gamma=1$,
+\begin{equation}\label{e:explicit}
+ t^2(F_\theta(t)-d)\longrightarrow
+ \frac{a}{b^5}\left(\frac{8\pi^2}3+16\zeta(3)\right).
+\end{equation}
+\end{theorem}
+
+\paragraph{Application to SK.}
+Take $\theta$ to be the law of $q^2$ for $q$ drawn from the SK Parisi measure of covariance $\beta^2q^2/2$. At zero field for $\beta>1$, the density $f_\beta$ in \cite[Theorem~B.1]{lop} is positive and continuous at zero and there is no atom there. Consequently
+\[
+ \sqrt t\, F_\theta(t)\longrightarrow
+ \frac{\E Y_{1/2}}{f_\beta(0)},\qquad
+ t^{1/4}\sqrt{X_t}\Longrightarrow
+ \sqrt{Y_{1/2}/f_\beta(0)}.
+\]
+For a fixed nonzero field in the broken symmetry regime, write $q_-$ for the first support point, $b$ for its atom and $f$ for the density on the interior extended to the endpoint. Theorem~1.1 of \cite{lop} gives \eqref{e:initial} with $d=q_-^2>0$, $\gamma=1$ and $a=f(q_-)/(2q_-)$. Thus \eqref{e:explicit} applies. These are consequences conditional on the scalar regularity result. Under \cite{profile,critical}, $X_t$ describes the limiting squared overlap on the complete graph at bond correlation $1-t/(\beta^2n)$, with either independent replacement or Gaussian rotation for Gaussian bonds. The scaling statements take $n\to\infty$ at fixed $t$ first.
+
+\section{Truncation at a moving level}
+
+Define $H(x)=\int_d^x m(z)^2\dd z$. For $r>d$, let $\theta_r$ be the law of $(X_0-d)/(r-d)$ conditional on $X_0\le r$. The following estimate retains the exact contribution of the initial levels.
+
+\begin{lemma}\label{l:cut}
+For $d<p\le r\le1$ one has
+\begin{equation}\label{e:cut}
+ 0\le P^\theta_p(t)-
+ P^{\theta_r}_{(p-d)/(r-d)}\big(t(r-d)m(r)^2\big)
+ \le e^{-tH(r)/8}.
+\end{equation}
+For $b>0$ the error is also bounded above by
+\begin{equation}\label{e:cutatom}
+ \frac1b\int_{(r,1]}e^{-tH(x)/8}\theta(\dd x).
+\end{equation}
+Moreover $P^\theta_p(t)\le b^{-1}\int_{[p,1]}e^{-tH(x)/8}\theta(\dd x)$ in that case.
+\end{lemma}
+\begin{proof}
+Use the finite construction of \cite[Sections~2--3]{cascade}. Give the clusters at threshold $p$ independent fair signs, transported under the Gaussian displacement of the Poisson points. Write $f$ for the weighted average sign, $U_t$ for the displacement operator and $\Pi$ for projection onto the tree through the last level at or below $r$. Then
+\[
+ P_p^\theta(t)=\langle\Pi f,U_t\Pi f\rangle+
+  \langle (I-\Pi)f,U_t(I-\Pi)f\rangle .
+\]
+The second term is nonnegative by self-adjointness and the semigroup identity. The level-by-level estimate in \cite[Section~3]{cascade} bounds this term by the right side of \eqref{e:cut} and, for $b>0$, by \eqref{e:cutatom}. In detail, each level $x>r$ has a contraction at most $e^{-tH(x)/8}$ and squared projection norm
+$m(p-)\theta(\{x\})/(m(x-)m(x))$. These norms sum to at most one. Summing over all $x\ge p$ also gives the bound for the whole probability.
+
+The first term uses projected weights obtained by raising every retained path product to the power $m(r)$ and normalizing. This follows by integrating the independent positive stable subtree totals as in \cite[Section~3]{cascade}. The normalized Poisson indices are therefore divided by $m(r)$, giving precisely the cascade of the conditional law. Each Gaussian displacement is multiplied by $m(r)$ before normalization. Rescaling the overlap to $[0,1]$ gives the factor $r-d$ in its time, since constant covariance has no effect. This proves the exact projected term. If no retained level reaches $p$, both the projection and this term vanish.
+
+For general $\theta$ quantize as in \cite[Section~3]{cascade}, preserving the two threshold events and any atom at $d$. The conditional arrays converge jointly with their threshold marks, and the bounded empirical ratios give \eqref{e:cut}--\eqref{e:cutatom}. In general weakly converging off-diagonal laws give converging cascade arrays by the threshold prediction rule at continuity thresholds, then converging tilted probabilities at such thresholds by the empirical formula. A null event for an original pair is null after tilting by that formula as well.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{t:none}]
+Fix $0<y\le R$. In \eqref{e:cut} take $p=d+y h_t$, $r=d+R h_t$ for large $t$. Then
+\[
+ \theta_r\Rightarrow\theta_\gamma,\qquad
+ t(r-d)m(r)^2\to R^{1+2\gamma},\qquad
+ tH(r)\to\frac{R^{1+2\gamma}}{1+2\gamma}.
+\]
+The tilted term for the truncated array thus converges to that in \eqref{e:univ}. As $R$ is arbitrary and its error bound tends to zero, the upper and lower limits of the full tail agree, giving \eqref{e:univ}. The assertion at $y=0$ is immediate. The candidate limit tail is continuous by uniform approximation on bounded $y$ intervals by the continuous tails in \eqref{e:univ}. Indeed $\theta_\gamma$ has no atoms. The lower bound in \cite[Theorem~1.1]{cascade} for $\theta_\gamma$ at any $R>y$ shows strict positivity of the limiting tail at finite $y$. On the other hand $H(d+x)\ge c_0 x^{1+2\gamma}$ on $0\le x\le1-d$ by \eqref{e:initial} and monotonicity. The upper bound of that theorem gives a tail envelope $e^{-c_1 y^{1+2\gamma}}$ for all $t$ and $y\ge0$, including the zero tail above the support. This completes convergence in distribution and of all positive moments.
+\end{proof}
+
+\section{A rare positive overlap}
+
+\begin{lemma}\label{l:rare}
+Let $\rho_\eps=(1-\eps)\delta_0+\eps \nu_\eps$, with $\nu_\eps$ supported on $(0,1]$ and converging weakly to an atomless law $\nu$ on $[0,1]$. If $\tau_\eps\to\tau\ge0$ and $0<x\le1$, then
+\[
+ \eps^{-1}P^{\rho_\eps}_x(\tau_\eps)
+ \ \longrightarrow\ \int_{[x,1]}g(\tau z)\nu(\dd z).
+\]
+\end{lemma}
+\begin{proof}
+Condition the ordinary array on $A_{01}>0$, an event of probability $\eps$. For the first $M$ candidates put $W_j=\exp(\sqrt{\tau_\eps}Z_j)$, $\bar W_M=M^{-1}\sum_{j=1}^M W_j$. By exchangeability of the candidates the required left side equals the $M\to\infty$ limit of
+\begin{equation}\label{e:ratio}
+ \E\left[\one_{\{A_{01}\ge x\}}\frac{W_1}{\bar W_M}\,\middle|\, A_{01}>0\right].
+\end{equation}
+This approximation is uniform in $\eps$ for bounded times. Under the conditional law the sequence $(W_j)_{j\ge2}$ is exchangeable. Let $W_\infty$ be its directing mean. Then $\|\bar W_M-W_\infty\|_2=O(M^{-1/2})$ by conditional independence in the directing representation and bounded second moments including that of $W_1$. All positive and negative moments of the individual weights are uniformly bounded, since conditioning on the array keeps all Gaussian marginal variances equal to one. Jensen gives the same bounds for $\bar W_M,W_\infty$. By Cauchy--Schwarz the ratio error in replacing $\bar W_M$ by $W_\infty$ in \eqref{e:ratio} is therefore $O(M^{-1/2})$.
+
+We describe the limiting ordinary array under this conditioning. The initial overlap has law $\nu_\eps$. Given $k$ old labels, the Ghirlanda--Guerra rule allows the overlap of the next label with an old anchor to be drawn from the empirical list of the $k-1$ other old overlaps, each with mass $1/k$, plus $\rho_\eps/k$. The rule remains valid conditional on the initial event because that event is measurable in the old array. The probability of any positive value outside an anchor's existing positive list is at most $\eps/k$. A union bound over the anchors and any fixed number of steps shows that, with probability tending to one, all positive entries off the diagonal equal the initial value, and all labels outside the initial positive cluster are singletons.
+
+If that cluster has $l$ members then the conditional probability a new label joins is $(l-1+\eps)/k$. In the limit this is ordinary uniform mixing of Bernoulli trials. In fact the probability of a specified successive list with $i$ joins and $j$ failures in the limiting process is $i!j!/(i+j+1)!=\int_0^1 v^i(1-v)^j\dd v$, by multiplying the transition probabilities starting at $k=l=2$. These probabilities do not depend on the initial overlap. Thus in the limiting law draw $z$ with distribution $\nu$ and independently $V$ uniform on $[0,1]$. Labels $0,1$ are in the cluster. Each other label joins independently with probability $V$, and distinct cluster labels have overlap $z$. All other off-diagonal overlaps vanish.
+
+At fixed $M$ we may pass to this limit in \eqref{e:ratio} by the boundedness of the ratio by $M$ and the atomless law of the initial overlap. In the cluster write the Gaussian field as $\sqrt z\,N+\sqrt{1-z}\,N_j$ with all normals independent standard. Outside the cluster it is independent standard. As $M\to\infty$ the denominator tends to
+\[
+ e^{\tau/2}(1-V+V W),\qquad W=e^{\sqrt{\tau z}N-\tau z/2}.
+\]
+Integrating $N_1$ in the numerator then leaves $W/(1-V+V W)$. Integration in $V$ yields $W\log W/(W-1)$, with value one at $W=1$. The same moment bounds justify the expectation limits, proving the lemma.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{t:atom}]
+Take $r=d+R/t$ and $p=d+y/t$ with $0<y\le R$ fixed. The conditional law $\theta_r$ has the form in Lemma~\ref{l:rare} with
+\[
+ \eps=\frac{m(r)-b}{m(r)}\sim \frac{aR^\gamma}{b t^\gamma},
+ \quad \nu_\eps\Rightarrow\theta_\gamma,\qquad
+ t(r-d)m(r)^2\to Rb^2 .
+\]
+Apply the lemma with $x=y/R$. The projected term of \eqref{e:cut}, multiplied by $t^\gamma$, converges to
+\[
+ \frac{a\gamma}{b}\int_y^R z^{\gamma-1}g(b^2z)\dd z .
+\]
+The scaled remainder is bounded by $C e^{-c R}$ uniformly for $t\ge1$ with $r\le1$. Indeed $H(x)\ge b^2(x-d)$ and $\theta((d,d+u])\le C u^\gamma$ for $u>0$. In \eqref{e:cutatom} sum on the intervals $j\le t(x-d)<j+1$ to bound the scaled remainder by $C\sum_{j\ge\lfloor R\rfloor}(j+1)^\gamma e^{-b^2j/8}$. The same argument with $y$ replacing $R$ bounds the entire scaled tail by $Ce^{-cy}$, using the last assertion of Lemma~\ref{l:cut}. Sending $R\to\infty$ proves \eqref{e:tail}. Integration of this limit against $k y^{k-1}\dd y$ proves \eqref{e:mom} by the exponential envelope.
+
+To evaluate the constant for $k=\gamma=1$, change variables to $u=\log W$ in the definition of $g$ to obtain
+\[
+ g(s)=\int_{\R}\frac{u}{2\sinh(u/2)}\,e^{-s/8}
+              \frac{e^{-u^2/(2s)}}{\sqrt{2\pi s}}\dd u.
+\]
+The integral over $s>0$ of the Gaussian density factor times $e^{-\alpha s}$ is $e^{-|u|\sqrt{2\alpha}}/\sqrt{2\alpha}$ for $\alpha>0$, by the Gaussian Laplace integral. Taking its negative derivative at $\alpha=1/8$ gives $(8+4|u|)e^{-|u|/2}$. Therefore
+\[
+ \int_0^\infty s g(s)\dd s
+ =2\int_0^\infty (8+4u)\frac{u}{e^u-1}\dd u
+ =\frac{8\pi^2}3+16\zeta(3)
+\]
+by expanding the denominator into its positive exponential series. This proves \eqref{e:explicit}.
+\end{proof}
+
+\begin{thebibliography}{9}
+\raggedright
+\bibitem{cascade} EA project. Gaussian perturbations of Ruelle cascades. \texttt{EA\_cascade\_profiles.tex}.
+\bibitem{profile} EA project. The scalar profile at inverse volume Gaussian noise. \texttt{EA\_profile.tex}.
+\bibitem{critical} EA project. The noise profile at inverse volume. \texttt{EA\_critical\_profile.tex}.
+\bibitem{lop} P.~Lopatto. Parisi measure of the Sherrington--Kirkpatrick model with external field. \href{https://arxiv.org/abs/2610.00127}{arXiv:2610.00127}, 2026.
+\end{thebibliography}
+\end{document}

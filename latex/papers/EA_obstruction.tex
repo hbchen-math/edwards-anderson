@@ -1,0 +1,193 @@
+\documentclass[11pt]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,booktabs,microtype}
+\usepackage[a4paper,margin=1.08in]{geometry}
+\usepackage[colorlinks=true,allcolors=blue]{hyperref}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{proposition}[theorem]{Proposition}
+\newcommand{\E}{\mathbb E}
+\newcommand{\PP}{\mathbb P}
+\newcommand{\R}{\mathbb R}
+\newcommand{\Var}{\operatorname{Var}}
+\newcommand{\tr}{\operatorname{tr}}
+\newcommand{\op}{\mathrm{op}}
+\newcommand{\HS}{\mathrm{HS}}
+\newcommand{\one}{\mathbf 1}
+\newcommand{\av}[1]{\langle #1\rangle}
+\newcommand{\dd}{\,\mathrm d}
+\numberwithin{equation}{section}
+\setlength{\emergencystretch}{1em}
+\newcommand{\Cov}{\operatorname{Cov}}
+\title{A common set of disorder samples under persistence\\
+\large Orthogonal changes, Gaussian testing and an induced subgraph bound}
+\author{EA project research notes}
+\date{December 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+If the planar half level persists on the scale $1/r$, a single gauge-invariant set of probability strictly above one half has to pass two tests. At every point of this set the number of mutually orthogonal perturbations reversing a ground-state pair and landing back in the set is small. This applies even to perturbations chosen after observing the entire disorder. In the averaged problem, segment interpolation gives a stronger polynomial bound for reversible proposals. These restrictions leave a geometric problem on the ground-state cone.
+\end{abstract}
+
+\section{The common set}
+Use a side-$r$ window of any free square with iid standard Gaussian bonds $J$. The ordered distinct probes $x,y$ are uniform in the window and independent of the bonds. Put $f(J)=\sigma_x\sigma_y$ for a ground state. Ties are discarded. With an independent standard Gaussian vector $Z$ and $s>0$ write
+\begin{equation*}
+ H_s(J)=\E_Z f(e^{-s}J+\sqrt{1-e^{-2s}}Z),\qquad
+ C(1-e^{-s})=\E fH_s .
+\end{equation*}
+Let $p_{1/2}$ be the half level of $C$. The event space includes the probes, fixed in every change of disorder. Gauge transformations negate all bonds across a vertex cut.
+
+\begin{theorem}\label{t:obs}
+Suppose that on a sequence of growing windows $rp_{1/2}\ge c>0$. There are constants $z,\delta,t>0$ depending only on $c$ and measurable gauge-invariant sets $E=E_r$ with $\PP(E)\ge1/2+\delta$ on that sequence for all sufficiently large $r$. Set $s=z/r$. The following properties hold simultaneously.
+
+\begin{enumerate}
+\item At every $(J,x,y)\in E$ take any finite orthogonal family of nonzero displacements $v_i$ with $(J+v_i,x,y)\in E$ and $f(J+v_i)=-f(J)$. Then
+\begin{equation}\label{e:point}
+ \sum_i\frac{1}{\exp(\|v_i\|^2/(e^{2s}-1))-1}
+       \le \frac{1}{4t^2}.
+\end{equation}
+In particular every such displacement has length at least
+$\sqrt{(e^{2s}-1)\log(1+4t^2)}$.
+\item For any deterministic partition of bonds, or any deterministic collection of disjoint blocks, use the maps $T_B$ and reversible weights $q_B$ of \cite[Sections 3--4]{facet}. Accept only separating moves of displacement at most $a$. Then
+\begin{equation}\label{e:av}
+ \E\left[\one_E(J)\sum_B q_B(J)\one_E(T_BJ)\right]
+       \le \frac{a^2}{2\mathrm e\, s t^2}.
+\end{equation}
+One may choose the partition given the probes. Restriction of the moves by further indicators can only decrease the left side.
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+Take $z=c/2$. By monotonicity, $C(1-e^{-2z/r})\ge1/2$. Under the probability distribution given by the squared normalized Hermite coefficients of $f$, with the probes first sampled uniformly, let $D$ be total degree. Then $C(1-e^{-u})=\E e^{-uD}$. Every index of nonzero coefficient has odd edges with boundary $\{x,y\}$ by vertex gauges, hence $D\ge |x-y|_1$. For a fixed small $b>0$ the probability of distance below $br$ is at most $1/4$ for large $r$. Therefore
+\begin{equation*}
+ C(1-e^{-s})-C(1-e^{-2s})\ge
+ (e^{zb}-1)\E[\one_{\{|x-y|_1\ge br\}}e^{-2sD}]
+ \ge (e^{zb}-1)/4 .
+\end{equation*}
+
+Choose $t=\delta=\min(1/16,(e^{zb}-1)/12)$ and let $E$ be the event of a unique optimizing bond word and $fH_s\ge t$. Since $fH_s\le1$ and has mean at least $1/2+3t$, this event has the required probability. Both $f$ and $H_s$ acquire the same sign under a gauge change, so $E$ is invariant.
+
+Fix $J,x,y$ as in part 1. Set $u_i=v_i/\sqrt{e^{2s}-1}$. In Gaussian $L^2$ of $Z$ the centered likelihoods
+\begin{equation*}
+ L_i(Z)=\exp(u_i\cdot Z-\|u_i\|^2/2)-1
+\end{equation*}
+are mutually orthogonal with squared norms $\exp(\|u_i\|^2)-1$. Their inner products with the function $f(e^{-s}J+\sqrt{1-e^{-2s}}Z)$ are $H_s(J+v_i)-H_s(J)$, of absolute value at least $2t$. Bessel's inequality gives \eqref{e:point} without any law or selection condition on the directions.
+
+For part 2 write $J_{B,u}=(1-u)J+uT_BJ$. The interpolated Jacobian formula of \cite[Section 4.2]{facet} gives, for $u\ne1/2$,
+\begin{equation*}
+ \E q_B|\nabla_B H_s(J_{B,u})|^2
+ \le |1-2u|^{-1}\E|\nabla_B H_s(J)|^2 .
+\end{equation*}
+Indeed the map is injective off the exceptional cells and has absolute determinant $|1-2u|$. Log-concavity bounds the density at the intermediate point below by the smaller endpoint density. Use Minkowski in the direct sum of the spaces $L^2(q_B\dd\PP)$ and disjointness to obtain
+\begin{align*}
+ \left(\E\sum_B q_B |H_s(J)-H_s(T_BJ)|^2\right)^{1/2}
+ &\le a \int_0^1 |1-2u|^{-1/2}\dd u\,(\E|\nabla H_s|^2)^{1/2}\\
+ &\le 2a(2\mathrm e\,s)^{-1/2}.
+\end{align*}
+The last estimate uses $\sup_{j\ge0}je^{-2sj}=1/(2\mathrm e\,s)$ with the supremum over real $j$. On every accepted move internal to $E$ the squared difference is at least $4t^2$. This proves \eqref{e:av}.
+\end{proof}
+
+\section{A test at the displacement scale of the block construction}
+
+For $R=R_r\in[1,\sqrt r]$ let $a=C_0 R r^{-3/4}$ with the constant of \cite[Theorem 4.1]{facet}. Use the deterministic partition and moves of that theorem. The total accepted weight has mean at least $c_0R$. In contrast, persistence would give a common $E$ satisfying
+\begin{equation*}
+ \E\left[\one_E(J)\sum_B q_B(J)\one_E(T_BJ)\right]
+        \le C_c R^2/\sqrt r .
+\end{equation*}
+In particular, for $R=o(\sqrt r)$ the average weight inside $E$ must be $o(R)$. Thus to exclude persistence it would suffice, for each fixed $\delta>0$, to find any such sequence $R$ and proposals for which every gauge-invariant set of mass at least $1/2+\delta$ has internal weight at least $c_\delta R$. The same set must pass the upper bound for all the partitions, so a mixture of partitions can also be used.
+
+The pointwise test admits moves unrelated to the construction. For example, if $a_r^2 r\to0$, for large $r$ there are no reversing moves of length $\le a_r$ with both ends in $E$. For $a_r^2 r=o(\log r)$ there are at most $r^{o(1)}$ mutually orthogonal such moves at every point, even if the family is chosen separately at each input.
+
+\section{An equivalent weighted covering problem for the half level}
+
+There is an exact asymptotic criterion if a real-valued cost is used in place of a set. In the winning gauge write $\mathcal C$ for the cone where the all-plus word wins. Its interior consists of the $X$ with strictly positive sum on every nonempty cut. Use the Gaussian law conditioned on this cone and independent uniform probes. For a cut $D$ let $G_D$ negate its coordinates. Call $D$ separating if the vertex signs defining it are opposite at the two probes.
+
+For fixed $A>0$ let $B_r(A)$ be the infimum of $\E u(X,x,y)^2$ over measurable costs in $[0,2]$ on the cone interior, subject to
+\begin{equation}\label{e:cover}
+ u(X,x,y)+u(Y,x,y)
+ \ge \big(2-A\sqrt r\,\|X-G_DY\|\big)_+
+\end{equation}
+for every $X,Y$ in that interior, every pair of probes, and every separating cut $D$. Costs may depend on the ambient square as well as the window. The constraints use distances in the full bond space, and no Gaussian perturbation parameter occurs.
+
+\begin{theorem}\label{t:cover}
+Along any sequence of windows of growing side,
+\begin{equation*}
+ rp_{1/2}\longrightarrow0
+ \quad\Longleftrightarrow\quad
+ \liminf B_r(A)\ge1/2\quad\text{for every fixed }A>0 .
+\end{equation*}
+More generally the same equivalence holds at any fixed level $q\in(0,1)$ with the lower bound $1-q$. Escape of the averaged Hermite degree from every linear cutoff is equivalent to $B_r(A)\to1$ for every fixed $A$.
+\end{theorem}
+
+\begin{proof}
+We first show
+\begin{equation}\label{e:lip}
+ B_r(A)=\inf_g \E(f-g)^2
+\end{equation}
+over $[-1,1]$-valued functions with Lipschitz constant $A\sqrt r$ in the disorder at each fixed probe pair. Average a candidate $g$ over vertex gauges with the pair character multiplying each translate. The Lipschitz constant is preserved and mean square loss does not increase by Jensen and Gaussian invariance. For such an equivariant $g$, put $u=1-g$ in the all-plus cone. Its loss is $\E u^2$ there by gauge unfolding and it satisfies \eqref{e:cover} by comparing $X$ with $G_DY$.
+
+Conversely lift a feasible $u$ to $u_*(J)$ using the winning gauge. If $f(J)=1$ and $f(J')=-1$, applying the first winning gauge to both inputs realizes the relative gauge by a separating cut. Thus
+$1-u_*(J)\le-1+u_*(J')+A\sqrt r\,\|J-J'\|$.
+Take the supremum of $1-u_*(J)-A\sqrt r\,\|\cdot-J\|$ over the positive class with a unique winner, then clip to $[-1,1]$. This Lipschitz function has pointwise absolute error at most $u_*$ on both classes away from ties. The supremum is Lipschitz even for an uncountable index set. This proves \eqref{e:lip}.
+
+Suppose $rp_q\to0$. Then for any fixed $z>0$ and $s=z/r$, eventually $C(1-e^{-s})\le q$. For every $g$ in \eqref{e:lip} the squared $L^2$ distance from its Ornstein--Uhlenbeck smoothing at time $s/2$ is at most $(s/2)\E|\nabla g|^2\le zA^2/2$ by the Hermite expansion. Hence
+\begin{equation*}
+ \E fg\le \sqrt q\,\|g\|_2+A\sqrt{z/2},\qquad
+ \E(f-g)^2\ge1-q-2A\sqrt{z/2}.
+\end{equation*}
+Send $z$ to zero after taking the lower limit.
+
+If $rp_q$ stays above $c>0$ along a subsequence, the distance argument in Theorem~\ref{t:obs} with the short-pair probability bounded by $q/2$ gives $C(1-e^{-s})\ge q+\eta$ there for $s=c/(2r)$ and some $\eta>0$. The function $H_s$ has Lipschitz constant at most $1/\sqrt{e^{2s}-1}$ by differentiating the Gaussian convolution in any unit direction. It is admissible for fixed $A\ge1/\sqrt c$. Moreover
+\begin{equation*}
+ \E(f-H_s)^2=1-2C(1-e^{-s})+C(1-e^{-2s})\le1-q-\eta .
+\end{equation*}
+This proves the level statement. Finally $C(1-e^{-z/r})=\E e^{-zD/r}$ tends to zero at every $z>0$ exactly when the averaged Hermite degree escapes every linear cutoff, by the elementary bounds on this Laplace transform. Apply the level statement for all $q$.
+\end{proof}
+
+\section{A necessary and sufficient coupling criterion}
+
+Define a cost for two cone inputs with the same probes by
+\begin{equation*}
+ d_-(X,Y)=\min_{D\ \mathrm{separating}}\|X-G_DY\|.
+\end{equation*}
+Write $\nu$ for the joint law on the winning cone and the probes. A symmetric probability measure $\pi$ on pairs of such points is always required to keep the probes equal. Write $w=\dd\pi_1/\dd\nu$ for its common marginal density and use only measures for which $w\in L^2(\nu)$. The marginal may bias both the probes and the disorder.
+
+\begin{theorem}\label{t:coupling}
+For each fixed $q\in(0,1)$, $rp_q\to0$ if and only if there are deterministic $a_r=o(r^{-1/2})$ and such symmetric probabilities $\pi_r$ with
+\begin{equation}\label{e:final}
+ \pi_r\{d_-(X,Y)\le a_r\}=1,\qquad
+ \limsup \E_\nu w_r^2\le \frac{1}{1-q}.
+\end{equation}
+In particular the limiting second-moment threshold for the half level is exactly two. Escape of the averaged Hermite degree is equivalent to the criterion with $\E_\nu w_r^2\to1$.
+\end{theorem}
+
+\begin{proof}
+Set $b(X,Y)=(1-A\sqrt r\,d_-(X,Y)/2)_+$. For fixed dimension and $A$ we claim the exact formula
+\begin{equation}\label{e:dual}
+ B_r(A)=\sup_{\pi}\frac{\left(\int b\,\dd\pi\right)^2}{\E_\nu w^2}.
+\end{equation}
+Integrate \eqref{e:cover} against $\pi$ and apply Cauchy--Schwarz to get the upper bound on the supremum. We prove the reverse by finite approximation, allowing singular couplings.
+
+Restrict the cone interior to a ball with omitted probability at most $\epsilon$. At each probe pair partition this region into finitely many measurable cells of diameter at most $\epsilon/(1+A\sqrt r)$. Discard cells of zero measure. Denote cell probabilities by $p_i$. On each cell pair with the same probes use the infimum $b_{ij}$ of $b$. Minimize $\sum_i p_i u_i^2$ subject to $u_i+u_j\ge2b_{ij}$ for all those pairs, including $i=j$. The minimum $B'$ is attained, with $0\le u_i\le2$ by the diagonal constraint and truncation. The oscillation of $b$ on the pair is at most $\epsilon$ because the minimum of the finitely many distances is Lipschitz in both points. Increase each cost by $\epsilon$, clip at two and set cost two on every discarded point. This gives a feasible full cover and
+$B_r(A)\le B'+9\epsilon$ for $0<\epsilon\le1$.
+
+At the minimizer the vector $(2p_i u_i)_i$ is a nonnegative combination of the active normals $e_i+e_j$. Indeed if it lay outside that finitely generated closed cone, separation would give a direction preserving the active inequalities and decreasing the objective for a sufficiently short step. Denote the nonnegative coefficients by $\lambda_{ij}$ with each unordered pair counted once. If $B'>0$, their sum $M$ is positive. Use probabilities $\lambda_{ij}/M$ on those pairs, orient symmetrically and draw independently from the two conditional cell laws.
+
+The marginal density is $u_i/M$ on cell $i$. By the active constraints and the normal identity,
+\begin{equation*}
+ \int b\,\dd\pi\ge M^{-1}\sum_{ij}\lambda_{ij} b_{ij}
+       = B'/M,\qquad \E_\nu w^2=B'/M^2.
+\end{equation*}
+If $B'=0$ no lower bound is needed. Letting $\epsilon$ decrease to zero proves \eqref{e:dual}.
+
+Given \eqref{e:final}, the numerator in \eqref{e:dual} tends to one for every fixed $A$. Theorem~\ref{t:cover} proves sufficiency. For necessity use that theorem and diagonal selection to choose $A_r\to\infty$ slowly enough that $B_r(A_r)\ge1-q-o(1)$. Choose couplings attaining \eqref{e:dual} to $o(1)$ and reweight each by $b/\int b\,\dd\pi$. The resulting probability is symmetric, supported where $d_-\le2/(A_r\sqrt r)$, and its marginal density is at most $w/\int b\,\dd\pi$. Its second moment is therefore at most $(1-q-o(1))^{-1}$. The identical argument starting with $B_r(A)\to1$ gives the final equivalence.
+\end{proof}
+
+\paragraph{What this reduces to.}
+To interpret the coupling, choose a minimizing separating cut and unfold both points by one common uniform vertex gauge, applying the cut to the second point. The two full disorders then have the same biased marginal, opposite pair products and Euclidean separation at most $a_r$. Either direction may be chosen with probability one half. Conversely folding any such pair of full disorders into the winning cone reduces the second moment of the density by conditional Jensen. The exact criterion allows overlapping displacements and requires no Jacobian estimate. The remaining task is to construct the couplings of \eqref{e:final}, or equivalently to prove the lower bounds in Theorem~\ref{t:cover}. The count in \cite{facet} alone does not do this.
+
+\begin{thebibliography}{9}
+\bibitem{facet} EA project. Coupling across facets of Gaussian ground states, \texttt{EA\_facet\_coupling\_v3.tex}.
+\end{thebibliography}
+\end{document}

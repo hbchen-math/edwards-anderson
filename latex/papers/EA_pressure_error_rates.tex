@@ -1,0 +1,135 @@
+\documentclass[11pt]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,booktabs,microtype}
+\usepackage[a4paper,margin=1.08in]{geometry}
+\usepackage[colorlinks=true,allcolors=blue]{hyperref}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{proposition}[theorem]{Proposition}
+\newcommand{\E}{\mathbb E}
+\newcommand{\PP}{\mathbb P}
+\newcommand{\R}{\mathbb R}
+\newcommand{\Var}{\operatorname{Var}}
+\newcommand{\tr}{\operatorname{tr}}
+\newcommand{\op}{\mathrm{op}}
+\newcommand{\HS}{\mathrm{HS}}
+\newcommand{\one}{\mathbf 1}
+\newcommand{\av}[1]{\langle #1\rangle}
+\newcommand{\dd}{\,\mathrm d}
+\numberwithin{equation}{section}
+\setlength{\emergencystretch}{1em}
+
+\newcommand{\EE}{\mathcal E}
+\newcommand{\pn}[1]{\|#1\|_{2,n}}
+\newcommand{\cU}{\mathcal U}
+\title{A common pressure error exponent for the activation\\and comparison bounds}
+\author{EA project research draft}
+\date{17 December 2026}
+\begin{document}
+\maketitle
+
+\section{Statement}
+In the notation of \cite[Section 1]{second}, take a symmetric nonnegative variance profile $S$ of zero diagonal and row sums $s_i\le1$. Put $B=\beta^2$, $\bar s=n^{-1}\sum_i s_i$, and $a=\tr(S^2)/n$. On $\{-1,1\}^n$ the pressure per site is
+\[
+ p_S=\frac1n\E\log\sum_\sigma\exp\left(\beta\sum_{i<l}\sqrt{S_{il}}J_{il}\sigma_i\sigma_l+
+                       \sum_i (h_i+\sqrt{v_i}g_i)\sigma_i\right),
+\]
+with independent standard Gaussian inputs, $v_i\ge0$ and $B+v_i+|h_i|\le M_0$. Let $P(S)$ denote the limiting pressure obtained by replacing each site by $N$ copies and using the variance $S_{il}/N$ between copies of sites $i,l$, as in \cite{activation}. For common fields let $P_*$ denote the scalar Parisi value. Put
+\[
+ e_-(a)=\big(a\log^3(e/a)\big)^{1/5},
+ \qquad e_+(a)=\big(a\log(e/a)\big)^{1/5}
+\]
+for $a>0$, and set both functions to zero at zero.
+\begin{theorem}\label{t:main}
+With $C$ depending only on $M_0$,
+\[
+ P(S)-Ce_-(a)\le p_S\le P(S)+Ce_+(a).
+\]
+For common field parameters,
+\[
+ P_*-\frac B4(1-\bar s)-Ce_-(a)\le p_S\le P_*+Ce_+(a).
+\]
+\end{theorem}
+Thus for variance $1/D$ on each edge of a simple regular graph of degree $D$, the absolute error is at most $C D^{-1/5}\log^{3/5}(eD)$. The improvement over \cite{second} comes from keeping both occurrences of $S$ in one martingale estimate for the lower bound and using the global minimum in the upper bound.
+
+\section{Lower bound}
+
+Use the proof of \cite[Theorem 1.1]{second} with the same level regularization $\ell_j=w^2/\sqrt{\nu_j}$, where $w=1/(K+1)$ and $\nu_j=jw$. We now assume $a\le w^5$ and use the functions
+\begin{equation}\label{e:scale}
+ M(t)=wt^2+t\sqrt{\frac{a\log(e/w)}{w^3}}+
+           \frac{\sqrt{at}}{w}+w^2,\qquad
+ \eta(t)=M(t)/t^2,\qquad w\le t\le1 .
+\end{equation}
+We check the changes in order.
+
+In Sections 2 and 3 of \cite{second} the level bounds and the conditional estimates for the activation indicators do not use the relation between $a$ and $w$. The proof of (4.3)--(4.4) there only needs $ta\le Ct^2$ in absorbing the second moment of the local number of active sites. In particular, with $x_i^j$ the centered squared conditional mean spin, $\delta x^j=x^j-x^{j-1}$ and $\gamma^j=\EE_{j-1}\delta x^j$, (4.3) gives
+\[
+ \sum_j\EE\pn{S(\delta x^j-\gamma^j)}^2
+ \le\sum_j\EE\pn{S\delta x^j}^2\le Ct^2,
+ \qquad \pn u=|u|/\sqrt n .
+\]
+The first inequality uses orthogonal projection after applying the deterministic matrix $S$. Write $Z^j$ for the centered random slope in \cite[(4.2)]{second} and $\Delta_j=\EE_j-\EE_{j-1}$ for the difference of successive conditional expectations under the tilted path law. Instead of bounding one factor of $S$ by its operator norm, use the displayed estimate in the centering calculation to get
+\begin{align*}
+ \left|\sum_{j<K}\frac1n\EE(S Z^{j+1})\cdot S(\delta x^j-\gamma^j)\right|
+ &\le Ct\left(\sum_{j<K}\EE\pn{S\Delta_j Z^{j+1}}^2\right)^{1/2}\\
+ &\le Ct\sqrt{\sum_{j<K}\frac{a}{\nu_j\ell_{j+1}}}
+ \le Ct\sqrt{a/w^3}.
+\end{align*}
+The predictable part is still at most $Ct\sqrt{a\log(e/w)/w^3}$. The conditional covariance term in \cite[Section 4]{second} costs $C(a+wt^2+\sqrt{at}/w)$. Removing inactive signs costs $C(a+w^4+w^2t^2)$. Thus (4.1) of that paper holds with \eqref{e:scale}.
+
+The transport and cancellation estimates of \cite[Section 5]{second} require $a/t\le C M(t)$ and $ta+w^2\le C M(t)$, both immediate since $w\le t$ and $a\le w^5$. Section 6 uses $\sqrt{a/t}+w+wa/t\le Cw$ and $\eta(t)\ge w$, which also hold. This proves the same lower estimates with error
+\[
+ C\left(w+\int_w^1 \eta(t)\dd t\right)
+ \le C\left(w+\sqrt{\frac{a\log^3(e/w)}{w^3}}\right).
+\]
+For sufficiently small $a>0$ take $K+1=\lfloor 1/e_-(a)\rfloor$. Then $e_-(a)\le w\le2e_-(a)$ and the right side is at most $C e_-(a)$. For $a$ bounded away from zero, a uniform constant suffices by the elementary bounds on the pressure and the limiting value. When $a=0$ send $w$ to zero.
+
+\section{Upper bound}
+Use the notation of \cite[Sections 2--4]{upper} at the global comparison minimum, including $w=1/(K+1)$, $\nu_j=jw$ and the penalty of \cite[(3.1)]{upper}. In this section $z^j$ denotes the centered random slope called $Z^j$ above. We prove at such a minimum
+\begin{equation}\label{e:target}
+ \left|\sum_{j=1}^K w(x^j,x^j)_S\right|
+ \le C\left(w+\sqrt{\frac{a\log(e/w)}{w^3}}\right),
+ \qquad (u,v)_S=\frac1n\EE u\cdot Sv .
+\end{equation}
+In particular this bilinear form uses just one matrix. The proof works for the homogeneous comparison function of \cite[Section 8]{upper} and the heterogeneous one of \cite[Section 3]{hetero}.
+
+The Hessian estimate \cite[(3.3)]{upper} gives
+\[
+ \EE\pn{S\Delta_j z^{j+1}}^2\le \frac{Ca}{\nu_j w^2}.
+\]
+Also the global minimum yields
+\begin{equation}\label{e:tail}
+ \EE\exp(\lambda b\cdot z^j)\le\exp(C\lambda^2 |b|^2/w^3)
+ \qquad(\lambda\in\R,\ b\in\R^n)
+\end{equation}
+by the proof of \cite[Proposition 4.1]{row}. We check the role of the extra comparison function $V$. Vary the amplitudes at level $j$ on the line $s_{ij}(\theta)=s_{ij}+\theta b_i/(2s_{ij})$ as in \cite[Section 3]{upper}. The increments at the minimizing point satisfy $s_{ij}^2\ge w^2\log(4/3)$. The deterministic upper test for the log recursion $X_0$ is the penalty plus the linear variance terms minus $nV$. Its second difference above its tangent is at most $C\theta^2|b|^2/w^2$ for all real $\theta$. Indeed the penalty plus the linear terms has this bound as a function of amplitudes, and $V$ is convex even for signed amplitudes. For the homogeneous test this follows from the Euclidean norms of amplitude vectors, and for the heterogeneous test from the jointly convex perspective in the reciprocal variables. All functions are unchanged by reversing any amplitude sign. Thus global minimality applies to the entire line and the exponential tilt argument of the cited proposition gives \eqref{e:tail}.
+
+The conditional centering identity in \cite[Section 2]{row} gives by summation by parts and symmetry of $S$
+\[
+ \sum_j w(x^j,x^j)_S
+ =\frac w2\left((x^K,x^K)_S+\sum_j(\delta x^j,\delta x^j)_S\right)
+       -\sum_{j<K}(z^{j+1},\delta x^j)_S .
+\]
+The term with prefactor $w/2$ is bounded in absolute value by $Cw$, using the operator norm of $S$ and $\sum_j\EE\pn{\delta x^j}^2\le4$. The martingale part of the final sum is bounded by
+\[
+ \left|\sum_{j<K}(z^{j+1},\delta x^j-\gamma^j)_S\right|
+ \le C\left(\sum_{j<K}\frac{a}{\nu_j w^2}\right)^{1/2}
+ \le C\sqrt{a\log(e/w)/w^3}.
+\]
+For the predictable part use $\EE(\sum_j|\gamma_i^j|)^2\le C$ from the proof of \cite[Proposition 4.1]{row}. Indeed $\gamma_i^j$ is the centered conditional variance of the $j$th martingale increment of the mean spin. The uncentered conditional variances have conditional expected future sum at most one, so their sum has second moment at most two. Applying \eqref{e:tail} to the rows of $S$ and integrating the union bound gives
+\[
+ \frac1n\sum_i \EE\max_j |(Sz^j)_i|^2\le C a\log(e/w)/w^3 .
+\]
+Cauchy--Schwarz bounds the predictable part by the same error as the martingale part. This proves \eqref{e:target}.
+
+In the proof of \cite[Proposition 4.1]{upper} the only remaining error, from recovering the conditional covariances after (4.12), is $C(w+\sqrt a\,w^{-3/2})$. It is dominated by the right side of \eqref{e:target}. Consequently the error in the edge overlap estimate (4.1) there can be replaced by the right side of \eqref{e:target} at a global minimum. The argument applies to the additional first-level field variables in \cite{hetero} as well, since the conditional score calculation differentiates only the independent Gaussian increments. Both upper proofs use global minima, so the time penalties can be taken with this improved error throughout. All remaining endpoint and discretization costs are $O_{M_0}(w)$. In the homogeneous proof the stochastic completion by disjoint copies and additional edges can be carried out before taking the improved estimate, as in \cite[Section 1]{upper}. For small positive $a$ take $K+1=\lfloor1/e_+(a)\rfloor$ to conclude. The cases of larger $a$ and of $a=0$ are handled as in the lower bound.
+
+\begin{thebibliography}{9}
+\bibitem{activation} EA project. \emph{A cavity lower bound by random activation of sites}.
+\bibitem{row} EA project. \emph{Concentration of local overlaps in a finite Gaussian recursion}.
+\bibitem{second} EA project. \emph{A second-order estimate for the one-site comparison in the random activation method}.
+\bibitem{upper} EA project. \emph{A quantitative Parisi upper bound by Gaussian differentiation on diffuse variance profiles}.
+\bibitem{hetero} EA project. \emph{Parisi upper bounds at every self-consistent path for heterogeneous spin glasses}.
+\end{thebibliography}
+\end{document}

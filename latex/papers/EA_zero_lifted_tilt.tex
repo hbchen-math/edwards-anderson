@@ -1,0 +1,330 @@
+\documentclass[11pt]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,microtype}
+\usepackage[a4paper,margin=1.04in]{geometry}
+\usepackage[colorlinks=true,allcolors=blue]{hyperref}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{proposition}[theorem]{Proposition}
+\newcommand{\E}{\mathbb E}
+\newcommand{\PP}{\mathbb P}
+\newcommand{\R}{\mathbb R}
+\newcommand{\C}{\mathbb C}
+\newcommand{\one}{\mathbf 1}
+\newcommand{\av}[1]{\langle #1\rangle}
+\newcommand{\dd}{\,\mathrm d}
+\newcommand{\op}{\mathrm{op}}
+\newcommand{\HS}{\mathrm{HS}}
+\newcommand{\tr}{\operatorname{tr}}
+\newcommand{\dist}{\operatorname{dist}}
+\newcommand{\Lip}{\operatorname{Lip}}
+\newcommand{\GG}{\mathsf{GG}}
+\newcommand{\pn}[1]{\|#1\|_{2,n}}
+\newcommand{\sgn}{\operatorname{sgn}}
+\numberwithin{equation}{section}
+\setlength{\emergencystretch}{1em}
+\title{Planting oriented fields along a random path at zero field\\
+\large A likelihood estimate from the Poincar\'e inequality in the first-sample gauge}
+\author{EA project research draft}
+\date{19 December 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+On a random lift of a geodesic we tilt the one-sample interaction fields by a small multiple of $\sqrt{\log d}$ per site. After averaging the path, the density on the full disorder and all the samples differs from one in $L^2$ by an arbitrarily prescribed inverse power. Even when one vertex of the path is specified, the $L^2$ cost can have an arbitrarily small positive power. The proof uses strong log-concavity to reduce a variance to contacts between two paths. A bound on partition function ratios permits resampling the random choices responsible for a contact. Under the tilt the sign of the field in a second sample reads the sign of the local overlap with power accuracy above any fixed positive level.
+\end{abstract}
+
+\section{The random path and the tilt}
+Take products of $d$ cycles of lengths at least two, with one bond per undirected nearest-neighbor edge, common degree $m\in[d,2d]$ and no site fields. The coefficients $w_e$ in the exponent are independent centered Gaussians of variance $B/m$ where $B=\beta^2>0$ is fixed. Use independent Gibbs samples conditional on the disorder. Write $\PP_0$ for the joint law including disorder, and set
+\begin{equation*}
+ y_{ij}=w_{ij}\sigma_i^1\sigma_j^1,\quad
+ H_i^a=\sum_{j\sim i}w_{ij}\sigma_j^a,\quad
+ U_i=\sum_{j\sim i}y_{ij}=\sigma_i^1 H_i^1,\quad
+ R_i^{1a}=\frac1m\sum_{j\sim i}\sigma_j^1\sigma_j^a .
+\end{equation*}
+
+Let $v_0,\dots,v_k$ be a geodesic with at least $d/2$ unused coordinate axes, $k\le d^\nu$ for fixed $\nu>0$. Choose a fixed integer $W\ge 8$. Split the unused axes into $W+1$ groups with sizes differing by at most one. Draw independent axes $\alpha_j$ for $1\le j\le k+W$, each uniform in the group with index $j\bmod(W+1)$. Put
+\begin{equation*}
+ [a,b]=\sum_{j=a}^b e_{\alpha_j}
+\end{equation*}
+for the corresponding coordinate displacements. Start a list $P$ with $v_0+[1,W]$. In layer $i$, $1\le i\le k$, append the three sites
+\begin{equation}\label{e:lift}
+ v_i+[i,i+W-1],\qquad v_i+[i,i+W],\qquad v_i+[i+1,i+W].
+\end{equation}
+This lift is the path construction used for insertions in \cite{restart}. Consecutive sites are adjacent. Projection to the original axes and distinctness of the axes in each window show that the path has no repeated vertices, also for binary coordinates. Its endpoints are at distance $W$ from the prescribed poles.
+
+For a deterministic sequence $(t_p)_{p=0}^{3k}$ define a density for this path, writing $P_p$ for its site of index $p$, by
+\begin{equation}\label{e:L}
+ L_P=\frac{\exp(\sum_{p=0}^{3k}t_p U_{P_p})}
+            {\E_0\exp(\sum_{p=0}^{3k}t_p U_{P_p})}.
+\end{equation}
+Use $\mathbb E_P$ for the independent path average. In particular the tilted joint law of path, disorder and Gibbs samples is specified by first drawing $P$ and then using $L_P\dd\PP_0$.
+
+\begin{theorem}\label{t:tilt}
+For any fixed $\nu,\lambda,\epsilon>0$ there are a fixed $W$ and $c>0$ such that, for $\max_p |t_p|\le c\sqrt{\log d}$, the following hold uniformly in the data above for large $d$.
+\begin{align}
+ \|\mathbb E_P L_P-1\|_{L^2(\PP_0)}&\le d^{-\lambda},\label{e:full}\\
+ \|\mathbb E_P[L_P\mid P_p=x]\|_{L^2(\PP_0)}&\le d^\epsilon
+ \quad\text{for every index $p$ and possible value $x$}.\label{e:fixed}
+\end{align}
+The second assertion also holds simultaneously upon specifying any fixed number of indices with possible joint values, with $c$ decreased depending on that number.
+\end{theorem}
+In particular if a test $G$ of disorder and samples is fixed independently of the path, the change of its expectation upon averaging the tilt is at most $d^{-\lambda}\|G\|_2$. For a family $G_x$ indexed by a site,
+\begin{equation}\label{e:mov}
+ \mathbb E_P\E_0 L_P |G_{P_p}|\le d^\epsilon\sup_x\|G_x\|_2.
+\end{equation}
+The distinction between fixed tests and tests chosen at the marked site is essential. This result does not compare the joint law including the path with the original product law in total variation.
+
+\section{Variance and contacts}
+After gauging the bonds by the first sample, the density of $y$ relative to the original centered product Gaussian law is proportional to
+\begin{equation*}
+ q(y)=\frac{\exp(\sum_e y_e)}{\sum_\sigma\exp(\sum_{e=ij}y_e\sigma_i\sigma_j)} .
+\end{equation*}
+This follows by changing signs of the bonds at each fixed first sample and using invariance of the partition sum under that change. In particular $\log q$ is concave with every partial derivative bounded by two in absolute value.
+
+Let
+\begin{equation*}
+ K(z)=\log \E_0 e^{z\cdot y},\qquad
+ b(P)_{ij}=\sum_{p:P_p\in\{i,j\}} t_p .
+\end{equation*}
+The sum in \eqref{e:L} equals $b(P)\cdot y$. For two independent paths $P,P'$ on the same geodesic set
+\begin{equation*}
+ Q(P,P')=\E_0 L_P L_{P'}
+ =\exp\big(K(b(P)+b(P'))-K(b(P))-K(b(P'))\big).
+\end{equation*}
+For $T=c\sqrt{\log d}$ we have $\|b(P)\|_\infty\le2T$.
+
+\begin{lemma}\label{l:ratio}
+If $P,\widetilde P$ differ at at most $l$ positions then
+\begin{equation*}
+ Q(P,P')\le e^{C_B l(T^2+T)}Q(\widetilde P,P').
+\end{equation*}
+The same bound applies to changes of $P'$ with the roles reversed.
+\end{lemma}
+\begin{proof}
+For $\|z\|_\infty\le4T$, completing the Gaussian square and translating the integral of $q$ gives
+\begin{equation*}
+ |\partial_e K(z)|\le (B/m)(4T+2).
+\end{equation*}
+Equivalently this follows by Gaussian integration by parts with the factor $e^{z\cdot y}q(y)$. The sum of absolute coordinate differences of $b(P)$ and $b(\widetilde P)$ is at most $2m T l$. Apply the derivative bound to both changing terms in $\log Q$.
+\end{proof}
+
+Write $N(P,P')$ for the number of pairs of path positions at graph distance at most one, including coincidences. We claim
+\begin{equation}\label{e:BL}
+ \mathbb E_{P,P'}Q-1
+ \le B T^2\,\mathbb E_{P,P'} N(P,P') Q(P,P').
+\end{equation}
+Indeed the left side equals $\operatorname{Var}_0(\mathbb E_P L_P)$. By the Poincar\'e inequality for a strongly log-concave density, it is at most
+\begin{equation*}
+ \frac{B}{m}\E_0\left|\nabla_y\mathbb E_P L_P\right|^2
+ =\frac{B}{m}\mathbb E_{P,P'} Q(P,P') b(P)\cdot b(P').
+\end{equation*}
+The Hessian bound required here is $-\nabla^2\log(\phi q)\succeq(m/B)I$ with $\phi$ the product Gaussian density. All exponential moments of the linear tilts are finite, so one can apply the inequality by truncation. Two rows have $m$ common bonds at coincidence, one at adjacency and zero otherwise, proving \eqref{e:BL}.
+
+\section{Resampling the indices of a contact}
+Fix the second path. Call index $j$ on the first path a hit if $\alpha_j$ occurs in any window of the second path at a layer within $W+2$ of $j$. At most $C_W$ axes qualify, so the conditional hit probability is at most $C_W/d$. Conditional on the second path these events at different $j$ are independent.
+
+Partition the index set $\{1,\ldots,k+W\}$ into consecutive blocks of size $W$, allowing a shorter last block. Call a block bad if it has at least $W/4$ hits. For any contact at first-path layer $i$, the second layer $i'$ must satisfy $|i-i'|\le1$ since a subpath of a geodesic is a geodesic.
+
+Each window at layer $i$ contains at least $W$ distinct axes from $[i,i+W]$ in index notation, with index zero omitted when $i=0$. At most one axis of that window is absent from the window of the other site, since a missing coordinate contributes at least one to the distance. Thus at least $W-1$ of these indices are hits. As the interval meets at most two blocks, one of them is bad. Each block meets windows of at most $2W+1$ layers, and each layer accounts for at most 27 contacts. Hence
+\begin{equation}\label{e:bad}
+ N(P,P')\le C W\sum_J \one_{\{J\text{ bad}\}}
+\end{equation}
+with the sum over blocks.
+
+Fix a block $J$ and condition also on every index outside that block on the first path. The conditional probability of its being bad is at most $2^W(C_W/d)^{W/4}$. Varying all indices in the block changes at most $3(2W+1)$ path positions. Consequently Lemma~\ref{l:ratio} gives
+\begin{equation}\label{e:block}
+ \mathbb E_{P,P'} \one_{\{J\text{ bad}\}}Q(P,P')
+ \le 2^W(C_W/d)^{W/4}
+      e^{C_B W(T^2+T)} \mathbb E_{P,P'} Q(P,P').
+\end{equation}
+In fact the supremum of the conditional values of $Q$ over this block is bounded by the indicated exponential times the conditional average. There is no independence assumption between that weight and the occurrence of contacts.
+
+\begin{proof}[Proof of Theorem~\ref{t:tilt}]
+Choose $W$ so that $W/8>\nu+2\lambda+3$, and take $c$ sufficiently small depending on $B$. For large $d$ the prefactor in \eqref{e:block} is then at most $d^{-W/8}$. Combining \eqref{e:BL}--\eqref{e:block} and summing over at most $k+W$ blocks,
+\begin{equation*}
+ \mathbb E_{P,P'}Q-1
+ \le C_{B,W} T^2 (d^\nu+W)d^{-W/8}\,\mathbb E_{P,P'}Q.
+\end{equation*}
+Absorption proves \eqref{e:full}.
+
+If a fixed number $s$ of positions is prescribed, the constraints concern at most $s(W+1)$ indices. They lie in $s$ windows each meeting at most two blocks. Changing every index in those blocks can affect at most $C s W$ positions, so the ratio bound in Lemma~\ref{l:ratio} gives
+\begin{equation*}
+ \mathbb E[Q(P,P')\mid\text{prescriptions on both paths}]
+ \le e^{C_B s W(T^2+T)}\mathbb E_{P,P'}Q(P,P').
+\end{equation*}
+Here the prescription is required to have positive probability. The indices outside the specified blocks retain their law. This inequality also follows by comparing any choice of the constrained block values with every unconstrained choice and averaging. The left side for two independent paths subject to identical prescriptions is exactly the square of the conditional density norm in \eqref{e:fixed}. Decreasing $c$ depending on $s,W,\epsilon$ proves the estimate.
+\end{proof}
+
+\section{Reading the overlap at a marked site}
+Use all $t_p=T=c\sqrt{\log d}$ and denote the tilted joint law including the path by $\PP_{\rm t}$. For labels $a\ge2$ define
+\begin{equation*}
+ V_i^a=\sigma_i^1 H_i^a
+ =\sum_{j\sim i} y_{ij} X_j^{1a},\qquad X_j^{1a}=\sigma_j^1\sigma_j^a.
+\end{equation*}
+
+\begin{proposition}\label{p:read}
+At any marked site $i=P_p$, conditionally on the path and the entire relative spin sample $X^{1a}$, for every $u>0$,
+\begin{equation}\label{e:field}
+ \PP_{\rm t}\left(
+ |V_i^a-B T R_i^{1a}|>4B+9BT/m+u\ \middle|\ P,X^{1a}
+ \right)\le 2e^{-u^2/(2B)}.
+\end{equation}
+In particular for every fixed $q>0$ there is $b_q>0$ such that
+\begin{equation}\label{e:sign}
+ \PP_{\rm t}\left(|R_i^{1a}|\ge q,\ \sgn V_i^a\ne\sgn R_i^{1a}
+                    \ \middle|\ P\right)\le d^{-b_q}.
+\end{equation}
+For the actual spin instead of the field sign, the corresponding upper bound is $d^{-b_q}+e^{-B T q}$.
+\end{proposition}
+
+\begin{proof}
+Marginalize to the two samples $1,a$. At fixed relative spins $X=X^{1a}$ and path, the conditional density of $y$ relative to the original Gaussian is proportional to
+\begin{equation*}
+ \exp(b(P)\cdot y)
+ \frac{\exp(\sum_{e=uv}y_e(1+X_u X_v))}
+      {(\sum_\sigma\exp(\sum_{e=uv}y_e\sigma_u\sigma_v))^2}.
+\end{equation*}
+The logarithm of the fraction is concave and has each partial derivative bounded by four in absolute value. Integration by parts shows that each conditional mean of $y_e$ differs from $B b(P)_e/m$ by at most $4B/m$. At most nine path sites can be neighbors of $i$ by projection to the original axes. Summing with the signs $X_j$ gives the stated error bound on the conditional mean of $V_i^a$. This variable is linear with squared coefficient norm $m$. Its conditional variance is at most $B$ by the same Poincar\'e inequality, and the variance bound holds after every further linear tilt. Integrating the second derivative of the log moment generating function proves the Gaussian tail in \eqref{e:field}.
+
+For large $d$ and $|R_i^{1a}|\ge q$, the conclusion $V_i^a\sgn R_i^{1a}\ge BTq/2$ fails with conditional probability at most $2e^{-BT^2 q^2/32}$ by \eqref{e:field}. This gives \eqref{e:sign} with $b_q=Bc^2q^2/64$. Given the path, disorder, first sample and all spins of $a$ except its spin at $i$, the latter has the ordinary Gibbs conditional law since the tilt uses only the first sample and disorder. Both $R_i^{1a}$ and $V_i^a$ are then fixed. Where $V_i^a\sgn R_i^{1a}\ge BTq/2$, the conditional probability of the wrong spin sign for $X_i^{1a}$ is at most $e^{-BTq}$.
+\end{proof}
+
+\begin{corollary}
+Let $S$ be the simple random walk and
+\begin{equation*}
+ Y^{1a}=\left[\one_{\{|S|\ge d^{-1/2+\xi}\}} S X^{1a}\right]_{[-1,1]}
+\end{equation*}
+where the projector is spectral and the clipping is entrywise. At each marked site $i=P_p$,
+\begin{equation*}
+ \E_{\rm t}|R_i^{1a}-Y_i^{1a}|\le d^{-1/2+\xi+\epsilon}.
+\end{equation*}
+If $0<\xi,\epsilon<1/8$, then for each fixed $q>0$ there exists $b>0$ such that
+\begin{equation*}
+ \PP_{\rm t}\big\{\text{some }p\text{ in a prescribed list of at most }d^b
+ \text{ indices has }|Y_{P_p}^{1a}|\ge q,\
+ \sgn V_{P_p}^a\ne\sgn Y_{P_p}^{1a}\big\}\le d^{-b}.
+\end{equation*}
+\end{corollary}
+\begin{proof}
+The normalized spatial $L^2$ error between $R$ and $Y$ is deterministically bounded by $d^{-1/2+\xi}$ by the spectral cutoff, since the input is bounded by one. Translation invariance gives this bound on the ordinary $L^2$ error at any fixed site. Apply \eqref{e:mov}. The second assertion follows from Markov's inequality at $q/2$, Proposition~\ref{p:read} at $q/2$ and a union bound.
+\end{proof}
+
+\section{Logarithmic tilts and observed spins}
+A stronger tilt gives a power error for the actual spin. We now place nonzero coefficients on a sparser set of path positions, and use a different comparison at a specified path vertex.
+
+\begin{theorem}\label{t:sparse}
+Fix $\nu,\lambda,\epsilon>0$, a number $l\ge2$ of spin samples and a positive integer $s$. Use the same path with any integer $\lceil\log d\rceil\le W\le d^{1/16}$. Require that any two positions with nonzero coefficients have layer indices separated by at least $W$. For a sufficiently small fixed $c>0$, take $|t_p|\le T=c\log d$. Then \eqref{e:full} holds for all large $d$. Moreover for any specification $D$ of at most $s$ path positions having positive probability,
+\begin{equation}\label{e:sparse}
+ \left\|\E_0\left[\mathbb E_P[L_P\mid D]\ \middle|\
+         \sigma^1,\ldots,\sigma^l\right]\right\|_{L^2(\PP_0)}
+ \le d^\epsilon.
+\end{equation}
+In particular \eqref{e:mov} holds for tests of these spin samples. At positions with $t_p=T$ the two conclusions of Proposition~\ref{p:read} concerning sign errors now both hold with a bound $d^{-b_q}$ for some $b_q>0$, using the new $T$.
+\end{theorem}
+
+The conditioning in \eqref{e:sparse} removes the disorder from the observations. The full disorder is still included in \eqref{e:full}.
+
+\begin{proof}
+First consider the unconditional average. Each group contains at least $d/(4(W+1))$ axes and the second path supplies at most $C W^2$ candidate axes per index for a hit. Here $C W^3/d\le d^{-3/4}$ for large $d$. The probability of a bad block in \eqref{e:block} is therefore bounded by $2^W(C W^3/d)^{W/4}$. Changing one block can affect only layers in an interval of length $2W+1$. Consequently only a bounded number of nonzero row tilts change. The ratio cost in \eqref{e:block} is now at most $\exp(C_B(T^2+T))$. For $c$ sufficiently small the product of this bound and the bad-block probability is at most $d^{-W/8}$. The factor $C W$ in \eqref{e:bad} and $T^2$ in \eqref{e:BL} cause no difficulty, so the argument gives \eqref{e:full} for every fixed $\lambda$.
+
+Next fix $l$ spin samples and write $X_i^{1a}=\sigma_i^1\sigma_i^a$ for $1\le a\le l$. After gauging, the conditional density of the disorder relative to the product centered Gaussian is proportional to
+\begin{equation*}
+ q_X(y)=
+ \frac{\exp(\sum_{e=uv}y_e\sum_{a=1}^l X_u^{1a}X_v^{1a})}
+      {(\sum_\sigma\exp(\sum_{e=uv}y_e\sigma_u\sigma_v))^l}.
+\end{equation*}
+Every partial derivative of its logarithm is bounded by $2l$ in absolute value. Write $\mathcal G$ for the Gaussian law and set
+\begin{equation*}
+ J_X(z)=\log\int q_X(y+Bz/m)\dd\mathcal G(y)
+                -\log\int q_X(y)\dd\mathcal G(y),
+\end{equation*}
+using $J_1$ for the corresponding expression with $q$.
+
+Completing the square in the two moment generating functions cancels $B|z|^2/(2m)$ and gives the identity
+\begin{equation*}
+ \log \E_0[L_P\mid\sigma^1,\ldots,\sigma^l]=
+   J_X(b(P))-J_1(b(P)).
+\end{equation*}
+The right side is Lipschitz in the sum norm of $b(P)$ with constant $2(l+1)B/m$. Changing the blocks containing the prescribed windows changes only $C s$ nonzero row tilts, so the conditional expectation ratio is at most $\exp(C_B(l+1)s T)$. Thus pointwise in the spin samples the conditional density in \eqref{e:sparse} is at most this factor times the same density without the prescriptions. The unprescribed conditional density has $L^2$ norm at most $1+d^{-\lambda}$ by \eqref{e:full} and conditional Jensen. Choosing $c$ smaller if necessary proves \eqref{e:sparse}.
+
+Finally the proof of Proposition~\ref{p:read} applies at each site with coefficient $T$ since the neighbors on the path contribute at most $9BT/m$ in absolute value even with arbitrary coefficients bounded by $T$ there. The two errors are at most $2e^{-BT^2q^2/32}$ and $2e^{-BT^2q^2/32}+e^{-BTq}$, respectively, both power bounds with this choice of $T$.
+\end{proof}
+
+\begin{corollary}\label{c:pin}
+In Theorem~\ref{t:sparse} fix $q>0$ and take $\epsilon>0$ sufficiently small depending on $q$. Assume the power window estimate of \cite{window}. Fix $c_q>0$ sufficiently small and require also $W\le d^{c_q}$. If $p$ has coefficient $T$, and $i$ is its layer, then for some $b>0$,
+\begin{equation}\label{e:pin}
+ \PP_{\rm t}\{|R_{v_i}^{1a}|\ge q,\
+         X_{P_p}^{1a}\ne\sgn R_{v_i}^{1a}\}\le d^{-b},
+ \qquad 2\le a\le l .
+\end{equation}
+
+Consequently the pinning holds simultaneously at any prescribed list of at most $d^{b/2}$ such positions with failure probability at most $l d^{-b/2}$.
+\end{corollary}
+\begin{proof}
+For any possible value $x$ of $P_p$, the distance from $x$ to $v_i$ is at most $W+1$. The power window estimate of \cite{window} at level $q/2$ gives, for some $a_q>0$,
+\begin{equation*}
+ \sup_x \PP_0(|R_{v_i}^{1a}|\ge q,\ |R_x^{1a}-R_{v_i}^{1a}|\ge q/2)\le d^{-a_q}
+\end{equation*}
+since we can choose $c_q<a_q/2$ and thus $W+1<d^{a_q}$ for large $d$. Take $\epsilon<a_q/4$. Apply \eqref{e:sparse} for the prescription $P_p=x$ to bound this failure in the tilted law by $d^{-a_q/2+\epsilon}$ after averaging $x$. The remaining error is covered by the spin assertion of Theorem~\ref{t:sparse} at level $q/2$.
+\end{proof}
+
+\section{Selecting spins in the original law}
+The preceding result gives a rule for choosing a path from just the disorder and a first sample drawn in the ordinary law. It is useful that different choices can avoid one another entirely. Write $\mathcal H=\sigma(w,\sigma^1)$ for the information available before the other samples are drawn, and let $\pi$ be the original distribution of the lift. Define
+\begin{equation}\label{e:select}
+ \mathcal Z=\mathbb E_P L_P,\qquad
+ \pi_{\mathcal H}(P)=\frac{\pi(P)L_P}{\mathcal Z}.
+\end{equation}
+This uses the gauged disorder only. The probability measure can be taken on the index choices generating the paths if a site list is generated in more than one way.
+
+\begin{theorem}\label{t:select}
+Fix $q>0$ and use the sparse construction of Theorem~\ref{t:sparse} with $l=2$, at most one prescribed site in the conditional estimate and the width restriction and sufficiently small $c$ as in Corollary~\ref{c:pin}. There exist $b,\zeta>0$ with the following properties in the original Gibbs law. Prescribe at most $d^b$ marked positions $p$ separated as in that theorem, all with coefficient $T$, writing $i(p)$ for the layer of a position. Before seeing the second replica, draw one path according to \eqref{e:select} independently of that replica given $\mathcal H$. Then
+\begin{equation}\label{e:risk}
+ \PP_0\left\{\exists p\text{ marked}:\ |R_{v_{i(p)}}^{12}|\ge q,\
+ X_{P_p}^{12}\ne\sgn R_{v_{i(p)}}^{12}\right\}\le d^{-b},
+\end{equation}
+where the probability also includes the path selection.
+
+Moreover, with $\PP_0$-probability at least $1-d^{-b}$ over $\mathcal H$ there is a collection of at least $\lfloor\exp(\zeta W\log d)\rfloor$ paths determined by $\mathcal H$, each having conditional probability of failure in \eqref{e:risk} at most $d^{-b}$ for a fresh second sample. The graph distance between every two paths of this collection is at least two.
+\end{theorem}
+In particular take $k=0$ and $v_0=x$. With the indicated high probability over the disorder and first sample, there are at least $\lfloor\exp(\zeta W\log d)\rfloor$ distinct sites $z$ at distance $W$ from $x$ with
+\begin{equation*}
+ \PP_0\big\{|R_x^{12}|\ge q,\
+        \sigma_z^1\sigma_z^2\ne\sgn R_x^{12}\mid\mathcal H\big\}\le d^{-b}.
+\end{equation*}
+This permits both $W=\lceil\log d\rceil$ and a small positive power of $d$, yielding a stretched exponential number of choices in the latter case. The bound is on the joint event of an overlap above threshold and a wrong sign. There is no division by the conditional probability of the threshold event.
+
+\begin{proof}
+In the sparse proof the factor $d^{-W/8}$ absorbs all fixed powers of $d$. In particular by \eqref{e:bad}, the sparse version of \eqref{e:block}, and \eqref{e:BL}, there exists $\kappa>0$ such that
+\begin{equation}\label{e:small}
+ \E_0(\mathcal Z-1)^2+
+ \mathbb E_{P,P'}\one_{\{N(P,P')>0\}} Q(P,P')
+ \le e^{-\kappa W\log d}
+\end{equation}
+for all sufficiently large $d$. Indeed $\mathbb E Q=1+\E_0(\mathcal Z-1)^2\le2$ and the loss on either left-hand term compared with $d^{-W/8}$ is at most polynomial in $d$.
+
+The original law followed by \eqref{e:select} and the tilted law differ in the expectation of any test bounded by one by at most $\E_0|\mathcal Z-1|$. This follows by summing the difference of the densities over $P$ pointwise. Let $b_0$ be the exponent of \eqref{e:pin}. Choose $0<b<b_0/6$. For each $\mathcal H$ and path $P$ let $r(P,\mathcal H)$ be the failure probability in \eqref{e:risk} integrating just the fresh second sample. By the union bound and \eqref{e:small},
+\begin{equation*}
+ \E_0\sum_P\pi_{\mathcal H}(P) r(P,\mathcal H)
+ \le d^{b-b_0}+e^{-\kappa W\log d/2}\le d^{-4b}.
+\end{equation*}
+This proves \eqref{e:risk}. By Markov's inequality, except with probability at most $2d^{-3b}$, the mass under $\pi_{\mathcal H}$ of paths satisfying $r(P,\mathcal H)\le d^{-b}$ is at least $1/2$.
+
+For two independent choices under $\pi_{\mathcal H}$ the conditional probability of a contact is
+\begin{equation*}
+ C_{\mathcal H}=\mathcal Z^{-2}
+ \mathbb E_{P,P'}\one_{\{N(P,P')>0\}} L_P L_{P'} .
+\end{equation*}
+On $\{\mathcal Z\ge1/2\}$ bound the inverse factor by four, and on its complement use $C_{\mathcal H}\le1$. Thus $\E_0 C_{\mathcal H}\le 8e^{-\kappa W\log d}$ by \eqref{e:small}. Except with probability at most $8e^{-\kappa W\log d/2}$ this conditional probability is at most $e^{-\kappa W\log d/2}$.
+
+On both good events restrict $\pi_{\mathcal H}$ to the paths with risk at most $d^{-b}$ and normalize. This increases the contact bound by at most a factor of four. Draw $\lfloor\exp(\zeta W\log d)\rfloor$ paths independently using that restricted law, with $\zeta<\kappa/8$. The expected number of contacts between distinct draws is less than one for large $d$. Thus a list without contacts exists, and a repeated path is excluded automatically. For measurability one can take the first such list in a fixed ordering of the finitely many possibilities. Combining the failure bounds proves the theorem.
+\end{proof}
+
+\paragraph{Scope.}
+The full path can have an arbitrary fixed polynomial length subject to the geometric assumptions. The simultaneous sign assertion concerns a sufficiently small polynomial number of marked positions. A site tilt is a change of the joint law of the disorder and the first sample. The construction does not remove the random crossing bonds of the path, or establish a prediction for the product of the two endpoint overlaps at long distance.
+
+\begin{thebibliography}{9}\small
+\bibitem{restart} EA project. \texttt{EA\_restarted\_lift\_v3.tex}.
+\bibitem{window} EA project. \texttt{EA\_zero\_power\_windows.tex}.
+\end{thebibliography}
+\end{document}

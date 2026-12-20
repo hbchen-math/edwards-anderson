@@ -1,0 +1,443 @@
+\documentclass[11pt]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,booktabs,microtype}
+\usepackage[a4paper,margin=1.08in]{geometry}
+\usepackage[colorlinks=true,allcolors=blue]{hyperref}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{proposition}[theorem]{Proposition}
+\newcommand{\E}{\mathbb E}
+\newcommand{\PP}{\mathbb P}
+\newcommand{\R}{\mathbb R}
+\newcommand{\Var}{\operatorname{Var}}
+\newcommand{\tr}{\operatorname{tr}}
+\newcommand{\op}{\mathrm{op}}
+\newcommand{\HS}{\mathrm{HS}}
+\newcommand{\one}{\mathbf 1}
+\newcommand{\av}[1]{\langle #1\rangle}
+\newcommand{\dd}{\,\mathrm d}
+\numberwithin{equation}{section}
+\setlength{\emergencystretch}{1em}
+\newcommand{\Del}{\mathcal D}
+\newcommand{\spn}{\sigma^{1}\sigma^{2}}
+
+\newcommand{\norm}[1]{\|#1\|_{2,n}}
+\newcommand{\K}{\mathcal K}
+\newcommand{\Pp}{\mathcal P}
+\newcommand{\cA}{\mathcal A}
+\newcommand{\cB}{\mathcal B}
+\newcommand{\KL}{\operatorname{KL}}
+\newcommand{\EE}{\mathcal E}
+\title{Temperature and field chaos with common Gaussian bonds\\on diffuse graphs}
+\author{EA project research draft}
+\date{17 December 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+We study two Gaussian Ising spin glasses whose bonds agree exactly and whose external fields have arbitrarily coupled Gaussian marginals, including constants. Assume both fields are nonzero and the two marginal pressures attain their scalar Parisi values. We give an argument for exponential spatial overlap concentration at every pair of distinct positive inverse temperatures. The same conclusion holds at equal temperature when the fields differ even after a global sign change. We expose a Gaussian projection of the bonds, then rotate the residual cross covariance in a skew-symmetric direction chosen using the exposed variables. The derivative of the cross covariance simulates a linear probe of the spin overlap. An entropy comparison with a negative tilt transfers a one-sided estimate from inside the covariance ball to its boundary.
+\end{abstract}
+\section{Results}
+
+Let $S=S_n$ be symmetric, entrywise nonnegative, with zero diagonal, $S\one\le\one$, $n^{-1}\one^\top S\one\to1$, and $n^{-1}\tr S^2\to0$ as $n\to\infty$. Let $U=(U_1,U_2)$ have an arbitrary joint law with Gaussian marginals $N(h_\ell,v_\ell)$, allowing zero variances. In particular the two fields need not be jointly Gaussian. Write $U_i=(U_{1i},U_{2i})$ for independent copies indexed by the sites. For $s\in\{-1,1\}$ take $J_2=sJ_1$, where $J_1$ has independent standard normal coordinates on unordered edges and is independent of the fields. For $\ell=1,2$ take
+\begin{equation*}
+ H_\ell(\sigma)=\beta_\ell\sum_{i<j}\sqrt{S_{ij}}J_{\ell,ij}\sigma_i\sigma_j+\sum_i U_{\ell i}\sigma_i,\qquad
+ Z_\ell=\sum_{\sigma\in\{-1,1\}^n}\exp H_\ell(\sigma),
+ \qquad B_\ell=\beta_\ell^2,\quad \beta_\ell>0.
+\end{equation*}
+Brackets denote independent Gibbs samples $\sigma,\tau$ given the disorders. Put $X_i=\sigma_i\tau_i$ and $\norm{x}^2=n^{-1}\|x\|_2^2$ for any output dimension.
+
+Assume $h_\ell^2+v_\ell>0$ for each $\ell$. With $\mu_\ell$ the marginal SK Parisi minimizer, let $\Phi_\ell$ solve
+\begin{equation*}
+ \Phi_{\ell,t}=-\tfrac12 B_\ell(\Phi_{\ell,xx}+\mu_\ell([0,t])\Phi_{\ell,x}^2),
+ \qquad\Phi_\ell(1,x)=\log(2\cosh x).
+\end{equation*}
+Assume
+\begin{equation}\label{eq:pressure}
+ \lim_{n\to\infty}n^{-1}\E\log Z_\ell=\Pp_\ell
+ =\E\Phi_\ell(0,U_\ell)-\frac{B_\ell}2\int_0^1 t\mu_\ell([0,t])\dd t .
+\end{equation}
+This one-system input is separate. We use the scalar support identities of \cite[Section~7]{press}, also recalled in \cite[Section~1]{mix}. For $a_\ell=\min\operatorname{supp}\mu_\ell>0$, $D_\ell=v_\ell+B_\ell a_\ell$, $F_\ell=\Phi_{\ell,x}(a_\ell,\cdot)$ and $Y_\ell\sim N(h_\ell,D_\ell)$ they are
+\begin{equation}\label{eq:scalar}
+ \E F_\ell(Y_\ell)^2=a_\ell,\qquad B_\ell\E F'_\ell(Y_\ell)^2\le1.
+\end{equation}
+Write $b=\beta_1\beta_2$, $a_*=\sqrt{a_1 a_2}$, $D_*=b a_*$. For $|c|\le D_*$ put
+\begin{equation*}
+ \K(c)=\E F_1(U_1+Z_1^*)F_2(U_2+Z_2^*),
+ \qquad
+ (Z_1^*,Z_2^*)\sim N\left(0,\begin{pmatrix}
+ B_1a_1 & c\\c&B_2a_2
+ \end{pmatrix}\right)
+\end{equation*}
+independently of $U$. In the jointly Gaussian case the arguments have covariance $\operatorname{Cov}(U_1,U_2)+c$.
+
+\begin{theorem}\label{thm:main}
+Exclude the case
+\begin{equation}\label{eq:exclude}
+ s=1,\qquad \beta_1=\beta_2,\qquad U_2=e U_1\ \text{almost surely for some fixed }e\in\{-1,1\}.
+\end{equation}
+There is a unique $r\in[-a_*,a_*]$ satisfying
+\begin{equation}\label{eq:root}
+ r=\K(sbr).
+\end{equation}
+For any $\epsilon>0$ there is $c_\epsilon>0$ such that, for all sufficiently large $n$,
+\begin{equation}\label{eq:linear}
+ \sup_{\|y\|_2\le\sqrt n}
+ \E\av{\one_{\{|y\cdot(X-r\one)|>\epsilon n\}}}\le e^{-c_\epsilon n}.
+\end{equation}
+For any deterministic matrices $P$ with $n$ columns, $\|P\|_{\op}\le1$ and $\tr(P^\top P)=o(n)$ the same bound with a possibly smaller constant holds for $\norm{P(X-r\one)}>\epsilon$.
+\end{theorem}
+
+In particular the two systems may have the same nonzero deterministic field or the same physical field multiplied by their respective inverse temperatures. We work at fixed parameters. The argument uses positive $a_1,a_2$ and does not cover zero external field. For context, Aronow and Lopatto \cite{al} address temperature chaos in zero-field SK. The present comparison extends the spatial estimate of \cite{mix} from imperfect bond correlations.
+
+\paragraph{Scalar uniqueness and strictness.}
+The functions $F_\ell$ are strictly increasing, bounded, odd and nonlinear by the scalar recursion. By Gaussian differentiation, Cauchy--Schwarz and \eqref{eq:scalar}, $|\K|\le a_*$, $0\le b\K'\le1$, with strict upper inequality in the interior of the covariance interval. Indeed equality there would force two nonconstant continuous functions $F_\ell'$ to be proportional almost surely on a pair with full support conditional on $U$. Thus a fixed point exists by continuity and is unique by strict decrease after subtracting the argument. We claim that
+\begin{equation}\label{eq:gap}
+ |r|<a_* .
+\end{equation}
+Equality forces $|sbr|=D_*$ and $F_2(U_2+Z_2^*)$ proportional to $F_1(U_1+Z_1^*)$ almost surely. Every function $L(x)=\Phi_{\ell,x}(t,x)$ below or at $a_\ell$ tends to $\pm1$ at $\pm\infty$ and satisfies
+\begin{equation}\label{eq:slope}
+ \lim_{x\to\infty}\frac1x\log(1-L(x))=-2 .
+\end{equation}
+In fact $L(x)$ is the expected terminal $\tanh$ of the Parisi diffusion started at $x$, whose total drift has absolute value at most $B_\ell$ and whose noise is centered Gaussian of variance at most $B_\ell$. Bound $1-\tanh z$ above by $2e^{-2z}$ and below by a constant times $e^{-2x}$ when the noise is at most one in absolute value and $x\ge1$. Equivalently these bounds follow by uniform exponential moments of the increments of the finite scalar recursion in \cite[Lemma~2.1]{coupled}. At the endpoint $Z_2^*=e\sqrt{B_2a_2/(B_1a_1)}Z_1^*$ with $e=\operatorname{sgn}(sr)$. Condition on $U$ and use continuity in $Z_1^*$. The limits at infinity force the proportionality constant to be $e$, hence $r=e a_*$, $s=1$ and $a_1=a_2$. Equation~\eqref{eq:slope} gives $B_1a_1=B_2a_2$, and the unique zeros give $U_2=eU_1$ almost surely. Thus \eqref{eq:exclude} holds, proving \eqref{eq:gap}.
+\section{A Gaussian projection and two distinct responses}
+
+For a site vector $u$ bounded by one, define a map from sites to edges and a vector on edges by
+\begin{equation*}
+ (D_u z)_{ij}=\sqrt{S_{ij}}(u_j z_i+u_i z_j),\qquad
+ C(\sigma)_{ij}=\sqrt{S_{ij}}\sigma_i\sigma_j\quad(i<j).
+\end{equation*}
+Thus $\|D_u\|_{\op}\le\sqrt2$, $\|C(\sigma)\|_2\le\sqrt{n/2}$ and $D_u^\top C(\sigma)=\sigma S(u\sigma)$ with coordinatewise products.
+
+Set $f_\ell(x)=\Phi_{\ell,x}(0,x)$. Choose a bounded measurable label $\psi=\psi(U)$ with $|\psi|\le1$ and $m_\ell=\E\psi f_\ell(U_\ell)\ne0$ for both systems. Indeed each $f_\ell(U_\ell)$ has positive second moment and a normalized linear combination avoids both orthogonality hyperplanes. Use the same symbols for labels evaluated at all sites. Take $\delta>0$ sufficiently small and fixed. Define
+\begin{equation}\label{eq:reveal}
+ A=(I-\delta D_\psi D_\psi^\top)^{1/2},\qquad
+ J_\ell=s_\ell\sqrt\delta\, D_\psi G + A W_\ell,\qquad
+ s_1=1,\quad s_2=s .
+\end{equation}
+Here $G$ is a standard Gaussian site vector independent of $U$. Conditional on $U,G$, each $W_\ell$ is a standard Gaussian edge vector and their joint law is Gaussian with cross covariance specified below. At $W_2=sW_1$ this gives precisely the original model since each $J_\ell$ is standard Gaussian conditional on $U$. Each marginal is unchanged for all cross covariances. Require $\delta<1/4$ so that $A^{-1}$ is bounded uniformly. Put
+\begin{equation*}
+ c_\ell=s_\ell\sqrt\delta\,\beta_\ell m_\ell,\qquad
+ H_\ell^*=U_\ell+c_\ell G,\qquad
+ L_\ell=\Phi_{\ell,x}(c_\ell^2/B_\ell,H_\ell^*),
+\end{equation*}
+where the scalar $G$ denotes the independent site mark. Require $c_\ell^2<B_\ell a_\ell/4$. Further smallness below depends only on the two marginal parameters. Heat flow up to $a_\ell$ gives $\E[L_\ell\mid U]=f_\ell(U_\ell)$.
+
+\begin{lemma}\label{lem:ind}
+Under the exclusion in Theorem~\ref{thm:main}, the Gram matrix
+$\Lambda_{\ell j}=\E L_\ell L_j$ has determinant $d>0$.
+\end{lemma}
+\begin{proof}
+If $L_2=k L_1$ almost surely, condition on $U$ and use continuity in the full-support variable $G$. Taking $G\to+\infty$ forces $k=e\in\{-1,1\}$, with $\operatorname{sgn} c_2=e\operatorname{sgn} c_1$. By oddness and \eqref{eq:slope}, $|c_2|=|c_1|$. Taking the zero in $G$ gives $U_2=eU_1$ almost surely. Since $m_\ell=\E\psi L_\ell$, we have $m_2=e m_1$. The definitions now give $s\beta_2=\beta_1$, contrary to the exclusion.
+\end{proof}
+
+We will use the bands for layer $\ell$ given by the following three inequalities with tolerance $\zeta>0$,
+\begin{equation}\label{eq:band}
+ \norm{S(\psi\sigma)-m_\ell\one}\le\zeta,\qquad
+ \norm{S(L_j\sigma)-\Lambda_{\ell j}\one}\le\zeta
+ \quad(j=1,2).
+\end{equation}
+Denote their intersection by $\cB_\ell(\zeta)$. In a layer formula $\sigma$ denotes that layer's spin. With only the first restriction, the deterministic part of $H_\ell$ conditional on $U,G$ differs from $H_\ell^*\cdot\sigma$ by at most $n\sqrt\delta\,\beta_\ell\zeta\norm G$. The conditional covariance in that layer differs on any two such spins $\sigma,\sigma'$ by at most $2B_\ell\delta n\zeta$ from
+\begin{equation}\label{eq:singlecov}
+ \tfrac{B_\ell}2 x^\top S x-c_\ell^2\one^\top x,\qquad x=\sigma\sigma'.
+\end{equation}
+These statements follow by expanding $A^2$ and using the identity for $D_\psi^\top C$. In particular the displayed expression is used only as an approximation to a covariance on the band.
+
+\section{A comparison on restricted spin sets}\label{sec:comparison}
+
+We record the modifications of the finite Gaussian comparison in \cite[Sections~2--5]{coupled}. They permit a small negative site variance in \eqref{eq:singlecov}, and site-dependent cross terms. Write $S_0=S+\operatorname{diag}(\one-S\one)$, a stochastic symmetric matrix with $\tr S_0^2=o(n)$. Replacing $S$ by $S_0$ in covariance calculations costs $o(n)$ uniformly, by the average row deficit. Let $M=|S_0|=(S_0^2)^{1/2}$, so $\tr M=o(n)$ and $-M\preceq S_0\preceq M\preceq I$.
+
+All statements of the comparison hold conditional on almost every sequence of the independent site tuples $(U_i,G_i)$. For one or two layers take nonempty restricted spin sets fixed given these tuples, with product restriction in two layers. The exponents have deterministic part $H_\ell^*\cdot\sigma$ and centered Gaussian parts conditional on the tuples, with marginal covariance \eqref{eq:singlecov} up to error $n e_n$. Allow also a deterministic exponent error bounded by $n e_n$. In two layers suppose the cross covariance on the product set equals, up to the same error,
+\begin{equation}\label{eq:cross}
+ \tfrac{b p}2 X^\top S_0 X+w\cdot X ,
+\end{equation}
+where $p$ and the deterministic vector $w$ are sufficiently small in absolute value and supremum norm respectively. Let $z\in[-a_*,a_*]^n$ be the solution of
+\begin{equation}\label{eq:vector}
+ z_i=\K(c_1c_2+b p(S_0 z)_i+w_i).
+\end{equation}
+For small parameters the covariance lies in the interior and the map contracts in supremum norm by \eqref{eq:scalar}. Write $\mathcal Z$ for the restricted partition sum of the one or two layers with an additional potential as indicated below. The conditional expectation $\E_W$ averages the remaining Gaussian inputs.
+
+\begin{lemma}\label{lem:comparison}
+For sufficiently small $\delta,|p|,\|w\|_\infty$ there are constants $C<\infty$ and $\lambda>0$ independent of the restrictions and errors such that the following bounds hold. In one layer, for $\norm l\le1$,
+\begin{equation}\label{eq:one}
+ \frac1n\E_W\log\mathcal Z(l\cdot(\sigma-L_\ell))\le
+ \Pp_\ell+C\norm l^2+C e_n+o(1)
+\end{equation}
+uniformly over $l$, which may depend on the tuples. In two layers let $\|y\|_2\le\sqrt n$ be deterministic and set
+\begin{equation}\label{eq:pen}
+ R=M+yy^\top/n,\qquad \cA(X)=(X-z)^\top R(X-z).
+\end{equation}
+Then
+\begin{equation}\label{eq:two}
+ \frac1n\E_W\log\mathcal Z(\lambda\cA(X))\le
+ \Pp_1+\Pp_2+C e_n+o(1).
+\end{equation}
+The two-layer assertion holds for any fixed deterministic sequences of $p,w,y$, on a full-probability event that may depend on these sequences.
+\end{lemma}
+\begin{proof}
+Remove the deterministic errors by paying their supremum. In two layers set
+\begin{equation*}
+ g_i=bp(S_0z)_i+w_i,\qquad \kappa=\max_i|g_i| .
+\end{equation*}
+In a single layer take $\kappa=0$. Use a common mesh with $K$ levels, mesh weight $\omega=1/(K+1)$ and tilt parameters $j\omega$. At comparison time $t\in[0,1]$ multiply all remaining Gaussian parts by $\sqrt t$ and add at each site an independent Gaussian field pair of covariance
+\begin{equation*}
+ (1-t)\begin{pmatrix}\kappa&g_i\\g_i&\kappa\end{pmatrix}.
+\end{equation*}
+There is no added field in the one-layer case. These Gaussians and the residual Gaussian parts are integrated at level one. Conditional on the site tuples, $H_\ell^*$ remains a deterministic field. In each layer and at each site use a nonnegative nondecreasing variance path $x_i^\ell$ of length $K$, with independent normal increments of variance $x_{ij}^\ell-x_{i,j-1}^\ell$ at level $j$, starting at zero. Denote by $X_K^{\rm rec}$ the restricted log sum with these fields and the specified potential, and put
+\begin{equation*}
+ X_{j-1}^{\rm rec}=(j\omega)^{-1}\log\E_j\exp(j\omega X_j^{\rm rec}).
+\end{equation*}
+Here $\E_j$ integrates the variables at level $j$. Let $k=1$ or $2$ be the number of layers, and let the bar denote the average over these layers. Set
+\begin{equation*}
+ h_\ell^0=c_\ell^2+\kappa,\qquad
+ \theta_\ell(t)=v_\ell+(1-t)h_\ell^0,\quad
+ \mathcal F=\overline{\left(\tfrac{B_\ell t}4+\tfrac{\theta_\ell(t)}2+
+ \tfrac1{2n}\sum_i x_{iK}^\ell\right)}-X_0^{\rm rec}/(kn).
+\end{equation*}
+
+\paragraph{Finite comparison inputs.}
+Here we restate the estimates used from \cite[Lemmas~2.1, 2.2, 5.1]{coupled} and \cite[Sections~2--4]{direct}. Suppress $\ell$, put $(u,x)_\omega=\omega\sum_j u_j x_j$, $[u,x]=n^{-1}\sum_i(u_i,x_i)_\omega$, and use the associated norms $|\cdot|_\omega,\|\cdot\|$. The scalar recursion $\phi_{0,x}(u)$ is the preceding Gaussian recursion for one spin, constant field $u$, only the independent increments on path $x$, and terminal function $\log(2\cosh)$. For quantiles $q_j\in[a,1]$ of $\mu$ approximating $\mu$ in law take
+\begin{equation*}
+ x^*=Bq-h^0,\qquad
+ \Psi(x)=\tfrac12(\theta(0)+x_K)-\E\phi_{0,x}(h+\sqrt{\theta(0)}N),\qquad
+ d_*=2\nabla\Psi(x^*),
+\end{equation*}
+with standard normal $N$ and gradient in $(\cdot,\cdot)_\omega$. For a small cutoff $m>0$ depending only on the marginal parameters require $h^0\le B\min(m,a/2)$. The scalar trial is
+\begin{align*}
+ \mathcal V(t,x)={}&\Psi(x^*)-(d_*,v+Bq)_\omega\\
+ &+\min_u\left\{\tfrac12[u,\theta(t)+x]
+ +\tfrac12[d_*^2(v+Bq)/u,1]+\tfrac{Bt}4[u,S_0 u]\right\}.
+\end{align*}
+The rows of $u$ are nondecreasing with entries in $[2m,2]$. The cited scalar lemmas give a unique minimizer $u$, a Lipschitz path gradient $u/2$, and
+\begin{align*}
+ \partial_t\mathcal V&=\tfrac B4[u,S_0u]-\tfrac{h^0}2[u,1],\qquad
+ \mathcal V(1,0)\ge\Psi(x^*)-\tfrac B4(q,q)_\omega,\\
+ \mathcal V(0,x)&\le n^{-1}\sum_i\Psi(x_i)-c\|x-x^*\|^2\qquad
+ (\max_i x_{iK}\le2B).
+\end{align*}
+The positive constant $c$ is independent of the mesh and small shifts. Moreover $|\phi'_{0,x}(u)-\phi'_{0,x'}(u)|\le2|x-x'|_\omega$. These scalar inputs are exactly those in \cite{coupled} with its shift $\kappa$ replaced by $h^0$. The actual positive variance added at level one here is smaller by $c_\ell^2$. The difference is accounted for by the revealed field and \eqref{eq:singlecov}.
+
+Use the tilted law given by multiplying each Gaussian transition by $\exp(j\omega(X_j^{\rm rec}-X_{j-1}^{\rm rec}))$ and taking the terminal Gibbs law. Write $\EE$ for its expectation. Within a layer let $p_{ij}^\ell$ be the mean square of the spin conditional mean after level $j$, and $P_{il}^j$ the conditional mean of the product of spins at $i,l$ in that layer. Put $\mathcal L_j^\ell=n^{-1}\sum_{i,l}(S_0)_{il}\EE(P_{il}^j)^2$, with the square inside expectation. Rows of $p^\ell$ are nondecreasing in $[0,1]$. The path differential of $\mathcal F$ is $\overline{[p^\ell/2,\dd x^\ell]}$. At a point with increments bounded below independently of $n$ and a uniform upper second-order contact bound on $X_0^{\rm rec}/n$ in every increment direction $S_0 u$, $\|u\|_\infty\le1$, the link estimate of \cite[Lemma~5.1]{coupled} gives, layer by layer,
+\begin{equation}\label{eq:link}
+ \omega\sum_{j=1}^K\mathcal L_j^\ell
+ \ge [p^\ell,S_0p^\ell]-4\sqrt\omega(1+\log(K+1))-o(1).
+\end{equation}
+For this application one takes the independent site increment derivatives in the given layer alone. The principal Hessians are positive semidefinite with diagonal at most one, by the same conditional variance formula, even with a deterministic restriction and the extra spin potential. All other variables at level one are independent of these increments. Thus the Gaussian integration by parts estimates of \cite[Sections~3--4]{direct} use the same bounded spin observables and contact constants. This is also the block application in \cite[Section~2]{mix}.
+
+\paragraph{Time derivative.}
+In one layer keep the linear potential fixed. In two layers use $\lambda(t)\cA(X)$ with $\lambda(t)=\lambda_0-t b|p|$. We will take $\lambda_0$ small and $b|p|\le\lambda_0/2$. By Gaussian differentiation, the contribution to $\partial_t X_0^{\rm rec}$ of level-one covariance derivative $\dot C$ is
+\begin{equation*}
+ \tfrac12\EE\dot C(\xi,\xi)-\tfrac12\omega\sum_{j=1}^K\EE\dot C(\xi^1,\xi^2),
+\end{equation*}
+where $\xi$ is the full spin tuple and the superscripts are independent continuations after level $j$ \cite[Lemma~3.2]{coupled}. This formula uses the true Gaussian covariance. Replacing its derivatives by the approximations costs at most $C n e_n+o(n)$ since both continuations belong to the product sets. The one-layer terms from \eqref{eq:singlecov} have linear coefficient $-h_\ell^0$, including the added field derivative. Their self terms cancel the explicit time corrections in $\mathcal F$.
+
+The approximating cross derivative is
+\begin{equation*}
+ \tfrac{bp}2 X^\top S_0 X +(w-g)\cdot X
+ =\tfrac{bp}2\big((X-z)^\top S_0(X-z)-z^\top S_0 z\big).
+\end{equation*}
+Its centered quadratic in absolute value is bounded by $b|p|\cA/2$. The expected $\cA$ of a mixed pair from independent continuations after any level is at most $\EE\cA(X)$ by \cite[Lemma~3.1]{coupled}. Indeed the future reference transitions and the restricted spin sets factor over layers. Replacing the conditional tilted law by the product of its two layer marginals can only decrease the total transition entropy costs by the chain rule and convexity. All rewards other than the positive penalty are additive in the layers. Optimality of the original law then proves the stated inequality. Hence $\lambda'(t)\EE\cA(X)$ absorbs both quadratic terms, and the constant costs $O(n\omega)$ since $1-K\omega=\omega$. We obtain
+\begin{equation}\label{eq:time}
+ \partial_t\mathcal F\ge
+ \overline{\left(\frac{B_\ell}4\omega\sum_j\mathcal L_j^\ell
+                   -\frac{h_\ell^0}2[p^\ell,1]\right)}
+ -C(\omega+e_n)-o(1).
+\end{equation}
+\paragraph{Initial comparison.}
+At time zero enlarge each spin set to the full cube, which lowers $\mathcal F$. We only need rows of the form $x=B S_0 u-h^0$ with nondecreasing entries of $u$ in $[m,2]$. At zero probe, condition first on the added Gaussian fields of variance $\kappa$. Recursion after this conditioning splits into individual scalar recursions, using all their independent increments. Replacing the outer log moment over the added fields by expectation costs $O(\omega)$ per site by Gaussian concentration with derivatives bounded by one. The empirical function in the term for layer $\ell$ is
+\begin{equation*}
+ \tfrac12(\theta_\ell(0)+x_{iK}^\ell)
+   -\E_N\phi_{0,x_i^\ell}(H_{\ell i}^*+\sqrt\kappa N).
+\end{equation*}
+Its expectation over the site tuple is $\Psi_\ell(x_i^\ell)$. At every fixed mesh the empirical average differs from this averaged trial by $o(1)$ almost surely, uniformly over the displayed rows. In fact $S_0[0,2]^n$ has nets in $\norm{\cdot}$ of size $\exp(o(n))$ at each fixed accuracy, by discarding singular values below a small fixed cutoff. Take a net for each of the $K$ columns, use Gaussian concentration with Lipschitz constant $O(n^{-1/2})$ at each net point within each layer separately, since $\{H_{\ell i}^*\}_{i\le n}$ are independent Gaussian for fixed $\ell$, and use the bounded scalar path gradient to extend between points. Summability at countably many accuracies gives the assertion.
+
+For a linear potential $l\cdot\sigma$ or $l\cdot X$, its sitewise second derivative in the corresponding coefficient is at most one by the conditional variance formula, including all the scalar integrations. We apply the Taylor expansion after replacing the added field log moment by expectation, with the same $O(\omega)$ cost uniformly in $l$. At the reference path and zero probe the coefficient in the one-layer case is $\phi'_{0,x^*}(H_{\ell i}^*)$ since $\kappa=0$. It tends uniformly to $L_{\ell i}$ as $K\to\infty$. For two layers the coefficient at the reference paths is
+\begin{equation*}
+ \E_N \phi'_{0,x^{1,*}}(H_{1i}^*+N_1)\phi'_{0,x^{2,*}}(H_{2i}^*+N_2),
+\end{equation*}
+where $N_1,N_2$ are centered normal with variances $\kappa$ and covariance $g_i$. It tends uniformly to
+\begin{equation*}
+ d_i^*=\E_Y F_1(H_{1i}^*+Y_1)F_2(H_{2i}^*+Y_2),
+ \quad \Var(Y_\ell)=B_\ell a_\ell-c_\ell^2,\quad \operatorname{Cov}(Y_1,Y_2)=g_i,
+\end{equation*}
+using centered normal inputs independent of the marks. Indeed the quantile recursion estimate of \cite[Section~5]{coupled} gives uniform convergence of $\phi'_{0,x^{\ell,*}}$ to $\Phi_{\ell,x}(h_\ell^0/B_\ell,\cdot)$. Heat flow to $a_\ell$ adds independent variances $B_\ell a_\ell-h_\ell^0$. The variables $d_i^*$ are independent, bounded and by \eqref{eq:vector} have expectations $z_i$. Thus $\norm{R^{1/2}(d^*-z)}\to0$ almost surely, by a net argument. For each fixed positive accuracy, retain the singular values of $R^{1/2}$ above a sufficiently small constant and take a half-net of the right singular unit sphere. The cardinality is $\exp(o(n))$ by $\tr R=o(n)$. Apply Hoeffding's inequality to each linear probe of $d^*-z$, whose entries are independent, centered and bounded by two. The discarded directions have small norm and summability gives the claim.
+
+For the actual paths the errors of the linear coefficients are at most $2\sum_\ell |x_i^\ell-x^{\ell,*}|_\omega$. Absorb these errors times $|l_i|$ in the strict quadratic remainder of the scalar trial plus $C\norm l^2$. This proves $\mathcal F(0,x)\ge\mathcal V(0,x)-C\norm l^2-o(1)$ for the one-layer centered potential, with the remainder tending to zero as $n$ and then $K$ tend to infinity. In two layers use a net of $R^{1/2}[-2,2]^n$ to upper bound the quadratic penalty by the maximum of
+\begin{equation*}
+ l\cdot(X-z)-\lambda_0\|u\|_2^2,\qquad
+ l=2\lambda_0 R^{1/2}u
+\end{equation*}
+over net points $u$, up to $\lambda_0 n$ times the squared net accuracy in normalized norm. The net has size $\exp(o(n))$ since $\tr R=o(n)$. The maximum costs at most $\omega^{-1}$ times its log cardinality in $X_0^{\rm rec}$ by subadditivity of the successive fractional powers \cite[Lemma~4.1]{coupled}. Choose $\lambda_0>0$ small enough that $\lambda_0\norm u^2/2$ dominates $C\norm l^2$ after division by $2n$. The remaining coefficient errors tend to zero uniformly over the net points by their bounded normalized norms and the estimate on $R^{1/2}(d^*-z)$. We obtain $\mathcal F(0,x)\ge\overline{\mathcal V(0,x)}-o(1)$, taking $n$ to infinity, net accuracy to zero and $K$ to infinity in that order.
+
+\paragraph{The comparison argument.}
+For clarity we give the contact step. In each layer minimize using extra rows $u'$ nondecreasing in $[m,2]$ and the penalties
+\begin{equation*}
+ \mathcal D=\tfrac1{2\alpha}\|x-(1-t)(B S_0u'-h^0)\|^2,\qquad
+ R_\gamma(x)=\tfrac\gamma n\sum_i x_{iK}
+   -\tfrac\gamma{2nK}\sum_{i,j}\log(x_{ij}-x_{i,j-1}).
+\end{equation*}
+Take the minimum of $\mathcal F+\overline{-\mathcal V+\mathcal D+R_\gamma}+Tt$ over $t\in[0,1]$, positive increments and all allowed $u'$. Coercivity and the barrier give a minimum. In each layer
+\begin{equation*}
+ (p^\ell-u)/2+\nabla\mathcal D+\nabla R_\gamma=0,
+\end{equation*}
+where $u$ minimizes the trial. For fixed $\alpha,\gamma>0$ and mesh, the increments are uniformly bounded below. Pair this row equation with $x_i$ to get $|x_i|_\omega^2/\alpha\le (2B/\alpha+2)|x_i|_\omega+\gamma/2$. Next, the derivative in increment $j$ gives $\gamma/(2K(x_{ij}-x_{i,j-1}))=\gamma+\omega\sum_{l\ge j}((p^\ell_{il}-u_{il})/2+(\nabla\mathcal D)_{il})$, a bounded quantity. At fixed time and $u'$, the smooth terms majorize changes in $X_0^{\rm rec}/(kn)$ with matching first derivative and bounded second-order remainder by the Lipschitz trial gradient and the lower increment bound. This verifies the contact hypothesis of \eqref{eq:link}.
+
+Let $u''=(p^\ell+u)/2$. This is admissible. Varying $u'$ toward $u''$, or taking $u'=u''$ at $t=1$, gives $\partial_t\mathcal D\ge[B S_0u''-h^0,\nabla\mathcal D]$. By \eqref{eq:time}, \eqref{eq:link} and the trial derivative, the time derivative of the minimized expression with variables fixed is at least
+\begin{equation*}
+ T-\overline{[B S_0u''-h^0,\nabla R_\gamma]}
+ -C\big(\sqrt\omega(1+\log(K+1))+e_n\big)-o(1).
+\end{equation*}
+The pairing is at most $2B\gamma$ in each layer by nonnegativity and monotonicity of the direction. Choose $T$ larger than these errors by a fixed positive margin. The minimum occurs at zero for all large $n$. There replace $x$ by $BS_0u'-h^0$, paying $O(\alpha)$ by bounded gradients and $\mathcal D$, and use $R_\gamma\ge0$ and the initial comparison. At $t=1$ evaluate on paths $x_{ij}=j\xi$. Send $n$ to infinity, then $\gamma$ and the margin to zero, then $\xi$ to zero at fixed $\alpha$, then $\alpha$ to zero, then any net accuracy to zero and finally $K$ to infinity. At zero terminal paths Jensen's inequality bounds the expected log partition sum by $X_0^{\rm rec}$. The trial terminal value yields the claimed scalar pressure since
+\begin{equation*}
+ \lim_{K\to\infty}\left(\tfrac B4+\tfrac v2-\Psi(x^*)+\tfrac B4(q,q)_\omega\right)=\Pp_\ell.
+\end{equation*}
+Indeed $\theta(0)+x_j^*=v+Bq_j$ and the extra variance $h^0$ lies below the first support point, so the scalar recursion converges by the heat formula already used at initial time. The penalty at time one is at least $\lambda_0/2$ times $\cA$, which proves \eqref{eq:two} with $\lambda=\lambda_0/2$.
+\end{proof}
+\section{The three bands are typical}
+
+\begin{lemma}\label{lem:bands}
+For almost every sequence of tuples and every fixed $\zeta>0$, the conditional expectation over $W_\ell$ of the Gibbs probability of $\cB_\ell(\zeta)^c$ is at most $e^{-c_\zeta n}$ for all sufficiently large $n$, with $c_\zeta>0$. In particular the restrictions are eventually nonempty, and the conditional expected normalized restricted log sums tend to $\Pp_\ell$.
+\end{lemma}
+\begin{proof}
+For either marginal the conditional expectation given $U,G$ of $n^{-1}\log Z_\ell$ tends almost surely to $\Pp_\ell$. Indeed the unrestricted marginal law is the original one, and the normalized log sum is $O(n^{-1/2})$-Lipschitz in its original independent Gaussian variables. Its exponential concentration about the expectation transfers to conditional expectations by Jensen applied to exponential moments. Summability and \eqref{eq:pressure} prove the assertion.
+
+First use \eqref{eq:one} at $\delta=0$ without any restriction and with conditioning just on $U$. Then $L_\ell=f_\ell(U_\ell)$ and the inequality has zero covariance error. For any probe $y$ of norm at most $\sqrt n$, deterministic conditional on $U$, choose $l=t y$ at fixed small $t>0$. The conditional expected normalized log moment of $y\cdot(\sigma-f_\ell(U_\ell))$ at $t$ is at most $Ct^2+o(1)$. The random normalized log moment is $O(n^{-1/2})$-Lipschitz in the standard Gaussian bonds. At each fixed error $\epsilon$, choose $t$ with $Ct^2<t\epsilon/4$. Gaussian concentration and exponential Markov give exponential tails for $|y\cdot(\sigma-f_\ell(U_\ell))|/n$ above $\epsilon$, uniformly in the probe. For any contraction $P$ given the conditioning, with $\tr(P^\top P)=o(n)$, retain the singular directions above $\epsilon/4$ and take a half-net in their right singular sphere. This costs $\exp(o(n))$ probes, and the discarded part applied to a vector bounded by two contributes at most $\epsilon/2$ in normalized norm. Thus the same tail estimate holds for $\norm{P(\sigma-f_\ell(U_\ell))}$.
+
+Use $P=S\operatorname{diag}(\psi)$ and note that $\norm{S(\psi f_\ell(U_\ell))-m_\ell\one}\to0$ almost surely. For this last assertion center the independent bounded inputs, use the row deficit for the mean, and take the same net for $S$ with Hoeffding's inequality on the probes. This proves the first band with exponential probability given $U$. Return to \eqref{eq:reveal} at positive $\delta$. The marginal conditional on $U$ is unchanged. At almost every sequence of $U$ the allowed exponent is strictly positive. Conditioning further on $G$ preserves exponential smallness almost surely by Markov's inequality and summability, taking the arrays independent across sizes for definiteness. Equivalently one may apply this argument on each event where a fixed rational exponent works eventually.
+
+Whenever a nonempty restriction has exponentially small expected Gibbs mass outside it given the tuples, its conditional expected log sum divided by $n$ differs from the full one by $o(1)$. On the event that its mass exceeds $1/2$ the difference is at most $(\log 2)/n$. On the exceptional event use Cauchy--Schwarz and the bounded conditional second moment of the maximal absolute spin energy divided by $n$. Indeed $\norm{U_\ell}$ and $\norm G$ are eventually bounded, and the centered energies have variance $O(n)$ over at most $2^n$ configurations. An empty restriction cannot have exponentially small missing mass.
+
+Now impose just the first restriction with arbitrarily small fixed tolerance $\zeta'>0$. Its conditional pressure limit has just been proved. Apply \eqref{eq:one} with $e_n\le C\zeta'$ eventually, using \eqref{eq:singlecov} and $\norm G\to1$. For each desired error $\epsilon$ choose $t>0$ as before and then $\zeta'$ so small that $Ce_n<t\epsilon/4$. The Lipschitz constant in $W_\ell$ has the same bound since $\|A\|_{\op}\le1$, also for a restricted sum. The probe and net argument now gives exponential tails for $\norm{P(\sigma-L_\ell)}$ at error $\epsilon$. Apply it to $P=S\operatorname{diag}(L_j)$ for $j=1,2$. Again $\norm{S(L_j L_\ell)-\Lambda_{\ell j}\one}\to0$ by the bounded-input estimate. Taking $\epsilon<\zeta/2$ and $\zeta'<\zeta$ and including the discarded first-band probability proves the lemma. Countably many tolerances suffice.
+\end{proof}
+
+\section{Interior cross covariances chosen from the tuples}
+
+Fix a deterministic sequence of probes with $\|y\|_\infty\le1$. Define the skew-symmetric edge operator
+\begin{equation}\label{eq:skew}
+ T_y=D_{L_1}\operatorname{diag}(y)D_{L_2}^\top
+       -D_{L_2}\operatorname{diag}(y)D_{L_1}^\top,\qquad
+ Q_y=A^{-1}T_y A^{-1}.
+\end{equation}
+The operator norms are at most $4$ and $8$, respectively. Two identities on $\cB_1(\zeta)\times\cB_2(\zeta)$ will be essential,
+\begin{align}
+ C(\sigma)^\top T_y C(\tau)&=d\,y\cdot X+O(n\zeta),\label{eq:skewapprox}\\
+ b C(\sigma)^\top A^2 C(\tau)&=\tfrac b2 X^\top S_0 X-s c_1c_2\one^\top X+O(n\zeta)+o(n).\label{eq:quadapprox}
+\end{align}
+In the first, use $D_{L_j}^\top C(\sigma)=\sigma S(L_j\sigma)$ and the last two bands for each spin. Replacing each factor by its band center times that spin costs at most $n\zeta$ by Cauchy--Schwarz. The coefficient is $\Lambda_{11}\Lambda_{22}-\Lambda_{12}\Lambda_{21}=d$. The second identity uses the first bands and $b\delta m_1m_2=s c_1c_2$.
+
+For $0<\gamma<1$ and $u$ with $(1-\gamma)^2+64u^2<1$ let the cross covariance conditional on $U,G$ be
+\begin{equation}\label{eq:interior}
+ \E[W_1W_2^\top\mid U,G]=t R_y,\qquad
+ R_y=s(1-\gamma)I+u Q_y,\qquad 0\le t\le 1.
+\end{equation}
+The actual spins use \eqref{eq:reveal}. This is feasible with strict margin since $Q_y^\top=-Q_y$. In view of \eqref{eq:skewapprox}--\eqref{eq:quadapprox}, define $z(t)$ by
+\begin{equation}\label{eq:interiorroot}
+ z_i(t)=\K\big((1-t(1-\gamma))c_1c_2+
+       b s t(1-\gamma)(S_0 z(t))_i+b t u d\, y_i\big).
+\end{equation}
+
+\begin{lemma}\label{lem:curve}
+For all sufficiently small $|u|$, uniformly over $0<\gamma<1$, the branch of \eqref{eq:interiorroot} from zero time extends holomorphically to a common complex neighborhood of $[0,1]$ with uniformly bounded supremum norm. Moreover
+\begin{equation}\label{eq:conv}
+ \lim_{\gamma,|u|\downarrow0}\sup_{n,\|y\|_\infty\le1}\|z(1)-r\one\|_\infty=0.
+\end{equation}
+\end{lemma}
+\begin{proof}
+At $u=0$ write $l=t(1-\gamma)$. The scalar equation $x=\K((1-l)c_1c_2+b s l x)$ has a unique solution in $[-a_*,a_*]$ at every $l\in[0,1]$ by contraction for $l<1$ and Section~1 for $l=1$. Indeed $|c_1c_2|<b a_*=D_*$. This solution $x(l)$ is continuous by uniqueness and compactness. All covariance arguments along this branch have a uniform strict margin inside $(-D_*,D_*)$ by \eqref{eq:gap}. The function $\K$ is holomorphic there in a neighborhood of the real arguments, by its absolutely convergent Hermite series in $c/D_*$. To see this, condition on $U$ and expand the two shifted scalar responses in the standardized Gaussian arguments. Their coefficients have squared sum at most one, so the products have absolute sum at most one before and after averaging over $U$. Consequently $b|\K'|$ is bounded by a number strictly below one in a sufficiently small complex neighborhood of these arguments. Since $\|S_0\|_{\infty\to\infty}=1$, the right side of \eqref{eq:interiorroot} acts there as a uniform contraction on a small closed supremum ball about $x(l)\one$, for small $|u|$ and complex time near the given real $t$. Shrink the perturbations so that the displacement of the ball center is less than half the radius times one minus the contraction constant. Iteration yields a holomorphic solution. On real times it is unique within the admissible covariance interval by $t(1-\gamma)<1$, so the local solutions agree. The uniform displacement estimate $O(|u|)$ on the real interval and $x(1)=r$ imply \eqref{eq:conv}.
+\end{proof}
+\begin{proposition}\label{prop:int}
+Under \eqref{eq:interior} at $t=1$ and the smallness condition of Lemma~\ref{lem:curve}, for almost every sequence of tuples and every $\epsilon>0$,
+\begin{equation*}
+ \E_W\av{\one_{\{|y\cdot(X-z(1))|>\epsilon n\}}}\le e^{-c n}
+\end{equation*}
+eventually for some $c>0$. Here and in the proof the Gibbs law is unrestricted.
+\end{proposition}
+\begin{proof}
+For $t$ in a sufficiently small positive interval, restrict to the two bands and invoke Lemma~\ref{lem:comparison} with
+\begin{equation*}
+ p=s t(1-\gamma),\qquad
+ w_i=-t(1-\gamma)c_1c_2+b t u d\,y_i .
+\end{equation*}
+The conditional cross covariance is $b t C(\sigma)^\top A R_y A C(\tau)$, so \eqref{eq:skewapprox}--\eqref{eq:quadapprox} give \eqref{eq:cross} with $e_n=O(\zeta)+o(1)$. The center \eqref{eq:vector} is exactly $z(t)$. By Lemma~\ref{lem:bands} the conditional expected normalized log moment of $\lambda\cA$ under the restricted Gibbs law is bounded above by $C\zeta+o(1)$. This random normalized log moment has Lipschitz constant $O(n^{-1/2})$ in independent normals generating the pair $W$, since the joint covariance has norm at most two and each exponent has gradient norm $O(\sqrt n)$. At fixed $\epsilon$ choose $\zeta$ so small that $C\zeta<\lambda\epsilon^2/4$. Since $\cA\ge (y\cdot(X-z(t)))^2/n$, Gaussian concentration and exponential Markov, followed by Lemma~\ref{lem:bands}, prove the asserted conditional exponential estimate at this $t$. By Fubini almost every tuple sequence has this property for almost every $t$ in the initial interval, simultaneously at every positive rational accuracy.
+
+Fix such a sequence and even integers $k_n\to\infty$, $k_n=o(n)$. Consider
+\begin{equation*}
+ H_n(t)=\E_W\av{\big(y\cdot(X-z(t))/n\big)^{k_n}} .
+\end{equation*}
+For any spin-product monomial its expectation has the form $\E f(W_1)g(W_2)$ for functions bounded by one, fixed conditional on the tuples and independent of $t$. Expand each in homogeneous Gaussian chaoses. The term at order $j$ is $t^j$ times the pairing of the two coefficient tensors through $R_y^{\otimes j}$. This follows by matching coefficients in the joint generating function of the Gaussian exponentials. In orthonormal Hermite normalization the absolute value is at most $|t|^j\|R_y\|_{\op}^j$ times the two chaos norms. Hence the monomial expectation is holomorphic and bounded by one on $|t|\sqrt{(1-\gamma)^2+64u^2}<1$, by Cauchy--Schwarz. Expanding the power in $H_n$ and using Lemma~\ref{lem:curve} gives a uniform bound on $|H_n|^{1/k_n}$ on a complex neighborhood of $[0,1]$. This neighborhood may shrink as $\gamma\downarrow0$.
+
+On almost every point of the initial interval $H_n^{1/k_n}\to0$ by the proved exponential tails and boundedness. The interpolation lemma of \cite[Section~2]{moments}, in its almost-everywhere form \cite[Section~3]{conditional}, gives the same limit at $1$. To recall the argument, take a closed disk of radius $R$ in the common holomorphic domain whose real diameter lies in the initial interval. On the real segment of radius $R/8$ the set where $|H_n|^{1/k_n}\le b_0$ has length at least $R/8$ eventually, for each $b_0>0$. Take $m+1$ ordered nodes there at spacing at least $R/(32m)$, $m=\lceil L k_n\rceil$. On the disk of radius $R/4$ the interpolation polynomial is bounded by $b_0^{k_n} C^m$, using the denominator $(R/(32m))^m j!(m-j)!$ at node $j$. The contour remainder is bounded by $2C_0^{k_n}(3/7)^{m+1}$ from the uniform bound on the outer circle. Take $L$ large and then $b_0$ small. The three-circles theorem propagates the vanishing roots along a finite chain of disks. If the claimed exponential tail at $t=1$ failed along a subsequence, probabilities at least $e^{-b_n}$ with $b_n=o(n)$ would give a positive lower bound on these roots by choosing $k_n$ of order $\sqrt{n(1+b_n)}$. This contradiction proves the proposition.
+\end{proof}
+
+\section{Reaching exactly common bonds}
+
+The direction of the covariance change now matters. A negative tilt converts this change into an upper bound on the expected log moment throughout the segment. Its strength can be arbitrarily small.
+
+\begin{lemma}\label{lem:negative}
+Fix the tuples. Along an affine interpolation of joint Gaussian disorders with both marginal covariances fixed, suppose the cross covariance of the two exponents has derivative $D(\sigma,\tau)$, independent of the interpolation time $l$. For every $q>0$ the function
+\begin{equation*}
+ L(l)=\E_W\log\av{\exp(-qD(\sigma,\tau))}
+\end{equation*}
+is nonincreasing. Singular endpoints are allowed.
+\end{lemma}
+\begin{proof}
+Write $Q_0$ for the product Gibbs law at fixed disorders and $Q$ for its tilt by $\exp(-qD)$. Gaussian differentiation gives
+\begin{equation*}
+ L'(l)=\E_W\big(\E_Q D-\E_{Q_1\otimes Q_2}D\big)
+\end{equation*}
+where $Q_1,Q_2$ are the spin marginals of $Q$. Indeed the marginal logarithmic sums have constant expectation, and the mixed second derivative of the tilted logarithmic sum is a covariance of the respective spin observables. The entropy chain rule gives $\KL(Q_1\otimes Q_2\Vert Q_0)\le\KL(Q\Vert Q_0)$. Since $Q$ maximizes $-q\E D-\KL(\cdot\Vert Q_0)$, $\E_Q D\le\E_{Q_1\otimes Q_2}D$. Degenerate endpoints follow by continuity of expected finite Gaussian log sums, or by adding a vanishing independent Gaussian component.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:main}]
+Take a deterministic probe sequence $\|y\|_\infty\le1$ and fixed $\epsilon>0$. We prove the upper tail. Take
+\begin{equation*}
+ u=T\gamma,\qquad T>0,\qquad (Td)^{-1}<\epsilon/16 .
+\end{equation*}
+Choose $\gamma>0$ so small that $(1-\gamma)^2+64u^2<1$, Lemma~\ref{lem:curve} applies and $\|z(1)-r\one\|_\infty<\epsilon/16$. These choices are fixed throughout the size limit. Interpolate the conditional cross covariance of $W_1,W_2$ as $(1-l)R_y+l sI$ for $0\le l\le1$. Its norm is at most one by convexity. For the two spin exponents the cross covariance derivative is exactly
+\begin{equation*}
+ D(\sigma,\tau)=b C(\sigma)^\top(s\gamma A^2-u T_y)C(\tau).
+\end{equation*}
+Let $B(\sigma,\tau)=-D(\sigma,\tau)/(bud)$. The operator bounds imply $|B|\le C_T n$ on all spins for a finite constant depending also on the fixed model. On the two bands, \eqref{eq:skewapprox} and $\|A\|_{\op}\le1$ give
+\begin{equation*}
+ n^{-1}|B-y\cdot X|\le (2Td)^{-1}+4\zeta/d .
+\end{equation*}
+Choose $\zeta$ so this is less than $\epsilon/8$. Put $B_0=B-r y\cdot\one$. At $l=0$, Proposition~\ref{prop:int} and Lemma~\ref{lem:bands} imply, conditional on almost every sequence of tuples,
+\begin{equation*}
+ \E_W\av{\one_{\{B_0>n\epsilon/3\}}}_{l=0}\le e^{-c n}
+\end{equation*}
+eventually, with $c>0$. Hence for a sufficiently small fixed $\lambda'>0$, possibly depending on this tuple sequence, Jensen's inequality gives
+\begin{equation*}
+ \frac1n\E_W\log\av{\exp(\lambda' B_0)}_{l=0}
+ \le\frac1n\log\left(e^{n\lambda'\epsilon/3}
+              +e^{n(\lambda'(C_T+1)-c)}\right)
+ \le\lambda'\epsilon/3+o(1).
+\end{equation*}
+Lemma~\ref{lem:negative} with $q=\lambda'/(bud)$ gives this same upper bound at $l=1$. The normalized sample log moment at $l=1$ is $O(n^{-1/2})$-Lipschitz in the remaining standard Gaussian bonds. Gaussian concentration and exponential Markov therefore give an exponential conditional upper tail at $B_0>n\epsilon/2$. Apply the band bound again to obtain an exponential conditional upper tail at $y\cdot(X-r\one)>n\epsilon$. At $l=1$, \eqref{eq:reveal} gives exactly $J_2=sJ_1$. Replacing $y$ by $-y$ gives the lower tail.
+
+For completeness the possibly sequence-dependent conditional rates give an unconditional constant as follows. Let $E_n$ be the event of the two-sided deviation for this deterministic probe. Empty events require no estimate. Otherwise $Q_n=\av{\one_{E_n}}$ is positive, and for some positive random $c_*$ we have $\liminf_n -n^{-1}\log\E_W Q_n\ge c_*$ almost surely. Jensen and Fatou give $\liminf_n -n^{-1}\E\log Q_n>0$ along the nonempty events. For fixed fields, $n^{-1}\log Q_n$ is $O(n^{-1/2})$-Lipschitz in the original Gaussian bonds because the event is a fixed spin set. Its bond expectation changes by at most $2\|U_i-U_i'\|_1/n$ upon changing one tuple. For clarity expose the independent tuples in order and consider the Doob martingale of this expectation. Each difference $D_i$ satisfies
+\begin{equation*}
+ n |D_i|\le 2\big(\|U_i\|_1+\E\|U_i\|_1\big).
+\end{equation*}
+Thus its conditional exponential moment at $\theta n$ is at most $\exp(C\theta^2)$ for $|\theta|\le1$, by conditional centering, Taylor's inequality and the Gaussian marginal tails. Iteration and the exponential Markov bound give exponential concentration at each fixed positive accuracy. Together with the conditional Gaussian estimate this yields $\E Q_n\le e^{-c_\epsilon n}$ eventually. This works on every subsequence and for every sequence of bounded probes, hence uniformly, by selecting a violating subsequence if necessary. For $\|y\|_2\le\sqrt n$ discard coordinates with $|y_i|>8/\epsilon$, costing at most $\epsilon n/4$ in the centered sum, and rescale the retained coordinates to supremum norm one. This proves \eqref{eq:linear}. The singular-value net argument in Lemma~\ref{lem:bands} gives the matrix assertion.
+\end{proof}
+
+\begin{corollary}\label{cor:interior}
+For the same arbitrary joint field law, let $J_1,J_2$ be jointly Gaussian with independent coordinates within each layer, independent of all fields, and $\E J_1J_2^\top=\rho I$ for $|\rho|<1$. The whole conclusion of Theorem~\ref{thm:main} holds with $r=\K(b\rho r)$ and without the exclusion \eqref{eq:exclude}.
+\end{corollary}
+\begin{proof}
+Take $\delta=0$ in Lemma~\ref{lem:comparison} and use unrestricted spins. No bands or labels are needed. Interpolate the cross covariance as $t\rho I$ for $0\le t\le1$. At small $t$ take $p=t\rho,w=0$ in \eqref{eq:cross}, with $e_n=o(1)$ from diagonal completion. The vector $z(t)$ in \eqref{eq:vector} is constant, equal to the solution of $z=\K(bt\rho z)$. The strict contraction bound $|\rho|<1$ and the uniform covariance margin $(1-|\rho|)D_*$ give the holomorphic extension as in Lemma~\ref{lem:curve}. The marginal conditional log sums converge as in Lemma~\ref{lem:bands}. Proposition~\ref{prop:int}'s proof therefore gives the conditional exponential tail at $t=1$, using the monomial bound on $|t\rho|<1$. The last paragraph of the theorem's proof makes it unconditional and uniform and gives the matrix result.
+\end{proof}
+
+\paragraph{Scope.}
+The proof requires a fixed gap between the two scalar response functions in Lemma~\ref{lem:ind}. No uniform rate as they coincide follows. An arbitrarily small fixed change of temperature is allowed before taking $n\to\infty$. At equal temperature and exactly matching fields, common bonds remain outside the statement. A positive lower endpoint of each marginal Parisi support is essential for the auxiliary Gaussian projection used here.
+
+\begin{thebibliography}{9}
+\bibitem{al} P.~M. Aronow and P. Lopatto. \emph{Overlap structure of mixed even $p$-spin models}. \href{https://arxiv.org/abs/2609.17442}{arXiv:2609.17442}.
+\bibitem{coupled} EA project. Coupled Gaussian comparison, \texttt{EA\_coupled\_trial.tex}.
+\bibitem{direct} EA project. Direct Parisi upper estimate, \texttt{EA\_direct\_Parisi\_upper.tex}.
+\bibitem{press} EA project. Pressure criterion, \texttt{EA\_pressure\_criterion.tex}.
+\bibitem{mix} EA project. Mixed fluctuations, \texttt{EA\_mixed\_fluctuations.tex}.
+\bibitem{moments} EA project. High moments, \texttt{EA\_chaos\_high\_moments.tex}.
+\bibitem{conditional} EA project. Products of spin systems, \texttt{EA\_conditional\_pair.tex}.
+\end{thebibliography}
+\end{document}

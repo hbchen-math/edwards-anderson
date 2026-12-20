@@ -1,0 +1,193 @@
+\documentclass[11pt]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,microtype}
+\usepackage[a4paper,margin=1.04in]{geometry}
+\usepackage[colorlinks=true,allcolors=blue]{hyperref}
+\newcommand{\E}{\mathbb E}
+\newcommand{\R}{\mathbb R}
+\newcommand{\PP}{\mathbb P}
+\newcommand{\tr}{\operatorname{tr}}
+\newcommand{\av}[1]{\langle #1\rangle}
+\newcommand{\dd}{\,\mathrm d}
+\newcommand{\pn}[1]{\|#1\|_{2,n}}
+\newcommand{\one}{\mathbf 1}
+\newcommand{\cP}{\mathcal P}
+\newcommand{\cL}{\mathcal L}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\numberwithin{equation}{section}
+\setlength{\emergencystretch}{1.5em}
+\newcommand{\sgn}{\operatorname{sgn}}
+\newcommand{\op}{\mathrm{op}}
+\title{Projection of the zero-field overlap onto diffuse spatial averages}
+\author{EA project research draft}
+\date{17 December 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+We extend the signed local overlap result to averaging matrices unrelated to the interaction graph. A coefficient vector chosen using two existing replicas can be inserted in the probe of a deleted Gaussian row. The resulting identity for a weighted overlap has a deterministic value on a new branch. Taking limits towards the split of the two replicas from either side identifies the weighted overlap on their original branch as well.
+\end{abstract}
+
+\section{Statement}
+Use the model, notation, hypotheses and inputs of \cite{zero}, including $B=\beta^2$, $w_{ij}=\beta\sqrt{S_{ij}}J_{ij}$, $\pn x^2=n^{-1}\sum_i x_i^2$, $X_i^{ab}=\sigma_i^a\sigma_i^b$ and $R_i^{ab}=(SX^{ab})_i$. All results concern the original system at zero field.
+\begin{theorem}\label{t:main}
+For every deterministic nonnegative $n$ by $n$ matrix $P$ whose row and column sums are at most one and $\tr(P^\top P)=o(n)$,
+\[
+ \E\pn{P(X^{12}-R^{12})}^2\longrightarrow0 .
+\]
+\end{theorem}
+
+Write $T=P^\top P$ and
+\[
+ \chi=\tfrac12\one+\tfrac14 T(X^{12}-R^{12}),\qquad
+ \lambda_i=(S\chi)_i,\qquad W_i^{ab}=(S(\chi X^{ab}))_i .
+\]
+Products of vectors inside the parentheses are coordinatewise. The vector $\chi$ takes values in $[0,1]^n$, with deterministic range $\mathcal D_n$ admitting $\exp(o(n))$-element nets at every fixed normalized Euclidean radius by $\tr T^2\le\tr T=o(n)$. It is always based on the first two replicas, even when considering $W^{ab}$ for new replicas. The key step is
+\begin{equation}\label{e:key}
+ \frac1n\sum_i \E|W_i^{12}-\lambda_i R_i^{12}|\to0 .
+\end{equation}
+
+\section{Probes with a coefficient chosen from the first pair}
+
+Use deterministic coefficients $x\in[0,1]^n$ first. Let $f$ satisfy the smoothness, boundedness and oddness assumptions of \cite[Section~1]{zero}. For a real constant $u$ put
+\[
+ p_{ij}(x)=f(U_j^{1,-i},\sigma_j^1)+u x_j\sigma_j^1,\quad
+ Z_i(x)=\sum_j w_{ij}p_{ij}(x),
+\]
+\[
+ d_i(x)=\sum_j S_{ij}p_{ij}(x)^2,\quad
+ c_{ib}(x)=\sum_j S_{ij}p_{ij}(x)\sigma_j^b .
+\]
+We keep $P$ for the spatial matrix and use $Z_i$ for the probe denoted by $P_i^1$ in \cite{zero}. Write $M_i(t,x)=\E e^{tZ_i(x)}$ and
+\[
+ D_i(t,x)=|\E c_{i1}(x)|+t\E d_i(x)-
+                   \frac{\partial_t M_i(t,x)}{B M_i(t,x)},\qquad
+ A(y)=\int |L_f(r)+uyr|\,\mu(\dd r).
+\]
+Expectations in these deterministic functions always hold $x$ fixed. Then
+\begin{equation}\label{e:prior}
+ \limsup_n\ \sup_{x\in[0,1]^n}
+ \frac1n\sum_i |D_i(t,x)-A((Sx)_i)|\le 2K_B/t .
+\end{equation}
+
+Indeed the proof of \cite[Sections~2--3]{zero} applies unchanged along any sequence of deterministic $x$. Every single-replica observation there can vary with $j$ through this added bounded coefficient, with the same derivative and Lipschitz bounds. In particular $d_i(x),c_{i1}(x)$ concentrate about their means in averaged absolute error. To see the weighted version of the claim directly, expand the powers of $p_{ij}(x)$ and use the same argument for centered vectors $S\operatorname{diag}(x^k)(a-\E a)$, $k=0,1,2$, testing with $\operatorname{diag}(x^k)S$ times their signs. The entropy comparison of the deterministic expectations is also unchanged by these bounded weights. At fixed positive auxiliary field variance, the additional contribution to $c_{i2}$ is approximated in averaged absolute error by $u(Sx)_iR_i^{12}$. In fact apply \cite[Theorem~1.1]{spin} to $S\operatorname{diag}(x)$ for the spin product. On the limiting support its scalar kernel is the overlap by stationarity, or by comparing the same assertion for $x=\one$ with $R^{12}$. The edge synchronization of \cite[Theorem~1.1]{rpc} then permits replacing $R_j^{12}$ by $R_i^{12}$ inside the average. The convergence of site laws there applies uniformly to the equicontinuous compact family of tests indexed by $(Sx)_i\in[0,1]$, by finite nets. This proves \eqref{e:prior} by the argument giving the two errors $K_B/t$ in \cite[Section~3]{zero}. Uniformity follows by selecting a sequence attaining the supremum up to $o(1)$.
+
+For the adaptive experiment replace $X_i^{12}$ by zero in the definition of $\chi$ (including $R^{12}=SX^{12}$), obtaining $\chi^{(i)}$. Then
+\begin{equation}\label{e:del}
+ \|\chi-\chi^{(i)}\|_2\le b_i:=\tfrac14\|T(I+S)e_i\|_2,\qquad
+ \frac1n\sum_i b_i^2\to0.
+\end{equation}
+Here $\|\cdot\|_2$ is unnormalized. The trace bound on $T^2$ proves the estimate. Use $\chi^{(i)}$ at site $i$ in the observations and write these as $Z_i^*,d_i^*,c_{ib}^*$. At fixed spin configurations the coefficients of the probe are independent of the incident inputs and the root signs. Thus $Z_i^*$ has the same uniform exponential moment bounds as the deterministic observations, by deleting the star first. This is why the deletion in \eqref{e:del} is used before any exponential test.
+
+\begin{lemma}\label{l:uniform}
+Let $F$ be any bounded test vector admitting nets as in \cite[Section~2]{zero}. For fixed $t>0$, each of the four random observations
+\[
+ e^{tZ_i^*},\qquad Z_i^*e^{tZ_i^*},\qquad d_i^*,\qquad c_{i1}^*
+\]
+can be replaced inside $\E n^{-1}\sum_i F_i(\cdot)$, at cost $o(1)$, by its deterministic mean as a function of $x$, evaluated at $x=\chi^{(i)}$. For the last two observations the replacement holds also in averaged absolute error.
+\end{lemma}
+
+\begin{proof}
+For $d,c_1$ expand the powers as above after replacing $\chi^{(i)}$ by $\chi$ at cost $O(b_i)$ and using the full fields instead of deleted fields. For each coefficient vector $\chi^k$ the test
+\[
+ \operatorname{diag}(\chi^k) S\sgn\big(S\operatorname{diag}(\chi^k)(a-\E a)\big)
+\]
+still has the required nets. Apply \cite[Lemma~2.1]{zero} to the centered one-sample observation $a-\E a$. Reversing the deterministic replacements costs $o(1)$ by \eqref{e:del} and the uniform deletion error bound of that lemma.
+
+For the first two observations use fixed bounded Lipschitz truncations, removing the truncation at the end by the uniform exponential moments. At this stage replace $\chi^{(i)}$ by $\chi$. For the random observation this costs at most a constant times $b_i\|w_{i\cdot}\|_2$ in absolute error by Cauchy--Schwarz. The expectation of the row norm is bounded. The deterministic mean changes by at most $C b_i$. In fact at any two fixed inputs $x,y$ all fixed moments of $Z_i(x)-Z_i(y)$ have norms bounded by a constant times $\sqrt{(S(x-y)^2)_i}$, where the square inside $S$ is coordinatewise. This follows by deleting the star and then using Cauchy--Schwarz under reinstatement. The bound thus holds also for the differences of deterministic means of the untruncated observations, by the exponential moment bounds. In particular these vectors of means are uniformly Lipschitz in normalized Euclidean distance as $x$ varies. So are $D(t,x)$ and $M(t,x)^{-1}$ for each fixed $t$ by Jensen and the bounds on $d,c_1$.
+
+In the random truncated observation use the Lipschitz approximation $\bar Z_i(x)$ of \cite[Lemma~2.1]{zero}, adding $u\sum_j w_{ij}x_j\sigma_j^1$ to the approximation there. The approximation error is independent of $x$ before applying the truncation, so it is still negligible after the random choice. For each deterministic $x$ and fixed test multiplier the same gauge and concentration proof gives exponentially small tails of the tested average, with constants uniform in $x$. Apply a union bound over the two nets for $F$ and $\mathcal D_n$. Approximating $\chi$ by a net vector $y$ costs at most $C\pn{\chi-y}$ on the event $\|w\|_{\infty\to2}\le K\sqrt n$, by symmetry and duality applied to $w\operatorname{diag}(\sigma^1)(\chi-y)$. The complementary event has exponentially small probability. The deterministic means have the Lipschitz estimate already proved. Send the net radius to zero, then remove the truncations.
+\end{proof}
+
+\section{The conditional weighted overlap}
+
+At a uniform site take any joint subsequential limit of $\lambda_i,W_i,R_i$, the observations $C_i^{ab}(f)$ of \cite{zero}, and the root fields and spins for countably many probes and coefficients as needed below. Use the annealed law in this limit and omit the site index. Put $\mathcal A_l=\sigma(\lambda,W^{[l]},R^{[l]})$ for $l\ge2$. The superscript $[l]$ means restriction to the first $l$ labels.
+
+\begin{proposition}\label{p:weighted}
+For $a=1,2$ define
+\[
+ V_{ab}=(|R^{ab}|,\ (\sgn R^{ab})W^{ab}),\qquad \sgn(0)=0 .
+\]
+If $\beta>1$, then for every bounded continuous $h$ and $l\ge2$,
+\begin{equation}\label{e:weighted}
+ l\,\E[h(V_{a,l+1})\mid\mathcal A_l]
+ =\int h(r,\lambda r)\,\mu(\dd r)+\sum_{b\le l,\ b\ne a} h(V_{ab}).
+\end{equation}
+\end{proposition}
+
+\begin{proof}
+Take $a=1$ first. For fixed $f,u$, set $c_b=C^{1b}(f)+uW^{1b}$. We claim
+\begin{equation}\label{e:abs}
+ l\,\E[|c_{l+1}|\mid\mathcal A_l]
+ = A(\lambda)+\sum_{b=2}^l \E[|c_b|\mid\mathcal A_l].
+\end{equation}
+We detail how to keep the random choice of $x$ in the conditional calculation. Enlarge the finite-volume list of marks by all $C(f)$ on old labels and by the deterministic functions $\E d_i(x),\E c_{i1}(x),M_i(t,x),\partial_t M_i(t,x)$ at $x=\chi$, for every required positive integer $t$. Their vectors are bounded and admit the nets of Lemma~\ref{l:uniform}, by its Lipschitz estimates and the net property of $\chi$. Call the limiting information from all these marks and $\mathcal A_l$ by $\mathcal B_l$. One can always extract a further subsequence retaining these variables, as well as the corresponding $Z_i^*$. In row calculations the arguments can be replaced by $\chi^{(i)}$ by \eqref{e:del}. In $C(f)$ use the deleted fields, and in $\lambda,W$ the deleted argument. The resulting marks are independent of the incident inputs and root signs at fixed off-root spins. All changes have vanishing averaged error also under any fixed exponential tilt by uniform integrability. In particular the $c_{ib}^*$ have limits $c_b$.
+
+Write $M,M',d,c_1$ for the limiting deterministic functions at the random input, in the same notation as their observables. By Lemma~\ref{l:uniform}, $d,c_1$ agree with the corresponding random observation limits. Also
+\[
+ \E[e^{tZ^*}\mid\mathcal B_l]=M,\qquad
+ \E[Z^*e^{tZ^*}\mid\mathcal B_l]=M'.
+\]
+Thus the weight $e^{tZ^*}/M$ is normalized and preserves the joint law of every $\mathcal B_l$. The condition $l\ge2$ matters since the first two labels determine the coefficient choice. Repeat the Gaussian integration by parts of \cite[Section~3]{zero} conditioned on $\mathcal B_l$, using the deleted arguments at finite volume. The identical logarithmic derivative and tilted tail estimates give
+\[
+ \left|l\,\E[|c_{l+1}|\mid\mathcal B_l]
+ -\sum_{b=2}^l |c_b|-\left(|c_1|+td-\frac{M'}{BM}\right)\right|
+ \le K_{B,l}/t .
+\]
+Indeed the coefficient $c_b$ is the covariance with the field of sample $b$ divided by $B$, and its tilted sign defect is bounded by $K_{B,l}|c_b|e^{-2Bt|c_b|}$ as there. The expression in parentheses equals the limit of $D_i(t,\chi)$. By \eqref{e:prior} its expected absolute difference from $A(\lambda)$ is at most $2K_B/t$. This use of \eqref{e:prior} is legitimate because the estimate is uniform over the \emph{whole vector} $x$ and the same random vector $\chi$ is used in all rows before the negligible deletion. Project onto $\mathcal A_l$ and let $t\to\infty$ to obtain \eqref{e:abs}.
+
+Now take $f(p,\sigma)=b\sigma-a' f_z(p,\sigma)$ with $f_z$ the normalized hyperbolic sine of \cite[Section~4]{zero}, using its smooth bounded truncations first. The truncation errors vanish on both sides of \eqref{e:abs} by the uniform exponential moments at fixed $z$. By \cite[Proposition~4.2]{zero},
+\[
+ c_j=bR^{1j}-a'(\sgn R^{1j})L_z(|R^{1j}|)+uW^{1j},\qquad j\ne1.
+\]
+The scalar prior integrand is $|br-a'L_z(r)+u\lambda r|$. Let $z\to\infty$, using $\mu(\{0\})=0$ and $L_z(r)\to1$ for every $r>0$. This proves \eqref{e:weighted} for $h(x,y)=|bx+uy-a'|$. Varying $a'$ and then the direction determines the conditional law by the right derivative and the Cram\'er--Wold theorem. Exchange the first two labels to obtain the second assertion, since the coefficient rule is symmetric.
+\end{proof}
+
+\section{Approaching the first split}
+\begin{proof}[Proof of Theorem~\ref{t:main}]
+We first establish \eqref{e:key}. In the preceding limit $0\preceq W\preceq R$ in positive semidefinite order on every finite set, since $0\le\chi\le1$. Take unit Gram vectors for $R$. On their closed linear span, $W$ is represented by a positive contraction $K$ between the Gram vectors, by the bounded bilinear form theorem. All labels beyond the first two remain exchangeable.
+
+If $\beta\le1$, the off-diagonal entries of $R$ vanish by \cite{zero}. Its vectors are orthonormal, so $\sum_{j\ge3}(W^{1j})^2\le1$ and exchangeability implies $W^{13}=0$. But \eqref{e:abs} was proved before the use of the support assumption and applies with $f=0,u=1,l=2$. Since the prior vanishes, it gives $W^{12}=0$ almost surely.
+
+Suppose $\beta>1$. Orient the Gram vectors $x_j$ by the coherent signs of \cite[Section~5]{zero}, with label one fixed, so that $\langle x_a,x_b\rangle=|R^{ab}|=:r_{ab}$. In this orientation $y_{ab}:=\langle x_a,Kx_b\rangle=(\sgn R^{ab})W^{ab}$ for $a\ne b$. Set $s=r_{12}$, which is positive almost surely. From \eqref{e:weighted} with $l=2$ and exchangeability of the remaining labels, almost surely for every $j\ge3$ and $a=1,2$,
+\begin{align}
+ r_{aj}\ne s &\ \Longrightarrow\ y_{aj}=\lambda r_{aj},\label{e:other}\\
+ r_{aj}=s,\quad s<q_* &\ \Longrightarrow\ y_{aj}=y_{12} .\label{e:same}
+\end{align}
+Indeed the scalar prior has no interior atoms by \cite[Theorem B.1]{lop}. The mark $\lambda$ and the value $s$ are in $\mathcal A_2$, so one may use these relations directly in the conditional law.
+
+If $s<q_*$, take sequences of distinct labels $j\ge3$ with $r_{1j}$ tending to $s$ strictly from above and strictly from below, respectively. They exist by density, as in \cite[Section~5]{zero}. Along both sequences $x_j$ has the same weak limit. To see this take any two weakly converging subsequences. Their limiting squared norms and mutual inner product are all $s$, by taking successive limits of $\langle x_j,x_k\rangle=\min(r_{1j},r_{1k})$ for distinct radii. Hence their limits coincide. Along the upper sequence, $r_{2j}=s$ by ultrametricity, so $y_{2j}=y_{12}$ by \eqref{e:same}. Along the lower sequence $r_{2j}=r_{1j}<s$, so $y_{2j}\to\lambda s$ by \eqref{e:other}. Taking inner products with $Kx_2$ gives $y_{12}=\lambda s$.
+
+Finally let $s=q_*$. The sequence of radii approaching $q_*$ from below still gives a weak limit $x$ with $\langle x_1,Kx\rangle=\lambda q_*$. Any infinite sequence of distinct labels $j\ge3$ with $r_{1j}=q_*$ has this same weak limit. Indeed their pairwise overlaps are $q_*$ by ultrametricity and the upper support bound. Their inner products with the lower approximating sequence equal the latter radii. The same successive limits prove the claim. Consequently
+\[
+ \one_{\{s=q_*,\ r_{1j}=q_*\}}|y_{1j}-\lambda q_*|\to0
+ \qquad(j\to\infty)
+\]
+almost surely, including when only finitely many labels have that radius. By boundedness and exchangeability the expectation for $j=3$ is zero. Apply \eqref{e:weighted} at $l=2$ to this test on $\{s=q_*\}$, using the conditional law to allow the indicator and $\lambda$. The prior contributes zero. Thus $y_{12}=\lambda q_*$ on this event too. Notice that the contraction $K$ was used with the full unit Gram vectors. Discarding their diagonal corrections could change a mark selected by the first two replicas.
+
+This proves \eqref{e:key} along every subsequence. Write $X=X^{12}$ and $R'=SX$. By symmetry and the row deficits,
+\[
+ \frac1n\E\sum_i(W_i^{12}-\lambda_i R_i^{12})
+ =\frac1n\E\,\chi^\top(X-SR')+o(1)
+ =\frac1n\E\,\chi^\top(X-R')+o(1)
+\]
+by edge synchronization \cite[Theorem~1.1]{zero} and Jensen. The left side tends to zero by \eqref{e:key}. The constant part of $\chi$ contributes zero in expectation by spin reversal, and the remainder is $\E\pn{P(X-R')}^2/4$. This proves the result.
+\end{proof}
+
+\begin{corollary}
+On regular graphs with $S\one=\one$ and a spectral gap below the constant vector bounded away from zero, the entire global overlap array has limiting law $\mathcal T$ of \cite{zero}. On homogeneous nearest-neighbor tori the signed cascade limit holds for every growing set of sites whose maximum distance $\ell$ from a common base point satisfies $\ell^2\E(R_0^{12}-R_{e_1}^{12})^2\to0$.
+\end{corollary}
+\begin{proof}
+In the first case take $P=\one\one^\top/n$ and apply the gap inequality to the edge synchronization estimate for $R'$. In the second case take the translation average over the set relative to its base point, with squared Hilbert--Schmidt norm divided by volume equal to the reciprocal of the set size. Use homogeneity and the triangle inequality in $L^2$ along shortest paths. The argument applies simultaneously to any fixed finite list of pairs.
+\end{proof}
+
+\begin{thebibliography}{99}
+\raggedright
+\bibitem{zero} EA project. The signed local overlap array at zero field. \texttt{EA\_zero\_RPC.tex}.
+\bibitem{rpc} EA project. The local overlap array at identical disorder. \texttt{EA\_local\_RPC.tex}.
+\bibitem{spin} EA project. The spin and physical-field arrays inside a neighborhood. \texttt{EA\_spin\_arrays\_v2.tex}.
+\bibitem{lop} P. Lopatto. Parisi measure of the Sherrington--Kirkpatrick model with external field. \href{https://arxiv.org/abs/2610.00127}{arXiv:2610.00127}, Appendix B.
+\end{thebibliography}
+\end{document}

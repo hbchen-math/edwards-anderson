@@ -1,0 +1,195 @@
+\documentclass[11pt]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,booktabs,microtype}
+\usepackage[a4paper,margin=1.08in]{geometry}
+\usepackage[colorlinks=true,allcolors=blue]{hyperref}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{proposition}[theorem]{Proposition}
+\newcommand{\E}{\mathbb E}
+\newcommand{\PP}{\mathbb P}
+\newcommand{\R}{\mathbb R}
+\newcommand{\Var}{\operatorname{Var}}
+\newcommand{\tr}{\operatorname{tr}}
+\newcommand{\op}{\mathrm{op}}
+\newcommand{\HS}{\mathrm{HS}}
+\newcommand{\one}{\mathbf 1}
+\newcommand{\av}[1]{\langle #1\rangle}
+\newcommand{\dd}{\,\mathrm d}
+\numberwithin{equation}{section}
+\setlength{\emergencystretch}{1em}
+\newcommand{\Cov}{\operatorname{Cov}}
+\newcommand{\Lip}{\operatorname{Lip}}
+\title{Rigidity of continuous overlap paths of bounded variation\\
+\large The position of an ordering change in the variation of each trajectory}
+\author{EA project research notes}
+\date{19 December 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+Consider a continuous ultrametric triple of finite expected total variation. Suppose that the conditional law of each coordinate at a fixed time, given the entire trajectory of another, is the equally weighted mixture of the common marginal and the observed value. We show that the paths are constant under a local density assumption on that marginal. Singular continuous variation is allowed. At a change of the largest coordinate the three paths coincide. The near-tie estimate bounds the law of the change time by variation measure for each trajectory carrying a positive fraction of the local change. A uniformly sampled point of a continuous variation measure has a uniform relative position in the mass of any cell. This forces the three relative positions to agree in the limit and contradicts the near-tie estimate. The argument requires continuity and gives no exclusion of jumps.
+\end{abstract}
+
+\section{The prediction and the theorem}
+
+Let $X,Y,Z$ be random continuous functions on $[0,1]$ with values in $[-1,1]$. Use $U,V$ for distinct members of this triple. Assume the following.
+\begin{enumerate}
+\item Almost surely the smallest of $X(t),Y(t),Z(t)$ is attained at least twice for every $t$.
+\item Each coordinate has the same marginal law $\mu$ at every time. For every deterministic $t$,
+\begin{equation}\label{e:pred}
+ \mathcal L(V(t)\mid U(\cdot))=\tfrac12\mu+\tfrac12\delta_{U(t)} .
+\end{equation}
+\item With $v_U=|\dd U|$ denoting the total variation measure of $U$,
+\begin{equation}\label{e:var}
+ \E\sum_U v_U([0,1])<\infty .
+\end{equation}
+\end{enumerate}
+These assumptions apply, for instance, to the three entries in the marked prediction of \cite{marked} when \eqref{e:var} holds. By continuity, ultrametricity at each deterministic time suffices. Variation measures are nonatomic here.
+
+\begin{theorem}\label{t:main}
+Suppose each nondegenerate interval contained in $\operatorname{supp}\mu$ contains a nonempty open subinterval on which $\mu$ has a bounded density. Then almost surely all three trajectories are constant.
+\end{theorem}
+
+The assumption on intervals follows from the interval property used in \cite{rough}. We will only use the upper bound on the density together with strict increase of the distribution function on subintervals of the support.
+
+\section{Finite changes on the dyadic grid}
+
+At a time $t$, let $J(t)$ be the label of the uniquely largest coordinate, or $0$ if all three are equal. Fix a nonempty bounded open interval $O$ with closure strictly inside an open interval of bounded density for $\mu$. Write $v=\sum_U v_U$. Consider a dyadic grid cell $I=[a,b]$ at any mesh.
+
+\begin{lemma}\label{l:tie}
+On the event
+\[
+ J(a)\ne J(b),\qquad X(t_0)\in O\text{ for some }t_0\in I,
+\]
+there is a time of common equality in $I$. For each $U$, at some endpoint $s$ a different coordinate $V$ satisfies
+\begin{equation}\label{e:gap}
+ 0< |V(s)-U(s)|\le v(I),\qquad
+ \operatorname{dist}(U(s),O)\le 2v(I).
+\end{equation}
+For $0<\theta\le1$ and every bounded nonnegative measurable $H$ of $U(\cdot)$, the expectation of $H$ times the indicator of the displayed event and $v_U(I)\ge\theta v(I)$ is at most
+\begin{equation}\label{e:cost}
+ C_O\theta^{-1}\E[H v_U(I)] .
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+Different largest labels cannot be joined continuously in the set of ultrametric triples without common equality. At a nonconstant endpoint every coordinate has a distinct neighbor. The variation along the cell and the equality give \eqref{e:gap}. Replace $v(I)$ there by $v_U(I)/\theta$ and sum over the two endpoints and two choices of $V$. The new radii and the proximity of $U(s)$ to $O$ are measurable in the observed trajectory. At small radii the entire interval about $U(s)$ lies in the interval of bounded density. The probability of a distinct neighbor within the radius is bounded by a constant times this radius by \eqref{e:pred}. At larger radii the same bound follows by increasing the constant. This proves \eqref{e:cost}.
+\end{proof}
+
+Let $N_n$ count cells of mesh $2^{-n}$ in the event of Lemma~\ref{l:tie}. Using a largest variation and $\theta=1/3$ gives
+\[
+ \sup_n \E N_n\le C_O\E v([0,1])<\infty .
+\]
+Thus $\liminf N_n$ is finite almost surely. On each closed dyadic interval contained in $\{t:X(t)\in O\}$ the number of changes in the ordered list of dyadic values of $J$ is bounded by this liminf. Indeed every finite dyadic list there can be refined by all sufficiently fine dyadic grids, and refinement cannot reduce its number of changes. It follows that on such an interval the grid states are piecewise constant with only finitely many boundaries. One way to see this is to choose a finite dyadic list maximizing the number of changes and including the two endpoints. Between successive equal states no change can occur, and between successive different states all intermediate dyadic values must make just one transition.
+
+There are almost surely no exceptional changes at a deterministic dyadic point in this open region. For a fixed dyadic $t$ with $X(t)\in O$ consider the event that $J(t)$ differs from its immediate left or right limit along dyadics. For all sufficiently fine grids a cell incident to $t$ is then counted. The expected count on these incident cells tends to zero by Lemma~\ref{l:tie} and \eqref{e:var}, using nonatomicity. Use one-sided limits at the endpoints of the time interval. A countable union proves the assertion.
+
+Consequently it suffices to rule out the following event $A$ of a single change, for fixed dyadics $a_0<b_0$ and fixed different states $j_-,j_+$. Assume $X([a_0,b_0])\subset O$ and there exists a nondyadic $T\in(a_0,b_0)$ such that $J=j_-$ on dyadics to the left and $J=j_+$ on dyadics to the right, throughout $[a_0,b_0]$. All choices here are countable apart from $T$, which is unique and measurable as the supremum of the left dyadics. If two dyadic times in the same component of the open region have different states, then one can isolate a change in this way. At $T$ all three coordinates coincide by continuity. On each of the two closed sides up to $T$, the coordinates that are equal in the corresponding dyadic state stay equal throughout by continuity. The weak ordering also extends throughout.
+
+\section{Sampling a point of the variation measure}
+
+For each $U$ let $m_U$ be the finite measure on continuous trajectories $u$ and times $t$ given by
+\[
+ \int F(u,t)\,m_U(\dd u,\dd t)=\E\int F(U,t)\,v_U(\dd t).
+\]
+For a nondyadic $t$ let $I_n(t)=[a_n(t),b_n(t)]$ be its cell of mesh $2^{-n}$. Put
+\[
+ R_{U,n}(t)=\frac{v_U([a_n(t),t])}{v_U(I_n(t))}.
+\]
+Use zero if the denominator vanishes, and any convention at dyadic points since the measures under consideration give them zero mass.
+
+\begin{lemma}\label{l:rank}
+Under any probability law on $(u,t)$ absolutely continuous with respect to $m_U$, $R_{u,n}(t)$ converges in distribution to the uniform law on $[0,1]$. Also, for a measurable sign $s_u(t)\in\{-1,1\}$, almost surely
+\begin{align*}
+ \frac{u(t)-u(a_n(t))}{v_u(I_n(t))}
+   &=s_u(t)R_{u,n}(t)+o(1),\\
+ \frac{u(b_n(t))-u(t)}{v_u(I_n(t))}
+   &=s_u(t)(1-R_{u,n}(t))+o(1).
+\end{align*}
+\end{lemma}
+\begin{proof}
+For the first assertion test by a continuous bounded function of $R$ and a bounded continuous density in $(u,t)$. Within each cell and given $u$ replace this density by its value at the left endpoint. The integrated error tends to zero by continuity and finite mass. With this replacement the assertion is exact, since under the nonatomic measure $v_u$ restricted and normalized on a cell of positive mass the cumulative mass fraction is uniform. Approximate arbitrary densities in $L^1(m_U)$ to conclude.
+
+For the second assertion take the sign of the signed measure $\dd u$ relative to $v_u$. For $v_u$-almost every $t$, dyadic differentiation gives
+\[
+ \frac1{v_u(I_n(t))}\int_{I_n(t)} |s_u(z)-s_u(t)|\,v_u(\dd z)\longrightarrow0 .
+\]
+Indeed the averages of the sign on the dyadic cells converge almost surely by bounded martingale convergence, and the sign has magnitude one. These averages, given by ratios of increments to total variation, also give a measurable choice of the sign by taking limits. Integrating on either part of the cell proves both formulas and absolute continuity transfers them.
+\end{proof}
+
+\section{The change time}
+
+Suppose $\PP(A)>0$ and write $\PP_A$ for the conditional probability. In this section use $I_n=I_n(T)$ with endpoints $a_n,b_n$, $R_{U,n}=R_{U,n}(T)$ and
+\[
+ W_{U,n}=\frac{v_U(I_n)}{v(I_n)} .
+\]
+For fine enough grids $I_n$ is contained in $[a_0,b_0]$ and $v(I_n)>0$ because its endpoint states differ.
+
+For each $U$ decompose the law of $(U,T)$ under $\PP_A$ into its absolutely continuous and singular parts relative to $m_U$. Fix a measurable set $B_U$ of $m_U$-measure zero supporting the singular part. We claim
+\begin{equation}\label{e:sing}
+ \one_{\{(U,T)\in B_U\}}W_{U,n}\longrightarrow0
+ \qquad\text{in $\PP_A$-probability.}
+\end{equation}
+In fact for $0<\theta<1$ and nonnegative bounded continuous $H$,
+\[
+ \limsup_n \E_A\left[H(U,T)\one_{\{W_{U,n}\ge\theta\}}\right]
+ \le \frac{C_O}{\theta\PP(A)}\int H\,\dd m_U .
+\]
+To see this, replace $T$ by the left endpoint in $H$ at vanishing cost. Sum over deterministic cells using Lemma~\ref{l:tie} and drop the rest of the event $A$ in the upper bound. The resulting right side converges by dominated convergence. Approximating $\one_{B_U}$ in $L^1$ of the sum of $m_U$ and the law under $\PP_A$ by continuous functions valued in $[0,1]$ proves \eqref{e:sing}.
+
+Partition $A$ into the finitely many cases specifying which of the three events $(U,T)\in B_U$ hold and specifying the signs of Lemma~\ref{l:rank} for the remaining coordinates. Fix any case of positive probability and condition on it. Call the coordinates outside their singular events regular. The pair $(U,T)$ for each regular coordinate has law absolutely continuous with respect to $m_U$, since restricting to any further event preserves absolute continuity.
+
+Along a subsequence take a joint limit in distribution of the six variables $(W_{U,n},R_{U,n})_U$, with limiting variables $(W_U,R_U)_U$. The singular coordinates have $W_U=0$ by \eqref{e:sing}. Every regular coordinate has marginal $R_U$ uniform by Lemma~\ref{l:rank}. Put
+\[
+ L_U=W_U R_U,\qquad K_U=W_U(1-R_U).
+\]
+These are the limiting left and right variations divided by total variation of all three coordinates in the cell. Whenever two coordinates agree on the whole left side of $T$, their $L$ values agree. Agreement on the right gives equality of their $K$ values. Join coordinates by an edge if they agree on one side by the prescribed states. This graph is connected, since two different choices of the largest label give different pairs of equal minima, and a state $0$ gives all pairs.
+
+Since $\sum_U W_U=1$, at least one $W_U$ is positive. Whenever $W_U>0$ both $L_U,K_U$ are positive almost surely by uniformity of $R_U$ for the regular coordinates. Propagating along the graph shows that all $W_U$ are positive almost surely. In particular the given case has no singular coordinate.
+
+By Lemma~\ref{l:rank} the normalized increments from $a_n$ to $T$ and from $T$ to $b_n$ jointly converge along this subsequence to $s_U L_U$ and $s_U K_U$ respectively, with the fixed signs of the case. Agreement on one side forces the two signs to agree since the corresponding variation is positive. Hence there is a single common sign.
+
+For a pair joined by agreement on the left, the right endpoint states give a deterministic weak ordering of the two $K$ values, because the increments start at a common value and have the same fixed sign. Their $L$ values agree and are positive. It follows that the two ratios $R=L/(L+K)$ are ordered almost surely in one fixed direction. Since both have the uniform distribution they are equal almost surely, so the two $K$ values also agree. A pair joined by agreement on the right gives the same conclusion using the left endpoints. By connectivity all $L$ values coincide and all $K$ values coincide. Consequently
+\begin{equation}\label{e:close}
+ \frac{\max_{s\in\{a_n,b_n\}}\max_{U,V}|U(s)-V(s)|}{v(I_n)}
+ \longrightarrow0
+\end{equation}
+in probability along the subsequence under this case.
+
+This is impossible. On $A$, if the ratio in \eqref{e:close} is at most $\lambda>0$, choose a largest $v_U(I_n)$. At a nonconstant endpoint there is a distinct neighbor within $3\lambda v_U(I_n)$ of $U$. Moreover $X$ at this endpoint lies in $O$, so $U$ is within the same radius of $O$. As in Lemma~\ref{l:tie}, condition on $U$ at each deterministic cell. Summing over cells, coordinates, endpoints and neighbors gives
+\[
+ \PP\left(A,\ \text{ratio in \eqref{e:close} at most }\lambda\right)
+ \le C_O\lambda\,\E v([0,1]).
+\]
+This contradicts the positive probability of the case by taking $\lambda$ small. Thus $\PP(A)=0$.
+
+\section{Conclusion}
+
+\begin{proof}[Proof of Theorem~\ref{t:main}]
+By the countable isolation above, almost surely there is no change between any two dyadics $a<b$ with $X([a,b])\subset O$. In particular the indicators of $Y>X$ at the two endpoints agree on that event. The event is measurable in $X$ alone. Applying \eqref{e:pred} gives
+\[
+ \mu((X(a),1])=\mu((X(b),1])
+ \qquad\text{on }\{X([a,b])\subset O\}.
+\]
+Take all such $O$ with rational endpoints and closure in the interior of the support and strictly inside an interval of bounded density. In each of these intervals the displayed equality forces $X(a)=X(b)$ since every open subinterval has positive $\mu$-mass. Thus $X$ is locally constant on the preimage of every such $O$, by continuity and density of the dyadics.
+
+The whole path takes values in $\operatorname{supp}\mu$ almost surely, by the same density and closedness. If its range were nondegenerate it would contain one of the above intervals by hypothesis. This is impossible since the preimage is open in $[0,1]$ and has at most countably many components, with a constant value on each component. Apply the argument also to $Y$ and $Z$.
+\end{proof}
+
+\begin{corollary}
+The conclusion still holds if \eqref{e:var} is replaced by almost sure finiteness of the total variation of the three paths.
+\end{corollary}
+\begin{proof}
+Fix $M<\infty$ and work on $A_M=\{v([0,1])\le M\}$. In bounding the expected number of grid changes on this event, choose a coordinate $U$ of largest variation on the cell and keep only the restriction $v_U([0,1])\le M$ in the mark of Lemma~\ref{l:tie}. In particular $\sup_n\E[\one_{A_M}N_n]\le 3C_OM$, after adjusting the constant. The same restriction suffices to discard exceptional changes at dyadic points on $A_M$. Replace $A$ in Section~4 by $A\cap A_M$, and use the finite measure $\one_{\{v_u([0,1])\le M\}}m_U$ for each coordinate in the decomposition and in Lemma~\ref{l:rank}. The domination in \eqref{e:sing} follows as before by retaining this coordinate restriction in the conditioning, and the final upper bound for the probability of nearly tied endpoints is $C_O\lambda M$. Thus there are no dyadic state changes within the open region on $A_M$. Take the union over integer $M$ before applying \eqref{e:pred} in the conclusion. No prediction under conditioning on $A_M$ has been used.
+\end{proof}
+
+\paragraph{Scope.}
+The theorem is a statement about continuous limiting paths. A first moment bound for the length of a spatial gradient in a sequence of discrete systems does not by itself verify continuity of a limiting path. For example an independent reset of an entire constant-in-time cascade to an independent cascade at a deterministic interior time gives nonconstant paths of bounded variation satisfying the one-time marked prediction. That process has a jump.
+
+\begin{thebibliography}{9}
+\raggedright
+\bibitem{marked} EA project. \texttt{EA\_marked\_paths.tex}.
+\bibitem{rough} EA project. \texttt{EA\_rough\_rigidity.tex}.
+\end{thebibliography}
+\end{document}

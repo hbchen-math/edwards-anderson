@@ -1,0 +1,369 @@
+\documentclass[11pt]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,microtype}
+\usepackage[a4paper,margin=1.02in]{geometry}
+\usepackage[colorlinks=true,allcolors=blue]{hyperref}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\numberwithin{equation}{section}
+\newcommand{\E}{\mathbb E}
+\newcommand{\PP}{\mathbb P}
+\newcommand{\R}{\mathbb R}
+\newcommand{\one}{\mathbf 1}
+\newcommand{\dd}{\,\mathrm d}
+\newcommand{\sgn}{\operatorname{sgn}}
+\newcommand{\cC}{\mathcal C}
+\newcommand{\cU}{\mathcal U}
+\setlength{\emergencystretch}{1em}
+\title{Coupling across facets of Gaussian ground states}
+\author{EA project research note}
+\date{19 December 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+In the free Gaussian square we construct changes of the disorder that reverse a prescribed pair product of the ground state. For a uniform distinct pair in any side-$r$ window and $1\le R\le r^{1/2}$, there is a deterministic partition of the internal bonds into blocks with one reversible proposal on each block. Every accepted proposal moves the disorder by at most $C R r^{-3/4}$ in Euclidean norm, and the expected number accepted is at least $cR$. A second moment below twice the square of this mean, or a mean normalized shortfall below one quarter, would give a half-level bound of order $Rr^{-3/2}$ if the respective inequality holds with a uniform margin. Persistence at the inverse-distance scale forces a second moment strictly above that threshold when $R=o(r^{1/2})$. We also give a test using single-bond reflections and a bound for intersecting moves. The required concentration remains open.
+\end{abstract}
+
+\section{The correlation and a bond test}
+
+On the free square $\{1,\ldots,L\}^2$, let $E$ be its nearest-neighbor bonds and $\cU$ the set of bond words $u_{ij}=\sigma_i\sigma_j$ for Ising spins. For a standard Gaussian vector $J$ in $\R^E$, write $u(J)$ for the almost surely unique maximizer of $J\cdot u$ on $\cU$. For distinct sites $x,y$ at distance $d$, write $f(J):=\sigma_x\sigma_y$ at this maximizer. We also allow a random ordered pair, independent of $J$, included in all expectations and held fixed when varying $J$. For an independent standard Gaussian vector $Z$ put
+\begin{equation*}
+ C(p):=\E[f(J)f((1-p)J+\sqrt{p(2-p)}Z)],\qquad 0<p<1.
+\end{equation*}
+For a uniform distinct pair in a square window of side $r\ge2$, this is the expected squared site overlap with the diagonal deleted and the remaining terms normalized to have total weight one. Write $p_{1/2}$ for the unique solution of $C(p)=1/2$. Indeed flipping all couplings incident to $x$ reverses $f$, so its mean is zero. Its Hermite expansion gives a mixture of strictly decreasing functions $(1-p)^j$ for $j\ge1$.
+
+The main multi-bond result is Theorem~\ref{thm:blocks} in Section~\ref{sec:blocks}. We begin with a single-bond estimate whose proof also supplies the last step of that theorem.
+
+Fix $e\in E$. Let $M_e^\pm$ be the maximum score omitting the $e$ term and imposing $u_e=\pm1$. Let $I_e$ indicate that the two optimizing words give different site products. The threshold $T_e:=(M_e^--M_e^+)/2$ and $I_e$ depend only on the other couplings and the pair. Write $H_e:=|J_e-T_e|$. Let $\phi,\Phi$ be the density and distribution function of a standard normal. For $0<a\le1$ put
+\begin{equation}\label{eq:weights}
+ q_e:=I_e\one_{\{H_e\le a\}}\min\left(1,\frac{\phi(2T_e-J_e)}{\phi(J_e)}\right),\qquad
+ N_a:=\sum_{e\in E}q_e\quad\text{and}\quad \mu_a:=\E N_a.
+\end{equation}
+
+\begin{theorem}\label{thm:bond}
+For every such choice of probes and every $0<a\le1$,
+\begin{equation}\label{eq:bond}
+ \mu_a\ge (2\Phi(a)-1)\E d
+ \quad\text{and}\quad
+ C(p)\le 1-\frac{\mu_a^2}{\E N_a^2+a^2\mu_a/(2s)},\qquad s:=-\log(1-p).
+\end{equation}
+In particular, on a sequence of windows with $r$ tending to infinity, suppose for some $a=a_r$ that
+\begin{equation}\label{eq:criterion}
+ \lim_{r\to\infty}a_r=0\qquad\text{and}\qquad
+ \limsup_{r\to\infty}\frac{\E N_{a_r}^2}{\mu_{a_r}^2}<2.
+\end{equation}
+Then $p_{1/2}=O(a_r/r)$ along that sequence.
+\end{theorem}
+
+The estimate uses gap size instead of a cutoff on $|J_e|$. The distinction affects both the mean and the range of available perturbations. We give the proof first and then treat reflections involving entire cuts.
+
+\begin{proof}
+At fixed exterior couplings the map replacing $J_e$ by $2T_e-J_e$ is an involution with absolute Jacobian one. The measure with density $q_e$ relative to the original Gaussian law is invariant under it, and $f$ reverses on its support. The lesser of the densities at $T_e\pm t$ is $\phi(|T_e|+t)$ when $t\ge0$. Thus
+\begin{equation*}
+ \E[N_a]=2\sum_e\E\left[I_e\int_0^a \phi(|T_e|+t)\dd t\right]
+ \ge (2\Phi(a)-1)\sum_e\E[2I_e\Phi(-|T_e|)].
+\end{equation*}
+Indeed $\phi(b+t)/\phi(t)$ is decreasing for $b\ge0$, so the proportion of mass in $[0,a]$ on the positive half-line increases under this tilt. The summand on the right is the probability that reversing the sign of $J_e$ changes $f$. To sum these probabilities, fix all magnitudes and the pair and expand $f$ in the Walsh characters of the independent signs. The reversal probability is the sum of squares of the coefficients indexed by sets containing $e$, by taking the squared half-difference at $e$. A vertex gauge flip shows that each set with a nonzero coefficient has precisely the two probes as vertices of odd degree. It therefore contains a path from $x$ to $y$. Summing and using Parseval gives the first inequality of \eqref{eq:bond}.
+
+For a polynomial $h$ in the couplings, allowed to depend on the pair, let $h_e(t)$ denote its value after setting $J_e=T_e+t$. In the integral for $\E[fq_eh]$, the two values at $t,-t$ enter with opposite signs. Hence
+\begin{equation*}
+ |\E[fN_a h]|^2\le
+ \frac{\mu_a}{2}\sum_e\E\left[I_e\int_0^a\phi(|T_e|+t)|h_e(t)-h_e(-t)|^2\dd t\right].
+\end{equation*}
+For $|v|\le t$ we have $\phi(|T_e|+t)\le\phi(T_e+v)$. By Cauchy--Schwarz the integrand after the factor $I_e$ is bounded by $2t\int_{-t}^t |h'_e(v)|^2\phi(T_e+v)\dd v$. Dropping $I_e$, integrating in $t$ and summing now gives
+\begin{equation}\label{eq:flux}
+ |\E[fN_a h]|^2\le \tfrac12 a^2\mu_a\E|\nabla h|^2 .
+\end{equation}
+For any $\lambda\in\R$ split $f=f(1-\lambda N_a)+\lambda fN_a$. Cauchy--Schwarz and \eqref{eq:flux} yield
+\begin{equation*}
+ |\E[f h]|^2\le
+ \left(\E(1-\lambda N_a)^2+\frac{\lambda^2 a^2\mu_a}{2s}\right)
+ \left(\E h^2+s\E|\nabla h|^2\right).
+\end{equation*}
+The supremum of the squared pairing divided by the second factor over nonzero polynomials is the sum of the mean squared orthonormal Hermite coefficients of $f$ weighted by $1/(1+sj)$ at degree $j$. This follows by Cauchy--Schwarz on the coefficients, with equality in the limit by truncating the coefficients of $f$ divided by $1+sj$. The gradient term has weight $j$ by the derivative formula for normalized Hermite polynomials. This supremum dominates $C(p)$ since $e^{-sj}\le1/(1+sj)$. Minimizing in $\lambda$ proves \eqref{eq:bond}.
+
+In a window $\E d=2r/3$ by summation over the two coordinates and conditioning on distinct sites. Thus $\mu_a\ge c a r$ with an absolute $c>0$. Taking $s=K a_r/r$ makes $a_r^2/(2s\mu_{a_r})\le1/(2cK)$. For a sufficiently large fixed $K$, \eqref{eq:criterion} gives $C(1-e^{-s})<1/2$ for all sufficiently large $r$.
+\end{proof}
+
+There is a concrete limitation to \eqref{eq:criterion}. Denote by $G$ half the difference between the winning score and the best score giving the opposite site product. On $I_e=1$ the opposite bond constraint supplies a word with opposite site product at score loss $2H_e$. Consequently $\{N_a>0\}\subseteq\{G\le a\}$ and
+\begin{equation*}
+ \mu_a^2/\E N_a^2\le \PP(G\le a).
+\end{equation*}
+Thus even the median scale of $G$ matters for the bond test. In particular, the earlier project estimate recorded in \cite[Section 1.4]{per} gives $\PP(G\le a)\le aD_r$ for uniform distinct window pairs with $D_r=o(r)$, using the decreasing density of $G$ with mean over pairs equal to $D_r$ at zero. Under this estimate \eqref{eq:criterion} cannot hold at $a_r=O(1/r)$. We do not use the estimate in any proof. We next allow many bonds to move together.
+
+\section{Reversible displacements and intersections}
+
+For a finite index set let $T_i$ be measurable involutions of the disorder at each pair, with bounded nonnegative weights $q_i$ such that the measure $q_i(J)\gamma(\mathrm dJ)$ is invariant under $T_i$, where $\gamma$ is standard Gaussian measure on $\R^E$. Assume $f(T_iJ)=-f(J)$ wherever $q_i(J)>0$, up to null sets. Put
+\begin{equation*}
+ \Delta_i:=T_iJ-J,\qquad Y:=\sum_i q_i,\qquad \mu:=\E Y,\qquad b:=\sqrt{(1-p)/p}.
+\end{equation*}
+In this section assume that displacements on the respective supports are bounded. Define
+\begin{equation}\label{eq:intersections}
+ B_p:=\E\sum_{i,j}q_i q_j\left(\exp(b^2\Delta_i\cdot\Delta_j)-1\right).
+\end{equation}
+Only pairs of moves with intersecting supports in the bond coordinates can contribute.
+
+\begin{theorem}\label{thm:transport}
+For $\E Y^2>0$ and every $\lambda\ge0$,
+\begin{equation}\label{eq:bounds}
+ \sqrt{C(p)}\le\sqrt{\E(1-\lambda Y)^2}+\frac{\lambda}{2}\sqrt{B_p}.
+\end{equation}
+If $Y\le1$ almost surely, one also has
+\begin{equation}\label{eq:tv}
+ 1-C(p)\ge \E\sum_i 2q_i \Phi\left(-\frac{(1-p)|\Delta_i|}{2\sqrt{p(2-p)}}\right).
+\end{equation}
+\end{theorem}
+
+\begin{proof}
+Put $W:=\sqrt{1-p}J+\sqrt p\, Z$. Two independent copies of $J$ conditional on $W$ have standard Gaussian marginals and cross-covariance $(1-p)\mathrm{Id}$. Thus $C(p)$ is the squared norm of $\E[f(J)\mid W,x,y]$ in $L^2$. Take a bounded test function $h$ of $W$ and the pair, suppressing the pair in its arguments. Invariance and the sign change imply
+\begin{align*}
+ \E[f(J)Yh(W)]
+ &=\tfrac12\E\left[f(J)\sum_i q_i\big(h(W)-h(W+\sqrt{1-p}\Delta_i)\big)\right]\\
+ &=\tfrac12\E\left[f(J)h(W)\sum_i q_i\big(1-e^{b Z\cdot\Delta_i-b^2|\Delta_i|^2/2}\big)\right].
+\end{align*}
+The second equality translates the independent standard normal $Z$ at fixed $J$ and pair. The expectation of the square of the last sum is $B_p$, by the Gaussian moment generating function. Cauchy--Schwarz and density of bounded tests give $\|\E[fY\mid W,x,y]\|_2\le\sqrt{B_p}/2$. Conditional expectation contracts $L^2$, so splitting $f$ as in the proof of Theorem~\ref{thm:bond} proves \eqref{eq:bounds}.
+
+For \eqref{eq:tv} let $h(J)$ now be the mean of $f$ under the Gaussian law with mean $(1-p)J$ and covariance $p(2-p)\mathrm{Id}$. The contribution of $f(1-Y)$ to $\E[f h]$ is at most $1-\mu$. By invariance the remaining contribution equals $\tfrac12\E[f\sum_i q_i(h(J)-h(T_iJ))]$. Each half-difference is bounded in absolute value by the total variation distance between the two Gaussian laws. The densities agree on the perpendicular bisector of their means, so integrating on either side gives one minus the factor multiplying $q_i$ in \eqref{eq:tv}.
+\end{proof}
+
+In particular, with $\lambda=\mu/\E Y^2$, the first term in \eqref{eq:bounds} is $\sqrt{1-\mu^2/\E Y^2}$. On a sequence of windows, $\limsup_{r\to\infty}\E Y^2/\mu^2<2$ and $\lim_{r\to\infty}B_p/\mu^2=0$ at $p=o(1/r)$ suffice for $p_{1/2}=o(1/r)$. If $\mu>0$, $Y\le1$, $\liminf_{r\to\infty}\mu>1/2$ and all displacements are uniformly $o(r^{-1/2})$, \eqref{eq:tv} gives the same conclusion by choosing $p=o(1/r)$ with the supremum displacement $o(\sqrt p)$.
+
+\section{Reflections on cuts}\label{sec:cuts}
+
+A cut $D$ is the set of bonds on which a word in $\cU$ is negative. Let $G_D$ negate the corresponding coordinates. Write $X:=u(J)J$ with products taken coordinatewise and put
+\begin{equation*}
+ g_D(X):=\sum_{e\in D}X_e
+ \qquad\text{and}\qquad
+ \cC:=\{X:g_D(X)\ge0\text{ for every cut }D\}.
+\end{equation*}
+The law of $X$ is $\gamma$ conditioned on $\cC$, since the winning regions are coordinate sign images of this cone and tile the space up to null sets. A separating cut is one whose vertex signs differ at $x,y$.
+
+For a constant direction the construction below is the first-tie coupling used in the proof of the onset estimate in \cite[Section 6]{budget}. Allowing weights that vanish off a selected block makes the movements on different blocks orthogonal. This requires a correction for the ratio of the two Gaussian densities.
+
+For a fixed nonzero $w\in[0,\infty)^E$ let $t$ and $D$ be the minimum and minimizer of
+\begin{equation}\label{eq:t}
+ \frac{g_F(X)}{g_F(w)}\qquad\text{over cuts }F\text{ with }g_F(w)>0.
+\end{equation}
+The minimum is positive and unique almost surely since the normalized incidence vectors are distinct.
+
+\begin{proposition}\label{prop:cut}
+The map $T_w$ given by
+\begin{equation}\label{eq:Tw}
+ T_w J:=J-2t\,u(J)w\one_D
+\end{equation}
+is an involution preserving Lebesgue measure up to null sets. Its winning word is $G_Du(J)$ and both $t,D$ are unchanged on the second application. The ratio of the Gaussian density at $T_w J$ to that at $J$ is
+\begin{equation*}
+ \exp\left(2t\sum_{e\in D}w_e X_e-2t^2\sum_{e\in D}w_e^2\right).
+\end{equation*}
+In particular, if $w$ is constant on $D$ the density is unchanged.
+\end{proposition}
+
+\begin{proof}
+Put $A:=X-tw$. Then $A\in\cC$, $g_D(A)=0$ and all other nonempty cuts have strictly positive sum. For every cut $F$ one has
+\begin{equation*}
+ g_F(G_D A)=g_{F\mathbin{\triangle} D}(A)-g_D(A).
+\end{equation*}
+Thus $G_D A$ belongs to the same facet, with exactly the same zero cuts. In the proposed new gauge the vector is $G_D A+tw$, in the interior of $\cC$. This proves the claims about the winning word, $t,D$ and involution. On each cell with specified winner and cut the map, in the original winning gauge, has matrix $\mathrm{Id}-2(w\one_D)\one_D^{\mathsf T}/g_D(w)$, of determinant $-1$. The density ratio follows by expanding the squared norm.
+\end{proof}
+
+The involution, restricted to separating $D$, supplies a reversible weight by taking the lesser of one and the displayed density ratio. One may further restrict it by any symmetric condition such as a bound on the displacement. The choice of a single nonzero coordinate reproduces \eqref{eq:weights}. We next index distinct moves directly by cuts.
+
+For each nonempty separating cut $D$ write
+\begin{equation*}
+ n_D:=\one_D/\sqrt{|D|},\qquad \delta_D:=n_D\cdot X
+ \qquad\text{and}\qquad F_D:=\cC\cap n_D^\perp.
+\end{equation*}
+Call $D$ available at radius $a>0$ if
+\begin{equation}\label{eq:available}
+ \delta_D\le a \qquad\text{and}\qquad X-\delta_D n_D\in F_D.
+\end{equation}
+Write $\mathcal A_a(J)$ for the set of available cuts and $M:=|\mathcal A_a(J)|$. In the next statements the cut labels are held fixed when applying a map. We use $R_DJ:=J-2\delta_D u(J)n_D$ on availability and the identity elsewhere.
+
+\begin{corollary}\label{cor:availability}
+Every $R_D$ preserves Gaussian measure and is an involution up to null sets. With $\gamma_{n_D^\perp}$ the standard Gaussian probability on the indicated hyperplane, at a fixed pair
+\begin{equation}\label{eq:mean}
+ \E M=\frac{\Phi(a)-1/2}{\gamma(\cC)}
+       \sum_{D\ \mathrm{separating}}\gamma_{n_D^\perp}(F_D).
+\end{equation}
+In \eqref{eq:bounds} one can take $Y=M$ with
+\begin{equation}\label{eq:cross}
+ B_p\le (e^{4b^2a^2}-1)\E\sum_{D,F\in\mathcal A_a(J)}
+ \frac{|D\cap F|}{\sqrt{|D||F|}} .
+\end{equation}
+One also has
+\begin{equation}\label{eq:degrees}
+ 1-C(p)\ge 2\Phi\left(-\frac{(1-p)a}{\sqrt{p(2-p)}}\right)
+ \E\sum_{D\in\mathcal A_a(J)}\frac{1}{\max(M(J),M(R_DJ))}.
+\end{equation}
+\end{corollary}
+
+\begin{proof}
+The facet condition in \eqref{eq:available} says exactly that $D$ minimizes \eqref{eq:t} for $w=\one_D$. Ties are null. In this case $t=\delta_D/\sqrt{|D|}$, so Proposition~\ref{prop:cut} yields the measure and involution assertions. The region in $\cC$ corresponding to \eqref{eq:available} is the product of $F_D$ with $[0,a]$ in orthogonal coordinates since adding a nonnegative vector preserves $\cC$. Gaussian independence gives \eqref{eq:mean}. For unit weights on available cuts the dot product in \eqref{eq:intersections} equals $4\delta_D\delta_F |D\cap F|/\sqrt{|D||F|}$. Convexity of the exponential on the interval $[0,4b^2a^2]$ gives \eqref{eq:cross}. Finally the weights in the sum of \eqref{eq:degrees} are symmetric, with positive denominators on availability and total weight at most one. Apply \eqref{eq:tv} and use $|\Delta_D|\le2a$.
+\end{proof}
+
+For a separating cut of size $k$, condition \eqref{eq:available} permits score losses up to $2a\sqrt k$. In particular it can apply at $G>a$. For example in a free square take all couplings equal to one except for the horizontal bonds across a full vertical section of length $k=L$, where they are $\epsilon>0$. Put one probe on each side and take $k\epsilon<1$. The unique cheapest separating cut is this section, $G=k\epsilon$, and subtracting $\epsilon$ there leaves all other nonempty cut sums positive. Every $\sqrt k\epsilon<a<k\epsilon$ therefore gives availability with $N_a=0$. The strict inequalities persist on an open set of positive Gaussian measure.
+
+\section{Many small proposals on disjoint sets of bonds}\label{sec:blocks}
+
+Here the probes are a uniform ordered distinct pair in a window of side $r$ in any larger free square. Let $E_W$ consist of the bonds internal to this window, and set $m:=|E_W|=2r(r-1)$. We use the following construction. Partition $E_W$ deterministically into blocks $B$ of bonds. For each block take the involution of Proposition~\ref{prop:cut} with $w=\one_B$, and write $t_B,D_B$ for the corresponding values of $t,D$. Denote the ratio of Gaussian densities in that proposition by $l_B$. For a nonnegative indicator $A_B$ depending only on $t_B,D_B$ and the pair, and vanishing unless $D_B$ separates the probes, put
+\begin{equation*}
+ q_B:=A_B\min(1,l_B),\qquad Y:=\sum_B q_B
+ \qquad\text{and}\qquad \mu:=\E Y.
+\end{equation*}
+Thus $Y$ is the conditional expected number of accepted proposals if each is tested at the original input. Each weight times the Gaussian measure is invariant by change of variables. Only $B\cap D_B$ is moved.
+
+\begin{theorem}\label{thm:blocks}
+There are absolute constants $c,C>0$ such that for all sufficiently large $r$ and every $1\le R\le r^{1/2}$ there is a deterministic partition and a choice of indicators as above for which
+\begin{equation}\label{eq:small}
+ \mu\ge c R\qquad\text{and}\qquad 2t_B\sqrt{|B\cap D_B|}\le C R r^{-3/4}
+ \quad\text{on }\{q_B>0\}\text{ for every }B .
+\end{equation}
+Every such construction satisfying \eqref{eq:small} obeys
+\begin{equation}\label{eq:blockbound}
+ C(p)\le 1-\left(\frac{\E Y^2}{\mu^2}+\frac{C'R}{s r^{3/2}}\right)^{-1},
+ \qquad s:=-\log(1-p),
+\end{equation}
+where $C'$ depends only on the constants in \eqref{eq:small}.
+\end{theorem}
+
+For instance, one may take $R=r^\epsilon$ for any $0<\epsilon<1/4$. The expected number diverges although every proposal moves the disorder by $o(r^{-1/2})$ in Euclidean norm. We prove the lower bound by reversing the couplings on nested cuts separating the probes. These reversals force crossings of separating facets, with an explicit weight depending on the number of internal bonds in each cut.
+
+\subsection{A choice of cut sizes}
+
+For every nonempty cut $D$ write $k_D:=|D\cap E_W|$, let $b_D$ be the fraction of ordered distinct pairs in the window separated by $D$, and put
+\begin{equation*}
+ \beta_D:=\frac{\phi(0)\gamma_{n_D^\perp}(F_D)}{\sqrt{|D|}\,\gamma(\cC)} .
+\end{equation*}
+The notation $F_D,n_D$ from Section~\ref{sec:cuts} is now used for all nonempty cuts. A facet weight can also be computed from an ordinary one-bond threshold. For each $e$ let $D_e$ be the cut on which the two words constrained at $e$ differ. For every $D$ containing $e$ one has
+\begin{equation}\label{eq:thresholdfacet}
+ \beta_D=2\E[\phi(T_e)\one_{\{D_e=D\}}].
+\end{equation}
+More generally, let $P$ be any nonnegative measurable function of the vector of absolute values. Let $J^{(e)}$ denote $J$ with its $e$-th coupling replaced by $T_e$. Then
+\begin{equation}\label{eq:measurefacet}
+ \frac{\phi(0)}{\sqrt{|D|}\gamma(\cC)}
+ \int_{F_D}P(|A|)\,\gamma_{n_D^\perp}(\mathrm dA)
+ =2\E[\phi(T_e)\one_{\{D_e=D\}}P(|J^{(e)}|)].
+\end{equation}
+Here absolute values in function arguments are coordinatewise. To verify \eqref{eq:measurefacet}, unfold the cone by each winning word. At a generic tie of words differing on $D$, the winning facets appear twice, once from each of the two words. Projection onto all coordinates except $e$ has area factor $1/\sqrt{|D|}$, the absolute $e$-coordinate of the unit normal. For almost every projected input there is just one tie at that bond, at $J_e=T_e$, and it contributes precisely on $\{D_e=D\}$. Three-word ties lie on subspaces of codimension at least two because no three distinct vertices of the sign cube are collinear. Multiplying the Gaussian surface measure by the area factor and summing over the $1/\gamma(\cC)$ words gives \eqref{eq:measurefacet} by Fubini.
+
+\begin{lemma}\label{lem:band}
+For every sufficiently large $r$, there is a dyadic integer $1\le K\le m$ such that
+\begin{equation}\label{eq:mass}
+ \sum_{K\le k_D<2K} k_D b_D\beta_D\ge c\left(r^{3/4}+K r^{-1/2}\right).
+\end{equation}
+\end{lemma}
+\begin{proof}
+We first prove the weighted lower bound
+\begin{equation}\label{eq:surface}
+ \sum_{D:k_D>0} k_D b_D\beta_D\min\{1,\sqrt{r/k_D}\}\ge c_0 r .
+\end{equation}
+For each fixed pair $x,y$ let $n$ be the minimum of their distance and the distance of $x$ to the window rim. For each $j\in\{0,\ldots,n-1\}$ let $E_j$ be the bonds leaving the graph ball of radius $j$ about $x$. The sets are disjoint and contained in $E_W$, since the endpoints have distances $j,j+1$ from $x$. Rotating just the bonds of $E_j$ from $J$ towards an independent standard Gaussian vector $Z$ through the angle $\pi$ reverses their signs. This is the gauge flip of that ball, so the probe product necessarily changes.
+
+For a set $B\subseteq E_W$, the expected number of separating facet crossings in a rotation through $\pi$ on $B$ is
+\begin{equation}\label{eq:crossingrate}
+ \frac{\pi}{\sqrt{2\pi}}\sum_{D\ \mathrm{separating}}\sqrt{|D\cap B|}\,\beta_D .
+\end{equation}
+Indeed at each rotation time the input is standard Gaussian and the velocity is an independent standard Gaussian on $B$ extended by zero elsewhere. Its expected absolute normal speed at the facet indexed by $D$ is $\sqrt{2/\pi}\sqrt{|D\cap B|/|D|}$. Multiply this by the Gaussian surface integral over the facet, unfold the cone as in \eqref{eq:measurefacet} and divide by two for double counting. To justify the rule, for each supporting hyperplane integrate its absolute normal speed times $\one_{\{|z|\le h\}}/(2h)$ over time, with $z$ the signed normal coordinate, retaining times whose orthogonal projection falls inside the facet. As $h$ decreases to zero this tends to its number of interior crossings almost surely. In fact $z$ is a constant plus a sinusoid with simple zeros almost surely when $|D\cap B|>0$, and otherwise the velocity vanishes in that direction. Endpoints are almost surely off the hyperplane. Lower-dimensional intersections are missed almost surely, since covering the time interval by a mesh of spacing $h$ with speed bounded by a fixed constant costs $O(h^{-1})$ points each with probability $O(h^2)$ of approaching a codimension-two subspace, and the speed bound can then increase to infinity. Splitting into at most three intervals of monotonicity bounds each integral by three. Dominated convergence and independence of velocity and input now give \eqref{eq:crossingrate}.
+
+For $B=E_j$ the count is at least one. Sum \eqref{eq:crossingrate} over $j$ and use disjointness, integrality and Cauchy--Schwarz to obtain
+\begin{equation*}
+ n\le\frac{\pi}{\sqrt{2\pi}}\sum_{D\ \mathrm{separating}}\beta_D\sum_{j=0}^{n-1}\sqrt{|D\cap E_j|}
+ \le\frac{\pi}{\sqrt{2\pi}}\sum_{D\ \mathrm{separating}}\beta_D\min\{k_D,\sqrt{r k_D}\}.
+\end{equation*}
+The pair average of $n$ is at least $c r$ by taking two disjoint interior subsquares of side $\lfloor r/10\rfloor$ separated by at least $r/5$ and at depth at least $r/10$. Averaging proves \eqref{eq:surface}. Finally, over all dyadic integers from one through $m$,
+\begin{equation*}
+ \sum_{K}\left(r^{3/4}+K r^{-1/2}\right)\min\{1,\sqrt{r/K}\}\le C r .
+\end{equation*}
+The part with $K\le r$ is at most $C(r^{3/4}\log(2r)+r^{1/2})$ and the remaining part is at most $C(r^{3/4}+\sqrt m)$ by geometric summation. Comparison with \eqref{eq:surface} proves \eqref{eq:mass}.
+\end{proof}
+
+\subsection{Proof of Theorem~\ref{thm:blocks}}\label{sec:blockproof}
+
+Choose the band of Lemma~\ref{lem:band} and set
+\begin{equation*}
+ \ell:=\left\lfloor\frac{r^{3/4}+K r^{-1/2}}{R}\right\rfloor .
+\end{equation*}
+Partition $E_W$ into blocks of sizes in $[\ell,2\ell]$ by a uniform permutation followed by cutting at fixed positions, merging a final shorter block with its predecessor. Here $\ell\ge r^{1/4}/2$ and $\ell<m/2$ for large $r$. For each block retain exactly the separating $D_B$ for which
+\begin{equation}\label{eq:retain}
+ K\le k_{D_B}<2K,\qquad t_B\le1/\ell
+ \qquad\text{and}\qquad |B\cap D_B|\le 20(1+\ell K/m).
+\end{equation}
+These restrictions give the displacement bound in \eqref{eq:small} because
+\begin{equation*}
+ 4t_B^2|B\cap D_B|\le 80(\ell^{-2}+K/(m\ell))\le C R^2r^{-3/2}.
+\end{equation*}
+
+Fix a block for the moment. For a cut $D$ in the specified band satisfying the last restriction of \eqref{eq:retain}, denote $j:=|D\cap B|$. When $j>0$ write the winning-gauge input as $A+t\one_B$, where $A\in F_D$ and $0<t\le 1/\ell$. This describes exactly the region selecting $D$ in that interval of times up to null sets. The volume factor is $j/\sqrt{|D|}$ since this is the normal component of $\one_B$. Under the involution the new winning-gauge input is $G_D A+t\one_B$. Both densities are at least the density at $A$ times
+\begin{equation*}
+ \exp\left(-t\sum_{e\in B}|A_e|-|B|t^2/2\right).
+\end{equation*}
+Restricting to $\sum_{e\in B}|A_e|\le C_1\ell$ for a fixed large $C_1$ gives an absolute lower bound on this factor. Let $\beta^{\rm bad}_{D,B}$ denote the portion of $\beta_D$ outside that restriction. Integrating the lesser density in $t$ and averaging over the probes yields
+\begin{equation}\label{eq:blockmean}
+ \E q_B\ge \frac{c}{\ell}\sum_D j b_D(\beta_D-\beta^{\rm bad}_{D,B}),
+\end{equation}
+where the sum runs over the indicated band and intersection restriction. The total error before multiplying by $c/\ell$ is bounded by $C|B|e^{-c'\ell}$. Indeed sum first over $e\in B$ and then over all $D$ containing $e$. Formula~\eqref{eq:measurefacet} bounds the resulting sum for each $e$ by
+\begin{equation*}
+ 2\E\left[\phi(T_e)\one_{\{|T_e|+\sum_{f\in B\setminus\{e\}}|J_f|>C_1\ell\}}\right]\le C e^{-c'\ell}.
+\end{equation*}
+The part with $|T_e|>C_1\ell/2$ is bounded by the density factor, and the rest by the exponential Markov inequality for the independent absolute normals.
+
+For each $D$ in the band and each of its internal bonds, the mean size of the intersection of its random block with $D$ is at most $1+2\ell(2K-1)/(m-1)$. By Markov's inequality the last restriction in \eqref{eq:retain} holds for that block with probability at least $1/2$. Summing \eqref{eq:blockmean} over blocks and averaging the partition therefore gives
+\begin{equation*}
+ \E_{\rm partition}\mu\ge\frac{c}{2\ell}\sum_{K\le k_D<2K} k_D b_D\beta_D-Cm e^{-c'\ell}\ge c''R
+\end{equation*}
+for all sufficiently large $r$. Fix a partition achieving at least this mean.
+
+To prove \eqref{eq:blockbound} we estimate the integrated gradient cost of any such family. Write $T$ for the block involution and $J_v:=(1-v)J+vTJ$ for $0\le v\le1$. The map $J\mapsto J_v$ has absolute Jacobian $|1-2v|$ and is one-to-one off null sets for $v\ne1/2$. In fact when $v<1/2$, in the original gauge the input at $v$ is
+\begin{equation*}
+ A+2vt_B\one_{B\setminus D_B}+(1-2v)t_B\one_B .
+\end{equation*}
+The first two terms still lie on the same open facet. The winning word and $D_B$ are unchanged and the new minimum is $(1-2v)t_B$, so the original input is recovered. The determinant follows from the same rank-one formula as in Proposition~\ref{prop:cut}. The case $v>1/2$ follows by first applying $T$ and replacing $v$ by $1-v$. By log-concavity the Gaussian density at $J_v$ is at least the lesser of the two endpoint densities. Thus for a polynomial $h$ and each $v\ne1/2$,
+\begin{equation*}
+ \E[q_B|\nabla_B h(J_v)|^2]\le |1-2v|^{-1}\E|\nabla_B h(J)|^2 .
+\end{equation*}
+Put $a_*:=C R r^{-3/4}$. Invariance and antisymmetry, integration along each segment and Cauchy--Schwarz give
+\begin{align*}
+ |\E[fYh]|&\le \tfrac12\sum_B\E[q_B|h(J)-h(TJ)|]\\
+ &\le \frac{a_*}{2}\sqrt{\mu}\int_0^1\left(\sum_B \E[q_B|\nabla_B h(J_v)|^2]\right)^{1/2}\dd v\\
+ &\le a_*\sqrt{\mu\,\E|\nabla h|^2},
+\end{align*}
+where each $T,J_v$ in a sum uses its own block. The last step uses disjointness and $\int_0^1|1-2v|^{-1/2}\dd v=2$. Using this estimate in place of \eqref{eq:flux} gives \eqref{eq:blockbound} since $a_*^2/\mu\le C'R r^{-3/2}$. This proves Theorem~\ref{thm:blocks}.
+
+\begin{corollary}\label{cor:concentration}
+Along any sequence of windows, if $\limsup_{r\to\infty}\E Y^2/\mu^2<2$ for a family satisfying \eqref{eq:small}, then $p_{1/2}=O(Rr^{-3/2})$. Conversely if $rp_{1/2}\ge z>0$ and $R=o(r^{1/2})$, every such family satisfies
+\begin{equation*}
+ \liminf_{r\to\infty}\frac{\E Y^2}{\mu^2}\ge2+c_z
+\end{equation*}
+for some $c_z>0$.
+\end{corollary}
+\begin{proof}
+For the first assertion take $s$ a sufficiently large fixed multiple of $Rr^{-3/2}$ in \eqref{eq:blockbound}. For the second choose $s=\sqrt{(Rr^{-3/2})/r}$ so $rs$ tends to zero and $R/(sr^{3/2})$ also tends to zero. For fixed probes each Hermite degree is at least $d$ by the vertex parity argument. At $p=z/r$ the averaged correlation is at least $1/2$. Discarding pairs with $d<\delta r$ loses at most $1/4$ for a sufficiently small fixed $\delta>0$ and all large $r$, by counting sites in a ball. On the retained pairs each term in the Hermite correlation increases by a factor of at least $e^{\delta z/2}$ on moving to $p=1-e^{-s}$, and no term decreases on the other pairs. Consequently $C(1-e^{-s})\ge1/2+(e^{\delta z/2}-1)/4$. If necessary decrease $\delta$ so this bound is below one. Inserting it in \eqref{eq:blockbound} gives the claim.
+\end{proof}
+
+\subsection{A test using only the lower tail}
+
+The second moment in Corollary~\ref{cor:concentration} may be large because some inputs admit many moves. One can also test the shortfall of $Y$ below its mean. Write $U:=Y/\mu$ and $S:=\E(1-U)_+$, so $\E|1-U|=2S$. In the notation of Theorem~\ref{thm:blocks}, for every $\lambda\ge0$ one has
+\begin{equation}\label{eq:short}
+ C(p)\le \E|1-\lambda U|+C''\lambda\sqrt{\frac{R}{s r^{3/2}}}.
+\end{equation}
+Indeed let $h(J)$ be the conditional expectation given $J,x,y$ of $f(e^{-s}J+\sqrt{1-e^{-2s}}Z)$. Then $|h|\le1$ and the Hermite expansion gives $\E|\nabla h|^2\le\sup_{j\ge0} j e^{-2sj}\le1/(2\mathrm e s)$. The last gradient estimate of Section~\ref{sec:blockproof} passes to $h$ by polynomial truncation in the Gaussian Sobolev norm, since $fY$ is bounded at each finite size. Thus
+\begin{equation*}
+ C(p)=\E[f h]\le \E|1-\lambda U|+\frac{\lambda}{\mu}a_*\sqrt{\mu/(2\mathrm e s)},
+\end{equation*}
+where $a_*:=C R r^{-3/4}$ is the bound on the Euclidean displacement. The gain in \eqref{eq:short} comes from $a_*/\sqrt\mu\le C'''\sqrt R\,r^{-3/4}$ and the disjoint supports of the moves. For the one-bond estimate \eqref{eq:flux} the corresponding factor is $a/\sqrt{2\mu_a}$, at the cost of imposing $G\le a$ on every successful move.
+
+Consequently $\limsup_{r\to\infty} S<1/4$ gives $p_{1/2}=O(Rr^{-3/2})$ by setting $\lambda=1$ and taking $s$ a sufficiently large multiple of $Rr^{-3/2}$. If $rp_{1/2}\ge z>0$ and $R=o(\sqrt r)$, the choice of $s$ and the lower bound for $C(1-e^{-s})$ in the proof of Corollary~\ref{cor:concentration} instead give $\liminf_{r\to\infty}S\ge1/4+c'_z$ with $c'_z>0$.
+
+The two sufficient moment conditions are distinct even for nonnegative variables of mean one. A variable taking $0$ and $5/3$ with probabilities $2/5$ and $3/5$ has second moment $5/3$ and shortfall $2/5$. A variable taking $4/5$ and $4/5+n/5$ with probabilities $1-1/n$ and $1/n$, for integers $n\ge2$, has shortfall below $1/5$ and unbounded second moment as $n$ increases. These examples only compare the conditions. We do not assert that these laws arise from the square.
+
+The count in Theorem~\ref{thm:blocks} can still be concentrated on atypical samples. In the construction \eqref{eq:retain}, any successful move implies $G\le t_B |D_B\cap B|\le20(\ell^{-1}+K/m)$, since the competing word is the winner switched across $D_B$. Thus the restriction on $G$ is relaxed for large $K$ but can remain substantial. Neither concentration of $Y$ nor the matched mass condition of \eqref{eq:degrees} has been proved on growing squares. The ordinary half-level problem remains open.
+
+\begin{thebibliography}{9}
+\bibitem{budget}
+EA model project, \emph{A simultaneous lower bound for the site-overlap thresholds from the size of one critical cut}, 17 December 2026, \texttt{EA\_critical\_size\_budget.tex}.
+\bibitem{per}
+EA model project, \emph{Perimeter after site errors and the half-overlap threshold in the Gaussian Edwards--Anderson model}, \texttt{ea\_robust\_perimeter\_and\_crossover.tex}.
+\end{thebibliography}
+\end{document}

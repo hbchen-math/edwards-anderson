@@ -1,0 +1,168 @@
+\documentclass[11pt]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,microtype}
+\usepackage[margin=1.04in]{geometry}
+\usepackage[hidelinks]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{proposition}[theorem]{Proposition}
+\newcommand{\E}{\mathbb E}
+\newcommand{\Prob}{\mathbb P}
+\newcommand{\N}{\mathbb N}
+\newcommand{\R}{\mathbb R}
+\newcommand{\1}{\mathbf 1}
+\newcommand{\dd}{\,\mathrm d}
+\newcommand{\dist}{\operatorname{dist}}
+\title{Short paths between distant portions of an optimizing planar interface}
+\date{17 December 2026}
+\author{Research note}
+\begin{document}
+\maketitle
+
+\begin{abstract}
+Take two planar Gaussian Edwards--Anderson optimizers in the same disorder, with different additional scores on $q+1$ marked sites. For the dual disagreement graph, count short connecting paths of signed energy at most $t$ whose endpoints are separated in that graph by at least $1/t$. The expected count in a square of side $r$ is at most $C_h(q+r^2t^2)$, where $h$ bounds the connecting path length. The sign convention is common to the optimizers on the connecting path. For the two sectors of a single spin product this gives a bounded expected count at $t=1/r$, also for a maximizing tie marked at a fixed bond. The proof lowers the path energy while protecting a segment of the disagreement. At an intervening maximizing tie the new change must follow that entire segment, yielding a factor of its reciprocal length.
+\end{abstract}
+
+\section{The estimate}\label{sec:statement}
+Let $\Lambda=\{1,\dots,r\}^2$ carry its internal nearest-neighbor edges $E$ with independent standard Gaussian scores $J=(J_e)_{e\in E}$. Write $m:=|E|=2r(r-1)$. For $\sigma\in\{-1,1\}^\Lambda$ denote the bond word by $u_e=\sigma_x\sigma_y$ for $e=xy$. Fix a nonempty set $S\subseteq\Lambda$ of $q+1$ sites. Use two even score tables $B_1,B_2:\{-1,1\}^{S}\to\R\cup\{-\infty\}$, each finite somewhere, jointly independent of $J$. Maximize
+\begin{equation*}
+ \sum_{e\in E}J_e u_e+B_i(\sigma|_S),\qquad i\in\{1,2\}.
+\end{equation*}
+Denote the respective winning words by $u,v$. They are almost surely unique since there are finitely many words and the score difference for each pair of distinct feasible words has a Gaussian density conditional on the tables. We can fix the tables throughout the proof.
+
+Use the planar dual with one vertex $\infty$ for the unbounded face, retaining multiple edges. Identify dual edges with primal bonds. Put
+\begin{equation*}
+ I:=\{e:u_e\ne v_e\}\qquad\text{and}\qquad M_e:=J_e u_e .
+\end{equation*}
+Distances $\dist_I$ are graph distances using the edges of $I$, with distance $+\infty$ between different components. We use only vertices incident to $I$ when discussing its components.
+
+Call a simple dual path $P$ of positive length a connector if it avoids $\infty$, has both endpoints on $I$, has no other vertex on $I$ and uses no edge of $I$. Its energy
+\begin{equation*}
+ E_P:=\sum_{e\in P}M_e=\sum_{e\in P}J_ev_e
+\end{equation*}
+has the same value in the two gauges. For endpoints on distinct components this is the rung energy convention of Newman and Stein \cite[Section 4, equation (11)]{NS}. We include endpoints on the same component when the intrinsic distance is large. Count oriented paths, so that a path and its reverse are both counted. Let $N_h(t,D)$ count connectors of at most $h$ edges, energy at most $t$ and endpoint distance in $I$ at least $D$.
+
+\begin{theorem}\label{th:main}
+There is an absolute $C$ such that for all $r\ge2$, $h,D\in\N$ and $0<t\le1$,
+\begin{equation}\label{eq:main}
+ \E N_h(t,D)\le C^h\big(q+r^2(t^2+t/D)\big).
+\end{equation}
+The constants are independent of the scores, the positions of the marked sites and the two optima selected by the tables. For distinct components only, the term $t/D$ can be omitted.
+\end{theorem}
+
+In a square with arbitrary interactions outside, independent of the internal disorder, maximizing over the exterior produces a score on the perimeter spins. Thus $q=O(r)$ suffices for disagreement of two such systems. For the two opposite sectors of a single product the dependence on $q$ gives the following stronger estimate.
+
+\begin{corollary}\label{cor:pair}
+Prescribe opposite products of the spins at two fixed sites in the free square. The two winning words differ on a single simple dual circuit. For each $h\in\N$, $A>0$ and $\epsilon>0$ the expected number of connectors of at most $h$ edges, energy at most $A/r$ and intrinsic distance at least $\epsilon r$ is bounded uniformly in $r$. The same holds for the optimizer and the ordinary best contrary word at any prescribed bond $e$, and under the normalized measure on maximizing ties marked at $e$ defined in Section~\ref{sec:consequence}.
+\end{corollary}
+
+A one-coordinate displacement alone would give an upper bound of order $r^2t$ for positive energies. The gain in \eqref{eq:main} concerns the signed connector energy. A cheap substitution of one arc for a connector can occur through cancellation even when the connector energy is large. In particular the theorem does not give a bound on the total length or the enclosed area of the interface.
+
+\section{The disagreement graph and negative energies}\label{sec:negative}
+For an edge set $C$ write $M(C):=\sum_{e\in C}M_e$ and $M^v(C):=\sum_{e\in C}J_e v_e$. An even dual subgraph is exactly a primal cut. Indeed its indicators around every elementary primal square add to zero modulo two. Integrating the indicators from a reference site therefore gives well-defined site signs since the square boundaries generate the primal cycle space. Conversely a primal cut has even incidence at each finite dual vertex and hence at $\infty$ too. This correspondence is linear over the binary field when signs are written as bits. Fix the reference site in $S$. Restriction of the resulting signs to the other $q$ sites gives a linear map into a space of dimension $q$. For every nonempty even subgraph $C$ in its kernel, flipping the indicated spins preserves both extra scores, so by optimality and uniqueness
+\begin{equation}\label{eq:both}
+ M(C)>0\qquad\text{and}\qquad M^v(C)>0 .
+\end{equation}
+
+\begin{lemma}\label{lem:graph}
+The graph $I$ is even, has cycle space dimension at most $q$ and has at most $q$ components. Its vertices of degree at least four, together with $\infty$ when present, have total degree at most $6q$. Almost surely at most $C^h q$ connectors of length at most $h$ have nonpositive energy.
+\end{lemma}
+\begin{proof}
+The graph $I$ is a cut by the relative spin signs. On $I$, $M^v=-M$, so \eqref{eq:both} makes the restriction map injective on its cycle space. If $p$ is the dimension and $c$ the number of components of $I$, the dimension formula gives
+\begin{equation*}
+ p=c+\tfrac12\sum_{x\in I}(\deg_I(x)-2),
+\end{equation*}
+where the sum runs over incident vertices. Since each degree is even and at least two, $c\le p\le q$. For degree at least four we have $\deg_I(x)\le2(\deg_I(x)-2)$, and $\infty$ contributes at most two more if it has degree two.
+
+Choose a maximal collection of vertex-disjoint nonpositive connectors of length at most $h$, of size $a$. Adjoin them to $I$ to form a graph $G$. In any even subgraph of $G$ each of these paths is either wholly present or absent, by the degree-two internal vertices. The sum of the two signed costs on that subgraph is twice the sum of the energies of the paths used, and hence nonpositive. By \eqref{eq:both} the restriction map is injective on the entire cycle space of $G$. Adding these paths increases the number of edges minus the number of vertices by $a$, so its cycle dimension is at least $p-c+a\ge a$. Thus $a\le q$. Every other nonpositive connector meets one of the chosen paths. At a specified finite dual vertex there are at most $(h+1)^2 4^h$ possible oriented paths of length at most $h$ through it avoiding $\infty$. Maximality proves the count.
+\end{proof}
+
+\section{Two changes of the Gaussian scores}\label{sec:changes}
+Throughout, $C$ is an absolute constant whose value may increase. Fix $H\in\N$ with $H\le D$ and $tH\le2$. A starting vertex $w$ on $I$ is regular here if it is finite of degree two, and following $I$ in each direction for $H$ edges gives two simple arcs that have no common vertex except $w$ and meet only finite degree-two vertices. The number of nonregular starting vertices is at most $CqH$. Indeed the endpoints at a branch or at $\infty$ and the vertices within $H$ steps along incident degree-two chains cost at most $CqH$ by Lemma~\ref{lem:graph}. The remaining possibility is a cyclic component of length at most $2H$, and there are at most $q$ components.
+
+For each connector in $N_h(t,D)$ starting at a regular $w$, let $a$ be its first edge. Write $G_P$ for all edges outside $I$ incident to vertices at steps $0,\dots,H-1$ along either arc, excluding $a$. The other endpoint of $P$ has intrinsic distance at least $H$, so
+\begin{equation}\label{eq:disjoint}
+ G_P\cap P=\varnothing\qquad\text{and}\qquad |G_P|\le 8H .
+\end{equation}
+For a sufficiently large absolute $K$ to be fixed below, keep only paths satisfying
+\begin{equation}\label{eq:bound}
+ |J_a|+\sum_{f\in G_P}|J_f|\le KH .
+\end{equation}
+
+\begin{lemma}\label{lem:discard}
+The expected number of paths in $N_h(t,D)$ with $0<E_P\le t$ that start at a nonregular vertex or fail \eqref{eq:bound} is at most
+\begin{equation*}
+ C^h(tqH+t r^2 e^{-H}).
+\end{equation*}
+\end{lemma}
+\begin{proof}
+On such a path choose the first minimizer $f$ of $M_f$ over its edges, so that $M_f\le t\le1$. Increase $J_f$ by $s u_f$ for $1\le s\le2$. Both words remain optimal, since their signs agree at $f$ and every word differing there loses relative score. Thus the geometry of the path and the arcs is preserved. The energy of the path in the image increases by $s$. The original Gaussian density relative to the image density is at most $\exp(sM_f+s^2/2)\le e^4$.
+
+For a fixed path and an image point, the winners are recovered by optimizing there. The choice of $f$ has at most $h$ possibilities. For each choice the possible $s$ have length at most $t$ by the original energy restriction. Translation has Jacobian one at fixed $s$ on each piece with the choices and signs fixed. Integrating over $1\le s\le2$ and using the bound on nonregular vertices gives the first term.
+
+For the second term, a failure of \eqref{eq:bound} implies that in the image the same sum is greater than $KH-2$. For a fixed starting vertex there are at most $4^{2H}$ choices of the two length-$H$ arcs avoiding $\infty$. All edges in the sum lie among the at most $8H$ edges incident to the prescribed vertices in steps $0,\dots,H-1$. For each choice the chance that the sum of absolute scores there exceeds $KH-2$ is at most $e^{2-KH}(\E e^{|J_1|})^{8H}$ by the exponential moment of a standard Gaussian $J_1$. Choose $K$ large enough to absorb $4^{2H}$ and leave at most $C e^{-H}$. Counting at most $C^h$ paths from each vertex and using the same integration in $s$ proves the second term.
+\end{proof}
+
+For a remaining path use the direction $b$ of score change given by
+\begin{equation}\label{eq:direction}
+ b_a=-u_a,\qquad b_f=u_f\quad(f\in G_P),\qquad b_g=0\quad(g\notin\{a\}\cup G_P).
+\end{equation}
+Move from $J$ to $J+s b$ for $0\le s\le t$. On this range the ratio of the initial density to the density at the new point is at most
+\begin{equation}\label{eq:ratio}
+ \exp\big(tKH+t^2(1+8H)/2\big)\le C
+\end{equation}
+by \eqref{eq:bound} and $tH\le2$. If both words remain optimal to the end, the path energy becomes nonpositive by \eqref{eq:disjoint}. For any fixed path the transformation is then recovered from its image, since the two winners determine the direction. At the endpoint a tie has probability zero by the finite number of translations. Thus the expected number reaching the end this way is at most $C^h q$ by Lemma~\ref{lem:graph}.
+
+\section{Counting the first intervening ties}\label{sec:ties}
+For one of the two systems let $F$ run over its unoriented maximizing facets in score space. These may be on affine hyperplanes because of the extra scores. Write $C_F$ for the bonds changed between the two maximizing words and let $\gamma_m$ be the standard Gaussian density in $m$ variables. Define
+\begin{equation*}
+ w_F:=\int_F\frac{\gamma_m(J)}{\sqrt{|C_F|}}\,\mathrm d\mathcal H^{m-1}(J).
+\end{equation*}
+At a fixed bond $f$, condition on all other scores. There is at most one crossing between its two sign sectors and the optimal completion in each feasible sector is unique almost surely. Expressing the facet as a graph over these scores has area multiplier $\sqrt{|C_F|}$. Consequently, for either system,
+\begin{equation}\label{eq:mass}
+ \sum_F |C_F|w_F\le m/\sqrt{2\pi}.
+\end{equation}
+
+\begin{lemma}\label{lem:stop}
+The expected number of remaining connectors for which at least one original word ceases to be optimal along \eqref{eq:direction} before $t$ is at most $C^h t r^2/H$.
+\end{lemma}
+\begin{proof}
+Stop at the first intervening maximizing tie. The two words immediately before the tie are still optimal there. We may ignore points where either system has three or more tied maximizing words. For fixed finite volume, these lie in finitely many affine sets of codimension at least two because three distinct binary sign vectors are affinely independent. The preimage under a displacement along any of the finitely many directions \eqref{eq:direction} has Lebesgue measure zero after adding one parameter. If both systems reach a tie we can count either one, or both for an upper bound.
+
+Suppose the first tie is on $F$ in the first system and put $C'=C_F$. Half the score advantage of $u$ over the new competitor has derivative
+\begin{equation}\label{eq:slope}
+ -\1_{\{a\in C'\}}+|G_P\cap C'|
+\end{equation}
+along $b$. The same formula holds for a tie in the second system because both words agree on the support of $b$. Vanishing of a strictly positive advantage requires a negative derivative. Hence $a\in C'$ and $G_P\cap C'=\varnothing$. At $w$ the even graph $C'$ must then use exactly one of the two incident $I$ edges. At each of the next $H-1$ vertices no off-interface edge can occur, so the graph must continue along that arc for at least $H$ edges.
+
+For fixed old words and a fixed facet, there are at most $2|C'|/H$ possible starting vertices. In fact, each such $w$ is a degree-one vertex of $C'\cap I$. The $H$ edges just found start at that vertex and continue through vertices of degree two in the intersection. Each edge lies in at most two of these segments, one for each direction of approach, since tracing backward through the degree-two vertices to the initial degree-one vertex is unique. At each such vertex there are at most $C^h$ possible oriented paths. This argument counts paths even if their endpoint lies on the same component as their start.
+
+For completeness, at an image point on $F$ the choices of the old words are bounded by four, using the at most two winning words per system there. Once these words and a path have been specified, the direction is fixed. The map from the stopped point $J'$ on $F$ and the stopping parameter $s\in[0,t]$ to $J'-s b$ has volume element
+\begin{equation*}
+ \frac{1}{\sqrt{|C'|}}\,\mathrm d\mathcal H^{m-1}(J')\,\mathrm d s ,
+\end{equation*}
+since the normal component of $b$ has this absolute value by \eqref{eq:slope}. On the original pieces use \eqref{eq:ratio} to compare densities. Integrating and summing over the two facet lists bounds the count by $C^h (t/H)\sum_F |C_F| w_F$, with both systems included. Equation~\eqref{eq:mass} proves the lemma.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{th:main}]
+Count the original nonpositive paths by Lemma~\ref{lem:graph}, the discarded ones by Lemma~\ref{lem:discard}, those reaching the end by the argument after \eqref{eq:ratio}, and the rest by Lemma~\ref{lem:stop}. The sum is bounded by
+\begin{equation*}
+ C^h\big(q+tqH+t r^2 e^{-H}+t r^2/H\big).
+\end{equation*}
+Take $H=\min(D,\lceil1/t\rceil)$. Then $tH\le2$ and $1/H\le t+1/D$, which proves \eqref{eq:main}. For distinct components the proof allows $H=\lceil1/t\rceil$ directly.
+\end{proof}
+
+\section{A marked critical cut}\label{sec:consequence}
+\begin{proof}[Proof of Corollary~\ref{cor:pair}]
+Use the two sites as $S$ with the tables enforcing the two products. The graph $I$ is nonempty and even, with cycle dimension one by Lemma~\ref{lem:graph}, so it is a simple circuit in the dual multigraph. Apply Theorem~\ref{th:main} with $q=1$, $D=\lceil\epsilon r\rceil$ and $t=A/r$ for $r\ge A$. The remaining bounded sizes can be handled by increasing the constant. At a prescribed edge $e$ the optimizer and the best contrary word are the same two sector winners in some order. The graph and all the connector energies are invariant under this ordering.
+
+For the last assertion write $T_e$ for the value of $J_e$ at which the two sector scores agree. Given the other scores the words, their disagreement and the connector energies are independent of $J_e$, since $e\in I$. The measure on unoriented maximizing ties marked at $e$ has weights $w_F$ as above on all facets of the free system changing $e$, normalized by their sum. Equivalently it is obtained by tilting the off-mark scores by $\phi(T_e)/\E\phi(T_e)$ and setting $J_e=T_e$, by the same graph projection as in \eqref{eq:mass}. Here $\phi$ denotes the standard Gaussian density. Flipping one endpoint to test the opposite sector gives $|T_e|\le\sum_{f\ne e:\,f\ni x}|J_f|$ for either endpoint $x$. Thus $\E\phi(T_e)$ has a positive absolute lower bound, and the density of the tilt is bounded above by an absolute constant. This proves the claim.
+\end{proof}
+
+The argument also gives a bound on the chance of a small energy conditional on the existence of a contact at a typical location, if a lower bound on the contact density is supplied. It does not give that lower bound. It leaves open the prevalence of one-sided cheap detours, the long-cut intensity and the order of the site-overlap threshold.
+
+\begin{thebibliography}{1}
+\bibitem{NS} C.~M.~Newman and D.~L.~Stein, \emph{Are there incongruent ground states in 2D Edwards--Anderson spin glasses?}, \href{https://arxiv.org/abs/cond-mat/0103395v2}{arXiv:cond-mat/0103395v2}, Section 4, equation (11).
+\end{thebibliography}
+\end{document}

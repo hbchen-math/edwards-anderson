@@ -1,0 +1,242 @@
+\documentclass[11pt]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,microtype}
+\usepackage[a4paper,margin=1.04in]{geometry}
+\usepackage[colorlinks=true,allcolors=blue]{hyperref}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{proposition}[theorem]{Proposition}
+\newcommand{\E}{\mathbb E}
+\newcommand{\PP}{\mathbb P}
+\newcommand{\R}{\mathbb R}
+\newcommand{\C}{\mathbb C}
+\newcommand{\one}{\mathbf 1}
+\newcommand{\av}[1]{\langle #1\rangle}
+\newcommand{\dd}{\,\mathrm d}
+\newcommand{\op}{\mathrm{op}}
+\newcommand{\HS}{\mathrm{HS}}
+\newcommand{\tr}{\operatorname{tr}}
+\newcommand{\dist}{\operatorname{dist}}
+\newcommand{\Lip}{\operatorname{Lip}}
+\newcommand{\GG}{\mathsf{GG}}
+\newcommand{\pn}[1]{\|#1\|_{2,n}}
+\newcommand{\sgn}{\operatorname{sgn}}
+\numberwithin{equation}{section}
+\setlength{\emergencystretch}{1em}
+\title{A Dirichlet posterior for thermal means at zero field\\
+\large Recovering the normalizing factor in the three-star comparison}
+\author{EA project research draft}
+\date{19 December 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+The three-star comparison determines the distribution of the conditional mean of three overlap products viewed from one sample. The comparison law is the mean of a Dirichlet random measure with a base given by the current one-pair law plus the observed products from the other samples. We give a power error for joint tests of this mean and arbitrary old overlap records. The proof uses a differential equation for a normalizing factor and cancels the factors of the old samples in the complex tilt. Neither ultrametricity nor a rate in the limiting one-pair law is needed.
+\end{abstract}
+
+\section{Conditional means}
+
+Use products of $d$ cycles of lengths at least two with independent centered Gaussian couplings of variance $\beta^2/m$ on the undirected nearest-neighbor edges in the exponent. Here $m$ is the degree and $\beta>0$ is fixed. There are no external fields. For independent Gibbs samples given the disorder, write
+\begin{equation*}
+ R_x^{ab}=m^{-1}\sum_{j\sim x}\sigma_j^a\sigma_j^b,\quad
+ G_{ab}=\Gamma\big((R_{x_i}^{ab})_{i=1}^3\big),\qquad
+ \Gamma(u)=(u_1u_2,u_1u_3,u_2u_3).
+\end{equation*}
+The sites $x_1,x_2,x_3$ are distinct. Write $\nu$ for the law of $G_{12}$, including disorder. It has finite support, possibly depending on $d$ and on the geometry. Define
+\begin{equation*}
+ M=\av{G_{1,*}}_*
+\end{equation*}
+by averaging a fresh sample at the same disorder with sample one held fixed.
+
+Keep $r\ge1$ old labels including the first. Consider the random base
+\begin{equation*}
+ \Lambda=\nu+\sum_{j=2}^r\delta_{G_{1j}},\qquad \Lambda(\R^3)=r .
+\end{equation*}
+Given the old records, for every atom $u$ of $\Lambda$ draw independently $T_u$ of Gamma law with shape $\Lambda\{u\}$ and rate one. Define
+\begin{equation*}
+ M^\dagger=\sum_u \frac{T_u}{\sum_v T_v}u .
+\end{equation*}
+This is the mean of the Dirichlet random measure with base $\Lambda$.
+
+\begin{theorem}\label{t:posterior}
+Assume the three-star estimates of \cite{tri}. For every fixed $r\ge1$ there are $c,b>0$ such that, for large $d$ and $\max_{i,j}\dist(x_i,x_j)\le c\log d$,
+\begin{equation}\label{e:posterior}
+ \big|\E_0\Psi(\mathcal O,M)-\E_0\Psi(\mathcal O,M^\dagger)\big|\le d^{-b}.
+\end{equation}
+Here $\E_0$ includes disorder, thermal sampling and any indicated Dirichlet draw. The record $\mathcal O$ may consist of up to $d^b$ entries $R_z^{aa'}$ on the first $r$ labels at arbitrary deterministic sites. The test $\Psi$ has absolute value at most one and Lipschitz constant at most $d^b$ in the maximum norm.
+\end{theorem}
+
+The conclusion controls joint laws in a Lipschitz metric. In particular it permits the test of the mean to depend on old data. It does not estimate total variation of the conditional laws at exact values of the records. The conditional mean in \eqref{e:posterior} can involve all Gibbs samples through an integral over the full Gibbs measure. Approximating it to power accuracy directly by a sample mean would in general require polynomially many distinguished samples.
+
+\section{Transform of the comparison mean}
+
+Fix $a\in\R^3$ with $\|a\|_1\le1$, put $g_j=a\cdot G_{1j}$ for $j\ge2$, and for $\operatorname{Im}w>0$ define
+\begin{equation*}
+ T(w)=\exp\left\{-\int\log(w-a\cdot u)\,\nu(\dd u)\right\},
+\end{equation*}
+using the logarithm with argument in $(0,\pi)$. Then, with the conditional expectation here integrating just the Dirichlet draw,
+\begin{equation}\label{e:MK}
+ \E[(w-a\cdot M^\dagger)^{-r}\mid (G_{1j})_{j=2}^r]
+   =T(w)\prod_{j=2}^r (w-g_j)^{-1}.
+\end{equation}
+Indeed for real $w>1$, the Laplace transform of $\sum_u T_u(w-1-a\cdot u)$ at one is the product of $(w-a\cdot u)^{-\Lambda\{u\}}$. On the other hand $\sum T_u$ has Gamma law of shape $r$ and is independent of the normalized weights, as follows by changing variables from the independent Gamma densities to their sum and proportions. Integrating the sum first gives the left-hand side. The identity extends by analyticity on $\C\setminus(-\infty,1]$ with the principal branch of the logarithm, giving \eqref{e:MK} in the upper half-plane.
+
+\section{Inputs and the normalizing factor}
+We specify notation for the inputs from \cite[Sections 2--4]{tri}. Take the path triangle with vertex set $B$ containing the three sites, and write $\E_B$ for the law after removal of $B$. For projected records use $Y=[PSX]_{[-1,1]}$ with $S$ the nearest-neighbor averaging, $X_i^{ab}=\sigma_i^a\sigma_i^b$, and $P=\one_{\{|S|\ge d^{-1/2+\xi}\}}$ for small fixed $\xi>0$.
+
+A hat denotes replacement of $R$ by $Y$, and a superscript $\circ$ the plus extension on the missing sites when evaluating a projected record. In the exterior law set
+\begin{align*}
+ U_i^{1j}&=m^{-1}\sum_{v\sim x_i,\,v\notin B}X_v^{1j},
+ & s&=d^{-1/4},\\
+ A_j&=\prod_{i=1}^3\cosh(sU_i^{1j}),
+ & v_j&=a\cdot\Gamma\big((s^{-1}\tanh(sU_i^{1j}))_{i=1}^3\big).
+\end{align*}
+For $f_j=A_j(w-v_j)$ let
+\begin{equation*}
+ Z=\av{f_*}_*,\qquad D_k=Z^{-k}\prod_{j=2}^k f_j,\qquad
+ C(w)=\E_B Z^{-1}.
+\end{equation*}
+Bars below will average a single fresh label in the relevant law. The following are the inputs we use.
+\begin{enumerate}
+\item $|v_j|\le1$, $1\le A_j\le1+C d^{-1/2}$ and
+\begin{equation}\label{e:two}
+ \E_B|v_j-\widehat g_j^\circ|\le d^{-1/3},
+ \qquad\|R_z^{ab}-Y_z^{ab}\|_{L^2(\PP_0)}\le d^{-1/2+\xi}.
+\end{equation}
+\item For fixed $k\ge2$ and a mark $K$ of the projected old entries on $k$ labels with supremum norm at most one, at most $d$ arguments and Lipschitz constant at most $d$,
+\begin{equation}\label{e:comp}
+ \left|\E_B K^\circ D_k-C(w)\E_0 K\right|\le e^{-d^\gamma}.
+\end{equation}
+
+This holds for some $\gamma,\tau>0$ when $|\operatorname{Re}w|\le2$ and $d^{-\tau}\le\operatorname{Im}w\le12$. The upper height 12 follows on the same disk chain in the proof of \cite[Lemma 3.1]{tri}. For $|\operatorname{Re}w|\le2$ and $\operatorname{Im}w\ge12$, the error can be taken to be $e^{-d^\gamma}/|w|$ by the initial disk $|\zeta|\le1/8$ there, with $\zeta=-1/w$. For $k=1$ and constant $K$, the equality in \eqref{e:comp} is automatic.
+\item For some $\theta>0$ and $k\le d^\theta$, with the same size bounds on projected $K$,
+\begin{equation}\label{e:bare}
+ |\E_B K^\circ-\E_0 K|\le e^{-d^\theta}
+\end{equation}
+after decreasing $\theta$. This is the bare comparison in the proof of \cite[Lemma 2.1]{tri} with all shifts zero and all internal edges set to zero. In that argument the starting comparison of the Gaussian crossing variance and its continuation apply without change, and at zero residual variance the exterior Gibbs weight is unchanged.
+\end{enumerate}
+The estimates apply uniformly to complex marks by separating real and imaginary parts, with a harmless decrease in the exponents. We may take $\theta<1/100$. In what follows constants may depend on $r$.
+
+\begin{lemma}\label{l:C}
+For $\kappa>0$ sufficiently small and $w=q+iy$ with $|q|\le2$ and $d^{-\kappa}\le y\le d$,
+\begin{equation*}
+ |C(w)/T(w)-1|\le d^{-1/5}.
+\end{equation*}
+\end{lemma}
+
+\begin{proof}
+Write $L=\max(1,y)$ and $\eta=d^{-\kappa}$, with $\kappa<\min(\tau,1/100)$. We have $|f_*|\le C L$, $|Z|\ge y$, and $|C(w)|\ge c y/L^2$ by its imaginary part. In particular these normalizations do not vanish. Also
+\begin{equation*}
+ -C'(w)=\E_B D_2(w-v_2)^{-1}.
+\end{equation*}
+Replacing $v_2$ by $\widehat g_2^\circ$ costs $O(L y^{-4}d^{-1/3})$ by \eqref{e:two}. Use \eqref{e:comp} on the projected resolvent, rescaling its size by a polynomial factor if needed. After dividing by $C(w)$, replace the projected argument by the raw one under $\E_0$. This gives
+\begin{equation*}
+ \left|\frac{C'(w)}{C(w)}-\frac{T'(w)}{T(w)}\right|
+ \le C d^{-1/3}\frac{L^3}{y^5} +e^{-d^{\gamma/2}},
+\end{equation*}
+since $-T'/T=\E_0(w-g_2)^{-1}$. At $y=d$, both $w C(w)$ and $w T(w)$ differ from one by $O(d^{-1/2})$, by $A=1+O(d^{-1/2})$ and bounded arguments in the two formulas. Integrating downwards gives a change of at most $O(d^{-1/3}\eta^{-4})$ in a continuous logarithm of the ratio along the vertical segment. Exponentiation proves the lemma.
+\end{proof}
+
+\section{Canceling the old factors}
+Let $F$ be any function of the old records $\mathcal O$ bounded by one, with at most $d^{1/100}$ arguments and Lipschitz constant at most $d^{1/100}$.
+
+\begin{lemma}\label{l:power}
+There are $\epsilon,\kappa>0$ with $\kappa<\epsilon/10$ such that, uniformly for $|q|\le2$ and $d^{-\kappa}\le y\le d$ with $w=q+iy$ and $L=\max(1,y)$,
+\begin{equation}\label{e:p}
+ \left|\E_0 F(\mathcal O)
+ \big((w-a\cdot M)^{-r}-(w-a\cdot M^\dagger)^{-r}\big)\right|
+ \le d^{-\epsilon} L^{-r}.
+\end{equation}
+\end{lemma}
+\begin{proof}
+Take $\kappa$ as in Lemma~\ref{l:C}, further decreased below. Set $\eta=d^{-\kappa}$. Use the mark
+\begin{equation*}
+ K=F(\widehat{\mathcal O})\prod_{j=2}^r(w-\widehat g_j)^{-1}
+\end{equation*}
+in \eqref{e:comp}, after rescaling. For $r=1$ use $K$ constant. In the exterior expectation $\E_B K^\circ D_r$ the old factors leave
+\begin{equation*}
+ \prod_{j=2}^r A_j\frac{w-v_j}{w-\widehat g_j^\circ}.
+\end{equation*}
+By \eqref{e:two} each factor differs from one in $L^1$ by at most $C d^{-1/3}/\eta$, and is at most $C/\eta$ in absolute value. Also
+\begin{equation*}
+ \E_B\left|Z-(w-\overline{\widehat g^\circ})\right|
+ \le C L d^{-1/3}.
+\end{equation*}
+
+Both denominators are at least $\eta L$ in modulus. Thus, by telescoping the product and then replacing $Z$ in the remaining inverse power, the exterior side differs from
+\begin{equation*}
+ \E_B F(\widehat{\mathcal O}^\circ)
+      (w-\overline{\widehat g^\circ})^{-r}
+\end{equation*}
+by at most $C_r d^{-1/3}\eta^{-2r-2}L^{-r}$.
+
+To pass this expression to the ordinary law, replace $\overline{\widehat g^\circ}$ by the average over $\lfloor d^{\theta/2}\rfloor$ further independent samples. Conditional on the anchor and disorder the mean absolute error is $O(d^{-\theta/4})$ by boundedness. The inverse power has Lipschitz constant at most $r\eta^{-r-1}L^{-r}$ on the real interval of means. Apply \eqref{e:bare}, using the empirical average as part of the projected mark, and undo the empirical approximation. All marks used can be rescaled by at most $C_r d^{1/100}\eta^{-2r-2}$ to meet the size and Lipschitz bounds. In the ordinary law remove the hats. The absolute mean error for each entry of $\mathcal O$ is at most $d^{-1/2+\xi}$ by \eqref{e:two}, and the same bound up to a constant holds for replacing the projected fresh average by $a\cdot M$, by Jensen. This proves that the exterior side equals
+\begin{equation*}
+ \E_0 F(\mathcal O)(w-a\cdot M)^{-r}
+ +O_r\left((d^{-\theta/4}+d^{-1/4})\eta^{-2r-2}L^{-r}\right).
+\end{equation*}
+
+In $C(w)\E_0 K$ replace $C$ by $T$ via Lemma~\ref{l:C} and remove the hats, at total cost at most $C_r d^{-1/5}\eta^{-2r-2}L^{-r}$, using $|T|\le1/(\eta L)$. The resulting expression equals $\E_0 F(\mathcal O)(w-a\cdot M^\dagger)^{-r}$ by \eqref{e:MK}. Combining these estimates gives \eqref{e:p}, for example with $\epsilon=\theta/10$ and $\kappa$ small enough that $(2r+2)\kappa<\theta/100$ and all the previous restrictions hold.
+\end{proof}
+
+\section{Returning to tests of the mean}
+\begin{proof}[Proof of Theorem~\ref{t:posterior}]
+Set $\eta=d^{-\kappa}$ as in Lemma~\ref{l:power}. For $r>1$ and $\operatorname{Im}w>0$,
+\begin{equation*}
+ (w-z)^{-1}=i^{r-1}(r-1)\int_0^\infty
+      t^{r-2}(w+it-z)^{-r}\dd t\qquad (z\in[-1,1]).
+\end{equation*}
+This follows by repeated integration by parts, starting from the derivative of $(w+it-z)^{-1}$. For $w=q+i\eta$, $|q|\le2$, the portion with $t+\eta>d$ is $O_r(d^{-1})$. The remainder of the error in applying this to \eqref{e:p} is bounded by
+\begin{equation*}
+ C_r d^{-\epsilon}\int_0^\infty t^{r-2}\max(1,t)^{-r}\dd t
+ =O_r(d^{-\epsilon}).
+\end{equation*}
+Thus the same comparison holds for first powers at height $\eta$ with this error, including for $r=1$ directly.
+
+For real $F$ take negative imaginary parts divided by $\pi$ to compare Poisson kernels. Integrate against a bounded test $h$ on $[-1,1]$, of absolute value at most one, extended linearly to zero at $\pm2$. The convolution differs from $h$ on $[-1,1]$ by at most $C(1+\Lip h)\eta(1+|\log\eta|)$ by integrating the minimum of the uniform and Lipschitz bounds. Consequently
+\begin{equation*}
+ \big|\E_0 F(\mathcal O)(h(a\cdot M)-h(a\cdot M^\dagger))\big|
+ \le C_r\big(d^{-\epsilon}+(1+\Lip h)\eta(1+|\log\eta|)\big).
+\end{equation*}
+The bound holds for complex $F,h$ by separation into real and imaginary parts, changing the constant.
+
+For the joint test $\Psi$, extend in the mean coordinate by clipping and multiplying by a fixed Lipschitz cutoff on $[-2,2]^3$ equal to one on $[-1,1]^3$. Convolve in that coordinate with the centered normal density of covariance $\delta^2 I_3$, where $\delta=\eta^{1/8}$. The uniform error is $O(d^b\delta)$. In Fourier inversion the coefficient at frequency $v$ is $e^{-\delta^2|v|^2/2}$ times a mark bounded by a constant and of Lipschitz constant at most $C d^b$ in the old records, by the bounded support. Rescale it by a constant and apply the preceding bound to $a=v/\|v\|_1$ and $h(z)=e^{i\|v\|_1 z}$. The zero frequency cancels. Integration gives the total bound
+\begin{equation*}
+ C_r\big(d^b\delta+d^{-\epsilon}\delta^{-3}
+              +\eta(1+|\log\eta|)\delta^{-4}\big).
+\end{equation*}
+Choosing $0<b<\min(1/200,\kappa/100)$ makes this $o(d^{-b})$ and satisfies the record bounds, proving \eqref{e:posterior}.
+\end{proof}
+
+
+\section{Uncertainty remaining after the old records}
+Here is one implication for an observable with a direct thermal interpretation. Given $x_1,x_2$, write
+\begin{equation*}
+ H=\av{R_{x_1}^{1,*} R_{x_2}^{1,*}}_*=
+ \frac1{m^2}\sum_{u\sim x_1,\,v\sim x_2}
+      \sigma_u^1\sigma_v^1\av{\sigma_u^*\sigma_v^*}_*.
+\end{equation*}
+Thus $H$ is the first coordinate of $M$. Suppose $\nu$ assigns mass at least $\alpha>0$ to each of two first-coordinate intervals separated by at least $4\delta>0$, with $\alpha,\delta$ fixed. This follows, for example, from the nondegenerate one-site limiting law and fixed-tolerance logarithmic agreement of \cite{sign,upper} whenever these give convergence of the product to the square of a variable of nonconstant magnitude.
+
+\begin{corollary}
+For fixed $r$ and the stated interval masses there are $b'>0$ and $C<\infty$ such that
+\begin{equation*}
+ \PP_0\{|H-h(\mathcal O)|\le u\}\le C(u^\alpha+d^{-b'})
+ \qquad (0<u<1)
+\end{equation*}
+for every estimator $h$ of the old records with Lipschitz constant at most $d^{b'}$ and records of size at most $d^{b'}$.
+\end{corollary}
+\begin{proof}
+Fix the old data. At least one of the two intervals lies at distance at least $2\delta$ from the estimate. The total Dirichlet weight $P$ assigned to this interval is Beta with parameters $s,r-s$ where both are at least $\alpha$. By independent Gamma sums and proportions, $P$ is independent of the two normalized averages $V,W$ inside and outside the interval. The first coordinate of $M^\dagger$ is $P V+(1-P)W$.
+
+For $u<\delta$ this can lie within $u$ of $h(\mathcal O)$ only if $|V-W|\ge\delta$, and then only for an interval of $P$ of length at most $2u/\delta$. Its probability is at most $C u^\alpha$ by integrating the beta density, bounded uniformly by $C_r' p^{\alpha-1}(1-p)^{\alpha-1}$ for $0<p<1$ with constants allowed to depend on $\alpha$. This estimate is uniform in the old data, and larger $u$ are harmless after increasing the constant.
+
+Test \eqref{e:posterior} with a cutoff of the distance to the estimator, one through $u$ and decreasing linearly to zero by $u+d^{-b/2}$. This is allowed for $b'<b/4$ and large $d$. The resulting bound proves the claim on taking $b'<\alpha b/4$ as well.
+\end{proof}
+
+\begin{thebibliography}{9}\small
+\bibitem{tri} EA project. \texttt{EA\_zero\_triangle.tex}.
+\bibitem{sign} EA project. \texttt{EA\_zero\_power\_cascade.tex}.
+\bibitem{upper} EA project. \texttt{EA\_zero\_unclipped.tex}.
+\end{thebibliography}
+\end{document}

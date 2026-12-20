@@ -1,0 +1,563 @@
+\documentclass[11pt]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,microtype}
+\usepackage[margin=1.03in]{geometry}
+\usepackage[colorlinks=true,allcolors=blue]{hyperref}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\newcommand{\E}{\mathbb E}
+\newcommand{\Pp}{\mathbb P}
+\newcommand{\R}{\mathbb R}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\cH}{\mathcal H}
+\newcommand{\supp}{\operatorname{supp}}
+\newcommand{\dist}{\operatorname{dist}}
+\newcommand{\one}{\mathbf 1}
+\newcommand{\eps}{\varepsilon}
+\numberwithin{equation}{section}
+\setlength{\emergencystretch}{1.5em}
+\title{Even Hermite degrees along odd paths in the planar Edwards--Anderson model}
+\author{}
+\date{}
+\begin{document}
+\maketitle
+\begin{abstract}
+Consider a product of two ground-state spins in a free square with independent standard Gaussian couplings. In its squared Hermite spectrum, the edges of odd degree contain a path between the two sites. We show that every such path of length $l$ has at least $c_k l$ distinct edges of positive even degree at least $2k$ within distance $1/c_k$, except on a set of mass exponentially small in the distance between the sites. The constant $c_k$ can be taken to be $\exp(-C\sqrt k)$. This gives a bound on the size of the support for arbitrary directions of separation. In every dimension at least two, a separate local argument shows that the resampling threshold exceeds the Gaussian perturbation threshold by a uniform factor at every fixed level, regardless of the scale of the threshold. The proof uses the conditional Walsh expansion at fixed magnitudes, local constraints on the optimizing configuration and polynomial estimates on the complementary coordinates. For Gibbs correlations at inverse temperature at least $\delta\log\log R$, with $R$ the site separation and $\delta>0$ fixed, an analogous support bound holds with superpolynomially small error. For arbitrary bounded observables we give a lower bound of order $R\sqrt k$ on odd degrees truncated at $k$ when even degrees are sparse near a crossing.
+\end{abstract}
+
+\section{The spectrum of a site product}\label{sec:spectrum}
+
+Let $V=\{1,\ldots,L\}^2$ and let $E$ be the set of nearest-neighbor edges in $V$. Write $J=(J_e)_{e\in E}$ for independent standard Gaussian variables. Choose a maximizer $\sigma$ of
+\begin{equation*}
+ H_J(\sigma)=\sum_{e=uv\in E} J_e\sigma_u\sigma_v,\qquad \sigma\in\{-1,1\}^{V}.
+\end{equation*}
+Distinct spin configurations modulo simultaneous reversal have distinct bond products by connectivity. Their scores are almost surely different by continuity. Fix distinct $x,y\in V$, let $R=|x-y|_1$, and write $f(J)=\sigma_x\sigma_y$. For the normalized Hermite polynomials $\cH_j$ in standard Gaussian measure, with positive leading coefficient, put
+\begin{equation*}
+ \pi(\alpha)=\left(\E f(J)\prod_{e\in E}\cH_{\alpha_e}(J_e)\right)^2,\qquad
+ \alpha\in\{0,1,\ldots\}^{E}.
+\end{equation*}
+Parseval's identity makes $\pi$ a probability measure. Let $A=\{e:\alpha_e\text{ is odd}\}$. A vertex gauge multiplies the incident couplings by $-1$ and reverses the spin at the selected vertex. Since $\cH_j$ has parity $j$, the vertices of odd incidence in $A$ are almost surely precisely $x,y$. In particular $A$ contains a path joining them.
+
+Write $a_e$ for the midpoint of $e$. For a simple path $P$ let $|P|$ count its edges and let $\dist(e,P)$ be the least maximum-norm distance from $a_e$ to a vertex of $P$.
+
+\begin{theorem}\label{thm:main}
+There is an absolute $C<\infty$ such that for $k\ge1$ integral and $s_k=\exp(C\sqrt k)$,
+\begin{equation}\label{eq:main}
+ \pi\left(\begin{array}{c}
+ \text{some simple path }P\subset A\text{ joining }x,y\text{ satisfies}\\
+ \#\{e\notin A:\dist(e,P)\le s_k,\ \alpha_e\ge 2k\}<|P|/s_k
+ \end{array}\right)\le C e^{-R/s_k}.
+\end{equation}
+The bound is uniform in the side of the square and in the two sites. There is no restriction on $|A|$ or the total degree.
+\end{theorem}
+
+Basu Roy Chowdhury and Ganguly \cite[Theorem~2.3 and Remark~2.4]{BG} bounded the probability of at most $(1+\eps)L$ occupied edges by $e^{-cL}$ for the pair $(1,L/2),(L,L/2)$ in an even square. Their proof allows small transverse displacements. Theorem~\ref{thm:main} separates the edges of positive even degree from those carrying the parity of the site product. For example, for every direction of displacement, with absolute constants $c,C>0$,
+\begin{equation}\label{eq:support}
+ \pi\big( |\supp\alpha|<|A|+cR\big)\le Ce^{-cR}.
+\end{equation}
+Indeed $|P|\ge R$ and every edge counted in \eqref{eq:main} adds an occupied edge outside $A$. For every $0<\delta<1$, one can also take $k=\lfloor c_\delta(\log R)^2\rfloor$ for large $R$. Choosing $c_\delta$ so that $s_k\le R^\delta$ gives at least $R^{1-\delta}$ such edges of degree at least $2k$ within distance $R^\delta$ of each path, with exceptional probability at most $C e^{-R^{1-\delta}}$.
+
+The argument has two parts. At fixed magnitudes a rigid boundary makes a square on which the odd set is empty. Looking from this square towards the nearest odd edge, we find a local modification on the complement of $A$ which forces the Walsh coefficient of $A$ to vanish. The second part uses this vanishing on many disjoint sets. We keep the magnitudes on $A$ fixed throughout the local modifications. This permits the locations of all the modifications to depend on $A$.
+
+\section{Conditioning on the odd set}\label{sec:conditioning}
+
+Write $J_e=\epsilon_e U_e$, with independent fair signs $\epsilon_e$ and independent magnitudes $U_e$ of common law $\mu$, the law of the absolute value of a standard Gaussian. For $A\subset E$ put
+\begin{equation}\label{eq:walsh}
+ g_A(U)=\E_\epsilon\left[f(\epsilon U)\prod_{e\in A}\epsilon_e\right].
+\end{equation}
+Except on a null set of $U$, all signs give unique winners modulo reversal. Walsh Parseval gives $\sum_A g_A(U)^2=1$. We use the joint probability law
+\begin{equation}\label{eq:joint}
+ \Pp\{A=a,\ U\in\mathrm d u\}=g_a(u)^2\mu^{\otimes E}(\mathrm d u).
+\end{equation}
+In particular the marginal of $U$ is the original product law. The marginal of $A$ is the odd set under $\pi$. To see this, on each coordinate the restrictions of $\cH_{2j}$ to $[0,\infty)$ constitute an orthonormal basis in $L^2(\mu)$, by even extension. The same is true of $\cH_{2j+1}$ by odd extension. For a fixed $A$ the Hermite coefficients of $f$ with this parity are the coefficients of $g_A$ in the corresponding product basis, by \eqref{eq:walsh}.
+
+In the joint law \eqref{eq:joint} reveal only $A$ and $U_A=(U_e)_{e\in A}$. Conditionally, sample degrees on $A^c$ from the squared coefficients of
+\begin{equation}\label{eq:conditional}
+ u_{A^c}\longmapsto g_A(U_A,u_{A^c})
+\end{equation}
+in the even basis, divided by its squared $L^2(\mu^{\otimes A^c})$ norm. A zero norm has probability zero under the revealed law. The resulting joint law of $A$ and $(\alpha_e)_{e\in A^c}$ is exactly their law under $\pi$. In fact the normalizing denominator cancels against the density of $(A,U_A)$ and integrating the squared coefficient in $U_A$ sums the squares over all the odd degrees on $A$. The unrevealed magnitudes will not be used to select tests for \eqref{eq:conditional}.
+
+\begin{lemma}\label{lem:poly}
+Fix a finite list of bounded open intervals in $(0,\infty)$ of positive lengths and an integer $b\ge1$. On pairwise disjoint sets $T_1,\ldots,T_m$ of at most $b$ coordinates of a product of copies of $\mu$, let $F_j$ specify that each coordinate of $T_j$ lies in an assigned interval of this list. Suppose $g\ne0$ in $L^2$ vanishes almost everywhere on every $F_j$. Draw an even multi-index $\beta$ according to its normalized squared coefficients in the even basis. For $k\ge1$, let $N$ count the sets $T_j$ with at least one degree $\beta_e\ge2k$. There is $C_0$ depending only on the list and $b$ such that with $q_k=\exp(-C_0k\log(k+1))$,
+\begin{equation}\label{eq:contract}
+ \E e^{-N}\le \exp(-(1-e^{-1})q_km).
+\end{equation}
+\end{lemma}
+\begin{proof}
+For a polynomial $P$ of degree at most $2k$ in one variable and each interval $I$ on the list,
+\begin{equation}\label{eq:poly}
+ \int_I P^2\,\mathrm d\mu\ge \exp(-Ck\log(k+1))\int P^2\,\mathrm d\mu.
+\end{equation}
+Indeed choose $2k+1$ disjoint subintervals of $I$ of length at least $c/k$ with pairwise distances at least $c/k$. In each choose one point at which $|P|\le C\sqrt k\|P\one_I\|_2$ by the positive lower bound on the density there. Lagrange interpolation gives
+\begin{equation*}
+ |P(u)|\le C k^{3/2}\big(Ck(1+u)\big)^{2k}\|P\one_I\|_2,\qquad u\ge0 .
+\end{equation*}
+Use $\int (1+u)^{4k}\mu(\mathrm d u)\le(Ck)^{2k}$, which follows from the even Gaussian moment formula. This proves \eqref{eq:poly} after increasing $C$. Iteration over at most $b$ variables gives the same bound with constant $C_0$ on every $F_j$ for polynomials of coordinate degrees below $2k$.
+
+Let $P_j$ denote the orthogonal projection onto the degrees below $2k$ on every coordinate of $T_j$, and let $D_j$ be multiplication by $\one_{F_j^c}$. By \eqref{eq:poly} and its product extension, $\|D_jP_j\|_{\rm op}^2\le1-q_k$. Thus
+\begin{equation*}
+ \big\| D_j(P_j+e^{-1}(I-P_j))D_j\big\|_{\rm op}\le 1-(1-e^{-1})q_k.
+\end{equation*}
+Operators from distinct sets commute. Since $g=D_jg$ for all $j$, taking the product and testing against $g/\|g\|_2$ gives \eqref{eq:contract}.
+\end{proof}
+
+We next improve the dependence on $k$ at the expense of a small weight on atypically large magnitudes. These weights will be controlled before the final summation over paths.
+
+\begin{lemma}\label{lem:analytic}
+In the setting of Lemma~\ref{lem:poly}, fix $T>1$ larger than all endpoints of the intervals. Write $G_j$ for the event that all the coordinates of $T_j$ are at most $T$. For $q=\exp(-C_1\sqrt k)$, with $C_1$ sufficiently large in terms of $T$, the list and $b$, the normalized even spectral law satisfies
+\begin{equation}\label{eq:weighted}
+ \E e^{-N}\le \exp(-c_* q m)\,
+ \frac{\int g^2\exp(2q\sum_{j=1}^m \one_{G_j^c})\,\mathrm d\mu^{\otimes}}{\|g\|_2^2},
+ \qquad c_*=(1-e^{-1})/2,
+\end{equation}
+where $\mu^{\otimes}$ denotes product measure on all coordinates.
+\end{lemma}
+
+\begin{proof}
+First consider $d\le b$ variables and a product $F$ of intervals from the list, with $G=[0,T]^d$. For a polynomial $P$ even in each variable of degree below $2k$ per coordinate we claim
+\begin{equation}\label{eq:inside}
+ \|\one_G P\|_2^2\le \exp(C_2\sqrt k)\|\one_F P\|_2^2+\tfrac12\|P\|_2^2 .
+\end{equation}
+For a polynomial $P_0$ of degree at most $l\ge1$ per variable, interpolation on the bounded region gives
+\begin{equation}\label{eq:localinterp}
+ \|\one_G P_0\|_2\le e^{C_3 l}\|\one_F P_0\|_2.
+\end{equation}
+In one variable choose $l+1$ ordered subintervals of the specified interval with gaps and lengths at least $c/l$, and a point in each as in \eqref{eq:poly}. The denominator of the $i$th Lagrange basis polynomial, numbered from zero, has absolute value at least $(c/l)^l i!(l-i)!\ge(c/(2e))^l$, using $l!\ge(l/e)^l$. Its numerator on $[0,T]$ has absolute value at most $T^l$. The polynomial factors in $l$ from this argument can be absorbed into the exponential. Iteration gives \eqref{eq:localinterp}.
+
+Normalize $\|P\|_2=1$ and expand in the product Hermite basis. For a complex variable $z$ of modulus at most $R_0$, the generating function $\exp(tz-t^2/2)$ and Cauchy's estimate on $|t|=\sqrt j$ give
+\begin{equation*}
+ |\cH_j(z)|\le \sqrt{j!}\,j^{-j/2}e^{R_0\sqrt j+j/2}
+ \le C(j+1)^{1/4}e^{R_0\sqrt j}
+ \qquad(j\ge1),
+\end{equation*}
+by Stirling's bound. For the present even polynomials the squared coefficients sum to one under $\mu^{\otimes d}$, so Cauchy--Schwarz bounds the supremum of $P$ on the polydisc of radius $R_0$ by $e^{C_{R_0,b}\sqrt k}$. Choose $R_0>T$ with $\log(R_0/T)>C_3+5$. The ordinary Taylor polynomial $P_0$ retaining powers up to $l$ in each variable satisfies
+\begin{equation*}
+ \sup_G |P-P_0|\le \frac{d\,e^{C_{R_0,b}\sqrt k}}{(1-T/R_0)^d}(T/R_0)^{l+1}
+ \le e^{-(C_3+3)l}
+\end{equation*}
+for $l=\lceil C_4\sqrt k\rceil$ with $C_4$ large. This follows by the coefficient bound from Cauchy's formula and summing geometric series. Combining with \eqref{eq:localinterp} proves \eqref{eq:inside} after squaring and increasing $C_2$.
+
+Let $D'_j$ be multiplication by $\one_{F_j^c}\exp(-q\one_{G_j^c})$ and $P_j$ the projection from Lemma~\ref{lem:poly}. Choose $C_1\ge C_2$ large enough that $1-e^{-2q}\ge q$. Since $F_j\subseteq G_j$, \eqref{eq:inside} implies
+\begin{equation*}
+ \|D'_jP_j\|_{\rm op}^2\le 1-q/2 .
+\end{equation*}
+Indeed on unit vectors in the range of $P_j$ the lost norm squared is at least $\|\one_{F_j}P\|_2^2+q\|\one_{G_j^c}P\|_2^2\ge q/2$, also after integrating in all other coordinates. Thus $D'_j(P_j+e^{-1}(I-P_j))D'_j$ has norm at most $1-c_* q$. Apply the product of these operators to the quadratic form of $g\exp(q\sum_j\one_{G_j^c})$, using that $g$ vanishes on every $F_j$, and divide by $\|g\|_2^2$.
+\end{proof}
+
+\section{Two local modifications}\label{sec:local}
+
+For a unit square $Q$ of lattice vertices, let $T(Q)$ be all edges incident to one of its four vertices. Fix $M\ge 10$, later an absolute constant. Call $Q$ admissible for $(A,U_A)$ when $U_e\le M$ for $e\in A\cap T(Q)$ and either of the following conditions holds.
+\begin{enumerate}
+\item Exactly one of the four sides is in $A$.
+\item Exactly two sides are in $A$, meeting at a vertex $w$. One has magnitude in $[4,5]$ and all other edges in $A$ incident to $w$ have magnitude at most $1/4$.
+\end{enumerate}
+
+\begin{lemma}\label{lem:local}
+For each admissible $Q$ there is a product of fixed intervals on $T(Q)\setminus A$ on which \eqref{eq:conditional} vanishes almost everywhere, for almost every revealed $(A,U_A)$. The list of possible intervals depends only on $M$.
+\end{lemma}
+\begin{proof}
+Require each side of $Q$ outside $A$ to have magnitude in $(100M,101M)$ and every remaining edge of $T(Q)\setminus A$ to have magnitude in $(1/16,1/8)$. The large sides form a tree on either four or three vertices. Every winner satisfies all its edges for every assignment of the signs. Indeed resetting the spins on the tree to satisfy its edges gains at least $200M$ if any is broken, while the total possible loss on the other incident edges is at most $32M$.
+
+In the first case the product of the spins at the ends of the single side in $A$ is now fixed by the tree signs. In the second case the bond of magnitude in $[4,5]$ is satisfied, since flipping $w$ alone would correct it while losing at most $2\cdot3/4$ elsewhere. The spin product on the other side in $A$ is then fixed by the tree and the dominant bond. In either case the sign of this fixed-product bond enters the score through a constant on the permitted configurations. Hence changing that sign leaves the maximizing word unchanged. Its sign is among those in \eqref{eq:walsh}, proving the cancellation. The finite list of signs and Fubini's theorem allow all these assertions to hold off one null set.
+\end{proof}
+
+The following argument finds admissible squares around an empty region of $A$. We use Euclidean distance in this argument alone. A staircase here consists of successive pairs of unit steps in perpendicular coordinate directions, with the same two signed directions in the same order in every pair. Each pair comprises two consecutive sides of a unit square. We call the first edge of a pair dominant when its magnitude lies in $[4,5]$ and all other edges incident to the common vertex have magnitude at most $1/4$.
+
+\begin{lemma}\label{lem:geometry}
+Suppose $A$ has even incidence at all vertices other than $x,y$. Let $o\in V$ and let $a$ be the midpoint of a nearest edge of $A$ to $o$, at distance $D$ sufficiently large. Assume that $x,y$ are farther than $2\sqrt D+10$ from $a$, and that all magnitudes in $A$ within $2\sqrt D+10$ of $a$ are at most $M$. Then either there is an admissible unit square within $\sqrt D$ of $a$, or there is a staircase of $\lfloor\sqrt D/100\rfloor$ pairs in $A$ starting with the nearest edge and having no dominant pair.
+\end{lemma}
+\begin{proof}
+Write $v=(o-a)/D$. Translate, interchange axes and reflect so that the nearest edge is from $(0,0)$ to $(1,0)$, $a=(1/2,0)$ and both entries of $v$ are nonnegative. Every midpoint $a+h$ in $A$ satisfies
+\begin{equation}\label{eq:cap}
+ v\cdot h\le |h|^2/(2D)
+\end{equation}
+by minimality. If $v_1-v_2>1/(2D)$, each of the other possible edges at $(1,0)$ violates \eqref{eq:cap}, contradicting even incidence. If $v_2-v_1>1/(2D)$, the other three sides of the square above the nearest edge violate \eqref{eq:cap}, giving the first type of admissible square. The upper row lies in the graph since the point $o$ belongs to the graph and is at least $D/2$ higher in this case.
+
+It remains that $|v_1-v_2|\le1/(2D)$. For large $D$ both coordinates exceed $0.6$. Any displacement $h$ of a bond midpoint with $|h|\le\sqrt D/3$ and $h_1+h_2\ge1$ violates \eqref{eq:cap}. Indeed its scalar product with $v$ is at least $0.6-|h|/(2D)$, whereas the right side is at most $1/18$.
+
+Trace the first edge from $(1,0)$ to $(0,0)$. At step $j$ the horizontal edge runs from $(1-j,j)$ to $(-j,j)$. The two sides of the square above it with midpoint coordinate sum $3/2$ are absent from $A$. Either the left vertical side is absent too, giving an admissible square, or that side is the second edge of the pair. In the latter case dominance of the first edge gives an admissible square of the second type. At $(-j,j+1)$ the upper and right edges are excluded by \eqref{eq:cap}. Even incidence forces the left edge, the first edge of the next pair. If it would lie beyond the physical boundary this alternative is impossible. Each required upper row is available because $o$ is higher by at least $0.6D$. For $0\le j<\lfloor\sqrt D/100\rfloor$ all tested midpoints lie within $\sqrt D/3$ of $a$ for sufficiently large $D$. This gives the stated alternative.
+\end{proof}
+
+\section{Finding the modifications along every path}\label{sec:tiles}
+
+All distances between sets in this section are in the maximum norm unless otherwise specified. A tile is a Cartesian product of intervals of lattice sites. The enlargement by $b$ consists of all sites in $V$ at distance at most $b$ from the tile. For brevity, a bond is in a region if both its endpoints are in that region.
+
+\begin{lemma}\label{lem:smalltile}
+Given $\eps>0$, one can choose absolute integers $B,M$ with the following property. Let $Q$ be any tile with both side lengths in $[B,2B]$, and suppose the distance from $Q$ to both probes is greater than $20B$. There is an event depending only on the magnitudes of the bonds in its enlargement by $10B$ of probability at least $1-\eps$ under product measure. On this event, almost surely for \eqref{eq:joint}, if $A$ has a bond with an endpoint in $Q$, then there is an admissible unit square whose incident bonds are in that enlargement.
+\end{lemma}
+\begin{proof}
+For an integer $H$ sufficiently large and a center $o\in Q$ at distance at least $H+2$ from its four sides, consider the lattice ring $\{u:|u-o|_\infty=H\}$. On this cycle choose a fixed spanning tree. Require the tree magnitudes to be in $(100H,101H)$ and all other magnitudes incident to its vertices to be at most one. This has a probability $b_H>0$ independent of $o$. Every choice of signs forces satisfaction of the tree by the same resetting argument as in Lemma~\ref{lem:local}, since there are at most $32H$ incident edges. All relative spins on the ring are then fixed. The best internal score with those spins fixed is the same for either common orientation by global reversal. It adds a constant to the exterior problem. Since both probes are outside the ring, altering the sign of any strictly interior bond leaves $f$ unchanged. By \eqref{eq:walsh} and \eqref{eq:joint}, almost surely $A$ has no such bond.
+
+Consider all possible first edges at Euclidean distance $D$ from $o$ with $H-2\le D\le4B$, and all staircases in the graph starting with such an edge and consisting of $\lfloor\sqrt D/100\rfloor$ pairs. With conditional probability at least $1-\delta_H$ given the ring event, every such staircase has a dominant pair, where $\delta_H\to0$ as $H\to\infty$ uniformly in $B$. Indeed the common vertices of the pairs lie along a diagonal, with both coordinates advancing by one in absolute increment at each step. Only a bounded number can be within distance two of the four straight sides of the ring. After discarding these and taking every third remaining vertex, the tested stars are disjoint and independent of the ring event. Each has probability at least a fixed positive number of making the first edge dominant, including at a physical boundary. There are at most $C(j+1)^2$ choices of a first edge with $j\le D<j+1$ and a bounded number of orientations and directions for each such edge. A union bound gives
+\begin{equation*}
+ \delta_H\le C\sum_{j\ge H-3}(j+1)^2e^{-c\sqrt j}.
+\end{equation*}
+
+Choose $H$ so that this bound is at most $\eps/12$ and Lemma~\ref{lem:geometry} applies for $D\ge H-2$. Take a deterministic grid of centers in $Q$ separated by $4H+10$, each at distance at least $H+2$ from the sides. With $N$ centers, the number of successful rings is binomial with parameters $N,b_H$. For $B$ sufficiently large, the probability of fewer than $Nb_H/2$ successes is at most $\eps/3$, by the variance bound. The expected number of successful rings failing the staircase requirement is at most $Nb_H\delta_H$. Thus with probability at least $1-2\eps/3$ some center passes both tests. Finally choose $M\ge10$ so that the probability of any magnitude in the enlargement by $10B$ exceeding $M$ is at most $\eps/3$. All the tests use only this enlargement.
+
+If $A$ meets $Q$ as in the statement, its nearest bond to a center passing both tests has Euclidean distance $H-2\le D\le4B$. Lemma~\ref{lem:geometry} gives the asserted admissible square, since the alternative staircase has been excluded. The prescribed bounds on distance to the probes and on the magnitudes apply throughout the required neighborhood for $B$ large enough.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:main}]
+\emph{Step 1. A simultaneous estimate in the original magnitudes.}
+Partition each side of the physical square into intervals of lengths between $m B$ and $2m B$, where $m$ is an integer to be chosen. Subdivide each interval into intervals of lengths between $B$ and $2B$, by merging any short remainder with the preceding interval at either scale. Call the resulting product tiles large and small, respectively. We may assume $L\ge mB$. The bound for smaller $L$ follows by increasing the final constants. Two tiles at a given scale are adjacent when they share a side in the partition, so their adjacency graph has degree at most four. For a large tile $D$ write $D^+$ for its enlargement by $6mB$. Ignore the bounded number of large tiles at distance at most $20mB$ from either probe.
+
+For a nonignored $D$, consider the event that some connected collection of $j\ge m/10$ small tiles in the enlargement of $D$ by $2mB$ has fewer than half its members passing the event of Lemma~\ref{lem:smalltile}. This event has probability at most $C e^{-cm}$ for all sufficiently large $m$, with $\eps$ in that lemma chosen sufficiently small. Indeed there are at most $C m^2 16^j$ collections of size $j$, by starting at any small tile there and traversing a spanning tree twice. Color the two grid indices of the small tiles modulo 30, using $b=30^2$ colors. Within a color their enlargements by $10B$ are disjoint. If at least half the tiles of a fixed collection fail then at least $j/(2b)$ of one color fail. By independence and a union bound, the total probability is at most
+\begin{equation*}
+ C m^2 b\sum_{j\ge m/10}32^j\eps^{j/(2b)}\le C e^{-cm}
+\end{equation*}
+for small enough $\eps$. This choice fixes $B,M$ independently of $k,m$. Call this failure event $F_D$. It uses only the magnitudes on $D^+$.
+
+Suppose a path in $A$ from $x$ to $y$ visits the nonignored large tile $D$. Its part from a vertex in $D$ towards $x$, stopped upon first reaching distance $mB$ from $D$, visits a connected collection of at least $m/10$ small tiles contained in the enlargement by $2mB$ for $m$ large. Indeed the distance in some coordinate covered by these tiles is at least $mB$, whereas their side lengths are at most $2B$. Every visited tile has a vertex of the path incident to a path edge. Outside $F_D$ at least $m/20$ of these tiles give admissible unit squares by Lemma~\ref{lem:smalltile}. Keeping one color gives at least $c_0m$ such squares with disjoint sets of incident edges in $D^+$, for an absolute $c_0>0$.
+
+\emph{Step 2. Selection from the revealed variables.}
+Put $l=\lceil m/10\rceil$ and $t_m=\lfloor l/(4b)\rfloor$. Call a nonignored large tile usable if the following choices exist. Take a connected collection of exactly $l$ small tiles in its enlargement by $2mB$. Choose $t_m$ distinct tiles of this collection, each with an admissible unit square having all its incident bonds in the enlargement of that small tile by $10B$. The chosen squares must have disjoint sets of incident bonds. These requirements and a deterministic selection among qualifying choices depend only on $A,U_A$. Every visited nonignored large tile is usable unless $F_D$ occurs, by taking a connected subcollection of size $l$ from Step 1 and retaining a most frequent color among the successful tiles. This implication uses the joint law \eqref{eq:joint}.
+
+A path starting at $x$ visits a connected collection of $n$ large tiles containing the one at $x$. There are at most $16^n$ choices for a fixed $n$. For $n$ larger than an absolute constant, at most $n/4$ tiles are ignored. Color large tiles by their two indices modulo 30. Enlargements $D^+$ of one color are disjoint. For a fixed collection the probability that at least $n/4$ of its nonignored tiles have $F_D$ is at most
+\begin{equation}\label{eq:firstbad}
+ b\,2^n(Ce^{-cm})^{n/(4b)}
+\end{equation}
+by the product marginal for $U$.
+
+If at least half the tiles of this fixed collection are usable, select $n'=\lceil n/(2b)\rceil$ usable tiles of one color. The resulting $m'=t_m n'$ admissible squares determine disjoint sets of coordinates for Lemma~\ref{lem:analytic}, by Lemma~\ref{lem:local}. On this event let $Y$ count the selected sets where some coordinate exceeds $T$, with $T$ chosen below. Put $Y=0$ if there are too few usable tiles.
+
+\emph{Step 3. A uniform bound on the weights.}
+Set $\delta=c_*/8$. For each large tile $D$ let $B_D$ be the event that some connected collection of $l$ small tiles in the enlargement by $2mB$ has at least $\delta t_m$ members whose enlargement by $10B$ contains a magnitude larger than $T$. Choose $T$ an absolute constant sufficiently large that
+\begin{equation*}
+ \Pp(B_D)\le C e^{-c_5 m}
+\end{equation*}
+for $c_5>0$ absolute under the product marginal. This is the same counting estimate as in Step 1. There are at most $Cm^2 16^l$ collections, at least $\delta t_m/b$ of the exceptional tiles are in one color, and the single-tile probability tends to zero as $T$ increases with $B$ fixed. The event $B_D$ uses only the bonds on $D^+$ for large $m$.
+
+The choice of the connected collection in Step 2 implies the pointwise bound $Y\le\delta m'+t_m\sum_D\one_{B_D}$, where the sum is over the original $n$ tiles. Take $q$ from Lemma~\ref{lem:analytic}, increasing $C_1$ if needed so that $2bq t_m\le c_5m/2$. H\"older's inequality over the colors and independence within a color give
+\begin{equation}\label{eq:weightbound}
+ \E\exp(2qY)\le e^{2q\delta m'}(1+C e^{-c_5m/2})^{n/b}\le e^{2q\delta m'+n}
+\end{equation}
+for all sufficiently large $m$. Only the original product marginal of $U$ is used here, even though the locations of the selected tests depend on $A,U_A$.
+
+\emph{Step 4. Sampling the remaining degrees.}
+Conditional on $A,U_A$, if at least half the tiles are usable, Lemma~\ref{lem:analytic} applies to \eqref{eq:conditional}. Each tested set counted in $N$ supplies a distinct edge outside $A$ of degree at least $2k$ in the union of the enlargements. The probability that at least half the tiles are usable but there are fewer than $n$ such edges is therefore at most
+\begin{equation}\label{eq:secondbad}
+ e^{n-c_*q m'}\E\exp(2qY)\le\exp(2n-c_6 qmn).
+\end{equation}
+In fact the integral divided by the squared norm in \eqref{eq:weighted} is exactly the conditional mean of $\exp(2qY)$ in \eqref{eq:joint}. We have integrated this conditional bound without conditioning on any of the events $F_D,B_D$. Choose $m=\lceil C_7/q\rceil$ with $C_7$ an absolute constant sufficiently large that the sum of \eqref{eq:firstbad} and \eqref{eq:secondbad} is at most $32^{-n}$ whenever $n$ exceeds the indicated absolute constant.
+
+\emph{Step 5. Summation over collections.}
+If the collection is visited by the path, all edges in the enlarged tiles have distance at most $10mB$ to that path. The number of its vertices is bounded by $4(mB)^2 n$ by simplicity, and $R\le4mBn$ by connectivity of the tiles. Thus for $s_k\ge 10(mB)^2$ the failure in \eqref{eq:main} requires fewer than $n$ such edges in the enlarged tiles. The probability of this for any path is bounded by
+\begin{equation*}
+ \sum_{n\ge R/(4mB)}16^n32^{-n}\le C e^{-cR/(mB)}
+\end{equation*}
+when $R/(4mB)$ exceeds the absolute constant above. Otherwise the bound follows by increasing $C$. Since $B$ is absolute and $m\le C_8\exp(C_1\sqrt k)$, we can take $s_k$ in the form stated in the theorem.
+\end{proof}
+
+\section{Three perturbations at equal bond correlation}\label{sec:noise}
+
+For $0\le p\le1$, form three pairs of disorders $(J,K)$ with standard Gaussian marginals and bond correlation $\rho=1-p$. In the first, independently at each bond, reverse the sign of $J_e$ with probability $p/2$. In the second, replace $J_e$ by an independent standard Gaussian with probability $p$, independently at each bond. In the third take $K=\rho J+\sqrt{1-\rho^2}Z$ for an independent standard Gaussian array $Z$. Write $C_{xy}^{\rm sign},C_{xy}^{\rm res},C_{xy}^{\rm OU}$ for $\E f(J)f(K)$ in this order. The first two pairs are generally not jointly Gaussian. By parity, orthogonality and the Gaussian generating function for Hermite polynomials,
+\begin{equation}\label{eq:three}
+ C_{xy}^{\rm sign}(p)=\E_\pi\rho^{|A|},\qquad
+ C_{xy}^{\rm res}(p)=\E_\pi\rho^{|\supp\alpha|},
+ \qquad\text{and}\qquad C_{xy}^{\rm OU}(p)=\E_\pi\rho^{|\alpha|}.
+\end{equation}
+Indeed the conditional expectation of $\cH_j(K_e)$ given $J_e$ has multiplier $\rho$ on odd degrees and $1$ on even degrees for the first kernel, and $\rho$ on positive degrees and $1$ on constants for the second. For the last kernel the conditional expectation of $e^{t K_e-t^2/2}$ is $e^{\rho t J_e-\rho^2t^2/2}$, giving the multiplier $\rho^j$ by expansion.
+
+\begin{corollary}\label{cor:compare}
+Uniformly in $L,x,y,p$, for absolute $c,C>0$,
+\begin{align}
+ C_{xy}^{\rm res}(p)&\le \rho^{cR} C_{xy}^{\rm sign}(p)+Ce^{-cR},\label{eq:signres}\\
+ C_{xy}^{\rm OU}(p)&\le \rho^{cR} C_{xy}^{\rm res}(p)+Ce^{-cR}.\label{eq:resOU}
+\end{align}
+In particular $C_{xy}^{\rm res}(p)\le \rho^{(1+c)R}+Ce^{-cR}$ for all displacements.
+\end{corollary}
+\begin{proof}
+By \eqref{eq:support}, off an event of mass at most $Ce^{-cR}$ both $|\supp\alpha|-|A|$ and $|\alpha|-|\supp\alpha|$ are at least $cR$. Apply \eqref{eq:three} and $|A|\ge R$.
+\end{proof}
+
+Consider any observation square of side $r\ge2$ with $n=r^2$ sites. For each noise let $S(p)$ denote the normalized response
+\begin{equation*}
+ S(p)=\frac{\E Q^2-1/n}{1-1/n},\qquad Q=\frac1n\sum_{x\in W}\sigma_x(J)\sigma_x(K).
+\end{equation*}
+It is the average of $C_{xy}(p)$ over distinct ordered sites of $W$. By \eqref{eq:three} all three functions are continuous and strictly decreasing from one to zero. Write $p_a$ for the unique solution to $S(p_a)=a$, with the superscript specifying the noise.
+
+\begin{corollary}\label{cor:levels}
+Let $(S_1,S_2)$ denote either $(S^{\rm sign},S^{\rm res})$ or $(S^{\rm res},S^{\rm OU})$. Fix $0<a<1$ and $z>0$. For all sufficiently large $r$, uniformly in the ambient square and window position, there exists $b=b(a,z)>0$ such that
+\begin{equation}\label{eq:separation}
+ p\ge z/r,\quad S_1(p)\ge a\qquad\Longrightarrow\qquad S_1(p)-S_2(p)\ge b .
+\end{equation}
+Consequently, if $p_a^{\rm OU}\ge z/r$, then
+\begin{equation}\label{eq:levelratio}
+ p_a^{\rm sign}\ge(1+b)p_a^{\rm res}\qquad\text{and}\qquad p_a^{\rm res}\ge(1+b)p_a^{\rm OU}.
+\end{equation}
+In particular each of the limits $p_a^{\rm res}/p_a^{\rm OU}\to1$ and $p_a^{\rm sign}/p_a^{\rm res}\to1$ would imply $r p_a^{\rm OU}\to0$.
+\end{corollary}
+\begin{proof}
+Choose $\delta>0$ such that the fraction of distinct pairs with $R<\delta r$ is at most $a/2$ for large $r$, by counting sites in a square of side $2\delta r+1$. All pairwise differences are nonnegative by \eqref{eq:three}. On pairs at distance at least $\delta r$ the multiplicative factor in Corollary~\ref{cor:compare} is at most $e^{-c\delta z}$. Averaging over these pairs bounds the difference below by $(1-e^{-c\delta z})a/2-Ce^{-c\delta r}$, which proves \eqref{eq:separation}. For each positive integer $j$, $jp(1-p)^{j-1}\le1$ by the binomial formula. Thus $-p S_1'(p)\le1$ by the series representation on $(0,1)$. Integrate from $p_a^{(2)}$ to $p_a^{(1)}$, the level locations of $S_2,S_1$, whenever $p_a^{(2)}\ge z/r$. Then $\log(p_a^{(1)}/p_a^{(2)})\ge b$, which gives \eqref{eq:levelratio} successively.
+\end{proof}
+
+Theorem~\ref{thm:main} forces large multiplicities on edges that do not participate in the odd path. Its constants are summable in $k$. Hence this argument allows the total degree to be of order $R$. In particular \eqref{eq:levelratio} is a restriction on a possible inverse-side scale, and the order of $p_{1/2}^{\rm OU}$ remains open.
+
+\section{Uniform separation of resampling and Gaussian perturbations}\label{sec:dilation}
+
+We now give a comparison that requires no hypothesis on the scale of a level. It also holds in every fixed dimension $d\ge2$. In this section use the same free-boundary model in $V=\{1,\ldots,L\}^d$, and the same definitions of $\pi,A,R$ and the three perturbations. Write
+\begin{equation*}
+ B=|\supp\alpha|,\qquad K_*=|\alpha|,\qquad p(t)=1-e^{-t}.
+\end{equation*}
+For a cubic window of side $r$ use the response and levels of Section~\ref{sec:noise} with $n=r^d$.
+
+\begin{theorem}\label{thm:dilation}
+There exist $\delta_d,c_d>0$ and $R_d<\infty$ depending only on $d$ such that for $R\ge R_d$ and $0\le t\le1$,
+\begin{equation}\label{eq:dilation}
+ C^{\rm OU}_{xy}(p(t))\le C^{\rm res}_{xy}(p((1+\delta_d)t)).
+\end{equation}
+This comparison of Laplace transforms also holds conditionally on any fixed odd set $A$ of positive spectral mass, with $\E_\pi[e^{-tK_*}\mid A]$ on the left and $\E_\pi[e^{-(1+\delta_d)tB}\mid A]$ on the right. For any $a\in(0,1)$ and all sufficiently large $r$ depending only on $d,a$,
+\begin{equation}\label{eq:absolutelevel}
+ p_a^{\rm res}\ge (1+c_d)p_a^{\rm OU}
+\end{equation}
+uniformly in $L$ and the location of the window.
+\end{theorem}
+
+We need a local assertion about the spectrum around an occupied edge. The occupation here may be of either parity. For $L\ge5$ write a bond $e$ as the increasing coordinate step from its lower endpoint $v_e$. Put
+\begin{equation*}
+ W_e=\{u\in V:|u-v_e|_\infty=2\},\qquad
+ T_e=\{f\in E:f\text{ has an endpoint in }W_e\}.
+\end{equation*}
+In particular $e\notin T_e$. Call $e$ eligible when both probes have maximum-norm distance at least three from $v_e$. At most $M_d=2d5^d$ bonds are ineligible. The same constant bounds $|T_e|$.
+
+\begin{lemma}\label{lem:annulus}
+For each integer $k\ge1$ there is $b_{d,k}>0$ depending only on $d,k$ such that, for every eligible $e$, conditionally on all degrees outside $T_e$ and on $A$,
+\begin{equation}\label{eq:annulus}
+ \alpha_e>0\qquad\Longrightarrow\qquad
+ \pi\left(\max_{f\in T_e}\alpha_f\ge 2k\ \middle|\ A,(\alpha_f)_{f\notin T_e}\right)\ge b_{d,k}
+\end{equation}
+almost surely. The constant can be taken to be $\exp(-C_d k\log(k+1))$.
+\end{lemma}
+\begin{proof}
+The set $W_e$ is connected, including when the box truncates it. Indeed in every coordinate at least one face at displacement two is present, since $L\ge5$. Each nonempty face is connected, and faces in distinct directions meet. Parallel faces are joined via a face in another direction. Choose a spanning tree on $W_e$. Require all its magnitudes to be between $10M_d$ and $11M_d$, and all remaining magnitudes on $T_e$ to be between $1/2$ and $1$. Resetting the spins on $W_e$ shows that every maximizer satisfies every tree edge for all signs, by comparing the gain of at least $20M_d$ to the loss of at most $2M_d$. This fixes all relative spins on $W_e$. The optimal interior score then adds a constant to the exterior optimization, independent of the common orientation of the shell by global reversal. Thus on this cylinder the site product $f(J)$ is independent of $J_e$, since $e$ is strictly interior and the probes are exterior.
+
+Fix the exterior multi-index $\gamma$ on $E\setminus T_e$ with $\gamma_e>0$. Integrate $f$ against the product Hermite polynomial of this index on those coordinates, obtaining a function on $T_e$. This function vanishes almost everywhere on the cylinder just specified, by the zero mean of $\cH_{\gamma_e}$. Project it onto the prescribed coordinate parities in $T_e$ by averaging sign reversals with the appropriate characters. The cylinder is invariant under these reversals, so the projection still vanishes there. The resulting function has squared coefficients, after normalization, exactly equal to the conditional law in \eqref{eq:annulus}. For a function vanishing on this cylinder the squared fraction of its norm on degrees below $2k$ in every coordinate is at most $1-b_{d,k}$. Indeed the polynomial estimate \eqref{eq:poly} and its tensor product hold also on the whole Gaussian line with the same proof, using $1+|u|$ in place of $1+u$. Apply that estimate on positive subintervals of the cylinder to the low-degree projection and use the operator bound for $D_jP_j$ in Lemma~\ref{lem:poly}. This proves the assertion on every conditioning event of positive probability.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:dilation}]
+Color eligible bonds by their direction and the coordinates of $v_e$ modulo eight, giving $h=d8^d$ colors. The sets $T_e\cup\{e\}$ of any one color are disjoint. For color $i$ let $X_i$ count its occupied eligible bonds $e$, and let $Y_i$ count those among them for which $\max_{f\in T_e}\alpha_f\ge2$. We have
+\begin{equation}\label{eq:color}
+ \sum_{i=1}^h X_i\ge B-M_d,\qquad
+ \sum_{i=1}^h Y_i\le h\,\#\{f:\alpha_f\ge2\}\le h(K_*-B).
+\end{equation}
+
+Fix $A$ and $0\le t\le1$. For $0<\delta\le1$ tilt its conditional spectral law by $e^{-(1+\delta)tB}$ and normalize, writing $\E'$ for the resulting expectation. Conditional on all degrees off $T_e$, the ratio of the smallest possible tilt to the largest is at least $e^{-2M_d}$. Thus \eqref{eq:annulus} for $k=1$ holds under the tilt with lower bound $b'=e^{-2M_d}b_{d,1}$. For each fixed color, freeze all degrees outside the union of its $T_e$. This fixes the list of occupied centers in that color. For each such center the lower bound $b'$ holds even given all other tested sets. Successively conditioning on the complement of each tested set gives
+\begin{equation*}
+ \E'\big[e^{-tY_i}\,\big|\,\text{degrees outside the sets of color }i\big]
+ \le(1-b'(1-e^{-t}))^{X_i}\le e^{-\epsilon t X_i},\qquad
+ \epsilon=b'(1-e^{-1}).
+\end{equation*}
+Only the lower bound on each conditional probability is used. H\"older's inequality over the colors gives
+\begin{equation*}
+ \E'\exp\left(\frac{t}{h}\sum_{i=1}^h (\epsilon X_i-Y_i)\right)\le1.
+\end{equation*}
+Choose $\delta=\delta_d=\epsilon/(2h)$. By \eqref{eq:color} the exponent is at least $t((1+2\delta)B-K_*-2\delta M_d)$. Since $B\ge R$, it is at least $t((1+\delta)B-K_*)$ whenever $R\ge 2M_d$. Undoing the tilt proves the conditional comparison and then \eqref{eq:dilation} with $R_d=2M_d$. For arbitrary $R$ the same argument gives
+\begin{equation}\label{eq:shortpairs}
+ C_{xy}^{\rm OU}(p(t))\le e^{2\delta M_d t}\, C_{xy}^{\rm res}(p((1+\delta)t)).
+\end{equation}
+These arguments use $L\ge5$, which is automatic for the large separations or large windows in the theorem.
+
+For the window only $O_d(r^{-d})$ of the distinct pairs have $R<R_d$. Write $S_i(t)$ for the normalized response at $p(t)$ under perturbation $i$. By \eqref{eq:dilation} and \eqref{eq:shortpairs},
+\begin{equation*}
+ S_{\rm OU}(t)\le S_{\rm res}((1+\delta)t)+C_d t r^{-d},\qquad 0\le t\le1 .
+\end{equation*}
+Set $t=-\log(1-p_a^{\rm OU})$. We have $t\le1$ for all sufficiently large $r$, since $S_{\rm OU}(1)$ is bounded by the window average of $e^{-R}$, which tends to zero uniformly. As $B\ge1$ on distinct pairs, we obtain
+\begin{equation*}
+ S_{\rm res}((1+\delta/2)t)\ge e^{\delta t/2} S_{\rm res}((1+\delta)t)
+ \ge e^{\delta t/2}(a-C_d t r^{-d})\ge a
+\end{equation*}
+for sufficiently large $r$ depending on $d,a$. Finally $p((1+\delta/2)t)-p(t)\ge e^{-2}\delta t/2\ge e^{-2}\delta p(t)/2$, proving \eqref{eq:absolutelevel}.
+\end{proof}
+
+The proof of \eqref{eq:absolutelevel} does not require a lower bound on $r p_a^{\rm OU}$. In particular a ratio $p_a^{\rm res}/p_a^{\rm OU}$ tending to one, which the conditional conclusion of Section~\ref{sec:noise} alone would have allowed at smaller scales, is excluded at every scale.
+
+\section{Gibbs correlations at growing inverse temperature}\label{sec:thermal}
+
+For $\beta>0$ let $f_\beta(J)$ be the expectation of $\sigma_x\sigma_y$ under the weights proportional to $\exp(\beta H_J(\sigma))$. Define $\pi_\beta$ and $g_{\beta,A}$ by replacing $f$ by $f_\beta$ in Section~\ref{sec:spectrum} and \eqref{eq:walsh}. The mass of $\pi_\beta$ is $\E f_\beta^2\le1$. Gauge parity still holds. In the analogue of \eqref{eq:joint} the marginal of $U$ is dominated by product measure, since $\sum_A g_{\beta,A}(U)^2\le1$. The rule \eqref{eq:conditional} for sampling even degrees is unchanged.
+
+\begin{theorem}\label{thm:thermal}
+Fix $k\ge1$ integral and $a>0$. There are positive $c,C$ depending only on $k,a$ with the following property. For $h\ge1$ integral, if $P$ is a simple path from $x$ to $y$ having at least $h$ edges, let $P_h$ be its first $h$ edges from $x$. Then
+\begin{equation}\label{eq:thermgate}
+ \pi_\beta\left(\begin{array}{c}
+ \text{some such } P\subset A\text{ satisfies}\\
+ \#\{e\notin A:\dist(e,P_h)\le C,\ \alpha_e\ge 2k\}<ch
+ \end{array}\right)
+ \le Ch^2\exp\big(-c\min\{h,e^{a\beta}\}\big).
+\end{equation}
+This is uniform over all ambient squares, sites and $\beta>0$.
+\end{theorem}
+
+In particular take $h=R$ and $k=1$. For any fixed $\delta>0$, uniformly in $\beta\ge\delta\log\log R$ for large $R$, the two inequalities in Corollary~\ref{cor:compare} hold for $f_\beta$ with an additive error at most $C_\delta\exp(-c_\delta(\log R)^2)$ and the factor $\rho^{c_\delta R}$. This follows by choosing $a=2/\delta$ and using the analogue of \eqref{eq:three}. The estimates concern the unnormalized Gibbs spectrum. No lower bound on $\E f_\beta^2$ is assumed.
+
+We detail how to handle the division by the partition function in the presence of many local constraints. In the definitions of admissible squares and dominant pairs replace $[4,5]$ by $[u,u+1]$, with $u\ge4$ fixed sufficiently large in terms of $a$, and take $M\ge u+2$. Lemmas~\ref{lem:geometry} and~\ref{lem:smalltile} use the same argument with a changed positive probability for each star. For the latter lemma its event in the magnitudes has the following deterministic implication. If $A$ has even incidence off $x,y$ and meets a tile as stated there, then either it gives an admissible square, or a ring passing its magnitude test has an edge of $A$ strictly inside it. Indeed the proof uses the ground-state property only to exclude that last possibility. We take $H$ in that construction sufficiently large in terms of $a$ as well.
+
+Use either of the following local sets and marked edges, for fixed magnitudes.
+\begin{enumerate}
+\item Take the four vertices of a square as in Lemma~\ref{lem:local}, with all the specified magnitude conditions including those on $T(Q)\setminus A$. Mark the single side in $A$ in the first case or the weaker of its two sides in $A$ in the second. The good configurations satisfy all large tree edges and, if present, the dominant edge.
+\item Take the ring and its interior, with both probes outside the enclosed set, on the magnitude event for the ring in Lemma~\ref{lem:smalltile}. Mark any strictly interior edge. The good configurations satisfy all ring tree edges.
+\end{enumerate}
+These conditions on a square can also be specified without $A$, by giving its type, the marked side, the dominant side if present, and which of its incident edges must obey each of the finitely many magnitude conditions. We will sum over these possible specifications.
+
+\begin{lemma}\label{lem:manythermal}
+For $t\ge1$ such sets that are disjoint with no bonds between them, write $e_1,\ldots,e_t$ for the marks. There is $D<\infty$ depending on the chosen local parameters such that, for $d=D e^{-3a\beta}$, if $4td\le1/2$ then
+\begin{equation}\label{eq:manythermal}
+ \sum_{A\supset\{e_1,\ldots,e_t\}}g_{\beta,A}(U)^2
+ \le 64(4td)^{2t}.
+\end{equation}
+All magnitudes meeting the requirements above are allowed.
+\end{lemma}
+\begin{proof}
+Fix all signs except $s_j=\epsilon_{e_j}$. Condition first on a spin assignment $\tau$ on the vertices outside the $t$ sets. At each set take the partition sum over its spins, including all interactions on edges incident to that set. The contribution of the bad configurations is at most $d$ times that of the good ones, uniformly in $s_j,\tau$. To see this, every bad configuration can increase its score by at least $3a$ by changing spins of that set. For a square with an unsatisfied tree edge use the resetting estimate of Lemma~\ref{lem:local}. If all tree edges are satisfied but the dominant edge is unsatisfied, flipping the common vertex gains at least $2(u-3/4)$. For a ring the resetting gains at least $200H-64H$. Repeat these strictly improving changes until a good configuration is reached, which takes finitely many changes. All gains exceed $3a$ by our choices, and we can take $D$ to be the maximum number of local configurations.
+
+For each set the good partition sum has the form $d_j(s_j)B_j(\tau)$ with positive factors. For a square this follows since the good configurations prescribe the product of the spins on the mark using only unmarked signs. For a ring the sum over the strictly interior spins with the relative ring spins fixed is independent of the common ring orientation by reversal. It is this sum that gives $d_j(s_j)$. With the factors of $\sigma_x\sigma_y$ belonging to the set inserted in the good sum, the result after division by the good sum is a number $c_j(\tau)$ independent of $s_j$ and of absolute value at most one. This also holds for squares containing either probe, and for rings the number is one.
+
+After cancellation of $\prod_j d_j(s_j)$ and a common normalization, the Gibbs correlation is $N(1,s)/Z(1,s)$, where
+\begin{align*}
+ Z(z,s)&=\sum_\tau w(\tau)\prod_{j=1}^t(1+z b_j(s_j,\tau)),\\
+ N(z,s)&=\sum_\tau w(\tau)c_0(\tau)\prod_{j=1}^t(c_j(\tau)+z b'_j(s_j,\tau)).
+\end{align*}
+Here $w$ is a probability incorporating the exterior weights and $\prod_j B_j(\tau)$, and $c_0$ is the exterior part of the spin product. The normalized bad sums with or without the spin factors have $|b'_j|\le b_j\le d$. For $|z|\le1/(4td)$ we have
+\begin{equation*}
+ |Z(z,s)-1|\le e^{1/4}-1<1/2,\qquad |N(z,s)|\le e^{1/4}.
+\end{equation*}
+The Taylor coefficient of $z^l$ in the quotient has Walsh degree at most $l$ in $s$. This follows by division of series with constant denominator term one, since a product using $l$ bad factors involves at most $l$ signs. Cauchy's estimate bounds its absolute value by $4(4td)^l$. Therefore the coefficient of $\prod_{j=1}^t s_j$ at $z=1$ has absolute value at most $8(4td)^t$. Parseval in the remaining signs proves \eqref{eq:manythermal}.
+\end{proof}
+
+\begin{lemma}\label{lem:polyapprox}
+In Lemma~\ref{lem:poly} drop the vanishing assumption on $g$. Let $B_*$ be the event that at least $\eta m$ of the $F_j$ occur. There is $\eta>0$ depending only on $q_k$ such that for every $l\ge0$ the squared norm of the projection of $g$ onto $N<l$ is at most
+\begin{equation}\label{eq:polyapprox}
+ 2\exp(l-c q_k m)\|g\|_2^2+2\|g\one_{B_*}\|_2^2
+\end{equation}
+with $c>0$ absolute.
+\end{lemma}
+\begin{proof}
+Split $g\one_{B_*^c}$ according to the exact list of $F_j$ occurring. For each piece at least $(1-\eta)m$ of the conditions in Lemma~\ref{lem:poly} are available. Its projected squared norm is at most $\exp(l-(1-e^{-1})(1-\eta)q_k m)$ times its squared norm by \eqref{eq:contract}. There are at most $\exp(m[-\eta\log\eta-(1-\eta)\log(1-\eta)])$ lists for $\eta<1/2$, by the binomial formula. Apply Cauchy--Schwarz and use orthogonality of the pieces before projection. Choose $\eta$ small enough to absorb the number of lists into the exponent, and then add the contribution from $B_*$ using the squared triangle bound.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:thermal}]
+Keep the two tile sizes from the proof of Theorem~\ref{thm:main}, with the modified parameters just specified. We choose $m$ large depending on $k,a$ and then restrict to $\beta\ge\beta_0(k,a)$, since a larger prefactor handles bounded $\beta$. The same applies to bounded $h$ or $L<mB$.
+
+\emph{Step 1. A fixed connected collection.} Consider a fixed connected collection of $j$ large tiles, where $j$ exceeds a sufficiently large absolute constant and $j\le e^{a\beta}$. We claim that the following event under $\pi_\beta$ has mass at most $64^{-j}$.
+\begin{quote}
+Every tile of the collection is visited by some simple path in $A$ joining $x,y$, and the union of the enlargements $D^+$ of these tiles contains fewer than $j$ distinct edges in $A^c$ of degree at least $2k$.
+\end{quote}
+At most $j/4$ tiles are ignored near the probes. The mass of at least $j/8$ nonignored tiles having the event $F_D$ from Step 1 of Theorem~\ref{thm:main} is at most $512^{-j}$ by \eqref{eq:firstbad} with $4b$ replaced by $8b$, for large enough $m$. This uses domination of the marginal of $U$.
+
+A visited nonignored tile outside $F_D$ is usable unless its enlargement contains a ring passing its magnitude test with a strictly interior bond in $A$. Indeed follow the visiting path towards $x$ as in the ground-state proof and use the deterministic alternative preceding Lemma~\ref{lem:manythermal}. In a nonignored tile the rings used are far from both probes. If at least $j/8$ tiles have such a ring, choose a single color giving $t=\lceil j/(8b)\rceil$ separated tiles and a marked ring in each. There are at most $C_1^j$ choices, since all tile dimensions are now fixed. For any such choice, at fixed magnitudes passing the tests, the mass over odd sets containing the marks is bounded by \eqref{eq:manythermal}. In particular the total mass of this alternative is at most $512^{-j}$ by increasing $\beta_0$. Indeed $4td\le C_2e^{-2a\beta}$, and $t\ge c_2j$. This argument sums over all possible choices before integrating the original magnitudes.
+
+\emph{Step 2. Many usable tiles.} If at least $j/2$ tiles are usable, select $m'=\lfloor c_3 m j\rfloor$ admissible squares with disjoint sets of incident edges as in the proof of Theorem~\ref{thm:main}, using only $A,U_A$. The constant $c_3>0$ is independent of $m,j$. A pair of these squares cannot be adjacent since a joining bond would be incident to both. Use the cylinders in Lemma~\ref{lem:local} with the modified parameters. Lemma~\ref{lem:polyapprox} with $l=j$ bounds the conditional spectral mass of fewer than $j$ high even degrees in the union of the enlargements. After integration in $A,U_A$, the first term in \eqref{eq:polyapprox} contributes at most $2\exp(j-c q_k m')\le512^{-j}$ for sufficiently large $m$. Here $q_k$ depends on $M,k$ and is independent of $m$. The second term is at most twice the mass in the analogue of \eqref{eq:joint} of at least $\eta m'$ of the selected cylinders occurring. In this term one integrates the unrevealed magnitudes in the original basis, as follows directly by cancellation of the denominator in \eqref{eq:conditional}.
+
+Each occurring cylinder supplies a square and a mark as in Lemma~\ref{lem:manythermal}, with its marked edge in $A$. Sum over all possible specifications of $t=\lceil\eta m'\rceil$ such squares in the enlarged tiles. Their number is at most $C_4^j$ since each tile enlargement has bounded size depending only on $k,a$. At each fixed $U$ the mass for each valid choice is bounded by \eqref{eq:manythermal}, which applies since $c_4j\le t\le C_5 j$ with $c_4>0$. Thus the integrated second term is at most $512^{-j}$ after increasing $\beta_0$. This argument does not condition a spectral projection on any unrevealed magnitudes. Combining the two steps proves the claim.
+
+\emph{Step 3. Covering the initial part of the path.} Put
+\begin{equation*}
+ s=\left\lfloor\min\left\{\frac{h}{16(mB)^2},\frac{e^{a\beta}}4\right\}\right\rfloor.
+\end{equation*}
+We can assume $s$ exceeds the lower bound for $j$ in Step 1. Consider every connected collection of size $s\le j\le4s$ meeting the ball of radius $h$ about $x$. There are at most $C h^2 16^j$ such collections of a given size. The mass on which the claim fails to exclude its stated event for some collection is at most $C h^2 e^{-c s}$ by summation.
+
+The first $h$ edges of a path as in the theorem visit a connected collection of $n\ge h/(4(mB)^2)\ge4s$ large tiles. Split a rooted spanning tree of this collection into disjoint connected parts of sizes between $s$ and $4s$ with fewer than $s$ tiles left over. Indeed remove successively a deepest vertex with at least $s$ descendants including itself, together with its descendants, and use the degree bound four. Outside the exceptional event, each part of size $j$ contributes at least $j$ edges as in Step 1. Every edge is counted at most $b$ times by the coloring. The counted edges are within $10mB$ of $P_h$, and their number is at least $(n-s)/b\ge c h$. This proves \eqref{eq:thermgate}.
+\end{proof}
+
+The scale $e^{a\beta}$ in this proof comes from the factor $t$ in \eqref{eq:manythermal}. At a fixed inverse temperature the bound \eqref{eq:thermgate} becomes trivial as $h$ grows.
+
+\section{A truncated odd-degree bound for every bounded observable}\label{sec:all}
+
+There is a complementary statement at all temperatures, with a different restriction. In this section let $f$ be any measurable function of the Gaussian bonds with $|f|\le1$, and write $\pi_f$ for its squared Hermite coefficients. For an integer $k\ge1$ set
+\begin{equation*}
+ T_k(\alpha)=\sum_{e\in A}\min\{\alpha_e,k\},\qquad A=\{e:\alpha_e\text{ is odd}\}.
+\end{equation*}
+Only the odd coordinates enter $T_k$. We will require the absence of positive even degrees on many tiles, with no restrictions on the positive even degrees elsewhere.
+
+\begin{theorem}\label{thm:all}
+There exist absolute $c,C>0$ such that, with $d_k=\exp(Ck)$,
+\begin{equation}\label{eq:all}
+ \pi_f\left(\begin{array}{c}
+ T_k(\alpha)<c R\sqrt k,\quad\text{some path }P\subset A\text{ joining }x,y\text{ satisfies}\\
+ \#\{e\notin A:\dist(e,P)\le d_k,\ \alpha_e>0\}<R/d_k
+ \end{array}\right)\le Ce^{-R/d_k}.
+\end{equation}
+\end{theorem}
+
+The proof uses a quadratic test on magnitudes, as in the repeated-degree argument of Section~19 of the project manuscript \emph{EA dimension}, version 14. The point here is to test an arbitrary superposition of odd degrees, including very high ones. Near zero its local squared mass is bounded by a truncated derivative estimate. A sum of positive semidefinite matrices over dyadic scales retains a signal even if all the unfavorable terms are concentrated in a small region.
+
+\begin{lemma}\label{lem:trace}
+For standard Gaussian measure $\gamma$ on $\R$, every odd $g\in L^2(\gamma)$ with Hermite coefficients $g_j$ satisfies
+\begin{equation}\label{eq:trace}
+ \int_{|u|\le 1/\sqrt k}g(u)^2\gamma(\mathrm d u)
+ \le \frac{C}{k}\sum_{j\ge1}\min\{j,k\}g_j^2.
+\end{equation}
+\end{lemma}
+\begin{proof}
+Split at degrees $j\le k$ and $j>k$. The high part is bounded using its full squared norm. The low part $P$ is an odd polynomial. For $|u|\le1/\sqrt k$, Cauchy--Schwarz on the segment from $0$ to $u$ gives $|P(u)|^2\le C |u|\|P'\|_{L^2(\gamma)}^2$ since the Gaussian density is bounded below on $[-1,1]$. Integrate and use $\|P'\|_{L^2(\gamma)}^2=\sum_{j\le k}j g_j^2$.
+\end{proof}
+
+Tile the plane by disjoint squares $Q$ of $l$ by $l$ lattice sites. Write $E_Q$ for the bonds in the physical square with both endpoints at maximum-norm distance at most $2l$ from $Q$. Let $\gamma_Q$ denote product standard Gaussian measure on these bonds.
+
+\begin{lemma}\label{lem:dyadic}
+Given $\eta>0$, there are constants $b>0$ and $C_0$ depending only on $\eta$ with the following property. For $l\ge\exp(C_0 k)$ there is an event $F_Q$ in the magnitudes on $E_Q$ with $\gamma_Q(F_Q)\le\eta$. Suppose $A_0\subset E_Q$ contains a simple path of $l$ bonds. For any $g$ of norm one in $L^2(\gamma_Q)$ supported in the Hermite expansion on indices with
+\begin{equation}\label{eq:dyadsupp}
+ \alpha_e\text{ odd on }A_0,\qquad \alpha_e=0\text{ off }A_0,\qquad T_k(\alpha)\le b l\sqrt k,
+\end{equation}
+one has $\int_{F_Q^c}g^2\,\mathrm d\gamma_Q\le\eta$.
+\end{lemma}
+\begin{proof}
+Write $p_0=\gamma([-1/\sqrt k,1/\sqrt k])\asymp k^{-1/2}$ and
+\begin{equation*}
+ Y_e=p_0-\one_{\{|J_e|\le1/\sqrt k\}}.
+\end{equation*}
+Under the law with density $g^2$, the expected number of coordinates in $A_0$ for which the indicator is one is at most $Cb l/\sqrt k$, by \eqref{eq:trace} applied on each coordinate and Parseval on the rest. Take $b$ small depending on $\eta$. With probability at least $1-\eta/2$ this number is at most $p_0 l/2$. Condition on the values on $A_0$ with this property. All the remaining variables still have their ordinary independent laws since $g$ depends only on $A_0$.
+
+For each dyadic size $s=1,2,4,\ldots\le l$, partition the real plane into half-open squares of side $s$ with corners in $s\Z^2$. Let $K_s$ have entries $1/s$ on pairs of bonds whose midpoints are in the same square and zero elsewhere, so $(K_s)_{ee}=1/s$ on the diagonal. Set $K=\sum_s K_s$. Then
+\begin{equation}\label{eq:matrix}
+ K\succeq0,\qquad \|K\|_{\rm op}\le C l,\qquad
+ \sum_{e,f} K_{ef}^2\le C l^2\log(2l),\qquad 0\le K_{ee}\le2 .
+\end{equation}
+Indeed each $K_s$ is a sum of positive multiples of outer products of indicators, with row sums at most $Cs$. Also $K_{ef}\le C/(1+|a_e-a_f|_\infty)$ by summing over scales where the midpoints can be together, and counting shells gives the squared sum.
+
+Let $Y^{(0)}$ agree with $Y$ on $A_0$ and vanish elsewhere, and put $V_0=(Y^{(0)})^\top K Y^{(0)}$. At a given scale $s$, the simple path of length $l$ meets at most $Cl/s$ squares. Indeed divide the path into pieces of at most $s$ bonds, each meeting a bounded number of squares. On their union the sum of the coordinates of $Y^{(0)}$ is at least $p_0 l/2$, by the bound on the number of unfavorable indicators and the $l$ distinct path bonds. Cauchy--Schwarz over these squares gives
+\begin{equation*}
+ (Y^{(0)})^\top K_s Y^{(0)}\ge c p_0^2 l,\qquad V_0\ge c_0 p_0^2 l\log l.
+\end{equation*}
+Terms outside the path squares are nonnegative squares in this expression. The diagonal contribution on $A_0$ is at most $2p_0^2|A_0|+p_0 l\le Cp_0 l$, since $|A_0|\le b l\sqrt k$.
+
+Use the observable $V=\sum_{e\ne f}K_{ef}Y_eY_f$ and let $F_Q=\{V\ge c_0 p_0^2 l\log l/4\}$. Under ordinary measure $V$ has mean zero and variance at most $C p_0^2 l^2\log(2l)$ by independence, centering and \eqref{eq:matrix}. Under the above conditioning its mean is $V_0$ minus the diagonal contribution on $A_0$, hence at least $V_0/2$ for the indicated range of $l$ with $C_0$ large. The variance is at most
+\begin{equation*}
+ C p_0^2 l^2\log(2l)+ C p_0\|K Y^{(0)}\|_2^2
+ \le C p_0^2 l^2\log(2l)+C p_0 l V_0 .
+\end{equation*}
+Here the first term bounds the quadratic part off $A_0$ and the second the linear part, using positivity of $K$ in the last step. Chebyshev's inequality bounds the ordinary error and the conditional error by $C/(p_0^2\log l)\le C k/\log l$. Increase $C_0$ to make both at most $\eta/2$ and include the probability of the discarded indicator counts.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:all}]
+Take $\eta>0$ an absolute constant sufficiently small, and take $l=\lceil e^{C_0 k}\rceil$ from Lemma~\ref{lem:dyadic}. We can suppose $R\ge4l$. Every witnessing path gives a simple route of $m$ adjacent tiles from the tile of $x$ to that of $y$ by loop erasure. In particular $R\le 2lm$ and there are at most $4^m$ such routes. Retain a most frequent pair of tile indices modulo seven, giving $n\ge m/49$ tiles with disjoint sets $E_Q$. In each such $E_Q$ the odd set contains a simple path of length $l$. Indeed a visited vertex is at distance at least $R/2$ in Manhattan norm from one of the endpoints, so erase loops towards that endpoint and take the first $l$ steps. Each bond of $E_Q$ has distance at most $4l$ to the original path.
+
+If $T_k<cR\sqrt k$ then fewer than $n/4$ retained tiles have local $T_k>b l\sqrt k$ for $c$ sufficiently small. If $d_k\ge 500l$ fewer than $n/4$ retained tiles can contain any positive even degree under the hypothesis of \eqref{eq:all}. Consequently at least half of them satisfy \eqref{eq:dyadsupp} for some $A_0$ containing the required path. The event $F_Q$ is the same for all such $A_0$. Moreover distinct odd sets remain orthogonal after multiplication by $\one_{F_Q^c}$ by sign symmetry. Therefore the squared operator norm of multiplication by $\one_{F_Q^c}$ restricted to the entire local subspace in question is at most $\eta$.
+
+Fix a route and a specified subset of $n'\ge n/2$ retained tiles satisfying these local conditions. Let $g$ be the orthogonal projection of $f$ onto all indices satisfying the conditions on these tiles. Let $F$ require $F_Q$ on at least half the specified tiles. Under ordinary measure $\Pp(F)\le 2^{n'}\eta^{n'/2}$. Also
+\begin{equation*}
+ \|\one_{F^c}g\|_2^2\le 2^{n'}\eta^{n'/2}\|g\|_2^2 .
+\end{equation*}
+Indeed the local operator bounds multiply on any specified subset of tiles by the product structure of the coordinate sets, and then we sum over subsets with at least half the tests failing. The identity $\|g\|_2^2=\E[fg]$ and $|f|\le1$ give $\|g\|_2^2\le4\cdot2^{n'}\eta^{n'/2}$ by splitting on $F$. Sum over at most $4^m2^m$ choices of route and subset at each $m\ge R/(2l)$. For sufficiently small $\eta$ this costs at most $C e^{-c' R/l}$. Increasing the constant in $d_k$ proves \eqref{eq:all}, also covering bounded $R/l$.
+\end{proof}
+
+\begin{corollary}\label{cor:universal}
+For any $D\ge1$, the squared mass at $|\alpha|\le D R$ of a crossing in the odd set having fewer than $R/d$ positive even degrees within distance $d$ is at most $Ce^{-R/d}$, where $d=\exp(C D^2)$. This holds uniformly for all Gibbs correlations, at every inverse temperature.
+\end{corollary}
+\begin{proof}
+Choose $k=\lceil(2D/c)^2\rceil$ in Theorem~\ref{thm:all} and use $T_k\le|\alpha|$.
+\end{proof}
+
+The square root in \eqref{eq:all} is of interest even when no total degree is specified. For example, fix $0<\lambda<1$. Except for mass at most $C_\lambda e^{-R^{1-\lambda}}$ for large $R$, if a crossing has fewer than $R^{1-\lambda}$ positive even degrees within distance $R^\lambda$, then simultaneously
+\begin{equation}\label{eq:halfsum}
+ T_k(\alpha)\ge c R\sqrt k\quad(1\le k\le c_\lambda\log R),
+ \qquad \sum_{e\in A}\sqrt{\alpha_e}\ge c' R\log\log R.
+\end{equation}
+Indeed choose $c_\lambda$ so that $d_k\le R^{\lambda/2}$ throughout this range and sum the errors in \eqref{eq:all}. For the last assertion sum the lower bounds on $T_k/\sqrt k$ over dyadic $k$, using $\sum_{j\ge0}\min\{m,2^j\}/\sqrt{2^j}\le C\sqrt m$. This argument only forces growth of the odd degrees when the even degrees are sparse. The typical zero-temperature spectrum in Theorem~\ref{thm:main} has many positive even degrees.
+
+\begin{thebibliography}{9}
+\bibitem{BG} M. Basu Roy Chowdhury and S. Ganguly, \emph{Spectral properties of the zero temperature Edwards--Anderson model}, \href{https://arxiv.org/abs/2507.10507v1}{arXiv:2507.10507v1}, 2025.
+\end{thebibliography}
+\end{document}

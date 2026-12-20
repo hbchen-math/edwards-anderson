@@ -1,0 +1,227 @@
+\documentclass[11pt]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,microtype}
+\usepackage[a4paper,margin=1.04in]{geometry}
+\usepackage[colorlinks=true,allcolors=blue]{hyperref}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newcommand{\E}{\mathbb E}
+\newcommand{\PP}{\mathbb P}
+\newcommand{\R}{\mathbb R}
+\newcommand{\one}{\mathbf 1}
+\newcommand{\dist}{\operatorname{dist}}
+\newcommand{\Lip}{\operatorname{Lip}}
+\newcommand{\pn}[1]{\|#1\|_{2,n}}
+\newcommand{\avg}{\mathop{\mathrm{av}}}
+\numberwithin{equation}{section}
+\setlength{\emergencystretch}{1em}
+\title{Random restrictions of the overlap on the binary cube\\
+\large A weighted projection estimate and an obstruction at every degree scale}
+\author{EA project research draft}
+\date{19 December 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+We prove that the largest coordinate influence of the one-step overlap on a random subcube vanishes in probability, uniformly in the retention probability. Conditioning on a particular subcube destroys the full translation symmetry used in an earlier area estimate. We control the projection error under such conditioning by smoothing the weight and estimating a commutator. With the project's Gaussian rotation result, this excludes spectral mass on any degree scale at which the rescaled spectrum has a tight limit with a sufficiently fast power tail. We give the implication for the signed overlap and indicate the remaining obstruction.
+\end{abstract}
+
+\section{Statements}
+
+Use the zero-field Gaussian Edwards--Anderson model on $T=\{-1,1\}^d$ with independent edge couplings of variance $\beta^2/d$ in the Gibbs exponent and fixed $\beta>0$. Write $S$ for simple random walk, $x^i$ for $x$ with bit $i$ reversed, $n=2^d$, $\avg_x$ for the uniform average on $T$, and $\pn{f}^2=\avg_x |f(x)|^2$. For independent thermal replicas put $X^{ab}=\sigma^a\sigma^b$ and $R^{ab}=SX^{ab}$. Expectations include disorder and thermal sampling. We assume the project inputs of \cite{area} and the ordinary local law of the signed arrays in \cite{local}. The SK Parisi measure is denoted by $\mu$, its upper endpoint by $q_*$, and clipping to $[-q_*,q_*]$ by $\pi$.
+
+Independently retain each bit with probability $q=q_d\in[0,1]$, writing $J$ for the retained set. Freeze the other bits at independent fair signs. Denote the resulting subcube by $C$, and by $\avg_C$ the uniform average on its vertices.
+\begin{theorem}\label{t:influence}
+For every sequence $q_d$,
+\begin{equation*}
+ \max_{i\in J}\avg_{x\in C}|R^{12}(x)-R^{12}(x^i)|^2\longrightarrow0
+\end{equation*}
+in probability and in mean. The maximum of an empty family is zero.
+\end{theorem}
+
+For a random function $F$ on $T$ with $|F|\le1$ let
+$\widehat F(B)=\avg_x F(x)\prod_{i\in B}x_i$ be its Walsh coefficients. At a degree scale $m_d\ge1$, introduce the finite positive measure
+\begin{equation*}
+ \Lambda_d^F=\sum_{B\subseteq[d]}\E|\widehat F(B)|^2\delta_{|B|/m_d}.
+\end{equation*}
+
+\begin{theorem}\label{t:spectral}
+Assume in addition the marked absolute overlap input of \cite{marks} and the Gaussian rotation and rigidity results of \cite{rotation,paths,rough}. Take the universal $\alpha_*<1$ of \cite[Theorem 4.1]{rough}, and any $\alpha_*<\alpha<1$. Let $F=R^{12}$, $|R^{12}|$ or $(R^{12})^2$. Along any subsequence on which $\Lambda_d^F$ converges weakly on $[0,\infty)$ to a finite measure $\Lambda^F$ satisfying
+\begin{equation}\label{e:power}
+  \Lambda^F([u,\infty))\le C u^{-\alpha}\qquad (u\ge1),
+\end{equation}
+that measure is supported on $\{0\}$. In particular for $F=R^{12}$ and $m_d=1$, if the measures are tight and every subsequential limit satisfies \eqref{e:power}, the global signed overlap array has the local limiting law.
+\end{theorem}
+
+The result prohibits a single dominant band with a controlled upper tail, even when its center diverges. A finite $\alpha$th moment suffices for \eqref{e:power}. A broad distribution of degrees with heavier tails is still possible. Weak convergence here includes convergence of the masses, so escape to infinity is excluded by the hypothesis.
+
+\section{A projection estimate with a smoothed weight}
+
+Fix an even $C^\infty$ function $\chi$ supported on $[-2,2]$, valued in $[0,1]$ and equal to one on $[-1,1]$. Put
+\begin{equation*}
+ \tau=d^{-7/20},\qquad f_\tau(u)=u\chi(u/\tau),\qquad
+ T_0=S-f_\tau(S),\qquad t_0=d^{-2/25}.
+\end{equation*}
+Then $T_0$ is a translation-invariant contraction supported in the spectral projection of $|S|$ onto $[\tau,1]$, of rank fraction $\le 2e^{-c d^{3/10}}$. Indeed the eigenvalue of $S$ at $B$ is $1-2|B|/d$ and the rank claim follows by the binomial tail bound. Write $N_t$ for the noise operator with Walsh eigenvalues $e^{-t|B|}$, implemented by independently flipping each bit with probability $(1-e^{-t})/2$.
+
+\begin{lemma}\label{l:weight}
+For any functions $0\le w\le1$, $|X|\le1$ on $T$, and $t_0\le t\le1$,
+\begin{equation}\label{e:weight}
+ \avg_x (N_t w)(x)\, |f_\tau(S)X(x)|^2
+ \le C\tau^2\avg_x w(x)+O(d^{-4}).
+\end{equation}
+\end{lemma}
+\begin{proof}
+Let $V=N_t w+d^{-4}$ and $L$ be multiplication by $\sqrt V$. For fixed $x$, write $\nu_x$ for the law of the noisy vertex and $\nu_x'$ for its tilt by $(w+d^{-4})/V(x)$. Set $a=(1-e^{-t})/2$ and let $b_i$ be the probability of changing bit $i$ under $\nu_x'$. By the density bound, subadditivity of entropy relative to a product law in the form of the marginal lower bound, and the elementary binary entropy inequality,
+\begin{equation*}
+ 2\sum_i |b_i-a|^2
+ \le \sum_i D(\operatorname{Ber}(b_i)\Vert\operatorname{Ber}(a))
+ \le D(\nu_x'\Vert\nu_x)\le\log(2d^4).
+\end{equation*}
+The likelihood ratio for changing the starting bit gives
+\begin{equation*}
+ \frac{V(x^i)-V(x)}{V(x)}
+ =\frac{1-2a}{a(1-a)}(b_i-a).
+\end{equation*}
+Consequently $\sum_i|\sqrt{V(x^i)}-\sqrt{V(x)}|^2\le C t^{-2}\log d\,V(x)$. Cauchy--Schwarz in the neighbor sum, followed by $x\leftrightarrow x^i$, yields for every complex $g$
+\begin{equation*}
+ \pn{[L,S]g}^2
+ \le \frac1d\avg_x |g(x)|^2\sum_i|\sqrt{V(x^i)}-\sqrt{V(x)}|^2
+ \le a_d^2\pn{Lg}^2,\qquad a_d=Ct^{-1}\sqrt{\log d/d}.
+\end{equation*}
+The derivative of $e^{-iuS}Le^{iuS}X$ is $i e^{-iuS}[L,S]e^{iuS}X$. By unitarity and Gronwall,
+$\pn{L e^{iuS}X}\le e^{a_d |u|}\pn{LX}$.
+
+Write $\phi(u)=u\chi(u)$, so $f_\tau(S)=\tau\phi(S/\tau)$. Use the Fourier inversion integral with factors $e^{isS/\tau}$. On $|s|\le d^{1/25}$ the growth factor is bounded since
+\begin{equation*}
+ (a_d/\tau)d^{1/25}\le C\sqrt{\log d}\,d^{-3/100}.
+\end{equation*}
+Outside this interval use $\|L\|_{\rm op}\le2$, unitarity and the rapid decrease of the Fourier transform of $\phi$. The resulting norm is at most $C\tau\pn{LX}+O(d^{-10})$. Square and use $|X|\le1$ to obtain \eqref{e:weight}.
+\end{proof}
+
+\section{Area biases on random subcubes}
+
+We first treat $q\ge d^{-1/50}$. Fix a bit $i$, and always condition $J$ to contain $i$. Write $P_J w$ for averaging $w$ over the coset obtained by varying the coordinates in $J$ and leaving the others fixed. For any deterministic $0\le w\le1$ independent of $J$ and $A=P_Jw$, Parseval gives
+\begin{equation}\label{e:smooth}
+ \E_J\pn{(I-N_{t_0})^M A}^2
+ \le C_M(t_0/q)^{2M}\pn{w}^2,\qquad
+ \E_J\avg_x\E_{y\sim\nu_x}|A(y)-A(x)|^2
+ \le C(t_0/q)\pn{w}^2 ,
+\end{equation}
+where $\nu_x$ uses time $t_0$. In fact a coefficient on $B$ survives with probability zero for $i\in B$ and $(1-q)^{|B|}$ otherwise. Apply $1-e^{-t_0 j}\le t_0j$ and $(1-q)^j\le e^{-qj}$.
+
+Let $Y^{ab}=[T_0 X^{ab}]_{[-1,1]}$. Define
+\begin{equation*}
+ Z_e(x)=\big(Y^e(x)^2,Y^e(x^i)^2,Y^e(x)Y^e(x^i)\big)
+\end{equation*}
+for any pair $e$. As in \cite[Section 4]{area}, use a fixed quadratic $g\le1$ on the range of $Z$ such that $w_e(x)=g(Z_e(x))_+$ has positive support contained in the region
+$|\pi(Y^e(x))-\pi(Y^e(x^i))|\ge b$ for some fixed $b>0$. Put
+\begin{equation*}
+ A_e=P_J w_e,\qquad W_e=A_e^r,\qquad p=\E\avg_x W_{12}(x)
+\end{equation*}
+for an integer $r\ge2$ with $r=o(\log d)$. Hereafter $\E$ includes $J$ conditional on $i\in J$, unless otherwise specified.
+
+\begin{lemma}\label{l:proj}
+We have $\E\pn{A_{12}}^2\le d^{-1+o(1)}$. If also $p\ge d^{-1-o(1)}$, then for every fixed pair $f$ and every pair $e$,
+\begin{equation}\label{e:proj}
+ \E\avg_x W_e(x)\, |Y^f(x)-R^f(x)|^2\le p\,d^{-1/50}
+\end{equation}
+for all sufficiently large $d$. The same bound holds at $x^i$.
+\end{lemma}
+\begin{proof}
+Write $E_f=|Y^f-R^f|^2$, so $E_f\le4$ and $E_f\le |f_\tau(S)X^f|^2$. By \cite[Theorem 1.1]{stars} the expected area of true clipped discrepancies of size at least $b/2$ is at most $d^{-1+o(1)}$. Since $\pn{Y^e-R^e}\le2\tau$, we have $\E\pn{w_e}^2\le \E\avg_x w_e(x)\le C_b \tau^2$.
+
+We use \eqref{e:weight} first with $w=A_e$ at times $jt_0$ for $j=1,\ldots,M$, $M=100$. Expand $A_e=(I-N_{t_0})^M A_e+\sum_{j=1}^M(-1)^{j+1}\binom Mj N_{jt_0} A_e$. By \eqref{e:smooth} and $E_f\le4$, the first term contributes at most $C_M(t_0/q)^M=O(d^{-6})$. Bounding the remaining terms separately gives
+\begin{equation}\label{e:Aerr}
+ \E\avg_x A_e(x) E_f(x)\le C_b\tau^4+O(d^{-4}).
+\end{equation}
+The same holds at $x^i$ since $P_J w_e$ is unchanged by reversing bit $i$. Now $\avg_x A_e^2=\avg_x A_e w_e$ by conditional averaging. Bound $w_e$ by the indicator of a true clipped discrepancy at least $b/2$, plus $C_b(E_e(x)+E_e(x^i))$. In view of \eqref{e:Aerr} and $\tau^4=d^{-7/5}$ this proves the first assertion.
+
+For the power $W_e$, we require a more precise use of the second bound of \eqref{e:smooth}. Even though $\E\pn{w_e}^2$ was only bounded above by $C_b\tau^2$, the Fourier modes surviving the averaging allow a sharper estimate. Split at $j_0=\lceil 10 q^{-1}\log d\rceil$. For $|B|\le j_0$ the factor $1-e^{-t_0|B|}$ is at most $t_0 j_0$, and on the other modes the survival probability is at most $d^{-10}$. Thus
+\begin{equation*}
+ \E\avg_x\E_{y\sim\nu_x}|A_e(y)-A_e(x)|^2
+ \le 2 t_0 j_0\,\E\pn{A_e}^2+2d^{-10}
+ \le d^{-1-3/50+o(1)}.
+\end{equation*}
+The inequality $|u^r-v^r|\le r|u-v|(u+v)$ on $[0,1]$ and Cauchy--Schwarz give
+$\E\avg_x |W_e-N_{t_0} W_e|\le d^{-1-3/100+o(1)}$.
+Apply \eqref{e:weight} to $W_e$, and use $E_f\le4$ for the residual. This yields
+\begin{equation*}
+ \E\avg_x W_e E_f\le C\tau^2 p+O(d^{-4})+d^{-1-3/100+o(1)}
+ \le p d^{-1/50}.
+\end{equation*}
+Invariance under the bit reversal proves the remaining assertion.
+\end{proof}
+
+\section{Switching distinguished pairs on a slice}
+
+\begin{proof}[Proof of Theorem~\ref{t:influence}]
+If $q<d^{-1/50}$, the expected sum over retained bits of the fraction of sites with a true clipped discrepancy at least any fixed $b>0$ is at most $qd\cdot d^{-1+o(1)}=o(1)$ by \cite{stars}. For every $q$, the expected mean square clipping error on the subcube equals the ordinary mean square error at a point and tends to zero. This error is the same in the spatial norm for every retained bit translation. It therefore suffices to prove the assertion for clipped overlaps when $q\ge d^{-1/50}$.
+
+Suppose the assertion fails along a subsequence. Then with probability bounded below some retained bit changes the clipped profile by at least a fixed positive threshold on a fixed positive fraction of the subcube. By a union bound there is a bit $i$ for which, conditional on $i\in J$, the event for this bit has probability at least $c/d$. Equivalently, sample a uniform $x$ and take the $J$-coset through it.
+
+We verify that this statement passes to the projected entries despite conditioning on a subcube. Put $w(x)=E_{12}(x)/4$ in \eqref{e:smooth}, with $E_{12}$ as in Lemma~\ref{l:proj}. With $A=P_J w$, the proof of \eqref{e:Aerr} applies since $\E\avg_x w\le\tau^2$. It gives
+\begin{equation*}
+ \E\pn{P_J E_{12}}^2=\E\avg_x (P_J E_{12}) E_{12}\le C\tau^4+O(d^{-4})=o(d^{-1}).
+\end{equation*}
+Hence except on an event of probability $o(1/d)$ the spatial mean squared projection error on the subcube is smaller than any fixed threshold, and this also applies at $x^i$. Decrease the discrepancy threshold and the fraction each by a factor two. The projected event has probability at least $c/(2d)$ for large $d$. Cover the projected discrepancy set by finitely many quadratic cores as in \cite[Section 4]{area}. After taking a subsequence, some fixed $g$ as used above gives
+$\PP(A_{12}(x)\ge\delta_0)\ge c'/d$ at a fixed $\delta_0>0$.
+
+By Lemma~\ref{l:proj} we can take integers $r\to\infty$, $r=o(\log d)$ so that
+$2^{-r}\E\pn{A_{12}}^2/\PP(A_{12}(x)\ge\delta_0)\to0$. Then $p\ge d^{-1-o(1)}$, and under bias by $W_{12}(x)/p$, the probability of $A_{12}(x)<\delta_0/2$ tends to zero as in \cite[Section 4]{area}.
+
+We detail how the relative predictions and switching argument of \cite{area} apply. Under the ordinary law one can first translate $x$ to the origin by symmetry, including for fixed $J$. Use the projected old mark $W_e(x)G$ in the two-star comparison of \cite{stars}, with $G$ a bounded test of old entries of $Z$ at the root, of Lipschitz constant at most $(\log d)^2$. For each fixed $J$ the vector of translated coset averages is the contraction $P_J$ applied to the vector of translated weights. Its $r$th power costs at most $r$ in Lipschitz norm on $[0,1]$. This verifies the translated net bound exactly as in \cite[Lemma 2.1]{area}. Pointwise changing the two deleted spins changes every $Y$ entry by at most $C e^{-c d^{3/10}}$ by the rank estimate. The concentration and continuation comparison is uniform in $J$. One can use the smaller exponent $\xi=1/400$ in \cite{stars}, since $T_0$ factors through that spectral projection by a contraction.
+
+Average over $J$ before estimating the score replacement. In the proof of \cite[Lemma 2.1]{area} the only use of stationarity of the biased law in this estimate is to bound the weighted error at the two poles. Here \eqref{e:proj} bounds precisely those errors in squared norm at the random root, hence also at the origin by simultaneous translation. Cauchy--Schwarz in the weighted law gives a first-moment error at most $p d^{-1/100}$, and deletion of the two sites costs only $e^{C_l}$ for fixed $l$. This applies also to the first chain-correlation derivative of the score. The ordinary centering term uses its unweighted estimate and the averaged bound $\E|W_eG|\le p$. Therefore the real normalized probe errors are at most $d^{-1/200}$ eventually. The analytic extraction in \cite[Proposition 3.1]{stars} gives, for some $c_1>0$ and every monomial $\psi$ of degree at most $c_1\log d$,
+\begin{equation*}
+ \left|\E_e G\left(l\psi(Z_{a,l+1})-\sum_{j\le l,\,j\ne a}\psi(Z_{aj})
+                     -\E\psi(Z_{12})\right)\right|\le d^{-c_1}.
+\end{equation*}
+Here $\E_e$ includes the bias $W_e(x)/p$, $a$ is any old anchor, and $e$ is any old pair.
+
+The proof of \cite[Lemma 3.1]{area} now bounds $\E_e\exp(\lambda(\log d)(A_f(x)-A_e(x)))$ for any other pair $f$ and some $\lambda>0$. Indeed the two areas average over the same coset, the bias is constant on that coset, and Jensen reduces the estimate to the same root test. The independent term is bounded since $\PP(w_{12}(x)>0)\le C_b\tau^2$. In the comparison of the densities, the required small-area bound is
+\begin{equation*}
+ \E_e w_f(x)\one_{\{A_f(x)<b'\}}=\E_e A_f(x)\one_{\{A_f(x)<b'\}}\le b'
+\end{equation*}
+for every $b'>0$, again by coset averaging. Thus the restrictions of any two biased limits agree where both root weights are positive. Under the distinguished bias the expected root weight is the expected area and has positive lower limit.
+
+Finally \eqref{e:proj} makes each biased limit of the three coordinates a triple of Gram arrays, and the ordinary centering law is the diagonal law of $(Q^2,Q^2,Q^2)$, $Q\sim\mu$. Conditioning at a positive root weight gives exactly the impossible law of \cite[Section 4]{area} by the same predictions, change of distinguished pair and geometric contradiction of \cite[Section 4]{rare}. This proves convergence in probability, and boundedness proves convergence in mean.
+\end{proof}
+
+\section{Spectral consequences}
+
+\begin{proof}[Proof of Theorem~\ref{t:spectral}]
+Use retention $q=1/m_d$. Equivalently sample the retained set and frozen bits, then regard the restricted field as a function on a full copy of the $d$-cube by ignoring the nonretained bits. Denote this function by $\widetilde F$. Its maximum influence tends to zero in probability by Theorem~\ref{t:influence} and Lipschitz composition. The restricted arrays $|R^{ab}|$ and $(R^{ab})^2$ obey the marked ultrametric input of \cite[Theorem 2.1]{rotation} on any finite list of corners. Indeed the corner images are independent of the model. Translation invariance and the arbitrary marked sites in \cite{marks} apply even when the frozen coordinates are shared.
+
+For fair signs $\epsilon$ and their independent coordinate resampling $\epsilon^\theta$ at rate $\theta$, orthogonality on the original cube gives
+\begin{equation}\label{e:noise}
+ \E|\widetilde F(\epsilon)-\widetilde F(\epsilon^\theta)|^2
+ =2\sum_B \E|\widehat F(B)|^2(1-(1-q\theta)^{|B|}).
+\end{equation}
+Indeed a physical coordinate is resampled exactly when retained and resampled on the full copy. The factor $1-(1-q\theta)^{|B|}$ is at most $\min(1,\theta |B|/m_d)$. For every fixed $0<\theta<1$, weak convergence and \eqref{e:power} therefore bound the upper limit in \eqref{e:noise} by
+\begin{equation*}
+  2\int \min(1,\theta r)\,\Lambda^F(\mathrm dr)
+  =2\theta\int_0^{1/\theta}\Lambda^F((u,\infty))\,\mathrm du
+  \le C'\theta^\alpha.
+\end{equation*}
+The SK Parisi law has the interval property by \cite[Proposition 4.2]{rough}, including for zero initial field. Squaring positive values preserves that property by working inside an interval away from zero and changing variables. Thus the last display is the required noise estimate of \cite[Corollary 4.3]{rough}.
+
+For the two even choices of $F$, Theorem 2.1 of \cite{rotation} with that corollary gives that the left side of \eqref{e:noise} tends to zero at $\theta=1/2$. For the signed choice one can make the following small extension of that proof. Use the multilinear extensions of the signed entries clipped to $[-1,1]$. The Lindeberg replacement uses boundedness, the influence estimate and the degree tail from \eqref{e:noise}. The analytic continuation of the marked identities applies to the absolute values of the clipped extensions, since they are bounded continuous functions of the signed entries. The signed extensions themselves have limiting second moments of increments bounded by $C|s-t|^{2\alpha}$ by the rotation argument in \cite[Corollary 4.3]{rough}. Since $2\alpha>1$, there is a continuous modification. The absolute values satisfy the marked predictions and the same moment estimate, hence are constant by \cite[Theorem 4.1]{rough}. A continuous real path of constant magnitude is constant, including when the magnitude is zero. The two-column transfer therefore gives the same conclusion for the signed choice.
+
+Now $1-(1-q/2)^{|B|}\ge1-\exp(-|B|/(2m_d))$. Taking the limit in this lower bound proves the support assertion. For signed $F$ at $m_d=1$ all nonconstant Walsh terms therefore have vanishing total mass, using tightness to pass to subsequences. The mean of $R^{ab}$ equals that of $X^{ab}$. Replica exchangeability gives the simultaneous conclusion for finitely many entries by a union bound, and the local signed law then gives the global limit.
+\end{proof}
+
+\paragraph{Remaining issue.}
+If the global signed conclusion fails, a subsequence must retain positive mass on nonconstant degrees. At any scale for which the rescaled spectrum has a weak limit retaining a positive part of that mass on strictly positive degrees, this limit violates \eqref{e:power} for every $\alpha\in(\alpha_*,1)$. The argument gives no universal upper bound on those tails.
+
+\begin{thebibliography}{9}\small
+\bibitem{area} EA project. \emph{Uniform control over coordinate translations at zero field}. \texttt{EA\_zero\_axis\_v1.tex}.
+\bibitem{stars} EA project. \texttt{EA\_zero\_stars.tex}.
+\bibitem{rare} EA project. \texttt{EA\_zero\_rare.tex}.
+\bibitem{local} EA project. \texttt{EA\_zero\_RPC.tex}.
+\bibitem{marks} EA project. \texttt{EA\_abs\_marks.tex}.
+\bibitem{rotation} EA project. \texttt{EA\_gaussian\_rotation.tex}.
+\bibitem{paths} EA project. \texttt{EA\_marked\_paths.tex}.
+\bibitem{rough} EA project. \texttt{EA\_rough\_rigidity.tex}.
+\end{thebibliography}
+\end{document}

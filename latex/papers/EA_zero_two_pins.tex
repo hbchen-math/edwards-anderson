@@ -1,0 +1,301 @@
+\documentclass[11pt]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,microtype}
+\usepackage[a4paper,margin=1.04in]{geometry}
+\usepackage[colorlinks=true,allcolors=blue]{hyperref}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{proposition}[theorem]{Proposition}
+\newcommand{\E}{\mathbb E}
+\newcommand{\PP}{\mathbb P}
+\newcommand{\R}{\mathbb R}
+\newcommand{\C}{\mathbb C}
+\newcommand{\one}{\mathbf 1}
+\newcommand{\av}[1]{\langle #1\rangle}
+\newcommand{\dd}{\,\mathrm d}
+\newcommand{\op}{\mathrm{op}}
+\newcommand{\HS}{\mathrm{HS}}
+\newcommand{\tr}{\operatorname{tr}}
+\newcommand{\dist}{\operatorname{dist}}
+\newcommand{\Lip}{\operatorname{Lip}}
+\newcommand{\GG}{\mathsf{GG}}
+\newcommand{\pn}[1]{\|#1\|_{2,n}}
+\newcommand{\sgn}{\operatorname{sgn}}
+\numberwithin{equation}{section}
+\setlength{\emergencystretch}{1em}
+\title{Conditioning on local overlap events by adjoining two spins\\
+\large Neighboring spins can approximate odd functions of reference overlaps}
+\author{EA project research draft}
+\date{19 December 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+In the zero-field Gaussian Edwards--Anderson model at $\beta>1$ we fix finitely many independent reference samples. One can choose a neighboring spin whose value on a new Gibbs sample predicts any prescribed odd sign function of its local overlaps with the references, provided the function is almost surely continuous in the limiting law. There are at least $d^{1-\eta}$ such choices for any fixed $\eta>0$, with vanishing error. Two spins can therefore select an overlap event disjoint from its negative, and a product of two spins can select a symmetric event. For an interval of positive overlaps with positive Parisi mass the corresponding pinned Gibbs measure approaches the conditioned Gibbs measure in total variation. The proof uses conditional Gaussian fields and a linear prediction argument on an ultrametric tree.
+\end{abstract}
+
+\section{Statements}
+Consider products of $d$ cycles of lengths at least two. Use independent centered Gaussian couplings $w_{ij}$ of variance $B/m$ in the Ising exponent on unordered nearest-neighbor edges, with $m\in[d,2d]$ the degree, $B=\beta^2$ and $\beta>1$ fixed. There are no external fields. Write $G_w$ for the Gibbs measure. Conditional on $w$, all reference samples $\sigma^a$ and a fresh sample $\tau$ are independent with this law. At a prescribed site $x$ let
+\begin{equation*}
+ R_x^{ab}=m^{-1}\sum_{j\sim x}\sigma_j^a\sigma_j^b,\qquad
+ R_x^{a,\tau}=m^{-1}\sum_{j\sim x}\sigma_j^a\tau_j,\qquad
+ U(\tau)=(R_x^{a,\tau})_{a=1}^r.
+\end{equation*}
+
+The number of references $r\ge1$ is fixed. Write $G_w(E)$ for the probability of an event of $\tau$ with all references held fixed, and $\E$ for expectation over the disorder and any indicated samples. The candidate sites will be
+\begin{equation*}
+ \mathcal N_x=\{x+e_j:1\le j\le d\}.
+\end{equation*}
+These are $d$ neighbors at pairwise distance two. In particular their incident edge sets are disjoint.
+
+We use the following project inputs.
+\begin{enumerate}
+ \item By \cite{local} the array $R_x$ converges on every fixed set of labels to a signed cascade $T_{ab}=\xi_a\xi_b Q_{ab}$, with $\xi_a$ independent fair signs independent of the nonnegative ultrametric array $Q$ with diagonal one. Its off-diagonal law $\mu$ has no atom at zero. The law of $(T_{a,r+1})_{a=1}^r$ is denoted by $\lambda_r$.
+ \item For each fixed $\delta>0$ there is $a_\delta>0$ with
+ \begin{equation}\label{e:neighbor}
+  \sup_{z\in\mathcal N_x}
+  \PP(|R_x^{12}-R_z^{12}|>\delta)\le d^{-a_\delta}
+ \end{equation}
+ for large $d$ by \cite{neighbor}. All these estimates are uniform over the side lengths.
+\end{enumerate}
+
+\begin{theorem}\label{t:odd}
+Let $b:[-1,1]^r\to\{-1,1\}$ be Borel, continuous at $\lambda_r$-almost every point, with $b(-u)=-b(u)$ for $u\ne0$. For $0<\eta<1$ let $N=\lfloor d^{1-\eta}\rfloor$. Then
+\begin{equation}\label{e:odd}
+ \E\min_{\substack{Z\subset\mathcal N_x\\|Z|=N}}\
+     \max_{z\in Z} G_w\{\tau_z\ne b(U(\tau))\}\longrightarrow0 .
+\end{equation}
+
+In particular the sites can be chosen measurably using only the disorder and the $r$ references, without the fresh sample.
+\end{theorem}
+
+\begin{theorem}\label{t:events}
+Let $A\subset[-1,1]^r$ be Borel with $\lambda_r(\partial A)=0$, using relative boundary, and put $E=\{\tau:U(\tau)\in A\}$.
+\begin{enumerate}
+ \item If $A\cap(-A)=\varnothing$, there are two distinct sites $z,z'\in\mathcal N_x$ determined by the disorder and the references such that with $P=\{\tau_z=\tau_{z'}=+1\}$,
+ \begin{equation}\label{e:prob}
+ \E G_w(E\triangle P)\longrightarrow0 .
+ \end{equation}
+ \item If $A=-A$, the same conclusion holds with $P=\{\tau_z\tau_{z'}=+1\}$.
+\end{enumerate}
+In both cases
+\begin{equation}\label{e:tv}
+ \E\left[G_w(E)
+ \big\|G_w(\cdot\mid E)-G_w(\cdot\mid P)\big\|_{\rm TV}\right]\to0.
+\end{equation}
+A conditional measure on an empty event can be set arbitrarily. If
+\begin{equation}\label{e:mass}
+ \lim_{\delta\downarrow0}\limsup_d\PP\{G_w(E)\le\delta\}=0,
+\end{equation}
+the same conclusion holds without the prefactor $G_w(E)$.
+\end{theorem}
+The disjointness in part one is necessary up to negligible mass for a fixed spin assignment since its reversal is disjoint. The constraint in part two leaves both global orientations available. An assignment of two spin values and a constraint on their product are different forms of conditioning.
+
+
+\begin{corollary}\label{c:one}
+For $r=1$ and any continuity set $I\subset (0,1]$ with $\mu(I)>0$, the event $R_x^{1,\tau}\in I$ can be selected by two positive pins with the unweighted conclusion of \eqref{e:tv}. In particular this applies to $\{R_x^{1,\tau}>q\}$ at every positive continuity point $q$ with positive upper mass. The event $|R_x^{1,\tau}|\in I$ admits the same approximation by a spin product constraint.
+\end{corollary}
+
+\section{Selecting a spin for a linear test}
+Here the number of old samples is any fixed $l\ge1$. Let $c_a$, $1\le a\le l$, be real coefficients with $|c_a|\le1$ chosen as deterministic functions of the old spin samples alone. Define
+\begin{equation*}
+ F_v(\tau)=\sum_{a=1}^l c_a R_v^{a,\tau},\qquad
+ h_j=\sum_{a=1}^l c_a\sigma_j^a .
+\end{equation*}
+
+\begin{lemma}\label{l:linear}
+For each $\rho>0$ and $N=\lfloor d^{1-\eta}\rfloor$ as above, uniformly over the coefficient rules,
+\begin{equation}\label{e:lin}
+ \E\min_{\substack{Z\subset\mathcal N_x\\|Z|=N}}\max_{z\in Z}
+ G_w\{|F_x(\tau)|\ge\rho,\ \tau_z\ne\sgn F_x(\tau)\}
+ \longrightarrow0.
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+We give the conditional version of the field tilt of \cite{tilt}. For a list of spins $\omega=(\sigma^1,\ldots,\sigma^l)$ let $\E_\omega$ mean expectation of the disorder conditional on this list in the original joint law. Denote by $\mathcal G$ the original disorder law and put
+\begin{equation*}
+ \mathcal Z(w)=\sum_\sigma \exp\left(\sum_{e=ij} w_e\sigma_i\sigma_j\right).
+\end{equation*}
+
+The conditional density relative to $\mathcal G$ is proportional to
+\begin{equation*}
+ q_\omega(w)=
+ \frac{\exp(\sum_{e=ij}w_e\sum_{a=1}^l\sigma_i^a\sigma_j^a)}
+      {\mathcal Z(w)^l}.
+\end{equation*}
+The logarithm of this function is concave, with partial derivatives bounded by $2l$ in absolute value. The conditional law and all its linear tilts thus have negative log Hessian at least $(m/B)I$. We will use their Poincar\'e inequality with constant $B/m$. In particular any linear form with coefficient vector $u$ is sub-Gaussian about its conditional mean with variance proxy $B|u|^2/m$, by integrating the variance bound under further linear tilts.
+
+Take $t=c\sqrt{\log d}$ with $c>0$ sufficiently small depending on $B,l,\eta$. For $z\in\mathcal N_x$ use
+\begin{equation*}
+ L_z=\frac{\exp(t\sum_{j\sim z} w_{zj} h_j)}
+             {\E_\omega\exp(t\sum_{j\sim z} w_{zj} h_j)},\qquad
+ L=\frac1d\sum_{z\in\mathcal N_x} L_z .
+\end{equation*}
+In these conditional calculations the $h_j$ are fixed, with $|h_j|\le l$. Jensen in the denominator and the conditional sub-Gaussian bound in the numerator give
+\begin{equation}\label{e:single}
+ \E_\omega L_z^2\le e^{2Bl^2t^2}\le d^{\eta/8}
+\end{equation}
+by choice of $c$.
+
+Although the conditional bond sets are generally dependent, their coordinate subspaces are orthogonal for different candidate sites. Thus the squared gradient of $L$ has no cross terms and
+\begin{equation}\label{e:average}
+ \E_\omega(L-1)^2
+ \le (B/m)\E_\omega|\nabla L|^2
+ \le B t^2 l^2 d^{-1+\eta/8}.
+\end{equation}
+The normalization in $L_z$ is constant in this gradient because the old spins are held fixed. No independence of bond sets under the conditional law is being used.
+
+Fix $z$ and multiply the original joint law, including the fresh sample, by $L_z$. We denote the resulting law by $\PP_z$. Its marginal on the old spins is unchanged. We need two estimates, one for the additional spin and one for the field at the candidate site.
+
+First, on integrating the disorder given $\omega,\tau$, the density relative to the ordinary spin law is at most
+\begin{equation}\label{e:spin}
+ \E_{\omega,\tau} L_z\le \exp(C_{B,l}t).
+\end{equation}
+Indeed write $u$ for the coefficient vector of the exponent in the numerator of $L_z$, so $\|u\|_1\le t m l$. Completing the Gaussian square gives
+\begin{equation*}
+ \log\E_\omega e^{u\cdot w}
+  =\frac{B|u|^2}{2m}
+   +\log\frac{\int q_\omega(w+Bu/m)\dd\mathcal G(w)}
+                   {\int q_\omega(w)\dd\mathcal G(w)} .
+\end{equation*}
+The second term has absolute value at most $2l B\|u\|_1/m$. The analogous expression with $\tau$ appended has the same quadratic term and derivative bound $2(l+1)$. Their difference proves \eqref{e:spin}. In particular \eqref{e:neighbor} and a union bound on the $l$ entries give
+\begin{equation}\label{e:near}
+ \PP_z\{|F_x(\tau)-F_z(\tau)|>\rho/2\}=o(1)
+\end{equation}
+uniformly over the rules and sites.
+
+Second, at fixed $\omega,\tau$ the conditional disorder under $\PP_z$ has density proportional to $e^{u\cdot w}q_{\omega,\tau}(w)$ relative to $\mathcal G$. Its mean on each bond differs from $Bu_e/m$ by at most $2(l+1)B/m$ by Gaussian integration by parts. The field
+\begin{equation*}
+ H_z(\tau)=\sum_{j\sim z} w_{zj}\tau_j
+\end{equation*}
+therefore has mean within $2(l+1)B$ of $BtF_z(\tau)$, and sub-Gaussian variance proxy $B$. Except with probability $2e^{-c_{B,\rho}t^2}$, whenever $|F_z(\tau)|\ge\rho/2$ it follows for large $d$ that
+\begin{equation*}
+ H_z(\tau)\sgn F_z(\tau)\ge Bt\rho/4 .
+\end{equation*}
+Under $\PP_z$ the fresh sample still has law $G_w$ given $\omega,w$, as the density $L_z$ does not use $\tau$. Given its spins other than $\tau_z$, both $H_z(\tau)$ and $F_z(\tau)$ are fixed. The Gibbs conditional probability of a wrong sign on the last display is at most $e^{-Bt\rho/2}$. We use this conditional bound only for the error against $\sgn F_z$ on the field and margin event defined by $H_z,F_z$, and add the discrepancy in \eqref{e:near} by a union bound, since $F_x$ can depend on $\tau_z$. This proves
+\begin{equation*}
+ \sup_z \E L_z p_z=o(1),\qquad
+ p_z=G_w\{|F_x(\tau)|\ge\rho,\ \tau_z\ne\sgn F_x(\tau)\}.
+\end{equation*}
+
+For any fixed $\epsilon>0$, with probability tending to one the average of $L_z\one_{\{p_z>\epsilon\}}$ over the $d$ sites is at most $1/4$ by Markov's inequality. On the same high probability event $L\ge3/4$ by \eqref{e:average}, and $\sum_z L_z^2\le d^{1+\eta/2}$ by \eqref{e:single}. Thus by Cauchy--Schwarz,
+
+\begin{equation*}
+ \#\{z:p_z\le\epsilon\}
+ \ge \frac{(d/2)^2}{d^{1+\eta/2}}
+ \ge N
+\end{equation*}
+for large $d$. This proves \eqref{e:lin} in probability and hence in expectation by boundedness.
+\end{proof}
+
+\section{Linear prediction on a signed tree}
+We next show why linear tests on a larger but fixed set of old labels suffice. Only the limiting arrays are used in this section.
+
+For a signed cascade $T$ as in the first input, put
+\begin{equation*}
+ b_i=b((T_{ai})_{a=1}^r)\qquad(i>r).
+\end{equation*}
+For any finite number of labels one can realize $T$ by unit vectors $x_i$ as follows. At $s\in[0,1]$, group the labels into classes defined by $Q_{ij}\ge s$, and label each class by its least member. Write $C_s(i)$ for the resulting index. Use the vector-valued $L^2([0,1])$ space with as many coordinates as labels and take
+\begin{equation*}
+ x_i(s)=\xi_i e_{C_s(i)}.
+\end{equation*}
+Their inner products are $T_{ij}$. The representation need not be determined by the entries alone for the next existence argument.
+
+\begin{lemma}\label{l:teacher}
+Given $\epsilon>0$ there exists $K<\infty$ such that on every finite set of the first $r+M$ labels one can find a vector $h$ in this representation with
+\begin{equation}\label{e:teacher}
+ \|h\|\le K,\quad |\langle h,x_i\rangle|\le1,\qquad
+ \E\sum_{i=r+1}^{r+M}\one_{\{\langle h,x_i\rangle\ne b_i\}}\le M\epsilon .
+\end{equation}
+Here $h$ may use the whole tree and its signs. The same bound $K$ works for every $M$.
+\end{lemma}
+
+\begin{proof}
+Let $a_0=1/J$ for a positive integer $J$. Take a shift $u$ uniform on $(0,a_0)$ and round each $t\in[0,1]$ to
+\begin{equation*}
+ D_u(t)=a_0\sum_{j=0}^{J-1}\one_{\{t\ge u+j a_0\}}.
+\end{equation*}
+The error is at most $a_0$. Consider the quantity, averaged over $u$ for a fixed tree,
+\begin{equation}\label{e:target}
+ \xi_i\one_{\{Q_{1i}\ge u\}}\,
+ b\big((\xi_a D_u(Q_{ai}))_{a=1}^r\big).
+\end{equation}
+Its average has absolute value at most one. Since $Q_{1i}>0$ almost surely and $b$ is a sign function continuous almost surely at the original and negated vectors, for large $J$ expression \eqref{e:target} equals $b_i$ for all shifts except on an event of probability at most $\epsilon$. This uses oddness of $b$ and the fact that a continuous point of a sign function has a neighborhood of constancy. Both the vector and its negation have law $\lambda_r$ by the fair sign of label $i$. The exceptional probability is uniform in $M,i$ by exchangeability.
+
+For fixed anchor signs, the expression apart from the factor $\xi_i$ is a multilinear polynomial in the $rJ$ Boolean threshold indicators $\one_{\{Q_{ai}\ge u+j a_0\}}$. Indeed any function on a finite Boolean cube has such a representation by expanding the indicator of each pattern. Use the factor $\one_{\{Q_{1i}\ge u\}}$ explicitly, so every monomial has at least one threshold. The sum of absolute coefficients is bounded by a constant depending on $J,r$ only.
+
+In any one monomial choose a deepest threshold, say $s=u+j a_0$ with anchor $a$. By nesting, if this anchor belongs to all the other required classes then the product is just $\one_{\{Q_{ai}\ge s\}}$. Otherwise the product is zero. Let $I(s)$ be the indicator of that compatibility, independent of the tested label $i$. Multiplying by $\xi_i$ and averaging the monomial over the uniform shift gives an inner product against $x_i$ of the vector function
+\begin{equation*}
+ a_0^{-1}\one_{\{j a_0<s<(j+1)a_0\}}\ I(s)e_{C_s(a)} .
+\end{equation*}
+It has norm at most $a_0^{-1/2}$. Add these vector functions with the polynomial coefficients to get $h$. Its norm is bounded independently of the size of the tree and its values are precisely the averaged targets. This proves \eqref{e:teacher}.
+\end{proof}
+
+\begin{lemma}\label{l:learn}
+For every $\epsilon>0$ there are an integer $l\ge r$ and coefficients $c_a$, $|c_a|\le1$ for $1\le a\le l$, computed from the entries on the first $l$ labels, such that
+\begin{equation*}
+ \PP\left\{b_{l+1}\sum_{a=1}^l c_a T_{a,l+1}<1\right\}\le\epsilon .
+\end{equation*}
+The computation uses only continuous operations and evaluations of $b$ on the overlap vector of a subsequent old label with the $r$ reference labels.
+\end{lemma}
+\begin{proof}
+Take a tree on $r+M$ labels. Start with $p_{r+1}=0$, and for $i=r+1,\ldots,r+M$ use a clipped perceptron update
+\begin{equation*}
+ \gamma_i=[2-b_i\langle p_i,x_i\rangle]_{[0,1]},
+ \qquad
+ p_{i+1}=p_i+\gamma_i b_i x_i.
+\end{equation*}
+
+The scores are computed from the signed entries alone using
+$\langle p_i,x_i\rangle=\sum_{r<j<i}\gamma_j b_j T_{ji}$. When $\gamma_i>0$ the signed margin is at most two, hence $\|p_{i+1}\|^2-\|p_i\|^2\le5\gamma_i$. Put $S=\sum_i\gamma_i$. For the vector $h$ of Lemma~\ref{l:teacher} at tolerance $\epsilon/8$ let $D$ count the exceptions there. Then
+\begin{equation*}
+ S-2D\le\langle p_{r+M+1},h\rangle\le K\sqrt{5 S}
+ \le S/2+5K^2/2 .
+\end{equation*}
+It follows that $\E S/M\le5K^2/M+\epsilon/2$. Take $M$ so large that this is at most $\epsilon$. For some deterministic $i$ we then have $\E\gamma_i\le\epsilon$, and $\gamma_i=1$ whenever the signed margin is less than one. Choose $l=i-1$ and the coefficients of $p_i$ with zero coefficients on the references.
+\end{proof}
+
+\section{Transfer to the finite model}
+\begin{proof}[Proof of Theorem~\ref{t:odd}]
+Fix $\epsilon>0$. Use the computation from Lemma~\ref{l:learn} on the finite-system local array $R_x$ in place of $T$. The resulting coefficients depend only on the spin samples. The expectation of the final clipped update for the fresh sample converges to the corresponding expectation for the signed tree. Indeed the joint array converges, the computation uses finitely many continuous operations and sign evaluations continuous almost surely in the limit, and the update is bounded. Hence
+\begin{equation*}
+ \limsup_d \E G_w\{b(U(\tau)) F_x(\tau)<1\}\le\epsilon
+\end{equation*}
+by the bound on that expected update in the proof of Lemma~\ref{l:learn}.
+
+On the complementary margin event, $|F_x(\tau)|\ge1$ and its sign agrees with the target. Thus for each $z$, the error in \eqref{e:odd} is bounded above by the Gibbs probability of margin failure plus the error in \eqref{e:lin} at $\rho=1$. Taking the minimax over the same candidate sets gives an upper limit at most $\epsilon$ after expectation. On the left side the additional samples used in constructing $F_x$ are irrelevant. In particular the minimizing set on the left can always be chosen using only the first $r$ references and the disorder, with a deterministic ordering to resolve ties. Sending $\epsilon$ to zero proves the result.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{t:events}]
+Define $s(u)$ to equal the sign of the first nonzero coordinate of $u$, choosing one at the origin. This odd function off the origin is continuous $\lambda_r$-almost surely since the first coordinate is nonzero almost surely. In the disjoint case take $b_1=+1$ on $A$, $b_1=-1$ on $-A$, and $b_1=s$ elsewhere. Take $b_2=b_1$ on $A\cup(-A)$ and $b_2=-b_1$ elsewhere. Then both are positive exactly on $A$. In the symmetric case take $b_1=s$ and $b_2=s(2\one_A-1)$. Then $b_1b_2=1$ exactly on $A$. The discontinuities of each function are contained in the union of the two boundaries and the event of zero first coordinate, a $\lambda_r$-null set since $\lambda_r$ is symmetric. Both functions meet Theorem~\ref{t:odd}. Select a site from each minimizing set, choosing distinct sites as the sizes grow. A union bound gives \eqref{e:prob}.
+
+For clarity, letting $c=\av{\sigma_z\sigma_{z'}}$, the ordinary Gibbs probabilities of the two choices of $P$ are $(1+c)/4$ and $(1+c)/2$, respectively, by spin reversal. Both are positive because the sites are distinct and the finite Gibbs measure has full support.
+
+The pinned measure is $G_w(\dd\tau)\one_P/G_w(P)$ for the corresponding event. For two nonempty events the total variation of their conditioned measures is
+\begin{equation*}
+ 1-\frac{G_w(E\cap P)}{\max(G_w(E),G_w(P))}
+ \le \frac{G_w(E\triangle P)}{G_w(E)}.
+\end{equation*}
+This follows by integrating the common mass of their densities. This proves \eqref{e:tv}. Splitting according to $G_w(E)\le\delta$ proves the last assertion using \eqref{e:mass}.
+\end{proof}
+
+\begin{proof}[Proof of Corollary~\ref{c:one}]
+The indicated sets are continuity sets for the signed one-pair law, since $\mu\{0\}=0$. Put $a=\mu(I)>0$ and $M_d=G_w\{|R_x^{1,\tau}|\in I\}$. Then for any fixed positive integer $k$, conditional independence and the finite-array limit show that
+\begin{equation*}
+ \lim_d \E (1-M_d)^k=\prod_{j=1}^k(1-a/j).
+\end{equation*}
+In fact in the cascade, given that none of labels $2,\ldots,j$ has magnitude in $I$ with label one, the probability that label $j+1$ does is $a/j$ by the cascade prediction identity. The product tends to zero. Since
+$\PP(M_d\le\delta)\le(1-\delta)^{-k}\E(1-M_d)^k$, this yields \eqref{e:mass} for the magnitude event by sending $\delta$ down to zero and then $k$ to infinity. For the positive event its probability at fixed disorder and reference equals $M_d/2$ by reversal of $\tau$. Thus \eqref{e:mass} holds there as well.
+\end{proof}
+
+
+\paragraph{Scope.}
+Here the sites used as pins are chosen after the disorder and references are specified. The estimates do not assert that two sites fixed in advance accomplish this conditioning. The conditioning concerns the local overlap with a fixed center. The approximation is in total variation on the entire finite spin space, before taking any projection of the conditioned measure.
+
+\begin{thebibliography}{9}\small
+\bibitem{local} EA project. \texttt{EA\_zero\_RPC.tex}.
+\bibitem{neighbor} EA project. \texttt{EA\_zero\_unclipped.tex}.
+\bibitem{tilt} EA project. \texttt{EA\_zero\_lifted\_tilt.tex}.
+\end{thebibliography}
+\end{document}

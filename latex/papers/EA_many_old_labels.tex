@@ -1,0 +1,132 @@
+\documentclass[11pt]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,booktabs,microtype}
+\usepackage[a4paper,margin=1.08in]{geometry}
+\usepackage[colorlinks=true,allcolors=blue]{hyperref}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{proposition}[theorem]{Proposition}
+\newcommand{\E}{\mathbb E}
+\newcommand{\PP}{\mathbb P}
+\newcommand{\R}{\mathbb R}
+\newcommand{\Var}{\operatorname{Var}}
+\newcommand{\tr}{\operatorname{tr}}
+\newcommand{\op}{\mathrm{op}}
+\newcommand{\HS}{\mathrm{HS}}
+\newcommand{\one}{\mathbf 1}
+\newcommand{\av}[1]{\langle #1\rangle}
+\newcommand{\dd}{\,\mathrm d}
+\numberwithin{equation}{section}
+\setlength{\emergencystretch}{1em}
+\newcommand{\Cov}{\operatorname{Cov}}
+
+\newcommand{\T}{\mathsf T}
+\newcommand{\Lo}{\mathsf L}
+\newcommand{\Hi}{\mathsf H}
+\newcommand{\Df}{\mathsf D}
+\newcommand{\Er}{\mathsf E}
+\title{Polynomial predictions with many old labels\\
+\large One aggregate estimate for repeated restrictions}
+\author{EA project research notes}
+\date{December 2026}
+\begin{document}
+\maketitle
+
+\begin{abstract}
+We extend the arbitrarily precise joint polynomial predictions for the Gaussian Edwards--Anderson model to marks using polynomially many additional labels. Each repeated condition can involve all the fixed labels and its own bounded block of extra labels. The different conditions need not be identical. Integrating the blocks first gives a product of conditional probabilities. A single estimate on the sum of the failure probabilities bounds the analytic extension of the whole product. Consequently the number of blocks does not enter the local interpolation parameters.
+\end{abstract}
+
+\section{Statement}
+
+Use the notation, Gaussian model, active set, parameter range and geometry of \cite[Theorems 1.1 and 4.1]{poly}. Thus $k=\lfloor d/\log^4d\rfloor$. Take fixed $q\ge1$ and $q$ roots of pairwise distance at most $k$ differing only in active coordinates. Let $Q_x^{ab}$ be the translated positive semidefinite array of diagonal one constructed there, and write $Q^{ab}$ for its vector at the $q$ roots. The letter $P$ denotes the corresponding projected field.
+
+Fix $C,B>0$ and integers $r_0\ge2$ and $a_0\ge1$. Use $2\le r\le r_0$ fixed labels and additional disjoint blocks $I_1,\ldots,I_m$ of labels with $1\le |I_j|\le a_0$. Set $l=r+\sum_j |I_j|\le d^C$. The blocks and the fixed labels partition $\{1,\ldots,l\}$.
+Take a mark
+\begin{equation}\label{e:old}
+ F=F_0\prod_{j=1}^m(1-H_j),\qquad |F_0|\le1,\qquad 0\le H_j\le1 ,
+\end{equation}
+where $F_0$ uses only the fixed labels and $H_j$ uses only the fixed labels and block $I_j$. These functions may use the corresponding pair fields $Q$ at prescribed sites and other projected marks as in \cite{poly}, with Lipschitz constants at most $d^C$ in maximum norm. We allow up to $d^{10}$ sites per pair in each factor, or in total. In the former case the same proof of the projected identity in \cite{proj} applies by increasing the fixed polynomial in the net count.
+
+\begin{theorem}\label{t:main}
+For all sufficiently large $d$ the parameters defining $Q,P$ can be chosen uniformly so that, for any anchor among the fixed labels, numbered one, and any polynomial $f$ of total degree at most $q$ with absolute coefficient sum at most $d^C$,
+\begin{equation}\label{e:main}
+ \left|l\E_0 F f(Q^{1,l+1})-\sum_{i=2}^l \E_0 F f(Q^{1i})
+             -\E_0 F\,\E_0 f(Q^{12})\right|\le d^{-B}.
+\end{equation}
+The same identity holds for the projected field $P$, with globally bounded marks on its range satisfying the stated hypotheses. The other conclusions of \cite[Theorems 1.1 and 4.1]{poly} are retained with any prescribed fixed precision parameters.
+\end{theorem}
+
+In particular the result applies to $j$ repeated factors $1-H$ in the geometric counting argument, uniformly for $j$ in any prescribed polynomial range. One may use several types of repeated factors simultaneously. The estimate concerns a polynomial in the new pair. The old factors in \eqref{e:old} need no polynomial representation.
+\section{A product of conditional probabilities on a bounded segment}
+
+In proving the theorem, first use $P$ in place of $Q$ everywhere. In a term of \eqref{e:main}, the pair being tested may involve one block label or the new label. Promote that entire block to fixed labels in the first case and include its factor in $F_0$. In the second case include the new label among the fixed labels. This changes their number by at most $a_0+1$. Write $\omega$ for these fixed samples. For the remaining blocks pad with unused independent samples so every block has the same size $a_0$. Given the disorder and $\omega$, the weight of the remaining blocks integrates to
+\begin{equation}\label{e:weight}
+ \mathcal W(\omega)=\prod_{j=1}^{m'} (1-p_j(\omega)),\qquad
+ p_j(\omega)=\nu^{\otimes a_0}\big[H_j(\omega,\cdot)\big],
+\end{equation}
+where $\nu$ is the Gibbs law on the current graph and $m'$ the remaining count. All functions in the following bounded segment calculation ignore the newly inserted spins and modified disorder inputs. We return to this convention in Section 3.
+
+Use the compensated insertion of \cite[Section 2]{buf} on a segment of bounded length. We show that the usual savings for a difference word or a last error letter hold with \eqref{e:weight} included, with the absolute bound taken on the fixed-label test before multiplication by $\mathcal W$. Uniformity in the count $m'$ is essential here.
+
+Let $I$ be the set of unresolved rows in the bounded-segment interpolation, with any other fugacities fixed to real nonnegative arguments. Use the system with all spins of $I$ positive as reference, and denote its law on the remaining spins by $\nu_+$. It is independent of the unexposed crossing bonds and auxiliary fields of $I$ by the compensation. We have conditioned on the internal bonds, whose absolute sum may be taken at most one as in \cite{buf}.
+After dividing out the all-positive contribution, the multiplier on a sample $\sigma$ is
+\[
+ U_x(\sigma)=1+\sum_{\emptyset\ne S\subseteq I} u_S(\sigma)x^S,\qquad
+ x^S=\prod_{i\in S}x_i,\qquad x_i=e^{-2H_i^0}.
+\]
+Here $H_i^0$ is the base field at the row. The coefficients are nonnegative and $u_S$ uses the unexposed rows only in $S$, through the exponential of their linear contributions in the insertion formula of \cite[Section 2]{buf}. With the fixed exterior samples $\omega$ held fixed, write
+\begin{align*}
+ Z(x)&=\nu_+(U_x),\\
+ N_j(x)&=\nu_+^{\otimes a_0}\left[H_j(\omega,\cdot)
+                      \prod_{b=1}^{a_0}U_x(\sigma^b)\right],\\
+ N(x)&=\sum_{j=1}^{m'}N_j(x),\qquad p_* = N(0).
+\end{align*}
+Then $p_j(x)=N_j(x)/Z(x)^{a_0}$ and $p_*=\sum_j p_j(0)$. The value of $H_j$ is fixed at the arguments of the reference system, by the convention of ignoring these insertions. If $p_*=0$, all numerators vanish identically by positivity. Otherwise $N(x)/p_*$ is the average of the same product of $a_0$ factors under the probability obtained by tilting $\nu_+^{\otimes a_0}$ by $\sum_j H_j(\omega,\cdot)$. This tilt is independent of all the unexposed rows.
+For the single-sample polynomial $Z$ and the normalized aggregate $N/p_*$, a coefficient $c$ of a nonconstant monomial with support $S\subseteq I$ therefore satisfies
+\begin{equation}\label{e:row}
+ \E_{\mathrm{rows}} c^u\le \exp(C_{a_0}u^2|S|),\qquad u\ge1 .
+\end{equation}
+Indeed before collecting terms each negative subset in each sample uses a row coefficient of absolute value at most two on every new crossing bond or auxiliary field. Their total variances per row are bounded. Apply Jensen to the indicated probability, use the Gaussian exponential formula and allow at most $2^{a_0|S|}$ choices of subsets. The internal contribution is bounded by a fixed multiple of $a_0$ in the exponent. These estimates do not depend on $p_*$ or on $m'$.
+
+At interpolation level $m_0$ use the coefficient bound $c\le e^{C_1m_0 |S|}$ for both polynomials, with $C_1$ a sufficiently large fixed constant. By \eqref{e:row} failure for a specified coefficient has probability at most $e^{-c_1m_0^2 |S|}$ and involves only rows in $S$. On the complex polydisc $|x_i|\le e^{-(C_1+5)m_0}$, if all the bounds hold,
+\begin{equation}\label{e:aggregate}
+ |Z(x)-1|\le o(1),\qquad
+ \sum_j |N_j(x)-N_j(0)|\le o(1)p_* .
+\end{equation}
+For the second estimate use the nonnegative coefficients to bound the left side by $N(|x|)-N(0)$ and sum the monomials of $N/p_*$. There are at most $(1+a_0)^{|I|}$ monomials, a fixed bound, and $m_0\to\infty$.
+In particular $\sum_j|p_j(x)-p_j(0)|\le o(1)p_*$. Since $0\le p_j(0)\le1$,
+\begin{equation}\label{e:bound}
+ \left|\prod_j(1-p_j(x))\right|
+ \le \prod_j\big(1-p_j(0)+|p_j(x)-p_j(0)|\big)
+ \le \exp(-p_*+o(1)p_*)\le1 .
+\end{equation}
+The cost is thus bounded even when the aggregate failure mass is large. This explains why the estimates have no dependence on the number of blocks.
+
+We spell out the use of these estimates with the bounded-segment proof of \cite[Lemma 2.1]{buf}. Condition on the exterior spins of the fixed labels before testing the rows. The fixed-label contribution has a product numerator from at most $r_0+a_0+1$ samples and a denominator with that same bounded power. Include the coefficients for this numerator in the tests above, as in \cite[Lemma 2.1]{poly}. At a subsequent stage normalize by the numerator evaluated at zero on the unresolved rows. It is still an average of the corresponding products under a probability independent of those rows, since all previously fixed arguments are real. Thus \eqref{e:row} holds with the new fixed label bound. At real arguments the extra product \eqref{e:weight} is between zero and one and the fixed-label numerator at arguments one has bounded moments of any fixed order under the new Gaussian variables. In the good polydisc the extra product is holomorphic and bounded by one by \eqref{e:bound}, so the Cauchy estimate on the fixed-label integrand is unchanged.
+
+If a coefficient fails, take absolute variation on its support, retain the absolute value of the integral on the remaining variables and discard priority requirements for the other coefficients. The failure is determined by the rows on that support. Recompute the reference law, the aggregate tilt and the tests on the remaining variables with the exposed arguments real. This is the same procedure at every step because the fixed-label exterior spins remain fixed and all exposed variables are available in the new reference law.
+The number of choices at each step is bounded independently of $m'$, since just the aggregate polynomial is used. The discarded internal bond event is treated by the same real moment bound. This proves the required bounded-segment estimates, with constants depending on $r_0,a_0$ but independent of $m'$. The exterior fixed-label expectation is taken last.
+
+\section{Completion of the proof}
+
+\begin{proof}[Proof of Theorem~\ref{t:main}]
+Use the proof of \cite[Lemma 2.1]{poly}. For the full no-stop term the product of likelihood factors is a function of the disorder, independent of how many samples are being tested. Take its averaged difference with the desired product in the same second norm of the spin supremum. The extra factors have absolute value at most one. The same observation applies to each averaged prefix before its stopped segment. All prefix terminal factors use only the fixed labels. They ignore the inserted spins and disorder of the stopped segment by the cut construction.
+
+For each stopped segment freeze the modified inputs to their preceding values and each newly inserted spin to plus in the projected marks, including the factors on the additional blocks. This changes the full product by at most $e^{-c d}$ pointwise after decreasing $c>0$. Indeed the coordinate stability is exponential, the Lipschitz constants are polynomial and there are polynomially many factors. This error is integrated in absolute variation only on the bounded segment, at bounded cost by the uniform variation of the field rules and the normalization of the thermal probabilities. The averaged prefix is dominated by its usual envelope. In the frozen test integrate the blocks first and apply Section 2. The same sum over the possible first stops gives arbitrary inverse-power precision. No growth in the number of samples appears except in the harmless freezing error.
+
+Consequently the moment formula of \cite[Section 3]{poly} holds with the marks in \eqref{e:old}. It applies also when the terminal pair includes one of the block labels, by the initial promotion. The averaging of independent center displacements is unchanged since the old mark is fixed before these choices.
+At fixed geometry apply \cite[Theorem 1.1]{proj}, counting all $l$ old labels as distinguished. The budget $O(k\log^2(dl))=o(d)$ holds and the product mark has polynomial Lipschitz constant. For each monomial assign distinct terminals and transfer the identity by the moment formula exactly as in \cite[Section 3]{poly}. The $l$ terms and polynomial coefficient sum cost at most polynomial factors in the precision. This proves the assertion for $P$.
+
+For $Q$ use the ordinary mean square comparison of \cite[Section 4]{poly}. The total number of old coordinates, the factor Lipschitz constants and all norm bounds on the polynomials and their derivatives on the relevant fixed box grow at most polynomially. Thus summing the ordinary replacement errors by Cauchy--Schwarz retains any prescribed precision, after the initial parameters are increased. This proves \eqref{e:main}.
+\end{proof}
+
+The powers in these estimates can all be prescribed before selecting the field rule. The same choice works for every smaller number of labels, fixed-label count and block size within the stated bounds. No estimate for a completely unrestricted mark coupling all the additional labels is asserted here.
+
+\begin{thebibliography}{9}
+\raggedright
+\bibitem{buf} EA project. \texttt{EA\_buffered\_lift.tex}.
+\bibitem{poly} EA project. \texttt{EA\_polynomial\_marks.tex}.
+\bibitem{proj} EA project. \texttt{EA\_local\_disorder\_bridge.tex}.
+\end{thebibliography}
+\end{document}

@@ -1,0 +1,1535 @@
+\documentclass[11pt]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,microtype}
+\usepackage[margin=1.035in]{geometry}
+\usepackage[hidelinks]{hyperref}
+\newcommand{\E}{\mathbb E}
+\newcommand{\Pp}{\mathbb P}
+\newcommand{\R}{\mathbb R}
+\newcommand{\one}{\mathbf 1}
+\newcommand{\Var}{\operatorname{Var}}
+\newcommand{\KL}{\operatorname{KL}}
+\newcommand{\Cov}{\operatorname{Cov}}
+\newcommand{\tr}{\operatorname{tr}}
+\newcommand{\sech}{\operatorname{sech}}
+\newcommand{\av}[1]{\langle #1\rangle}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{remark}[theorem]{Remark}
+\title{Cubic pressure and local overlap order in the\\ high-dimensional Edwards--Anderson model}
+\author{Research note}
+\date{12 December 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+We study the nearest-neighbor Gaussian model on free boxes with $D=2d$, bond variance $1/D$ and $\beta^2=1+(3+\alpha)/D$. After subtracting explicit regular terms from the quenched pressure, the limiting change on scale $D^{-3}$ is $-(\alpha_+)^3/48$. With an additional Gaussian field of variance $y/D^2$, the limit is the minimum over $v\ge0$ of $v^3/3-\alpha v^2/4-yv/2$. At zero field we identify a joint law of local overlaps. For $\alpha>0$ the signs of the overlaps agree across distances of order $\sqrt D$ and $\log\chi/D\to\infty$. We also compute the response to sparse observations on both sides of the shift. The limits are in increasing dimension.
+\end{abstract}
+\section{The model and the order of limits}\label{sec:main}
+
+Let $G$ be a finite subgraph of the nearest-neighbor lattice $\mathbb Z^d$. Take $\beta\ge0$, as we may by Gaussian symmetry. Write $D=2d$, $n=|V(G)|$, $a=\beta/\sqrt D$, $\lambda=\beta^2$ and $c=a^2$. Given independent standard normal variables $J_e$, put
+\begin{equation*}
+ Z=\sum_{\sigma\in\{-1,1\}^{V(G)}}\exp\left(a\sum_{e=ij\in E(G)}J_e\sigma_i\sigma_j\right).
+\end{equation*}
+We write $\av{\cdot}_G$ for expectation under this Gibbs law and $\E$ for disorder expectation. For a vertex set $T$, put $m_G(T)=\av{\prod_{v\in T}\sigma_v}_G$. We use $+$ between vertex sets for symmetric difference, identifying a vertex with its singleton. We abbreviate $m_G(x+y)$ to $m_G(x,y)$, including $m_G(x,x)=1$. Put
+\begin{equation*}
+ X_G(x,y)=\E m_G(x,y)^2,\qquad \chi_x=\sum_y X_G(x,y),\qquad
+ \chi_G=\frac1n\sum_x\chi_x=n\E\av{R_{12}^2}_G ,
+\end{equation*}
+where $R_{12}=n^{-1}\sum_x\sigma_x^1\sigma_x^2$ for two conditionally independent replicas. On the free box $[L]^d$ we write $\chi_{d,L}$ for $\chi_G$. Write $P_G$ for adjacency divided by $D$, and $P$ for full-lattice simple random walk. We keep $D$ fixed when passing to a subgraph. In the incident-bond identities $c=\lambda/D$. In estimates such as $e^{-cD}$, the letters $c$ and $C$ denote positive constants independent of the dimension and the volume unless otherwise indicated.
+
+
+We consider $\lambda=1+s/D+o(D^{-1})$ and write $\alpha=s-3$. All the main limits use $d\to\infty$ on boxes with $L/D^4\to\infty$. One may take upper or lower volume limits first. The observations and auxiliary fields below leave the distribution of the original bonds unchanged.
+
+\subsection*{Results and proof strategy}
+The ordinary pressure and the overlap pressure play different roles. Theorem~\ref{thm:landau10} gives an exact limit for the ordinary pressure. Theorems~\ref{thm:localorder10} and~\ref{thm:spread10} describe two independent replicas from the unperturbed Gibbs measure. With $x$ a uniform site and $m\ge200$ fixed and even, they give
+\begin{equation*}
+ D\left|\sum_iP^m(x,i)\sigma_i^1\sigma_i^2\right|\ \longrightarrow\ \frac{\alpha_+}{2}
+ \quad\text{in }L^2.
+\end{equation*}
+For $\alpha>0$ the signs agree in the limit at any fixed finite list of centers separated by offsets of Euclidean length $O(\sqrt D)$. This implies $D^{-1}\log\chi_{d,L}\to\infty$. It gives no bound uniform over arbitrarily large offsets at a single fixed dimension.
+
+The proof starts with an observation experiment. Given a sample from the Gibbs measure, reveal each spin independently with probability $h/D^2$. In Section~\ref{sec:pin10} we derive an equation for the squared conditional means. It contains an unknown squared correlation $z_{d,L}$ of the original model. In Section~\ref{sec:landau10} we introduce an independent field before sampling. The observation equation gives an upper bound for $z_{d,L}$, and an expansion at one edge relates it to a temperature derivative of the pressure. A comparison along two lines in the temperature and field parameters gives matching bounds. The pressure then determines $z_{d,L}$ and the local overlap. A regression on the exterior of a ball gives the spatial estimate.
+
+For $h>0$ the mean squared prediction, multiplied by $D$, tends at zero field to
+\begin{equation*}
+ \begin{cases}
+ (\alpha+\sqrt{\alpha^2+4h})/2,&\alpha\le0,\\
+ \alpha/2+\sqrt h,&\alpha>0 .
+ \end{cases}
+\end{equation*}
+Section~\ref{sec:ir10} obtains the same result using Gaussian observations, and bounds the pressure increment when the replicas are coupled through the overlap. At $\alpha=0$ this increment is of order $h^{3/2}/D^3$ at coupling $h/D^2$. Theorem~\ref{thm:shiftpress10} and Corollary~\ref{cor:cost10} give the bounds and the corresponding cubic logarithmic cost of a global overlap of order $1/D$. The incident Gaussian and conditional covariance estimates used throughout are in the appendix.
+
+\section{A nonlinear response to sparse observations}\label{sec:pin10}
+
+Draw one sample from the free Gibbs measure with independent Gaussian bonds. Reveal each spin independently with probability $p=h/D^2$ and write $\tau$ for the observations including the revealed set. Conditional on the bonds put
+\begin{equation*}
+ c_T^\tau=\av{\sigma_T\mid\tau},\quad b_i=c_{\{i\}}^\tau,\quad C^\tau_{ij}=c^\tau_{\{i\}+\{j\}},\quad C^0_{ij}=\av{\sigma_i\sigma_j},\quad K^\tau_{ij}=C^\tau_{ij}-b_i b_j .
+\end{equation*}
+Here $+$ means symmetric difference and $\sigma_T$ for a vertex set is the product of its spins. Use simple random walk $P$ on the full lattice, extending functions from the box by zero. Fix an even integer $m\ge200$. Put $n=L^d$, $D=2d$ and
+\begin{gather*}
+ Q_x=D(P^m b^2)_x,\qquad Z_x=D^2\sum_{i,j}P^m(x,i)P^m(x,j)(C^0_{ij})^2,\\
+ f_{d,L}(h)=\frac Dn\sum_i\E b_i^2,\qquad z_{d,L}=\frac1n\sum_x\E Z_x .
+\end{gather*}
+Expectations include the observations. The number $z_{d,L}$ is independent of $h$. Write $\alpha=s-3$ and $g(v,h)=(v+\sqrt{v^2+4h})/2$.
+
+\begin{theorem}\label{thm:pin10}
+Suppose $\lambda=\beta^2=1+s/D+o(D^{-1})$ and $L/D^4\to\infty$. For $s\le3$, locally uniformly in $h\ge0$,
+\begin{equation}\label{eq:pin10-low}
+ f_{d,L}(h)\longrightarrow g(\alpha,h).
+\end{equation}
+For $s>3$ we have $\limsup z_{d,L}\le\alpha^2/4$. Along any sequence with $z_{d,L}\to z$, for every fixed $h>0$,
+\begin{equation}\label{eq:pin10-high}
+ g(\alpha-\sqrt z,h)\le\liminf f_{d,L}(h)\le\limsup f_{d,L}(h)
+ \le\frac{\alpha+\sqrt{\alpha^2+4h-4z}}2 .
+\end{equation}
+Thus the limit is $g(\alpha,h)$ also for $s>3$ if $z=0$. For every $s>3$,
+\begin{equation}\label{eq:pin10-jump}
+ \lim_{h\downarrow0}\liminf_{d\to\infty} f_{d,L}(h)\ge(s-3)/2 .
+\end{equation}
+\end{theorem}
+
+At $s=3$ the limit is $\sqrt h$. For $s<3$ its right derivative at zero is $1/(3-s)$. One may take upper or lower volume limits first. The theorem does not allow sending $h$ to zero at fixed dimension before increasing $d$.
+
+\subsection{Smoothed predictions}
+Write $[\,\cdot\,]$ for expectation including integration of $h$ against the uniform probability on any fixed nondegenerate compact interval of $[0,\infty)$. The notation $[\,\cdot\,]_x$ includes also a uniform site $x$. Until we average over the box the bounds are uniform in finite lattice subgraphs. Constants may depend on the interval, $s$ and $m$. For fixed $j\ge m$ put $W_z^j=(P^jb^2)_z$.
+
+\begin{lemma}\label{lem:pin10-smooth}
+Uniformly in $i,z$,
+\begin{equation}\label{eq:pin10-mom}
+ \E b_i^2\le C/D,\qquad n^{-1}\sum_i\E b_i^4\le C/D^2,\qquad
+ [(W_z^j)^l]\le C D^{-l}\quad(1\le l\le4).
+\end{equation}
+The first two estimates hold pointwise on the interval, with the second averaged over all vertices of the graph of size $n$. One may replace $W_z^j$ by its value with one prescribed star of bonds deleted, keeping the same observation data, at integrated mean absolute cost $O(D^{-20})$. The same estimate holds when dropping a prescribed site from the observations, including when that site was forced to be observed.
+\end{lemma}
+
+\begin{proof}
+\emph{Step 1. Changes under one observation or one star.}
+For any fixed target $Y$ of absolute value at most one depending on spins and bonds but independent of the reveal pattern,
+\begin{equation}\label{eq:pin10-diff}
+ \frac{d}{dp}\E\av{Y\mid\tau}^2
+ =\frac1{1-p}\sum_y\E\frac{\Cov(Y,\sigma_y\mid\tau)^2}{1-b_y^2}.
+\end{equation}
+The quotient is zero for $|b_y|=1$. Indeed the gain is the squared norm of the centered regression on a binary variable. Sum by differentiating the individual Bernoulli probabilities. Thus $\sum_y[\Cov(Y,\sigma_y\mid\tau)^2]\le C D^2$. This works also with prescribed sites observed throughout, summing over the remaining sites.
+
+For $Y=\sigma_i$ use the bound with $i$ absent, at cost at most two by conditioning. Adding $i$ changes $b_y$ by a quantity with conditional second moment $(K^\tau_{iy})^2/(1-b_i^2)\le |K^\tau_{iy}|$, since $|\Cov(X,\sigma_i\mid\tau)|\le 1-b_i^2$ for $|X|\le1$. Since $\sup_y P^j(z,y)\le(m/D)^{m/2}$ by pairing increments, the integrated mean square change averaged with $P^j(z,y)$ is at most $C D^{1-m/4}$ by Cauchy--Schwarz. Use $|u^2-v^2|\le2|u-v|$ on $[-1,1]$ to get the assertion.
+
+Scale the bonds at $i$ by $t\in[0,1]$. Relative to deletion the observation probabilities for each pattern are multiplied by $F_t^\tau/F_t^0$, the ratio of the observed and unobserved partition factors. Each is an average under the respective deleted measure of $\exp(ta\sum_{k\sim i}J_{ik}\sigma_i\sigma_k)$, $a=\beta/\sqrt D$. They and their inverses have bounded moments of every fixed order under the deleted data and independent star Gaussians by Jensen. The same holds for ratios under any of the interpolated laws by changing density. At parameter $t$, apply \eqref{eq:pin10-diff} with $Y=\sigma_i\sigma_k$ to bound the integrated squared covariance with $\sigma_y$, averaged over $y$ with $P^j(z,y)$, by $C D^{2-m/2}$. The derivative of $b_y$ is the sum of these covariances multiplied by $aJ_{ik}$. By Cauchy--Schwarz including the density ratio and Gaussian factor, its averaged absolute expectation under the original or deleted law is at most $C D^{3/2-m/4}$. Integrate in $t$ to conclude.
+
+\smallskip
+\noindent\emph{Step 2. Moment estimates.}
+For a fixed reveal pattern omitting $i$, and a nonnegative test $v$ of the revealed values and the bonds off the star at $i$, we have
+\begin{equation}\label{eq:pin10-star}
+ \E v(b_i^2+c_0 b_i^4)\le \lambda\E v(P b^2)_i
+\end{equation}
+for an absolute $c_0>0$. We give the star argument here. Conditional on all other bonds and using deleted observation probabilities, write $F=F_1^\tau$, $G=F_1^0$, $N=Fb_i$. The function $N$ is odd, $\partial_{J_{ij}}N=a F b_j$, and $F,G$ are even and log convex. Integrate against the probability $\nu$ proportional to $(FG)^{-1}$ times standard Gaussian measure on the star. Put $A=\nu N^2$, $\delta=\nu|\nabla N|^2-A$, $u=\nu\nabla N$, $H=\nabla^2\log F$, $v_0=\nabla\log F$.
+
+The estimate \eqref{eq:boundary-stability} applies since both factors are averages of hyperbolic cosines. It gives
+\begin{equation*}
+ \nu\big((N-u\cdot J)^2+|\nabla N-u|^2+u^\top H u+(u\cdot v_0)^2\big)\le C\delta .
+\end{equation*}
+By conditional Cauchy--Schwarz, $|\partial_uN|\le F(u^\top H u+(u\cdot v_0)^2)^{1/2}$. Since $\nu F^2\le C$ we get $|u|^4\le C\delta$. On $|N-u\cdot J|\ge |N|/2$ use $|N|\le F$ and elsewhere use $F\ge1$. Thus $\nu(N^4/F^2)\le C\delta$ by the Gaussian fourth moment and the bounded density of $\nu$. Restoring the normalizer and summing over observations proves \eqref{eq:pin10-star}.
+
+In \eqref{eq:pin10-star} set $v=1$, averaging over patterns and adding $O(p)$ for observing $i$. Maximizing $\E b_i^2$ gives $M+c_0 M^2\le\lambda M+C p$, hence $M=O(1/D)$. Sum the same inequality over $i$, using the column sums at most one, to get the asserted average fourth moment.
+
+In \eqref{eq:pin10-star} take $v=(W_z^j)^{l-1}$ after star deletion and with $i$ omitted from the reveal pattern. By Step 1 we may restore the original value on the unobserved event at cost $O(D^{-20})$. The contribution from observing $i$ to the left is at most $C p[(W_z^j)^{l-1}]+O(D^{-20})$ by removing the observation. Multiply by $P^j(z,i)$ and sum over $i$, using Jensen for the fourth powers. With $W=W_z^j$ we obtain
+\begin{equation*}
+ [W^l]+c_0[W^{l+1}]\le\lambda[W^{l-1}(P W^j)_z]+C D^{-2}[W^{l-1}]+O(D^{-20}).
+\end{equation*}
+
+At a maximizing $z$ for $M_l=\max_z[W^l]$, the first term on the right is at most $\lambda M_l$ by H\"older. Thus $c_0 M_l^{1+1/l}\le C M_l/D+C D^{-2}M_{l-1}+O(D^{-20})$. Starting with $M_0=1$ gives $M_l=O(D^{-l})$ through $l=4$.
+\end{proof}
+
+\subsection{Products of spins}
+
+We henceforth take a uniform center $x$ in the box. Sites specified by offsets from $x$ are denoted by $i,j,y$ and so forth. We discard missing sites for estimates of nonnegative quantities. All bounds with $[\,\cdot\,]_x$ are uniform in the chosen offsets. Write $\|X\|_r=[|X|^r]_x^{1/r}$.
+
+\begin{lemma}\label{lem:pin10-mark}
+For a nonempty set $T$ of $k$ distinct sites at prescribed offsets, put $M(T)=[(c_T^\tau)^2]_x$. With a fixed polynomial $A(k)$,
+\begin{align*}
+ M(T)&\le A(k)D^{-1},\qquad
+ M(T)\le A(k)D^{-2}\quad(k\ge3),\\
+ M(T)&\le A(k)D^{-2}\quad(k\ge2,\ \text{all distances at least two}),\\
+ M(T)&\le A(k)D^{-5/2}\quad(k\ge3,\ \text{all distances at least two}).
+\end{align*}
+For $i,j$ at distance at least two, $[(C_{ij}^\tau)^4]_x=O(D^{-5/2})$. These bounds and the averaged second and fourth moment bounds on $b_i$ hold also after deleting any one prescribed star with center at fixed offset from $x$, or requiring a prescribed vertex to be unobserved. All bounds for even products hold also for the unconditioned means.
+\end{lemma}
+
+\begin{proof}
+Move $i\in T$, keeping $S=T\setminus\{i\}$ fixed. If $i$ is unobserved, the proof of \eqref{eq:pin10-star} with $N=F c_T^\tau$ and ordinary Poincar\'e gives
+\begin{equation*}
+ [\one_{\{i\ {\rm unobserved}\}}(c_T^\tau)^2]_x
+ \le\lambda\sum_y P(i,y) M(S+\{y\}).
+\end{equation*}
+The derivative now has entries $aF c_{S+\{y\}}^\tau$. When $i$ is observed its contribution is at most $C D^{-2}$, improved to $C D^{-2}(M(S)+M(T)+[b_i^2]_x)$ when $S\ne\varnothing$. Indeed start with $i$ absent. The new mean of $\sigma_S$ has conditional second moment
+\begin{equation*}
+ (c_S^\tau)^2+\frac{(c_T^\tau-b_i c_S^\tau)^2}{1-b_i^2}.
+\end{equation*}
+On $|b_i|\le1/2$ bound the denominator directly and otherwise use $1\le4b_i^2$. Conditioning on absence costs at most two.
+
+Iterate for $m$ steps or until hitting a site of $S$. Missing edges kill the walk. For each other site a hit costs $O_m(D^{-1})$, improved to $O_m(D^{-2})$ at initial distance at least two. For this use the one-step bound, the two- and three-step counts for distinct endpoints, and $\sup P^4\le C/D^2$ thereafter. Upon a hit delete both labels. Drop restrictions at the end by nonnegativity. By \eqref{eq:pin10-diff} with $Y=\sigma_S$ and the maximum atom bound,
+\begin{equation*}
+ \sum_y P^m(i,y) M(S+\{y\})\le 2[(c_S^\tau)^2 W_i^m]_x+O(D^{-40}).
+\end{equation*}
+
+Using $|c_S^\tau|\le1$ gives the first bound. For $k\ge2$ the observed contribution is now $O(A(k)D^{-3})$. We first estimate fourth moments of pairs. Apply Poincar\'e to $N|N|$ with $N=F C^\tau_{ij}$ under the star density proportional to $F^{-3}G^{-1}$ and use Cauchy--Schwarz. With $R(i,j)=\|C^\tau_{ij}\|_4^2$ this gives, for $i\ne j$,
+\begin{equation*}
+ R(i,j)\le C D^{-3/2}+4\lambda\sum_y P(i,y) R(y,j).
+\end{equation*}
+The first term uses the observed second moment just obtained. On iterating $m$ times, hits cost $O(D^{-1})$ or $O(D^{-2})$ as above. For the terminal term use Jensen's inequality and \eqref{eq:pin10-diff} as before, with bounded covariances, to get
+\begin{equation*}
+ \Big(\sum_y P^m(i,y) R(y,j)\Big)^2\le 8[b_j^4 W_i^m]_x+O(D^{-40})=O(D^{-5/2}),
+\end{equation*}
+by H\"older with exponents $4/3,4$. This proves the fourth moment bounds at both distances.
+
+Return to the second moment. For $|S|=1,2$ the terminal term is $O(D^{-2})$ by Cauchy--Schwarz and the fourth moments. Generally it is at most $C D^{-1}M(S)^{3/4}+O(D^{-40})$ by H\"older. For $k\ge3$ the hit cost is $O(A(k)D^{-2})$ by the first bound on the remaining marks. Thus all sets of size at least three first have the bound $A(k)D^{-7/4}$, then $A(k)D^{-2}$ by one more substitution. For separated sets with $k\ge3$, the hit cost improves to $A(k)D^{-3}$ and $M(S)\le A(k)D^{-2}$, giving the last bound. The polynomial can be enlarged at each of this fixed number of substitutions.
+
+Conditioning one site to be unobserved costs at most two. With a star deleted and the remaining data fixed, the Gaussian integral of $F c_T^\tau$ is the deleted mean times $\exp(a^2\deg(i)/2)$. H\"older with the density $F/G$ bounds the second or fourth power of the deleted mean by a constant times the corresponding integral in the restored law, by the moment bounds in Lemma~\ref{lem:pin10-smooth}. This works also when the central spin is observed. Finally conditional Jensen gives the bounds for the unconditioned means.
+\end{proof}
+
+\subsection{Expansion at a vertex}
+
+In the next estimates a test $v$ is either $1$ or a fixed bounded Lipschitz function of $Q_z$ for any prescribed offset $z$ from $x$, or a deterministic average of such tests. The constants are uniform with bounded Lipschitz and supremum norms. In particular by Lemma~\ref{lem:pin10-smooth} we can hold the test fixed when working on an unobserved star by using its value after deletion. For either $r=0$ or $r=\tau$ put $T_{ij}^r=b_i b_j C_{ij}^r$.
+
+\begin{lemma}\label{lem:pin10-cavity}
+With $i,j$ ranging over neighbors of $x$, we have
+\begin{equation}\label{eq:pin10-equation}
+ [v(b_x^2-(P b^2)_x)]_x
+ = [vp]_x+\frac{\alpha}{D}[v(P b^2)_x]_x
+ -D^{-2}\sum_{i\ne j}[v(T_{ij}^0+T_{ij}^\tau)]_x+o(D^{-2}).
+\end{equation}
+For sites $i,j$ at distance at least two,
+\begin{equation}\label{eq:pin10-move}
+ [vT^r_{ij}]_x=\sum_k P(i,k)[vT^r_{kj}]_x+o(D^{-2})
+\end{equation}
+when the offsets are bounded by $4m+4$ in lattice distance. Both estimates also hold after restricting centers to the interior at distance greater than $5m+10$ from the faces of the box.
+\end{lemma}
+
+\begin{proof}
+\emph{Step 1. The denominator and the first two numerators.}
+We may work on these interior centers since the omitted fraction is $O_m(D/L)=o(D^{-3})$. Require $x$ unobserved, marking deleted quantities by a bar. Put $t_i=\tanh(aJ_{xi})$, $t_S=\prod_{i\in S}t_i$, $q=\E t_i^2$, and divide the partition factors by $\prod_i\cosh(aJ_{xi})$. The two normalized factors are then
+\begin{equation*}
+ F_r=1+\sum_{\substack{S\ne\varnothing\\ |S|\ {\rm even}}}t_S\bar c_S^r,\qquad r=0,\tau .
+\end{equation*}
+Here $\bar c_S^0$ is the deleted free mean. Relative to the deleted observation law the density is $F_\tau/F_0$. Conditional on deleted data use $\|\cdot\|_{*,l}$ for the star Gaussian $L^l$ norm.
+For each fixed finite $l\ge2$,
+\begin{equation}\label{eq:pin10-chaos}
+ \Big\|\sum_S t_S a_S\Big\|_{*,l}^2\le\sum_S(C_l/D)^{|S|}a_S^2.
+\end{equation}
+Indeed increase $l$ to an even integer, expand the power to get $\|u+t_i w\|_{*,l}^2\le u^2+C_l w^2/D$ for scalars, and iterate using Minkowski. Also $F_r^{-1}\le\prod_i\cosh(aJ_{xi})$ with bounded moments of every fixed order for large $D$.
+
+Write $\bar{\E}$ for the integrated average of deleted data, including the center and with $x$ unobserved. Let $w$ be the sum of the two bounds on $\|F_r-1\|_{*,l}$ from \eqref{eq:pin10-chaos}, taking square roots. Take $l=64$ below. Then
+\begin{equation*}
+ w\le C,\qquad \bar{\E}w^2=O(D^{-2}),\qquad \bar{\E}w^4=O(D^{-5/2}).
+\end{equation*}
+Indeed the total weights for each size $k$ are bounded by $C^k/k!$. For the fourth power use Jensen with these weights, then Lemma~\ref{lem:pin10-mark} for pairs and the bound on the second moment for larger sets.
+
+Write the numerators as
+\begin{align*}
+ F_\tau b_x &= N_1+N',\qquad N_1=\sum_i t_i\bar b_i,\\
+ F_\tau b_i &= \bar b_i+M_i+M'_i,\qquad M_i=t_i\sum_{j\ne i}t_j\bar b_j .
+\end{align*}
+Let $B^2=D^{-1}\sum_i\bar b_i^2$ and let $R,R_i$ be the respective bounds on the norms of $N',M'_i$ in \eqref{eq:pin10-chaos}. All their coefficients are products averaged in the deleted state with at least three distinct neighboring marks. For $M'_i$ the marks are $S+\{i\}$ for even $S$ after removal of the displayed terms. Hence
+\begin{equation*}
+ \bar{\E} B^4=O(D^{-2}),\qquad \bar{\E}(R^2+R_i^2)=O(D^{-5/2}),\qquad
+ \|N_1\|_{*,l}\le C B,\quad \|M_i\|_{*,l}\le C B/\sqrt D .
+\end{equation*}
+
+\smallskip
+\noindent\emph{Step 2. Extracting the coefficient of the drift.}
+Use the test $\bar v$ evaluated after deletion. To integrate either squared numerator we need the weight
+\begin{equation*}
+ (F_0 F_\tau)^{-1}=1-(F_0-1)-(F_\tau-1)+E_*,\qquad \|E_*\|_{*,4}\le C w^2 .
+\end{equation*}
+This follows by applying the scalar identity $(1+u)^{-1}=1-u+u^2/(1+u)$ to both factors. In the first numerator the terms involving $N'$ cost $O(\bar{\E}(R^2+wBR))=o(D^{-2})$ by orthogonality in the constant weight. The remainder costs $O(\bar{\E}w^2 B^2)=O(D^{-9/4})$. For the second numerator, the nonconstant part of the weight paired with $\bar b_i^2$ has mean bounded in absolute value by $C w^2 \bar b_i^2$ conditionally. Its other errors, after retaining $\bar b_i^2$ and the unweighted second moment of $M_i$, are bounded in integrated absolute value by
+\begin{equation*}
+ C\bar{\E}\big(R_i^2+w^2\bar b_i^2+w|\bar b_i|(B/\sqrt D+R_i)+wB^2/D\big)=o(D^{-2}).
+\end{equation*}
+Here the three numerator parts have disjoint sets of monomials, $\bar{\E}w^2\bar b_i^2=O(D^{-9/4})$, and we used Cauchy--Schwarz. By sign symmetry only the pair part of $F_r-1$ pairs with $N_1^2$. We have proved, denoting by $[\,\cdot\,]_{x,-}$ the average with the site $x$ forced unobserved without changing the averaging law of $h$,
+\begin{align}
+ [v b_x^2]_{x,-}&=qD\bar{\E}(\bar v B^2)-q^2\sum_{i\ne j}\bar{\E}\big[\bar v\bar b_i\bar b_j(\bar C_{ij}^0+\bar C^\tau_{ij})\big]+o(D^{-2}),\notag\\
+ [v(P b^2)_x]_{x,-}&=(1+(D-1)q^2)\bar{\E}(\bar v B^2)+o(D^{-2}).
+ \label{eq:pin10-star-pair}
+\end{align}
+
+We record the following consequences in the restored law with $x$ unobserved. The bars inside a norm mean functions of the deleted data.
+\begin{equation}\label{eq:pin10-lin}
+ \Big\| b_x-\sum_i aJ_{xi}\bar b_i\Big\|_2=O(D^{-1}),\qquad
+ \|b_y-\bar b_y\|_2=O(D^{-1})\quad(y\ne x).
+\end{equation}
+Indeed the first error has squared norm bounded by $C\bar{\E}(R^2+w^2 B^2+D^{-2} B^2)$, using independence, symmetry and $\E(t_i-aJ_{xi})^2=O(D^{-3})$. For a neighbor use the second expansion. For a nonneighbor $y$, all nonconstant terms of $F_\tau b_y$ involve at least three distinct marks and the general $D^{-2}$ bound of Lemma~\ref{lem:pin10-mark} suffices. In taking these norms the factor $F_\tau/F_0$ is included by conditional H\"older. Deleted quantities alone have all their moment bounds in the restored law since the conditional integral of this factor is bounded.
+
+For the pair terms of \eqref{eq:pin10-star-pair} one may use the restored averages. Indeed replacing $b_i,b_j$ by $\bar b_i,\bar b_j$ against $C^r_{ij}$ costs $o(D^{-2})$ by \eqref{eq:pin10-lin} and H\"older with exponents $2,4,4$ since $\|C^r_{ij}\|_4=O(D^{-5/8})$. The conditional mean of $C^r_{ij}$ times the observation density differs from $\bar C^r_{ij}$ in absolute value by at most $C w\|F_r C^r_{ij}\|_{*,4}$. Indeed the star mean of the numerator is $\bar C^r_{ij}$, and in the remaining factor $1/F_0$ or $F_\tau/F_0^2$ we may subtract one. The integrated second moment of this numerator norm is $O(D^{-2})$ by \eqref{eq:pin10-chaos}. A monomial on $S$ carries marks $S+\{i,j\}$, with the empty set of marks arising only at cost $O(D^{-2})$ and all other sets having at least two separated marks.
+ Thus the integrated error after multiplication by $\bar b_i\bar b_j$ is $O(D^{-17/8})$ by Cauchy--Schwarz, using $\bar{\E}w^2\bar b_i^2=O(D^{-9/4})$ and $|\bar b_j|\le1$.
+
+Forcing $x$ observed gives $\E b_i^2=O(D^{-1})$ for $i\ne x$, by the regression estimate in Lemma~\ref{lem:pin10-mark}, averaged over centers and $h$. Thus removing the restriction on $x$ in the second line and the pair terms costs $O(D^{-3})$ after normalization. In the first line add $[vp]_x+o(D^{-2})$ using Step 1 of Lemma~\ref{lem:pin10-smooth}, since then $b_x^2=1$. Now $Dq/(1+(D-1)q^2)=1+\alpha/D+o(D^{-1})$, by $q=\lambda/D-2\lambda^2/D^2+O(D^{-3})$. Also $\|b_i\|_4\|b_j\|_4\|C^r_{ij}\|_2=O(D^{-2})$. This proves \eqref{eq:pin10-equation}.
+
+\smallskip
+\noindent\emph{Step 3. Moving one index of the pair.}
+Delete the star at $i$ and force $i$ unobserved, now using the bar and the minus sign for this site. The cost of the restriction on the left of \eqref{eq:pin10-move} is $o(D^{-2})$ by the preceding forced observation bound on $b_j$. By \eqref{eq:pin10-lin} and the $2,4,4$ estimate above we may replace $b_i$ by $\sum_k aJ_{ik}\bar b_k$, with $k$ ranging over the neighbors of $i$. Replace $v$ by $\bar v$ before this step. Gaussian integration by parts, including the derivative of the observation probabilities, gives
+\begin{equation*}
+ [v T^r_{ij}]_x=
+ a^2\sum_{k\sim i}
+ \big[\bar v\bar b_k \{ b_j C^r_{kj}
+ + C^r_{ij}(c^\tau_{\{i,j,k\}}-b_j(C^r_{ik}+C^0_{ik}))\}\big]_{x,-}
+ +o(D^{-2}).
+\end{equation*}
+Indeed the logarithmic derivative of the observation probability is $a(C^\tau_{ik}-C^0_{ik})$ and cancels the corresponding conditional term from differentiating $b_j$. The term with three marks costs $O(D^{-1/2-5/8-1})$ by H\"older with $4,4,2$, and the two four-factor terms cost the same by four fourth moments, using $\|C^r_{ik}\|_4=O(D^{-1/2})$. In the leading term replace $\bar b_k$ by $b_k$ by \eqref{eq:pin10-lin}. When $k$ is adjacent to $j$ the resulting bound is only $O(D^{-2})$, but there are at most two such neighbors and their entire terms cost $O(D^{-3/2})$ before averaging over $k$. Restore $v$ and the original reveal law as above. Replacing $\lambda$ by one in this term costs $o(D^{-2})$. This proves \eqref{eq:pin10-move}.
+\end{proof}
+
+\subsection{The averaged equation}
+
+Set
+\begin{equation*}
+ B_x=D^2\sum_{i,j}P^m(x,i)P^m(x,j)b_i b_j C_{ij}^0,\qquad u_i=D b_i^2 .
+\end{equation*}
+Positivity of the covariance matrix of the unconditioned spins and Cauchy--Schwarz give $0\le B_x\le Q_x\sqrt{Z_x}$. We have $[Z_x]_x=O(1)$ by Lemma~\ref{lem:pin10-mark} and the maximum atom bound. In particular
+\begin{equation}\label{eq:pin10-tail}
+ [B_x\one_E]_x\le C[\one_E]_x^{1/4}
+\end{equation}
+for every event $E$, by \eqref{eq:pin10-mom}.
+
+\begin{lemma}\label{lem:pin10-avg}
+For any bounded Lipschitz function $\varphi$,
+\begin{align}
+ D[(P^m\varphi(Q))_x((I-P)u)_x]_x
+ &= [\varphi(Q_x)(h+\alpha Q_x-Q_x^2-B_x)]_x+o(1),\label{eq:pin10-weak}\\
+ [B_x]_x &= z_{d,L}+o(1).\label{eq:pin10-base}
+\end{align}
+In the first equality the left side is nonnegative up to $o(1)$ for increasing $\varphi$ and nonpositive up to $o(1)$ for decreasing $\varphi$.
+\end{lemma}
+
+\begin{proof}
+First take any test $v$ of Lemma~\ref{lem:pin10-cavity}. In the pair term of \eqref{eq:pin10-equation} start the two indices at distinct independent neighbors of $x$ by omitting the equal choices, with their original weights. Move each index for $m-1$ further steps using \eqref{eq:pin10-move}, stopping when the sites become adjacent. Before stopping they cannot coincide. The probability of ever becoming adjacent is $O_m(D^{-1})$ since the unrestricted difference has simple walk law after the combined number $l\ge2$ of steps and $D P^{l+1}(0,0)=O_m(D^{-1})$ for odd $l\ge3$. Each stopped term is $O(D^{-3/2})$ in expectation by H\"older. Dropping all restrictions at terminal time costs $o(D^{-2})$ by the same bounds at adjacency, $O(D^{-2})$ away from adjacency on the omitted fraction $O_m(D^{-1})$, and the bound $P^{2m}(0,0)=O_m(D^{-m})$ for coincidences. Thus the normalized pair sum for $r=0$, multiplied by $D^2$, gives $[v B_x]_x+o(1)$. For $r=\tau$ replace $C^\tau_{ij}$ by $b_i b_j$ after these steps.
+ Indeed \eqref{eq:pin10-diff} with $Y=\sigma_i$ gives $\sum_j[(K^\tau_{ij})^2]\le CD^2$, so the average absolute error with $P^m(x,j)$ is at most $C D^{1-m/4}$. This gives $[v Q_x^2]_x+o(1)$ after scaling. Also $C^0_{ij}=\E[C^\tau_{ij}\mid J,h]$, so the very same bound proves \eqref{eq:pin10-base}.
+
+For the linear term, \eqref{eq:pin10-equation} at any bounded offset $i$ gives $[v(b_i^2-(P b^2)_i)]_x=O(D^{-2})$ by the pair estimates, with $v$ still centered at its original location. Iterate this estimate to replace $D(P b^2)_x$ by $Q_x$ at cost $O_m(D^{-1})$. Consequently
+\begin{equation*}
+ D[v_x((I-P)u)_x]_x=[v_x(h+\alpha Q_x-Q_x^2-B_x)]_x+o(1)
+\end{equation*}
+for the indicated tests. The right side is bounded. Use $v_x=(P^m\varphi(Q))_x$, extending the functions on the full lattice. Moving the kernel to the other factor on the left and summing by parts gives
+\begin{equation*}
+ \frac D2\bigg[\sum_y P(x,y)\big(\varphi(Q_x)-\varphi(Q_y)\big)(Q_x-Q_y)\bigg]_x+o(1),
+\end{equation*}
+where boundary changes cost $O_m(D^3/L)$ since $u,Q\le D$. This proves the signs. In particular, taking $\varphi(t)=\min(t,R)$ on the positive half-line gives a bound $O_R(1/D)$ for the averaged squared difference of the truncated variables across one step. By the triangle inequality the truncations also differ by $o(1)$ in averaged $L^2$ after $m$ steps.
+ For arbitrary fixed bounded Lipschitz $\varphi$, first truncate its argument at $R$, then use \eqref{eq:pin10-mom} and let $R\to\infty$. Thus $(P^m\varphi(Q))_x-\varphi(Q_x)$ tends to zero in averaged probability. The factor it multiplies on the right is uniformly integrable by \eqref{eq:pin10-mom} and \eqref{eq:pin10-tail}. This proves \eqref{eq:pin10-weak}.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:pin10}]
+On an interval $[a_1,a_2]$ with $a_1>0$ write $f=[Q_x]_x$. This differs from the interval average of $f_{d,L}$ by $o(1)$. The constant test and Jensen's inequality give
+\begin{equation}\label{eq:pin10-balance}
+ [Q_x^2]_x+z_{d,L}=[h]+\alpha f+o(1),\qquad
+ f^2-\alpha f+z_{d,L}\le a_2+o(1).
+\end{equation}
+Minimize the quadratic over $f\ge0$ and take $a_2$ arbitrarily small. This gives $\limsup z_{d,L}\le(\alpha_+)^2/4$. The bound is independent of the interval since $z_{d,L}$ uses the original law.
+
+Use next the decreasing test $\varphi(t)=1/(t+\delta)$ on $t\ge0$ for fixed $\delta>0$. Since $B_x\le Q_x\sqrt{Z_x}$, \eqref{eq:pin10-weak} yields
+\begin{equation*}
+ (a_1-\alpha_+\delta)[(Q_x+\delta)^{-1}]_x+\alpha
+ \le f+\sqrt{z_{d,L}}+o(1).
+\end{equation*}
+For small $\delta$ bound the expectation from below by $1/(f+\delta)$. Along a subsequence with $z_{d,L}\to z$ take any accumulation point $f_*$ of $f$ and let $\delta\downarrow0$. It follows that $f_*>0$ and
+\begin{equation*}
+ g(\alpha-\sqrt z,a_1)\le f_*\le
+ \frac{\alpha+\sqrt{\alpha^2+4a_2-4z}}2 .
+\end{equation*}
+By \eqref{eq:pin10-diff} the response is nondecreasing. Bound it by averages to either side of the prescribed $h>0$, then shrink the intervals. This gives \eqref{eq:pin10-high} and the pointwise limit when $z=0$. At $s\le3$ we have $z=0$, and monotonicity and continuity of the limit imply local uniform convergence including zero, where the prediction vanishes by reversal symmetry. Finally $\alpha-\sqrt z\ge\alpha/2$ for $\alpha>0$, giving \eqref{eq:pin10-jump}.
+\end{proof}
+
+\section{The cubic term in the ordinary pressure and local overlap order}\label{sec:landau10}
+
+The field in this section is an independent quenched field. It is present before drawing any spins. In particular, it does not contain the signal used in a Gaussian observation.
+
+Keep the free boxes and $L/D^4\to\infty$. Use $\alpha$ as the temperature coordinate and denote the bond variance by $t$, so that
+\begin{equation*}
+ \beta^2=1+(3+\alpha)/D,\qquad t=D^{-1}+(3+\alpha)D^{-2}.
+\end{equation*}
+In addition to the bonds, use independent centered Gaussian fields of variance $y/D^2$ at the sites, $y\ge0$. Denote the resulting pressure $n^{-1}\E\log Z$ by $p_D(\alpha,y)$, suppressing $L$. For a standard Gaussian $g$ let
+\begin{align*}
+ T_D(\alpha,y)&=p_D(\alpha,y)-\frac{|E|}{n}\E\log\cosh(\sqrt t\,g)-\frac{y}{2D^2},\\
+ \mathcal F_D(\alpha,y)&=D^3\big(T_D(\alpha,y)-T_D(0,0)\big)+\frac{\alpha}{4}.
+\end{align*}
+The last term compensates the change due to elementary squares. Define the nonnegative number $r$ and the function $\Phi$ by
+\begin{equation*}
+ r=r(\alpha,y)=\frac{\alpha+\sqrt{\alpha^2+8y}}4,\qquad
+ \Phi(\alpha,y)=\min_{v\ge0}\left\{\frac{v^3}3-\frac{\alpha v^2}4-\frac{yv}2\right\}.
+\end{equation*}
+The minimizer is $r$. We use $z_{d,L}$ from Section~\ref{sec:pin10} with the prior now including the field, and $q_{d,L}=D n^{-1}\sum_i\E\av{\sigma_i}^2$.
+
+\begin{theorem}\label{thm:landau10}
+Locally uniformly for $\alpha\in\R$ and $y\ge0$,
+\begin{equation}\label{eq:landau10}
+ \mathcal F_D(\alpha,y)\longrightarrow\Phi(\alpha,y),
+ \qquad z_{d,L}\longrightarrow r(\alpha,y)^2 .
+\end{equation}
+For $y>0$, $q_{d,L}\to r(\alpha,y)$ locally uniformly. At $y=0$ one has $q_{d,L}=0$ in every finite volume, whereas
+\begin{equation}\label{eq:landau10-zero}
+ \Phi(\alpha,0)=-\frac{(\alpha_+)^3}{48},\qquad
+ \lim_{y\downarrow0}\lim_{d\to\infty}q_{d,L}=\frac{\alpha_+}2 .
+\end{equation}
+\end{theorem}
+
+The cubic term is obtained for the original quenched pressure, by subtracting explicitly specified regular terms and an additive constant. The conclusion permits $\alpha$ to be replaced by any sequence tending to $\alpha$, so it includes the $o(D^{-1})$ error in the original window. The order of limits in \eqref{eq:landau10-zero} is essential to the proof.
+
+
+\paragraph{Comparison with the mean-field expression.}
+The polynomial in Theorem~\ref{thm:landau10} can be read off from the replica-symmetric trial pressure for the Sherrington--Kirkpatrick model. To make the comparison explicit, set $\ell=1+\alpha/D$, thus centering the mean-field model at its own critical value, and use trial overlap $v/D$. The expression
+\begin{equation*}
+ \log 2+\E\log\cosh\!\left(g\sqrt{\ell v/D+y/D^2}\right)
+       +\frac{\ell}4(1-v/D)^2
+\end{equation*}
+minus $\log 2+\ell/4+y/(2D^2)$, multiplied by $D^3$, tends to $v^3/3-\alpha v^2/4-yv/2$. This follows locally uniformly for bounded $v\ge0$ from
+$\E\log\cosh(g\sqrt w)=w/2-w^2/4+w^3/3+O(w^4)$, by Taylor's formula with bounded eighth derivative. This comparison of cubic terms uses no assumption of replica symmetry for the lattice model. It gives no control of higher-order terms that distinguish different overlap distributions.
+
+We first give two calculations with the new field. The first will bound $z_{d,L}$ from above using observations, and the second recovers it in the energy by following a correlation away from one edge.
+
+
+\subsection{Sparse observations in an independent Gaussian field}\label{sec:fieldmarks10}
+
+Add $D^{-1}\sqrt y\sum_i g_i\sigma_i$ to the Gibbs exponent, with independent standard Gaussian $g_i$, independent also of the bonds. Both the sample and the conditional law use the same field. Take $y\ge0$ bounded. Keep the notation of Section~\ref{sec:pin10}, now conditioning on both the bonds and the field. Denote the prior mean, before any spins are observed, by $m_i=\av{\sigma_i}$. Set
+\begin{equation*}
+ q_{d,L}=\frac Dn\sum_i\E m_i^2,\qquad
+ B_x^0=D^2\sum_{i,j}P^m(x,i)P^m(x,j)m_i m_j C^0_{ij}.
+\end{equation*}
+As before $C^0$ is the matrix of second moments. In particular it is positive semidefinite.
+
+\begin{proposition}\label{prop:fieldmarks10}
+Under the dimension and volume assumptions of Theorem~\ref{thm:pin10}, for every bounded Lipschitz $\varphi$,
+\begin{align}
+ D[(P^m\varphi(Q))_x((I-P)u)_x]_x
+  &=[\varphi(Q_x)(h+y+\alpha Q_x-Q_x^2-B_x)]_x+o(1),\label{eq:fieldmarks10-post}\\
+ [B_x]_x&=z_{d,L}+o(1),\qquad
+ 2[B_x^0]_x=y+\alpha q_{d,L}+o(1).\label{eq:fieldmarks10-prior}
+\end{align}
+The sign conclusion of Lemma~\ref{lem:pin10-avg} is unchanged. The errors are uniform for bounded $y$ and a fixed averaging interval in $h$.
+\end{proposition}
+
+\begin{proof}
+\emph{Step 1. Bounds for the marks.}
+Lemmas~\ref{lem:pin10-smooth} and~\ref{lem:pin10-mark} still hold, and the prior means satisfy the corresponding bounds by conditional Jensen, also for odd sets. We give the changes. Include the Gaussian $g_i$ of coefficient $\eta=\sqrt y/D$ in the star at $i$. Under deletion of this enlarged star an unobserved $\sigma_i$ is fair and independent. The two partition factors are again averages of hyperbolic cosines, with the variance of each Gaussian linear form bounded by $\lambda+\eta^2$. Thus all moment bounds on the factors and their inverses, and the stability estimate used in \eqref{eq:pin10-star}, are uniform. Indeed each Hessian is a covariance of vectors with squared norm at most $\lambda+\eta^2$. The observation identity \eqref{eq:pin10-diff} is unchanged. Scaling the extra Gaussian in Step~1 of Lemma~\ref{lem:pin10-smooth} uses that identity with target $\sigma_i$ and multiplier $\eta g_i$. Hence the same $O(D^{-20})$ replacement cost holds for deletion of the field alone, the bonds alone or both.
+
+For $N=F b_i$ the additional derivative is $\partial_{g_i}N=\eta F$. Thus the right side of \eqref{eq:pin10-star} gains $\eta^2\E v$. The two scalar estimates and the induction in that lemma are unchanged since $\eta^2=O(D^{-2})$. For $T=S+\{i\}$ with $i\notin S$, the analogous extra derivative is $\eta F c_S^\tau$. It adds at most $\eta^2 M(S)$ to the second moment comparison. This is $O(D^{-2})$ initially and $O(A(|T|)D^{-3})$ once the first bound is available and $S$ is nonempty. In the fourth moment comparison for $T=\{i,j\}$ the extra term after Cauchy--Schwarz and division by $R(i,j)$ is at most $4\eta^2\|b_j\|_4^2=O(D^{-3})$, with no division needed at zero. These errors fit the observed-site terms in the proof of Lemma~\ref{lem:pin10-mark}. The walk iterations and all terminal estimates there therefore give the same exponents.
+
+These averaged bounds apply with the star at a specified offset deleted, including deletion of just the local field. Indeed for any such set of deleted Gaussian coordinates, the integral of the unnormalized $F c_T^\tau$ over them is the deleted mean times the exponential of half the sum of the squared coefficients. The comparison by H\"older with density $F/G$ at the end of Lemma~\ref{lem:pin10-mark} applies pointwise in the remaining data. In particular the deleted site may vary with the center in the spatial average.
+
+\smallskip
+\noindent\emph{Step 2. Restoring the field at one site.}
+We first use the cavity calculation with the field at the expansion site $i$ set to zero, leaving all other fields unchanged. In this law \eqref{eq:pin10-equation} at $i$ and \eqref{eq:pin10-move} moving $i$ hold as written. Indeed the sums over the star have exactly the same parity because the deleted spin is fair when unobserved. The estimates on their coefficients and on the tests are those of Step~1, and differentiating in a bond gives the same spin covariances and observation score. The same calculations apply to the prior with $v=1$, replacing $b$ by $m$, both second moments by $C^0$ and $p$ by zero. For this use the prior bounds from Step~1, without evaluating an interval average at $h=0$. The observation score is zero and the weight on the squared numerators is $F_0^{-2}$.
+
+To restore the field let $t=\tanh(\eta g_i)$ and use undecorated symbols temporarily for quantities with this field deleted. At fixed observations the new values and the density of the new observations relative to the old ones are
+\begin{equation*}
+ c_T^{r,t}=\frac{c_T^r+t c_{T+\{i\}}^r}{1+t c_{\{i\}}^r},
+ \qquad r=0,\tau,\qquad
+ \mathcal R(t)=\frac{1+t b_i}{1+t m_i}.
+\end{equation*}
+Here $c^0$ denotes prior spin means on sets. For a prior calculation take $\mathcal R=1$. Replace the test by its value without this field at cost $O(D^{-19})$ in the restored average by Step~1. The deleted test is independent of $g_i$. In each product below include the factor $\mathcal R(t)$ and expand to order two at zero. The integrated remainder is $O(D^{-3})$, since the third derivative is bounded by $C(1-|t|)^{-C}$, $|t|\le\eta|g_i|$ and $(1-|t|)^{-1}\le e^{2\eta|g_i|}$. The linear term integrates to zero and $\E t^2=y/D^2+O(D^{-4})$.
+
+For the square at $i$ the expression to expand is
+\begin{equation*}
+ \mathcal R(t)(b_i^t)^2=\frac{(b_i+t)^2}{(1+t b_i)(1+t m_i)} .
+\end{equation*}
+Its quadratic coefficient is $1-2b_i(b_i+m_i)+b_i^2(b_i^2+b_i m_i+m_i^2)$, equal to one up to $O(D^{-1})$ in averaged absolute error. The formula holds also for a revealed site. In the prior calculation put $b_i=m_i$. For a square at $j\ne i$ replace the numerator by $(b_j+t C^\tau_{ij})^2$, so the quadratic coefficient is bounded by $C(b_j^2+(C^\tau_{ij})^2)$, of average $O(D^{-1})$. The same bound holds for the prior with the corresponding substitutions.
+
+For a product $b_k^t b_j^t C^{r,t}_{kj}$ with $k\ne j$, one of $k,j$ differs from $i$, say $j$. Every term of the quadratic coefficient contains $b_j$ or $C^\tau_{ij}$, so its averaged absolute value is $O(D^{-1/2})$. This applies also to the prior. Finally the change in the mean of the test alone is $O(D^{-2})$ by the same expansion of $\mathcal R$. Thus in the restored model \eqref{eq:pin10-move} is unchanged for both calculations, since the moved index on the right is distinct from the other site. In \eqref{eq:pin10-equation} the sole change on the right is the addition of $D^{-2}[yv]_x$. For the prior the resulting equation is
+\begin{equation*}
+ [m_x^2-(P m^2)_x]_x
+ =\frac y{D^2}+\frac\alpha D[(P m^2)_x]_x
+ -\frac2{D^2}\sum_{i\ne j:\ i,j\sim x}[m_i m_j C^0_{ij}]_x+o(D^{-2}).
+\end{equation*}
+
+\smallskip
+\noindent\emph{Step 3. Averaging.}
+Apply the two walks of Lemma~\ref{lem:pin10-avg} to each pair term. The costs of adjacency and coincidence are unchanged by Step~1. For the prior the two terms both give $[B_x^0]_x$ after scaling. The left side of the last display multiplied by $D^2$ is $O(D^3/L)$ by summation, and $D[(P m^2)_x]_x=q_{d,L}+o(1)$. This gives the last identity of \eqref{eq:fieldmarks10-prior}.
+
+For the conditional means the replacement of $C^\tau_{ij}$ by $b_i b_j$ at the terminal step follows again from \eqref{eq:pin10-diff}. Since $\E[C^\tau_{ij}\mid J,g,h]=C^0_{ij}$, this also gives the first identity of \eqref{eq:fieldmarks10-prior}. The proof of \eqref{eq:pin10-weak} now applies with $h+y$ in place of $h$. In particular the bound $0\le B_x\le Q_x\sqrt{Z_x}$ uses the matrix of prior second moments and requires no centering. All uniform integrability and truncation estimates used there follow from Step~1. This proves \eqref{eq:fieldmarks10-post}.
+\end{proof}
+
+
+\subsection{The nearest-neighbor second moment in a Gaussian field}\label{sec:edgefield10}
+
+\begin{proposition}\label{prop:edgefield10}
+Under the hypotheses of Proposition~\ref{prop:fieldmarks10}, let $q_t=\E\tanh^2(aJ)$ for a standard Gaussian $J$ and $a=\beta/\sqrt D$. Uniformly for bounded $y\ge0$,
+\begin{equation}\label{eq:edgefield10}
+ \frac1n\sum_x\sum_j P(x,j)\E(C^0_{xj})^2
+ = q_t + \frac{1+z_{d,L}}{D^2}+o(D^{-2}).
+\end{equation}
+Here both $C^0$ and $z_{d,L}$ use the prior with the Gaussian field of standard deviation $\sqrt y/D$.
+\end{proposition}
+
+\begin{proof}
+Use the averaged prior bounds of Lemma~\ref{lem:pin10-mark} as extended in Proposition~\ref{prop:fieldmarks10}. Write $M_{ij}=[(C^0_{ij})^2]_x$ for indices given by offsets from $x$, and restrict the average to centers at distance greater than $2m+3$ from the boundary, retaining the original weights. This changes averages of bounded quantities by $O_m(D/L)=o(D^{-3})$. All estimates below are uniform in the offsets encountered.
+
+\emph{Step 1. Expansion at one vertex.}
+At a site $i$ take all its neighbors $U$, or omit one neighbor when the corresponding edge has been deleted. A bar means deletion of the entire star at $i$, including its field. Put
+\[
+ t_k=\tanh(aJ_{ik})\quad(k\in U),\qquad
+ t_*=\tanh(\sqrt y\,g_i/D),\qquad
+ S'=S\setminus\{*\}\quad(S\subseteq U\cup\{*\}).
+\]
+Write $\bar c_T$ for the deleted prior spin product mean and $\bar M_{kj}=[\bar c_{\{k,j\}}^2]_x$ for distinct $k,j$ off the center. Dividing by the individual hyperbolic cosines gives the partition factor
+\[
+ F=\sum_{|S|\ {\rm even}}t_S\bar c_{S'},\qquad t_S=\prod_{k\in S}t_k .
+\]
+For a spin product mean $B/F$, the coefficient in $B$ is obtained by adding its off-center marks to $S'$ by symmetric difference, using odd $|S|$ if the center appears and even $|S|$ otherwise.
+
+We record the effect of the denominator. By \eqref{eq:pin10-chaos}, with weight $C/D^2$ for the extra field coordinate by the same proof, and weighted Cauchy--Schwarz,
+\[
+ [(F-1)^4]_x\le C\sum_{\substack{S\ne\varnothing\\ |S|\ {\rm even}}}
+ (C/D)^{|S'|}(C/D^2)^{\one_{\{*\in S\}}}[\bar c_{S'}^4]_x
+ =O(D^{-5/2}).
+\]
+Indeed the neighbors are mutually separated by distance two. Use the fourth moment bound for two marks and the second moment bound for four or more. Terms with the field have at least one mark and cost $O(D^{-3})$. All polynomial factors in the number of marks are summable against the resulting factorial weights. Since $|B|\le F$, splitting at $|F-1|=\epsilon$ gives
+\begin{equation}\label{eq:edgefield10-den}
+ [(B/F)^2]_x=[B^2]_x+O(\epsilon [B^2]_x)+O_\epsilon(D^{-5/2})
+ \qquad(0<\epsilon<1/2).
+\end{equation}
+On the exceptional set use $1+F^2\le C_\epsilon(F-1)^4$. Thus at scale $[B^2]_x=O(D^{-2})$ the error is $o(D^{-2})$, and likewise at scale $D^{-1}$.
+
+\smallskip
+\noindent\emph{Step 2. Moving one endpoint.}
+Let $j\ne i$ be outside $U$, either at distance at least two or at the other end of the omitted edge. Write $M^U_{ij}$ for the squared mean averaged with this choice of star. Orthogonality of distinct $t_S$ gives
+\begin{equation}\label{eq:edgefield10-one}
+ M^U_{ij}=q_t\sum_{k\in U}\bar M_{kj}+o(D^{-2}).
+\end{equation}
+In fact the numerator has coefficients $\bar c_{S'+\{j\}}$ for odd $|S|$. Field terms cost $O(D^{-3})$ in the second moment since $j$ remains. For $|S|\ge3$ without the field the cost is $O(D^{-5/2})$ unless $S$ meets the at most two neighbors of $i$ adjacent to $j$. Meeting this set costs $O(D^{-1})$ in the weights, and the mark bound is then $O(D^{-2})$ up to polynomial factors. The ordinary singleton terms sum to $O(D^{-2})$, since only those same exceptional neighbors can have $\bar M_{kj}=O(D^{-1})$ instead of $O(D^{-2})$. Apply \eqref{eq:edgefield10-den}.
+
+To restore the star in $\bar M_{kj}$, take now the full $U$ and $k\in U$. For $j$ at distance at least two from $i$, the full numerator has coefficients $\bar c_{S'+\{k,j\}}$ for even $|S|$. The constant term gives $\bar M_{kj}$. Field terms again cost $O(D^{-3})$. Among nonempty terms without the field, those containing $k$ cost $O(D^{-1})$ in the weights and have at least two marks. If a remaining neighbor is adjacent to $j$, its selection costs another $O(D^{-1})$, so these terms together cost $O(D^{-3})$ by the pair bounds. Terms omitting $k$ have at least four marks and cost $O(D^{-2})$ in total. When $k$ is not adjacent to $j$ this improves to $O(D^{-5/2})$ by separating out the at most two exceptional neighbors as before. Thus $M_{kj}-\bar M_{kj}$ is $o(D^{-2})$ away from adjacency and $o(D^{-1})$ at adjacency by \eqref{eq:edgefield10-den}. As $q_t=D^{-1}+O(D^{-2})$, \eqref{eq:edgefield10-one} yields
+\begin{equation}\label{eq:edgefield10-move}
+ M_{ij}=\sum_k P(i,k)M_{kj}+o(D^{-2})\qquad(|i-j|_1\ge2).
+\end{equation}
+
+When $k,j$ are distinct neighbors of $i$ there is one additional contribution to the restored second moment,
+\begin{equation}\label{eq:edgefield10-two}
+ M_{kj}=\bar M_{kj}+q_t^2+o(D^{-2}).
+\end{equation}
+Indeed $S=\{k,j\}$ gives the only empty set of marks. All field terms have at least one mark. Other nonconstant terms without the field have at least four separated marks, or two separated marks with at least one of $k,j$ selected in $S$, which costs an extra $O(D^{-1})$. This proves \eqref{eq:edgefield10-two} by orthogonality and \eqref{eq:edgefield10-den}.
+
+\smallskip
+\noindent\emph{Step 3. The omitted edge and the walk.}
+For $j\sim x$ put $r$ equal to the prior correlation with edge $xj$ omitted. Its averaged square is $O(D^{-2})$ by \eqref{eq:edgefield10-one}. Restoring $t=\tanh(aJ_{xj})$ gives $(r+t)/(1+rt)$. Averaging its square over the sign of $t$ gives
+\[
+ t^2+r^2\,\frac{(1-t^2)(1-3t^2+r^2 t^2(1+t^2))}{(1-r^2t^2)^2}.
+\]
+The coefficient differs from one by $O(t^2/(1-t^2)^2)$, of expectation $O(D^{-1})$. Hence $M_{xj}=q_t+[r^2]_x+O(D^{-3})$. The same argument applies to any adjacent pair at the offsets used below. By \eqref{eq:edgefield10-one} and \eqref{eq:edgefield10-two},
+\[
+ \sum_j P(x,j)M_{xj}
+ =q_t+\sum_{k\ne j}P(x,k)P(x,j)M_{kj}-D^{-2}+o(D^{-2}).
+\]
+Here $P(x,k)$ denotes the deterministic weight of the specified offset.
+
+Start two independent walks from $x$, omitting equal first steps but keeping the original weights. Apply \eqref{eq:edgefield10-move} for $m-1$ further steps of each, one step at a time, stopping at adjacency. The first possible stop has mass $2(1-1/D)/D-1/D^2$ since distinct initial neighbors have two common neighbors except for opposite choices, which have one. Each later stop has mass at most $D P^{l+1}(0,0)=O_m(D^{-2})$ at odd total step count $l\ge5$ by pairing increments. Since every stopped value is $D^{-1}+O(D^{-2})$, their contribution is $2D^{-2}+o(D^{-2})$. At terminal time the unrestricted walks have equal parity, so distinct endpoints give $O(D^{-2})$. Reinstating the omitted and stopped paths there costs $O_m(D^{-3})+P^{2m}(0,0)=o(D^{-2})$. The unrestricted terminal average is $z_{d,L}/D^2+o(D^{-2})$ by definition. Substituting these contributions into the edge average and restoring the boundary proves \eqref{eq:edgefield10}.
+\end{proof}
+
+
+\subsection{Determination of the pressure}\label{sec:pressurefield10}
+\begin{proof}[Proof of Theorem~\ref{thm:landau10}]
+\emph{Step 1. An upper bound for the squared correlations.}
+Take any subsequence on which the two parameters converge to $(\alpha,y)$. By the moment bounds in Proposition~\ref{prop:fieldmarks10} we can pass to a further subsequence with $q_{d,L}\to q$ and $z_{d,L}\to z$. Indeed the diagonal and adjacent terms in $Z_x$ have negligible weight by the maximum atom bound. We claim
+\begin{equation}\label{eq:landau10-bound}
+ q^2\le z\le r^2,\qquad y+\alpha q\le 2z.
+\end{equation}
+For each center $x$ multiply the second moment matrix $C^0$ on the left and right by the diagonal matrix with entries $\sqrt{D P^m(x,i)}$. Call the resulting matrix $M_x$. Write $v_x^0$ for the vector obtained by applying the same diagonal matrix to the prior mean. Then
+\begin{equation*}
+ M_x\succeq v_x^0(v_x^0)^\top,\qquad
+ |v_x^0|^4\le B_x^0=(v_x^0)^\top M_xv_x^0\le\tr M_x^2=Z_x .
+\end{equation*}
+The spatial expectation of $|v_x^0|^2$ is $q_{d,L}+o(1)$ by the boundary estimate. Jensen's inequality and \eqref{eq:fieldmarks10-prior} give the first and last inequalities involving $q$.
+
+For the upper bound on $z$ use the constant and decreasing tests in the proof of Theorem~\ref{thm:pin10}, now in \eqref{eq:fieldmarks10-post}. Average $h$ on $[\epsilon,2\epsilon]$. Each limit point $f$ of $[Q_x]_x$ satisfies
+\begin{equation*}
+ f^2-\alpha f+z\le y+2\epsilon,\qquad
+ y+\epsilon+\alpha f\le f^2+f\sqrt z .
+\end{equation*}
+In the second inequality take the reciprocal test with a fixed positive regularization until after the dimension limit. Let $\epsilon\downarrow0$ and take a limit point $f_0$ of these bounded $f$. Combining the inequalities gives $z\le f_0\sqrt z$, so $f_0\ge\sqrt z$. If $\sqrt z>r$ then $u^2-\alpha u$ is increasing for $u\ge\sqrt z$ since $2r\ge\alpha$. Thus $y\ge 2z-\alpha\sqrt z>2r^2-\alpha r=y$, a contradiction. This proves \eqref{eq:landau10-bound}.
+
+When $\alpha<0$ the inequalities $y+\alpha q\le 2r^2=y+\alpha r$ and $q\le r$ force $q=r$, $z=r^2$. All these conclusions are sequential, with arbitrary converging parameters. In particular the one-sided bounds in \eqref{eq:landau10-bound} hold with uniform $o(1)$ errors on compact parameter sets.
+
+\smallskip
+\noindent\emph{Step 2. Bounds in two directions.}
+Gaussian integration by parts gives
+\begin{equation}\label{eq:landau10-grad}
+ \partial_y\mathcal F_D=-q_{d,L}/2,\qquad
+ \partial_\alpha\mathcal F_D=-z_{d,L}/4+o(1).
+\end{equation}
+Indeed the first formula follows by differentiating the site variances, using a right derivative at zero. For the second, the derivative of the one-bond subtraction in $t$ per bond is $(1-q_t)/2$. Thus the derivative of $\mathcal F_D$ in $\alpha$ is
+\begin{equation*}
+ \frac14-\frac{D^2}4\left(\frac1n\sum_{x,j}P(x,j)\E(C^0_{xj})^2
+               -(1-1/L)q_t\right).
+\end{equation*}
+Use \eqref{eq:edgefield10} and $D^2/L=o(1)$. This also explains the linear correction in the definition of $\mathcal F_D$.
+
+The two derivatives of $\Phi$ are $-r/2$ in $y$ and $-r^2/4$ in $\alpha$, including the corresponding one-sided derivatives at the boundary. At $y=0$ on the negative $\alpha$ axis the derivatives in $\alpha$ of $\mathcal F_D$ converge to zero by Step~1. Since $\mathcal F_D(0,0)=0$, integration there and then vertically at each $\alpha<0$ proves $\mathcal F_D\to\Phi$ in the left half-plane. The derivative bounds are uniform on compact sets and hence this convergence extends to $\alpha=0$.
+
+For any $(\alpha,y)$ with $\alpha>0$, integrate horizontally from a fixed $a<0$ at the same $y$. Step~1 and \eqref{eq:landau10-grad} give $\liminf\mathcal F_D(\alpha,y)\ge\Phi(\alpha,y)$. For the reverse bound fix $r=r(\alpha,y)$, and for $a\le u\le\alpha$ take the line $Y(u)=y+(\alpha-u)r$. Along it $2r^2-ur=Y(u)$, so the minimizer stays constant. By the other side of \eqref{eq:landau10-bound},
+\begin{equation*}
+ \frac{d}{du}\mathcal F_D(u,Y(u))
+ \le -\frac{q_{d,L}^2}{4}+\frac{r q_{d,L}}2+o(1)
+ \le \frac{r^2}4+o(1)=\frac{d}{du}\Phi(u,Y(u))+o(1).
+\end{equation*}
+Integrating from $a$ proves the reverse bound. The bounded derivatives give local uniform convergence of the pressures.
+
+\smallskip
+\noindent\emph{Step 3. Removing parameter averaging from the derivatives.}
+Here we use an upper bound on a second derivative. For any family of independent centered Gaussian spin interactions with variances $t_e$, let $A$ be a subfamily at the same positive variance $v$, and vary this variance only. Denote the spin monomials by $X_e$, their means by $M_e$ and their covariance matrix by $K$. Then
+\begin{equation}\label{eq:landau10-semi}
+ 4v\frac{d^2}{dv^2}\E\log Z
+ =\E J_A^\top K_{AA} J_A-\E\tr K_{AA}
+ \le \sum_{e\in A}\E M_e^2 ,
+\end{equation}
+where $J$ denotes the standard Gaussian variables. The equality follows by two derivatives and Gaussian integration by parts. For the inequality sample $\tau$ from the Gibbs law and let $\zeta_e=J_e X_e(\tau)$. By the change of variables $\sigma_i\mapsto\tau_i\sigma_i$, $J_e\mapsto X_e(\tau)J_e$ for each fixed $\tau$, the joint density of $\zeta$ with respect to the standard Gaussian law is proportional to $\exp(\sum_e\sqrt{t_e}\zeta_e)/Z(\zeta)$. The Hessian of its negative log Lebesgue density is bounded below by the identity. The variance of $\sum_{e\in A}\zeta_e$ is at most $|A|$ by the Brascamp--Lieb inequality, and at least $\E J_A^\top K_{AA}J_A$ by conditioning on $J$. Subtracting $\E\tr K_{AA}$ proves the claim.
+
+For the bond family, \eqref{eq:edgefield10} gives $\sum_{e\in A}\E M_e^2=O(n)$, and $t\asymp D^{-1}$. The second derivative in $t$ of the subtracted one-bond term per bond is bounded by the Gaussian heat equation and bounded fourth derivative of $\log\cosh$. The scaling factor for the second derivative in $\alpha$ is $1/(nD)$ for the unnormalized log partition function. Hence $\partial_{\alpha\alpha}\mathcal F_D\le C$ on compact sets, also at $y=0$. For the site family $\sum_{i}\E m_i^2=O(n/D)$ and $v=y/D^2$, so $\partial_{yy}\mathcal F_D\le C/y$ for $y>0$.
+
+A locally uniform limit with a continuous first derivative in one coordinate and a uniform upper second derivative bound along that coordinate has convergence of the corresponding derivatives in the interior. Indeed subtract a fixed quadratic to get concavity on a neighborhood. Bound the derivative between the two secants of length $\delta$, pass to the uniform limit and then send $\delta$ to zero. This argument applies in $\alpha$ right up to $y=0$, and in $y$ on compact subsets of $y>0$. Applying it to \eqref{eq:landau10-grad} proves the assertions about $z_{d,L}$ and $q_{d,L}$. Finally, spin reversal gives the finite-volume identity at zero field, and substitution of $r(\alpha,0)=\alpha_+/2$ gives \eqref{eq:landau10-zero}.
+\end{proof}
+
+
+
+\subsection{The local overlap and the response at every positive observation strength}\label{sec:localorder10}
+
+Use the setting of Proposition~\ref{prop:fieldmarks10}. For a uniform center $x$ in the box let
+\begin{equation*}
+ R_x^{(m)}=D\sum_i P^m(x,i)\sigma_i^1\sigma_i^2,\qquad
+ r=\frac{\alpha+\sqrt{\alpha^2+8y}}4,\qquad
+ t(h)=r+g(\alpha-2r,h) .
+\end{equation*}
+The two replicas are conditionally independent given the same bonds, field and observations. At $h=0$ this uses the original Gibbs law. We continue to take $m\ge200$ fixed and even. The average in this overlap is local, since its weights vanish outside lattice distance $m$ of $x$.
+
+\begin{theorem}\label{thm:localorder10}
+Suppose $\lambda=1+s/D+o(D^{-1})$, $L/D^4\to\infty$ and $y\ge0$ is fixed. With $\E_x$ including the uniform center and all randomness at the indicated $h$, we have at $h=0$
+\begin{equation}\label{eq:localorder10-prior}
+ \E_x\big(|R_x^{(m)}|-r\big)^2\longrightarrow0 .
+\end{equation}
+For $y>0$ the absolute value can be omitted. For $y=0$ the limiting law is the equal mixture of the point masses at $r$ and $-r$. At every $h>0$,
+\begin{equation}\label{eq:localorder10-post}
+ \E_x(Q_x-t(h))^2+\E_x(R_x^{(m)}-t(h))^2\longrightarrow0,\qquad
+ f_{d,L}(h)\longrightarrow t(h),
+\end{equation}
+locally uniformly on $(0,\infty)$. In particular at $y=0$ and $s>3$ the limiting response is $(s-3)/2+\sqrt h$ for $h>0$, while $f_{d,L}(0)=0$.
+\end{theorem}
+
+\begin{proof}
+\emph{Step 1. Conditioning on a small number of observations.}
+Write $p_i=P^m(x,i)$ for sites in the box and put $V_i=\sqrt{Dp_i}\,\sigma_i$. Couple all observation strengths by independent uniform random variables, one per site, revealing $\sigma_i$ when its variable is at most $h/D^2$. Include all these independent uniforms, the center, the bonds and the field in the observation sigma field $\mathcal F_h$. The extra uniforms do not affect the conditional spin law. Use the following vectors and matrices at $x$.
+\begin{equation*}
+ v_h=\E[V\mid\mathcal F_h],\qquad M_h=\E[VV^\top\mid\mathcal F_h],\qquad
+ M=M_0,\qquad K_h=M_h-v_hv_h^\top .
+\end{equation*}
+Thus $Q_h=|v_h|^2$ and $B_h=v_h^\top M v_h$ denote $Q_x,B_x$ at this strength, and $\|M\|_{\rm HS}^2=Z_x$. By Theorem~\ref{thm:landau10},
+\begin{equation*}
+ \E_x\|M\|_{\rm HS}^2=z_{d,L}\longrightarrow r^2,\qquad 2r^2=y+\alpha r .
+\end{equation*}
+For any fixed nondegenerate bounded interval $I$ of nonnegative strengths, denote the additional uniform average over $h\in I$ by $[\,\cdot\,]_I$. By \eqref{eq:pin10-diff},
+\begin{equation}
+ [\|K_h\|_{\rm HS}^2]_I
+ =D^2\Big[\sum_{i,j}p_i p_j(K^\tau_{ij})^2\Big]_I
+ \le C_I D^{4-m/2}.
+ \label{eq:localorder10-cov}
+\end{equation}
+Here $\max_j p_j\le(m/D)^{m/2}$. Also $\E_x Q_h^2\le C$ uniformly on bounded strength intervals by Jensen and the pointwise spatial fourth moment in \eqref{eq:pin10-mom}.
+
+Let $h_0$ be uniform on $I_a=[a,2a]$, $a>0$, independent of all other data. For the next estimates write $o_*(1)$ for errors whose upper limit in absolute value as $d\to\infty$ goes to zero as $a\downarrow0$. Put $f=[Q_{h_0}]_{I_a}$. By \eqref{eq:fieldmarks10-post} with the constant test and \eqref{eq:fieldmarks10-prior},
+\begin{align*}
+ [Q_{h_0}^2]_{I_a}&=r^2+\alpha(f-r)+[h_0]_{I_a}+o(1),\\
+ [\|M-v_{h_0}v_{h_0}^\top\|_{\rm HS}^2]_{I_a}
+ &=z_{d,L}-2[B_{h_0}]_{I_a}+[Q_{h_0}^2]_{I_a}
+ =\alpha(f-r)+[h_0]_{I_a}+o(1).
+\end{align*}
+Jensen gives $(f-r)^2+(2r-\alpha)(f-r)\le2a+o(1)$. Since $2r\ge\alpha$, this bounds the positive part of $f-r$ by $o_*(1)$. For $\alpha>0$ the second display line gives the corresponding lower bound. For $y>0$ we can also use $f\ge\E_x Q_0=q_{d,L}+o(1)\to r$ by conditional Jensen and Theorem~\ref{thm:landau10}. The boundary error here and in replacing $\E_x Q_h$ by $f_{d,L}(h)$ is $O_m(D^2/L)$ by counting sites near a face. The remaining case $y=0,\alpha\le0$ has $r=0$. Consequently
+\begin{equation}
+ [(Q_{h_0}-r)^2+\|M-v_{h_0}v_{h_0}^\top\|_{\rm HS}^2]_{I_a}=o_*(1).
+ \label{eq:localorder10-project}
+\end{equation}
+
+\smallskip
+\noindent\emph{Step 2. The original law.}
+Take two independent prior replicas with independent reveal uniforms, using the same $h_0$ and the same disorder and center. Put $A_j=v_{h_0}^j(v_{h_0}^j)^\top$ for $j=1,2$. By \eqref{eq:localorder10-project} and Cauchy--Schwarz,
+\begin{equation*}
+ [|\tr(A_1 A_2)-r^2|]_{I_a}=o_*(1) .
+\end{equation*}
+Indeed replace $A_2$ by $A_1$ at vanishing cost and use $\tr A_1^2=(Q_{h_0}^1)^2$. The conditional expectation of $R_x^{(m)}=(V^1)^\top V^2$ given both sets of data is $(v_{h_0}^1)^\top v_{h_0}^2$. Its square is $\tr(A_1 A_2)$, whereas the original second moment is $z_{d,L}$. Thus the mean squared error of this conditional expectation is $o_*(1)$. Since $(|u|-r)^2\le|u^2-r^2|$ for real $u$, we get \eqref{eq:localorder10-prior} by removing the auxiliary observations. For $y>0$ the original mean is $q_{d,L}+o(1)\to r$. At zero field the symmetry follows from reversing one replica.
+
+\smallskip
+\noindent\emph{Step 3. Larger observation strengths.}
+Return to nested observations of a single sample. Fix a compact interval $J\subset(0,\infty)$ and take $2a<\min J$. For $h\in J$, conditional Jensen at fixed strengths gives
+\begin{equation*}
+ [((v_h-v_{h_0})^\top v_{h_0})^2]_{I_a}
+ \le [v_{h_0}^\top K_{h_0}v_{h_0}]_{I_a}
+ \le [Q_{h_0}^2]_{I_a}^{1/2}[\|K_{h_0}\|_{\rm HS}^2]_{I_a}^{1/2}=o(1)
+\end{equation*}
+by \eqref{eq:localorder10-cov}. Hence $v_h^\top v_{h_0}\to r$ in the iterated mean square sense of \eqref{eq:localorder10-project}, uniformly in $h\in J$. Use
+\begin{equation*}
+ Q_h\ge 2v_h^\top v_{h_0}-Q_{h_0},\qquad
+ |B_h-(v_h^\top v_{h_0})^2|
+ \le Q_h\|M-v_{h_0}v_{h_0}^\top\|_{\rm HS}.
+\end{equation*}
+By the uniform second moment of $Q_h$ and Cauchy--Schwarz, after taking $a\downarrow0$ we obtain
+\begin{equation}
+ \sup_{h\in J}\E_x\big[(r-Q_h)_+^2+|B_h-r^2|\big]\longrightarrow0.
+ \label{eq:localorder10-r}
+\end{equation}
+
+\smallskip
+\noindent\emph{Step 4. Locating the root.}
+Fix $h_*>0$, set $t=t(h_*)$ and $t_-=\alpha-t$. These are the two roots of $q^2-\alpha q+r^2-y-h_*=0$, with $t_-<r<t$. Take a fixed interval $I\subset J$ within distance $\delta$ of $h_*$ and the increasing test $\varphi(q)=(q-t)/(1+|q-t|)$. By the sign in \eqref{eq:fieldmarks10-post} and \eqref{eq:localorder10-r},
+\begin{equation*}
+ \left[\frac{(Q_h-t)^2(Q_h-t_-)}{1+|Q_h-t|}\right]_I\le\delta+o(1).
+\end{equation*}
+On $Q_h\ge(r+t_-)/2$ the quotient $(Q_h-t_-)/(1+|Q_h-t|)$ is bounded below by a positive constant depending only on $r,t,t_-$. The complement has probability tending to zero and there $Q_h$ is bounded. Hence $[(Q_h-t)^2]_I\le C_{h_*}\delta+o(1)$.
+
+Finally the three functions
+\begin{equation*}
+ h\mapsto \E_x Q_h,\qquad h\mapsto\E_x Q_h^2,\qquad
+ h\mapsto\E_x\|M_h\|_{\rm HS}^2
+\end{equation*}
+are nondecreasing by conditional Jensen applied to $v_h$ and $M_h$. The interval averages of the last two differ by $o(1)$ by \eqref{eq:localorder10-cov} and Cauchy--Schwarz. Taking intervals on either side of $h_*$ and then letting $\delta$ decrease to zero gives pointwise limits $t,t^2,t^2$, respectively. These convergences are locally uniform by monotonicity and continuity of the limits. The conditional first and second moments of the overlap of two independent posterior replicas are $Q_h$ and $\|M_h\|_{\rm HS}^2$. This proves \eqref{eq:localorder10-post}.
+\end{proof}
+
+
+
+\begin{corollary}\label{cor:global10}
+Under the assumptions of Theorem~\ref{thm:localorder10}, for two independent replicas in the same independent Gaussian field of variance $y/D^2$ with $y>0$ and no observations,
+\begin{equation*}
+ D R_{12}\ \longrightarrow\ r(\alpha,y)\quad\text{in }L^2 .
+\end{equation*}
+With common exact observations at density $h/D^2$ for fixed $h>0$, the global overlap of two posterior replicas multiplied by $D$ converges in $L^2$ to $t(h)$ for all $y\ge0$. With $y=h=0$,
+\begin{equation*}
+ \lim_{d\to\infty}\E\av{\big(|D R_{12}|-\alpha_+/2\big)_+^2}=0 .
+\end{equation*}
+\end{corollary}
+\begin{proof}
+The spatial average of $R_x^{(m)}$ over the box differs from $D R_{12}$ by at most $O_m(D^2/L)$ by counting the boundary sites. Apply Jensen to the squared deviations, using the convex function $u\mapsto (|u|-r)_+^2$ in the last case, and then Theorem~\ref{thm:localorder10}.
+\end{proof}
+
+For $\alpha>0$ the first conclusion gives a positive limiting scaled global overlap as $y\downarrow0$ after the dimension limit. At zero field the signs of distant local overlaps can cancel in the spatial average. We next study how far the agreement of these signs extends.
+
+\begin{corollary}\label{cor:localjoint10}
+Take any fixed number of independent replicas from the prior at $y=0$. For each pair $a\ne b$ let $R_{x,ab}^{(m)}$ denote the local overlap in Theorem~\ref{thm:localorder10} for that pair. For a uniform center $x$, jointly over any fixed finite list of offsets $z$ of bounded lattice length,
+\begin{equation*}
+ \big(R_{x+z,ab}^{(m)}\big)_{z,a<b}\ \Longrightarrow\
+ \big(r\,\varepsilon_a\varepsilon_b\big)_{z,a<b}
+\end{equation*}
+where the $\varepsilon_a$ are independent uniform signs. In particular the same signs work at all these centers. The conditional law given the center and bonds converges weakly in probability.
+\end{corollary}
+\begin{proof}
+For one pair use the same convention of zero extension near a face. We have
+\begin{equation*}
+ \E_x\sum_u P(x,u)R_x^{(m)}R_u^{(m)}
+ = D^2\E_x\sum_{i,j}P^m(x,i)P^{m+1}(x,j)(C^0_{ij})^2
+ = z_{d,L}+o(1).
+\end{equation*}
+Indeed use \eqref{eq:edgefield10-move} for the second index in the expression for $z_{d,L}$, restricting centers as there. Pairs at distance at most one before moving have probability at most $(1+D)(m/D)^{m/2}$ by the atom bound. Boundary errors cost $O_m(D^3/L)$. Since the second moment at $x$ is $z_{d,L}$ and averaging at a neighboring center changes it by $O_m(D^3/L)$, the mean squared difference across a uniform step tends to zero. All signed coordinate steps have the same spatial average by symmetry. Telescoping, shifting the center by bounded offsets with the same boundary error, proves that the overlaps agree in mean square up to $o(1)$ at the specified centers.
+
+At a single center use the auxiliary observations from Step~2 of Theorem~\ref{thm:localorder10} independently for each replica. The overlap array is approximated in the iterated mean square sense by the off-diagonal entries of the Gram matrix of the vectors $v_{h_0}^a$. Their squared lengths converge to $r$ in the same sense by \eqref{eq:localorder10-project}. Hence any limit of the overlap array, completed with diagonal $r$, is positive semidefinite almost surely, by closedness of that cone. Each off-diagonal entry has absolute value $r$ by \eqref{eq:localorder10-prior}. Equality in Cauchy--Schwarz implies that such a matrix is $r$ times the products of signs, including the trivial case $r=0$. At fixed bonds and center the law is invariant under independent spin reversals of the replicas. The finite set of possible limiting arrays is a single orbit under these reversals. For a bounded continuous test, average over the reversals before taking the conditional mean. The averaged test is constant on that orbit, and its expected absolute difference from the constant tends to zero by concentration on the orbit. This proves also the conditional assertion.
+\end{proof}
+
+
+\subsection{Persistence of the local signs and a susceptibility bound}\label{sec:spread10}
+
+At zero field a second use of the incident Gaussian inequality shows that the local signs persist across a growing range. Regressing the neighboring bond products on spins outside a ball accounts for the full excess $\alpha/D$ in the linear comparison.
+
+\begin{theorem}\label{thm:spread10}
+Let $s>3$, $\beta^2=1+s/D+o(D^{-1})$ and $L/D^4\to\infty$. With no field and no observations, for any fixed even $m\ge200$ and any fixed $A<\infty$,
+\begin{equation}\label{eq:spread10}
+ \sup_{z\in\mathbb Z^d:\ |z|_2\le A\sqrt D}
+ \frac1n\sum_{x\in\mathbb Z^d}\E\av{\big(R_{x+z}^{(m)}-R_x^{(m)}\big)^2}
+ \ \longrightarrow\ 0 .
+\end{equation}
+We extend the site products by zero before smoothing. In particular Corollary~\ref{cor:localjoint10} holds for any fixed finite number of offsets in this range. Moreover,
+\begin{equation}\label{eq:spread10-susc}
+ \lim_{d\to\infty}D^{-1}\log\chi_{d,L}=+\infty .
+\end{equation}
+\end{theorem}
+
+\begin{proof}
+Put $\eta_i=\sigma_i^1\sigma_i^2$ on the box, zero elsewhere, and write
+\begin{equation*}
+ A_j=\frac{D^2}n\E\av{\langle\eta,P^j\eta\rangle_{\ell^2}},\qquad
+ E_m=A_{2m}-A_{2m+1}\ge0,\qquad r=(s-3)/2 .
+\end{equation*}
+For every fixed even $m\ge200$, $A_{2m}\to r^2$ and $A_{2m+1}\to r^2$ by Theorem~\ref{thm:landau10} and Corollary~\ref{cor:localjoint10}. Passing between the box average after smoothing and the full lattice sums costs $O_m(D^3/L)$. We will prove
+\begin{equation}\label{eq:spread10-grad}
+ \lim_{m\to\infty,\ m\ {\rm even}}\limsup_{d\to\infty}D E_m=0 .
+\end{equation}
+
+\emph{Step 1. The matrix connecting one step to $2m$ steps.}
+Take a uniform center $x$ at distance greater than $3m+4$ from the faces, and denote expectation over this center and disorder by $\mathbb E_*$. Let $U$ be its neighbors. Put $p_j=P^{2m}(x,j)$ for $|j-x|_1\ge m$, zero otherwise. The removed mass is at most $O_m(D^{-m/2})$, since returning to distance less than $m$ needs at least $m/2$ disjoint canceling pairs of steps. Write $C_{ij}=C^0_{ij}$ and form the matrices
+\begin{equation*}
+ V_{ij}=\sqrt{D p_j}\, C_{ij}\quad(i\in U),\qquad S=VV^\top,\qquad
+ M_{jk}=D\sqrt{p_jp_k}\, C_{jk}.
+\end{equation*}
+The columns of $V$ range over the support of $p$. We have
+\begin{equation}\label{eq:spread10-S}
+ \mathbb E_*\tr S\to r^2,\qquad
+ \|M\|_{\rm HS}\to r\ \text{in probability},\qquad
+ \mathbb E_*(\tr S-\lambda_{\max}(S))\to0 .
+\end{equation}
+The first assertion follows from $A_{2m+1}$ by symmetry of the walk. We also need uniform integrability of $\tr S$ in this limit.
+
+Use the small auxiliary observations of \eqref{eq:localorder10-project}, now at smoothing time $2m$. Use the same iterated error notation, integrating also over the observations and $h_0\in[a,2a]$. Put $u_i=b_i$ on $U$ and $v_j=\sqrt{D p_j}\, b_j$. The discarded mass and the boundary restrictions have vanishing effects by $Q\le D$ and $\|M\|_{\rm HS}\le D$. Thus
+\begin{equation*}
+ \mathbb E_*\big((|v|^2-r)^2+\|M-vv^\top\|_{\rm HS}^2\big)=o_*(1),\qquad
+ \mathbb E_* |u|^2=r+o_*(1),\qquad \mathbb E_* |u|^4\le C .
+\end{equation*}
+The last two estimates follow by summation over neighbors and the pointwise spatial fourth moment in \eqref{eq:pin10-mom}. In particular $\mathbb E_*|u|^2|v|^2=r^2+o_*(1)$. Given the disorder and center, the mean of $b_i b_j$ is $C_{ij}$ minus the mean posterior covariance. By \eqref{eq:pin10-diff}, the mean squared Hilbert--Schmidt norm of the matrix of these covariances weighted as in $V$ is at most $C_a D^4\max_j p_j=o(1)$. Hence
+\begin{equation}\label{eq:spread10-Sapprox}
+ \mathbb E_*\|V-uv^\top\|_{\rm HS}^2=o_*(1),\qquad
+ \mathbb E_*\|S-r uu^\top\|_1=o_*(1)
+\end{equation}
+where the second matrix norm is trace norm. Expand the first square and use the conditional mean in the cross term, then use Cauchy--Schwarz on the difference of the two matrix products. This proves \eqref{eq:spread10-S}, and proves uniform integrability by the fourth moment bound on $u$ after taking the iterated limits.
+
+\smallskip
+\noindent\emph{Step 2. A lower bound on the curvature in the direction of $V$.}
+Let $H_x$ be the Hessian from Section~\ref{sec:star}, and take $C_x$ from \eqref{eq:sign-matrix} with radius $m$. Conditionally on the disorder consider the spin vectors
+\begin{equation*}
+ X=(\sigma_x\sigma_i)_{i\in U},\qquad Y=(\sqrt{D p_j}\,\sigma_x\sigma_j)_j .
+\end{equation*}
+Then $\Cov(X)=H_x/c$, $\Cov(Y)\preceq M$ and
+\begin{equation*}
+ T=\Cov(X,Y)=V-(C_{ix})_{i\in U}(\sqrt{D p_j}\,C_{xj})_j^\top .
+\end{equation*}
+The subtracted term tends to zero in probability in Hilbert--Schmidt norm. The first vector has bounded expected squared norm by the pair bounds, and the second has expected squared norm $O(1/D)$. Consequently $TT^\top-S$ tends to zero in probability in operator norm. Condition on $\sigma_x$ and the spins at distance at least $m$. Then $Y$ is measurable and the expected conditional covariance of $X$ is $C_x$. Cauchy--Schwarz for the conditional mean of $X$ against $Y$ gives
+\begin{equation*}
+ H_x/c\succeq C_x+\frac{TT^\top}{\|M\|_{\rm op}}
+\end{equation*}
+with zero quotient when $M=0$.
+
+For a positive semidefinite matrix $B$ write $[B]_b$ for the spectral truncation at $b$. Fix $\epsilon>0$, $K>2r$, and let
+\begin{equation*}
+ B_x=[C_x]_2+\one_{\{\|M\|_{\rm HS}\le r+\epsilon\}}
+              \left[TT^\top/(r+\epsilon)\right]_K .
+\end{equation*}
+Thus $0\preceq c B_x\preceq H_x$ and $B_x\preceq(2+K)I$. We claim
+\begin{equation}\label{eq:spread10-tr}
+ \liminf_{m\to\infty,\ m\ {\rm even}}\liminf_{d\to\infty}\mathbb E_*\tr(S B_x)
+ \ge r^2+\frac{r^4}{r+\epsilon}.
+\end{equation}
+
+For the first term, the off-diagonal part of $C_x$ vanishes in operator norm in probability at each fixed $m$ by Lemma~\ref{lem:sign} with $W=1$. The truncated matrix therefore differs from the original diagonal by a bounded matrix going to zero in operator norm in probability. The cost against $S$ tends to zero by uniform integrability. For the diagonal loss, \eqref{eq:spread10-Sapprox} bounds it up to $o_*(1)$ by
+\begin{equation*}
+ r\,\mathbb E_*\sum_i u_i^2(1-(C_x)_{ii})
+ \le C\left(D^{-1}\sum_{i\in U}\mathbb E_*(1-(C_x)_{ii})\right)^{1/2}
+\end{equation*}
+by the fourth moment bound. The upper limit of this quantity vanishes as $m\to\infty$ by \eqref{eq:sign-pin}. Indeed $\sup_i\E f_{i,l}$ tends to zero in the successive limits $d\to\infty$, $l\to\infty$. To see this, apply \eqref{eq:pin10-star} to the fixed pattern outside the ball of radius $l$ and enlarge the conditioning at neighbors to the exterior of their balls of radius $l-1$. The upper limits satisfy $a_l+c_0a_l^2\le a_{l-1}$, starting at one. This argument gives the first term of \eqref{eq:spread10-tr}.
+
+In the second term we can discard the indicator and replace $TT^\top$ by $S$ at a cost tending to zero in the expectation. Indeed \eqref{eq:spread10-S} handles the indicator. Both matrix norms are tight and continuous scalar functions on a bounded spectral interval can be uniformly approximated by polynomials, which proves convergence in probability in operator norm after truncation. Use uniform integrability once more. For every $b\ge0$,
+\begin{equation*}
+ b\min\{b/(r+\epsilon),K\}\ge(2r^2 b-r^4)/(r+\epsilon).
+\end{equation*}
+Use only the largest eigenvalue in the trace and \eqref{eq:spread10-S}. This proves the claim.
+
+\smallskip
+\noindent\emph{Step 3. The gradient estimate.}
+Use \eqref{eq:radial-M} at $x$ with $N=F_x C_{xj}$ and matrix $cB_x$. For each $j$ in the support of $p$, the normalized gradient has entries $\sqrt c\, C_{ij}$, $i\in U$. Multiply by $D^2p_j$, sum over $j$ and average in the disorder and center. Since $\deg(x)=D$ in the interior, this gives
+\begin{equation*}
+ \lambda A_{2m+1}-A_{2m}
+ \ge 2c^2D\,\mathbb E_*\tr(S B_x)+(c\lambda-O(D^{-3/2}))A_{2m}+o_m(D^{-1}).
+\end{equation*}
+The omitted centers cost $O_m(D^3/L)=o_m(D^{-1})$, and the missing walk mass costs $O_m(D^{2-m/2})$. Here the little-oh is in dimension at fixed $m$. Rearrange, multiply by $D$, use \eqref{eq:spread10-tr} and let $\epsilon\downarrow0$. The upper bound on the iterated upper limit of $D E_m$ is
+\begin{equation*}
+ s r^2-2(r^2+r^3)-r^2=0 ,
+\end{equation*}
+which proves \eqref{eq:spread10-grad}.
+
+\smallskip
+\noindent\emph{Step 4. Translation and susceptibility.}
+For each fixed $m$ the averaged squared translation difference on the left of \eqref{eq:spread10} at $z$ is at most $2|z|_2^2 E_m$. Indeed in Fourier space the mean squared transform of $D P^m\eta$ is invariant under coordinate reflections and permutations by the symmetries of the box. Thus the multiplier $1-\cos(k\cdot z)$ may be replaced in the integral by
+\begin{equation*}
+ 1-\prod_j\cos(k_j z_j)
+ \le\sum_j(1-\cos(k_jz_j))
+ \le\sum_j z_j^2(1-\cos k_j).
+\end{equation*}
+Each $1-\cos k_j$ integrates to the same value as $1-\widehat P(k)$, giving the estimate. For a fixed even $m_0\ge200$ and any larger fixed even $m$, the squared distance between the smoothings in the same mean norm is at most $A_{2m_0}-A_{2m}=o(1)$. This follows from $(1-u)^2\le 1-u^2$ at $u=\widehat P^{m-m_0}\in[0,1]$. Thus take the dimension limit first for each $m$, and then use \eqref{eq:spread10-grad} and the triangle inequality to prove \eqref{eq:spread10} for $m_0$.
+
+For every offset in \eqref{eq:spread10}, the normalized spatial expectation of the product of the two smoothed overlaps is $r^2+o(1)$ uniformly. All these expectations are nonnegative for all offsets since they are sums of squares with nonnegative weights. Moreover summing over all offsets gives $D^2\chi_{d,L}$ since $P$ preserves the sum on the full lattice. Take the offsets in $[-b,b]^d$ for any fixed positive integer $b$. Consequently
+\begin{equation*}
+ D^2\chi_{d,L}\ge (2b+1)^d(r^2+o(1)).
+\end{equation*}
+Let $b$ tend to infinity after $d$. This proves \eqref{eq:spread10-susc}.
+\end{proof}
+
+The range in \eqref{eq:spread10} contains every fixed multiple of $\sqrt D$ in Euclidean distance. The threshold in dimension can depend on that multiple. Even \eqref{eq:spread10-susc} leaves open the possibility of a finite limiting susceptibility at each fixed dimension.
+
+
+\section{An upper bound on the overlap pressure and cubic tails}\label{sec:ir10}
+
+We give a dimension-independent bound on the response to a field coupling two replicas. In this section the graph can be any finite simple graph. Write $v_{ij}=v_{ji}\ge0$ for the bond variances including the inverse temperature, with $v_{ii}=0$, and assume $\max_i\sum_j v_{ij}\le2$. Thus the Gibbs exponent is $\sum_{i<j}\sqrt{v_{ij}}J_{ij}\sigma_i\sigma_j$, with independent standard Gaussian $J_{ij}$. Write $V=(v_{ij})$, $\Lambda=\|V\|_{\rm op}$, $\eta_i=\sigma_i^1\sigma_i^2$ and $n$ for the number of sites. In the lattice case $V=\lambda P_G$. Norms of vectors use counting measure.
+
+\begin{theorem}\label{thm:ir10}
+There are absolute positive constants $c_0,C$ with the following properties. For any real vector $h$,
+\begin{equation}\label{eq:ir10-upper}
+ \log \E\av{\exp(h\cdot\eta)}
+ \le C\left(\sum_i |h_i|^{3/2}
+       +(\Lambda-1)_+ n^{1/3}\|h\|_{3/2}\right).
+\end{equation}
+If $\Lambda<1$, we have also, writing $w_i=|h_i|$,
+\begin{equation}\label{eq:ir10-upper-sub}
+ \log \E\av{\exp(h\cdot\eta)}\le \tfrac12 w^\top(I-V)^{-1}w .
+\end{equation}
+In particular for every $u>0$,
+\begin{equation}\label{eq:ir10-tail}
+ \E\av{\one_{\{|R_{12}|\ge C(\Lambda-1)_++u\}}}
+ \le 2e^{-c_0 n u^3},\qquad
+ \chi_G\le C\left(n^{1/3}+n(\Lambda-1)_+^2\right).
+\end{equation}
+For $b\ge0$ let $p(b)$ be the pressure increment per site, either with the average over bonds before the logarithm or after it, or with the first replica held fixed as defined at the start of Section~\ref{sec:shiftpress10}. Then
+\begin{equation}\label{eq:ir10-response}
+ 0\le p'(b)\le C\big((\Lambda-1)_++\sqrt b\big).
+\end{equation}
+\end{theorem}
+
+The bound gives the critical powers $3/2$ in the pressure and $1/3$ in the finite-size susceptibility from above at $\Lambda=1$. The critical value for the original lattice at fixed dimension has not been identified. In particular the estimate uses $1$, without the correction of order $1/D$ in Section~\ref{sec:main}.
+
+\begin{proof}
+\emph{Step 1. A Gaussian field.}
+It suffices to consider $h_i\ge0$. Indeed the expansion in the $\tanh h_i$ has nonnegative coefficients since the expectation of a product of overlap spins is a square. With $g$ an additional independent vector of standard Gaussian variables put
+\begin{equation*}
+ L_t(g)=\av{\exp\left(\sum_i\sqrt{t_i}\,g_i\sigma_i-\tfrac12\sum_i t_i\right)},
+ \qquad \mathcal A_r(t)=\E_{J,g} L_t(g)^r,\qquad t_i\ge0 .
+\end{equation*}
+The brackets in this display are over a single sample at fixed $J$. We have $\mathcal A_2(h)=\E\av{\exp(h\cdot\eta)}$. We will also use
+\begin{equation}\label{eq:ir10-power}
+ \mathcal A_2(h)\le\mathcal A_{3/2}(8h/3).
+\end{equation}
+To see this, let $T_u f(g)=\E_{g'}f(e^{-u}g+\sqrt{1-e^{-2u}}g')$ with $g'$ an independent copy. At fixed $J$ we have $T_u L_t=L_{e^{-2u}t}$ and
+\begin{equation*}
+ \|T_{(\log2)/2} f\|_{L^2(g)}\le\|f\|_{L^{3/2}(g)}.
+\end{equation*}
+For the latter inequality let $q=1+e^{2u}/2$, $f_u=T_u f$ and differentiate $\log\|f_u\|_q$. After multiplication by $\E_g f_u^q$ its derivative equals
+\begin{equation*}
+ \frac{q'}{q^2}\operatorname{Ent}_g(f_u^q)
+ -(q-1)\E_g f_u^{q-2}|\nabla f_u|^2\le0
+\end{equation*}
+by Gaussian integration by parts and the Gaussian logarithmic Sobolev inequality applied to $f_u^{q/2}$, since $q'=2(q-1)$. All functions in this application are positive finite sums of exponentials. Now use Jensen for the power $3/4$, followed by the last norm estimate, to get at fixed $J$
+\begin{equation*}
+ \av{e^{h\cdot\eta}}\le\av{e^{4h\cdot\eta/3}}^{3/4}
+ =\|L_{4h/3}\|_{L^2(g)}^{3/2}
+ \le \E_g L_{8h/3}^{3/2}.
+\end{equation*}
+Averaging gives \eqref{eq:ir10-power}.
+
+\smallskip
+\noindent\emph{Step 2. The derivative and its local bound.}
+For $r\in\{3/2,2\}$ use $\E_r$ for expectation under the density $L_t^r/\mathcal A_r(t)$ relative to the joint Gaussian law. Denote the spin mean with the added field $\sqrt{t_i}g_i$ at each site by $m_i$, and set $A_i=\E_r m_i^2$. Differentiation and Gaussian integration by parts in $g_i$, using $\partial_{g_i}m_i=\sqrt{t_i}(1-m_i^2)$, give
+\begin{equation}\label{eq:ir10-der}
+ \partial_{t_i}\log\mathcal A_r(t)=\tfrac12 r(r-1) A_i .
+\end{equation}
+The identity holds at $t_i=0$ by continuity from above, using Gaussian exponential moments in finite volume. We claim
+\begin{equation}\label{eq:ir10-star}
+ A_i\le (VA)_i+t_i\quad(r=2),\qquad
+ A_i+c_1A_i^2\le (VA)_i+2t_i\quad(r=3/2)
+\end{equation}
+with absolute $0<c_1\le1$.
+
+Fix $i$ and condition on the complement of $z=((J_{ij})_{j\sim i},g_i)$. Denote the Gibbs averages on deleting $i$ with and without the added field by $\mu,\mu_0$, and write
+\begin{equation*}
+ u=\sum_{j\sim i}\sqrt{v_{ij}}z_{ij}\sigma_j+\sqrt{t_i}g_i,\quad
+ F=\mu(\cosh u),\quad N=\mu(\sinh u),\quad
+ F_0=\mu_0(\cosh(u-\sqrt{t_i}g_i)).
+\end{equation*}
+The conditional law for $\E_r$ is proportional to $F^r F_0^{-r}d\gamma_z$. Here $m_i=N/F$, $\partial_{z_{ij}}N=\sqrt{v_{ij}}F m_j$ and $\partial_{g_i}N=\sqrt{t_i}F$. Thus, with $\nu$ the probability proportional to $F^{r-2}F_0^{-r}d\gamma_z$, the linear assertion follows by applying Poincar\'e to the odd function $N$ under $\nu$. Indeed both logarithms in $(2-r)\log F+r\log F_0$ are convex and even.
+
+For the quadratic assertion let $r=3/2$. We may assume $t_i\le1$ since otherwise $A_i\le1$ suffices. The exponent vectors of $F$ and $F_0$ have squared norms at most three. We check that
+\begin{equation}\label{eq:ir10-def}
+ \nu(N^4/F^2)\le C\delta,\qquad
+ \delta=\nu(|\nabla N|^2-N^2).
+\end{equation}
+First, $F,F_0\ge1$, $\E_{\gamma_z} F^2\le e^6$ by Jensen, and the normalizer of $\nu$ is bounded below by $e^{-3}$ by Jensen applied to the exponential and then to the logarithms. In particular $\nu(F^2)\le C$. Put $H=\nabla^2\log F$, $v=\nabla\log F$, $a_*=\nu(\nabla N)$. The argument for \eqref{eq:boundary-stability} gives
+\begin{equation*}
+ \nu\big((N-a_*\cdot z)^2+a_*^\top H a_*+(a_*\cdot v)^2\big)\le C\delta.
+\end{equation*}
+Indeed the Hessian of the additional potential is at least $H/2$, so the Bochner identity there bounds the term for $H$ at the gradient of the weak solution by $2\delta$. The replacement of this gradient by $a_*$ uses $H\le3I$, and Poincar\'e applied to the odd function $a_*\cdot v$ uses $H^2\le3H$.
+
+Under the tilted spin law, $H,v$ are the covariance and mean of the vector
+$( (\sqrt{v_{ij}}\sigma_i\sigma_j)_{j\sim i},\sqrt{t_i}\sigma_i )$.
+The vector $\nabla N/F$ is the mean of this vector times $\sigma_i$. Hence by Cauchy--Schwarz
+\begin{equation*}
+ |a_*|^2=\nu(\partial_{a_*}N)
+ \le \nu(F^2)^{1/2}\nu\big(a_*^\top H a_*+(a_*\cdot v)^2\big)^{1/2}
+ \le C\sqrt\delta .
+\end{equation*}
+Since $|N|\le F$ and $F\ge1$, splitting according to $|N-a_*\cdot z|\ge|N|/2$ bounds the left side of \eqref{eq:ir10-def} by
+$4\nu((N-a_*\cdot z)^2)+16\nu((a_*\cdot z)^4)\le C\delta$, using the bounded density relative to $\gamma_z$. Divide the resulting inequality by $\nu(F^2)$ to return to the conditional law, average over the other variables and use Jensen on $\E_r m_i^4$. This proves \eqref{eq:ir10-star}.
+
+\smallskip
+\noindent\emph{Step 3. Summation.}
+When $\Lambda<1$, the first inequality in \eqref{eq:ir10-star} gives $A\le(I-V)^{-1}t$ by the nonnegative Neumann series. Integrating \eqref{eq:ir10-der} along $t=sh$ from $s=0$ to one gives \eqref{eq:ir10-upper-sub}. For $r=3/2$ multiply the second inequality in \eqref{eq:ir10-star} by $A_i$ and sum. We obtain
+\begin{equation*}
+ c_1\|A\|_3^3\le(\Lambda-1)_+\|A\|_2^2+2\|t\|_{3/2}\|A\|_3,\qquad
+ \|A\|_3\le C\big((\Lambda-1)_+ n^{1/3}+\|t\|_{3/2}^{1/2}\big)
+\end{equation*}
+by $\|A\|_2\le n^{1/6}\|A\|_3$. Integrate \eqref{eq:ir10-der} along $t=8sh/3$, using H\"older and $\mathcal A_r(0)=1$, and apply \eqref{eq:ir10-power}. This proves \eqref{eq:ir10-upper}.
+
+For $h_i=b\ge0$ the resulting upper bound is $Cn(b^{3/2}+(\Lambda-1)_+ b)$. Apply the exponential Markov inequality with $b=c u^2$ for sufficiently small $c>0$ and use symmetry. Integrating this tail proves both assertions of \eqref{eq:ir10-tail}. Each pressure in \eqref{eq:ir10-response} is even and convex, vanishes at zero and is bounded above by the one with the average before the logarithm, by Jensen. Use $0\le p'(b)\le p(2b)/b$ for $b>0$ and symmetry at zero.
+\end{proof}
+
+\subsection{Comparison of Gaussian observations with exact reveals}\label{sec:ir10-observe}
+
+There is also a lower bound on the overlap pressure, in terms of the prediction from exact observations. We compare two types of data on a single spin sample from the given graph. Given the bonds, observe each spin exactly and independently with probability $1-e^{-u}$, and independently observe every spin through $Y_i=\sqrt t\,\sigma_i+g_i$ with standard Gaussian errors. The indicators of observation are part of the data. Write $b_i$ for the posterior mean given all data and the bonds, $K_{ij}$ for the posterior covariance and
+\begin{equation*}
+ D(u,t)=\frac1n\sum_i\E b_i^2,\qquad
+ B(u)=D(u,0),\qquad G(t)=D(0,t).
+\end{equation*}
+Here $D(u,t)$ denotes a response, distinct from the lattice degree $D$. All expectations include the original sample and both observations.
+
+\begin{theorem}\label{thm:ir10-observe}
+Put $\Lambda_{\rm row}=\max_i\sum_j v_{ij}$. We have $0\le G(v)\le B(v)$ for $v\ge0$. For $0\le h\le1$,
+\begin{equation}\label{eq:ir10-transfer}
+ 0\le\int_0^h\!\big(B(v)-G(v)\big)\,dv
+ \le Ch\left((\Lambda_{\rm row}-1)_+ B(h)+h\right).
+\end{equation}
+For every pressure $p$ in Theorem~\ref{thm:ir10},
+\begin{equation}\label{eq:ir10-lower}
+ p(h)\ge\frac12\int_0^h G(v)\,dv
+ \ge \frac12\int_0^h B(v)\,dv-Ch\left((\Lambda_{\rm row}-1)_+B(h)+h\right).
+\end{equation}
+\end{theorem}
+
+\begin{proof}
+\emph{Step 1. An exact identity.}
+Define
+\begin{equation*}
+ f(x)=\tfrac12\big((1+x)\log(1+x)+(1-x)\log(1-x)-x^2\big),\qquad
+ T(u,t)=\frac1n\sum_i\E f(b_i).
+\end{equation*}
+Use continuous endpoint values. On $(-1,1)$ we have $f''(x)=x^2/(1-x^2)$, and $0\le f(x)\le Cx^4$ throughout $[-1,1]$. The two derivatives of the prediction satisfy
+\begin{equation}\label{eq:ir10-exact}
+ \partial_u D=\frac1n\sum_{i,j}\E\frac{K_{ij}^2}{1-b_j^2},
+ \qquad \partial_t D=\frac1n\sum_{i,j}\E K_{ij}^2,\qquad
+ \partial_u D-\partial_t D=2\partial_t T.
+\end{equation}
+We put zero in a quotient when $|b_j|=1$. Indeed, each unrevealed site $j$ is revealed at rate one in $u$, giving the squared gain in the binary regression of $\sigma_i$ on $\sigma_j$. For the Gaussian derivative, represent the observations by the processes $Y_i(t)=t\sigma_i+W_i(t)$ with independent standard Brownian motions $W_i$. The paths up to $t$ give the same posterior since the likelihood is proportional to $\exp(\sum_i Y_i(t)\sigma_i-nt/2)$. For fixed exact reveals the posterior means are bounded martingales in the observation filtration. Their derivatives in the $Y_j$ are $K_{ij}$ by differentiation of the likelihood, so their quadratic variations have rates $\sum_j K_{ij}^2$. This proves the second formula, and It\^o's formula gives the third by symmetry of $K$. To justify the last use, approximate $f''$ from below by $\min(f'',k)$, choosing the even primitives vanishing at zero. Use monotone convergence and $|K_{ij}|\le1-b_i^2$, which follows by conditioning on $\sigma_i$. At deterministic spins all increments vanish. In finite volume the resulting right sides are continuous, by the finite likelihood formula and the same domination.
+
+Integrate the third identity along $u+t=v$ and then in $v$. This gives
+\begin{equation}\label{eq:ir10-triangle}
+ B(v)-G(v)=2\int_0^v\partial_t T(u,v-u)\,du\ge0,\qquad
+ \int_0^h(B(v)-G(v))\,dv
+ =2\int_0^h\big(T(u,h-u)-T(u,0)\big)\,du .
+\end{equation}
+It also gives $D(u,t)\le B(u+t)$.
+
+\smallskip
+\noindent\emph{Step 2. Fourth moments.}
+Put $A_i=\E b_i^2$. Conditional on a fixed set of exact reveals and with $i$ unrevealed, the proof of \eqref{eq:ir10-def} applies with $r=1$. Indeed the first partition function now has the revealed spins fixed and includes the Gaussian fields, and the second has no fields and no constraints. For each assignment of the reveals their ratio times $e^{-nt/2}$ is the joint density of the assignment and the field observations relative to counting measure and standard Gaussian measure. At an unrevealed site the two star factors are again even, and their coefficients in the additional potential are both one. Thus multiplying the conditional estimate by the normalization and summing over the assignments gives the quartic inequality at every unrevealed site. Allowing at most $2(1-e^{-u})$ on the left for revealing $i$ gives
+\begin{equation*}
+ A_i+c_1\E b_i^4\le (VA)_i+t+2u .
+\end{equation*}
+Summing over sites shows
+\begin{equation*}
+ T(u,t)\le C\left((\Lambda_{\rm row}-1)_+D(u,t)+t+2u\right).
+\end{equation*}
+In particular \eqref{eq:ir10-triangle} gives \eqref{eq:ir10-transfer}.
+
+\smallskip
+\noindent\emph{Step 3. The pressure.}
+It suffices by Jensen to use the pressure with the first replica fixed. For that replica $\sigma$, at fixed $J$, the moment generating function inside the logarithm is
+$\E_g L_{h\one}(\sqrt h\,\sigma+g)$. Jensen and the conditional density $L_{h\one}$ of $\sqrt h\,\sigma+g$ give
+\begin{equation*}
+ n p(h)\ge \E_{J,g} L_{h\one}(g)\log L_{h\one}(g).
+\end{equation*}
+The derivative of the right side in $h$ is $nG(h)/2$. Indeed for fixed $n$ differentiate \eqref{eq:ir10-der} in $r$ at one along $t_i=h$ for all $i$. The formula holds for every $r$ near one by the same integration by parts, and finite-volume Gaussian exponential bounds justify the differentiation. Since $\mathcal A_1(t)=1$, the stated derivative follows. Integration proves the lower bound.
+\end{proof}
+
+In fact for $0\le u\le h$ one has
+\begin{equation}\label{eq:ir10-extra}
+ p(h)\ge\tfrac12\int_0^u G(v)\,dv+(h-u)G(u).
+\end{equation}
+Indeed for a given first sample $\sigma$ let $Y=\sqrt u\,\sigma+g$. Given $Y,J$ write $\av{\cdot}_{Y}$ for expectation of a new sample $\sigma'$ from the posterior, with density $\exp(\sqrt u\,Y\cdot\sigma'-nu/2)/L_{u\one}(Y)$ relative to the original Gibbs measure. The identity
+\begin{equation*}
+ \av{\exp(h\,\sigma\cdot\sigma')}_{\sigma'}
+ =\E_g\left[L_{u\one}(Y)\av{\exp((h-u)\sigma\cdot\sigma')}_{Y}\right]
+\end{equation*}
+follows by the Gaussian exponential formula. Take logarithms, apply Jensen first in $g$ and then in the posterior, and average over $\sigma,J$. The first term is the entropy in Step 3 divided by $n$. For the second, condition on $Y,J$ so that the reference sample and the posterior sample are independent with the same posterior. Their expected overlap is $G(u)$.
+
+\begin{corollary}\label{cor:ir10-pressure}
+Under the hypotheses of Theorem~\ref{thm:pin10}, the conclusions there on $f_{d,L}(h)$ hold also for $D G(h/D^2)$. More precisely, for every $h>0$, Theorem~\ref{thm:localorder10} gives
+\begin{equation*}
+ D G(h/D^2)\longrightarrow t_s(h)=
+ \begin{cases}
+ g(s-3,h),&s\le3,\\
+ (s-3)/2+\sqrt h,&s>3 .
+ \end{cases}
+\end{equation*}
+This is a Gaussian observation of a spin sample, distinct from the independent field in Theorem~\ref{thm:landau10}. Define
+\begin{equation*}
+ a_s=\begin{cases}s-3 & (s\le3),\\ (s-3)/2 & (s>3).\end{cases}
+\end{equation*}
+For every $h>0$ and all three pressures in Theorem~\ref{thm:ir10},
+\begin{equation}\label{eq:ir10-window}
+ \liminf D^3 p(h/D^2)
+ \ge \frac12\int_0^h g(a_s,v)\,dv .
+\end{equation}
+The first lower bound can be strengthened to
+\begin{equation}\label{eq:ir10-improved}
+ \liminf D^3 p(h/D^2)\ge\sup_{0<w\le h}
+ \left\{\tfrac12\int_0^w g(a_s,v)\,dv+(h-w)g(a_s,w)\right\}.
+\end{equation}
+In both lower bounds one may also use $t_s(v)$ in place of $g(a_s,v)$, with the value at zero defined by the right limit. At $s=3$, taking $w=h/2$ gives $\sqrt2\,h^{3/2}/3$. For $s>3$ taking $w\downarrow0$ gives $(s-3)h/2$, so
+\begin{equation*}
+ \frac{s-3}2\le
+ \liminf_{h\downarrow0}\liminf D p'(h/D^2)
+ \le\limsup_{h\downarrow0}\limsup D p'(h/D^2)\le C s .
+\end{equation*}
+The inner limits here are in increasing dimension with the specified side lengths. These bounds do not imply a cusp at any fixed $d$.
+\end{corollary}
+\begin{proof}
+For $0\le v\le h$ one has $D B(v/D^2)=f_{d,L}(D^2(1-e^{-v/D^2}))=O_h(1)$ by monotonicity and Theorem~\ref{thm:pin10}. Hence \eqref{eq:ir10-transfer} implies
+\begin{equation*}
+ \int_0^h D\big(B(v/D^2)-G(v/D^2)\big)\,dv=O_h(D^{-1}) .
+\end{equation*}
+The integrand is nonnegative. Both scaled predictions are nondecreasing, and the change of argument in $f_{d,L}$ tends to zero locally uniformly. Thus the bounds for the Gaussian observations follow by taking averages on either side of any positive argument and using continuity of the limiting bounds. At zero both predictions vanish and for $s\le3$ monotonicity gives local uniform convergence. The pointwise limit from Theorem~\ref{thm:localorder10} is at least $g(a_s,v)$ for every $v>0$. Integrating \eqref{eq:ir10-lower} after rescaling and using Fatou's lemma proves \eqref{eq:ir10-window}. Apply the same argument to \eqref{eq:ir10-extra} with $u=w/D^2$ to obtain \eqref{eq:ir10-improved}. Finally convexity gives $p'(b)\ge p(b)/b$ for $b>0$, and \eqref{eq:ir10-response} gives the upper bound.
+\end{proof}
+
+
+\section{The shifted bound for the overlap pressure}\label{sec:shiftpress10}
+
+We retain the linear correction to the critical point and the nonlinear contribution in one comparison. Use $p$ for any of the three pressures in Theorem~\ref{thm:ir10}. The upper bound below holds in the strongest convention $n^{-1}\log\E\av{\exp(b n R_{12})}$ and the lower bound in the weakest convention $n^{-1}\E\av{\log\av{\exp(b n R_{12})}_{2}}_{1}$, where the subscript specifies the replica integrated out. In the third convention both replicas are integrated out before the logarithm, and the disorder afterwards.
+
+\begin{theorem}\label{thm:shiftpress10}
+Suppose $\beta^2=1+s/D+o(D^{-1})$ and let $\alpha=s-3$. For every $1<r<2$ and every $h\ge0$, uniformly over finite lattice subgraphs,
+\begin{equation}\label{eq:shiftpress10-upper}
+ \limsup_{d\to\infty} D^3 p(h/D^2)
+ \le \int_0^h
+ \frac{\alpha+\sqrt{\alpha^2+8(2-r)v/(r(r-1))}}{2(2-r)}\,dv .
+\end{equation}
+For free boxes with $L/D^4\to\infty$, put $a_s=\alpha$ for $\alpha\le0$ and $a_s=\alpha/2$ otherwise. Then
+\begin{equation}\label{eq:shiftpress10-both}
+ \frac12\int_0^h g(a_s,v)\,dv\le
+ \liminf_{d\to\infty}D^3p(h/D^2)
+ \le \limsup_{d\to\infty}D^3p(h/D^2)
+ \le C\int_0^h g(a_s,v)\,dv
+\end{equation}
+with an absolute $C$. In particular at $s=3$,
+\begin{equation}\label{eq:shiftpress10-critical}
+ \frac{\sqrt2}3 h^{3/2}\le\liminf_{d\to\infty}D^3p(h/D^2)
+ \le\limsup_{d\to\infty}D^3p(h/D^2)\le \frac23\sqrt{3\sqrt3}\,h^{3/2}.
+\end{equation}
+\end{theorem}
+
+The powers in the pressure for small $h$ are respectively $2,3/2,1$ for $s<3$, $s=3$, $s>3$. The field is on the scale $D^{-2}$ and the estimates concern the indicated order of limits.
+
+
+\subsection{The two spin laws under a fractional power}
+
+We use the notation of Theorem~\ref{thm:ir10} with $t_i=t$ constant, $0\le t\le H_*/D^2$, and $\E_r$ given by density $L_{t\one}^r/\mathcal A_r(t\one)$. Write $a=\beta/\sqrt D$, $c=a^2$. Call the spin laws with and without the Gaussian field $+$ and $0$ respectively, and set $m_i=\av{\sigma_i}_+$, $A_i=\E_r m_i^2$, $\bar A=n^{-1}\sum_i A_i$. Constants in the proof may depend on $s,r,H_*$. All vanishing errors are uniform in the graph and in this range of $t$.
+
+\begin{lemma}\label{lem:shiftpress10-local}
+We have $\max_i A_i\le C/D$ and $\sum_i\E_r m_i^4\le C n/D^2$. In each spin law $b=+,0$, let $C_x^b$ on the neighbors of $x$ be the averaged conditional covariance of those spins given $\sigma_x$ and all spins at graph distance at least $l$ from $x$. Write $O_x^b$ for its off-diagonal part. Then
+\begin{equation}\label{eq:shiftpress10-local}
+ \lim_{l\to\infty}\limsup_{d\to\infty}
+ \sup_{G,x,i\sim x,b}\E_r\big(\|O_x^b\|_{\rm op}^2+1-(C_x^b)_{ii}\big)=0.
+\end{equation}
+\end{lemma}
+\begin{proof}
+\emph{Step 1. Replacing the law on a star.}
+Use $F=F_+$, $F_0$ and the joint star variables $z$ of Theorem~\ref{thm:ir10}, including $g_x$. In \eqref{eq:ir10-def} one can replace $N$ by $F\av{\sigma_x\sigma_y}_+$ for any $y\ne x$ and use any fixed $1<r<2$. Indeed this numerator is still odd, the directional Cauchy--Schwarz bound uses the extra spin of modulus one, and the potential contains $(2-r)\log F$ with positive coefficient. Thus the same argument yields
+\begin{align*}
+ A_x+c_r \E_r m_x^4&\le c\sum_{i\sim x} A_i+t,\\
+ B_{xy}+c_r B_{xy}^2&\le c\sum_{i\sim x}B_{iy}+t,\qquad
+ B_{xy}=\E_r\av{\sigma_x\sigma_y}_+^2,\quad B_{yy}=1.
+\end{align*}
+Maximizing in the first inequality and then summing proves the two assertions for the magnetizations. Maximizing in the second over distinct sites gives $\sup_{x\ne y} B_{xy}=O(D^{-1/2})$ since the diagonal costs at most $c$.
+
+Given the other variables, let $\gamma$ be the standard Gaussian law of the star. Its conditional density under $\E_r$ is proportional to $F^r F_0^{-r}$. Since $1\le F,F_0$ and their Gaussian moments of every fixed order are uniformly bounded, both the normalizer and its inverse are bounded. The same holds for every fixed moment of the density or its reciprocal under either conditional law. Now
+\begin{equation*}
+ \E_r|\nabla\log F|^2\le c\sum_{i\sim x}B_{xi}+t=o(1),\qquad |\nabla\log F|\le 2 .
+\end{equation*}
+By Cauchy--Schwarz for the change of density and Gaussian Poincar\'e, for each fixed $q>0$ we have
+\begin{equation*}
+ \E_r\Var_\gamma(F^q)
+ \le q^2\E_r\E_\gamma(F^{2q}|\nabla\log F|^2)=o(1).
+\end{equation*}
+Here the outer expectation on conditional quantities is over the variables off the star.
+
+\smallskip
+\noindent\emph{Step 2. Conditional means given distant spins.}
+For either law $b$ write $f^b_{x,l}$ for the squared conditional mean of $\sigma_x$ given spins at graph distance at least $l$, averaged in that law. Fix the off-star data and denote the prescribed exterior spins by $\tau$. If their probabilities with $x$ deleted are $p_\tau$, their joint distribution with $z$ has weights
+\begin{equation*}
+ p_\tau F_{b,\tau} F^q F_0^{-a_b}\,d\gamma,\qquad
+ (q,a_b)=(r-1,r)\text{ for }+,\quad (r,r+1)\text{ for }0 ,
+\end{equation*}
+up to normalization, where $F_{b,\tau}$ is the partition factor with these exterior spins fixed. Replacing $F^q$ by its Gaussian mean changes every bounded test of norm at most one by $o(1)$ in integrated absolute expectation. Indeed sum $p_\tau F_{b,\tau}=F_b$, apply Cauchy--Schwarz with Step 1 and use the lower bound on the original normalizer, accounting also for the normalization change.
+
+Under the replacement apply \eqref{eq:ir10-def} to the conditional numerator $F_{b,\tau}\av{\sigma_x\mid\tau}_b$ with density proportional to $F_{b,\tau}^{-1}F_0^{-a_b}$, whose additional potential contains $\log F_{b,\tau}$ with coefficient one. The same proof applies by the uniform Gaussian moment bounds and the convexity and evenness of both logarithms. Sum over $\tau$ with its weights, then restore the original measure for each bounded test. The conditional means at neighboring sites are still given the exterior of the ball about $x$. Enlarging this conditioning to all spins at distance at least $l-1$ from the respective neighbor increases their mean squares. By Jensen,
+\begin{equation*}
+ \E_r f^b_{x,l}+c_r(\E_r f^b_{x,l})^2
+ \le c\sum_{i\sim x}\E_r f^b_{i,l-1}+t+o(1).
+\end{equation*}
+Take a supremum and then an upper limit at each fixed $l$. Starting with one, the recursion $u_l+c_r u_l^2=u_{l-1}$ gives an upper bound tending to zero.
+
+\smallskip
+\noindent\emph{Step 3. Conditional covariances.}
+Use Lemma~\ref{lem:sign} at fixed radius $l$ with the weight $W=L_{t\one}^r/\mathcal A_r(t\one)$, integrating also over the fields. For the hypothesis \eqref{eq:sign-weight}, each derivative in a distinct bond costs $C_l a$ by differentiating the positive partition sums and their powers. On deleting the tested bonds the ratio of weights lies between $\exp(\pm 2ra\sum_e |J_e|)$ over the deleted set. Thus the Gaussian moments on this fixed set are bounded relative to the mean of $W$, which is one. These bounds hold also along the indicated scalings of the bonds. More explicitly, one can apply the lemma conditionally on the fields with $A(g)=C_l \E_J W(J,g)$ and then integrate over $g$. The sign proof is unchanged by the fields. In the disagreement identity \eqref{eq:sign-disagreement} the fields on the disagreement set cancel and the fields elsewhere enter only the probabilities, whose derivative bounds are unchanged.
+ We obtain $\E_r\tr((O_x^b)^4)\le C_l/D$ and $\E_r(1-(C_x^b)_{ii})\le\E_r f^b_{i,l-1}+C_l/\sqrt D$. The last step uses only binary regression. This proves \eqref{eq:shiftpress10-local}.
+\end{proof}
+
+\subsection{Retaining the nonlinear term in the curvature}
+
+\begin{proof}[Proof of Theorem~\ref{thm:shiftpress10}]
+\emph{Step 1. The trace of the Hessian of the numerator.}
+At site $x$ use $N=Fm_x$ and $\nu$ proportional to $F^{r-2}F_0^{-r}d\gamma$ as in \eqref{eq:ir10-star}. Write $j=\deg(x)$, $M=j+1$, $\ell=cj+t$, $V=(2-r)\log F+r\log F_0$, $v=\nabla V/2$, $H=\nabla^2 V/2$. Let $f$ be the centered solution of $-(\Delta-(z+2v)\cdot\nabla)f=N$, and set $A=\nu N^2$, $\delta=\nu|\nabla N|^2-A$. We use
+\begin{equation}\label{eq:shiftpress10-rad}
+ (1+C D^{-1/2})\delta
+ \ge (c\ell-C D^{-3/2})A+\nu(\nabla f^\top(2H)\nabla f).
+\end{equation}
+Here are the details for the extra coordinate and the two factors. The Bochner calculation \eqref{eq:radial-first} uses only evenness, convexity and bounded Hessian of $V$. With $u=\nu\nabla N$, $S=\nabla N-u$, it retains $\tfrac23\nu|S|^2$ in addition to the last term. The bounds \eqref{eq:radial-stable} and \eqref{eq:radial-moment} apply since $|v|,\|H\|_{\rm op}$ are bounded, $z\cdot v\ge0$, and the exponent vectors in each factor have norm at most two.
+ In particular $\nu((z\cdot v)^2)\le C$, by the Gaussian second moment of the directional derivatives of the two hyperbolic cosines. Each exponent vector in $N$ has squared length $\ell$. Thus $\operatorname{div} S=\ell N$, so the two integrations by parts in \eqref{eq:radial-trace}--\eqref{eq:radial-linear} give, with $Y=(u\cdot z)z+(|z|^2-M)u/2$,
+\begin{equation*}
+ \nu(S\cdot Y)=3\ell A/2+O(\sqrt{A\delta}+\sqrt D\,\delta),\qquad
+ \nu|Y|^2\le(3M/2+C\sqrt D)(A+\delta).
+\end{equation*}
+The second bound is Step 3 of Lemma~\ref{lem:radial}, which uses the same moment bounds. Apply $|S|^2\ge 2cS\cdot Y-c^2|Y|^2$ and $|\ell-cM|=O(D^{-1})$ to get \eqref{eq:shiftpress10-rad}.
+
+\smallskip
+\noindent\emph{Step 2. Two contributions to the curvature.}
+Clip the eigenvalues of $C_x^b$ from Lemma~\ref{lem:shiftpress10-local} above two, writing the resulting matrix as $\widehat C_x^b$ and extending it by zero in the field coordinate. Under the spin law with field set
+\begin{equation*}
+ X=((a\sigma_x\sigma_i)_{i\sim x},\sqrt t\,\sigma_x),\quad v_+=\av X_+,\quad
+ w=\Cov_+(\sigma_x,X)=\nabla N/F-m_x v_+ .
+\end{equation*}
+The law of total covariance, conditioning on $\sigma_x$ and the exterior spins used in $C_x^+$, gives
+\begin{equation}\label{eq:shiftpress10-split}
+ 2H\ge c\big((2-r)\widehat C_x^++r\widehat C_x^0\big)+(2-r)ww^\top .
+\end{equation}
+Indeed the mean conditional covariance is $c C_x^+$ in the bond block with zero field row and column. The covariance of the conditional mean dominates $ww^\top$ by Cauchy--Schwarz, since $\sigma_x$ is observed and has variance at most one. For the law without field use only its first contribution.
+
+We have $\nu((v_+\cdot\nabla f)^2)\le C_r\delta$. To see this, use $|\nabla f-u|$ in $L^2(\nu)$ bounded by $C\sqrt\delta$, $|v_+|\le2$, and apply Poincar\'e to the odd function $u\cdot v_+$, using $(\nabla^2\log F)^2\le C_r H$ and \eqref{eq:radial-stable}. Since $\nu(\nabla f\cdot\nabla N)=A$, we obtain
+\begin{equation*}
+ \nu(F^2)\nu((w\cdot\nabla f)^2)
+ \ge \big(A-\nu(N v_+\cdot\nabla f)\big)^2.
+\end{equation*}
+After division by $\nu(F^2)$ in \eqref{eq:shiftpress10-rad}, $A/\nu(F^2)$ is the star conditional mean of $m_x^2$ under $\E_r$. Average over the off-star data and the uniform site, denoting this average by an overline. We have
+\begin{equation*}
+ 0\le\overline{\delta/\nu(F^2)}
+ =n^{-1}\sum_x(c\deg(x)-1)A_x+t=O(D^{-2}),
+ \qquad
+ \overline{(A/\nu(F^2))^2}=O(D^{-2})
+\end{equation*}
+by Lemma~\ref{lem:shiftpress10-local}. Also $\overline{A/\nu(F^2)}=\bar A=O(D^{-1})$. By Cauchy--Schwarz, $\overline{|\nu(N v_+\cdot\nabla f)|/\nu(F^2)}\le C_r\sqrt{\bar A\,\overline{\delta/\nu(F^2)}}=O_r(D^{-3/2})$. Divide the squared bound above by $\nu(F^2)^2$ and use Jensen's inequality before expanding the square. This gives
+\begin{equation*}
+ \overline{\nu((w\cdot\nabla f)^2)/\nu(F^2)}
+ \ge\left(\bar A-\overline{\nu(N v_+\cdot\nabla f)/\nu(F^2)}\right)^2
+ \ge \bar A^2-O_r(D^{-5/2}).
+\end{equation*}
+
+\smallskip
+\noindent\emph{Step 3. Summation.}
+For the clipped matrices replace $\nabla f$ by $\nabla N$. After division and averaging, the cost is bounded by $Cc\sqrt{\overline{\delta/\nu(F^2)}\,(\bar A+\overline{\delta/\nu(F^2)})}=O(D^{-5/2})$. For each law the resulting term before its coefficient $2-r$ or $r$ is
+\begin{equation*}
+ \frac{c^2}n\sum_x\E_r \sum_{i,j\sim x}m_i(\widehat C_x^b)_{ij}m_j
+ =\frac{c^2}n\sum_i\deg(i)A_i+o(D^{-2})
+\end{equation*}
+in the successive limits $D\to\infty$, $l\to\infty$. Indeed the norm of the difference from the original diagonal matrix is at most $2\|O_x^b\|_{\rm op}$ because that diagonal lies between zero and the identity. Use Cauchy--Schwarz, \eqref{eq:shiftpress10-local} and $(nD)^{-1}\sum_{x,i\sim x}\E_r m_i^4=O(D^{-2})$. Also $n^{-1}\sum_i(\lambda-c\deg(i))A_i\le(\lambda-1)\bar A+t=O(D^{-2})$ by nonnegativity of the averaged deficit. Thus $c^2 n^{-1}\sum_i\deg(i)A_i=\bar A/D+O(D^{-3})$. The scalar term of \eqref{eq:shiftpress10-rad} gives another $\bar A/D+O(D^{-5/2})$ by the same calculation. Consequently
+\begin{equation*}
+ (\lambda-1)\bar A+t\ge3\bar A/D+(2-r)\bar A^2-o(D^{-2}).
+\end{equation*}
+More precisely the upper limit of the positive part of the violation multiplied by $D^2$ is bounded by a number tending to zero with $l$. The last inequality has no dependence on $l$.
+
+\smallskip
+\noindent\emph{Step 4. The pressure.}
+As in \eqref{eq:ir10-power}, Jensen with exponent $r/2$, and then Gaussian hypercontractivity from $r$ to $2$ with squared correlation $r-1$, give
+\begin{equation*}
+ \E\av{e^{b n R_{12}}}\le\mathcal A_r\left(\frac{2b}{r(r-1)}\one\right).
+\end{equation*}
+In the proof of the norm inequality take $q=1+(r-1)e^{2u}$. By \eqref{eq:ir10-der}, the derivative of the logarithm of the right side divided by $n$ is exactly $\bar A$ at $t=2b/(r(r-1))$. Put $b=v/D^2$, use the larger root of the quadratic from Step 3 for $D\bar A$ and integrate over $0\le v\le h$. The uniform bound on $D\bar A$ justifies taking the upper limit inside the integral. This proves \eqref{eq:shiftpress10-upper}. Take $r=1+1/\sqrt3$ to get the numerical constant in \eqref{eq:shiftpress10-critical}. With the same choice of $r$ the integrand is bounded by $C g(a_s,v)$, by rationalizing for $\alpha<0$ and bounding by $C(\alpha+\sqrt v)$ otherwise. Corollary~\ref{cor:ir10-pressure} supplies the lower bound.
+\end{proof}
+
+In particular for free boxes as in the theorem and constant $h>0$, convexity and $p(0)=0$ give
+\begin{equation}\label{eq:shiftpress10-response}
+ c g(a_s,h)\le\liminf D p'(h/D^2)\le\limsup D p'(h/D^2)\le C g(a_s,h)
+\end{equation}
+by using $p(b)/b$ and $p(2b)/b$, since $g(a_s,h/2)\ge g(a_s,h)/2$ and $g(a_s,2h)\le2g(a_s,h)$.
+
+
+\subsection{The cost of an overlap of order \texorpdfstring{$D^{-1}$}{1/D}}\label{sec:cost10}
+
+For $x>0$ write $H_{J,\sigma^1}(x)$ for the probability of $R_{12}\ge x/D$ in the second replica with $J,\sigma^1$ fixed. Also consider its conditional mean $H_J(x)$ given only $J$, and its full mean $H(x)$. In the next result convergence for the first two conventions is in probability over the conditioning variables.
+
+\begin{corollary}\label{cor:cost10}
+Take the free boxes and parameters of Theorem~\ref{thm:shiftpress10}. Write $H_*(x)$ for any of the three probabilities above. For $s\le3$ and every fixed $x>0$, with probability tending to one,
+\begin{equation}\label{eq:cost10}
+ c x^2(3-s+x)\le -\frac{D^3}n\log H_*(x)\le C x^2(3-s+x),
+\end{equation}
+where $0<c<C$ are absolute. For $s>3$ and every $0<x<(s-3)/2$,
+\begin{equation}\label{eq:cost10-zero}
+ -\frac{D^3}n\log H_*(x)\longrightarrow0.
+\end{equation}
+\end{corollary}
+
+\begin{proof}
+Put $N=n/D^3$, $X=D R_{12}$, and write $\mathcal P_*(h)=N^{-1}\log\E_*\exp(Nh X)$ for the corresponding spin and disorder integrations. At each fixed $h>0$ the bounds in \eqref{eq:shiftpress10-both} apply to $\mathcal P_*(h)$ up to an error tending to zero in probability. Indeed for $H_J$ the gradient of the unscaled log moment in the Gaussian bonds has squared norm at most $16a^2|E|\le C n$, since the derivative is a difference of bounded spin means times $a$. For $H_{J,\sigma^1}$ gauge by the first replica. This gives a fixed all-plus reference spin and a disorder density
+\begin{equation*}
+ 2^n Z^{-1} \exp\left(a\sum_e J_e\right)
+\end{equation*}
+relative to the Gaussian law, by summing over the possible first samples after flipping $J_{ij}$ by $\sigma_i^1\sigma_j^1$. Its negative log density relative to Lebesgue measure has Hessian at least $I$ by convexity of $\log Z$. The same gradient bound holds in these variables. Poincar\'e therefore gives variance $O(n/N^2)=o(1)$ in both cases.
+
+For $\alpha\le0$ put $\delta=-\alpha$. The pressure is between absolute constant multiples of $h g(-\delta,h)$ with probability tending to one, by integrating over $[h/2,h]$ for the lower bound. At $h=\epsilon x(\delta+x)$ we have $g(-\delta,h)\le \sqrt\epsilon\, x$ for $0<\epsilon<1$, by the equation $g^2+\delta g=h$. Take $\epsilon$ sufficiently small and use exponential Markov to obtain the lower bound on the cost. At $h=Kx(\delta+x)$ we have $g(-\delta,h)\ge\sqrt K x$ for $K\ge1$. Fix $K$ sufficiently large that $\mathcal P_*(h)>2hx$ with probability tending to one. Then
+\begin{equation*}
+ e^{N\mathcal P_*(h)}
+ \le e^{Nhx}+\sqrt{H_*(x)}\,e^{N\mathcal P_*(2h)/2}
+\end{equation*}
+by Cauchy--Schwarz on $X\ge x$. Since $g(-\delta,2h)\le 2Kx$, this gives the upper bound on the cost. For $\alpha>0$ and $x<\alpha/2$, \eqref{eq:ir10-improved} gives a gap between $\mathcal P_*(h)$ and $hx$ bounded below by a positive constant for each fixed $h>0$ with probability tending to one. The same inequality bounds the cost from above by $\mathcal P_*(2h)+o(1)$. Send $h\downarrow0$ after taking the upper limit, using \eqref{eq:shiftpress10-upper}.
+\end{proof}
+
+Thus at the shifted point the cost is cubic. A cost $o(n/D^3)$ on the upper side can still diverge with $n$ at any fixed dimension. In particular \eqref{eq:cost10-zero} does not supply a uniform positive lower bound on the probability of the overlap event.
+
+
+For clarity, when $s>3$, the upper bound on the slope at zero can be made independent of all constants in the estimates. First fix $1<r<2$ in \eqref{eq:shiftpress10-upper} and let $h\downarrow0$, then take $r\downarrow1$. Together with \eqref{eq:ir10-improved} this gives
+\begin{equation*}
+ \frac{\alpha}2\le
+ \liminf_{h\downarrow0}\liminf_{d\to\infty}\frac{D^3p(h/D^2)}h
+ \le\limsup_{h\downarrow0}\limsup_{d\to\infty}\frac{D^3p(h/D^2)}h\le\alpha.
+\end{equation*}
+The same bounds hold for $D p'(h/D^2)$. For the upper bound use convexity with the secant from $h$ to $Kh$ on the scaled axis, discard the nonnegative value at $h$ and then take $K\to\infty$. For the lower bound use the secant from zero. For $x>\alpha$ in \eqref{eq:cost10-zero}, the same upper slope bound and exponential Markov give instead a strictly positive lower bound on the scaled cost, with probability tending to one. Indeed fix $h>0$ sufficiently small that the upper limit of the scaled pressure is strictly less than $hx$ and use the concentration at this fixed $h$.
+
+\appendix
+\section{A comparison in the bonds at one vertex}\label{sec:star}
+For $w\in V(G)$ let $\nabla_w$ be the gradient in the incident Gaussian variables, also called the star of $w$. Let $F_w=Z/(2Z_{G\setminus w})$. For a scalar or vector $R$ for which $F_w R$ is odd in these variables, the Brascamp--Lieb inequality \cite[Equation (1.3)]{bl} gives
+\begin{equation}
+ \E\|R\|^2\le \E\|F_w^{-1}\nabla_w(F_w R)\|^2.
+ \label{eq:bl}
+\end{equation}
+Indeed $\log F_w$ is convex, $F_w$ is even, and the probability law proportional to $F_w^{-2}$ times standard Gaussian measure has Poincar\'e constant at most one. This argument is conditional on all other bonds. If $w\in T$, the numerator $F_w m_G(T)$ is odd by reversing the spin at $w$, and
+\begin{equation}
+ F_w^{-1}\partial_{J_{wi}}(F_w m_G(T))=a\,m_G(T+w+i),\qquad
+ \E m_G(T)^2\le c\sum_{i\sim w}\E m_G(T+w+i)^2 .
+ \label{eq:star}
+\end{equation}
+These identities continue to hold after adding a multiplier independent of the incident bonds to both sides, with the multiplier squared in the second inequality.
+
+\subsection{A local estimate from the Laplacian of the numerator}\label{sec:radial}
+
+Condition on all bonds outside the incident bonds at $w$. In this section $z\in\R^m$ denotes the incident standard Gaussian vector, $m=\deg(w)$, $c=\lambda/D$, $\lambda_w=cm$ and $0<\lambda\le2$. Write $h=\sqrt c\, z\cdot\sigma$ for the incident field, where $\sigma$ denotes the vector of neighboring spins under the measure $\mu$ with $w$ deleted. Define
+\begin{equation*}
+ F=\mu(\cosh h),\quad v=\nabla\log F,\quad H=\nabla^2\log F,\quad
+ Z_0=\E_\gamma F^{-2},\quad d\nu=Z_0^{-1}F^{-2}d\gamma .
+\end{equation*}
+Here $\gamma$ is the standard Gaussian law on $\R^m$ and $\nu(f)$ denotes integration. In particular $F\ge1$, $e^{-\lambda_w}\le Z_0\le1$, $|v|\le\sqrt{\lambda_w}$ and $0\le H\le\lambda_w I$. Indeed, introducing an independent sign $\alpha$ before tilting by $e^{\alpha h}/F$, the vector $v$ and matrix $H$ are the mean and covariance of $\sqrt c\,\alpha\sigma$ under the tilt. The bound on $Z_0$ follows from $\E_\gamma F=e^{\lambda_w/2}$ and Jensen's inequality.
+
+\begin{lemma}\label{lem:radial}
+Let $N$ be an odd smooth real function of $z$, with derivatives through order two of at most exponential growth, satisfying $\Delta N=\lambda_w N$. Set
+\begin{equation*}
+ A=\nu(N^2),\qquad G=\nu(|\nabla N|^2),\qquad
+  \mathcal L=\Delta-(z+2v)\cdot\nabla .
+\end{equation*}
+Let $f$ be the centered solution of $-\mathcal Lf=N$. There is an absolute constant $C$ such that
+\begin{equation}
+ G-A\ge 2(1-CD^{-1/2})\nu(\nabla f^\top H\nabla f)
+       +(c\lambda_w-CD^{-3/2})A.
+ \label{eq:radial}
+\end{equation}
+For any measurable symmetric matrix $0\le M\le H$ with $M\le C_0 c I$, the following bound holds with $C$ depending only on $C_0$.
+\begin{equation}
+ G-A\ge 2\nu(\nabla N^\top M\nabla N)
+       +(c\lambda_w-CD^{-3/2})A.
+ \label{eq:radial-M}
+\end{equation}
+All bounds are uniform in $\mu$ and $m\le D$.
+\end{lemma}
+
+For $R=m_G(B)$ with $w\in B$, the function $N=FR$ satisfies the equation in Lemma~\ref{lem:radial}. Indeed each exponential in the numerator has exponent vector of squared norm $\lambda_w$. The quantities $Z_0 A$ and $Z_0 G$ are respectively $\E_\gamma R^2$ and $\E_\gamma|F^{-1}\nabla(FR)|^2$. For vector-valued $N$ the inequalities may be summed over its components.
+
+\begin{proof}
+\emph{Step 1. The Poincar\'e deficit.}
+The identities for the solution $f$ are
+\begin{equation}
+ A=\nu(\nabla f\cdot\nabla N)
+ =\nu\big(|\nabla f|^2+\|\nabla^2 f\|_{\mathrm{HS}}^2+2\nabla f^\top H\nabla f\big).
+ \label{eq:radial-bochner}
+\end{equation}
+For clarity, the same identities hold for a centered right side in the weighted Sobolev space $H^1(\nu)$. The Poincar\'e inequality with constant one gives a unique centered weak solution by the Riesz representation theorem for the gradient inner product. Test the weak equation against the right side for the first equality. For compactly supported smooth $f$, integration by parts using $\partial_j\mathcal Lf=\mathcal L\partial_j f-\partial_j f-2(H\nabla f)_j$ gives the second equality with $\nu((\mathcal Lf)^2)$ on the left. To pass to the weak solution, its Laplacian is locally square integrable by the equation. Multiplying by a smooth compactly supported cutoff and applying the Fourier transform shows that it has two locally square integrable derivatives. Use cutoffs $\eta(z/R)$ with $\eta$ smooth, compactly supported and equal to one on the unit ball. Their gradients are $O(R^{-1})$ and their images under $\mathcal L$ are bounded uniformly in $R\ge1$ for each fixed $m$, since $v$ is bounded. The product rule therefore gives convergence of the cutoffs times $f$ to $f$ in $H^1(\nu)$ and of their images to $\mathcal L f$ in $L^2(\nu)$. Mollification on compact sets and the identity applied to differences give convergence of the second derivatives as well.
+
+For an even centered right side the solution is even. Each first derivative is odd, so Poincar\'e gives $\nu(\|\nabla^2 f\|_{\mathrm{HS}}^2)\ge\nu(|\nabla f|^2)$. The second equality of \eqref{eq:radial-bochner} gives $2\nu(|\nabla f|^2)\le A$, and the first then gives $A^2\le AG/2$ by Cauchy--Schwarz. This proves the Poincar\'e inequality with constant $1/2$ for even functions. Return now to the odd $N$. Its solution $f$ is odd and its first derivatives are even. Set
+\begin{equation*}
+ \delta=G-A,\qquad u=\nu(\nabla N),\qquad S=\nabla N-u,\qquad b_0=u\cdot z .
+\end{equation*}
+By \eqref{eq:radial-bochner} and the improved inequality for each first derivative,
+\begin{align}
+ \delta&=\nu\big(|\nabla N-\nabla f|^2+\|\nabla^2 f\|_{\mathrm{HS}}^2+2\nabla f^\top H\nabla f\big)\notag\\
+ &\ge \tfrac23\nu(|S|^2)+2\nu(\nabla f^\top H\nabla f).
+ \label{eq:radial-first}
+\end{align}
+Here $|p-q|^2+2|q|^2\ge 2|p|^2/3$ was applied to the centered gradients. In particular
+\begin{equation}
+ \nu((N-b_0)^2)\le\nu(|S|^2)\le 3\delta/2,\qquad
+ \nu(u^\top H u)+\nu((u\cdot v)^2)\le C\delta .
+ \label{eq:radial-stable}
+\end{equation}
+In fact $\nu(|u-\nabla f|^2)\le2\nu(|S|^2)+2\nu(|\nabla N-\nabla f|^2)\le C\delta$. Thus $\nu(u^\top H u)\le 2\nu(\nabla f^\top H\nabla f)+4\nu(|u-\nabla f|^2)\le C\delta$ since $H\le2I$. Apply Poincar\'e to the odd function $u\cdot v$ and use $H^2\le2H$.
+
+\smallskip
+\noindent\emph{Step 2. Two consequences of the trace of the Hessian.}
+Since $z\cdot v\ge0$ by convexity and evenness, integration by parts against $z p^2$ for a smooth $p$ of at most exponential growth together with its gradient gives
+\begin{equation}
+ \nu(|z|^2p^2)\le 2m\nu(p^2)+4\nu(|\nabla p|^2),\qquad
+ \nu((z\cdot v)^2)\le C .
+ \label{eq:radial-moment}
+\end{equation}
+For the second bound use $z\cdot v=\mu(h\sinh h)/F$, $F\ge1$, $Z_0\ge e^{-2}$ and the uniform bound on $\E_\gamma\mu(h^2\sinh^2 h)$ for $\lambda_w\le2$.
+
+Write $\mathcal E=\sqrt{A\delta}+\sqrt D\,\delta$. Since $\operatorname{div} S=\Delta N$, integration by parts gives
+\begin{equation}
+ \lambda_w A=\nu\big(N(z+2v)\cdot S\big)-\nu(|S|^2)
+ =\nu(b_0 z\cdot S)+O(\mathcal E).
+ \label{eq:radial-trace}
+\end{equation}
+In fact $\nu(|z|^2(N-b_0)^2)\le CD\delta$ by \eqref{eq:radial-stable} and \eqref{eq:radial-moment}. The term with $v$ uses $|v|\le\sqrt2$. The symmetry $\partial_j S_i=\partial_i S_j$ gives the second identity
+\begin{align*}
+ \nu\big((|z|^2-m)u\cdot S\big)
+ &=\sum_{i,j}\nu(z_i u_j\partial_i S_j)-2\nu((z\cdot v)(u\cdot S))\\
+ &=\nu(b_0 z\cdot S)+2\nu((u\cdot v)(z\cdot S))-2\nu((z\cdot v)(u\cdot S)) .
+\end{align*}
+In the second integration by parts the derivative of $z_i$ contributes $-\nu(u\cdot S)=0$. The two terms involving $v$ are $O(\mathcal E)$ by \eqref{eq:radial-stable} and \eqref{eq:radial-moment}, since $\nu(|z|^2(u\cdot v)^2)\le CD\delta$ and $|u|^2\le G=A+\delta$. Hence, putting $Y=b_0 z+(|z|^2-m)u/2$, we have
+\begin{equation}
+ \nu(S\cdot Y)=\tfrac32\lambda_w A+O(\mathcal E).
+ \label{eq:radial-linear}
+\end{equation}
+
+\smallskip
+\noindent\emph{Step 3. Norm of the test vector.}
+Integration by parts against $z b_0^2$ and Poincar\'e yield $\nu(|z|^2 b_0^2)\le(m+2)\nu(b_0^2)\le(m+2)|u|^2$. With $Z=|z|^2-m$, integration against $z Z$ gives
+\begin{equation*}
+ \nu(Z^2)=2\nu(|z|^2)-2\nu(Z z\cdot v)\le 2m+C\sqrt{\nu(Z^2)} .
+\end{equation*}
+Thus $\nu(Z^2)\le 2m+C\sqrt D$. Also $\nu(b_0^4)\le\nu(b_0^2)^2+4|u|^2\nu(b_0^2)\le5|u|^4$ by Poincar\'e. Expanding $|Y|^2$ and using Cauchy--Schwarz on $\nu(Z b_0^2)$ gives
+\begin{equation*}
+ \nu(|Y|^2)\le(3m/2+C\sqrt D)G .
+\end{equation*}
+Use $\nu(|S|^2)\ge 2c\nu(S\cdot Y)-c^2\nu(|Y|^2)$ and \eqref{eq:radial-linear}. Since $cm=\lambda_w$, $c\le2/D$ and $c\sqrt{A\delta}\le C(D^{-3/2}A+D^{-1/2}\delta)$, this gives
+\begin{equation}
+ \tfrac23\nu(|S|^2)\ge c\lambda_w A-C\big(D^{-3/2}A+D^{-1/2}\delta\big).
+ \label{eq:radial-cost}
+\end{equation}
+Substitute into \eqref{eq:radial-first} and divide by $1+CD^{-1/2}$ to get \eqref{eq:radial}. To obtain \eqref{eq:radial-M}, use $H\ge M$ in \eqref{eq:radial-first}. Replacing $\nabla f$ there by $\nabla N$ costs at most $C c\sqrt{G\delta}$ by Cauchy--Schwarz and \eqref{eq:radial-bochner}--\eqref{eq:radial-first}. After division, the change in the coefficient of the matrix term costs at most $CD^{-3/2}G$. Absorbing the resulting multiples of $D^{-1/2}\delta$ proves \eqref{eq:radial-M}.
+\end{proof}
+
+\subsection{A variance deficit with two partition factors}
+We use the following elementary estimates from the proof of Lemma~\ref{lem:radial}. Let $d\nu$ be proportional to $e^{-V}d\gamma$ on the incident Gaussian space, where $V$ is even, convex and smooth with bounded Hessian. Suppose $V$ is a sum of nonnegative multiples of functions $\log F_*$, with at least unit coefficient on the specified term $\log F_*$. Each $F_*$ is an average of $\cosh(a z\cdot\sigma)$ over neighboring spins with an arbitrary probability law independent of the incident vector $z$. Set $H_*=\nabla^2\log F_*$ and $v_*=\nabla\log F_*$. For an odd scalar $N$ as regular as in Lemma~\ref{lem:radial}, put
+\begin{equation*}
+ A=\nu(N^2),\quad G=\nu(|\nabla N|^2),\quad \delta=G-A,\quad
+ u=\nu(\nabla N),\quad b_0=u\cdot z .
+\end{equation*}
+Then $\delta\ge0$ and
+\begin{equation}
+ \nu(|\nabla N-u|^2)+\nu((N-b_0)^2)+\nu(u^\top H_*u)+\nu((u\cdot v_*)^2)\le C\delta .
+ \label{eq:boundary-stability}
+\end{equation}
+Indeed the Bochner identity for the solution $p$ of $-(\Delta-(z+\nabla V)\cdot\nabla)p=N$ gives
+\begin{equation*}
+ \delta=\nu\big(|\nabla N-\nabla p|^2+\|\nabla^2p\|_{\rm HS}^2+\nabla p^\top(\nabla^2V)\nabla p\big).
+\end{equation*}
+The argument justifying \eqref{eq:radial-bochner} applies since $V$ is a fixed sum of such logarithms. The Poincar\'e inequality applied to each derivative of $p$ bounds the variance of $\nabla p$ by the Hessian term. This bounds the variance of $\nabla N$ and $\nu(|u-\nabla p|^2)$ by $C\delta$. Apply Poincar\'e to $N-b_0$ and use $0\le H_*\le\lambda I$ and $H_*\le\nabla^2V$ to bound the third term. For the last term apply Poincar\'e to the odd function $u\cdot v_*$ and use $H_*^2\le\lambda H_*$.
+Write $H_x=\nabla_x^2\log F_x$ and $\partial_{xi}=\partial_{J_{xi}}$. Let $\mathcal F_{x,r}$ be generated by the spins at graph distance at least $r$ from $x$, and set
+\begin{equation*}
+ f_{x,r}=\av{\av{\sigma_x\mid\mathcal F_{x,r}}^2}_G .
+\end{equation*}
+Here the inner expectation is also taken under the Gibbs measure. In particular $f_{x,0}=1$.
+
+\subsection{Conditional covariances in a ball}\label{sec:sign}
+
+Let $G$ be a finite subgraph of the nearest-neighbor lattice $\mathbb Z^d$, $D=2d$, $0\le a=\beta/\sqrt D\le 2/\sqrt D$. Fix $x$, an integer $r\ge2$, and write
+\begin{equation*}
+ U=\{i:i\sim x\},\qquad B_x=\{v:\operatorname{dist}_G(x,v)<r\},\qquad \Lambda_x=B_x\setminus\{x\}.
+\end{equation*}
+Recall that $\mathcal F_{x,r}$ is generated by the spins outside $B_x$. Set
+\begin{equation}
+ (C_x)_{ij}=\av{\Cov_G(\sigma_i,\sigma_j\mid \sigma_{\Lambda_x^c})},\quad i,j\in U,\qquad
+ O_x=C_x-\operatorname{diag}(C_x).
+ \label{eq:sign-matrix}
+\end{equation}
+Conditioning on $\sigma_{\Lambda_x^c}$ fixes $\sigma_x$, so $0\le c C_x\le H_x$ by the law of total covariance. The removal of $x$ matters for the off-diagonal terms, since in the remaining graph each vertex has at most two neighbors in $U$.
+
+\begin{lemma}\label{lem:sign}
+Put $K=r+12$. Let $W=W(J)\ge0$ be smooth. For a set $E_0$ of at most $4K$ distinct edges, write $J^{(t)}_e=t_e J_e$ on $E_0$, $0\le t_e\le1$, and $J^{(t)}_e=J_e$ elsewhere. Suppose for $S\subseteq E_0$, $\partial_S=\prod_{e\in S}\partial_{J_e}$, and integers $0\le p_e\le4$ that
+\begin{equation}
+ \E\left[\left|(\partial_S W)(J^{(t)})\right|\prod_{e\in E_0}|J_e|^{p_e}\right]\le A\,D^{-|S|/2}
+ \label{eq:sign-weight}
+\end{equation}
+uniformly in these choices, including $E_0=\varnothing$. Then, for each $i\in U$,
+\begin{align}
+ \E W\tr(O_x^4)&\le C_r A/D,\qquad
+ \E W\av{\Cov_G(\sigma_i,\sigma_x\mid\mathcal F_{x,r})^2}\le C_r A/D,\label{eq:sign-bounds}\\
+ \E W(1-(C_x)_{ii})&\le \E W f_{i,r-1}+C_r A/\sqrt D .
+ \label{eq:sign-pin}
+\end{align}
+The constants are independent of the graph, its size and $W$.
+\end{lemma}
+
+\begin{proof}
+\emph{Step 1. Removing the conditional fields.}
+For a set $B$ equal to $B_x$ or $\Lambda_x$, fix all spins $\tau$ outside $B$ and draw two independent configurations conditionally on $\tau$. Denote their disagreement set by $S'\subseteq B$ and its conditional law by $p_\tau$. For distinct $v,w\in B$,
+\begin{equation}
+ \Cov_G(\sigma_v,\sigma_w\mid\tau)
+ =2\sum_{S'\supseteq\{v,w\}}p_\tau(S')\,m_{S'}(v,w;2a).
+ \label{eq:sign-disagreement}
+\end{equation}
+Here $m_{S'}(v,w;2a)$ is the two-point function on the induced graph with coupling coefficients $2aJ_e$ and no field. Indeed, the conditional covariance is half the conditional expectation of $(\sigma_v-\sigma_v')(\sigma_w-\sigma_w')$. Given $S'$, each edge crossing from $S'$ to its complement cancels from the sum of the two Hamiltonians, and the couplings inside $S'$ double.
+
+After expanding a product of $b$ such covariances, $b=2$ or $4$, the weights, apart from the factor $2^b$, are probabilities $p_\alpha(J)$ of data $\alpha$ comprising the exterior spins and disagreement sets. For $\tr(O_x^4)$ use independent exterior draws in the four factors, and for the conditional square in \eqref{eq:sign-bounds} use a common exterior and two independent disagreement sets given that exterior. Include all choices $\alpha$ in the probability law, imposing the required endpoint constraints in the sum. For distinct edges $S$, $|S|\le4K$,
+\begin{equation}
+ \sum_\alpha p_\alpha(J)=1,\qquad |\partial_S p_\alpha(J)|\le C_r D^{-|S|/2}p_\alpha(J).
+ \label{eq:sign-prob}
+\end{equation}
+To verify this, the probabilities are products and quotients of positive sums of exponentials of linear functions. For each factor before division, every edge coefficient in the exponent has absolute value at most $2a$, so its mixed derivative is bounded by $(2a)^{|S|}$ times that factor. Differentiating the reciprocal identity inductively and using the product rule proves \eqref{eq:sign-prob}. The same argument applied to a signed numerator bounded term by term by its partition function gives
+\begin{equation}
+ |\partial_S m_{S'}(v,w;2a)|\le C_r D^{-|S|/2}.
+ \label{eq:sign-der}
+\end{equation}
+
+\smallskip
+\noindent\emph{Step 2. Extracting a trail from each sign monomial.}
+Condition on the magnitudes $|J_e|$ and let $\epsilon_e$ denote the independent signs. In the Fourier expansion in these signs of $m_{S'}(v,w;2a)$, each nonzero monomial has an edge set with odd vertices exactly $v,w$. This follows by flipping all incident bond signs at a vertex and changing the corresponding spin variable. Fix an ordering of the edges. Starting at $v$, traverse the first unused edge of the monomial incident to the current vertex, until reaching $w$ or taking $K$ steps. At every step before reaching $w$ there is an available edge, since the odd vertices of the unused set are the current vertex and $w$. The resulting trail has no repeated edge.
+
+Group the monomials according to this trail $\pi$. The group is obtained by projecting to the odd part in each traversed bond and to the even part in each bond tested and skipped before the chosen bond. Indeed these membership and exclusion requirements determine the successive choices, and the stopping rule requires no further tests. They are deterministic for fixed $\pi$. If $E(\pi)$ is the set of its edges, this gives a term
+\begin{equation*}
+ \left(\prod_{e\in E(\pi)}\epsilon_e\right) h_\pi(J),
+\end{equation*}
+where $h_\pi$ is independent of the signs on $E(\pi)$. For any set $S$ of edges disjoint from $E(\pi)$, $|S|+|\pi|\le 4K$, we have
+\begin{equation}
+ |\partial_S h_\pi(J)|\le C_r D^{-(|\pi|+|S|)/2}\prod_{e\in E(\pi)}|J_e|.
+ \label{eq:sign-trail}
+\end{equation}
+In fact the odd part in one edge divided by its sign is half the integral of the derivative from $-|J_e|$ to $|J_e|$. The even projections are averages over reflections. Thus \eqref{eq:sign-der} gives \eqref{eq:sign-trail} by using the mixed derivative on $E(\pi)\cup S$.
+
+\smallskip
+\noindent\emph{Step 3. The cost of a tuple of trails.}
+Fix the ordered endpoints and trails $\pi_1,\ldots,\pi_b$. Sum over the data $\alpha$ for which these choices are allowed. Write $n_e$ for the number of trails using $e$, $E_0$ for their union of edges, and $I$ for the edges with $n_e$ odd. We claim that the absolute contribution to the expectation weighted by $W$ is bounded by
+\begin{equation}
+ C_r A\prod_{e\in E_0}D^{-\lceil n_e/2\rceil}.
+ \label{eq:sign-cost}
+\end{equation}
+The extracted signs multiply to $\prod_{e\in I}\epsilon_e$. Average first on these signs, keeping the other signs and all magnitudes fixed. This takes the odd part in every edge of $I$ of
+\begin{equation*}
+ W(J)p_\alpha(J)\prod_{j=1}^b h_{\pi_j}(J).
+\end{equation*}
+For differentiation in this step, each $h_{\pi_j}$ is held constant in the coordinates $E(\pi_j)$ at their fixed magnitudes. This leaves its values on the sign cube unchanged and avoids any derivative of a magnitude. In the other coordinates it obeys \eqref{eq:sign-trail}. The multiple odd difference is therefore bounded using a mixed derivative in $I$, integrated at coordinates $s_e|J_e|$ with $-1\le s_e\le1$ and measure $\prod_{e\in I}|J_e|\,ds_e/2$.
+
+For a term in the product rule, let $S\subseteq I$ be the derivatives falling on $W$. By \eqref{eq:sign-prob} and \eqref{eq:sign-trail}, the other factors, including the magnitudes from integration, are bounded by
+\begin{equation*}
+ C_r D^{-(\sum_e n_e+|I|-|S|)/2}\,
+ p_\alpha(J')\prod_{e\in E_0}|J_e|^{n_e+\one_{\{e\in I\}}},
+\end{equation*}
+where $J'$ has the integration coordinates on $I$ and the original coordinates elsewhere. All the probabilities are evaluated at this same $J'$, so summing them costs at most one. Each exponent of a magnitude is at most four. Averaging the integration signs and the original Gaussians is equivalent to taking $J'=J^{(t)}$ with $t_e=|s_e|$ on $I$ and $t_e=1$ elsewhere. Apply \eqref{eq:sign-weight} to the derivative of $W$ and use $\sum_e n_e+|I|=2\sum_e\lceil n_e/2\rceil$. This proves \eqref{eq:sign-cost}.
+
+\smallskip
+\noindent\emph{Step 4. Counting in the ball.}
+An edge used for the first time costs $D^{-1}$ in \eqref{eq:sign-cost}. An already used edge has at most $4K$ choices and costs at most one. Consequently any additional trail of length at most $K$ with specified start, even with an unspecified end, costs at most $C_r$ after summation. This bound follows one step at a time, allowing all $D$ choices for each new edge.
+
+If some trail has length $K$, count that trail first. Along a walk in $B_x$ each step changes the ambient lattice distance from $x$ by one. At least $(K-r)/2$ steps decrease that distance, and each has at most $r$ choices. Since the first trail uses distinct edges its total cost from a given start is at most $C_r D^{-(K-r)/2}$. Even allowing $D^4$ choices for the endpoint labels of the trace and counting each remaining trail with its start fixed gives $O_r(D^{-2})$. This also bounds the contributions of length $K$ in the conditional square.
+
+For the remaining terms each trail ends at its prescribed endpoint. In the conditional square, a trail from $x$ to the specified neighbor $i$ has odd length $k$. There are at most $C_k D^{(k-1)/2}$ such walks, by designating one step for the displacement and pairing the others in opposite directions. Counting the first trail therefore costs $O_r(D^{-1})$, and the other costs $O_r(1)$.
+
+For the trace the four cyclic labels are in $U$, consecutive labels being distinct. Each length is even and at least two. If one length $k$ is at least four, start the cyclic count there. With both labels fixed the number of walks is at most $C_k D^{(k-2)/2}$, by designating two steps for the displacement. Thus the first trail costs $O_r(D^{-3})$ at fixed labels, and $O_r(D^{-1})$ after summing its labels. The remaining trails in cyclic order each have known start, and each costs $O_r(1)$ including the choice of the end.
+
+If all four lengths are two, the first trail costs $O(1)$ including both labels. Between different neighbors of $x$ there is at most one two-step path avoiding $x$. When a third distinct label first occurs, the last edge reaching it is new, and its endpoint in $U$ has at most two choices from the intermediate vertex. This saves a factor $D^{-1}$. If there are only two labels, all four trails use the same two edges. The third use of either edge costs an additional factor $D^{-1}$ by \eqref{eq:sign-cost}. This proves both estimates in \eqref{eq:sign-bounds}.
+
+\smallskip
+\noindent\emph{Step 5. Pinning the center.}
+Given the exterior $\tau$ of $B_x$, write $b_j=\av{\sigma_j\mid\tau}$ and $C_{ix}(\tau)=\Cov_G(\sigma_i,\sigma_x\mid\tau)$. Since $\sigma_x$ is binary, conditioning also on $\sigma_x$ increases the conditional second moment of the predictor of $\sigma_i$ by $C_{ix}(\tau)^2/(1-b_x^2)$. The increase is at most $|C_{ix}(\tau)|$, because $C_{ix}(\tau)/(1-b_x^2)$ is half the difference of the two conditional means of $\sigma_i$. Before pinning, $\av{b_i^2}\le f_{i,r-1}$ by $\mathcal F_{x,r}\subseteq\mathcal F_{i,r-1}$. Applying Cauchy--Schwarz to the increase, with $\E W\le A$ and \eqref{eq:sign-bounds}, proves \eqref{eq:sign-pin}.
+\end{proof}
+
+\begin{thebibliography}{9}
+\bibitem{bl} E.~A.~Carlen, D.~Cordero-Erausquin and E.~H.~Lieb. Asymmetric covariance estimates of Brascamp--Lieb type and related inequalities for log-concave measures. \href{https://arxiv.org/pdf/1106.0709}{arXiv:1106.0709}, 2011.
+\end{thebibliography}
+\end{document}

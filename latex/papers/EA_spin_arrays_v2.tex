@@ -1,0 +1,159 @@
+\documentclass[11pt]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,microtype}
+\usepackage[a4paper,margin=1.04in]{geometry}
+\usepackage[colorlinks=true,allcolors=blue]{hyperref}
+\newcommand{\E}{\mathbb E}
+\newcommand{\R}{\mathbb R}
+\newcommand{\PP}{\mathbb P}
+\newcommand{\tr}{\operatorname{tr}}
+\newcommand{\av}[1]{\langle #1\rangle}
+\newcommand{\dd}{\,\mathrm d}
+\newcommand{\pn}[1]{\|#1\|_{2,n}}
+\newcommand{\one}{\mathbf 1}
+\newcommand{\cP}{\mathcal P}
+\newcommand{\cL}{\mathcal L}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\numberwithin{equation}{section}
+\setlength{\emergencystretch}{1.5em}
+\title{The spin and physical-field arrays inside a neighborhood\\
+\large Identical disorder at a general nonzero Gaussian field}
+\author{EA project research draft}
+\date{17 December 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+Given the local overlap array, one common field and branching Parisi diffusions describe the empirical frequencies of every fixed list of replicas at a neighborhood of a typical vertex. This includes their actual spins and physical fields. The result also identifies joint distributions of Gibbs probabilities at multiple sampled sites.
+\end{abstract}
+
+\section{The local array}
+
+Use the model of \cite{pin} with independent standard normal inputs, $B=\beta^2>0$, $\beta>0$, fields $H_i=h+\sqrt v\,g_i$ and $h^2+v>0$. The variance matrix $S$ is symmetric, entrywise nonnegative with zero diagonal, $S\one\le\one$, $\one^\top S\one/n\to1$ and $\tr S^2/n\to0$. At a fixed number $l$ of independent thermal samples in the same disorder put
+\[
+ U_i^a=\beta\sum_j\sqrt{S_{ij}}J_{ij}\sigma_j^a,\qquad
+ X_i^{ab}=\sigma_i^a\sigma_i^b,\qquad
+ R_i^{ab}=(SX^{ab})_i,\qquad
+ Z_i=\big(H_i,(U_i^a,\sigma_i^a)_{a\le l}\big).
+\]
+Thus the total field at the spin in sample $a$ is $H_i+U_i^a$. Write $R_i$ for the finite array. Use $\E$ for full expectation including the samples, and $\pn z^2=n^{-1}\sum_i |z_i|^2$.
+
+Let $\mu$ and $\Phi_\mu$ be the scalar SK minimizer and solution as in \cite{rpc}. For a nonnegative ultrametric overlap array $Q$ with diagonal one, use the following sampling rule.
+\begin{enumerate}
+\item Draw $H\sim N(h,v)$ shared by all $l$ samples and independent of $Q$.
+\item Use Brownian motions with $\E W_s^a W_t^b=\min(s,t,Q^{ab})$. Along each branch solve
+\[
+ \dd Y_t^a=B\mu([0,t])\Phi_\mu'(t,Y_t^a)\dd t+\beta\dd W_t^a,
+ \qquad Y_0^a=H.
+\]
+\item Set $U^a=Y_1^a-H$. Given all fields draw independent signs $\xi^a$ with means $\tanh Y_1^a$.
+\end{enumerate}
+For a bounded Lipschitz function $f$ with $|f|\le1$, let $K_f(Q)$ be the mean of $f(H,(U^a,\xi^a)_{a\le l})$ under this rule. The Brownian covariance is valid by using a common increment in each equivalence class of $Q^{ab}\ge t$ at time $t$. The kernel is continuous on this compact set of arrays. Indeed convergence of the arrays gives convergence of the joint Brownian laws by finite-dimensional convergence and tightness of each marginal, and the solution map is Lipschitz in the path supremum norm by the scalar derivative bound. Use any continuous extension $K_f$ bounded by one on the full array cube $[-1,1]^{l\times l}$.
+
+\begin{theorem}\label{t:main}
+For each deterministic nonnegative matrix $P=P_n$ with row and column sums at most one and $\tr(P^\top P)=o(n)$,
+\begin{equation}\label{e:proj}
+ \E\pn{P(f(Z)-K_f(R))}^2\to0 .
+\end{equation}
+In particular at a uniformly sampled root $i$,
+\begin{equation}\label{e:emp}
+ \sum_j S_{ij} f(Z_j)-K_f(R_i)\to0
+ \quad\text{in mean square},\qquad R_i\Rightarrow\mathcal R_\mu^{[l]},
+\end{equation}
+where $\mathcal R_\mu$ is the Ruelle cascade overlap array. The same conclusion with the weighted average replaced by the uniform average on $A$ holds with $i$ the base point for any sets on homogeneous tori satisfying the size and radius conditions of \cite[Section~6]{rpc}.
+\end{theorem}
+
+The conclusion holds simultaneously for finite lists of tests. Thus the joint law at any fixed number of sites sampled independently from that neighborhood is given by independent uses of the sampling rule with the same random $Q=\mathcal R_\mu^{[l]}$. For a deficient row one may normalize by the row sum, with arbitrary convention on zero rows. The same statements hold on regular graphs with $S\one=\one$ and a spectral gap bounded away from zero, sampling uniformly over all sites and using the global overlap array for $Q$. This includes the complete graph.
+
+\section{Keeping disorder in the test}
+
+\begin{proof}
+Let $T=P^\top P$ and take the mark
+\[
+ F_i=\tfrac12\sum_j T_{ij}(f(Z_j)-K_f(R_j)).
+\]
+Its range has nets of size $\exp(o(n))$ in normalized Euclidean norm at each fixed positive radius by $\tr(T^2)=o(n)$, as in \cite[Section~2]{rpc}. Products with continuous functions of the local array have the same property. We check that this mark may be used in the pinned argument of \cite[Sections~2--4]{rpc} and \cite[Sections~2--3]{pin}. It involves the disorder, so this requires more than merely applying the spin-test statement.
+
+First use \cite[Theorem~1.1]{fields}, which permits such nets even for tests depending on all the original disorder. All remaining replacements can be made after omitting $j=i$ from the mark at cost $T_{ii}$, negligible on average. For each $j\ne i$ remove the term from spin $i$ in the fields $U_j^a$ and in the neighbor overlaps $R_j^{ab}$. This changes the former by at most $\beta\sqrt{S_{ij}}|J_{ij}|$ and the latter by at most $S_{ij}$. Hence the error vanishes in site-averaged absolute expectation by uniform continuity, the row bounds on $T$ and
+\[
+ \frac1n\sum_i\max_j S_{ij}
+ \le\frac1n\sum_i\sqrt{(S^2)_{ii}}\le\sqrt\Delta.
+\]
+The modified mark is independent of the field $H_i$, the incident normals and the signs at $i$ as a function of fixed configurations and input coordinates. This modification is needed only after the net estimate. Thus for $v>0$ the bump argument in \cite[Lemma~2.1]{rpc} applies, replacing the mark first in the integrated estimates against any fixed bump. For $v=0$ the translation at $i$ in \cite[Section~3]{pin} leaves the modified mark unchanged, and truncation of the likelihood factor is valid as before. Errors here also vanish in square mean by boundedness, so they remain negligible under each fixed likelihood factor by Cauchy--Schwarz.
+
+Next, under the pinned law with $v>0$, use the shifted neighbor fields $H'_j=H_j+\beta\sqrt{S_{ij}}J_{ij}$ in place of $H_j$ inside the modified mark. This has vanishing cost by the same estimate. The mark is now measurable in the shifted fields, nonincident bonds and sampled configurations. Thus the Gaussian posterior in \cite[Lemma~3.1]{rpc} remains valid even with this mark.
+
+When $v=0$, use the comparison with the perturbed experiment $L'$ in \cite[Theorem~2.1]{pin}. Its density comparison applies to arbitrary bounded tests including the mark and also after multiplication by any fixed exponential of the absolute physical fields of the pinned site. Inside the modified mark use the shifted bonds $W'=W+A z$ of that proof among nonroot sites, where $z_j=J_{ij}$ and $m=\Phi_\mu'(0,h)\ne0$. For each $j\ne i$ the absolute change in its truncated $U_j^a$ is bounded by
+\[
+ \frac{\beta}{|m|}
+ \sum_{k\ne i}S_{jk}\big(\sqrt{S_{ij}}|z_j|+\sqrt{S_{ik}}|z_k|\big).
+\]
+Its mean is at most $C\sqrt{\max_k S_{ik}}$ at the root $i$, since the disorder marginal is unchanged. Thus using $W'$ costs vanishing averaged error. The mark is now measurable in $W'$ and the sampled spins, as required by the posterior calculation. In either case the comparison errors against the complex exponentials of the physical fields and the real exponential weights in the pin expansion are harmless by their uniform moment bounds. After Gaussian integration one undoes the changes to the mark with the same estimates.
+
+Consequently Theorem~3.2 of \cite{rpc} holds with this mark times every continuous function of a larger finite array. Use the subsequence selection of \cite[Section~5]{rpc} with the listed mark errors and pass to a typical-site subsequential limit. In the pinned experiment the limiting mark has conditional expectation given the whole overlap array equal to that given the first $l$ overlaps, by the ultrametric induction of \cite[Section~4]{rpc}. The pinned Gaussian fields are independent of the mark given the overlap array in the sense of expectations linear in that mark, by the posterior calculation just verified.
+
+In the reconstruction at prescribed field $x$ in \cite[Lemma~4.1]{rpc}, retain the entire list of $l$ final fields and spins. The combined exponential and sign tilt has density proportional to $2\cosh(x+Z)$, where $Z$ is the centered cascade Gaussian displacement at variance $B$. Conditional on the first $l$ overlaps, the tilted fields follow precisely the scalar diffusions along the corresponding branches with initial value $x$. This follows on finite cascades by the Poisson change of weights in that lemma. Its quantile approximation applies also to every bounded continuous test of all final fields and spins by continuity of the diffusions and the uniform empirical approximation of the normalizing denominator. The overlap marginal is $\mu$ by \cite{rpc,pin}. The mark therefore multiplies the conditional kernel for the prescribed field. Integrate in $x\sim N(h,v)$, taking $x=h$ for a constant field. The same selection argument as in \cite[Section~5]{rpc}, using the invariance of the marked overlap expectations between the original and pinned laws, gives
+\[
+ \frac1n\sum_i\left|\E F_i(f(Z_i)-K_f(R_i))\right|\to0 .
+\]
+Without the absolute values the left side is exactly half of the left side in \eqref{e:proj}.
+
+Take $P=S$. Uniform continuity of $K_f$, the row bounds and edge synchronization in \cite{rpc,pin} imply $\E\pn{SK_f(R)-K_f(R)}^2\to0$, proving \eqref{e:emp}. For the torus use the translation average on $A$, and for the spectral gap case the global average. In the torus case the proof of \cite[Section~6]{rpc} gives a vanishing mean squared difference between the overlap at the base point and each neighborhood overlap in $A$, uniformly. In the spectral gap case the same conclusion holds in average over the base point and comparison point. Uniform continuity gives the required replacement in both cases.
+\end{proof}
+
+\begin{corollary}
+Take a fixed number $k$ of independently chosen locations in any of the three sampling schemes in Theorem~\ref{t:main}. Conditional on the disorder and locations, let $p_n$ be the joint Gibbs law of the $k$ signs. As a random probability measure on $\{-1,1\}^k$ it converges in distribution. For every $l\ge1$ and patterns $s^a\in\{-1,1\}^k$ the limiting joint moments are
+\[
+ \lim_n \E\prod_{a=1}^l p_n(s^a)
+  =\E\prod_{j=1}^k K_{f_j}(\mathcal R_\mu^{[l]}),
+ \qquad f_j\big(H,(u^a,\xi^a)_{a\le l}\big)
+   =\prod_{a=1}^l\one_{\{\xi^a=s^a_j\}}.
+\]
+\end{corollary}
+\begin{proof}
+Expand each product using $l$ replicas. Averaging the locations gives a product of $k$ empirical pattern frequencies, which converge jointly by the theorem. These moments determine the limiting law on the compact probability simplex.
+\end{proof}
+
+For instance, for $l=2$ the empirical proportions of sign pairs on two sampled configurations have limiting conditional frequencies
+\[
+ \frac{1+(s+t)\E_H\Phi_\mu'(0,H)+st Q^{12}}4,
+ \qquad s,t\in\{-1,1\},\qquad Q\sim\mathcal R_\mu .
+\]
+Indeed the scalar support identity gives the product mean $Q^{12}$, and the two individual means follow by the scalar martingale. For larger lists the branching rule specifies every joint frequency.
+
+\section{Adding the sum of incident bonds}
+
+The preceding local array may also include the spin-independent sum $G_i=\beta\sum_j\sqrt{S_{ij}}J_{ij}$. This relates the array to the one-site law in \cite{joint}. Put
+\[
+ a=\min\operatorname{supp}\mu>0,\qquad m=\E_H\Phi_\mu'(0,H).
+\]
+On arrays distributed as $\mathcal R_\mu^{[l]}$, the Brownian history to time $a$ is common. The scalar support equation and heat flow below $a$ give $m^2\le a$. When $G_i$ is included in $Z_i$, add the scalar coordinate
+\[
+ G=\beta\left(\frac ma W_a^1+\sqrt{1-m^2/a}\,N\right)
+\]
+to the sampling rule, with $N$ an additional independent standard normal. This expression makes sense and is continuous in law also on all ultrametric arrays used for the extension of the kernel, with $W_a^1$ from the first branch there.
+
+\begin{proposition}
+Theorem~\ref{t:main} holds with this enlargement of $Z_i$ and of the scalar sampling rule.
+\end{proposition}
+\begin{proof}
+Inside the spatial test $F_i$ remove the direct contribution of $J_{ij}$ to $G_j$, using the same bound as for $U_j^a$. In the constant-field case the change $W\mapsto W'$ costs at most the same displayed bound as for $U_j^a$ after this removal. This justifies the marked identities exactly as before. We need only enlarge the posterior calculation at the root.
+
+At the pinned root the Gaussian vector of fields now has one additional coordinate with limiting mean zero, variance $B$, and covariance $Bm$ with each $U_i^a$. For $v>0$ its conditional mean is
+\[
+ B\sum_{j\ne i}S_{ij}\frac{H'_j-h}{v+B S_{ij}} .
+\]
+Its second moment is bounded by $(B^2/v)(S^2)_{ii}$ since the shifted fields have independent Gaussian marginals with variances $v+B S_{ij}$ in the pinned experiment. For $v=0$ the posterior proof of \cite[Theorem~2.1]{pin} applies with the coefficient vector $(\beta\sqrt{S_{ij}})_{j\ne i}$ in place of the vector weighted by replica $a$. The mean is thus $\sum_j S_{ij}G_j/m$ plus vanishing averaged error. It tends to zero in probability at a uniform site by $\operatorname{Cov}(G)=B(\operatorname{diag}(S\one)+S)\preceq2B I$. In both cases the variance is $B s_i$ plus a vanishing error and the covariance with $U_i^a$ is $B(S\sigma^a)_i$ plus a vanishing error by the same formulas. The latter tends to $Bm$ by the one-sample band and the transfer to a pin in \cite{rpc,pin}. All estimates hold in the averaged sense used above.
+
+In the limiting cascade construction of \cite[Lemma~4.1]{rpc}, include this Gaussian coordinate at the root, coupled to the common Brownian path up to $a$ as displayed. The centered displacement on each branch has covariance $Bm$ with it. The exponential tilt that produces the pinned law only shifts displacements after the common root, leaving the joint root law unchanged. The same holds for the subsequent sign tilt. More explicitly approximate $\mu$ by equally weighted quantiles with all values at least $a$, so that the Gaussian up to time $a$ belongs to the common root on every approximating tree. Both conditional normalizations leave that root unchanged, and the remaining tilted transitions are the usual scalar ones. Pass to the limit by the same empirical denominator bound as for \cite[Lemma~4.1]{rpc}. This gives the additional coordinate with the asserted conditional kernel and proves the proposition.
+\end{proof}
+
+\begin{thebibliography}{9}
+\bibitem{joint} EA project. The joint law of the incident bonds, local field and spin. \texttt{EA\_joint\_field.tex}.
+\bibitem{rpc} EA project. The local overlap array at identical disorder. \texttt{EA\_local\_RPC.tex}.
+\bibitem{pin} EA project. A Gaussian pin in a deterministic external field. \texttt{EA\_deterministic\_pin.tex}.
+\bibitem{fields} EA project. Probes of the physical local field. \texttt{EA\_field\_probes.tex}.
+\end{thebibliography}
+\end{document}

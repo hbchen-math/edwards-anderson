@@ -1,0 +1,213 @@
+\documentclass[11pt]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,booktabs,microtype}
+\usepackage[a4paper,margin=1.08in]{geometry}
+\usepackage[colorlinks=true,allcolors=blue]{hyperref}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{proposition}[theorem]{Proposition}
+\newcommand{\E}{\mathbb E}
+\newcommand{\PP}{\mathbb P}
+\newcommand{\R}{\mathbb R}
+\newcommand{\Var}{\operatorname{Var}}
+\newcommand{\tr}{\operatorname{tr}}
+\newcommand{\op}{\mathrm{op}}
+\newcommand{\HS}{\mathrm{HS}}
+\newcommand{\one}{\mathbf 1}
+\newcommand{\av}[1]{\langle #1\rangle}
+\newcommand{\dd}{\,\mathrm d}
+\numberwithin{equation}{section}
+\setlength{\emergencystretch}{1em}
+\newcommand{\Del}{\mathcal D}
+\newcommand{\spn}{\sigma^{1}\sigma^{2}}
+
+\newcommand{\norm}[1]{\|#1\|_{2,n}}
+\title{Disorder chaos and a joint free-energy central limit theorem\\at different temperatures and fields}
+\author{EA project research draft}
+\date{17 December 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+The quadratic comparison at independent bonds extends to two systems with different parameters. A short interpolation followed by analytic continuation of growing moments gives exponential concentration for every fixed bond correlation strictly between $-1$ and $1$, even for identical fields. We identify the joint Gaussian limit of the centered log partition functions, including at common disorder. In a random field the only thermodynamic assumption is equality of the pressure with the scalar Parisi value. We treat zero field separately with no pressure input.
+\end{abstract}
+\section{Results}
+Consider a symmetric nonnegative matrix $S$ with zero diagonal, $S\one\le\one$, $\one^\top S\one/n\to1$ and $\tr S^2/n\to0$. Each system $i$ has spin exponent
+\[
+ H_i(\sigma)=\beta_i\sum_{x<y}\sqrt{S_{xy}}J^i_{xy}\sigma_x\sigma_y+
+ \sum_x (h_i+\sqrt{v_i}\,g^i_x)\sigma_x ,
+ \qquad \beta_i>0,\quad h_i\in\R.
+\]
+All disorders are standard Gaussian, independent between input coordinates, jointly Gaussian across copies with fixed correlation matrices $(\rho_{ij})$ on bonds and $(\eta_{ij})$ on fields. The spin sum has counting measure. Denote its partition function by $Z_i$. Initially assume $v_i>0$.
+
+Suppose each $n^{-1}\E\log Z_i$ converges to the scalar SK Parisi value
+\[
+ \E\Phi_i(0,h_i+\sqrt{v_i}G)-\frac{\beta_i^2}2
+       \int_0^1 t\mu_i([0,t])\dd t ,
+\]
+where $G$ is standard normal, $\mu_i$ is the Parisi minimizer and
+\[
+ \partial_t\Phi_i=-\tfrac12\beta_i^2
+    (\partial_{xx}\Phi_i+\mu_i([0,t])(\partial_x\Phi_i)^2),
+ \qquad \Phi_i(1,x)=\log(2\cosh x).
+\]
+This assumption concerns the marginal pressures only. Its status for diffuse graphs is discussed in \cite[Section 7]{curve}. Put
+\[
+ a_i=\min\operatorname{supp}\mu_i,\quad F_i=\partial_x\Phi_i(a_i,\cdot),\quad
+ D_i=v_i+\beta_i^2 a_i .
+\]
+For a pair of systems $i,j$ abbreviate $b=\beta_i\beta_j$, $v=\sqrt{v_i v_j}$ and $A=\sqrt{a_i a_j}$. For $|c|\le\sqrt{D_iD_j}$ set
+\[
+ K(c)=\E F_i(h_i+Y)F_j(h_j+Y'),\qquad
+ (Y,Y')\sim N\left(0,\begin{pmatrix}D_i&c\\c&D_j\end{pmatrix}\right).
+\]
+
+For $|\rho|<1$, $|\eta|\le1$ define $r=r_{ij}(\rho,\eta)$ by
+\begin{equation}\label{e:r}
+ r=K(v\eta+b\rho r),\quad |r|\le A .
+\end{equation}
+Indeed $\E F_i(h_i+\sqrt{D_i}G)^2=a_i>0$ and $\beta_i^2\E F'_i(h_i+\sqrt{D_i}G)^2\le1$ by the scalar first variation \cite[Section 7]{press}. Thus $|K|\le A$ and $|K'|\le1/b$ by Gaussian differentiation and Cauchy--Schwarz. Also $v+bA\le\sqrt{D_iD_j}$. This proves existence and uniqueness by contraction. The Hermite series of $K$ converges absolutely on its closed covariance interval by Cauchy--Schwarz. Its argument in \eqref{e:r} stays in the interior, so $r$ is real analytic in $\rho$.
+
+\begin{theorem}\label{t:mix}
+For two systems with $|\rho|<1$ and $|\eta|\le1$, let $X_x=\sigma_x\tau_x$ for conditionally independent Gibbs draws. For any real deterministic $P$ with $n$ columns, $\|P\|_{\op}\le1$ and $\tr(P^\top P)=o(n)$, and each $\epsilon>0$, for all sufficiently large $n$,
+\begin{equation}\label{e:tail}
+ \E\av{\one_{\{\|P(X-r\one)\|_2>\epsilon\sqrt n\}}}\le e^{-c_\epsilon n}
+\end{equation}
+with $c_\epsilon>0$. For $|\rho|=1$, $|\eta|<1$ we have the first moment statement $\E\av{\one^\top X/n}\to r$ with the fixed point extended continuously.
+\end{theorem}
+
+\begin{theorem}\label{t:clt}
+For a fixed finite family, \emph{including common disorder}, the random vector
+$(n^{-1/2}(\log Z_i-\E\log Z_i))_i$ converges in law to a centered Gaussian vector and its covariance converges to the matrix with entries
+\begin{equation}\label{e:cov}
+ V_{ij}=\int_0^1\left(v\eta_{ij}\,r_t+\frac{b\rho_{ij}}{2}r_t^2\right)\dd t ,
+ \qquad r_t=r_{ij}(t\rho_{ij},t\eta_{ij}).
+\end{equation}
+In particular
+\[
+ V_{ii}=\Var\Phi_i(a_i,h_i+\sqrt{D_i}G)-\frac{\beta_i^2 a_i^2}2>0.
+\]
+\end{theorem}
+The argument only uses the interior of the interpolation for \eqref{e:cov}. It does not identify the overlap at common disorder and two different temperatures.
+
+\section{Independent bonds for different systems}
+We describe explicitly the changes to the comparison in \cite[Sections 2--5 and 7]{fields}. With $\rho=0$ and arbitrary Gaussian field correlation $u\in[-1,1]$, for $0\preceq M\preceq3I$ and $\tr M=o(n)$ the estimate is
+\begin{equation}\label{e:initial}
+ \frac1n\E\log\av{\exp\{\lambda_0(X-r_0\one)^\top M(X-r_0\one)\}}
+ \longrightarrow 0,\qquad r_0=K(vu).
+\end{equation}
+Here $\lambda_0>0$ may depend on the two parameter triples but is uniform in $u,M$.
+
+Indeed take the same mesh $w=1/(K_0+1)$ of tilt parameters for both systems, with two separate quantile paths for $\mu_i,\mu_j$. In that proof the $2n$-site recursion is applied with the potential $a\cdot X$ and with independent field increments for every spin. Normalize by $2n$. In block $\ell\in\{i,j\}$ the coefficient of the time derivative of the link term is now $\beta_\ell^2/4$, times the block weight $1/2$. More precisely, using the weighted profile pairing of \cite[Section 3]{fields}, the lower bound for the normalized derivative at contact is
+\[
+ \tfrac12\sum_{\ell=i,j}\frac{\beta_\ell^2}4
+ \big([p^\ell,Sp^\ell]-e_{K_0}-o(1)\big)
+\]
+where $p^\ell$ is the array of mean squared conditional spin means and $e_{K_0}\to0$. This follows by testing increments within each block and applying the divergence calculation to that block alone. Derivatives and adjoints at both ends of an edge then use only field coordinates in that block. The conditional Hessians are still the corresponding principal submatrices of the full Hessians, and the diagonal conditional moments are those of signs. No interblock term occurs in the time derivative at independent bonds. One can use the fixed-mesh estimate in \cite[Sections 3--4]{direct}.
+
+Take half the sum of the two variational trials, and half the sum of the two moving penalties and increment barriers, each with the parameters and bounds of its own block. The stationarity, admissible comparison direction and time-derivative inequalities of \cite[Section 5]{fields} hold separately with their own scales $\beta_\ell^2$. Adding the inequalities excludes a positive minimizing time with half the sum of the two error allowances. At time zero the two-spin logarithmic recursion at a site has derivative in $a_x$ equal at zero to the product of the two scalar responses at their own fields and paths. Its second derivative lies in $[0,1]$ by the conditional variance calculation of \cite[Section 7]{fields}. The error in the product relative to the two reference paths is bounded by twice the sum of their weighted distances to these paths. Absorb it after multiplication by $|a_x|$ in the two strictly positive quadratic remainders, leaving $C a_x^2$. Each uniform law over the image of $S$ uses only the fields in its own block. This establishes the conditional linear perturbation bound there with the site vector
+\[
+ b_x^*=\partial_x\Phi_i(0,h_i+\sqrt{v_i}g^i_x)
+              \,\partial_x\Phi_j(0,h_j+\sqrt{v_j}g^j_x).
+\]
+The subscript $x$ on $\partial_x$ denotes the spatial derivative of the scalar solution. Uniformity on bounded normalized Euclidean balls passes to the limiting paths as there. The covering proof for a quadratic form now has the same bounds with a Gaussian Lipschitz constant at most $2(\beta_i+\beta_j)\sqrt n$ for the difference of logarithms. Finally $b_x^*$ are independent in $x$, bounded by one, and have mean $K(vu)$ by the heat equations below the first support points. Thus $\E(b^*-r_0\one)^\top M(b^*-r_0\one)\le\tr M$ and the same proof gives \eqref{e:initial}.
+
+\section{Interpolation and analytic continuation}
+Fix $\eta$ and take a small target correlation $\rho$. Set
+\[
+ u=\eta+\frac b v \rho r(\rho,\eta).
+\]
+For $|\eta|<1$ this is feasible near zero. At $\eta=1$ choose a one-sided interval of $\rho$ with $\rho K(v)<0$, and at $\eta=-1$ choose $\rho K(-v)>0$. If the indicated $K$ vanishes, $r=0$ by uniqueness and one can use either side. Thus there is always a nonempty open interval adjacent to zero with $|u|\le1$. The important case of identical fields and equal parameters uses negative bond correlations to start the proof.
+
+With $r=K(vu)$ fixed, interpolate along $(s\rho,u-s b\rho r/v)$ for $s\in[0,1]$. For any deterministic $\|y\|_2\le\sqrt n$, take $M=|S|+yy^\top/n$ and $A(X)=(X-r\one)^\top M(X-r\one)$, with $\tr M=o(n)$ by Cauchy--Schwarz. Write $L(s,\lambda)=n^{-1}\E\log\av{\exp(\lambda A(X))}$. Exactly as in \cite[Section 3]{curve}, differentiation uses the difference of
+\[
+ D(x)=b\rho\big(\tfrac12 x^\top Sx-r\one^\top x\big)
+\]
+between a tilted pair and the mixed pair of two independent tilted draws. The price for the mixed pair is bounded by the price for the tilted pair by the entropy chain rule, which applies to different marginals too. Thus for either sign
+\[
+ \partial_s L\le b|\rho|\,\partial_\lambda L+2b|\rho|(1-\one^\top S\one/n).
+\]
+Endpoint Gaussian correlations are handled by continuity (a fixed perfectly correlated field has zero covariance derivative). Integrate with $\lambda=\lambda_0-sb|\rho|$, restricting to $b|\rho|\le\lambda_0/2$. By \eqref{e:initial} the expected normalized log moment at $s=1,\lambda=\lambda_0/2$ tends to zero.
+
+Let $Z_y=y^\top(X-r\one)/n$. For every sequence of even integers $k\to\infty$, $k=o(n)$, on this interval
+\[
+ (\E\av{|Z_y|^k})^{1/k}\to0.
+\]
+Indeed the normalized sample log moment is $O(n^{-1/2})$-Lipschitz in independent Gaussian inputs, since it is the difference of two normalized log partition functions. For each fixed positive tolerance its upper tail is exponentially small. Conditional exponential Markov bounds then give exponentially small tails at every fixed positive threshold of $|Z_y|$, which is bounded by two.
+
+For every spin monomial in $X$, its expectation has a joint series in $\rho,\eta$ with sum of absolute coefficients at most one. In fact use the two Hermite expansions of the corresponding one-system Gibbs expectations. The coefficient of each multi-index is now the \emph{product} of the two coefficients, and Cauchy--Schwarz suffices. At fixed $\eta$ the holomorphic continuation in $\rho$ of $\E\av{Z_y^k}$ is bounded by $(1+|r|)^k$ on complex neighborhoods in the unit disk where $r$ extends. This follows by expanding the power and using $\|y\|_1/n\le1$. The propagation lemma of \cite[Section 2]{mom} now gives the same vanishing moment roots for every $|\rho|<1$. For clarity, that lemma interpolates at order proportional to $k$ on a small real interval and estimates the holomorphic remainder on a larger circle. The moment-root bound then propagates by the three-circles theorem. It requires only vanishing on a nonempty open interval, so the one-sided choice above is sufficient.
+
+If a fixed threshold event for some sequence of probes had probability at least $\exp(-d_n)$ with $d_n=o(n)$ along a subsequence, even $k$ of order $\sqrt{n(1+d_n)}$ would contradict this convergence. Thus the tail is exponentially small uniformly over the probes. A half-net of the right singular subspace of $P$ above singular value $\epsilon/4$ has size $\exp(o(n))$ and proves \eqref{e:tail} as in \cite[Section 3]{mom}.
+
+Finally at $|\rho|=1$ and $|\eta|<1$, the limiting scalar argument remains strictly inside the covariance interval and the derivative bound for $K$ is strict there by nonlinearity and the Hermite expansions of $F_i',F_j'$. For each marginal, the squared Hermite mass of the site means at field degrees $\le L$ and bond degrees $>N$, averaged over sites, is at most
+\[
+ \frac{(L+1)(v_i+\beta_i^2/2)}{v_i(N+1)}
+\]
+by the Gaussian gradient calculation in \cite[Section 5]{curve}, unchanged by $h_i$. Cauchy--Schwarz transfers this estimate to the mixed products. Field degrees above $L$ cost at most $|\eta|^{L+1}$. These two tail bounds let us approximate the first moment at the boundary uniformly by its values at interior bond correlations tending to the boundary. This finishes Theorem~\ref{t:mix}.
+
+\section{Fluctuations and zero field}
+For Theorem~\ref{t:clt}, in the proof of \cite[Section 6]{curve} the cross gradient at parameter $0<t<1$ now gives the thermal mean of
+\[
+ v\eta_{ij}\one^\top X/n+\tfrac12 b\rho_{ij}X^\top S X/n
+\]
+at correlations $(t\rho_{ij},t\eta_{ij})$. By Theorem~\ref{t:mix}, using $P=S$ and $P=\one\one^\top/n$, this converges in $L^1$ to the integrand of \eqref{e:cov}. The same characteristic function argument gives the joint convergence and convergence of covariances. For the diagonal, $K'(c)<1/b$ in the interior and $K(D_i)=a_i$, so $r_t\to a_i$. Integrating the derivative of
+$\int_0^{t(v+br_t)}K(c)\dd c-bt r_t^2/2$ gives the displayed diagonal formula by Gaussian differentiation. The scalar and overlap methods for SK are due to Chen and to Chen, Dey and Panchenko \cite{chen,cdp}.
+
+\begin{corollary}\label{c:zero}
+If either of the two systems is in zero field ($v_i=h_i=0$), \eqref{e:tail} holds with $r=0$ for every $|\rho|<1$, without a pressure assumption on either system. The variance of $\log Z_i$ in zero field is $o(n)$. Such systems can be included with zero limiting coordinates in Theorem~\ref{t:clt}.
+\end{corollary}
+\begin{proof}
+At independent bonds the averaged Gibbs spin of the zero-field system is uniform on the spin cube by gauge symmetry. It is independent of the other spin. Thus $X$ is a vector of independent fair signs after averaging, and Jensen and the Gaussian quadratic-moment argument in \cite[Proposition 2.2]{curve} prove \eqref{e:initial} with $r_0=0$. Vary the bond correlation alone. The linear term of $D(x)$ is already zero. The rest of the interpolation and analytic argument is unchanged with constant $r=0$. Taking both copies of the zero-field model, Gaussian covariance integration and the overlap conclusion at every $t<1$ give the variance assertion by dominated convergence.
+\end{proof}
+
+
+\section{Constant fields and mixed pairs}
+We can now remove the condition $v_i>0$ in the main spatial and fluctuation theorems. The following argument uses the stronger comparison of \cite{coupled}. The input \eqref{e:initial} at independent bonds alone would give no freedom to change $\eta$ if $v=0$.
+
+\begin{theorem}\label{t:const}
+Allow $v_i\ge0$, with $h_i^2+v_i>0$ in each system, under the same pressure assumption. Then \eqref{e:tail} for $|\rho|<1$ and Theorem~\ref{t:clt} both hold. The first moment statement for $|\rho|=1$ and $|\eta|<1$ holds provided at least one system has positive field variance.
+\end{theorem}
+\begin{proof}
+For the moment at the boundary, it suffices that one factor have a tight bond-degree tail at bounded field degrees by Cauchy--Schwarz. When exactly one variance is positive, $v+bA<\sqrt{D_iD_j}$, giving strictness in the scalar derivative bound even at this endpoint. The CLT follows as before once the interior spatial estimate is proved. The diagonal variance is positive also at $v_i=0$ since the common nonzero shift gives $K(0)>0$ on the diagonal.
+
+Here are the details extending the coupled comparison of \cite[Theorem 1.1]{coupled} to two parameters. Complete $S$ to a stochastic matrix $S_0$ by adding the deficits to its diagonal. The added Gaussian constants are spin independent, have mean zero and do not affect Gibbs laws. Use
+\[
+ M=|S_0|+yy^\top/n,\qquad \|y\|_2\le\sqrt n,\qquad
+ A_0(x)=(x-r\one)^\top M(x-r\one).
+\]
+Then $\tr M=o(n)$ since $n^{-1}\tr S_0^2\to0$. With $B_\ell=\beta_\ell^2$ set
+\[
+ \kappa=b|\rho r|,\qquad \theta_\ell(t)=v_\ell+(1-t)\kappa,\qquad \ell=i,j .
+\]
+Use the same scalar mesh in both layers with quantiles $q^\ell$ in the individual support ranges. Take $|\rho|$ small enough that $\kappa\le B_\ell a_\ell/2$ and $\kappa\le B_\ell m_\ell$ in both layers, where $m_\ell$ are the positive cutoff constants in \cite[Section 2]{coupled}. Those constants depend only on the marginal parameters.
+
+Place both bond Hamiltonians multiplied by $\sqrt t$ in level one, with their given correlations. Add fields of variances $\theta_i(t),\theta_j(t)$ and covariance $v\eta+(1-t)b\rho r$. This is feasible by adding a pair of covariance $(1-t)b\rho r$ and equal variances $(1-t)\kappa$ to the original fields. Use independent future coordinates and the terminal spin potential $\lambda(t)A_0(X)$, $\lambda(t)=\lambda_0-t b|\rho|$. Normalize by $2n$, replacing the deterministic correction by the average of the two single-layer corrections.
+
+The conditional entropy comparison of \cite[Section 3]{coupled} uses only independence of the future reference inputs across layers and additivity of the exponent except for the terminal spin potential. For the time derivative the mixed covariance is now
+\[
+ \tfrac{b\rho}2\big((x-r\one)^\top S_0(x-r\one)-nr^2\big) .
+\]
+Thus the same entropy comparison and the derivative of $\lambda$ leave a lower bound on the time derivative of the corrected negative pressure equal to
+\[
+ \tfrac12\sum_{\ell=i,j}
+ \left(\tfrac {B_\ell}4\sum_{k=1}^{K_0} w L_k^\ell
+                -\tfrac\kappa2[p^\ell,1]\right)-\tfrac{b|\rho|w}4 ,
+\]
+where $L_k^\ell$ is the link term for that layer alone. At the minimum the link estimate applies to each layer separately as in Section 2. Use the average of the two trials and the average of the two barriers from \cite[Sections 2 and 5]{coupled}. The moving quadratic penalty in each layer follows the profile $(1-t)(B_\ell S_0 z^\ell-\kappa)$, with $m_\ell\le z^\ell\le2$. Its time derivative dominates the pairing of $B_\ell S_0(p^\ell+u^\ell)/2-\kappa$ against its path gradient, by varying $z^\ell$ toward $(p^\ell+u^\ell)/2$. This direction is admissible since $2m_\ell\le u^\ell\le2$ and both paths are nondecreasing. At $t=1$ take $z^\ell$ equal to the same midpoint. The trial derivative subtracts $B_\ell[u^\ell,S_0u^\ell]/4-\kappa[u^\ell,1]/2$. The resulting terms cancel by stationarity as in that comparison, with the remaining errors bounded by the sum of the two individual errors and $b|\rho|w/4$.
+
+Finally, at time zero take the two reference paths $B_\ell q^\ell-\kappa$. The single-pair linear coefficient is the expected product of the two scalar derivatives on these paths evaluated at Gaussian inputs with means $h_i,h_j$, variances $v_i+\kappa,v_j+\kappa$ and covariance $v\eta+b\rho r$. As the mesh vanishes the two derivative functions converge uniformly to $\partial_x\Phi_\ell(\kappa/B_\ell,\cdot)$ by \cite[Section 5]{coupled}. Heat flow from $\kappa/B_\ell$ up to $a_\ell$ adds independent variances $B_\ell a_\ell-\kappa$. The coefficient therefore converges to $K(v\eta+b\rho r)=r$. The two scalar strict remainders absorb the errors in the linear coefficient, and the second derivative in the site coupling is bounded by one as before. The level-one log moment error is $O(w)$ by Gaussian concentration with bounded field covariance. The net argument of \cite[Section 4]{coupled} now works with a common $\lambda_0>0$ small enough for the two systems. Decrease the allowed $|\rho|$ so that $\lambda(1)\ge\lambda_0/2$.
+
+Taking the same limits, first in size, then in the barriers and the moving penalty regularization, then in the mesh, gives the upper bound by the average of the two Parisi values for the coupled pressure with penalty $\lambda_0 A_0/2$. Subtract the two marginal pressures. This gives a vanishing normalized expected log moment as in Section 3 on a neighborhood of $\rho=0$, so analytic continuation and the probe net prove \eqref{e:tail}.
+\end{proof}
+
+\begin{thebibliography}{9}
+\bibitem{coupled} EA project. Coupled comparison, \texttt{EA\_coupled\_trial.tex}.
+\bibitem{chen} W.-K. Chen. \emph{Disorder chaos in the Sherrington--Kirkpatrick model with external field}. \href{https://arxiv.org/abs/1109.3249}{arXiv:1109.3249}.
+\bibitem{cdp} W.-K. Chen, P. Dey and D. Panchenko. \emph{Fluctuations of the free energy in the mixed $p$-spin models with external field}. \href{https://arxiv.org/abs/1509.07071}{arXiv:1509.07071}.
+\bibitem{curve} EA project. The overlap at correlated disorder, \texttt{EA\_chaos\_curve.tex}.
+\bibitem{mom} EA project. Exponential overlap tails, \texttt{EA\_chaos\_high\_moments.tex}.
+\bibitem{fields} EA project. Conditional pressure comparison, \texttt{EA\_field\_only.tex}.
+\bibitem{direct} EA project. Direct upper bound, \texttt{EA\_direct\_Parisi\_upper.tex}.
+\bibitem{press} EA project. Pressure criterion, \texttt{EA\_pressure\_criterion.tex}.
+\end{thebibliography}
+\end{document}

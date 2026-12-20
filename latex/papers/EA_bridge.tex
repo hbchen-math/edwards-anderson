@@ -1,0 +1,207 @@
+\documentclass[11pt]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,booktabs,microtype}
+\usepackage[a4paper,margin=1.08in]{geometry}
+\usepackage[colorlinks=true,allcolors=blue]{hyperref}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{proposition}[theorem]{Proposition}
+\newcommand{\E}{\mathbb E}
+\newcommand{\PP}{\mathbb P}
+\newcommand{\R}{\mathbb R}
+\newcommand{\Var}{\operatorname{Var}}
+\newcommand{\tr}{\operatorname{tr}}
+\newcommand{\op}{\mathrm{op}}
+\newcommand{\HS}{\mathrm{HS}}
+\newcommand{\one}{\mathbf 1}
+\newcommand{\av}[1]{\langle #1\rangle}
+\newcommand{\dd}{\,\mathrm d}
+\numberwithin{equation}{section}
+\setlength{\emergencystretch}{1em}
+\newcommand{\Cov}{\operatorname{Cov}}
+
+\newcommand{\cG}{\mathcal G}
+\newcommand{\cD}{\mathcal D}
+\newcommand{\ind}{\mathbf 1}
+\newcommand{\pn}[1]{\|#1\|_{2,n}}
+\title{Long paths as probes of joint overlaps\\
+\large A quantitative identity after deleting a connected set}
+\author{EA research draft}
+\date{December 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+In the Gaussian Edwards--Anderson model with centered Gaussian site fields of positive variance, a connected set of vertices can implement a Ghirlanda--Guerra test for a product of arbitrary replica overlaps on its exterior vertex boundary. We obtain the identity for the model with this set deleted and the usual centered disorder on the remaining graph. The proof uses concentration of one gauged replica against a spectral subspace, an expansion in independent vertex fugacities, and a polynomial projection along a spanning tree. A sparse grid controls the cost of extracting a high mixed coefficient.
+\end{abstract}
+
+\section{A quantitative identity}
+
+On a nearest-neighbor torus $V=(\mathbb Z/L\mathbb Z)^d$, $L\ge3$, $n=L^d$, use the Ising exponent
+\[
+ \sum_{e=ij} w_e \sigma_i\sigma_j+\sum_i H_i\sigma_i,
+ \qquad w_e\sim N(0,\beta^2/(2d)),\qquad H_i\sim N(0,v)
+\]
+with all inputs independent, $v,\beta>0$ fixed. Fix a nonempty connected set $B$ of size $k$, a subset $A$ of its exterior vertex boundary, and $l\ge2$. Use $X_i^{ab}=\sigma_i^a\sigma_i^b$, $X_A^{ab}=\prod_{i\in A}X_i^{ab}$ and
+\[
+ U_A=\sum_{b=2}^l X_A^{1b}-lX_A^{1,l+1}.
+\]
+Write $\E_0$ for expectation in the ordinary model and $\E_B$ on the induced graph $V\setminus B$, without rescaling any remaining input. Expectations include independent thermal replicas at the same disorder. On deleted sites set $X_i^{ab}=1$.
+
+
+Let $P$ be a translation-invariant orthogonal projector of rank at most $ne^{-\gamma d}$ for fixed $\gamma>0$. For each of at most $l^2$ vectors $X^{ab}$ with $a,b\le l$, form a list of at most $d^{10}$ translation-invariant linear maps $T$ of operator norm at most one acting on $PX^{ab}$. A mark $F_i$ is a function bounded by one of the resulting coordinates at $i$, the same function for all $i$, with Lipschitz constant at most $M\ge1$ in the maximum norm. Use the mark at the origin, denoted by $F$. This permits prescribed displacements, in particular smoothed overlaps at two different roots.
+
+\begin{theorem}\label{t:bridge}
+Suppose that
+\begin{equation}\label{e:budget}
+ k\log^2(dl)+|A|\log d=o(d/\log d),\qquad\log M=o(d).
+\end{equation}
+For some $c>0$ depending only on $\beta,v,\gamma$, eventually
+\begin{align}
+ |\E_B F-\E_0F|&\le e^{-cd/\log d},\label{e:delete}\\
+ |\E_B F U_A+\E_B F\,\E_B X_A^{12}|&\le e^{-cd/\log d}.\label{e:GG}
+\end{align}
+\end{theorem}
+Thus $k$ may be $d/\log^4 d$ for polynomially many replicas. The second identity concerns a raw spin product on the graph with $B$ deleted. The first identity compares the low-rank marks themselves. Substituting raw products in the first identity without further justification would change its scope.
+
+\section{Concentration for a local change of density}
+
+Write $y_{ij}=w_{ij}\sigma_i^1\sigma_j^1$, $z_i=H_i\sigma_i^1$. After summing over the first sample their density relative to the original Gaussian product is proportional to
+\[
+  \frac{\exp(\sum_e y_e+\sum_i z_i)}{Z(y,z)} ,
+\]
+where $Z$ is the partition sum. Indeed gauge each possible first sample to all plus. In standardized coordinates the negative log density has Hessian bounded below by the identity by convexity of $\log Z$. Thus the Poincar\'e constant is at most one by Brascamp--Lieb.
+
+
+\begin{lemma}\label{l:c}
+There is $\lambda>0$ depending on $\gamma$ such that every function $G(y,z)$ depending on at most $d^{10}$ coordinates and with supremum and Lipschitz norms at most $e^{\lambda d}$ in standardized coordinates satisfies
+\[
+ |\E_0 (F-\E_0 F)G|\le e^{-3\lambda d}.
+\]
+\end{lemma}
+\begin{proof}
+Reduce $\gamma$ to at most $1/2$ and take $\lambda=\gamma/40$. The law above satisfies the logarithmic Sobolev inequality with the Gaussian constant by the Hessian criterion. For translates $G_i$ of $G$, any fixed $|a_i|\le1$, the centered average $n^{-1}\sum_i a_i(G_i-\E_0G_i)$ has Lipschitz constant at most $d^5e^{\lambda d}/\sqrt n$. Indeed each coordinate occurs in at most $d^{10}$ translated lists, and Cauchy--Schwarz bounds the sum of the Euclidean changes on these lists. Thus the average has a Gaussian upper tail with that scale.
+
+The possible vectors $(F_i)_i$ admit an $e^{-6\lambda d}$ net in normalized Euclidean distance with log cardinality at most $n\exp(-\gamma d+o(d))$. Cover each projected ball of radius one in normalized norm, allowing a factor $M l^2 d^{10}$ in the precision before applying the test. The volume estimate in the range of $P$ and \eqref{e:budget} prove the claim, using internal nets. The expected maximum of the absolute averages on this net is bounded by the Lipschitz constant times the square root of twice the log of twice the cardinality. The approximation error is at most $2e^{-5\lambda d}$. Use translation invariance of the original law and apply these bounds to the realized vector of marks.
+\end{proof}
+
+When we integrate over the spins on $B$ we set the coordinates of all $X$ there to one in the test $F$. This changes $F$ uniformly by at most $2M\sqrt{k}e^{-\gamma d/2}$ by the diagonal of $P$ and Cauchy--Schwarz.
+
+
+\section{Choosing a spanning tree and fixing the exterior law}
+
+Choose a spanning tree $\mathcal T$ of $B$. On each tree edge replace the Gaussian law by a smooth signed density such that
+\begin{equation}\label{e:tree}
+ \int 1=1,\qquad \int e^{-2w}=\int e^{-4w}=0.
+\end{equation}
+These integrals refer to that density. It is supported on $|w|\le 2/d$ and its ratio to the original density, together with its first derivative, is bounded by $d^{C}$. Indeed take three translates of one smooth probability bump of width $1/(4d)$ with centers $-1/d,0,1/d$. Solve the three linear equations by the Vandermonde matrix on the three exponential values. The spacing is at least $c/d$. Use a smooth positive probability bump on $[-1/d,1/d]$ for each other internal edge, and on every internal edge in the constant-term argument. Their combined density ratios and derivatives are bounded by $e^{O(k\log^2 d)}$. Indeed $B$ spans at most $k\log_2 k$ edges. For a uniform vertex of $B$, the sum of coordinate entropies conditional on all the other coordinates is bounded by its total entropy $\log_2 k$ by the chain rule. Each conditional entropy on a coordinate fiber with at least two vertices is at least one, and each vertex has at most two neighbors on that fiber. In particular, the sum of absolute internal interactions at any vertex is at most four under our choice of supports.
+
+Keep all crossing bonds unchanged and use independent ordinary exterior fields $H'_j$. Impose
+\[
+ H_j=H'_j-\xi_j,\qquad \xi_j=\sum_{i\in B:i\sim j}w_{ij}\quad(j\notin B).
+\]
+Set $H_i=-\frac12\log x_i$ on $B$, where $x_i>0$. Write $s^2=\beta^2/(2d)$. For each $j\in A$ select one edge $i(j)j$ from $B$. In the modified law consider the expectation
+\begin{equation}\label{e:probe}
+ g(x)=\E\left[(F-\E_0F)\ind_{\{\sigma_B^1=+\}}
+       \prod_{j\in A}\frac{w_{i(j)j}\sigma_j^1}{-2s^2}\right]
+\end{equation}
+where the mark inside has been modified on $B$, and its centering constant uses the original unmodified mark. The Gibbs sampling is ordinary conditional on the new disorder.
+
+
+\begin{lemma}\label{l:bump}
+There is $\lambda_1>0$ such that for any smooth signed density $\psi$ of the $k$ imposed fields, supported in the positive orthant, if its ratio to the product $N(0,v)$ density and the gradient of this ratio are bounded by $e^{\lambda_1 d}$, then
+\[
+ \left|\int g(e^{-2H})\psi(H)\dd H\right|\le e^{-\lambda_1 d}.
+\]
+\end{lemma}
+\begin{proof}
+In the original law the weights are the internal density ratios, the imposed field ratio, the polynomial probe in \eqref{e:probe}, the first-replica indicator and the exterior ratio
+\[
+ R=\exp\{-\textstyle\sum_{j\notin B}(2H_j\xi_j+\xi_j^2)/(2v)\}.
+\]
+Their product after summing over gauges is a function of $y,z$. Indeed under the original law $\sigma^1$ is uniform and independent of $y,z$. The indicator costs $2^{-k}$, and on its support $w_{i(j)j}\sigma_j^1=y_{i(j)j}$, while the exterior shifts and fields acquire the same exterior signs. The mark and centering are gauge invariant.
+
+
+In original ungauged disorder, $\xi_j$ are independent Gaussians with variances $v_j\le ks^2=o(1)$ and $\sum v_j\le C k$. In particular $\E R^4\le e^{C k}$ by integrating first in $H$ and then in $\xi$. The fourth norm of the polynomial probe is at most $\exp(C|A|\log d)$. The remaining factors have norm bounded by $\exp(\lambda_1 d+o(d))$. All these bounds may be applied prior to gauging, discarding the indicator for absolute upper bounds.
+
+Take $\lambda_1=\lambda/20$. Truncate $R$ at $e^{\lambda d/2}$ and multiply by a Lipschitz cutoff that vanishes if a local standardized coordinate exceeds $2d$ in absolute value, and is one if all are below $d$. By Cauchy--Schwarz, the fourth moment bound and the Gaussian tails, the error in expectation is at most $e^{-3\lambda_1 d}$ eventually. On this box the gradient of $\log R$ is polynomial in $d$. The polynomial probe and internal ratios with their derivatives are at most $e^{o(d)}$ by \eqref{e:budget}. Lemma~\ref{l:c} applies to the resulting test. Replacing the mark on $B$ costs $e^{-3\lambda_1 d}$ or less by the same norm bounds.
+\end{proof}
+
+
+\section{A sparse extrapolation to all positive spins}
+
+We give the details because extrapolating all $k$ fields to the same extreme height would lose the useful path lengths. The coefficient we need is either the constant term or the product of all the $x_i$, each once. Throughout this section constants may depend on $\beta,v,\gamma$. Put $h=\lceil\log(dl)\rceil$.
+
+For $m=h,2h,4h,\ldots$ define a signed integral $D_m$ in one variable reproducing the coefficient of degree $b=0$ or $1$ on polynomials of degree at most $m$. It uses only $x\in[e^{-C_*m},4e^{-C_*m}]$, has total variation at most $e^{C m}$, and in the field coordinate $x=e^{-2H}$ has a smooth density with ratio to $N(0,v)$ and first derivative bounded by $e^{C m^2}$. Here $C_*$ is a sufficiently large fixed constant. Indeed interpolate on $x_j=e^{-C_*m}(1+j/m)u$, $0\le j\le m$, then integrate $u$ against a fixed smooth probability density supported inside $(1,2)$. The Lagrange basis coefficient at degree $b$ is at most $e^{bC_*m}e^{C' m}$ since the denominator on the unscaled mesh has magnitude $m^{-m}j!(m-j)!$. The field densities have the asserted derivative bound by the same scaling. Set $D_{h/2}=0$ and $B_m=D_m-D_{m/2}$.
+
+\begin{lemma}\label{l:grid}
+For any list $\mathbf m=(m_i)_{i\in B}$ of these dyadic levels, if $\max m_i>h$, then
+\begin{equation}\label{e:grid}
+ \left|\left(\bigotimes_i B_{m_i}\right)g\right|
+ \le \exp\left\{C(k\log^2 d+|A|\log d+\sum_i m_i)
+           -c\max_{m>h}m^2|\{i:m_i=m\}|\right\}.
+\end{equation}
+\end{lemma}
+
+
+\begin{proof}
+Fix a level $m>h$ and let $J=\{i:m_i=m\}$. Fix the other variables at arbitrary positive arguments in their integration ranges. Integrate the internal edges against the absolute measures, at total cost $e^{O(k\log^2 d)}$. Condition on these edges, the exterior disorder with fields $H'$ and the crossing rows outside $J$. The crossing rows inside $J$ are still independent. Remove the polynomial factor of \eqref{e:probe} by Cauchy--Schwarz in the row randomness at the end, bounding its second norm over all rows by $e^{O(|A|\log d)}$. To clarify this step, the polynomial with the spin signs removed is outside the thermal sum. The signs are retained inside as a bounded spin function.
+
+Consider any remaining subset $I\subset J$ with the rows in $J\setminus I$ exposed and the fugacities there fixed to positive values. The partition sum, divided by the term with all spins on $I$ positive and after removing the common positive-spin exponent, has the form
+\[
+ D(x_I)=1+\sum_{\emptyset\ne S\subset I} r_S\prod_{i\in S}x_i .
+\]
+Each $r_S$ depends only on the unexposed rows in $S$. In fact the exterior compensation in Section 3 cancels the interactions with the rows of every positive spin, including when other spins of $B$ are negative. Thus $r_S$ is an average in the all-positive-on-$I$ system of
+\[
+ \exp\left\{-2\sum_{i\in S,\ j\notin B} w_{ij}\sigma_j
+          -2\sum_{\substack{ij\ \mathrm{internal}\\ i\in S,\ j\notin S}} w_{ij}\sigma_j\right\}.
+\]
+The averaging law is independent of the unexposed rows. The last sum uses only internal edges crossing $S$ and is bounded in absolute value by $4|S|$ before the factor two. Hence, by Jensen and Gaussian moments, for $p\ge1$,
+\[
+ \E_{\mathrm{rows}} r_S^p\le e^{C p^2 |S|}.
+\]
+In particular the event $r_S>e^{C_1m|S|}$ has probability at most $e^{-c m^2|S|}$ for a fixed sufficiently large $C_1$. It can be tested by exposing rows only in $S$.
+
+
+If none of these events holds, the thermal average in \eqref{e:probe}, including the signs but without the polynomial bond factors, is holomorphic and bounded by ten on $|x_i|\le e^{-(C_1+5)m}$, $i\in I$. Indeed the absolute nonconstant sum for $D$ there is at most $(1+e^{-5m})^{|I|}-1\le 1/(4l)$. For the numerator with $l$ samples the absolute sum is bounded by twice $(1+1/(4l))^l$ and the denominator is $D^l$. Choose $C_*>4(C_1+6)$. The tensor of the $B_m$ on $I$ kills every monomial having at least one degree at most $m/2$. By the Cauchy coefficient bound and summing a product of geometric series the remaining contribution is at most $e^{C m|I|-c m^2|I|}$.
+
+If a bad set $S$ exists, choose one in a fixed order, take absolute variation on its variables, fix their positive values, and repeat on $I\setminus S$. The choice at this step does not depend on any fugacity still being extrapolated. More formally partition the row space according to the first chosen bad set. After taking absolute values of the integral on its variables, bound the integral on the remaining variables by its absolute value. In taking expectation of this nonnegative bound discard all tests of priority, retaining only that the chosen set itself is bad. Its test involves just the chosen rows, so conditioning on those rows leaves independent original rows for the next bound. This argument also works for the second moment of the final integral by Cauchy--Schwarz against normalized absolute variation at each exposed set.
+
+Each ordered list of disjoint nonempty bad sets followed by the remaining good set costs at most $e^{C m|J|-c m^2|J|}$ in second norm, after reducing $c$. The bounds include the variation factors of the exposed variables. There are at most $(|J|+1)^{|J|}$ lists by recording each index's removal time or survival. This factor is absorbed by $e^{C m|J|}$. Now integrate the other extrapolation variables in absolute variation and use the stated polynomial moment bound. Maximizing the saving over $m$ proves \eqref{e:grid}.
+\end{proof}
+
+
+\begin{proposition}\label{p:ex}
+The coefficient of $\prod_i x_i^b$ for either $b=0,1$ in \eqref{e:probe} has absolute value at most $\exp(-c d/\log d)$.
+\end{proposition}
+\begin{proof}
+At fixed size the function is smooth up to the corner on its positive side. Indeed the Gibbs denominator after normalization has constant term one, and all derivatives of each fixed order on the positive cube are dominated by finite sums of products of exponentials of Gaussian linear forms. Thus tensor interpolation recovers the coefficient as the limit of $(\otimes_i D_m)g$ by Taylor expansion to any fixed order larger than $k$ and the fixed-order coefficient bounds. More explicitly the tensor norm grows at most $\exp(C m k)$, so use a Taylor order greater than $C k/C_*+k+1$ before sending $m\to\infty$.
+
+Telescope on the dyadic grid. For $\sum_i m_i^2\le c_0 d$ with $c_0$ sufficiently small, the tensor of the $B_{m_i}$ satisfies the field density and derivative bounds of Lemma~\ref{l:bump}. Indeed the cost is at most $\exp(C\sum_i m_i^2)$. There are at most $(C\log d)^k$ such terms, all exponentially small.
+
+For the remaining grid, group by $N<\sum_i m_i^2\le 2N$, starting at $N=c_0d$ and doubling. The contribution of the base level to this sum is at most $kh^2=o(d/\log d)$. Hence the best saving in \eqref{e:grid} is at least $c N/\log(2N)$. The positive errors there, including $\sum_i m_i\le\sqrt{2kN}$ and the logarithm of the count bounded by $Ck\log(2N)$, are $o(N/\log(2N))$ uniformly because of \eqref{e:budget}. Summing the resulting exponential bounds proves the assertion.
+\end{proof}
+
+
+\section{Extracting the identity}
+
+\begin{proof}[Proof of Theorem~\ref{t:bridge}]
+At $x=0$ the pinned system reduces to the ordinary exterior model with fields $H'$ and the remaining interactions. The crossing bonds do not occur in it. Taking $A=\emptyset$ in the constant coefficient proves \eqref{e:delete}.
+
+For the multilinear coefficient write each single-system relative weight for a subset $S\subset B$ of negative spins as
+\[
+ x^S\prod_{e\in\partial_B S} e^{-2w_e}
+ \exp\left(-2\sum_{i\in S,\ j\notin B}w_{ij}\sigma_j\right)
+\]
+against the exterior Gibbs probability. Here $\partial_B S$ is the internal cut of $S$. In the normalized $l$-replica expectation the denominator is the $l$th power of the integral of the sum of these weights. In the numerator replica one has $S=\emptyset$ by construction.
+
+Every term of the multilinear coefficient is indexed by disjoint nonempty subsets with union $B$, some from the numerator and some from the expansion of the inverse denominator. On a tree edge the exponent of $e^{-2w_e}$ is zero when its endpoints belong to the same subset and two otherwise. Thus \eqref{e:tree} kills every term except the single set $B$. Its possible locations are one of the replicas $2,\ldots,l$, with coefficient one each, or an independent replica $l+1$ from the denominator, with coefficient $-l$.
+
+For a location $b$ integrate the crossing bonds, independent of all these exterior samples. The exponential factor gives $\exp(2s^2|\partial B|)$, where $\partial B$ is the set of edges from $B$ to the exterior. Under the exponential tilt each selected bond has mean $-2s^2\sigma_j^b$. Consequently the coefficient equals
+\[
+ \exp(2s^2|\partial B|)
+     \E_B[(F-\E_0 F)U_A].
+\]
+Apply Proposition~\ref{p:ex}, use $\E_B U_A=-\E_B X_A^{12}$ and then \eqref{e:delete}.
+\end{proof}
+\end{document}

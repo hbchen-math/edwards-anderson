@@ -1,0 +1,233 @@
+\documentclass[11pt]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,booktabs,microtype}
+\usepackage[a4paper,margin=1.08in]{geometry}
+\usepackage[colorlinks=true,allcolors=blue]{hyperref}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{proposition}[theorem]{Proposition}
+\newcommand{\E}{\mathbb E}
+\newcommand{\PP}{\mathbb P}
+\newcommand{\R}{\mathbb R}
+\newcommand{\Var}{\operatorname{Var}}
+\newcommand{\tr}{\operatorname{tr}}
+\newcommand{\op}{\mathrm{op}}
+\newcommand{\HS}{\mathrm{HS}}
+\newcommand{\one}{\mathbf 1}
+\newcommand{\av}[1]{\langle #1\rangle}
+\newcommand{\dd}{\,\mathrm d}
+\numberwithin{equation}{section}
+\setlength{\emergencystretch}{1em}
+\newcommand{\Del}{\mathcal D}
+\newcommand{\spn}{\sigma^{1}\sigma^{2}}
+
+\newcommand{\norm}[1]{\|#1\|_{2,n}}
+\newcommand{\KL}{\operatorname{KL}}
+\title{Optimal prediction of the magnetization from noisy disorder\\by approximate message passing}
+\author{EA project research draft}
+\date{17 December 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+We compute the limiting Bayes risk for noisy observations of a Gaussian spin glass and give an iteration attaining it in the limit over fixed depths. We treat shifted Gaussian fields and nonzero constant fields. We also determine the optimal risk over all estimates stable in mean square under small noise, with no query or tail condition. The argument for the iteration uses the scalar support input of the companion lower bound. A weakened planted channel supplies an approximate Gibbs law whose conditional mean is the early message-passing iterate. Exponential overlap concentration then identifies every fixed smoothing of that mean.
+\end{abstract}
+
+\section{Statistical experiment}
+Use the graph and pressure assumptions of \cite[Sections 1 and 5]{mix} for one system at $\beta>0$, $B=\beta^2$, $h\in\R$, $v\ge0$, $h^2+v>0$. Thus $S$ is symmetric with nonnegative entries, zero diagonal, row sums at most one and converging to one in mean, and $\tr S^2=o(n)$. Write $W_{ij}=\sqrt{S_{ij}}J_{ij}$, $i<j$, with symmetric extension. The Gibbs means $m$ use the exponent
+\[
+ \frac\beta2 \sigma^\top W\sigma+\sum_i(h+\sqrt v\,g_i)\sigma_i.
+\]
+Given the independent standard Gaussian inputs $(J,g)$ observe
+\[
+ \widetilde J=\rho J+\sqrt{1-\rho^2}\,J',\qquad
+ \widetilde g=\eta g+\sqrt{1-\eta^2}\,g'
+\]
+with independent fresh copies. We take $0\le\rho,\eta\le1$, since known negative correlations can be reversed. For $v=0$ omit $g$ and set $\eta=1$. We call a pair noisy if $\rho<1$ or $v>0,\eta<1$. Write $T_{\rho,\eta}$ for conditional expectation given the observations, viewed as a function of inputs of the original law. In particular it is a self-adjoint contraction with square $T_{\rho^2,\eta^2}$. Put $\norm{y}^2=\|y\|_2^2/n$.
+
+Let $\Phi$ be the SK Parisi solution, $\mu$ its minimizing measure, and
+\[
+ a=\min\operatorname{supp}\mu,\quad \bar q=\int s\,\mu(\dd s),\quad
+ F=\Phi_x(a,\cdot),\qquad D=v+Ba .
+\]
+Write $q_n=\E\norm{m}^2$. By \cite[Theorem 1.1]{moment}, $q_n\to\bar q$ at all the parameters here, including a deterministic nonzero field. For centered jointly normal $Y,Y'$ of variances $D$ and covariance $c$, put $K(c)=\E F(h+Y)F(h+Y')$. Write $r(s,t)$ for the fixed point in $[0,a]$ of $z\mapsto K(vt+Bs z)$. It is unique for the noisy pairs, and $r(s,t)\to a$ as $s,t\uparrow1$.
+
+\begin{theorem}\label{t:risk}
+At every fixed noisy pair,
+\[
+ \inf_{\widehat m}\E\norm{m-\widehat m(\widetilde J,\widetilde g)}^2
+ =q_n-r(\rho^2,\eta^2)+o(1).
+\]
+The infimum is over all estimators. Consider also sequences $y$ with bounded $\E\norm{y}^2$ that satisfy
+\begin{equation}\label{e:stable}
+ \lim_{s\uparrow1}\limsup_n \E\norm{y(J,g)-y(\widetilde J,\widetilde g)}^2=0
+\end{equation}
+for joint noise $\rho=\eta=s$, or for noise just on bonds, or just on fields when $v>0$. Then
+\[
+ \liminf_n\big(\E\norm{m-y}^2-q_n\big)\ge -a .
+\]
+The latter bound is sharp as an infimum over stable sequences, and the same optimal value is approached over polynomials of fixed degree as the degree tends to infinity.
+\end{theorem}
+\begin{proof}
+The risk equals $q_n-\E\norm{T_{\rho,\eta}m}^2$ by orthogonal projection. The squared norm in expectation is the pair mean at correlations $(\rho^2,\eta^2)$, so use \cite[Theorems 1.1 and 5.1]{mix}. For \eqref{e:stable}, apply the first statement to the estimator evaluated at the noisy inputs, and then take $s\uparrow1$, using Cauchy--Schwarz. Independent auxiliary randomness is allowed by conditioning or averaging. To see sharpness project $m$ onto joint Hermite degrees at most $k$. The projection is stable for each fixed $k$ even under joint noise. Its squared norm converges as $n\to\infty$ by coefficient extraction in $n^{-1}\E m\cdot T_{s,s}m$, and those limiting partial sums tend to $a$ by monotone convergence.
+\end{proof}
+
+\section{An explicit estimator}
+For the rest of the paper assume also the hypotheses giving the trial centers of \cite[Sections 7--8]{press}. These include the interval-support input in the broken phase. Spin reversal reduces to $h\ge0$. Take standard normals $Z,N$ independent of one another. Choose $g_0(z)=\sqrt a$ for $h>0$ and $g_0(z)=\sqrt a\tanh(z)/(\E\tanh^2 Z)^{1/2}$ for $h=0$. Set
+\[
+ f(z,y)=F(h+\sqrt v z+\beta y),\quad \ell=\beta\E F'(h+\sqrt D\, Z).
+\]
+The early iteration on true inputs has $x^0_i=g_0(g_i)$ and for $j\ge1$
+\[
+ u^j=Wx^{j-1}-\ell x^{j-2},\qquad x_i^j=f(g_i,u_i^j),\qquad x^{-1}=0 .
+\]
+Define the following scalar quantities from the observation correlations,
+\begin{align*}
+ g_*(z)&=\E_N g_0(\eta z+\sqrt{1-\eta^2}N),\qquad d_0=\E g_*(Z)^2,\\
+ d_j&=K(v\eta^2+B\rho^2 d_{j-1}),\\
+ f_j^*(z,y)&=\E_N F\big(h+\sqrt v\,\eta z+\beta\rho y+
+            \sqrt{D-v\eta^2-B\rho^2d_{j-1}}N\big).
+\end{align*}
+Use $\widetilde W_{ij}=\sqrt{S_{ij}}\widetilde J_{ij}$. Start at $\widehat x_i^0=g_*(\widetilde g_i)$, $\widehat x^{-1}=0$, and iterate
+\begin{equation}\label{e:alg}
+ \widehat u^j=\widetilde W\widehat x^{j-1}-\rho\ell\,\widehat x^{j-2},
+ \qquad \widehat x_i^j=f_j^*(\widetilde g_i,\widehat u_i^j).
+\end{equation}
+The variance under the square root is nonnegative since $0\le d_j\le a$. The iteration requires only the scalar data and one matrix product per step.
+
+\begin{theorem}\label{t:alg}
+At any fixed noisy pair,
+\[
+ \lim_{j\to\infty}\limsup_n
+   \E\norm{\widehat x^j-T_{\rho,\eta}m}^2=0.
+\]
+In particular \eqref{e:alg} attains the asymptotic Bayes risk in the limit over fixed depths. For the early iterates on the exact disorder,
+$\lim_{j\to\infty}\limsup_n|\E\norm{x^j-m}^2-q_n+a|=0$.
+\end{theorem}
+
+\section{The weakened planted channel}
+We recall the ingredients of the lower construction \cite[Sections 4--8]{press}. Let $\mathcal H$ be its finite query history, including the fields and private seeds, and $z\in[-1,1]^n$ its late center. Conditional on the history the independent standard Gaussian bond vector is $J_0+\Pi N_E$ with $J_0$ history-measurable, $N_E$ standard and $\Pi$ an orthogonal projection of codimension at most $nT$ for a fixed number of queries. Write $\pi_z$ for product signs of mean $z$, $H_i=h+\sqrt v\,g_i$, $A_e(s)=\sqrt{S_{ij}}s_i s_j$ for $e=ij$ with $i<j$ and $L_z=\sum_e S_{ij}(1-z_i^2)(1-z_j^2)$. In these definitions only the upper triangle occurs.
+
+Use $\lim_*$ for the successive limits of that construction, in order of size $n$, polynomial accuracy, early depth $j$ and finally diffusion mesh refinement. Write $\overline z=\E[z\mid J,g]$. The input statements are
+\begin{align}
+ \limsup_* \E\norm{\overline z-x^j}^2&=0,\label{e:bar}\\
+ \lim_*\frac1n\E\left[\beta J_0\cdot A(z)+H\cdot z+
+ \operatorname{Ent}(\pi_z)+\tfrac B2 L_z-\log Z_{\rm spin}\right]&=0 .
+ \label{e:trial}
+\end{align}
+Moreover, if $\xi\sim\pi_z$ and $w=\xi-z$, the scalar functions
+$\psi_x(r)=\KL(\mathcal L(\sqrt r(\xi_x-x)+N)\Vert N(0,1))$ for an independent sign $\xi_x$ of mean $x$ obey
+\begin{align}
+ \psi_\nu(r)&=\int\psi_x(r)\,\nu(\dd x)\le r^2/(4B)\quad(0\le r\le B),\label{e:stable2}\\
+ \limsup_*\E\sup_{q\in t\one+c S[0,1]^n}
+ \left|\frac1n\sum_i(\psi_{z_i}(q_i)-\psi_\nu(q_i))\right|&=0
+ \quad(t,c\ge0\text{ fixed}).\label{e:prof}
+\end{align}
+Here $\nu$ is the limiting law of the late center, the law of the Parisi martingale at the last support point. Equation~\eqref{e:stable2} is the scalar stability inequality there. Equation~\eqref{e:prof} follows from the smoothed profile lemma of \cite[Section 5]{press} at fixed parameters followed by continuity of the scalar test on bounded intervals and convergence of the scalar center law. Since $\psi_\nu'\le1/2$, \eqref{e:stable2} extends to $r>B$.
+
+Fix $0<\beta'<\beta$, write $B'=(\beta')^2$, and form $Y=\beta' A(w)+N_E$. Define $D_z(t)$ as the relative entropy of the joint output
+\[
+ (Y,\sqrt t\,w+N_V)
+\]
+against independent standard normals in the two spaces, at fixed $z$. All noises are independent.
+
+\begin{lemma}\label{l:side}
+For each fixed $0\le t\le1$,
+\[
+ \limsup_*\E D_z(t)/n\le \frac{t^2}{4(B-B')}.
+\]
+Consequently
+$\limsup_*\E\norm{\E[w\mid\mathcal H,Y]}^2=0$.
+\end{lemma}
+\begin{proof}
+Here are the changes to the comparison of \cite[Theorem 2]{post}. Regard $t$ as a fixed offset, and use $s$ for its interpolation time. In that proof replace $B$ by $B'$ and use site strengths $t\one+q$, $q\ge0$, in both the random log likelihood and its expectation. At $s=1,q=0$ the latter normalized expectation is $D_z(t)/n$. All channel gradient formulas are unchanged in the translated variables. At the comparison maximum the artificial coordinates $q_i$ lie between $\epsilon/2$ and $3\epsilon/2+2B'$, where $\epsilon=(\tr S^2/n)^{1/10}$. The added offset preserves the lower bound and enlarges the compact range of strengths by at most one, so the local derivative and concentration estimates there hold with the same vanishing error up to constants. The quadratic penalty and scalar comparison function use $q$, without the offset. The only changed initial comparison uses $\psi_\nu(t+r)$ at coordinate $r$, giving
+\[
+ \limsup_*\E D_z(t)/n\le
+ \max_{0\le x\le1}\left(\psi_\nu(t+B'x)- B'x^2/4\right).
+\]
+Indeed use $x=r/B'$ for $r\le B'$ and the slope bound $1/2$ otherwise, and apply \eqref{e:prof} with $c=2B'$. By \eqref{e:stable2} the expression is at most $\sup_{r\ge0}((t+r)^2/(4B)-r^2/(4B'))=t^2/(4(B-B'))$. The channel derivative in $t$ at zero is half the expected squared Euclidean posterior mean of $w$, by \cite[Section 2]{post}. This derivative is nondecreasing by Gaussian degradation or the squared covariance identity there. Divide the bound by $t>0$, using $D_z(0)\ge0$, then send $t$ down to zero.
+\end{proof}
+
+\section{A trial measure on the original disorder}
+\begin{lemma}\label{l:transport}
+For each $\beta'$ above there are trial spin kernels $\widehat G$ given the original disorder with means $b$ such that, for the true Gibbs measure $G_{\rm spin}$,
+\[
+ \limsup_*\E\norm{b-x^j}^2=0,\qquad
+ \limsup_*\frac1n\E\KL(\widehat G\Vert G_{\rm spin})
+ \le(\beta-\beta')^2/4 .
+\]
+\end{lemma}
+\begin{proof}
+Generate the history first. Conditional on it draw $\xi$ and $Y$ as before, and couple $Y$ to a standard Gaussian $N_E^0$ with
+$\E[\|Y-N_E^0\|_2^2\mid\mathcal H]\le2D_z(0)$
+using Gaussian quadratic transport. The coupling uses only $(\mathcal H,Y)$. One can take the triangular quantile map, which is measurable here since the output is a finite mixture of Gaussians. For completeness, if $T$ is the increasing transport from a scalar standard normal $N$ to a finite mixture of unit-variance translates, the entropy equals
+\[
+ \tfrac12\E(T(N)-N)^2+\E(T'(N)-1-\log T'(N))
+\]
+by change of variables and integration by parts. The last term is nonnegative. The map differs from the identity by at most the largest absolute shift, so integration by parts follows by truncation. Apply the inverse transport to successive conditional coordinates of $Y$ and use the entropy chain rule.
+
+Define the actual bond input by $J=J_0+\Pi N_E^0$. Its conditional law given the history is exact, so $(J,g)$ has the required marginal law. Define $\widehat G$ as the conditional law of $\xi$ given $(J,g)$ in this experiment, integrating out the private history. By conditional Jensen, Lemma~\ref{l:side} and \eqref{e:bar} its mean has the stated approximation, since $(\mathcal H,J)$ has precisely the original history law.
+
+The expected entropy of the kernel is at least the expected entropy given $(\mathcal H,Y)$ by data processing. The latter is $\E\operatorname{Ent}(\pi_z)$ minus the conditional mutual information between $\xi$ and $Y$ given $\mathcal H$. This information is bounded by $B'\E L_z/2$ by comparison to a standard normal output. In the energy one can replace $N_E^0$ by $Y$ at cost $o(n)$ in the successive limits, by the transport estimate and $\|A(\xi)\|_2^2\le n/2$. The mean bond gain over $\beta J_0\cdot A(z)$ is then
+\[
+ \beta\beta'\E\big[A(w)\cdot \Pi A(\xi)\big]
+ =\beta\beta'\E\sum_{e=il}\Pi_{ee} S_{il}(1-z_i^2)(1-z_l^2)
+ =\beta\beta'\E L_z+o(n).
+\]
+The middle step uses independence of the centered coordinates given $\mathcal H$. The deleted variance is at most $\sqrt{nT\tr S^2/2}=o(n)$ at each fixed depth. The site-field energy is unchanged in mean. Subtracting expected entropy and energy from the true log partition function and using \eqref{e:trial} gives a cost of at most $(\beta-\beta')^2\E L_z/2+o(n)$, proving the result since $L_z\le n/2$.
+\end{proof}
+
+\begin{proposition}\label{p:smooth}
+For $\rho<1$,
+\[
+ \lim_{j\to\infty}\limsup_n\E\norm{T_{\rho,\eta}(m-x^j)}^2=0 .
+\]
+\end{proposition}
+\begin{proof}
+Use two systems at correlations $(\rho^2,\eta^2)$. By \cite{mix} for every $\epsilon>0$ the global overlap deviates from $r(\rho^2,\eta^2)$ by more than $\epsilon$ with probability at most $e^{-c_\epsilon n}$. Replace one or both spin laws by $\widehat G$, leaving the coupled disorder marginal unchanged. Their joint relative entropy against the reference is at most twice the mean in Lemma~\ref{l:transport}. By binary data processing the probability of the same event is at most that entropy plus $\log 2$, divided by $c_\epsilon n$. Its successive upper limit vanishes as $\beta'\uparrow\beta$.
+
+Since the overlap is bounded by one, its mean therefore has the same limit under all three experiments. Subtract twice the mixed mean from the sum of the other two. This gives $\E\norm{T_{\rho,\eta}(m-b)}^2$ tending to zero in these limits. By the first estimate in Lemma~\ref{l:transport}, $b$ can be replaced by $x^j$ for every fixed $\beta'<\beta$. The result then depends only on $n,j$, giving the proposition.
+\end{proof}
+
+\section{Evaluating the conditional mean of the iterate}
+\begin{lemma}\label{l:se}
+For each fixed $j\ge0$,
+\[
+ \lim_n\E\norm{T_{\rho,\eta} x^j-\widehat x^j}^2=0,\qquad
+ \lim_n\E\norm{\widehat x^j}^2=d_j .
+\]
+This statement also holds without any noise.
+\end{lemma}
+\begin{proof}
+We detail the joint state evolution needed for the two iterations. For fixed polynomial updates on two correlated matrices with correlation $s$, the recursion of \cite[Lemma 4.1]{press} gives jointly normal states, independent of the correlated site labels. The covariance of two next states from different systems is $s$ times the expected product of their update functions. To verify the extension, color each matrix occurrence by its system. The index partitions surviving in a rooted moment are still precisely trees with each edge doubled. The extra weight for an edge whose two occurrences have different colors is $s$ by Gaussian covariance. Label moments are taken in the coupled scalar law. The regular-tree proof then uses independent branches carrying these pairs of weights and gives the displayed covariance rule by pairing. The approximation to directed messages with the Onsager correction is marginal in each system, so it applies to each color separately and suffices jointly by Cauchy--Schwarz. For the bounded Lipschitz updates here use the polynomial approximation of \cite[Section 8]{press} separately. At each positive scalar input variance choose the polynomial approximation with the same output second moment by normalization. The mean derivative then converges by Gaussian integration by parts. At variance zero one may match the mean derivative separately with a linear term vanishing on the scalar input. The iteration on the observed side is identically zero when $h=\eta=0$, so this last convention is only needed for a degenerate input and gives the same recursion. Bounded updates transfer the limiting mixed moments by the separate mean-square approximations.
+
+Two true inputs conditionally independent given the observations have correlations $(\rho^2,\eta^2)$. The limiting inner product of their early iterates is $d_j$ by induction. The base value is $d_0$ by conditioning on the observed label. At step $j$ the state covariance is $\rho^2d_{j-1}$ and both state variances are $a$, so the next inner product is $K(v\eta^2+B\rho^2 d_{j-1})$. This gives the limit of $\E\norm{T_{\rho,\eta}x^j}^2$.
+
+For the pair of true and observed iterations the initial inner product and observed second moment are both $d_0$. If both limits are $d_{j-1}$ at the preceding step, the state variances at step $j$ are $a,d_{j-1}$ and their covariance is $\rho d_{j-1}$. Thus the true scalar state equals $\rho$ times the observed state plus an independent normal of variance $a-\rho^2d_{j-1}$. Conditioning also on the observed label gives exactly the update $f_j^*$. Its squared norm and inner product with the true update are both $d_j$. Its mean derivative in the observed state is $\rho\ell$, verifying the correction in \eqref{e:alg}. Expanding the claimed square proves the result.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{t:alg}]
+The case $\rho<1$ follows from Proposition~\ref{p:smooth} and Lemma~\ref{l:se}. If $v>0,\eta<1$ and $\rho=1$, compare first to $s<1$ in the bond parameter. For any vector of functions $z$ the Hermite expansion gives
+\[
+ \E\norm{(T_{1,\eta}-T_{s,\eta})z}^2\le
+ \E\norm{T_{1,\eta}z}^2-\E\norm{T_{s,\eta}z}^2 .
+\]
+For $z=m$ the limiting difference tends to zero by the boundary first moment in \cite{mix}. For $z=x^j$ the same follows after $j\to\infty$ since $d_j\to r(\rho^2,\eta^2)$ by contraction, also at $\rho=1,\eta<1$ by strictness on the compact interior covariance range. Triangle inequalities now give the conclusion.
+
+For the exact-disorder assertion let $T=T_{s,1}$ with $s<1$. By self-adjointness and Cauchy--Schwarz,
+\[
+ \frac1n|\E (m-x^j)\cdot x^j|
+ \le \big(\E\norm{T(m-x^j)}^2\,\E\norm{x^j}^2\big)^{1/2}
+     + C\big(\E\norm{(I-T)x^j}^2\big)^{1/2}.
+\]
+The first term vanishes by Proposition~\ref{p:smooth} in the stated successive limits. The second is bounded in those limits by $C\sqrt{a-r(s^2,1)}$ by the Hermite inequality just used and Lemma~\ref{l:se}. Send $s\uparrow1$. Since $\E\norm{x^j}^2\to a$ at each fixed $j$, expansion of the square gives the result.
+\end{proof}
+The formula concerns the magnetization vector. For prediction of a single Gibbs sample in squared loss, replace $q_n$ by one in the risk, by conditioning first on the disorder. No efficiency claim is made for computing the scalar Parisi solution, and the depth limit is taken after the graph limit.
+
+\begin{thebibliography}{9}
+\bibitem{moment} EA project. The mean site overlap in a constant field by varying the bond covariance. \texttt{EA\_constant\_field\_moment.tex}.
+\bibitem{mix} EA project. Disorder chaos and a joint free-energy central limit theorem at different temperatures and fields. \texttt{EA\_mixed\_fluctuations.tex}.
+\bibitem{press} EA project. A criterion for the Sherrington--Kirkpatrick pressure and a bound for estimating the magnetization. \texttt{EA\_pressure\_criterion.tex}.
+\bibitem{post} EA project. Posterior trial and planted entropy comparison. \texttt{EA\_posterior\_lower\_bound.tex}.
+\end{thebibliography}
+\end{document}

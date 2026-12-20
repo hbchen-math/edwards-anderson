@@ -1,0 +1,159 @@
+\documentclass[11pt]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,booktabs,microtype}
+\usepackage[a4paper,margin=1.08in]{geometry}
+\usepackage[colorlinks=true,allcolors=blue]{hyperref}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{proposition}[theorem]{Proposition}
+\newcommand{\E}{\mathbb E}
+\newcommand{\PP}{\mathbb P}
+\newcommand{\R}{\mathbb R}
+\newcommand{\Var}{\operatorname{Var}}
+\newcommand{\tr}{\operatorname{tr}}
+\newcommand{\op}{\mathrm{op}}
+\newcommand{\HS}{\mathrm{HS}}
+\newcommand{\one}{\mathbf 1}
+\newcommand{\av}[1]{\langle #1\rangle}
+\newcommand{\dd}{\,\mathrm d}
+\numberwithin{equation}{section}
+\setlength{\emergencystretch}{1em}
+\newcommand{\Cov}{\operatorname{Cov}}
+\title{Uniform observation windows on sparse modifications of the square lattice}
+\author{EA project research notes}
+\date{December 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+Given $\varepsilon>0$, we construct a single spanning subgraph of the square lattice with at most an $\varepsilon$ fraction of missing bonds in every sufficiently large square. The deleted edges form a matching. With independent standard Gaussian couplings, the zero-temperature relative-spin threshold in every side-$r$ observation window is at most $C_{\varepsilon,q}(\log r)^5/r^2$, uniformly in the size of the surrounding free box. There is also a stationary ergodic version. The main estimate controls excursions outside the window by retaining only the small subsets in a sign expansion on transverse edges. A second argument using two-edge cuts gives a bound of order $B^{-2}$ when the probes are separated by a band of $B$ columns split into pairs of rows. This gives finite-volume examples with arbitrarily slowly diverging multiples of $N^{3/2}$ deletions.
+\end{abstract}
+
+\section{The model and the constructions}
+Use zero field and free boundary. In any finite connected graph under consideration take independent standard normal $J_e$ on the edges and maximize $\sum_{e=ij}J_e\sigma_i\sigma_j$ over spins in $\{-1,1\}$. Distinct bond words have distinct scores almost surely. For fixed probes let $f=\sigma_x\sigma_y$ and set
+\[
+ J'=(1-p)J+\sqrt{p(2-p)}Z,\qquad C_{xy}(p)=\E[f(J)f(J')],
+ \qquad 0\le p\le1 ,
+\]
+with an independent copy $Z$. In a square window of $r$ consecutive rows and $r$ consecutive columns, average $C_{xy}$ over ordered distinct vertices $x,y$ in the window. Its level $q\in(0,1)$ is denoted by $p_q$. The level exists uniquely by the Hermite expansion and the gauge change at one probe. All expectations are for the indicated graph held fixed.
+
+Fix $w\ge2$. Partition the rows of $\mathbb Z^2$ into consecutive groups of $w$ rows with an arbitrary common offset. For a set $\mathcal A\subset\mathbb Z$ of columns, delete in those columns just the vertical bonds between different groups. Retain every other bond. This deletes a matching and leaves every vertex of the infinite graph with degree at least three.
+
+\begin{theorem}\label{t:windows}
+For every $\varepsilon>0$ there exist $w$ and $\mathcal A$ as above such that the following assertions hold.
+\begin{enumerate}
+\item Every square of sufficiently large side has at most an $\varepsilon$ fraction of its bonds deleted. All centered squares $[-N,N]^2$ are connected.
+\item For every connected free rectangular restriction of the graph and every side-$r$ window inside it, uniformly over the location and size of the rectangle,
+\[
+                p_q\le C_{\varepsilon,q}\frac{\log^5(2+r)}{r^2}.
+\]
+In particular $C(c/r)\to0$ for the averaged curve at every $c>0$.
+\item The graph can instead be sampled from a stationary ergodic law, independently of the disorder. The same deterministic estimates hold almost surely, with connectivity of all sufficiently large centered squares.
+\end{enumerate}
+\end{theorem}
+The assertion concerns an observation window inside the optimizing volume. The window itself can be disconnected as an induced subgraph. In particular a long sequence of split columns would be a very poor place to impose a new free boundary. The construction is anisotropic. The proof gives a pair estimate in terms of horizontal separation and uses no hypothesis on vertical separation.
+
+\section{One band in an arbitrarily tall rectangle}
+
+Let a band of $B$ consecutive columns in $\mathcal A$ lie strictly between the probes. The part of one row group in the band is a channel of width $u\le w$, allowing truncation at the edge of the rectangle. Across a channel all horizontal edges and all vertical edges within the group are present.
+
+\begin{lemma}\label{l:band}
+If $B$ is sufficiently large depending on $w$, then
+\begin{equation}\label{eq:band}
+ C_{xy}(p)\le \exp\left[-c_w\min\left\{\frac{pB^2}{\log B},\log B\right\}\right].
+\end{equation}
+The constants do not depend on the length of the channel list.
+\end{lemma}
+
+\begin{proof}
+Let $E_0$ consist of all retained vertical edges between different row groups in the entire rectangle. None occurs inside the band. Decompose $f$ by parity under individual sign changes on $E_0$. Conditional on their magnitudes and all other coordinates this is the Fourier expansion in their independent fair signs. Let $Q$ keep the subsets of size at most $T=\lceil B^3\rceil$. It is an orthogonal projection commuting with Gaussian averaging. Every discarded Hermite term has degree greater than $T$, so
+\begin{equation}\label{eq:truncation}
+ C_{xy}(p)\le (1-p)^T+\E[(Qf)(J)(Qf)(J')].
+\end{equation}
+
+We first take $0<p\le1/2$. In each channel choose at least $cB$ disjoint tests, consisting of two consecutive internal columns across the channel. Separate tests by at least two intervening columns. No bond incident to a tested vertex is in $E_0$. Write the vector of $u$ horizontal bonds between the tested columns as
+\[
+    X=V+u^{-1/2}t\one,\qquad t=u^{-1/2}\sum_i X_i .
+\]
+Make the same decomposition for $J'$. The scalar pair $(t,t')$ is independent of the residual pair and of other edges. Set $\lambda=1/(32w)$. Require in both samples the following conditions.
+\begin{enumerate}
+\item The vertical edges of the two tested columns have values in $[2,3]$.
+\item All bonds leaving the test have magnitude at most $\lambda$.
+\item $\|V\|_\infty\le\lambda$ and $|t|\le\lambda\sqrt p$, with the analogous bounds for the second sample.
+\end{enumerate}
+A success has probability at least $a_w\sqrt p$. Indeed fixed small open intervals for a coordinate and its innovation give a uniform positive probability for the required pair of vertical values (one may use the independent average and difference), and likewise near zero for the other nonscalar conditions. For the scalar pair require $|t|\le\lambda\sqrt p/2$ and absolute innovation at most $\lambda/4$. Within one channel success indicators are independent since their incident bonds are disjoint.
+
+In both samples each tested column of a success has constant spin in any optimizer. If a vertical edge is broken, making the whole column constant gains at least four internally and costs at most $2u(\lambda+2\lambda)$ externally. This is true for either sign of each successful scalar and for all signs on $E_0$. Under the column constraints the central score is $\sqrt u\, t$ times the product of the two column spins.
+
+Reveal all paired inputs except the two signs of each edge in $E_0$ and of each successful scalar, retaining the corresponding magnitudes. To determine success first reveal all residuals and scalar magnitudes and then the unsuccessful signs. Conditional on the data the remaining sign pairs are independent between coordinates, with fair marginals and correlations in $[0,1]$. For successful scalars the correlation is at most
+\[
+ \tanh\!\left(\frac{(1-p)|tt'|}{p(2-p)}\right)\le e^{-1}.
+\]
+This follows by dividing the bivariate Gaussian densities. Almost sure uniqueness continues to hold for every choice of the remaining signs off a single null set of data since every such choice has positive probability.
+
+Contract the components obtained after removing $E_0$ and the central bonds of successful tests. Each success gives one edge in the quotient since its columns are internally connected. On the subspace where each successful column is constant, flipping all spins in a component corresponds to reversing the remaining signs across the component boundary. The residual vector contributes zero there. Thus every nonzero Fourier set in either sample has the boundary of the probe pair in the quotient, by comparing sign characters. When the probe components differ it contains a simple path between them. Such a path lifts to a walk in the original graph, using only its selected signs and bonds inside the contracted components. The same lifting uses no selected signs if the two probes are in a common component.
+
+Projection $Q$ discards exactly the Fourier sets using more than $T$ edges in $E_0$, since the test information is invariant under all those edge sign changes. A walk lifted from a retained path can visit only row groups whose indices are within $T$ of the starting group. Indeed a step between different groups requires an edge of $E_0$, and the lifted walk can use at most $T$ such steps. Any such walk crosses the band from side to side within a single group on a subwalk, by taking its last visit to the near side before first reaching the far side. Thus every retained set uses at least $M$ successful scalar signs, where $M$ is the least success count among the at most $2T+1$ available channels.
+
+In the conditional joint Fourier expansion only equal sets contribute and each multiplier is at most $e^{-M}$. The conditional squared coefficient sums after projection are at most one by Parseval. Cauchy--Schwarz and then independence within a channel give
+\[
+ \E[(Qf)(J)(Qf)(J')]\le \E e^{-M}
+       \le (2T+1)\exp(-c_w B\sqrt p).
+\]
+For $p_0=(L_w\log B/B)^2$ with $L_w$ sufficiently large, \eqref{eq:truncation} yields $C_{xy}(p_0)\le B^{-2}$. The Hermite expansion gives log convexity in $s=-\log(1-p)$ and monotonicity. Interpolation between $0$ and $s_0=-\log(1-p_0)\le 2p_0$ and monotonicity above $s_0$ prove \eqref{eq:band}.
+\end{proof}
+
+\section{Bands at all scales}
+\begin{proof}[Proof of Theorem~\ref{t:windows}]
+Take $w$ large enough that the deleted fraction is below $\varepsilon$ in every sufficiently large square, even if every column there is split. Indeed at most $r(r/w+1)$ of the $2r(r-1)$ bonds can be missing. For all $j\ge j_0$ take
+\[
+ B_j=\lfloor 2^j/j^2\rfloor,\qquad
+ \mathcal A=\bigcup_{j\ge j_0}\{i\in\mathbb Z:
+       i\bmod 2^j\in [2^{j-1},2^{j-1}+B_j)\}.
+\]
+Take $j_0$ large enough that $\sum_{j\ge j_0}B_j/2^j<1/2$. Overlaps are allowed. The column at zero is intact, giving connectivity of centered squares.
+
+For horizontal separation $d$ sufficiently large take $j=\lfloor\log_2 d\rfloor-2$. Every open integer interval between such probes contains a full band of size $B_j\ge c d/\log^2 d$. For a side-$r$ window the fraction of ordered distinct pairs with $d<\eta r$ is at most $C(\eta+1/r)$. Take $\eta$ sufficiently small depending on $q$. For the remaining pairs, Lemma~\ref{l:band} gives correlation at most $q/2$ at $C_{q,w}\log^5(2+r)/r^2$ for all large $r$. Averaging proves the bound. Letting $q$ be arbitrarily small proves the convergence.
+
+For stationarity shift the residues by a common random dyadic integer, that is, use independent fair binary digits to give compatible uniform shifts modulo every $2^j$. Shift the row partition independently by a uniform residue modulo $w$. These shifts give a translation invariant graph law. It is ergodic because functions of finitely many digits and the row residue are dense in $L^2$ and the translations act transitively at each finite level. More explicitly the conditional expectation of any invariant event on each finite level is constant, so the event has probability zero or one by martingale convergence. A column has probability at least $1/2$ of being intact by the union bound, whence almost surely at least one intact column exists by ergodicity. The estimates hold for every choice of shifts on every connected rectangle.
+\end{proof}
+
+\section{A sharper estimate for pairs of rows}
+The following refinement uses the analytic estimate from \cite{two}. We give the reduction because it is important here that each channel has several vertices at its two ends and that there can be an unbounded number of parallel channels.
+
+\begin{proposition}\label{p:pairs}
+If $w=2$ and the probes straddle a band of $B\ge 10$ columns, then
+\[
+              C_{xy}(p)\le \exp[-c\min(B^2p,B\sqrt p)] .
+\]
+\end{proposition}
+\begin{proof}
+View each channel as a separate Gaussian block, with its first and last column as terminal sets. Use only its internal edges as block variables. Its complete list of optimal scores with the terminal spins fixed, modulo a common additive constant, is its record. Given the exterior, $f$ is a function of the independent records, by first optimizing the interiors. The operation of reversing all bonds across one gap of a channel acts on its record by reversing the terminal spins at the left end. This follows by flipping all spins of the channel up to that gap. Thus every function of the record that is odd under the reversal of the left end is odd on every gap of the channel.
+
+The norm bound of \cite[Proposition~4.1 and the iteration following it]{two} applies to this odd subspace with $B-1$ seams of width at most two. To see the hypotheses directly, reserve two gaps at either end of each run as in that proof. Conditional on the exterior of the resulting subblock, every difference of channel terminal scores depends on its interior only through the subblock's terminal score differences. The same is true after averaging on any previous disjoint runs. Oddness on every remaining gap is preserved. Hence the conditional squared norm inequality and its iteration give the stated exponential factor for the compression of the Gaussian noise operator to odd functions of this record.
+
+The compression preserves parity since simultaneous negation of the paired inputs across the same gap preserves their law. The even norm is at most one. With all exterior noise switched off, simultaneous reversal in every channel at a common gap is a separating gauge transformation of the full graph. Consequently every nonzero component of $f$ under the decomposition by channel parities uses at least one odd channel. The operator norm on that component is bounded by the displayed factor, by the tensor product rule. Summing the squared norms gives the bound with the exterior fixed, and restoring exterior noise only decreases the correlation by the Hermite expansion.
+\end{proof}
+
+If several disjoint bands lie between the probes, the proof gives the product of their bounds, provided their internal edge sets are disjoint. Indeed the joint parity decomposition must have an odd channel in \emph{each} band by applying the separating gauge transformation to each band separately.
+
+\begin{corollary}\label{c:sparse}
+Let $g(s)\to\infty$ arbitrarily slowly. For each sufficiently large integer $s$ there is a periodic spanning subgraph, connected in every centered square, with a matching of deletions and the following uniform properties. Every side-$r$ square with $r\ge s$ has at most $C r^2 g(s)/\sqrt s$ missing bonds. In every connected free ambient rectangle, the side-$r$ observation windows with $r\ge s$ satisfy, for each fixed $q$ and all sufficiently large $s$,
+\[
+  \sup_{r\ge s}\ \sup_{\text{windows and ambient rectangles}}\ r p_q
+     \ \le\ C_q/h(s)^3,\qquad
+      h(s)=\min\{\sqrt{g(s)},s^{1/8}\}.
+\]
+In particular, at $r=s=N$ a budget of $O(N^{3/2}g(N))$ missing bonds suffices for the averaged conclusion $Np_q\to0$.
+\end{corollary}
+\begin{proof}
+Write $h=h(s)$. Use row pairs and one run of $B=\lfloor h\sqrt s\rfloor$ split columns per period $P=\lfloor s/h\rfloor$, centered in the period so the origin is intact. As $B/P=o(1)$ these runs are disjoint. At most $(r/P+2)B$ columns of a square are in the runs, which proves the deletion bound. For any fixed $\eta>0$, horizontal separation at least $\eta r$ ensures at least $c_\eta rh/s$ disjoint intervening bands once $s$ is large enough. At $p=L/(r h^3)$ with fixed $L$ one has $B^2 p\le L/h<1$. Taking the product of the bounds in Proposition~\ref{p:pairs} gives correlation at most $\exp(-c_\eta L)$. Choose $\eta$ small and then $L$ large depending on $q$, and average as before.
+\end{proof}
+
+\paragraph{Scope.}
+Theorem~\ref{t:windows} uses one fixed graph and every observation scale. Corollary~\ref{c:sparse} uses periodic graphs whose period increases with $s$. For a single fixed period the latter argument gives a small constant times reciprocal distance. It does not give a vanishing constant as distance increases at fixed period. No comparison in either direction is assumed upon restoration of missing bonds.
+
+\begin{thebibliography}{1}
+\bibitem{two} EA project research notes. \emph{A quadratic noise bound across two-edge cuts}. December 2026. Included in this collection.
+\end{thebibliography}
+\end{document}

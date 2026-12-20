@@ -1,0 +1,301 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools,microtype}
+\usepackage[hidelinks]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newcommand{\E}{\mathbb E}
+\newcommand{\Prob}{\mathbb P}
+\newcommand{\one}{\mathbf 1}
+\newcommand{\dd}{\,\mathrm d}
+\newcommand{\R}{\mathbb R}
+\newcommand{\cC}{\mathcal C}
+\newcommand{\cD}{\mathcal D}
+\newcommand{\cF}{\mathcal F}
+\newcommand{\cH}{\mathcal H}
+\newcommand{\cU}{\mathcal U}
+\title{Short cuts at a long ground-state tie in the free square}
+\author{}
+\date{}
+\begin{document}
+\maketitle
+
+\section{Disagreements that survive every short-cut deletion}
+
+Let $V:=\{1,\ldots,r\}^2$, $r\in\{2,3,\ldots\}$, with nearest-neighbor edges $E$ and free boundary. Write $n:=r^2$ and $m:=|E|$. A bond word $u\in\cU$ has entries $u_{xy}=\sigma_x\sigma_y$ for some $\sigma\in\{-1,1\}^V$. For independent standard normal vectors $J,Z$ in $\R^E$, set
+\begin{equation*}
+ K:=(1-p)J+\sqrt{p(2-p)}Z \quad\text{and}\quad u(J):=\mathop{\rm argmax}_{u\in\cU}\langle J,u\rangle.
+\end{equation*}
+The maximizing word is almost surely unique. Let $\cD:=\{e\in E:u_e(J)\ne u_e(K)\}$. A cut is the set of edges between a vertex subset and its complement. A minimal cut is a nonempty cut with no proper nonempty subcut. For $s\in\{2,3,\ldots\}$ let $R_{s-1}$ be the smallest number of edges remaining in $\cD$ after deleting any collection of pairwise edge-disjoint cuts contained in $\cD$ of size below $s$.
+
+Write $x_D:=\sum_{f\in D}x_f$ for a vector $x\in\R^E$ and a set $D\subseteq E$. Products of vectors are coordinatewise. Reversing the signs of $u(J)$ on a cut $D$ costs $2(Ju(J))_D$ in score. Define
+\begin{equation*}
+ H_e:=\min_{D\ni e}(Ju(J))_D \quad\text{and}\quad h_e^{<s}:=\min_{D\ni e,\,|D|<s}(Ju(J))_D,
+\end{equation*}
+where both minima use all cuts and $\min\varnothing:=+\infty$. Let $I_e$ be the almost surely unique cut attaining $H_e$.
+
+For each unordered pair of distinct words, write $U$ for the relatively open part of their tie hyperplane where exactly these two words maximize. Use only nonempty $U$. Denote their difference set by $I_U$, its size by $k_U$, and the standard Gaussian density in dimension $m$ by $\phi_m$. Set
+\begin{equation}\label{eq:mass}
+ w_U:=\frac{1}{\sqrt{k_U}}\int_U\phi_m(y)\dd\cH^{m-1}(y) \quad\text{and}\quad T_s:=\frac2n\sum_{U:\,k_U\ge s}k_Uw_U .
+\end{equation}
+
+Set
+\begin{equation*}
+ \mathcal L_s:=\left\{e\in\cD:H_e\le\tfrac12\sqrt{ps},\ |I_e|\ge s,\ h_e^{<s}\ge 1/s,\ \min_{D\text{ cut}:\, e\in D\subseteq\cD}|D|\ge s\right\}.
+\end{equation*}
+
+\begin{theorem}\label{thm:survival}
+There are absolute constants $c,c_0,C>0$ such that for $2\le s\le c_0r$ and $0<p\le1/4$ one has
+\begin{equation}\label{eq:survival}
+ \E R_{s-1}\ge \E|\mathcal L_s|\ge c n\sqrt{ps}\,T_s\exp\big[-C(p^{2/3}s^2+p^2s^4)\big].
+\end{equation}
+In particular $ps^3\le1$ gives $\E R_{s-1}\ge c n\sqrt{ps}\,T_s\ge c^2n\sqrt{p/s}$ after adjusting $c$. For fixed $z>0$, $p=z/r$ and $s=\lfloor(r/z)^{1/3}\rfloor$, one has $\E R_{s-1}\ge c_z r^{4/3}$ for all sufficiently large $r$.
+\end{theorem}
+
+This strengthens the unrestricted estimate in Section~49 of the project manuscript \emph{EA dimension}, version 14. The estimate holds for cuts that repeatedly leave and return to $I_e$, including contacts at isolated dual vertices and changes reaching the perimeter. It gives a lower bound in expectation. It does not give concentration or determine the spin-overlap transition scale.
+
+The new input is a counting estimate at a tie. Sample $(U,e)$ with probability $2w_U/(nT_s)$ for each $e\in I_U$ with $k_U\ge s$, and sample $y\in U$ with law proportional to $\phi_m(y)\dd\cH^{m-1}(y)$. Choose one of the tied words $u$ uniformly and write $M:=yu$. Denote this expectation by $\E_\circ$. Let $\cF$ consist of all minimal cuts $D\ni e$ of size below $s$.
+
+We also use a change of measure. For each $(U,e)$ choose a set $N\subseteq E\setminus I_U$ with $|N|\le2s$ whose union with $\{e\}$ is contained in a connected set of at most $100s$ bonds containing $e$, where adjacency means belonging to a common elementary plaquette. The choice is deterministic given $(U,e)$. For $a\ge0$ and a nonnegative random variable $G$ write
+\begin{equation}\label{eq:tilt}
+ \Omega_a:=\exp(-a M_N-a^2|N|/2) \quad\text{and}\quad \E_a G:=\frac{\E_\circ[\Omega_a G]}{\E_\circ\Omega_a}.
+\end{equation}
+The denominator is positive and finite, since each term is an exponential of an affine function integrated against the Gaussian density on a facet.
+
+\begin{proposition}\label{prop:tree}
+For $2\le s\le c_0r$, $a\ge0$ and $\beta\ge1$ one has
+\begin{equation}\label{eq:laplace}
+ \E_a\sum_{D\in\cF} e^{-\beta M_D}\le \exp\left(\frac{Cs(1+a)}{\beta}\right)-1.
+\end{equation}
+Writing $d:=s(1+a)$, one has for all $h\ge0$
+\begin{equation}\label{eq:number}
+ \E_a\#\{D\in\cF:M_D\le h\}\le C\min\{dh,1\}\exp\big(C\sqrt{dh}\big).
+\end{equation}
+\end{proposition}
+
+The proof explores each possible cut by binary choices at plaquettes. Each choice has a direction tangent to the tie hyperplane that raises all the costs in one child by the same amount while keeping all costs in the other child fixed. A one-dimensional entropy estimate uses only this direction. Its error includes the expected increase of the minimum cost between the parent and the chosen child. The sum of these increases telescopes along any path, which gives a differential inequality in $\beta$.
+
+\section{Cuts and the distribution of a marked tie}\label{sec:ties}
+
+A set of bonds is a cut if and only if it has even intersection with each elementary plaquette. Indeed every simple lattice cycle is the sum modulo two of the plaquettes it encloses. Thus even intersection makes the parity of the number of selected edges along a path from a fixed root depend only on its endpoint. This parity gives the two shores of the cut. Equivalently the selected dual edges have even degree at every plaquette and also at the exterior face by the degree sum. Decomposition into edge-disjoint simple cycles, allowing parallel edges, shows that minimal cuts are simple dual cycles. Splitting the exterior vertex into a separate tip for each perimeter bond gives either a simple cycle or a simple path between two tips. Every cut decomposes into edge-disjoint minimal cuts.
+
+For $y\in U$ and either tied word $u$, every cut $D$ has $(yu)_D\ge0$ and $(yu)_{I_U}=0$. A decomposition of $I_U$ into two or more nonempty cuts would force each of those cuts to have cost zero and give a third tied word. Thus $I_U$ is minimal. Conversely, for fixed $U$ and $u$, the conditions $M_{I_U}=0$ and $M_D\ge0$ for all cuts say precisely that both specified words maximize. A third tied word imposes another independent equality because three distinct sign vectors cannot be collinear. Consequently, conditional on $(U,e,u)$, $M$ has density proportional to $\exp(-\|M\|^2/2)$ on
+\begin{equation}\label{eq:cone}
+ \cC_I:=\{M\in L_I:M_D\ge0\ \text{for every cut }D\},\qquad L_I:=\{M\in\R^E:M_I=0\},
+\end{equation}
+relative to Lebesgue measure on $L_I$, where $I:=I_U$.
+
+\begin{lemma}\label{lem:mass}
+For absolute $c,c_0,C>0$ and $2\le s\le c_0r$, one has $c/s\le T_s\le C$.
+\end{lemma}
+\begin{proof}
+Fix $e$. For almost every $y_{-e}$ there is one maximizing word in each sector $u_e=\pm1$ when the term at $e$ is omitted. These two words tie at exactly one value $t_e=t_e(y_{-e})$ of the remaining coordinate. On a facet through this mark, the unit normal has $e$-component of absolute value $1/\sqrt{k_U}$. Projection off $e$ therefore gives, for nonnegative measurable $g$,
+\begin{equation}\label{eq:projection}
+ \sum_{U:\, e\in I_U}\frac1{\sqrt{k_U}}\int_U g(y)\phi_m(y)\dd\cH^{m-1}(y)=\E_{J_{-e}}\big[\phi_1(t_e) g(J_{-e},t_e)\big].
+\end{equation}
+Taking $g=1$ proves the upper bound after summation over $e$.
+
+For each $x$ at maximum-norm distance at least $10s$ from the boundary let $x':=x+6s(1,0)$ and let $S_x$ consist of edges leaving the ball of radius $3s$ about $x$ in this norm. The ground-state product $\sigma_x\sigma_{x'}$ changes sign upon reversing all the couplings on $S_x$, by flipping the spins in the ball. Reverse these couplings one at a time. At each step the current vector still has standard Gaussian law. For a step at $e$ to change the product, the two sector winners must differ on a cut separating $x,x'$, and $|J_e|\ge |t_e|$. The latter conditional probability is at most $C\phi_1(t_e)$, since $\phi_1(|t_e|+a)\le \phi_1(t_e)e^{-a^2/2}$ for $a\ge0$.
+
+Every such separating cut $I_U$ containing $e\in S_x$ has size at least $s$. Otherwise its dual path or cycle lies within distance $s$ of the midpoint of $e$, since successive bonds share a plaquette. The edges of the cut would lie in an interior rectangle avoiding $x,x'$ and leaving a connected exterior in the square. This would allow an $x$ to $x'$ path missing the cut. The union bound and \eqref{eq:projection} now give
+\begin{equation*}
+ 1\le C\sum_{e\in S_x}\sum_{U:\,e\in I_U,\,k_U\ge s} w_U .
+\end{equation*}
+For $c_0$ small enough there are at least $cn$ choices of $x$ and at most $Cs$ choices for a given $e\in S_x$, by the four sides of the ball. Summing proves the lower bound.
+\end{proof}
+
+Two bonds are adjacent in what follows if they belong to a common elementary plaquette. Let
+\begin{equation}\label{eq:B}
+ B:=s+\max_{A\ni e:\, A\text{ connected},\,|A|\le 100s}\sum_{f\in A}|M_f|.
+\end{equation}
+
+\begin{lemma}\label{lem:B}
+In the range of Lemma~\ref{lem:mass}, for all $q\ge1$ and $a\ge0$ one has
+\begin{equation}\label{eq:moments}
+ \log\E_\circ e^{qB}\le Csq^2,\qquad \log\E_\circ\Omega_a\ge-Cs(a+a^2) \quad\text{and}\quad \log\E_a e^{(1+a)B}\le Cs(1+a)^2 .
+\end{equation}
+\end{lemma}
+\begin{proof}
+For each $e$ at most $C^s$ sets occur in \eqref{eq:B}. A traversal of a spanning tree starting at $e$ uses at most $200s$ steps in a graph of degree at most six. For a single set, \eqref{eq:projection} controls the sum over all facets at $e$ of the integrals before normalization. Indeed $|M_f|=|y_f|$, $\sup_t e^{q|t|}\phi_1(t)\le e^{q^2/2}$ and $\E e^{q|J_f|}\le2e^{q^2/2}$ for the independent remaining coordinates. The contribution per mark is bounded by $\exp(Csq^2)$ after summing over sets. There are at most $2n$ marks and the normalizing mass $nT_s/2$ is at least $cn/s$ by Lemma~\ref{lem:mass}. This proves the first bound.
+
+In particular $\E_\circ B\le Cs$ by Jensen's inequality. Since $|M_N|\le B$ and $|N|\le2s$, Jensen's inequality applied to $\Omega_a$ gives the second bound. For the third, use $\Omega_a e^{(1+a)B}\le e^{(1+2a)B}$ in \eqref{eq:tilt} and apply the preceding bounds.
+\end{proof}
+
+\section{Counting short cuts with unrestricted contacts}\label{sec:tree}
+
+Fix $(U,e,u)$, write $I:=I_U$ and use the cone in \eqref{eq:cone}. Form a binary tree with leaves $\cF\cup\{I\}$. The extra leaf $I$ has cost zero everywhere on $L_I$.
+
+\begin{lemma}\label{lem:directions}
+There is a deterministic tree with the following properties. Each internal node $t$ has a plaquette $Q_t$ and a vector $v_t$ supported on $Q_t$, with entries in $\{-1,0,1\}$ and
+\begin{equation}\label{eq:direction}
+ (v_t)_I=0 \quad\text{and}\quad (v_t)_A\ge0\quad\text{for every cut }A .
+\end{equation}
+The two children can be indexed by $0,1$ so that $(v_t)_D=0$ for every leaf of child $0$ and $(v_t)_D=\|v_t\|$ for every leaf of child $1$. On any root-to-leaf path there are at most $2s$ nodes with tests, each plaquette is used at most twice, and the union of the tested plaquettes together with the traversed edges is connected, contains $e$, and has at most $5s$ edges.
+\end{lemma}
+
+\begin{proof}
+Use a fixed orientation of the marked dual edge. Follow a candidate cut from that edge until the cycle closes or a tip is reached. In the latter case continue from the other end of the marked edge to the other tip, with no choice at an initial tip. A return to the initial vertex forces closure by simplicity. Stop as soon as the candidate is determined, in particular when $s$ edges have been traversed and only $I$ is possible. The incoming edge $d$ at a plaquette $Q$ used for continuation belongs to the candidate, and exactly one other edge of $Q$ belongs to it. Each actual continuation is specified by at most two binary tests.
+
+If $Q$ misses $I$ or $d\in I$, at least two of the three possible outgoing edges are outside $I$. Test membership of two such edges in order, stopping at the first affirmative answer. For a test of $g\notin I$ take $v_t=\one_{\{g\}}$. If $d\notin I$ and $I$ meets $Q$, denote the two edges of $I$ there by $a,b$ and the remaining edge by $c$. Test $c$ first, with $v_t=\one_{\{c\}}$. If $c$ is absent the two remaining possibilities are $a$ and $b$. Use
+\begin{equation*}
+ v_t:=\one_{\{b,c,d\}}-\one_{\{a\}}.
+\end{equation*}
+The sum on $I$ is zero. Any cut containing $a$ must use at least one other edge on this plaquette by parity, so \eqref{eq:direction} holds. The two possible continuations $\{d,a\}$ and $\{d,b\}$ have sums zero and two, respectively. This deals in particular with reentry into $I$.
+
+Suppress tests with only one possible answer. Each plaquette is used for continuation at most once by simplicity, and each continuation uses at most two tests. Along a root-to-leaf path the traversed edges are connected by common plaquettes, including the two portions starting at $e$ for a path between tips. Adding the edges of every tested plaquette thus gives the asserted size and connectivity bounds.
+\end{proof}
+
+For a finite probability vector $\pi$ write $\mathcal H(\pi):=-\sum_i\pi_i\log\pi_i$, with $0\log0:=0$. The following one-dimensional bound allows the child with increasing costs to have an arbitrary multiplicity. This is useful when a cut follows an edge of the tied interface, since a second feasible direction increasing only the other child's costs need not be available.
+
+\begin{lemma}\label{lem:line}
+Let $\beta\ge1$, $\ell,x_0\in\R$ and $z_0,z_1>0$. For $x\in[\ell,\infty)$ put
+\begin{equation*}
+ t:=\beta(x-x_0),\quad W_0:=z_0,\quad W_1:=z_1 e^{-t},\quad W:=W_0+W_1 \quad\text{and}\quad \pi:=(W_0/W,W_1/W).
+\end{equation*}
+Writing $v_+:=\max(v,0)$, we have
+\begin{equation}\label{eq:line}
+ \int_\ell^\infty\left[W\mathcal H(\pi)-\tfrac32\big(W_0(-t)_++W_1t_+\big)\right]\phi_1(x)\dd x\le\frac{C}{\beta}\int_\ell^\infty (1+|x|)W\phi_1(x)\dd x .
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+Divide by $z_0$ and write $R:=z_1/z_0$, $y:=R e^{-t}$. The bracket divided by $z_0$ is
+\begin{equation*}
+ F_R(t):=G(y)-\tfrac32\big((-t)_++yt_+\big),\qquad G(y):=(1+y)\log(1+y)-y\log y .
+\end{equation*}
+For $t>0$, maximizing $G(y)-3yt/2$ over $y>0$ using $G'(y)=\log(1+1/y)$ gives
+\begin{equation}\label{eq:positive}
+ F_R(t)\le-\log(1-e^{-3t/2}).
+\end{equation}
+The right side is integrable on $(0,\infty)$, with a logarithmic singularity at zero and exponential decay at infinity. Let $P_\ell:=\sup_{x\ge\ell}\phi_1(x)$. Since $\phi_1(x)\le\int_x^\infty |v|\phi_1(v)\dd v$, we have $P_\ell\le\int_\ell^\infty |v|\phi_1(v)\dd v$. The contribution from any subset of $t>0$ is bounded above by $CP_\ell/\beta$, using $\dd x=\dd t/\beta$.
+
+Suppose first $|x_0|>\beta/16$. For $t<0$ one has
+\begin{equation*}
+ F_R(t)/(1+y)\le\log(1+e^{-3|t|/2})\le e^{-3|t|/2}.
+\end{equation*}
+Indeed the maximum of $\mathcal H(q,1-q)-3q|t|/2$ over $0\le q\le1$ is the first expression on the right, by differentiation. If $|x|\le\beta/32$ then $|t|\ge\beta^2/32$, so this bound is at most $C/\beta$. If $|x|>\beta/32$ then $\log2\le C|x|/\beta$ suffices. This proves \eqref{eq:line} in this case.
+
+It remains to treat $|x_0|\le\beta/16$. If $\ell\ge x_0$ we are done by \eqref{eq:positive}. Otherwise the whole interval $1\le t\le2$ is available. Use $G(y)=\log(1+y)+y\log(1+1/y)\le1+\log(1+y)$. With $A:=1+\log(1+R)$ and $u>0$ this gives $F_R(-u)\le A-u/2$. Also $\phi_1(x_0-u/\beta)\le\phi_1(x_0)e^{u/16}$. Thus
+\begin{equation*}
+ \int_\ell^{x_0} F_R(t)\phi_1(x)\dd x\le \frac{\phi_1(x_0)}{\beta}\int_0^{2A} A e^{u/16}\dd u\le \frac{2\phi_1(x_0)}{\beta} A^2e^{A/8}.
+\end{equation*}
+On $1\le t\le2$ we have $F_R(t)\le 1+\log(1+R)-3R e^{-2}/2\le C-cR$. The ratio $\phi_1(x_0+t/\beta)/\phi_1(x_0)$ lies between absolute positive constants there. Adding this interval to the last bound gives at most
+\begin{equation*}
+ \frac{\phi_1(x_0)}{\beta}\big(2A^2e^{A/8}+C-cR\big)\le \frac{CP_\ell}{\beta},
+\end{equation*}
+because $A^2 e^{A/8}=o(R)$ as $R$ tends to infinity. Apply \eqref{eq:positive} to the remaining positive $t$. This proves \eqref{eq:line}.
+\end{proof}
+
+\begin{proof}[Proof of Proposition~\ref{prop:tree}]
+For a node $t$ let $\cF_t$ be its descendant leaves, including itself if $t$ is a leaf, and put
+\begin{equation*}
+ Z_t:=\sum_{D\in\cF_t}e^{-\beta M_D},\qquad m_t:=\min_{D\in\cF_t} M_D \quad\text{and}\quad \pi_t:=(Z_{t0}/Z_t,Z_{t1}/Z_t),
+\end{equation*}
+with $\pi_t$ defined only at internal nodes. Write $Z_*$ for the root sum. It includes $I$, hence $1\le Z_*\le 2^{2s}$ and the root minimum is zero.
+
+\smallskip
+\noindent\emph{Step 1. Entropy of the two choices.}
+Condition on $(U,e,u)$ under the law \eqref{eq:tilt}, denoting this conditional expectation by $\E_{a,I}$. The density on $\cC_I$ is proportional to $\exp(-\|M+a\one_N\|^2/2)$, with $\one_N\in L_I$. At an internal node let $\nu:=v_t/\|v_t\|$. Fix the projection of $M+a\one_N$ onto the orthogonal complement of $\nu$ in $L_I$. By \eqref{eq:direction}, the remaining coordinate $x:=\langle M+a\one_N,\nu\rangle$ has density proportional to $\phi_1(x)$ on a ray $x\ge\ell$ for almost every projection in the support. The lower endpoint is finite since some cut has positive slope. By Lemma~\ref{lem:directions}, every cost in child $0$ is constant in $x$ and every cost in child $1$ has slope one. In particular $m_{t1}-m_{t0}=x-x_0$ for some $x_0$, and $Z_{t0},Z_{t1}$ have precisely the forms of $W_0,W_1$ in Lemma~\ref{lem:line}. The identities $m_t=\min(m_{t0},m_{t1})$ and $|x|\le \sum_{f\in Q_t}|M_f|+2a$ thus imply
+\begin{equation}\label{eq:node}
+ \E_{a,I}\big[Z_t\mathcal H(\pi_t)\big]\le\frac{3\beta}{2}\E_{a,I}\sum_{i=0}^1 Z_{ti}(m_{ti}-m_t)+\frac C\beta\E_{a,I}\big[Z_t b_t\big],
+\end{equation}
+where $b_t:=1+2a+\sum_{f\in Q_t}|M_f|$. Here we integrated \eqref{eq:line} over the frozen coordinates after dividing both sides by the mass of the ray.
+
+\smallskip
+\noindent\emph{Step 2. Summation on the tree.}
+Let $\pi$ be the probability vector on all leaves with weights $e^{-\beta M_D}/Z_*$. Write $t\prec D$ when $t$ is a proper ancestor of $D$. Summing over internal nodes gives
+\begin{equation*}
+ \sum_t Z_t\mathcal H(\pi_t)=Z_*\mathcal H(\pi) \quad\text{and}\quad \sum_t\sum_{i=0}^1 Z_{ti}(m_{ti}-m_t)=\sum_D M_D e^{-\beta M_D} .
+\end{equation*}
+Indeed the entropy sum telescopes after writing $Z_t\mathcal H(\pi_t)=Z_t\log Z_t-\sum_i Z_{ti}\log Z_{ti}$. The second identity follows by expanding in leaves and summing the successive differences from minimum zero at the root to $M_D$ at each leaf.
+
+By Lemma~\ref{lem:directions}, each bond occurs in at most four terms along any path, since it is in at most two plaquettes. Thus $\sum_{t\prec D}b_t\le C(B+as)$ and $\sum_t Z_t b_t\le C Z_*(B+as)$. Jensen's inequality for the probability density $Z_*/\E_a Z_*$ relative to $\E_a$ and \eqref{eq:moments} give
+\begin{equation*}
+ (1+a)\frac{\E_a[Z_* B]}{\E_a Z_*}\le \log\frac{\E_a[Z_*e^{(1+a)B}]}{\E_a Z_*}\le 2s\log2+Cs(1+a)^2.
+\end{equation*}
+
+\smallskip
+\noindent\emph{Step 3. Differential inequality.}
+Summing \eqref{eq:node} conditional on $(U,e,u)$ and then averaging, we obtain
+\begin{equation*}
+ \E_a[Z_*\log Z_*]=\E_a[Z_*\mathcal H(\pi)]-\beta\E_a\sum_D M_D e^{-\beta M_D}\le\frac{\beta}{2}\E_a\sum_D M_D e^{-\beta M_D}+\frac{Cd}{\beta}\E_a Z_* .
+\end{equation*}
+Set $F(\beta):=\log\E_a Z_*$ for $\beta\ge1$. The measure \eqref{eq:tilt} does not depend on $\beta$. There are finitely many leaves and $x e^{-\beta x}$ is bounded for $x\ge0$, so differentiation gives $F'(\beta)=-\E_a\sum_D M_D e^{-\beta M_D}/\E_a Z_*$. By convexity of $x\log x$ we conclude that
+\begin{equation*}
+ F(\beta)+\frac{\beta}{2}F'(\beta)\le Cd/\beta \quad\text{and hence}\quad (\beta^2 F(\beta))'\le 2Cd .
+\end{equation*}
+Integrate from $1$ to $\beta$ using $F(1)\le2s\log2$. Then $F(\beta)\le Cd/\beta$, and subtracting the contribution of $I$ proves \eqref{eq:laplace}.
+
+The count in \eqref{eq:number} has mean at most $e^{\beta h}(e^{Cd/\beta}-1)$. For $0<h\le 1/d$ use $\beta=1/h$, and for $1/d<h\le d$ use $\beta=\sqrt{d/h}$. At $h=0$ take the limit as $\beta$ tends to infinity. For $h>d$ use $|\cF|\le 2^{2s}$ and $\sqrt{dh}\ge s$. This proves \eqref{eq:number}.
+\end{proof}
+
+\section{From a tie to a disagreement}\label{sec:prism}
+
+\begin{proof}[Proof of Theorem~\ref{thm:survival}]
+Put $w:=\sqrt{ps}$. We first take $A\ge\max\{1,sw\}$ arbitrary, with $a:=A/s$. We will choose $A$ in the last step.
+
+\smallskip
+\noindent\emph{Step 1. Changes of the disorder on both sides of the tie.}
+Fix $(U,e,y)$ in the marked tie law, write $I:=I_U$, $k:=|I|$ and label the two tied words $u^+,u^-$ by their signs at $e$. Choose deterministically $s$ consecutive dual edges $S$ of $I$ containing $e$, using the path between tips when $I$ meets the perimeter. On the $s-1$ plaquettes between successive edges let $N$ consist of all bonds outside $I$. There are two per plaquette, so $|N|\le2s$ and $S\cup N$ satisfies the connectivity requirement for \eqref{eq:tilt}. If a cut meets $S$ but misses part of $S$, its membership changes between two successive edges of $S$, and plaquette parity forces it to meet $N$.
+
+Consider the two rays
+\begin{equation}\label{eq:rays}
+ J^\pm:=y+a u^\pm\one_N+b u^\pm\one_S,\qquad 0<b<\frac{w}{2s}.
+\end{equation}
+On each ray the corresponding word $u$ wins strictly. The other tied word has half-gap $sb$. Any cut through $e$ missing part of $S$ has half-gap at least $a\ge w>sb$. Any cut containing $S$ other than $I$ has half-gap strictly above $sb$ by strictness at $y$ against third words. Hence
+\begin{equation*}
+ I_e=I,\qquad H_e=sb \quad\text{and}\quad h_e^{<s}\ge A/s .
+\end{equation*}
+For fixed $e$ the images of \eqref{eq:rays} are disjoint up to null sets. The winner and its cheapest opposite word determine $U$, hence $I,S,N$. Then $b=H_e/s$ determines $y$. The volume Jacobian from $\dd\cH^{m-1}(y)\dd b$ is $s/\sqrt k$, the absolute projection of $u\one_S$ onto the unit normal.
+
+\smallskip
+\noindent\emph{Step 2. Changed marks on the two rays.}
+Retain only $B\le C_1s(1+a)$, with $C_1$ an absolute constant large enough that this event has probability at least $1/2$ under \eqref{eq:tilt}, by \eqref{eq:moments}. Both $\Omega_a$ and the restriction are independent of which tied word was chosen. Indeed the words agree on $N$ and $B$ uses only absolute values. With $M:=yu^\pm$, on these rays
+\begin{equation*}
+ \frac{\phi_m(J^\pm)}{\phi_m(y)}=\Omega_a\exp(-b M_S-s b^2/2)\in \Omega_a\big[e^{-C(1+w(1+a))},e^{Cw(1+a)}\big],
+\end{equation*}
+since $|M_S|\le B$ and $sb^2\le p/4$.
+
+Conditional on the two respective old disorders, the new disorder laws have covariance $p(2-p)\operatorname{Id}$ and means separated by $2(1-p)b\sqrt s\le\sqrt p$. Thus the integral of the smaller of their densities is at least $2\Prob\{Z_e\ge1/2\}>0$, by projection onto the difference of means. For any fixed new disorder the new sign at $e$ disagrees with exactly one of the two old signs. Summing over the two rays and integrating $b$ over \eqref{eq:rays} with the Jacobian gives a lower bound
+\begin{equation}\label{eq:cross}
+ c n w T_s (\E_\circ\Omega_a)\exp(-C w(1+a))
+\end{equation}
+for the expected number of changed marks in the retained images. Indeed the Jacobian times the interval length is $w/(2\sqrt k)$. Summing the surface integrals weighted by $\Omega_a$ and divided by $\sqrt k$ gives at least $nT_s(\E_\circ\Omega_a)/4$ after the restriction.
+
+\smallskip
+\noindent\emph{Step 3. Excluding every short cut in the new disagreement.}
+On a ray with old word $u$, any nonempty cut $D\subseteq\cD$ must have $(Ku)_D<0$ by strict optimality at $K$ after reversing $D$ from the new word. Any such cut through $e$ of size below $s$ contains a minimal cut with those properties. For each minimal candidate $D\in\cF$, the conditional mean of $(Ku)_D$ is at least $(1-p)(M_D+a)$ and its variance is at most $2ps$. Since $p\le1/4$, Gaussian tails give, for every $\beta\ge1$,
+\begin{equation}\label{eq:tail}
+ \Prob\{(Ku)_D<0\mid J\}\le\exp\left(-c\frac{(M_D+a)^2}{ps}\right)\le\exp\left(-c\frac{A^2}{ps^3}+C\beta^2 ps-\beta M_D\right).
+\end{equation}
+The second inequality follows by completing the square in $M_D$.
+
+Sum \eqref{eq:tail} over $\cF$, use the upper density ratio for the retained marks, and extend the resulting nonnegative integral in $y$ to all marks. Proposition~\ref{prop:tree} bounds the expected number lost from \eqref{eq:cross} by
+\begin{equation*}
+ C n w T_s (\E_\circ\Omega_a)\exp\left(Cw(1+a)-c\frac{A^2}{ps^3}+C\beta^2ps+\frac{Cs(1+a)}{\beta}\right).
+\end{equation*}
+Take $\beta:=((1+a)/p)^{1/3}\ge1$. Dividing the last bound by \eqref{eq:cross} gives at most
+\begin{equation}\label{eq:quotient}
+ C\exp\left(Cw(1+a)+ C(ps^3)^{1/3}(1+a)^{2/3}-c\frac{A^2}{ps^3}\right).
+\end{equation}
+
+\smallskip
+\noindent\emph{Step 4. Choice of $A$.}
+For $L\ge1$ put
+\begin{equation*}
+ X:=1+ps^3,\qquad q:=X^{1/3}/\sqrt s,\qquad A:=L X^{2/3}(1+q) \quad\text{and}\quad D_*:=X^{1/3}(1+q)^2 .
+\end{equation*}
+Then $A\ge\max\{1,sw\}$ and $1+a=1+Lq^2(1+q)\le L(1+q)^3$. In particular
+\begin{equation*}
+ \frac{A^2}{ps^3}\ge L^2D_*,\qquad (ps^3)^{1/3}(1+a)^{2/3}\le L^{2/3}D_* \quad\text{and}\quad w(1+a)\le C L D_* .
+\end{equation*}
+For the last inequality use $w\le X^{1/2}/s$ and $X^{1/6}(1+q)/s=X^{1/6}/s+X^{1/2}/s^{3/2}\le C$. Since $D_*\ge1$, an absolute $L$ large enough makes \eqref{eq:quotient} at most $1/2$.
+
+Every remaining mark belongs to $\mathcal L_s$ and survives every allowed deletion. By \eqref{eq:moments}, $\E_\circ\Omega_a\ge\exp[-CA(1+a)]$, and $w\le A$. For fixed $L$ we have
+\begin{equation*}
+ A(1+a)\le C X^{2/3}(1+q)^4\le C\big(X^{2/3}+X^2/s^2\big)\le C\big(1+p^{2/3}s^2+p^2s^4\big).
+\end{equation*}
+Inserting these estimates in half of \eqref{eq:cross} proves \eqref{eq:survival}. If $ps^3\le1$ both terms in the exponent are bounded. Lemma~\ref{lem:mass} gives the stated lower bound, and substitution of $p=z/r$ and $s=\lfloor(r/z)^{1/3}\rfloor$ yields the power of $r$.
+\end{proof}
+\end{document}

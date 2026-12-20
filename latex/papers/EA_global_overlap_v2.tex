@@ -1,0 +1,425 @@
+\documentclass[11pt]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,booktabs,microtype}
+\usepackage[a4paper,margin=1.08in]{geometry}
+\usepackage[colorlinks=true,allcolors=blue]{hyperref}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}{Lemma}[section]
+\newtheorem{corollary}{Corollary}[section]
+\newtheorem{proposition}{Proposition}[section]
+\newcommand{\E}{\mathbb E}
+\newcommand{\R}{\mathbb R}
+\newcommand{\one}{\mathbf 1}
+\newcommand{\av}[1]{\langle #1\rangle}
+\newcommand{\dd}{\,\mathrm d}
+\newcommand{\tr}{\operatorname{tr}}
+\newcommand{\nn}[1]{\|#1\|_{2,n}}
+\newcommand{\cut}[1]{\|#1\|_{\infty\to1}}
+\newcommand{\au}{\operatorname{aut}}
+\newcommand{\Ty}{\mathcal T}
+\newcommand{\Q}{\mathsf Q}
+\newcommand{\PX}{\mathsf P}
+\numberwithin{equation}{section}
+\setlength{\emergencystretch}{1em}
+
+\newcommand{\PP}{\mathbb P}
+\newcommand{\Var}{\operatorname{Var}}
+\newcommand{\Cov}{\operatorname{Cov}}
+\newcommand{\KL}{\operatorname{KL}}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\cG}{\mathcal G}
+\title{The global overlap on tori of diverging dimension\\
+\large A flat interval of the constrained pressure and a divergent susceptibility}
+\author{EA project research draft}
+\date{17 December 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+Under the local cascade theorem of the EA project, the two-replica pressure on high-dimensional tori is unchanged in the limit by constraining the global site overlap to a neighborhood of any point between the extremes of the Parisi support. This holds for every sequence of side lengths. The pressure cost per site is $O(1/d)$ for targets between the Parisi mean and the upper endpoint. To reach the upper endpoint we reveal a sparse set of spins of one sample. Independent reference samples convert the resulting estimates of local overlaps into a predictor. To fill the interval we decouple finitely many coordinate directions. Fourier projection reduces the reveal probability to the reciprocal volume up to a subpower factor at bounded side length. In the broken-symmetry regime with nonzero field, the corresponding thermal susceptibility is at least the volume up to a subpower factor. We also obtain a flat interval at zero field. These statements leave open the typical global overlap law.
+\end{abstract}
+
+\section{Results}
+
+On $\Lambda=(\mathbb Z/L\mathbb Z)^d$, $L\ge3$, let $n=L^d$ and let the Gibbs measure $\cG$ have exponent
+\[
+ \frac{\beta}{\sqrt{2d}}\sum_{e=\{i,j\}}J_e\sigma_i\sigma_j
+       +\sum_i H_i\sigma_i,\qquad H_i=h+\sqrt v\,g_i .
+\]
+The sum uses nearest-neighbor edges, the inputs are independent, the $J_e$ have a common fixed centered law of variance one, and $g_i$ are standard Gaussian. Assume $\beta>0$, $v\ge0$ and $h^2+v>0$. The final section also treats $h=v=0$. All limits are as $d\to\infty$ with $L=L_d$ arbitrary. Let $\mu$ be the scalar SK Parisi measure in the same normalization, and set
+\[
+ a=\min\operatorname{supp}\mu,\qquad b=\int t\,\mu(\dd t),\qquad
+ u=\max\operatorname{supp}\mu,\qquad V=\Var_\mu(t).
+\]
+For two samples at the same disorder write
+\[
+ Q=n^{-1}\sum_i \sigma_i^1\sigma_i^2,\quad
+ I_d(q,\eps)=-n^{-1}\E\log\cG^{\otimes2}(|Q-q|<\eps),\quad
+ p_d(\lambda)=n^{-1}\E\log\av{e^{n\lambda Q}}.
+\]
+Brackets refer to independent Gibbs samples given the disorder. Expectations of sample observables include the samples. The event defining $I_d$ is nonempty for all large $d$.
+
+\begin{theorem}\label{t:global}
+For every fixed $\eps>0$,
+\begin{equation}\label{e:cost}
+ \sup_{q\in[a,u]} I_d(q,\eps)\to0,\qquad
+ \sup_{q\in[b,u]} I_d(q,\eps)=O_\eps(1/d).
+\end{equation}
+Consequently every locally uniform subsequential limit $p$ of the convex functions $p_d$ obeys
+\[
+ p'_-(0)\le a\le b\le u\le p'_+(0).
+\]
+Moreover $p_d'(0)\to b$ and for every $\lambda_d>0$ with $d\lambda_d\to\infty$,
+\begin{equation}\label{e:response}
+ \liminf_d p_d'(\lambda_d)\ge u .
+\end{equation}
+Thus if $V>0$ the limits of the global response as the coupling decreases to zero and the dimension increases cannot be interchanged.
+\end{theorem}
+
+\begin{theorem}\label{t:sus}
+If $V>0$, for each fixed integer $k\ge0$,
+\begin{equation}\label{e:sus}
+ \frac{p_d''(0)}{d^k}=
+ \frac n{d^k}\E\big[\av{Q^2}-\av Q^2\big]\longrightarrow\infty .
+\end{equation}
+\end{theorem}
+
+In particular the higher-overlap branch is visible at a coupling of vanishing size. The estimate \eqref{e:sus} allows the variance itself to vanish, since the volume may be exponentially larger than the lower bound. Likewise \eqref{e:cost} controls the exponential scale of the probabilities. By the pressure theorem in \cite{activation,paths} the expected restricted log partition function divided by $n$ converges to twice the SK pressure. Markov's inequality applied to the nonnegative normalized negative log probability also gives convergence to zero in probability over the disorder at each target.
+
+\section{Local input and a sparse observation}
+
+We use the following project results. They also apply to an array of independent centered bonds $W_{ij}$ in the exponent $\beta\sum_{i<j} W_{ij}\sigma_i\sigma_j+\sum_i H_i\sigma_i$ whose symmetric zero-diagonal variance matrix $S$ satisfies
+\begin{gather}
+ S\one\le\one,\qquad n^{-1}\one^\top S\one\to1,\qquad
+ \Delta=n^{-1}\tr S^2\to0,\label{e:graph}\\
+ n^{-1}\sum_{i<j}\E W_{ij}^2\one_{\{|W_{ij}|>\delta\}}\to0
+ \quad(\delta>0).\label{e:lin}
+\end{gather}
+Use the same distribution for the external fields throughout, and write
+$X_i^{rs}=\sigma_i^r\sigma_i^s$, $R_i^{rs}=(SX^{rs})_i$.
+\begin{enumerate}
+\item At a uniform independent site the array $R_i$ converges in distribution on each finite list of replicas to the Ruelle cascade of $\mu$. In addition
+\begin{equation}\label{e:sync}
+ n^{-1}\sum_{ij}S_{ij}\E(R_i^{12}-R_j^{12})^2\to0.
+\end{equation}
+These are \cite[Theorem~1.1]{rpc}. In particular $\E Q\to b$ by the row deficits.
+\item For every deterministic $P$ of bounded operator norm with $n$ columns and $\tr(P^\top P)=o(n)$,
+\begin{equation}\label{e:proj}
+ \E\nn{P(X^{12}-R^{12})}^2\to0,\qquad \nn z^2=n^{-1}\sum_i z_i^2 ,
+\end{equation}
+by \cite[Theorem~1.1]{probes}.
+\item Retain each bond independently with probability $t\in[0,1)$ and otherwise replace it by an independent draw, retaining the external fields. The expected overlap between one sample in each system converges to $r(t)$ with $\lim_{t\uparrow1}r(t)=a$, by \cite[Theorem~1.1]{paths} and the scalar fixed point. To recall the endpoint, write $F=\Phi_x(a,\cdot)$, $B=\beta^2$, and set $K(c)=\E F(H+Z_1)F(H+Z_2)$ where the centered Gaussian pair independent of $H$ has variances $Ba$ and covariance $Bc$. Then $r=K(tr)$, $K(a)=a$, and $K'(c)<1$ for $0<c<a$ by strict Cauchy--Schwarz and $B\E F'(H+Z_1)^2\le1$. Hence the only possible limit in $[0,a]$ is $a$.
+\end{enumerate}
+The variance profile of the torus has row sums one and $\Delta=1/(2d)$. Conditions \eqref{e:graph}--\eqref{e:lin} persist after deleting the edges in any fixed number of coordinate directions, both on the entire graph and within each resulting component, retaining the original coupling normalization.
+
+\begin{lemma}\label{l:observe}
+Draw $\sigma$ from $\cG$. Reveal its spins independently with probability $p$ each, recording the revealed set and values. Let $m_j^*$ be the conditional expectation of $\sigma_j$ given the entire disorder and these observations. Under \eqref{e:graph}--\eqref{e:lin}, for every $\eps>0$ one can take $p=C_\eps\Delta$ so that eventually
+\begin{equation}\label{e:pred}
+ n^{-1}\sum_j\E(m_j^*)^2\ge u-\eps .
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+Index the original sample by $0$. Take $K$ further independent samples $\tau^1,\ldots,\tau^K$ at the same disorder, independent of the reveal indicators $B_j$. They are available as independent auxiliary randomness given the disorder. At each root $i$ compute the estimates
+\[
+ \widehat R_i^{0r}=p^{-1}\sum_j S_{ij}B_j\sigma_j\tau_j^r,\qquad
+ \frac1n\sum_i\E\max_{1\le r\le K}
+          |\widehat R_i^{0r}-R_i^{0r}|^2\le\frac{K\Delta}p .
+\]
+This follows by conditional variance at fixed spins. Select the $M$ largest estimates at $i$, for $1\le M\le K$, breaking ties by index, and let $z_{ij}$ be the average of the selected signs at $j$. The independent auxiliary samples do not change the conditional mean $m_j^*$. By the squared error identity and the column bounds,
+\begin{align}
+ \frac1n\sum_j\E(m_j^*)^2
+ &\ge \frac1n\sum_{ij} S_{ij}\E(2\sigma_j z_{ij}-z_{ij}^2)\nonumber\\
+ &\ge 2\E T_M((R_I^{0r})_{r\le K})-4\sqrt{K\Delta/p}
+       -u-\frac1M-o(1).\label{e:predict}
+\end{align}
+Here $I$ is a uniform site and $T_M$ is the average of the largest $M$ coordinates. Indeed the loss in this average from ranking by estimates is at most twice their maximal error. The diagonal terms in the square contribute at most $1/M$. For fixed $K$, the expected positive part of $\max_{r<s\le K}R_I^{rs}-u$ tends to zero by the local cascade law, so all off-diagonal contributions together are at most $u+o(1)$.
+
+In that cascade, for fixed $M$, the expected top-$M$ average tends to $u$ as $K\to\infty$. For any $\rho<u$, let $p_\rho=\mu((\rho,1])>0$. Given the array of the first $k$ samples including sample zero, the chance of exceeding $\rho$ in the new overlap with sample zero is at least $p_\rho/k$ by the Ghirlanda--Guerra identities. The conditional probability of no such success from any fixed index onwards is bounded by the vanishing infinite product of $1-p_\rho/k$. Thus infinitely many successes occur almost surely. Bounded convergence proves the assertion.
+
+Choose first $M$ large, then $K$ large, then $C_\eps$ large enough in \eqref{e:predict}. With these constants fixed take the graph limit. This proves \eqref{e:pred}.
+\end{proof}
+
+\section{Two laws on a pair of samples}
+
+At fixed disorder let $\pi=\cG^{\otimes2}$. For any alternative pair law $\pi_*$ depending on the disorder, its cost is the expectation of the relative entropy $\KL(\pi_*\|\pi)$ divided by $n$.
+
+\paragraph{High overlap.}
+Perform the experiment of Lemma~\ref{l:observe} and sample the second configuration independently from the posterior given the observations and disorder. Denote the resulting pair law by $\pi_H$. Its expected overlap is the left side of \eqref{e:pred}. Its cost satisfies
+\begin{equation}\label{e:high}
+ \frac1n\E\KL(\pi_H\|\pi)\le p\log 2.
+\end{equation}
+For a fixed revealed set $A$, the density relative to $\pi$ is the indicator that the two samples agree on $A$, divided by the Gibbs probability of the first sample's pattern there. Its relative entropy is the Shannon entropy of that pattern, at most $|A|\log2$. Convexity of relative entropy gives the claim after mixing over $A$.
+
+\paragraph{Low overlap.}
+Take the second system with bonds $W'$ resampled at retention $t<1$ as in Section~2. Use $\pi_L$ obtained by drawing the first sample from the original Gibbs law, the second from the resampled Gibbs law, and averaging over the resampling. Its expected overlap tends to $r(t)$. With $\av{\cdot}'$ denoting the resampled Gibbs law, the cost satisfies
+\begin{align}
+ \frac1n\E\KL(\pi_L\|\pi)
+ &\le \frac\beta n\sum_{e=\{i,j\}}\E (W'_e-W_e)\av{\sigma_i\sigma_j}'\nonumber\\
+ &= \frac{\beta(1-t)}n\sum_{e=\{i,j\}}\E W_e\av{\sigma_i\sigma_j}
+ \le\frac{\beta^2}2(1-t).\label{e:low}
+\end{align}
+Indeed by convexity we may keep the resampling variables before averaging, and the two expected log normalizers cancel. The conditional mean of $W_e$ given the resampled disorder is $tW'_e$. The last bound follows by subtracting the spin product mean at that bond set to zero and using the $\beta$-Lipschitz bound and $\sum_e\E W_e^2\le n/2$.
+
+\paragraph{Response at zero.}
+The entropy inequality gives $p_d(\lambda)\ge\lambda\E_{\pi_*}Q-n^{-1}\E\KL(\pi_*\|\pi)$, including disorder in the first term. The high-overlap law and $p_d'(\lambda)\ge p_d(\lambda)/\lambda$ for $\lambda>0$ prove \eqref{e:response}. For $\lambda<0$ use \eqref{e:low} with fixed $t$ and send $t\uparrow1$ after the graph limit. Thus every locally uniform subsequential limit $p$ satisfies
+$p(\lambda)\ge\max(\lambda u,\lambda a)$. Such subsequences exist by the uniform Lipschitz bound and $p_d(0)=0$. This proves all the derivative statements in Theorem~\ref{t:global}.
+
+\section{Filling the interval by coordinate sections}
+
+\begin{proof}[Proof of \eqref{e:cost}]
+Fix $0<\eps<1$. Delete the bonds in $k$ coordinate directions, where $k$ is a fixed integer such that $3^k\ge16/\eps^2$. This splits the torus into $L^k$ independent sections of equal volume. Write $\pi^0$ for the uncoupled pair law after deletion. For any nonempty deterministic pair event $A$,
+\begin{equation}\label{e:delete}
+ \left|\E\log\pi^0(A)-\E\log\pi(A)\right|\le C_\beta nk/d.
+\end{equation}
+Indeed restoring a deleted bond in the log sum on $A$ costs at most $2\beta^2\E W_e^2$ in expectation by Taylor expansion about zero, since the linear term averages to zero and the second derivative is a variance bounded by $4\beta^2$. The same bound holds for the unrestricted log sum. There are $nk$ deleted bonds and each variance is $1/(2d)$.
+
+In each section take the high-overlap pair law with expected overlap at least $u-\eps/4$ for large $d$, at cost per site at most $C_\eps/d$ by \eqref{e:high}. Indeed the section has $\Delta=(d-k)/(2d^2)$. Use a second pair law according to the target.
+\begin{enumerate}
+ \item For $q\in[b,u]$ use the ordinary product Gibbs law in the section, of mean tending to $b$ and zero cost.
+ \item For $q\in[a,u]$ use the low-overlap law with fixed $t$ sufficiently near one that $|r(t)-a|<\eps/8$, of cost at most $\beta^2(1-t)/2$.
+\end{enumerate}
+All means include the disorder. In either case a deterministic mixture of the two section laws has expected overlap within $\eps/4$ of $q$ for large $d$. Mix independently from section to section to get a trial law $\pi_*$ on the full pair. The global overlap is the average of $L^k$ independent random variables bounded by one under this experiment, including the disorder. Hence for $A=\{|Q-q|<\eps\}$,
+\[
+ \E\pi_*(A)\ge 3/4,\qquad
+ n^{-1}\E\KL(\pi_*\|\pi^0)\le C_\eps/d+\kappa
+\]
+by the variance bound and additivity, where $\kappa$ is zero in the first case and $\beta^2(1-t)/2$ in the second.
+
+For $Y=-\log\pi^0(A)$, the variance is at most $C n$ by Efron--Stein. In fact each log sum is coordinatewise Lipschitz with constants $2\beta$ in the unscaled physical bonds $W_e$ and $2$ in the fields. By the binary entropy inequality at each disorder and Cauchy--Schwarz,
+\[
+ \frac34 \E Y
+ \le \E[\pi_*(A)Y]+C\sqrt n
+ \le \E\KL(\pi_*\|\pi^0)+\log2+C\sqrt n.
+\]
+Use \eqref{e:delete} and $n\ge3^d$. This proves the claimed uniform rate on $[b,u]$. On $[a,u]$ take the graph limit and then $t\uparrow1$, proving the first assertion.
+\end{proof}
+
+\section{Thermal susceptibility without a replica coupling}
+
+For $1\le k\le d$, take the averaging operator $P_k$ over displacements with $k$ nonzero coordinates, each equal to $1$ or $-1$. The number of such displacements is $N_k=2^k\binom dk$. Write
+\[
+ \eta_d=\E(R_0^{12}-R_{e_1}^{12})^2 ,
+\]
+which tends to zero by \eqref{e:sync} and symmetry.
+
+\begin{proposition}\label{p:shell}
+For every sequence $k=k_d$ with $1\le k\le d$ and $k\eta_d\to0$,
+\[
+ \sum_j (P_k)_{0j}\E\left(\av{\sigma_0\sigma_j}
+                         -\av{\sigma_0}\av{\sigma_j}\right)^2\to V/3 .
+\]
+Consequently $p_d''(0)\ge (V/3+o(1))N_k$ for every such sequence.
+\end{proposition}
+\begin{proof}
+Since $\tr(P_k^\top P_k)=n/N_k=o(n)$, \eqref{e:proj} applies. We also have
+\[
+ \E\nn{P_k R^{12}-R^{12}}^2\le k\eta_d.
+\]
+Indeed on a torus Fourier mode of frequency $\omega$, the multiplier of $P_k$ is the average over $k$-subsets $A$ of $\prod_{j\in A}\cos(2\pi\omega_j/L)$. For $t_j\in[-1,1]$, $1-\prod_{j\in A}t_j\le\sum_{j\in A}(1-t_j)$. Thus $I-P_k\preceq k(I-S)$, and $(I-P_k)^2\preceq 2(I-P_k)$. Apply these inequalities to $R^{12}$, using $2n^{-1}\E(R^{12})^\top(I-S)R^{12}=\eta_d$.
+
+Denote by $\mathcal R$ the limiting cascade. For any fixed $r\ne s$ the preceding bounds and translation invariance give
+\[
+ \sum_j(P_k)_{0j}\E X_0^{12}X_j^{rs}
+ =n^{-1}\E(X^{12})^\top R^{rs}+o(1)
+ \longrightarrow \E\mathcal R^{12}\mathcal R^{rs}.
+\]
+For the last step replace $R^{rs}$ by $SR^{rs}$ at vanishing cost, using the bound for $k=1$, and move $S$ to the other side. Expanding the squared thermal covariance at the left of the proposition thus gives the limit
+\[
+ \E\big[(\mathcal R^{12})^2-2\mathcal R^{12}\mathcal R^{13}
+                        +\mathcal R^{12}\mathcal R^{34}\big]=V/3 .
+\]
+Indeed the Ghirlanda--Guerra identities give the two mixed expectations as $b^2+V/2$ and $b^2+V/3$ respectively.
+
+At fixed disorder let $C$ denote the thermal covariance matrix of one spin sample and $m$ its mean vector. Independence of the two samples gives
+\[
+ p_d''(0)=\frac1n\E\left(\sum_{ij} C_{ij}^2+2m^\top C m\right)
+          \ge \frac1n\sum_{ij}\E C_{ij}^2 .
+\]
+Restrict to the given displacements to obtain the claimed lower bound. Using a fixed shell of order $k+1$ proves Theorem~\ref{t:sus} for each fixed $k$.
+\end{proof}
+
+
+\section{An exponential lower bound from torus symmetry}
+
+The shell estimate can be strengthened by smoothing the covariance matrix, then testing it with the torus heat kernel. Put
+\[
+ \chi_d=p_d''(0),\qquad
+ K_{ij}=\E C_{ij}^2,\qquad
+ A=SKS,\qquad v_d=A_{00},\qquad
+ \delta_d=1-\frac{(SA)_{00}}{v_d}
+\]
+when $v_d>0$. Here $C$ is the thermal covariance in the preceding proof. Let
+\[
+ h_L(t)=\frac1L\sum_{r=0}^{L-1}
+       \exp[-t(1-\cos(2\pi r/L))].
+\]
+
+\begin{theorem}\label{t:heat}
+Under the hypotheses of Theorem~\ref{t:sus},
+\[
+ v_d\to V/3,\qquad \delta_d\to0,\qquad
+ \chi_d\ge v_d\,h_L(t)^{-d}e^{-td\delta_d}\quad(t>0)
+\]
+for all sufficiently large $d$. Consequently,
+\begin{align*}
+ \log\chi_d &= d\log L-o(d) &&\text{if the sides remain bounded},\\
+ d^{-1}\log\chi_d&\longrightarrow\infty &&\text{if }L_d\to\infty .
+\end{align*}
+For bounded sides the expected thermal variance of the global overlap is therefore at least $\exp(-o(d))$.
+\end{theorem}
+
+\begin{proof}
+We first prove a general bound for any symmetric positive semidefinite, entrywise nonnegative, translation-invariant matrix $A$ on the torus with diagonal $v_d>0$ and row sum at most $\chi_d$. The matrix $H_t=e^{td(S-I)}$ is the transition kernel of independent continuous-time coordinate walks of rate one, with diagonal $h_L(t)^d$ by Fourier diagonalization. It is positive semidefinite, so every entry is at most this diagonal. Consequently
+\[
+ \chi_d h_L(t)^d \ \ge\ n^{-1}\tr(A H_t)
+ \ \ge\ v_d\exp\!\left(td\left(\frac{\tr(AS)}{\tr A}-1\right)\right)
+ =v_d e^{-td\delta_d}.
+\]
+The second bound is Jensen on an orthonormal eigenbasis of $S$, with weights the diagonal entries of $A$ in that basis divided by $\tr A$.
+
+The matrix $K$ is positive semidefinite by the Schur product theorem and averaging, and its row sum is at most $\chi_d$ as proved above. Thus $SKS$ has the required properties. For $r=2,3$ the diagonal of $S^rK$ tends to $V/3$. Indeed a walk of $r$ steps uses distinct coordinates except with probability at most $\binom r2/d$. Conditional on distinct coordinates its displacement is uniform on the shell of Proposition~\ref{p:shell}. This argument applies to bounded entries of $K$ for each $L\ge3$. By translation invariance these diagonals equal $v_d$ and $(SA)_{00}$ respectively. This proves the first claims.
+
+Since $\chi_d\le n$, the bounded-side conclusion follows by fixing $t$, then letting $t\to\infty$, since $h_L(t)\to1/L$ uniformly over bounded $L$. For $L\to\infty$ and fixed $t$, $h_L(t)$ tends to the corresponding integral over the circle, which tends to zero as $t\to\infty$. This proves the second conclusion. More explicitly, $1-\cos x\ge 2x^2/\pi^2$ for $|x|\le\pi$ gives $h_L(t)\le 1/L+C/\sqrt t$. Taking $t=1/\delta_d$ gives
+\[
+ \chi_d\ge v_d\left(\frac{e^{-1}}{1/L+C\sqrt{\delta_d}}\right)^d
+\]
+with the case $\delta_d=0$ obtained by taking $t\to\infty$.
+\end{proof}
+
+\section{Exponential savings for the high-overlap law}
+
+We can observe far fewer spins in Lemma~\ref{l:observe} on the torus. The idea is to estimate only the Fourier modes on which the local overlap has appreciable mass.
+
+\begin{theorem}\label{t:info}
+There exist deterministic $p=p(d,L)$ with
+\begin{equation}\label{e:pinrate}
+ \begin{cases}
+ p=n^{-1+o(1)} &\text{if } L \text{ remains bounded},\\
+ d^{-1}\log p\to-\infty &\text{if } L\to\infty,
+ \end{cases}
+\end{equation}
+and $p\le e^{-c d}$ for some absolute $c>0$ for every sequence of sides, eventually, such that the high-overlap trial law at this reveal probability satisfies
+\[
+ \liminf_d \E_{\pi_H}Q\ge u,\qquad
+ n^{-1}\E\KL(\pi_H\|\pi)\le p\log 2.
+\]
+Consequently $\liminf_d p_d'(\lambda_d)\ge u$ for every $\lambda_d>0$ with $\lambda_d/p\to\infty$. For each fixed $\eps>0$,
+\begin{equation}\label{eq:tail}
+ -n^{-1}\log\av{\one_{\{Q>u-\eps\}}}\le C_\eps p\quad\text{with probability tending to one}.
+\end{equation}
+\end{theorem}
+\begin{proof}
+We use the following observation for general symmetric deterministic matrices $T=T_d$. If
+\begin{equation}\label{eq:approx}
+ \E\nn{(T-S)X^{12}}^2\to0,\qquad
+ \frac{\tr(T^2)}{np}\to0 ,
+\end{equation}
+then the proof of Lemma~\ref{l:observe} works with this $p$. Indeed replace $\widehat R_i^{0r}$ in that proof by $p^{-1}\sum_j T_{ij} B_j\sigma_j\tau_j^r$. Its squared error averaged over sites is at most the sum of the two terms of \eqref{eq:approx} by conditional variance. For fixed $M,K$ the ranking error therefore vanishes. The predictor inequality still uses the original nonnegative weights $S_{ij}$. Sending $K$ and then $M$ to infinity proves the mean bound.
+
+In fact with $\mathcal D$ denoting the disorder and $x_+=\max(x,0)$,
+\begin{equation}\label{eq:quenched}
+ \E\big(u-\E_{\pi_H}[Q\mid\mathcal D]\big)_+\to0 .
+\end{equation}
+To see this apply the first inequality in \eqref{e:predict} conditional on the disorder. The conditional high-law mean is exactly the conditional average squared posterior mean. The positive part of its deficit below $u$ is bounded, after averaging over disorder, by
+\[
+ 2\E\big(u-T_M((R_I^{0r})_{r\le K})\big)_+
+ +4\E\max_r|\widehat R_I^{0r}-R_I^{0r}|
+ +\frac1M+\E\max_{r<s\le K}(R_I^{rs}-u)_+ .
+\]
+The same limits give \eqref{eq:quenched}.
+
+To construct $T$, put $\rho_d=d^{-1/2}+\eta_d^{1/4}$ and let $P$ be the spectral projection of $S$ onto $[1-\rho_d,1]$. Take $T=PS$. Then
+\[
+ \E\nn{(S-T)X^{12}}^2
+ \le \rho_d^{-2}\E\nn{(I-S)R^{12}}^2
+ \le\rho_d^{-2}\eta_d\to0.
+\]
+For every $t>0$ the heat trace gives
+\begin{equation}\label{eq:rank}
+ \frac{\operatorname{rank}P}{n}
+ \le e^{td\rho_d}\,\frac1n\tr e^{td(S-I)}
+ =[e^{t\rho_d}h_L(t)]^d .
+\end{equation}
+Since the average of $\cos(2\pi r/L)$ over $r$ is zero, Hoeffding's bound gives $h_L(t)\le e^{-t+t^2/2}$ uniformly. Taking $t=1$ proves uniform exponential decay. At bounded sides take fixed $t$ and then $t\to\infty$ as in Theorem~\ref{t:heat} to obtain $\log(\operatorname{rank}P)=o(d)$, using $\operatorname{rank}P\ge1$. At diverging sides the upper limit of $d^{-1}\log(\operatorname{rank}P/n)$ is $-\infty$ by the same heat integral limit. Thus $p=\min(1,d\operatorname{rank}P/n)$ satisfies \eqref{e:pinrate} and \eqref{eq:approx}, since $\tr(T^2)\le\operatorname{rank}P$.
+
+The entropy bound \eqref{e:high} holds even conditional on the disorder. The pressure derivative claim follows from the same entropy argument as in Section~3. With probability tending to one the conditional mean is at least $u-\eps/2$ by \eqref{eq:quenched}. On this event $\pi_H(Q>u-\eps)\ge (\eps/2)/(1-u+\eps)$ at fixed disorder. The binary entropy inequality and $np\ge1$ give \eqref{eq:tail}.
+\end{proof}
+
+In particular the high-overlap probability at fixed side is at least $\exp(-n^{o(1)})$ with probability tending to one. The estimated cost concerns a one-sided tail. It yields an expected negative log probability per site of order $O_\eps(p+n^{-1/2})$ by Efron--Stein as in Section~4.
+
+\begin{corollary}\label{t:upper}
+Suppose additionally the same systems satisfy
+\begin{equation}\label{eq:upper}
+ \lim_{\lambda\downarrow0}\limsup_d p_d(\lambda)/\lambda\le u.
+\end{equation}
+Then for every $\lambda_d\downarrow0$ with $\lambda_d/p\to\infty$ we have $p_d'(\lambda_d)\to u$ and $\E[\av{|Q-u|e^{n\lambda_d Q}}/\av{e^{n\lambda_d Q}}]\to0$, with the ratio taken before the disorder expectation. Moreover $\E_{\pi_H}|Q-u|\to0$, and \eqref{eq:tail} holds with the two-sided event $|Q-u|<\eps$.
+\end{corollary}
+\begin{proof}
+For any trial pair law of expected relative entropy $o(n)$, its expected positive part $\E_{\pi_*}(Q-u)_+$ tends to zero under \eqref{eq:upper}. Indeed the entropy inequality bounds it by $o(1)/\lambda$ plus
+\[
+ \frac1{n\lambda}\E\log\left(1+
+ e^{-n\lambda u}\av{e^{n\lambda Q}}\right).
+\]
+For fixed $\lambda>0$ this is bounded by $(p_d(\lambda)/\lambda-u)_++o(1)$ using the Lipschitz bound of the positive part and Efron--Stein for the normalized log moment. Send $\lambda\downarrow0$. Apply this both to $\pi_H$ and to the Gibbs law tilted at $\lambda_d$, of relative entropy at most $2n\lambda_d$. Their mean lower bounds give convergence in mean absolute error. Under the high-overlap trial the conditional probability of the two-sided event therefore exceeds $1/2$ with probability tending to one over the disorder. Apply the binary entropy inequality as before.
+\end{proof}
+
+\section{Zero external field}
+
+In this section set $h=v=0$, and write $\mu_0$ for the SK Parisi measure at zero field. Define
+\[
+ u_0=\max\operatorname{supp}\mu_0,\qquad
+ b_2=\int q^2\,\mu_0(\dd q).
+\]
+Only the pressure and its edge derivative will be used at zero field. No signed local array theorem is assumed.
+
+\begin{theorem}\label{t:zero}
+The zero-field torus satisfies, for each $\eps>0$,
+\[
+ \sup_{|q|\le u_0}I_d(q,\eps)\to0,\qquad
+ \sup_{|q|\le b_2}I_d(q,\eps)=O_\eps(1/d).
+\]
+Every locally uniform subsequential limit of $p_d$ is even with right derivative at least $u_0$. At finite size $p_d'(0)=0$, whereas $\liminf_d p_d'(\lambda_d)\ge b_2$ whenever $\lambda_d>0$ and $\log^+(1/\lambda_d)=o(d)$. If $b_2>0$, then
+\[
+ \liminf_d d^{-1}\log\chi_d\ge b_2^2/2 .
+\]
+\end{theorem}
+
+\begin{proof}
+First we prove the estimate on $[-u_0,u_0]$. Give a section in Section~4 a small fixed constant external field $s>0$ in the exponent. Its SK minimizer $\mu_s$ converges weakly to $\mu_0$ as $s\downarrow0$, by uniqueness and compactness, since all scalar trial pressures change by at most $|s|$. Here we use continuity of the scalar functional in the measure, as in \cite[Sections~4--5]{local}, and uniqueness \cite{unique}. Therefore $\liminf_{s\downarrow0}\max\operatorname{supp}\mu_s\ge u_0$. For every sufficiently small fixed $s$ the high-overlap law in that field has expected overlap at least $u_0-\eps/4$ for large $d$ by Lemma~\ref{l:observe}. Its cost relative to the ordinary zero-field pair law per site is at most $C_{\eps,s}/d+4s$, since the absolute log density ratio of the two product laws per site is bounded by $4s$. Reversing all spins of the second sample preserves this cost by zero-field symmetry. Mix the two laws independently in the sections as in Section~4. Sending $d$ to infinity and then $s$ to zero proves the first assertion. Evenness follows by the same symmetry, and $p_d(\lambda)\ge\lambda(u_0-\eps)-I_d(u_0,\eps)$ for $\lambda>0$ gives the derivative bound.
+
+The edge moment of \cite[Lemma~5.1]{paths} applies to the full torus and the sections at zero field. In either case write $S_0$ for the simple random walk on that torus normalized to have row sums one, and $m$ for its number of active directions. Thus $m=d$ or $d-k$. In a section the variance profile is $(m/d)S_0$, with $m/d\to1$. Denoting the size temporarily by $n$ in either case, the identity gives
+\begin{equation}\label{e:edge}
+ n^{-1}\E(X^{12})^\top S_0 X^{12}\to b_2.
+\end{equation}
+Fix $0<\delta<1$ and let $P$ now project onto eigenvalues of $S_0$ at least $\delta$. The Fourier frequencies under normalized counting measure are independent across coordinates. Their individual cosines lie in $[-1,1]$ with mean zero, and their average is the corresponding eigenvalue. Thus
+\[
+ n^{-1}\operatorname{rank}P\le e^{-m\delta^2/2},
+ \qquad
+ \E\nn{P X^{12}}^2\ge b_2-\delta-o(1)
+\]
+by Hoeffding's inequality and $S_0\preceq P+\delta I$.
+
+Reveal spins of a sample $\sigma$ at rate $p=e^{-m\delta^2/4}$ and draw one independent auxiliary sample $\tau$ at the same disorder. Set $X=\sigma\tau$ and estimate $PX$ by $\widehat z=p^{-1}P(BX)$, with coordinatewise reveal indicators $B_j$ as before. Then $\E\nn{\widehat z-PX}^2\le\operatorname{rank}P/(np)\to0$. Use the predictor $\tau_j\widehat z_j$ of $\sigma_j$. The same squared error inequality as in Lemma~\ref{l:observe} gives
+\[
+ \frac1n\sum_j \E(m_j^*)^2
+ \ge 2n^{-1}\E X^\top\widehat z-\E\nn{\widehat z}^2
+ =\E\nn{PX}^2-o(1)\ge b_2-\delta-o(1).
+\]
+Its high-overlap pair law costs at most $p\log2$ per site. Taking $\delta<\eps/8$ and using independent mixtures with the reflected law yields the stated $O_\eps(1/d)$ bound by Section~4. On the full torus the entropy argument gives the derivative claim by taking $d\to\infty$ and then $\delta\downarrow0$.
+
+Finally, at zero field $K_{ij}=\E\av{\sigma_i\sigma_j}^2$ has diagonal one, row sums $\chi_d$, and $(SK)_{00}\to b_2$ by \eqref{e:edge}. The general heat kernel estimate in Theorem~\ref{t:heat} with $A=K$ gives
+\[
+ d^{-1}\log\chi_d\ge t(b_2-1-o(1))-\log h_L(t)
+ \ge tb_2-t^2/2-o(1)
+\]
+for each fixed $t>0$. Taking $t=b_2$ proves the last assertion when $b_2>0$.
+\end{proof}
+\begin{thebibliography}{9}
+\bibitem{rpc} EA project. \emph{The local overlap array under a Lindeberg condition}. \texttt{EA\_universal\_RPC.tex}.
+\bibitem{probes} EA project. \emph{Uniform spin tests for the local overlap array}. \texttt{EA\_spin\_probes.tex}.
+\bibitem{paths} EA project. \emph{Universal overlap tails and a functional central limit theorem for spin glasses with finite-variance bonds}. \texttt{EA\_bond\_paths\_v3.tex}.
+\bibitem{activation} EA project. \emph{A cavity lower bound by random activation of sites}. \texttt{EA\_activation\_v2.tex}.
+\bibitem{local} EA project. \emph{The local overlap array at identical disorder}. \texttt{EA\_local\_RPC.tex}.
+\bibitem{unique} A.~Auffinger and W.-K.~Chen. \emph{The Parisi formula has a unique minimizer}. \href{https://arxiv.org/abs/1402.5132}{arXiv:1402.5132}.
+\end{thebibliography}
+\end{document}

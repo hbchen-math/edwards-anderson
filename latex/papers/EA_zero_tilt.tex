@@ -1,0 +1,326 @@
+\documentclass[11pt]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,microtype}
+\usepackage[a4paper,margin=1.04in]{geometry}
+\usepackage[colorlinks=true,allcolors=blue]{hyperref}
+\newcommand{\E}{\mathbb E}
+\newcommand{\R}{\mathbb R}
+\newcommand{\PP}{\mathbb P}
+\newcommand{\tr}{\operatorname{tr}}
+\newcommand{\av}[1]{\langle #1\rangle}
+\newcommand{\dd}{\,\mathrm d}
+\newcommand{\pn}[1]{\|#1\|_{2,n}}
+\newcommand{\one}{\mathbf 1}
+\newcommand{\cP}{\mathcal P}
+\newcommand{\cL}{\mathcal L}
+
+\newcommand{\sech}{\operatorname{sech}}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\numberwithin{equation}{section}
+\setlength{\emergencystretch}{1.5em}
+\title{Exponential tilting of a thermal field at zero field\\
+\large Absolute overlap identities on diffuse variance graphs}
+\author{EA project research draft}
+\date{17 December 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+This companion note records a separate scalar observation. Dividing the terminal law of the zero-field Parisi diffusion by the hyperbolic cosine and normalizing gives a centered Gaussian mixture. Its smallest Gaussian variance equals the variance of the final interval above the support. A cavity argument then forces every directing vector of a local overlap limit onto the top sphere, without invoking the interval property of the zero-field support. The stronger array result of \cite{signed} uses a different proof and does not depend on this note.
+\end{abstract}
+
+\section{A single-replica probe}
+Let $S=S_n$ be symmetric, entrywise nonnegative and zero on the diagonal. Assume $s_i=\sum_j S_{ij}\le1$, $\sum_i s_i/n\to1$ and $\tr S^2=o(n)$. Take the Ising Gibbs exponent
+\[
+ \beta\sum_{i<j}\sqrt{S_{ij}}J_{ij}\sigma_i\sigma_j,\qquad B=\beta^2>0
+\]
+with independent standard Gaussian $J_{ij}$. Use independent Gibbs replicas at common disorder and the notation
+\[
+ U_i^a=\beta\sum_{j\ne i}\sqrt{S_{ij}}J_{ij}\sigma_j^a,\qquad
+ X_i^{ab}=\sigma_i^a\sigma_i^b,\qquad R_i^{ab}=(S X^{ab})_i .
+\]
+All expectations include the disorder and samples. Set $\pn z^2=n^{-1}\sum_i z_i^2$.
+
+\begin{lemma}\label{l:one}
+Let $F_i$ be random variables bounded by one in absolute value. Suppose that the range of the vector $F$ admits a deterministic $\exp(o(n))$-element net in normalized Euclidean norm at every fixed positive radius. For each continuous $g(u,\sigma)$ of at most exponential growth in $u$ and each $a$,
+\[
+ \frac1n\sum_i\left|\E F_i \big(g(U_i^a,\sigma_i^a)-\E g(U_i^a,\sigma_i^a)\big)\right|\to0 .
+\]
+One can take $F_i$ to be any fixed continuous bounded function of finitely many entries of $R_i$, after normalization.
+\end{lemma}
+
+\begin{proof}
+Gauge the bonds by $z_{ij}=J_{ij}\sigma_i^a\sigma_j^a$. The spins of sample $a$ become independent fair signs independent of $z$, whose density is proportional to
+\[
+ \exp\big(-\|z\|^2/2+\beta\sum_{i<j}\sqrt{S_{ij}}z_{ij}-\log Z(z)\big)
+\]
+with $Z$ the partition function. The Hessian of the negative log density dominates the identity since $\log Z$ is convex. For bounded Lipschitz $g$ and deterministic $|y_i|\le1$, the average $n^{-1}\sum_i y_i g(U_i^a,\sigma_i^a)$ has exponentially small tails about its expectation at each fixed deviation. Indeed $U_i^a$ is $\sigma_i^a$ times the corresponding gauged row sum. Conditional sign fluctuations obey Hoeffding's inequality. After sign averaging the Lipschitz constant is at most $\sqrt{2B/n}\operatorname{Lip}(g)$ by the row sum bound and Cauchy--Schwarz. Apply concentration for strongly log-concave measures. Multiply every element of a clipped net for $F$ by the deterministic coordinate signs of the expectations in the claim and take a union bound. The approximation costs at most twice the supremum of $|g|$ times the radius. Then let the radius decrease to zero.
+
+Deleting the star at $i$ gives a cavity spin law independent of the deleted Gaussian variables. Reinstatement weights the neighboring configuration by $\cosh U_i^a$ divided by its cavity average, which is at least one. Thus $\E e^{c|U_i^a|}\le2e^{B(c+1)^2/2}$ for every $c>0$, allowing approximation and truncation. Finally the image of the unit ball under $S$ admits the stated nets, by singular value cutoff at half the radius and $\tr S^2=o(n)$. Take finite products and use uniform continuity.
+\end{proof}
+
+\section{Limits at individual roots}
+Let $\mathcal L_n(i)$ be the annealed law at site $i$ of the infinite array $(R_i,U_i,\sigma_i)$. The root law $\mathcal L_n(I)$ itself is random when $I$ is uniform. All the assertions below hold for almost every law $\mathcal L$ under any subsequential distributional limit of these random laws. Under a fixed such law we omit $i$ and put $\mathcal A_l=\sigma(R^{ab}:a,b\le l)$, $\mathcal A_\infty=\bigvee_l\mathcal A_l$. In particular the assertions are sitewise up to exceptional sets of asymptotically zero density. Set
+\[
+ M(t)=\E e^{tU_1},\qquad
+ A(t)=\frac{\E e^{tU_1}\tanh U_1}{M(t)},\qquad
+ r_{ab}=|R^{ab}|.
+\]
+Here $U_a$ denotes the field in replica $a$. Define $\operatorname{sgn}(0)=0$.
+
+\begin{theorem}\label{t:GG}
+Each pair $(U_a,\sigma^a)$ is independent of $\mathcal A_\infty$, and the field moments determine the mean absolute overlap by
+\begin{equation}\label{e:mean}
+ m:=\E r_{12}=1-\frac1B\lim_{t\to\infty}\big((\log M)'(t)-Bt\big).
+\end{equation}
+The linear Ghirlanda--Guerra identity holds for the absolute overlap itself,
+\begin{equation}\label{e:gg}
+ l\,\E[r_{1,l+1}\mid\mathcal A_l]=m+\sum_{b=2}^l r_{1b}.
+\end{equation}
+For positive integers $t$ write
+\[
+ h_{1b}^l(t)=1-\operatorname{sgn}(R^{1b})\E[e^{tU_1}\tanh U_b\mid\mathcal A_l]/M(t)
+ \qquad(2\le b\le l).
+\]
+There are positive constants depending only on $B,l$ such that almost surely
+\begin{equation}\label{e:scale}
+ c_l e^{-2Bt r_{1b}}\le h_{1b}^l(t)\le C_l e^{-2Bt r_{1b}}.
+\end{equation}
+These factors satisfy
+\begin{align}
+ l\,\E[r_{1,l+1}h_{1,l+1}^{l+1}(t)\mid\mathcal A_l]
+ &= D(t)+\sum_{b=2}^l r_{1b}h_{1b}^l(t),\label{e:hgg}\\
+ D(t)&=\E[r_{12}h_{12}^2(t)]=m-A(t)+(\log M)'(t)/B-t .
+\end{align}
+No pressure result or support assumption enters the identities.
+\end{theorem}
+
+\begin{proof}
+The exponential bounds in Lemma~\ref{l:one} give relative compactness of all site laws in the product topology and uniform integrability of every continuous function of finitely many entries with at most exponential growth. Applying the lemma to countably many polynomial tests of the overlap and bounded continuous determining tests of a single replica proves the asserted independence. In the limit $R^{aa}=1$ almost surely by the row sums. Exchangeability and independent replica sign reversal pass to the limit.
+
+For every $l$ and $a\le l$ we have the conditional identity
+\begin{align}
+ \E\left[\frac{U_a}{B}g-\sum_{b=1}^l R^{ab}\partial_b g\ \middle|\ \mathcal A_l\right]
+ =\E\left[g\left(\sum_{b=1}^l R^{ab}\tanh U_b
+               -lR^{a,l+1}\tanh U_{l+1}\right)\ \middle|\ \mathcal A_l\right].
+ \label{e:stein}
+\end{align}
+Here $g=\exp(\sum_{a\le l} t_a U_a)$ for arbitrary real parameters. At a finite site test against a continuous function of the overlap subarray. Integrate the incident Gaussian bonds by parts. Differentiating the exponential gives the derivative sum. The Gibbs numerator contributes the first sum on the right with spins in place of hyperbolic tangents, and the partition function contributes the extra replica. The overlap at that site excludes its own spin, so conditioning on all other spins permits the replacement by hyperbolic tangents. This is exact, retaining the actual diagonal $s_i$ in finite volume. Pass to the limit on a countable dense family, then extend by continuity and approximation. Conditional exponential moments at every fixed real parameter are finite simultaneously off a single null set.
+
+Use \eqref{e:stein} with $a=b\ne1$ and $g=e^{t U_1+z U_b}$. The right side is at most $2l$ times the conditional mean of $g$ in absolute value. Integrating the resulting logarithmic derivative from $0$ to $z$ gives
+\begin{equation}\label{e:tail}
+ \E[e^{tU_1+z(U_b-BtR^{1b})}\mid\mathcal A_l]/M(t)
+ \le \exp(Bz^2/2+2Bl|z|).
+\end{equation}
+Under the conditional tilt by $e^{tU_1}$ the centered variable $U_b-BtR^{1b}$ thus has bounded exponential moments, uniformly in $t$ and the array. On $r_{1b}>0$, use $1-\tanh x\le2e^{-2x}$ at $x=(\operatorname{sgn}R^{1b})U_b$. For the lower bound restrict the centered variable to a fixed bounded interval having conditional tilted probability at least $1/2$ by \eqref{e:tail}. This gives \eqref{e:scale}, which also holds at zero. The same calculation with only one coordinate shows $A(t)\to1$.
+
+Finally use \eqref{e:stein} at $a=1$ with $g=e^{tU_1}$. Independence gives
+\[
+ (\log M)'(t)/B-t
+ =A(t)+\sum_{b=2}^l r_{1b}(1-h_{1b}^l(t))
+       -l\,\E[r_{1,l+1}(1-h_{1,l+1}^{l+1}(t))\mid\mathcal A_l] .
+\]
+Taking $l=1$ and then $t\to\infty$ gives \eqref{e:mean}, using the bounds also for real $t$. Taking general $l$ gives \eqref{e:gg}. Subtraction yields \eqref{e:hgg}.
+\end{proof}
+
+\section{A Gaussian mixture in the scalar equation}
+
+Let $\mu$ be any probability measure on $[0,1]$, $q_*=\max\operatorname{supp}\mu$, $\alpha(t)=\mu([0,t])$. Write $\Phi=\Phi_\mu$ for the scalar Parisi solution and $\rho_t$ for the law of the diffusion $Y_t$,
+\begin{align*}
+ \partial_t\Phi&=-\tfrac B2(\Phi_{xx}+\alpha\Phi_x^2),
+ &\Phi(1,x)&=\log(2\cosh x),\\
+ dY_t&=\sqrt B\,dW_t+B\alpha(t)\Phi_x(t,Y_t)\dd t,
+ &Y_0&=0 .
+\end{align*}
+Write $\gamma_s$ for the centered normal of variance $s$, with $\gamma_0=\delta_0$. For a finite nonzero measure $\lambda$, write $[\lambda]$ for its normalization to total mass one.
+
+\begin{theorem}\label{t:gauss}
+The probability measure $[\sech(x)\rho_1(\dd x)]$ is a mixture of the laws $\gamma_s$ with $B(1-q_*)\le s\le B$. The lower endpoint of the support of the mixing law is exactly $B(1-q_*)$. In particular, if this probability is $\gamma_s*\lambda$ for a probability $\lambda$, then $s\le B(1-q_*)$.
+\end{theorem}
+
+The proof needs a strengthening of the scalar heat argument of \cite[Sections 5--6]{upper}. An even function $f$ belongs to $\mathcal C_d$ if $F(z)=f(\sqrt z)$, $z\ge0$, satisfies $(-1)^jF^{(j)}\ge0$ for $0\le j\le d$. Write $\mathcal C_\infty$ for the intersection, allowing the derivative inequalities initially on the open half-line.
+
+\begin{lemma}\label{l:cm}
+For every $\mu$, $0\le t\le1$ and $c\ge0$, $e^{-c\Phi(t,\cdot)}\in\mathcal C_\infty$.
+\end{lemma}
+\begin{proof}
+Each finite-order class is closed under products, positive sums, integration, and pointwise limits whenever the resulting function is smooth. For limits use the corresponding alternating finite differences and then differentiate. Gaussian convolution $P_b f=\gamma_b*f$ also preserves $\mathcal C_d$. Indeed for $b>0$, the value at $\sqrt z$ is a Poisson mixture of the sequence
+\[
+ a_k=\E F\big(2b(G+E_1+\cdots+E_k)\big)
+\]
+at mean $z/(2b)$, where $G$ is gamma of shape $1/2$ and rate one, and the $E_i$ are independent mean-one exponentials, independent of $G$. This follows by expanding the symmetrized Gaussian density. Its $j$th derivative in $z$ is the same Poisson mixture of $j$th forward differences multiplied by $(2b)^{-j}$. The differences have the desired signs by using the last $j$ independent exponentials as difference steps.
+
+First take a finite recursion. Each step starting at a function $\phi$ has tilt $0\le m\le1$ and replaces it by $\phi_b=m^{-1}\log P_b e^{m\phi}$, with the expectation convention at zero. The successive $m$ are nonincreasing going backwards. Start at $\phi=\log(2\cosh x)$. At the start of each step assume
+\[
+ e^{-c\phi}\in\mathcal C_\infty\ (c\ge0),\qquad
+ e^{m\phi}(1-(\phi')^2),\quad e^{m\phi}(\phi''-m(1-(\phi')^2))\in\mathcal C_\infty .
+\]
+At the terminal point this follows from the product for $\cosh x$ with factors $1+4x^2/(\pi^2(2k+1)^2)$, $k\ge0$. Put
+\[
+ D_b=e^{m\phi_b},\qquad Q_b=D_b(1-(\phi_b')^2),\qquad
+ R_b=P_b\big(e^{m\phi}(\phi''-m(1-(\phi')^2))\big).
+\]
+Differentiating the convolution twice gives $D_b\phi_b''=m Q_b+R_b$. Since $D_b,D_b\phi_b'$ solve the heat equation, the quotient rule gives
+\begin{equation}\label{e:pic}
+ Q_b=P_b Q_0+\int_0^b P_{b-s}\big(D_s^{-1}(m Q_s+R_s)^2\big)\dd s .
+\end{equation}
+All functions here are smooth and even with at most exponential growth. The equations include the case $m=0$.
+
+We prove $Q_b,e^{-c\phi_b}\in\mathcal C_d$ by induction on $d$ simultaneously for all $b$ in the step and $c\ge0$. The base case follows from $|\phi_b'|\le1$, which is preserved by the tilted average. If true at $d$, then $\phi_b''=D_b^{-1}(m Q_b+R_b)\in\mathcal C_d$. Hence
+\[
+ \frac{d}{dz}\phi_b(\sqrt z)=\tfrac12\int_0^1\phi_b''(u\sqrt z)\dd u
+\]
+has alternating derivatives through order $d$. The product rule applied to the derivative of $e^{-c\phi_b(\sqrt z)}$ yields membership of the exponential in $\mathcal C_{d+1}$. In particular $D_b^{-1}\in\mathcal C_{d+1}$. Now iterate \eqref{e:pic} from zero with $D_s,R_s$ fixed. Each iterate belongs to $\mathcal C_{d+1}$. The iteration increases to $Q_b$, since $0\le Q_b\le D_b$ and $0\le\phi_b''\le1$. For the latter bound, $\phi''\le1-(\phi')^2$ propagates by the tilted derivative formula and $m\le1$. More precisely, dividing the error by $D_b$, the next error is bounded in supremum norm by twice the time integral of the previous error, using $P_{b-s}D_s=D_b$. This gives factorial convergence, proving the induction.
+
+At the next step with $m'\le m$ the two weighted expressions in the induction hypothesis are $Q_b$ and $R_b+(m-m')Q_b$, both multiplied by $e^{-(m-m')\phi_b}$. This proves the finite recursion claim, allowing any intermediate time by subdividing a step. For general $\mu$ use finite atomic approximations and uniform convergence of the scalar solution. In fact comparison gives the uniform difference bound $B\|\alpha-\widetilde\alpha\|_{L^1}/2$ from $|\Phi_x|\le1$. Equivalently one may pass directly to the limit in the Laplace representations by Bernstein's theorem and continuity at zero.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{t:gauss}]
+At first take $\mu=\sum_j p_j\delta_{t_j}$ finite, $t_j\le q_*$. Set $Z_t=\sqrt B\,W_t$ under ordinary Brownian motion. Multiplying the successive tilted Gaussian transition densities shows that the law of $Y$ relative to $Z$ has density
+\[
+ \exp\Big(\log(2\cosh Z_1)-\sum_j p_j\Phi(t_j,Z_{t_j})\Big).
+\]
+This also covers atoms at the endpoints by telescoping. By Lemma~\ref{l:cm} and Bernstein's theorem there are independent nonnegative random variables $L_j$ with
+\[
+ \E e^{-z L_j}=\exp\big(-p_j(\Phi(t_j,\sqrt z)-\Phi(t_j,0))\big).
+\]
+Thus $[\sech(x)\rho_1(\dd x)]$ is obtained from the joint product law of $Z$ and the $L_j$ by weighting by $\exp(-\sum_j L_jZ_{t_j}^2)$, normalizing and observing $Z_1$. Given the $L_j$ the new law is centered Gaussian, with terminal variance $V$ between $B(1-q_*)$ and $B$. Indeed it is Gaussian conditioning on zero observations of $Z_{t_j}$ with independent noises of variance $(2L_j)^{-1}$, ignoring zero weights. The noise after $q_*$ is untouched. For $I=[q_*-\epsilon,q_*]\cap[0,1]$ and $L_I=\sum_{t_j\in I} L_j>0$, linear prediction by the $L_j/L_I$ weighted average of observations in $I$ gives
+\begin{equation}\label{e:predict}
+ V\le B(1-q_*+\epsilon)+(2L_I)^{-1}.
+\end{equation}
+This follows by Jensen's inequality on the Brownian increments and independence of the observation noises.
+
+For general $\mu$ take weakly converging finite approximations supported on $[0,q_*]$ and let $\epsilon\downarrow0$ through values where $I$ is a continuity set for that restricted interval. The scalar diffusion laws converge, by the uniform bounds on $\Phi_{xx}$, uniform convergence of $\Phi$ and convergence in $L^1$ of the distribution functions. The mixtures are compact in the variance coordinate. We check that their lower endpoint cannot be lost.
+
+For fixed such $I$, before weighting, $L_I$ converges in law to a variable with Laplace transform
+\[
+ \exp\left(-\int_I(\Phi(t,\sqrt z)-\Phi(t,0))\,\mu(\dd t)\right).
+\]
+This law is infinitely divisible into nonnegative summands, since replacing the masses by any positive multiples in the Laplace transforms is allowed. It is nonconstant, since the integral grows as $\mu(I)\sqrt z+O(1)$ at infinity and $\mu(I)>0$. Here $|\Phi(t,x)-|x||$ is bounded by comparison with the terminal function up to an additive constant. A bounded nonnegative infinitely divisible variable must be constant. Indeed, if it is at most $A$, the summands in a decomposition into $k$ independent identically distributed nonnegative terms are each at most $A/k$, giving variance at most $A^2/k$. Thus arbitrarily large $L_I$ occur with probabilities bounded below along the approximations. The total $\sum_j L_j$ is tight by the same Laplace argument applied to $[0,q_*]$. For each fixed $M$ there exists $N$ so that $L_I>M$ and $\sum_j L_j\le N$ still occur with probability bounded below. This remains true in the weighted law, since conditional on the weights the Brownian expectation of the density factor is at least $e^{-BN}$ on this event by Jensen. By \eqref{e:predict} every limiting mixture therefore has positive mass arbitrarily close to $B(1-q_*)$. Finally its characteristic function is the positive mixture of $e^{-s u^2/2}$. If there were a larger Gaussian factor the absolute characteristic function would decay faster than permitted by the mass near the lower endpoint.
+\end{proof}
+
+\begin{corollary}\label{c:strict}
+Suppose $\mu$ minimizes the zero-field SK Parisi functional at variance $B$. Then
+\[
+ D(t):=\E\tanh^2 Y_t<t\qquad(q_*<t\le1),\qquad D(q_*)=q_* .
+\]
+\end{corollary}
+\begin{proof}
+For clarity, set $d(t)=\E\Phi_x(t,Y_t)^2$. The scalar first variation is $(B/2)\int_0^1(\widetilde\alpha-\alpha)(t)(d(t)-t)\dd t$, obtained by linearizing the scalar equation along the diffusion. Hence $\int_s^1 (d(t)-t)\dd t$ is minimized on the support of $\mu$. The endpoint one cannot belong to the support since $d(1)<1$. Thus $d(q_*)=q_*$ (also at zero by symmetry) and $d'(q_*)\le1$ by the second-order condition, one-sided at zero. Here $d'(t)=B\E\Phi_{xx}(t,Y_t)^2$ by the martingale identity. Above and including $q_*$, $d=D$ because $\Phi_x=\tanh$. The law $[\sech(x)\rho_{q_*}(\dd x)]$ is again a centered Gaussian mixture, by removing the final independent Brownian increment from the preceding proof. Equivalently its convolution with $\gamma_{B(1-q_*)}$ is $[\sech(x)\rho_1(\dd x)]$. The transition formula for the terminal interval now gives
+\[
+ D'(t)=B e^{-B(t-q_*)/2}
+ \int \sech(x)\rho_{q_*}(\dd x)\,(P_{B(t-q_*)}\sech^3)(x)
+ \le e^{-B(t-q_*)/2}D'(q_*) .
+\]
+Indeed adding Gaussian noise to a centered normal decreases the integral of an even function decreasing in absolute value. Integrate this strict bound for $t>q_*$.
+\end{proof}
+
+\section{The thermal law and the sphere of the local overlaps}
+Use the zero-field SK minimizer $\mu$ for the rest of the paper. We first specify the one input from the nonzero-field project results. At each fixed $h>0$, in the same system with the exponent augmented by $h\sum_i\sigma_i$, for each bounded Lipschitz $\psi$,
+\[
+ \frac1n\sum_i|\E_h\psi(U_i^1)-\E\psi(Y_1^h-h)|\to0 ,
+\]
+where the scalar diffusion starts at $h$ and uses the Parisi minimizer at that field. This follows from \cite[Theorem~1.1]{spin} for one replica, choosing a constant kernel on all arrays. Use the projection with every entry in column $j$ equal to $1/n$ for the columns with positive difference of means and zero elsewhere. Jensen bounds the positive part, and the complementary columns give the negative part. Only a single thermal sample is used to transfer this fact.
+
+\begin{lemma}\label{l:law}
+At zero field the law of $U_1$ in every limit in the sense of Section~2 is $\rho_1$. Consequently almost surely for these laws,
+\begin{equation}\label{e:m}
+ \E|R^{12}|=\int t\,\mu(\dd t).
+\end{equation}
+\end{lemma}
+\begin{proof}
+For any deterministic $|y_i|\le1$, the centered average of $y_i\psi(U_i^1)$ at zero field has log moment generating function at parameter $\lambda$ at most $C_\psi\lambda^2/n$ by the proof of Lemma~\ref{l:one}, applying the conditional and unconditional sub-Gaussian bounds in succession. The relative entropy of the joint disorder and one sample at $h$ against the corresponding zero-field law is at most $2nh$ by the pointwise likelihood ratio bound. The entropy inequality, optimized over $\lambda$, bounds the difference of the two expected averages by $C_\psi'\sqrt h$. Taking the deterministic signs of the differences gives the same bound for the averaged absolute difference of the site means. As $h\downarrow0$ the Parisi minimizers converge weakly to $\mu$ by compactness, continuity and uniqueness \cite{ac}. The scalar laws converge by the same estimates as in Theorem~\ref{t:gauss}. This proves the claim on a countable determining family. This argument gives no continuity statement for a pair of thermal samples.
+
+To evaluate \eqref{e:mean}, use the density in the proof of Theorem~\ref{t:gauss}, with the sum replaced by the integral against $\mu$, valid by approximation. Cameron--Martin translation gives
+\[
+ M(z)e^{-Bz^2/2}
+ =\E\exp\left(\Phi(1,Z_1+Bz)-\int\Phi(t,Z_t+Btz)\,\mu(\dd t)\right).
+\]
+Subtracting the corresponding exponent with $Z$ zero bounds the difference in absolute value by $2\sup|Z|$. The derivative of the exponent in $z$ tends to $B(1-\int t\,\mu(\dd t))$, since $\Phi_x(t,x)\to1$ as $x\to+\infty$ by convexity and linear growth with slope one. The derivative is bounded by $2B$. Dominated convergence in the normalized tilted average gives \eqref{e:m}.
+\end{proof}
+
+In a Dovbysh--Sudakov representation \cite{ds} of $R$, the off-diagonal entries are $\langle v_a,v_b\rangle$ for independent samples from a random measure on the Hilbert unit ball. Diagonal entries are fixed at one.
+
+\begin{theorem}\label{t:sphere}
+For arbitrary profiles $S$ as in Section~1, in almost every limiting site law in the sense of Section~2, the directing measure of $R$ is almost surely supported on the sphere of squared radius $q_*$. In particular $q_*$ is the essential supremum of $R^{12}$. Moreover if $a\ne b$, there is a representation of the limiting thermal spins by conditionally independent signs with means $\tanh Z_a^*$ such that
+\[
+ \operatorname{Law}(Z_a^*\mid\mathcal A_\infty)=\rho_{q_*},
+ \qquad \E[\tanh^2 Z_a^*\mid\mathcal A_\infty]=q_* .
+\]
+The conditional law in this display is a one-coordinate assertion.
+\end{theorem}
+
+\subsection{The deletion and the diagonal Gaussian noise}
+
+We detail the representation used in the proof. Let $I$ be uniform and pass to any joint limit at $I$ of the arrays and optionally the mark
+\[
+ F_I=(S f(R^{12}))_I ,
+\]
+where $f$ is bounded Lipschitz on $[-1,1]$. All assertions about independence in Lemma~\ref{l:law} and Section~2 hold in this annealed limit even after including $F_I$ with the overlap array. Indeed the mark range has the required nets by the same rank estimate, and Lemma~\ref{l:one} applies to products. Set $Q$ equal to the essential supremum of $|R^{12}|$ in this annealed limit without the mark.
+We also keep the site law $\mathcal L_n(I)$ as a deterministic site label in the limit. This is allowed in the independence argument by deterministic multipliers, since its range has compact closure. Conditional on this limiting label the unmarked arrays have exactly the indicated law, by testing bounded continuous functions before passing to the limit.
+
+Delete the star at $I$ and sample replicas with that site omitted. Use the same site label and mark but omit $I$ also inside the products used for the mark. This changes it by at most $\operatorname{Lip}(f)(S^2)_{II}$ in ordinary samples, negligible on average. Pass along a further subsequence to a cavity limit. Its overlap array still has Gram form with diagonal one. The deleted bonds, independent of these samples, give centered Gaussian fields $U_a$ with covariance $BR^{ab}$ conditional on the cavity arrays and marks. This follows by the exact finite conditional characteristic function.
+
+For any finite $l\ge2$, the law of the first $l$ samples, fields and retained marks in the ordinary limit is obtained by weighting the cavity limit by
+\begin{equation}\label{e:tilt}
+ \frac{\prod_{a\le l}\cosh U_a}{D_0^l},\qquad
+ D_0=\lim_{k\to\infty}k^{-1}\sum_{a=l+1}^{l+k}\cosh U_a ,
+\end{equation}
+and then drawing the root signs independently with means $\tanh U_a$. Indeed the exact finite-volume denominator is the cavity mean conditional on all disorder. Replacing it by the empirical average of $k$ further samples costs $O_l(k^{-1/2})$ for bounded tests by conditional variance, Cauchy--Schwarz and the uniform Gaussian exponential moments. Both denominators are at least one. Take the volume limit at fixed $k$ and then let $k$ grow, using exchangeability for existence of the empirical limit and uniform integrability for the weighting.
+
+In the cavity law write $R^{ab}=\langle v_a,v_b\rangle$ off diagonal, with $v_a$ independent given their directing measure. This construction can be coupled with the marks by conditioning on the Gram array. Almost surely $\|v_a\|^2\le Q$. Indeed the weight in \eqref{e:tilt} is strictly positive and finite, so the bound on pair overlaps holds already before reweighting. Any mass above that squared radius would give positive probability of two points in a small ball with inner product above $Q$, by separability. Using the conditional Gaussian law, put
+\begin{equation}\label{e:cav}
+ U_a=\sqrt B\,g(v_a)+\sqrt{B(1-\|v_a\|^2)}\,N_a ,
+\end{equation}
+where $g$ is an independent isonormal process and $N_a$ are additional independent standard normals. The Gaussian realization may be taken as the almost sure series along an orthonormal basis for the sampled points.
+
+For any fixed $q\in[Q,1]$, split the independent normal term so the last piece has variance $b=B(1-q)$ and write $Z_a^*$ for the part preceding that last piece. Since $D_0$ ignores the first $l$ noises, conditional on the cavity labels, marks, common field and all but the first $l$ final pieces, \eqref{e:tilt} multiplies the laws of those pieces separately by $\cosh U_a$ up to normalization. Thus, conditionally on that information in the weighted law, one can equivalently draw independent signs $\sigma^a$ of means $\tanh Z_a^*$ and then
+\begin{equation}\label{e:noise}
+ U_a=Z_a^*+b\sigma^a+\sqrt b\,N'_a
+\end{equation}
+with independent fresh standard normals. In particular, conditionally on any information $\mathcal B$ contained in the preceding conditioning data, one has the deconvolution identity
+\begin{equation}\label{e:decon}
+ [\sech(x)\operatorname{Law}(U_a\mid\mathcal B)(\dd x)]
+ =\gamma_b*[\sech(x)\operatorname{Law}(Z_a^*\mid\mathcal B)(\dd x)] .
+\end{equation}
+This follows by canceling $\cosh U_a$ in the tilted transition. The same argument works with $q=\|v_a\|^2$ for each sample separately when this quantity is included in the conditioning.
+
+\subsection{The largest radius and all the smaller radii}
+
+\begin{proof}[Proof of Theorem~\ref{t:sphere}]
+First apply \eqref{e:decon} at $q=Q$, with $\mathcal B$ generated by the mark, site label and the first $l$ overlaps. The left side is $[\sech(x)\rho_1(\dd x)]$. Thus $Q\ge q_*$ by Theorem~\ref{t:gauss}. The scalar terminal transition from $Q$ to one is exactly \eqref{e:noise}, because $\alpha=1$ there. Uniqueness of Gaussian deconvolution and cancellation of the positive multiplier $\sech$ give
+\[
+ \operatorname{Law}(Z_a^*\mid\mathcal B)=\rho_Q.
+\]
+Since spins in different replicas are conditionally independent given all the earlier data in \eqref{e:noise}, Cauchy--Schwarz gives
+\[
+ |\E[\sigma^1\sigma^2\mid\mathcal B]|\le \E\tanh^2 Y_Q=D(Q).
+\]
+Now the choice of mark and symmetry of $S$ give
+\[
+ \E[R^{12} f(R^{12})]=\E[\sigma^1\sigma^2 F_I],
+ \qquad \E|F_I|\le\E |f(R^{12})| .
+\]
+These are limits of the finite-volume identities and bounds, using the column sums. Hence $|\E[R^{12} f(R^{12})]|\le D(Q)\E|f(R^{12})|$. For each fixed Lipschitz $f$ we may extract the required marked limit from the same unmarked subsequence, so this inequality holds for every such $f$ in that unmarked law. It forces $Q\le D(Q)$. Corollary~\ref{c:strict} gives $Q=q_*$.
+
+It remains to exclude smaller radii. Discard the additional mark and use the cavity representation conditional on the site label. Conditional on the directing measure and $g$, the labels $v_a$ with the independent normals in \eqref{e:cav} are iid. Hence $D_0$ is just the conditional mean of the weight $\cosh U_a$. Weighting the individual sampling measure by $\cosh U_a/D_0$ gives a single iid construction for all the ordinary finite laws by \eqref{e:tilt}. The tilted marginal law of the vectors is equivalent to the original one. The squared norms can be read from the ordinary infinite Gram array. For example for each $a$ take
+\[
+ \sup_{c}\left\{2\sum_{b\ne a}c_b R^{ab}
+              -\sum_{b,d\ne a} c_bc_d R^{bd}\right\}
+\]
+over finitely supported rational vectors. This is at most $\|v_a\|^2$ by the diagonal correction. For the reverse inequality use many other iid samples arbitrarily near $v_a$ with equal weights summing to one. Their vector average approximates $v_a$ and the diagonal correction tends to zero. This holds almost surely since almost every sampled point is in the support.
+
+Consequently we can apply \eqref{e:decon} with $q=\|v_a\|^2$, conditioning on the entire ordinary Gram array and the site label. Under the iid tilted construction these data do not involve the remaining independent Gaussian noises once the vectors are fixed. The left side is again $[\sech(x)\rho_1(\dd x)]$ by independence. Theorem~\ref{t:gauss} now forces $\|v_a\|^2\ge q_*$ almost surely. Since the upper bound is already proved, all squared norms equal $q_*$. The same deconvolution gives the claimed conditional law. A pair of iid vectors can approach a common support point, so the essential supremum at almost every site law is indeed $q_*$. This completes the proof.
+\end{proof}
+
+\begin{thebibliography}{99}
+\raggedright
+\bibitem{upper} EA project. A quantitative Parisi upper bound by Gaussian differentiation on diffuse variance profiles. \texttt{EA\_finite\_Parisi\_upper.tex}.
+\bibitem{spin} EA project. The spin and physical-field arrays inside a neighborhood. \texttt{EA\_spin\_arrays\_v2.tex}.
+\bibitem{signed} EA project. The signed local overlap array at zero field. \texttt{EA\_zero\_RPC.tex}.
+\bibitem{ac} A. Auffinger and W.-K. Chen. The Parisi formula has a unique minimizer. \href{https://arxiv.org/abs/1402.5132}{arXiv:1402.5132}.
+\bibitem{ds} D. Panchenko. On the Dovbysh--Sudakov representation result. \href{https://arxiv.org/abs/0905.1524}{arXiv:0905.1524}.
+\end{thebibliography}
+\end{document}

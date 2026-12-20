@@ -1,0 +1,208 @@
+\documentclass[11pt]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,booktabs,microtype}
+\usepackage[a4paper,margin=1.08in]{geometry}
+\usepackage[colorlinks=true,allcolors=blue]{hyperref}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{proposition}[theorem]{Proposition}
+\newcommand{\E}{\mathbb E}
+\newcommand{\PP}{\mathbb P}
+\newcommand{\R}{\mathbb R}
+\newcommand{\Var}{\operatorname{Var}}
+\newcommand{\tr}{\operatorname{tr}}
+\newcommand{\op}{\mathrm{op}}
+\newcommand{\HS}{\mathrm{HS}}
+\newcommand{\one}{\mathbf 1}
+\newcommand{\av}[1]{\langle #1\rangle}
+\newcommand{\dd}{\,\mathrm d}
+\numberwithin{equation}{section}
+\setlength{\emergencystretch}{1em}
+
+\newcommand{\sech}{\operatorname{sech}}
+\newcommand{\cP}{\mathcal P}
+\title{Two pressure measurements characterize the SK limit}
+\author{EA project research draft}
+\date{17 December 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+For a Gaussian Ising spin glass of mean incident variance tending to one, the full pressure curve is determined to be asymptotically equal to the Sherrington--Kirkpatrick curve by two measurements at a single inverse temperature $0<\beta_0<1$. The measurements use zero field and a centered Gaussian field of any fixed positive variance. A small uniform nonzero field works as well. We give quantitative bounds allowing unbounded row sums. A convex scalar estimate detects irregularity even for bipartite graphs.
+\end{abstract}
+\section{Statement}
+Let $S=(S_{ij})_{1\le i,j\le n}$ be symmetric, nonnegative with zero diagonal. Write $\bar f=n^{-1}\sum_i f_i$, $d_i=\sum_j S_{ij}$ and assume $\bar d\le2$. Put
+\begin{equation*}
+ \chi=\frac1n\sum_{i,j}S_{ij}\min(1,S_{ij}),\qquad
+ D=\frac1n\sum_i|d_i-1|.
+\end{equation*}
+Use independent standard normals $J_{ij},g_i$ and write
+\begin{equation*}
+ p_S(\beta,h,v)=\frac1n\E\log\sum_{\sigma\in\{-1,1\}^n}
+ \exp\left(\beta\sum_{i<j}\sqrt{S_{ij}}J_{ij}\sigma_i\sigma_j+
+                 \sum_i(h+\sqrt v\,g_i)\sigma_i\right).
+\end{equation*}
+Let $P(\beta,h,v)$ denote the scalar SK Parisi value of \cite[Section 2]{act}. Fix $0<\beta_0<1$, $B=\beta_0^2$, and $v_0>0$. Define
+\begin{align*}
+ A&=\log 2+B\bar d/4-p_S(\beta_0,0,0),\\
+ E&=\left(P(\beta_0,0,v_0)-p_S(\beta_0,0,v_0)\right)_+ .
+\end{align*}
+
+\begin{theorem}\label{t:test}
+With $C$ depending only on $\beta_0,v_0$,
+\begin{equation}\label{e:test}
+ \chi\le C A,\qquad D\le C\left(E^{1/2}+|\bar d-1|^{1/2}+A^{1/42}\right).
+\end{equation}
+In particular along any sequence with $\bar d\to1$, the following are equivalent.
+\begin{enumerate}
+ \item The pressure converges to $P$ locally uniformly in $(\beta,h,v)$, $\beta,v\ge0$.
+ \item At $(\beta_0,0,0)$ and $(\beta_0,0,v_0)$ the lower limits of the pressures are at least their SK values.
+ \item $D+\chi\to0$.
+\end{enumerate}
+\end{theorem}
+The exponents in \eqref{e:test} are sufficient for this criterion. We do not claim optimality. The first measurement and the control of exceptional sites follow the earlier pressure criterion \cite[Section 2]{old}. The second replaces a sequence of strong fields by one fixed Gaussian variance. Sufficiency uses the random activation bound \cite[Theorem 1.1]{act}.
+
+
+\section{A scalar gap}
+For $G$ standard normal and $x\ge0$ define
+\begin{equation*}
+ f(x)=\E\tanh^2(\sqrt{v_0+Bx}\,G),\qquad
+ \psi(x)=(v_0+Bx)/2-\E\log(2\cosh(\sqrt{v_0+Bx}\,G)).
+\end{equation*}
+The derivative of $\tanh^2\sqrt y$ is $(\tanh\sqrt y/\sqrt y)\sech^2\sqrt y$, positive and decreasing, with limit one at zero. Thus $f$ is concave with $0<f'\le B$ and has a unique fixed point $q\in(0,1)$. Gaussian differentiation gives $\psi'=B f/2$. We use
+\begin{equation}\label{e:rs}
+ P(\beta_0,0,v_0)=B/4+v_0/2-\psi(q)+Bq^2/4 .
+\end{equation}
+For zero field the corresponding formula has $v_0=q=0$.
+
+
+Indeed, for $\alpha_0(t)=\one_{\{t\ge q\}}$ the scalar backwards solution $\Phi$ with variance rate $B$ equals $\log(2\cosh x)+B(1-t)/2$ above $q$ and its heat evolution below. Start $X$ at $\sqrt{v_0}G$ with drift $B\alpha_0(t)m_t$ and noise $\sqrt B\,\dd W_t$ for independent Brownian motion $W$, where $m_t=\Phi_x(t,X_t)$. By It\^o's formula $m_t$ is a martingale with diffusion coefficient $\sqrt B\,\Phi_{xx}(t,X_t)$. Since $0\le\Phi_{xx}\le1$, $Q(t)=\E m_t^2$ has slope at most $B$ and $Q(q)=q$. For any step cumulative distribution $\alpha$, run $Y$ from the same initial point with the same noise and drift $B\alpha(t)m_t$. Applying It\^o's formula to its trial solution along $Y$ and completing the square gives
+\begin{equation*}
+ \E\Phi_\alpha(0,Y_0)\ge\E\log(2\cosh Y_1)
+                       -\frac B2\int_0^1\alpha(t)Q(t)\dd t .
+\end{equation*}
+Equality holds for $\alpha_0$. Tangency of the terminal reward at $X_1$ and the martingale property yield a lower bound on the difference of the two Parisi values of
+$\frac B2\int_0^1(\alpha-\alpha_0)(Q(t)-t)\dd t\ge0$.
+Approximation gives optimality and evaluation gives \eqref{e:rs}.
+
+
+\begin{lemma}\label{l:gap}
+There is $c>0$ depending only on $B,v_0$ such that for all $x\ge0$,
+\begin{equation}\label{e:gap}
+ \psi(x)-\psi(q)-\tfrac B2 q(x-q)
+ -\tfrac B4\frac{x}{f(x)}(f(x)-q)^2
+ \ge c\min\{(x-q)^2,|x-q|\}.
+\end{equation}
+\end{lemma}
+\begin{proof}
+Divide by $B/2$. For $x>q$ the integral of $f(u)-q$ on $[q,x]$ is at least $(x-q)(f(x)-q)/2$ by concavity. After subtraction the lower bound becomes
+\begin{equation*}
+ \frac{q(f(x)-q)(x-f(x))}{2f(x)}>0 .
+\end{equation*}
+It grows linearly at infinity since $f(x)\to1$ and $0<q<1$. For $x<q$, the integral of $q-f(u)$ over $[x,q]$ is at least $(q-f(x))^2/(2 f'(x))$ by integrating the positive part of the tangent lower bound. Since $x f'(x)<f(x)$, the difference is strictly positive. Finally the ratio of the original left side to $(x-q)^2$ tends to $B f'(q)(1-f'(q))/4>0$ at $q$. Continuity proves the estimate.
+\end{proof}
+
+
+\section{How the random field detects row sums}
+Suppose first $d_i\le T$ for $T\ge1$. Choose any vector $u$ satisfying
+\begin{equation*}
+ x=Su,\qquad u_i=f(x_i).
+\end{equation*}
+It exists by Brouwer's theorem on the unit cube and $u_i\ge f(0)>0$. Apply the heterogeneous upper estimate \cite[Theorem 1.1]{het} to the constant paths $u_i$ with matrix $S/T$, inverse temperature $\sqrt{BT}$ and fields of variance $v_0$. These paths have the prescribed scalar derivatives since $u_i=f(x_i)$, so the defect vanishes by the square-root supporting inequality. As $n^{-1}\tr(S/T)^2\le\chi/T$, the estimate gives
+\begin{equation*}
+ p_S(\beta_0,0,v_0)
+ \le B\bar d/4+v_0/2-\overline{\psi(x)}+\frac B{4n}u^\top S u+
+ C T^{5/6}\chi^{1/6}.
+\end{equation*}
+For $z=u-q\one$, a sum of nonnegative squares yields
+\begin{equation*}
+ z^\top S z\le\sum_i x_i z_i^2/u_i,
+\end{equation*}
+since $2z_iz_j\le z_i^2u_j/u_i+z_j^2u_i/u_j$. Expand the trial around $q\one$. The term $Bq\, d^\top z/(2n)$ cancels the corresponding part of the linear term in $\psi$. By Lemma~\ref{l:gap},
+\begin{equation}\label{e:trial}
+ c\overline{\min\{(x-q)^2,|x-q|\}}
+ \le E+\frac B4(1-q^2)|\bar d-1|+C T^{5/6}\chi^{1/6}.
+\end{equation}
+
+
+To pass to the row sum itself,
+\begin{align*}
+ qD&\le\overline{|x-q|}+\frac1n\sum_i d_i|z_i|\\
+ &\le \overline{|x-q|}+\frac1{nf(0)}\sum_i x_i|f(x_i)-q|
+ \le C\overline{|x-q|}.
+\end{align*}
+The last step uses Lipschitz continuity for $x_i\le2$ and boundedness for $x_i>2$. Since $\overline{|x-q|}\le3$, splitting at one and using Cauchy--Schwarz in \eqref{e:trial} gives
+\begin{equation}\label{e:D}
+ D^2\le C(E+|\bar d-1|+T^{5/6}\chi^{1/6}).
+\end{equation}
+
+\section{Large entries and large rows}
+At zero field let $A(b)=\log2+b^2\bar d/4-p_S(b,0,0)$ for $0\le b\le\beta_0$. For $m_{ij}=\av{\sigma_i\sigma_j}$ at this parameter write $u_{ij}=\E m_{ij}^2$. Gaussian integration by parts gives
+\begin{equation*}
+ A'(b)=\frac b{2n}\sum_{i,j} S_{ij}u_{ij},\qquad
+ u_{ij}\ge(\E J_{ij}m_{ij})^2=b^2 S_{ij}(1-u_{ij})^2 .
+\end{equation*}
+Separating $u_{ij}\ge1/2$ and its complement, then integrating over $[\beta_0/2,\beta_0]$, proves $\chi\le CA$.
+
+
+Take $I=\{i:d_i>T\}$, $b=|I|/n$, $m=n^{-1}\sum_{i\in I}d_i$ and $t_j=\sum_{i\in I}S_{ij}$ for $j\notin I$. We claim
+\begin{equation}\label{e:mass}
+ m\le C(\sqrt A+T^{-1/3}).
+\end{equation}
+At zero field pin all signs on $I$. The restricted log partition functions have the same expectation by gauge symmetry. Each has Gaussian Lipschitz constant at most $\sqrt{Bn}$, so the expected maximum over assignments exceeds one such mean by at most $n\sqrt{2Bb\log2}$ by exponential moments. Summing the assignments costs at most $nb\log2$. For any assignment the internal bonds on $I$ contribute zero in expectation, and the cross bonds give independent Gaussian fields of variances $Bt_j$. Jensen over the bonds on the complement now gives
+\begin{equation*}
+ A+C\sqrt b\ge\frac B{2n}\sum_{\substack{i<j\\i,j\in I}}S_{ij}
+     +\frac1n\sum_{j\notin I}\left(Bt_j/2-\E\log\cosh(\sqrt{Bt_j}G)\right).
+\end{equation*}
+The bracket is at least $c\min(t_j^2,t_j)$ by expansion at zero, strict Jensen at positive arguments and linear growth of $\log\cosh$. Since $m\le2$, Cauchy--Schwarz on $t_j\le1$ yields $m^2\le C(A+\sqrt b)$. Using $b\le m/T$ gives \eqref{e:mass}.
+
+
+Delete all bonds incident to $I$, retaining the isolated vertices. Both $D$ and $\bar d$ change by at most $2m$, and the pressure at either test by at most $Bm/2$ by the Gaussian variance derivative bound $B/(2n)$ on one unordered edge. Apply \eqref{e:D} to the resulting graph, use $\chi\le CA$, and take $T=A^{-1/7}$ for $0<A\le1$. Since $T^{5/6}A^{1/6}=A^{1/21}$, this proves \eqref{e:test}. For $A>1$ use $D\le3$ and for $A=0$ use $\chi=0$.
+
+\begin{proof}[Completion of the proof of Theorem~\ref{t:test}]
+The first assertion in the list implies the second. For the converse direction, the zero-field scalar formula gives $A\to0$ since $A\ge0$ by Jensen. Thus \eqref{e:test} proves the third assertion. If $D+\chi\to0$, successively reduce the incident entries of any row whose sum exceeds one, keeping symmetry. No later step increases a row sum. The total removed unordered variance is at most $nD$. The resulting $S'$ is substochastic with $1-\bar d'\le3D$ and $\tr((S')^2)/n\le\chi$. The pressure change is at most $\beta^2 D/2$. Theorem~1.1 of \cite{act} gives the first assertion, with the uniformity on compact sets stated there.
+\end{proof}
+
+\paragraph{Consequences.}
+On a simple graph with average degree $d>0$, use $S$ equal to the adjacency matrix divided by $d$. The conditions reduce to $d\to\infty$ and $\sum_i|\deg(i)-d|/(nd)\to0$. Once these conditions hold, replacing the standard normal bonds by independent copies of any fixed centered unit-variance variable gives the same pressure limits. Indeed the second-order Taylor comparison along each bond after averaging costs at most
+\begin{equation*}
+ \frac{C_\beta S_{ij}}n\,\E\left[J^2\min(1,\sqrt{S_{ij}}|J|)\right]
+\end{equation*}
+for each of the two laws, by bounded second and third derivatives of the log spin sum in one physical bond. Split at $S_{ij}=\epsilon$ and then let $\epsilon\downarrow0$ using $\chi\to0$ and dominated convergence. Necessity in Theorem~\ref{t:test} concerns Gaussian bonds.
+
+
+
+\section{A uniform external field for the second test}
+
+\begin{corollary}\label{c:uniform}
+One may use $(\beta_0,h_0,v_0)$ for the second measurement in Theorem~\ref{t:test} whenever $v_0\ge0$, $h_0^2+v_0>0$ and $h_0^2\le 2/17$. Use this parameter in $E$ and allow the constant to depend on it. In particular, one can use the two constant fields $0$ and $1/4$.
+\end{corollary}
+\begin{proof}
+Replace $\sqrt{v_0+Bx}\,G$ in both definitions in Section~2 by $h_0+\sqrt{v_0+Bx}\,G$. The identity $\psi'=Bf/2$ persists, as does the scalar argument started at $h_0+\sqrt{v_0}G$. The only properties to check are $0<f'\le B$ and concavity of $f$. Once these hold, $f(0)>0$ and $f(\infty)=1$ give all the other inputs to Sections~2--4. The formula for the pressure uses the mean $h_0$ inside $\psi$ and the same explicit additive term $v_0/2$.
+
+Set $g(y)=\sech^2 y$. Its Fourier transform is nonnegative since substitution of $u=e^{2y}$ gives
+\[
+ \int_\R e^{-i\xi y}g(y)\dd y
+ =2\int_0^\infty\frac{u^{-i\xi/2}}{(1+u)^2}\dd u
+ =2|\Gamma(1+i\xi/2)|^2.
+\]
+Denote by $\lambda$ the measure with this density divided by $2\pi$. It has mass one, all moments finite by repeated integration by parts, and
+$\int \xi^{2j}\dd\lambda=(-1)^j g^{(2j)}(0)$ equals $2,16,272$ for $j=1,2,3$. With $s=v_0+Bx$ define
+\[
+ M_k(s)=\int \xi^k e^{-s\xi^2/2}\dd\lambda,\qquad
+ I_k(s)=\int \xi^k e^{-s\xi^2/2}\cos(h_0\xi)\dd\lambda .
+\]
+For $k=2,4$, the ratio $M_{k+2}/M_k$ is nonincreasing by Cauchy--Schwarz. Therefore
+\[
+ I_k(s)\ge M_k(s)-\tfrac12h_0^2 M_{k+2}(s)\ge
+ M_k(s)\left(1-\frac{h_0^2 M_{k+2}(0)}{2M_k(0)}\right)\ge0,
+\]
+with a strictly positive last bound for $k=2$. By Fourier inversion $f=1-I_0(s)$, so $f'=BI_2(s)/2\in(0,B]$ and $f''=-B^2 I_4(s)/4\le0$. This proves the assertion.
+\end{proof}
+
+\begin{thebibliography}{9}
+\bibitem{act} EA project. \emph{A cavity lower bound by random activation of sites}. Companion paper.
+\bibitem{het} EA project. \emph{Parisi upper bounds at every self-consistent path for heterogeneous spin glasses}. \texttt{EA\_heterogeneous\_upper.tex}.
+\bibitem{old} EA project. \emph{A criterion for the Sherrington--Kirkpatrick pressure and a bound for estimating the magnetization}. \texttt{EA\_pressure\_criterion.tex}.
+\end{thebibliography}
+\end{document}

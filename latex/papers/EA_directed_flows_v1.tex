@@ -1,0 +1,181 @@
+\documentclass[11pt]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,microtype}
+\usepackage[a4paper,margin=1.04in]{geometry}
+\usepackage[colorlinks=true,allcolors=blue]{hyperref}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\numberwithin{equation}{section}
+\newcommand{\E}{\mathbb E}
+\newcommand{\PP}{\mathbb P}
+\newcommand{\R}{\mathbb R}
+\newcommand{\one}{\mathbf 1}
+\newcommand{\dd}{\,\mathrm d}
+\newcommand{\sgn}{\operatorname{sgn}}
+\newcommand{\Var}{\operatorname{Var}}
+\setlength{\emergencystretch}{1em}
+\title{Replacing Gaussian moves by short moves\\
+\large An exponential comparison and a directed shell test}
+\author{EA project research note}
+\date{19 December 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+We turn changes of the disorder acting on arbitrarily many bonds into short Euclidean moves with controlled input and output densities. For correlated Gaussian inputs the excess of the optimal directed cost over the site correlation is at most $8\exp(-a^2/(4p))$, where $a$ is the permitted distance and $p$ the correlation deficit. For a mixture of partial Gaussian updates it suffices to control an ordinary failure probability and the crowding of the output. We also give a bound in terms of a lower tail and the change in the local reversal probabilities across accepted moves. These conditions are open for the ordinary square.
+\end{abstract}
+
+\section{The directed cost and the finite comparison}
+
+Take a free square with standard Gaussian bonds $J$. The probes $x,y$ are a uniform ordered distinct pair in a square window of side $r\ge2$, independent of $J$. Let $f(J)$ be their spin product for the ground state maximizing the Gaussian score, omitting the null set of nonunique maximizing bond words. Every change below keeps the probes fixed. Put
+\begin{equation*}
+ C(p):=\E[f(J)f((1-p)J+\sqrt{p(2-p)}Z)],\qquad C(p_q)=q,\qquad 0<p,q<1,
+\end{equation*}
+where $Z$ is an independent standard Gaussian vector. A proposal from the ordinary input may fail, with overall probability $\delta$. On success it must give the opposite value of $f$ at distance strictly less than $a$ in Euclidean bond space. The joint output subprobability on disorder and probes must have density $v$ relative to the original joint law. Define
+\begin{equation*}
+ \Psi(v):=\frac{(v-1)_+^2}{v+1}
+ \qquad\text{and}\qquad J_r(a):=\inf\{\delta+\E\Psi(v)\}
+\end{equation*}
+over these proposals.
+
+This agrees with the cone cost in \cite[Section 1]{directed}. Indeed fold a disorder into the cone where all spins agree by multiplying each bond by its winning bond sign. The winning sign word is uniform independently of the folded input by gauge symmetry. The relative gauge of two successful inputs is separating, meaning that its vertex signs differ at $x,y$. Folding gives a valid cone proposal after averaging over the source gauge. The output density is conditionally averaged, and $\Psi$ is convex. Conversely lift a cone proposal by multiplying both inputs by the same uniform winning word and multiplying the second also by the minimizing separating word, chosen measurably from the finite set. The lifted output gauge is uniform independently of the folded output. The two costs therefore have the same infimum.
+
+\begin{theorem}\label{thm:compare}
+For every $a>0$ and $0<p<1$ one has
+\begin{equation}\label{eq:compare}
+ C(p)-\frac{2(1-p)a}{\sqrt{p(2-p)}}
+ \ \le\ J_r(a)\ \le\ C(p)+8\exp\left(-\frac{a^2}{4p}\right).
+\end{equation}
+\end{theorem}
+
+The upper bound constructs short moves from any Gaussian experiment. Even if the initial Gaussian change has large Euclidean norm, the error has no dependence on the number of bonds. The construction uses a finite matching on small cells. We first give the matching estimate separately.
+
+\section{Matching the marginals}\label{sec:match}
+
+Write $\nu$ for the original joint law, and $\gamma$ for the Gaussian bond law. A subprobability $\lambda$ on two inputs, with the same probes and opposite signs of $f$, has marginal densities $u,v$ relative to $\nu$. For fixed probes write $\lambda_{xy}$ for its conditional kernel after factoring out the original probe probabilities, so its total mass may depend on the probes. For $0<b<a$ and $\sigma\in\{-1,1\}$ define
+\begin{equation*}
+ L_{xy,\sigma}(b):=\sup_{A,B}\lambda_{xy}(A\times B),
+\end{equation*}
+where $A\subset\{f=\sigma\}$ and $B\subset\{f=-\sigma\}$ are Borel sets at Euclidean distance at least $b$. Allow the empty set and put
+\begin{equation*}
+ L(b):=\E_{x,y}\sum_{\sigma=\pm1} L_{xy,\sigma}(b).
+\end{equation*}
+
+\begin{lemma}\label{lem:match}
+For any $\epsilon>0$ there is a subprobability on opposite signs at distance less than $a$ whose marginal densities are bounded by $u,v$, respectively, and whose mass is at least $\lambda(1)-L(b)-\epsilon$, where $\lambda(1)$ denotes total mass. If $\lambda$ is symmetric the resulting measure can also be symmetric.
+\end{lemma}
+\begin{proof}
+Fix the probes and the starting sign. The two corresponding marginal measures have equal mass. Discard tails of arbitrarily small mass outside a large ball and partition each retained sign class into finitely many Borel cells of diameter less than $(a-b)/3$. Join two cells if their infimum distance is less than $b$. Every point pair in joined cells is at distance less than $a$.
+
+Match the cell masses by the finite maximum-flow minimum-cut theorem. Explicitly, put the source and destination masses on the terminal arcs and capacities larger than the total mass on the joined arcs. The amount left unmatched on the retained source side is the maximum, over subcollections of source cells, of their mass minus the mass of their destination neighbors. This is the cut formula, since a minimum cut uses no joined arc. For such a subcollection let $A$ be its union and $B$ the union of all retained non-neighbor cells on the destination side. Then $\operatorname{dist}(A,B)\ge b$. Of the original mass leaving $A$, the part not accounted for by the neighbors is at most $\lambda_{xy}(A\times B)$ plus the omitted destination tail. This bounds the unmatched quantity by $L_{xy,\sigma}(b)$ plus that tail.
+
+On a joined pair of cells draw independently from the respective normalized original marginal restrictions, with total weight equal to the matched mass. Sum the two orientations and average over probes. The omitted tails on both sides can be made smaller in total than $\epsilon$. If the marginal bounds coincide, averaging the measure with its transpose preserves both bounds, proving the assertion for symmetric inputs.
+\end{proof}
+
+\begin{corollary}\label{cor:match}
+If $u\le1$ and $m:=\lambda(1)$, then
+\begin{equation}\label{eq:direct}
+ J_r(a)\le 1-m+\E_\nu\Psi(v)+L(b).
+\end{equation}
+If $\lambda$ is symmetric with common marginal density $w$ and $\E_\nu w^2<\infty$, then
+\begin{equation}\label{eq:symm}
+ 1-J_r(a)\ge \frac{(m-L(b))_+^2}{\E_\nu w^2},
+\end{equation}
+using zero for the ratio if $m=0$. In the symmetric case the restriction to total mass at most one can be dropped by scaling.
+\end{corollary}
+\begin{proof}
+For \eqref{eq:direct} use Lemma~\ref{lem:match} and send the unused source mass to failure. The density of the new output is bounded above by $v$ and $\Psi$ is nondecreasing. Let $\epsilon$ decrease to zero.
+
+For the symmetric assertion let $\pi$ denote a symmetric matched measure, $h$ its marginal density and $m'$ its total mass. Start at every point with $h>0$ using the conditional law of the second input given the first in $\pi$, and fail elsewhere. With $X,Y$ denoting the two full inputs, the output density at $Y$ is
+\begin{equation*}
+ h(Y)\E_\pi[1/h(X)\mid Y]
+\end{equation*}
+on $\{h(Y)>0\}$ and zero elsewhere. Conditional expectations here use the probability obtained by normalizing $\pi$ when $m'>0$. Jensen's inequality and symmetry give
+\begin{align*}
+ \E_\nu\Psi(v_{\rm new})
+ &\le\int \frac{1}{h(Y)}\Psi\left(\frac{h(Y)}{h(X)}\right)\dd\pi\\
+ &=\frac12\int
+ \frac{(h(Y)-h(X))^2}{h(X)h(Y)(h(X)+h(Y))}\dd\pi\\
+ &=\nu\{h>0\}-\int\frac{2}{h(X)+h(Y)}\dd\pi .
+\end{align*}
+All denominators are positive $\pi$-almost everywhere. The final integral is at least $(m')^2/\E_\nu h^2$ by Cauchy--Schwarz. Add the failure probability and use $h\le w$ and Lemma~\ref{lem:match} to obtain \eqref{eq:symm}.
+\end{proof}
+
+\section{Proof of Theorem~\ref{thm:compare}}
+
+For the upper bound, let $W,Z_1,Z_2$ be independent standard Gaussian arrays and
+\begin{equation*}
+ J_i:=\sqrt{1-p}\,W+\sqrt p\,Z_i,\qquad i=1,2 .
+\end{equation*}
+The pair has standard Gaussian marginals and cross-covariance $(1-p)\mathrm{Id}$. Weight this law by $2\one_{\{f(J_1)\ne f(J_2)\}}$. It is symmetric of mass $m=1-C(p)$. Given $W,x,y$, the two signs are conditionally independent with probabilities $\alpha,1-\alpha$ of plus and minus for either copy. Before projecting onto the first input, the weights averaged over the second copy are $2(1-\alpha)$ on plus and $2\alpha$ on minus. Their conditional squared mean in the sense of the second moment is $4\alpha(1-\alpha)$, equal to their conditional mean. Thus the common marginal density $w$ after projection satisfies $\E_\nu w^2\le m$ by Jensen's inequality.
+
+For Borel sets $A,B$ at distance at least $b$, the conditional product probability given the parent is at most $\exp(-b^2/(4p))$. To see this take the bounded $1$-Lipschitz function $h=\min(b,\operatorname{dist}(\cdot,A))$ for nonempty $A$. For iid standard normals $U,V$ in any finite dimension and a bounded function $H$ of Lipschitz constant $l$,
+\begin{equation}\label{eq:mgf}
+ \E\exp(\lambda(H(U)-H(V)))\le e^{\lambda^2 l^2}\qquad(\lambda\ge0).
+\end{equation}
+Indeed give $U,V$ scalar correlation $\rho$ and write $F(\rho)$ for the exponential moment. For smooth $H$ with bounded derivatives Gaussian integration by parts gives
+\begin{equation*}
+ F'(\rho)=-\lambda^2\E_\rho\left[e^{\lambda(H(U)-H(V))}\nabla H(U)\cdot\nabla H(V)\right]\ge-\lambda^2 l^2 F(\rho).
+\end{equation*}
+Integrate to $\rho=1$, where $F(1)=1$, and approximate a bounded Lipschitz function by smooth convolutions to prove \eqref{eq:mgf}. Use $H(z)=h(\sqrt{1-p}\,W+\sqrt p\,z)$ and $\lambda=b/(2p)$ in the exponential Markov inequality for $H(Z_2)-H(Z_1)$. This proves the claim. Consequently $L(b)\le4\exp(-b^2/(4p))$. Formula \eqref{eq:symm} gives $1-J_r(a)\ge m-2L(b)$. Let $b$ increase to $a$.
+
+For the lower bound let $H(J)$ be the conditional mean of the second sign given the first input. Its Lipschitz constant is at most $l=(1-p)/\sqrt{p(2-p)}$ by differentiating the Gaussian convolution in any unit direction. Also
+\begin{equation*}
+ \E(f-H)^2=1-2C(p)+C(2p-p^2)\le1-C(p).
+\end{equation*}
+Set $g=fH$. On a pair of opposite signs at distance below $a$, the sum of the two values of $g$ is at most $la$. Thus $g_*:=\max(-1,g-la/2)$ has nonpositive sum on every such pair, since clipping to $-1$ on either side preserves this property. The function $g_*$ is gauge invariant since $f,H$ transform with the same sign. The directed dual formula of \cite[Theorem 1.2]{directed} gives $J_r(a)\ge\E(2g_*-g_*^2)$. This weak inequality also follows by integrating the edge constraint on $\{g_*>t\}$ for $0<t<1$ and then integrating in $t$. Since $(1-g_*)^2\le(1-g)^2+2la$, the lower bound in \eqref{eq:compare} follows.
+
+\section{Directed proposals on shells}
+
+At each pair take $n=|x-y|_1$ disjoint separating shells as in \cite[Section 1]{flows}, or disjoint enlargements of those shells. For $t>0$ take the Markov kernel $K$ choosing a uniform shell and replacing its Gaussian input by one of correlation $e^{-t}$, leaving everything else fixed. At fixed probes this kernel is reversible under $\gamma$. Write $\Pi$ for its joint stationary law, also averaging the probes. An ordered edge $(X,Y)$ in what follows refers to two full inputs with these probes.
+
+\begin{theorem}\label{thm:direct}
+Let $\alpha(X,Y)$ be any measurable function with $0\le\alpha\le L$, vanishing unless the products are opposite. Assume $u(X):=\E_\Pi[\alpha(X,Y)\mid X]\le1$, put $v(Y):=\E_\Pi[\alpha(X,Y)\mid Y]$ and let $\delta:=1-\E_\nu u$. Then
+\begin{equation}\label{eq:shell}
+ J_r(a)\le\delta+\E_\nu\Psi(v)+\frac{C L t}{r a^2}
+\end{equation}
+for an absolute $C$. In particular if $Lt\to0$ and $\limsup(\delta+\E_\nu\Psi(v))\le q$, then $r p_q\to0$. The choices of $t,L,\alpha$ may vary with $r$.
+\end{theorem}
+
+\begin{proof}
+For any $1$-Lipschitz $h$ in the bond coordinates the conditional stationary pair satisfies
+\begin{equation*}
+ \E_\Pi[(h(X)-h(Y))^2\mid x,y]\le\frac{2t}{n}\E_\gamma|\nabla h|^2\le\frac{2t}{n}.
+\end{equation*}
+Indeed on a shell the squared difference has Hermite weights $2(1-e^{-tk})\le2tk$ at shell degree $k$. Sum over the disjoint shells and average. Applying this bound to $\min(b,\operatorname{dist}(\cdot,A))$ for separated sets $A,B$ yields $L(b)\le4Lt\,\E_{x,y}(1/n)/b^2$ for the measure $\alpha\Pi$. Counting at most $4d$ sites at distance $d$ gives $\E_{x,y}(1/n)\le C/r$. Use \eqref{eq:direct} and let $b$ increase to $a$. If $Lt\to0$, take $a=o(r^{-1/2})$ with $Lt/(r a^2)\to0$ and apply the directed criterion of \cite[Theorem 1.1]{directed}.
+\end{proof}
+
+Here is an explicit choice that charges the local change of a reversal probability. Write $F(X,Y):=\one_{\{f(X)\ne f(Y)\}}$, $Q(X):=\E_\Pi[F\mid X]$ and $Q_\theta:=\max(Q,\theta)$ for $0<\theta\le1$. Take
+\begin{equation*}
+ \alpha(X,Y):=\frac{F(X,Y)}{Q_\theta(X)} .
+\end{equation*}
+This gives $\delta=\E(1-Q/\theta)_+$. For $Q(Y)>0$ the output density is $Q(Y)$ times the conditional mean of $1/Q_\theta(X)$ on incoming reversing edges. When $Q(Y)<\theta$ this density is at most one. Otherwise apply Jensen's inequality and symmetrize, as in the proof of Corollary~\ref{cor:match}, to obtain
+\begin{equation}\label{eq:penalty}
+ \E_\nu\Psi(v)\le
+ \frac12\E_\Pi\left[F
+ \frac{(Q_\theta(X)-Q_\theta(Y))^2}
+ {Q_\theta(X)Q_\theta(Y)(Q_\theta(X)+Q_\theta(Y))}\right].
+\end{equation}
+In particular this bound sees no penalty from a large variation of $Q$ across different components on which the reversal edges never change $Q$.
+
+For a further explicit bound, write $\Delta(t,t)$ for the average in \cite[Equation (1.1)]{flows} with both shell changes of correlation $e^{-t}$ instead of full replacements, averaged also over the probe pair. Let $M_{xy}:=\E[Q\mid x,y]$. Then
+\begin{equation}\label{eq:local}
+ J_r(a)\le \E(1-Q/\theta)_+
+ +\frac{\E_{x,y}(M_{xy}/n)+\Delta(t,t)/2}{2\theta^2}
+ +\frac{Ct}{\theta r a^2}.
+\end{equation}
+Indeed the quantity in \eqref{eq:penalty} is at most $\E_\Pi[F|Q(X)-Q(Y)|]/(2\theta^2)$. Conditional on the chosen shell $i$, couple the updates of a second shell $j\ne i$ identically for the two inputs. Their reversal indicators differ exactly on a negative four-product. On this event exactly one of the two $i$-changes reverses the product. Exchanging the old and new $j$-inputs preserves the joint law by reversibility of the $j$-update, so the probability that the first $i$-change reverses and the four-product is negative is half the probability of that negative product. The term $j=i$ is bounded by the reversal probability for $i$. Sum over $j$ and average over $i$ to prove \eqref{eq:local} by Theorem~\ref{thm:direct}.
+
+For example one can take $t\to0$, $rt\to\infty$ and $\theta=c\sqrt t$ for fixed $c>0$. In this regime the first two terms of \eqref{eq:local} have upper limit at most
+\begin{equation*}
+ \limsup\E(1-Q/(c\sqrt t))_+
+ +\frac{1}{4c^2}\limsup\frac{\Delta(t,t)}{t}.
+\end{equation*}
+If this number is at most $q$, the last term of \eqref{eq:local} can be made negligible at $a=o(r^{-1/2})$ and the directed criterion proves $rp_q\to0$. Verifying the lower tail of $Q$ and the simultaneous local changes for the actual Gaussian square remains open.
+
+\begin{thebibliography}{9}
+\bibitem{directed} EA project. \emph{Moving ordinary disorder across a change of ground state}, \texttt{EA\_directed.tex}, December 2026.
+\bibitem{flows} EA project. \emph{Coupling opposite spin products by Gaussian flows}, \texttt{EA\_shell\_flows\_v1.tex}, December 2026.
+\end{thebibliography}
+\end{document}

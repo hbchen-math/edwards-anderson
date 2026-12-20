@@ -1,0 +1,192 @@
+\documentclass[11pt]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,microtype}
+\usepackage[a4paper,margin=1.02in]{geometry}
+\usepackage[colorlinks=true,allcolors=blue]{hyperref}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{proposition}[theorem]{Proposition}
+\numberwithin{equation}{section}
+\newcommand{\E}{\mathbb E}
+\newcommand{\PP}{\mathbb P}
+\newcommand{\R}{\mathbb R}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\one}{\mathbf 1}
+\newcommand{\eps}{\varepsilon}
+\setlength{\emergencystretch}{1.5em}
+\newcommand{\Var}{\operatorname{Var}}
+\title{Critical cut classes and instability on an arbitrary set of bonds}
+\author{EA project research note}
+\date{December 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+For a finite simple graph with independent Gaussian disorder, group bonds when their two constrained optima differ on the same cut. We show that a positive fraction of bond signs on a set of $n$ edges can change under correlation deficit $z/n$ on that set only if one such class contains a positive fraction of those edges with positive probability. The converse holds for bounded degree. The proof combines rotation of the disorder with a two-coordinate inequality and an identity for the Hermite coefficients of the optimal score. The criterion persists on smaller scales under any deterministic partition and gives a necessary condition for low-degree concentration of the relative-spin spectrum on a prescribed set.
+\end{abstract}
+
+\section{A criterion using one partition of the bonds}
+
+On a finite simple graph write $F(J)=\max_\sigma \sum_{e=xy}J_e\sigma_x\sigma_y$ with independent standard Gaussian $J_e$ and spins in $\{\pm1\}$. Let $u_e$ denote the optimizing bond signs. For each $e$ let $C_e$ be the set of edges on which the two constrained optimizers $u_e=+1$ and $u_e=-1$ differ. It is a spin cut and almost surely independent of the value of $J_e$. Ties between distinct bond words may be ignored. Holding the other couplings fixed,
+\[
+        u_e(J)=\operatorname{sgn}(J_e-T_e).
+\]
+The threshold $T_e$ is half the difference of the two constrained scores, in the order minus then plus, with the term at $e$ omitted.
+
+Fix a deterministic set $A$ of $n\ge1$ edges. Partition $A$ into classes by equality of the full sets $C_e$. Write $\mathcal P_A$ for this random partition and put
+\begin{equation}\label{e:gamma}
+  \Gamma_A=\E\sum_{P\in\mathcal P_A}(|P|/n)^2
+        =\frac1{n^2}\sum_{e,f\in A}\PP(C_e=C_f).
+\end{equation}
+For $0<z\le n$ let $J'$ be Gaussian disorder with correlation $1-z/n$ with $J$ on $A$, using independent pairs there and keeping all other coordinates unchanged. Set
+\[
+        d_A(z)=\frac1n\sum_{e\in A}\PP(u_e(J)\ne u_e(J')) .
+\]
+The argument of $d_A$ is the total correlation deficit.
+
+\begin{theorem}\label{t:main}
+For every finite simple graph one has
+\begin{equation}\label{e:upper}
+              d_A(z)\le \sqrt{z/2}\,\Gamma_A^{1/4}.
+\end{equation}
+If the maximum degree is at most $D$, then for every $\eps>0$ a constant $c_{D,\eps}>0$ gives
+\begin{equation}\label{e:lower}
+        d_A(z)\ge c_{D,\eps}(1-e^{-z})\Gamma_A^{D+\eps}.
+\end{equation}
+Thus at fixed $z>0$ on graphs of bounded degree, $d_A(z)$ stays bounded away from zero precisely when the largest class occupies a positive fraction of $A$ with probability bounded away from zero.
+\end{theorem}
+
+The last assertion follows by bounding the sum of squared fractions above by the largest fraction and below by its square. All estimates are uniform over locations and shapes of $A$. In particular $A$ need not be a square or have any translation symmetry.
+
+\section{Rotation and a two-edge estimate}
+
+Let $\phi,\Phi$ be the standard normal density and distribution. Define
+\[
+             U_{ef}=\E[\phi(T_e)\one_{\{f\in C_e\}}].
+\]
+We strengthen the two-mark symmetry calculation of \cite{remote} by retaining the event of identical critical cuts.
+
+\begin{lemma}\label{l:pair}
+For all $e,f$,
+\[
+          U_{ef}=U_{fe},\qquad
+          U_{ef}\le\phi(0)\sqrt{\PP(C_e=C_f)}.
+\]
+\end{lemma}
+\begin{proof}
+The diagonal case is immediate. For different edges condition off the pair. All four joint bond signs are attainable because a simple graph has no cycle on two edges. The maximum in each joint sector, including the marked couplings and up to a common constant, is of the form
+\[
+               a x + b y + k ab,\qquad a,b\in\{\pm1\}.
+\]
+Here $x,y$ are independent normal variables of unit variance, with some fixed means $\xi,\eta$. Reversing the convention for $b$ if necessary makes $k\ge0$. The constrained choice of $b$ varies with $a$ exactly for $|y|<k$, except on null boundaries. Similarly the reverse event is $|x|<k$. The two conditions together are equivalent to equality of the two critical cuts. In fact under both conditions the pair of constrained winners is the same pair from sectors $(+,+)$ and $(-,-)$ in both optimizations. Conversely if the cuts agree they contain both edges.
+
+For $|y|<k$ the switch in $x$ occurs at $-y$. Thus the conditional contribution to $U_{ef}$ is
+\[
+       \int_{-k}^{k}\phi(y-\eta)\phi(-y-\xi)\,dy .
+\]
+Changing $y$ to $-y$ proves symmetry. The integral is at most $\phi(0)$ times the smaller of the conditional probabilities of $|x|<k$ and $|y|<k$. Their geometric mean is the square root of the conditional probability of class equality. Average and use Jensen.
+\end{proof}
+
+\begin{proof}[Proof of \eqref{e:upper}]
+Rotate the coordinates of $A$ along $J(t)=J\cos t+Z\sin t$ there with independent standard $Z$, keeping the rest fixed. Stop at $\theta=\arccos(1-z/n)$. At each $t$, the velocity on $A$ is standard Gaussian independent of the current disorder. For $e\in A$, consider
+\[
+               Y_e(t)=J_e(t)-T_e(J(t)).
+\]
+Away from sector ties, differentiating the constrained score difference shows the squared length of its gradient in the moving coordinates is $|C_e\cap A|$, including the own coordinate. The path $Y_e$ is absolutely continuous, since the threshold is a difference of maxima of finitely many linear functions. A sign change between endpoints forces a crossing of $[-h,h]$ for all small enough $h>0$. It follows by Fatou that
+\begin{align*}
+ \PP(u_e(J)\ne u_e(J'))
+ &\le\liminf_{h\downarrow0}\frac1{2h}
+       \E\int_0^\theta\one_{\{|Y_e(t)|<h\}}|Y'_e(t)|\,dt\\
+ &=\theta\sqrt{2/\pi}\,\E[\phi(T_e)\sqrt{|C_e\cap A|}].
+\end{align*}
+For the equality use independence of the velocity, and then of $J_e(t)$ from the cut and threshold, with bounded convergence for the averaged Gaussian density. Averaging over $e$, Cauchy--Schwarz and Lemma~\ref{l:pair} give
+\[
+ d_A(z)\le \theta\sqrt{2/\pi}
+ \left(\phi(0)\frac1n\sum_{e,f\in A}U_{ef}\right)^{1/2}
+ \le\frac{\theta\sqrt n}{\pi}\Gamma_A^{1/4}.
+\]
+Finally $\theta=2\arcsin\sqrt{z/(2n)}\le\pi\sqrt{z/(2n)}$.
+\end{proof}
+
+\section{The score spectrum and the reverse bound}
+
+For the normalized product Hermite basis $H_\alpha$ write $\widehat F_\alpha=\E F H_\alpha$. Let $D_A(\alpha)=\sum_{e\in A}\alpha_e$ and $S_A(\alpha)=\#\{e\in A:\alpha_e>0\}$. The following is a probability distribution on multi-indices.
+\[
+                    \nu_A(\alpha)=\frac{D_A(\alpha)}n\,\widehat F_\alpha^2 .
+\]
+Indeed $F$ is Lipschitz with $\partial_e F=u_e$ almost everywhere. Gaussian integration by parts gives $\widehat{(u_e)}_\beta=\sqrt{\beta_e+1}\,\widehat F_{\beta+\mathbf e}$, where $\mathbf e$ denotes one unit at $e$. Sum the squared coefficients for $e\in A$ and use $u_e^2=1$.
+
+Equivalently choose $e$ uniformly on $A$, draw $\beta$ with probabilities $\widehat{(u_e)}_\beta^2$, and set $\alpha=\beta+\mathbf e$. Then $\alpha$ has law $\nu_A$. Consequently
+\begin{align}
+ 2d_A(z)
+     &=\E_{\nu_A}\left[1-(1-z/n)^{D_A-1}\right],\label{e:hermite}\\
+ \frac1{n^2}\sum_{e,f\in A}I_{ef}
+     &=\frac1n\E_{e,\beta} S_A(\beta),\qquad
+ I_{ef}=\E\Var(u_e\mid J_{-f}).\label{e:infl}
+\end{align}
+In \eqref{e:hermite} the zero exponent gives one. To check \eqref{e:infl}, the mean conditional variance counts terms of $\beta$ with $\beta_f>0$. The resulting support size concerns $\beta$. Excluding the diagonal gives the exact identity
+\begin{equation}\label{e:exact}
+ \frac1{n^2}\sum_{\substack{e,f\in A\\e\ne f}}I_{ef}
+   =\frac1n\E_{\nu_A}(S_A-1).
+\end{equation}
+
+\begin{proof}[Proof of \eqref{e:lower}]
+Since $0\le S_A(\beta)\le \min(n,D_A(\alpha)-1)$ in the sampler, concavity in the integer exponent up to $n$ gives
+\[
+       2d_A(z)\ge(1-e^{-z})\frac1{n^2}\sum_{e,f\in A} I_{ef}.
+\]
+By the two constrained optimizers at $f$,
+\[
+ I_{ef}=\E\left[4\Phi(T_f)(1-\Phi(T_f))\one_{\{e\in C_f\}}\right] .
+\]
+Write $W_f=4\Phi(T_f)(1-\Phi(T_f))$. For $q=1/(D-1+\eps)$ one has $\sup_f\E W_f^{-q}\le C_{D,\eps}$. In fact the Gaussian tail bound from below gives $W_f^{-1}\le C(1+|T_f|)\exp(T_f^2/2)$. Flipping one endpoint of $f$ bounds $|T_f|$ by the sum of the other incident magnitudes. Its square is at most $(D-1)$ times the sum of at most $D-1$ independent squared standard normals. This proves the moment claim since $q(D-1)<1$, also covering $D=1$ where $T_f=0$.
+
+For independent uniform $e,f$ in $A$, independent of disorder, H\"older gives
+\[
+ \Gamma_A\le \PP(e\in C_f)\le
+   \big(\E[W_f\one_{\{e\in C_f\}}]\big)^{q/(q+1)}
+   \big(\E W_f^{-q}\big)^{1/(q+1)} .
+\]
+Rearranging proves the stated exponent $1+1/q=D+\eps$.
+\end{proof}
+
+\section{Perturbations confined to one part}
+
+Let $\mathcal B$ be any deterministic partition of $A$ into nonempty subsets. Choose $B\in\mathcal B$ with probability $|B|/n$. In this section take $0<z\le1$ and perturb only $B$ at deficit $z/|B|$ per edge. Write $d_{A\leftarrow B}(z)$ for the expected fraction changed in $A$. The fraction changed in $B$ is $d_B(z)$.
+
+\begin{corollary}\label{c:any}
+With the degree hypothesis of Theorem~\ref{t:main},
+\[
+ \E_B\min\big(d_B(z),d_{A\leftarrow B}(z)\big)
+     \ \ge\ c_{D,\eps}(1-e^{-z})\,
+                         \Gamma_A^{\,2(D+\eps)}
+\]
+after decreasing the constant if necessary.
+\end{corollary}
+\begin{proof}
+Define
+\[
+  \Gamma_{A,B}=\E\sum_{P\in\mathcal P_A}\frac{|P|}n\frac{|P\cap B|}{|B|}.
+\]
+Then $\E_B\Gamma_{A,B}=\Gamma_A$ and $\Gamma_B\ge\Gamma_{A,B}^2$ by Cauchy--Schwarz. Class membership in a part is just the restriction of the same equality relation. The proof of \eqref{e:lower} also gives
+\[
+ d_{A\leftarrow B}(z)\ge c_{D,\eps}(1-e^{-z})
+                         \Gamma_{A,B}^{D+\eps}.
+\]
+Indeed use the Hermite law of $u_e$ for $e$ uniform in $A$, counting occupied coordinates in $B$, then apply the same weighted inequality with $f$ uniform in $B$. The estimate for $d_B$ follows from the theorem. Take the smaller bound and use Jensen.
+\end{proof}
+
+In particular if $d_A(z)$ stays bounded below, then for every partition a positive size-weighted fraction of the parts have both responses bounded below by a common positive constant. The pieces may be small, far apart or contiguous. The statement uses separate experiments on the parts. For pieces of growing size the packing theorem of \cite{convex} applies inside each such piece, requiring exponentially many in $B_0$ separated near-optimal bond words for energy allowances $B_0$ between a sufficiently large constant and the size of the piece.
+
+\paragraph{Application to relative spins.}
+Let $f$ be a relative ground-state spin on the free Gaussian square, possibly with changing probes. Under its Hermite law $\pi_f(\alpha)=\widehat f_\alpha^2$, suppose
+\[
+        \pi_f\{S_A\ge\eta n,\ D_A\le Mn\}\ge\delta
+\]
+for fixed positive $\eta,\delta,M$ and $n\to\infty$. The one-coordinate argument of \cite[Section 4]{convex} yields $\liminf d_A(1)>0$. Thus $\liminf\Gamma_A>0$, and the conclusions of Corollary~\ref{c:any} are necessary for every deterministic partition. Conversely any proof of $\Gamma_A\to0$ excludes that relative-spin event. Neither implication rules out a linear-size sample dispersed among many more candidate bonds. The full site-overlap question remains open.
+
+\begin{thebibliography}{9}\raggedright
+\bibitem{remote} EA project, \emph{Screening of prescribed remote bonds in free planar Gaussian squares}, \texttt{EA\_remote\_bonds.tex}.
+\bibitem{convex} EA project, \emph{Gaussian noise stability from a short list of possible gradients}, \texttt{EA\_convex\_information.tex}.
+\end{thebibliography}
+\end{document}

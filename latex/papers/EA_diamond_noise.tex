@@ -1,0 +1,415 @@
+\documentclass[11pt]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,booktabs,microtype}
+\usepackage[a4paper,margin=1.08in]{geometry}
+\usepackage[colorlinks=true,allcolors=blue]{hyperref}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{proposition}[theorem]{Proposition}
+\newcommand{\E}{\mathbb E}
+\newcommand{\PP}{\mathbb P}
+\newcommand{\R}{\mathbb R}
+\newcommand{\Var}{\operatorname{Var}}
+\newcommand{\tr}{\operatorname{tr}}
+\newcommand{\op}{\mathrm{op}}
+\newcommand{\HS}{\mathrm{HS}}
+\newcommand{\one}{\mathbf 1}
+\newcommand{\av}[1]{\langle #1\rangle}
+\newcommand{\dd}{\,\mathrm d}
+\numberwithin{equation}{section}
+\setlength{\emergencystretch}{1em}
+\newcommand{\Cov}{\operatorname{Cov}}
+\newcommand{\sgn}{\operatorname{sgn}}
+\newcommand{\Law}{\mathcal L}
+\title{A power improvement for disorder chaos on diamonds\\
+\large Ground-state terminal products with Gaussian couplings}
+\author{EA project research notes}
+\date{December 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+Replace an edge recursively by $b$ parallel paths of length $\ell$, with $b,\ell\ge2$ fixed. At terminal distance $d$, we bound the correlation of the ground-state terminal products by $e\exp(-c d p^\alpha)$ for some $\alpha<1$. The deficit $p$ can refer to Gaussian interpolation, independent replacement of bonds or independent sign reversal with probability $p/2$. The estimate holds for all normalized odd functions of the effective coupling. It yields a bound of order $(1+d p^\alpha)^{-1}$ on the mean square of the site overlap. We prove that a positive fraction of the squared norm lies above the minimum degree in the edge signs after three generations. The fraction is uniform over symmetric log-concave input densities. To prove uniformity we analyze a conditional resampling of signs, including the case in which the functions concentrate near the ends of the support.
+\end{abstract}
+
+\section{The estimate}
+
+Fix integers $b,\ell\ge2$. Let $D_0$ consist of one edge with its two terminals. In $D_{n+1}$ join $\ell$ independent copies of $D_n$ in series on each of $b$ parallel branches, identifying only the prescribed vertices. The distance between the terminals is $d_n:=\ell^n$. Give each edge an independent standard Gaussian coupling. For $\eta\in\{-1,1\}$ write $M_n(\eta)$ for the maximum of $\sum_{xy}J_{xy}\sigma_x\sigma_y$ over spins in $\{-1,1\}$ with terminal product $\eta$. Set
+\begin{equation}\label{e:coupling}
+ U_n:=\tfrac12\big(M_n(1)-M_n(-1)\big)
+ \quad\text{and}\quad F_n:=\sgn U_n .
+\end{equation}
+Distinct bond words give distinct scores almost surely. Thus $F_n$ is the ground-state terminal product.
+
+For $0\le p\le1$ let the perturbed couplings be given by one of the following rules, independently from edge to edge. In each rule $Z$ is an independent standard Gaussian, and the random choices are independent of $J,Z$.
+\begin{itemize}
+\item Set $J'=(1-p)J+\sqrt{p(2-p)}Z$.
+\item Replace $J$ by $Z$ with probability $p$, keeping $J$ otherwise.
+\item Replace $J$ by $-J$ with probability $p/2$, keeping $J$ otherwise.
+\end{itemize}
+Use a prime for the corresponding quantities in \eqref{e:coupling}.
+
+\begin{theorem}\label{t:main}
+There are $c>0$ and $0<\alpha<1$, depending only on $b,\ell$, such that for every $n\ge0$, $0\le p\le1$ and odd real functions $h,k$ square integrable for the law of $U_n$,
+\begin{equation}\label{e:main}
+ \big|\E h(U_n) k(U_n')\big|
+ \le e\exp(-c d_n p^\alpha)\,\|h(U_n)\|_2\|k(U_n)\|_2 .
+\end{equation}
+In particular, for every $a>0$ we have
+\begin{equation*}
+ \lim_{n\to\infty}\E F_n F_n'=0\qquad\text{at }p=a/d_n .
+\end{equation*}
+For each fixed $\varepsilon\in(0,1)$ the least deficit at which the absolute correlation is at most $\varepsilon$ is $O_{b,\ell,\varepsilon}(d_n^{-1/\alpha})$.
+\end{theorem}
+
+In Section~\ref{s:sites} we deduce an estimate at the same power of $p$ for arbitrary pairs of sites and for the mean square of the site overlap.
+
+The series constraint already forces degree at least $d_n$ in the independent signs, which gives the bound $(1-p)^{d_n}$. A uniform improvement in the exponent requires information on the mass above that degree. We prove such an estimate on a block of three generations. On two generations, concentration on minimum degree forces an odd function to be linear. The series operation in the next generation truncates the function, excluding the linear case. A compactness argument makes this exclusion quantitative. We do not identify the optimal exponent.
+
+\section{Series and parallel operations}
+
+For $x\in\R^\ell$ set
+\begin{equation}\label{e:series}
+ \Phi(x):=\Big(\prod_{r=1}^\ell \sgn x_r\Big)\min_{1\le r\le\ell}|x_r|,
+ \qquad \sgn 0:=0.
+\end{equation}
+In series, the product of the $\ell$ terminal products must equal the prescribed outer product. The maximizing choices can all be retained for one outer product. For the other one it suffices to change a choice with smallest absolute coupling, at twice that cost. Parallel branches add their constrained maxima. Consequently $U_0=J$ and
+\begin{equation}\label{e:rec}
+ U_{n+1}=\sum_{i=1}^b \Phi\big((U_{n,ir})_{r=1}^\ell\big),
+\end{equation}
+where all the copies on the right are independent, and the same recursion uses the paired copies for $U_{n+1}'$.
+
+We give the density facts used below. All densities are taken continuous on the interior of their interval of positivity. Endpoint values are immaterial. For a symmetric log-concave density $f$, the output of \eqref{e:series} on independent samples has density
+\begin{equation}\label{e:density}
+ f_{\rm s}(x):=\ell f(x)\Big(2\int_{|x|}^\infty f(u)\dd u\Big)^{\ell-1}.
+\end{equation}
+Indeed the output sign is fair and independent of the minimum. For $x\ge0$ in the interior, the ratio $\int_x^\infty f(u)\dd u/f(x)$ is nonincreasing, since $f(x+t)/f(x)$ is nonincreasing in $x$ for every $t\ge0$. Thus the logarithmic derivative of the tail is nonincreasing. The tail at $|x|$ is log-concave on the whole line by monotonicity on the positive half-line. Hence $f_{\rm s}$ is symmetric and log-concave.
+
+Convolutions of the densities here are log-concave as well. Indeed for $x_1<x_2$, $y_1<y_2$, the determinant of $(f(x_i-y_j))_{i,j=1}^2$ is nonnegative by concavity of $\log f$ on its support interval. For a convolution $f*g$ the corresponding determinant equals
+\begin{equation*}
+ \int_{z_1<z_2}\det(f(x_i-z_j))_{i,j=1}^2
+     \det(g(z_i-y_j))_{i,j=1}^2\dd z_1\dd z_2
+\end{equation*}
+by expansion and Fubini. Nonnegativity with equal spacings $x_2-x_1=y_2-y_1$ gives midpoint log-concavity, which implies log-concavity by continuity. In particular all laws in \eqref{e:rec} have symmetric log-concave densities positive on $\R$.
+
+\begin{lemma}\label{l:compact}
+Given a sequence of symmetric log-concave densities $w_j$ positive on $\R$ with $w_j(0)=1$, there is a subsequence converging in $L^1$ to a symmetric log-concave density $w$ with support interior $(-A,A)$ for some $0<A\le\infty$. Convergence holds locally uniformly in the interior and pointwise outside the closed support. The same conclusions hold after any fixed finite sequence of series and parallel operations, with the endpoint unchanged in series and multiplied by $b$ in parallel. At each stage the densities admit a common bound $C\exp(-c|x|)$, with $c,C>0$ independent of $j$.
+\end{lemma}
+\begin{proof}
+Monotonicity on the positive half-line gives $w_j(1)\le1/2$, so $w_j(x)\le 2^{-|x|}$ for $|x|\ge1$ by concavity of the logarithm. Also $w_j(1/4)\ge e^{-1}$, since otherwise the integral over the positive half-line would be bounded by $1/4+\int_{1/4}^\infty e^{-4x}\dd x<1/2$. Extract a convergent subsequence at all nonnegative rationals and let $A$ be the supremum of those with positive limit. On each compact subinterval of $(-A,A)$ the logarithms are uniformly bounded on a slightly larger compact interval for all large $j$. Concavity bounds their slopes on the smaller interval. This gives locally uniform convergence there, and monotonicity gives convergence to zero for $|x|>A$. The exponential bound gives $L^1$ convergence and the limit has integral one.
+
+Formula \eqref{e:density} preserves the assertions, since the tails converge uniformly. Convolution preserves $L^1$ convergence by the triangle inequality, and convergence is uniform for a convolution of two or more copies by the common density bound and $\|f*g\|_\infty\le\|f\|_1\|g\|_\infty$. To preserve an exponential bound for convolution, take half the exponent out of the integral using $|x|\le |x-u|+|u|$, and integrate the remaining exponential. Positivity in the indicated interiors follows from the formulas.
+\end{proof}
+
+\section{Equality at the minimum sign degree}
+
+For a list of independent real variables with symmetric continuous laws, condition on their magnitudes. Expand any square integrable function in products of their independent fair signs. A product indexed by $I$ has degree $|I|$. The coefficients are measurable functions of the magnitudes. Parseval's identity followed by integration over the magnitudes gives an orthogonal decomposition in $L^2$. We denote by $P_q$ the projection onto degree $q$, always specifying the list of variables.
+
+First perform only the bottom series operations, and call their outputs $W$. Define the maps $H_r$ on disjoint lists of such variables by
+\begin{equation}\label{e:Hr}
+ H_1:=\sum_{i=1}^b W_i
+ \quad\text{and}\quad
+ H_{r+1}:=\sum_{i=1}^b\Phi\big((H_{r,ik})_{k=1}^\ell\big),
+\end{equation}
+where each copy of $H_r$ uses a separate list. In particular $H_r$ uses $b^r\ell^{r-1}$ inputs. All the $W$ have the same symmetric log-concave density positive in $(-A,A)$ and zero outside its closure. Here $A$ may be infinite.
+
+\begin{lemma}\label{l:degree}
+For odd $h$ with $h(H_r)\in L^2$, every sign product in $h(H_r)$ has degree at least $\ell^{r-1}$ in $W$. For $r\ge2$, a product of degree $\ell^{r-1}$ involves exactly one outer branch. In this branch it uses degree $\ell^{r-2}$ in every one of the $\ell$ copies of $H_{r-1}$.
+\end{lemma}
+\begin{proof}
+For $r=1$, simultaneous reversal of all input signs reverses the output. For the induction, first expand in the $b$ branch signs conditional on their magnitudes. Only odd sets of branches occur. For a selected branch the term is odd in each of its $\ell$ child outputs separately, since reversing a single child reverses the branch sign. For an unselected branch the term is even in each child. The products in the selected children have degree at least $\ell^{r-2}$ by the induction hypothesis applied with all other inputs fixed. These degree restrictions hold jointly, since projections in disjoint lists commute. This gives the lower bound and the equality restrictions.
+\end{proof}
+
+We analyze $H_2$ using the representation
+\begin{equation}\label{e:2}
+ X_{ik}:=\sum_{r=1}^b W_{ikr},\qquad
+ V_i:=\Phi\big((X_{ik})_{k=1}^\ell\big)
+ \quad\text{and}\quad S:=\sum_{i=1}^b V_i .
+\end{equation}
+Write $W_i$ for the list in branch $i$, and $|W_i|$ for its componentwise absolute value. For a function $Y$ of the entire list let
+\begin{equation}\label{e:Pi}
+ Q_iY:=\E[Y\mid W_i,(|W_j|)_{j\ne i}].
+\end{equation}
+This retains precisely the products using signs only in branch $i$. For odd $h$ the constant sign coefficient of $h(S)$ vanishes, since reversing the first child sum in every branch reverses $S$. The $Q_i h(S)$ are therefore orthogonal. By Lemma~\ref{l:degree},
+\begin{equation}\label{e:Q}
+ \|P_\ell h(S)\|_2^2\le \sum_{i=1}^b\|Q_i h(S)\|_2^2\le\|h(S)\|_2^2 .
+\end{equation}
+
+\begin{lemma}\label{l:linear}
+If $h$ is odd, $h(S)\in L^2$ and $h(S)=\sum_i Q_i h(S)$, then $h(s)=a s$ for almost every $s\in(-b^2 A,b^2 A)$, for some $a\in\R$.
+\end{lemma}
+\begin{proof}
+Put $K:=bA$. The $V_i$ have positive densities throughout $(-K,K)$. For $u\in(-K,K)$ and $v_j\in(0,K)$, $j\ne i$, put
+\begin{equation*}
+ L_i(u,(v_j)_{j\ne i}):=2^{-(b-1)}
+ \sum_{(\epsilon_j)_{j\ne i}\in\{-1,1\}^{b-1}}
+ h\Big(u+\sum_{j\ne i}\epsilon_j v_j\Big).
+\end{equation*}
+Reverse the signs of the entire first child of branch $j$ to reverse $V_j$ without changing any input magnitude. Averaging the assumed identity over these reversals for all $j\ne i$ gives
+\begin{equation}\label{e:L}
+ L_i(V_i,(|V_j|)_{j\ne i})=Q_i h(S).
+\end{equation}
+Indeed $Q_i h(S)$ is unchanged, while $Q_j h(S)$ is odd under the reversal in branch $j$. For the latter fact, the sum of the other branch outputs with their signs averaged at fixed input magnitudes has a symmetric distribution, and $h$ is odd.
+
+Fix $j\ne i$. We show that the left side of \eqref{e:L} is independent of its argument $|V_j|$ in the sense of almost everywhere equality. For almost every choice of the remaining arguments, denote this section of $L_i$ by $g(v)$. Given the magnitudes in branch $j$, all choices of signs give the same value of this section almost surely by \eqref{e:L}. To see the quantifiers, apply \eqref{e:L} before and after each of the finitely many sign changes, then integrate out the other branches. The remaining arguments have a positive joint density on their product of intervals.
+
+In the first child of branch $j$, take the first $b-1$ signs positive and vary the last sign. Let $z$ be the sum of the first $b-1$ magnitudes and $y$ the last magnitude. When $z>y$, the two values are $t=z+y$ and $s=z-y$. They both determine the minimum in \eqref{e:series} if all other children have positive signs and sums greater than $t$. For every $t<K$ the latter event has positive probability. Since $z,y$ are independent with positive densities on $(0,(b-1)A)$ and $(0,A)$, respectively, the invertible linear change of variables gives
+\begin{equation*}
+ g(t)=g(s)\quad\text{for a.e. }(t,s)\text{ with }\quad
+ 0<s<t<K,\quad t+s<2(b-1)A,\quad t-s<2A .
+\end{equation*}
+For each $0<t<K$ the interval of such $s$ is nonempty, since $\max(0,t-2A)<\min(t,2(b-1)A-t)$, with the infinite endpoints interpreted by dropping the upper bounds involving $A$ when $A=\infty$. The open set contains a rectangle around a pair with this $t$. Fubini's theorem makes $g$ almost everywhere constant on an interval around $t$. Overlapping intervals give the same constant and $(0,K)$ is connected. Thus $g$ is almost everywhere constant. Applying this to every $j\ne i$ shows that $Q_i h(S)=a_i(V_i)$ for some measurable $a_i$. Equivalently one can average successively over the independent variables $|V_j|$ in \eqref{e:L}.
+
+The assumed identity now gives
+\begin{equation}\label{e:cauchy}
+ h(v_1+\cdots+v_b)=\sum_{i=1}^b a_i(v_i)\qquad\text{for a.e. }v\in(-K,K)^b .
+\end{equation}
+All these functions are locally integrable by their $L^2$ bounds and the positive continuous densities on compact subintervals. Convolve \eqref{e:cauchy} in every coordinate with the same smooth probability density supported in $(-\varepsilon,\varepsilon)$. On $(-K+\varepsilon,K-\varepsilon)^b$ the left side is $h$ convolved with the $b$-fold convolution of this density, evaluated at the sum. Its mixed derivative in the first two coordinates vanishes by the right side. Thus the smoothed function is affine on the interval of sums. Taking $\varepsilon\downarrow0$ gives local $L^1$ convergence to $h$. Affine functions form a closed finite-dimensional subspace on each bounded subinterval. Hence $h$ is affine throughout $(-bK,bK)$ up to a null set, and oddness removes the constant.
+\end{proof}
+
+\begin{lemma}\label{l:zero}
+If $h$ is odd, $h(H_3)\in L^2$ and $P_{\ell^2} h(H_3)=h(H_3)$ in the signs of $W$, then $h(H_3)=0$ almost surely.
+\end{lemma}
+\begin{proof}
+Fix one copy of $H_2$ in one outer branch. Condition on all $W$ outside this copy. As a function of the copy's output $x$, the resulting section is $h(a+\tau\,\sgn(x)\min(|x|,t))$, where $a$ is the sum of the other branch outputs, $\tau$ is the product of sibling signs and $t$ is the minimum of the sibling magnitudes. Since $\ell\ge2$, almost surely $0<t<b^2 A$. Take the odd part in $x$ by reversing the signs in the first child of each of the copy's branches. This deletes all products from other outer branches. By Lemma~\ref{l:degree} the remaining products have degree $\ell$ in the copy. The odd part therefore satisfies the equality assumption of Lemma~\ref{l:linear} by \eqref{e:Q}. It is linear almost everywhere on $(-b^2 A,b^2 A)$ and constant on $(t,b^2 A)$, so it is zero.
+
+For each outer branch perform this operation on its first copy. Reversing that copy reverses the branch output. We have shown invariance under each such reversal. Simultaneously they reverse $H_3$, and oddness concludes the proof.
+\end{proof}
+
+\section{A bound for the conditional resampling}\label{s:resampling}
+
+We next exclude concentration of unit vectors on small sets of coupling values when the density varies. We first work with the two-generation expression \eqref{e:2}. Let the density of $W$ vary along a sequence $w_m$ as in the conclusion of Lemma~\ref{l:compact}. We allow any of the output densities there, so the normalization $w_m(0)=1$ is unnecessary. Write $A$ for the endpoint of the limit input density, $K:=bA$ and $B:=bK$. Denote the densities of $V_i$ and $S$ by $v_m$ and $f_m$, respectively. We suppress $m$ on the random variables and write $\PP_m,\E_m$ for their law and expectation.
+
+Retain branch $1$ and independently redraw all input signs in branches $2,\dots,b$, keeping their magnitudes fixed. Write $S^*$ for the new sum. The pair is exchangeable by conditional independence given the data in \eqref{e:Pi}, and
+\begin{equation}\label{e:resample}
+ \|Q_1 h(S)\|_2^2=\E_m h(S)h(S^*) .
+\end{equation}
+We need control of the conditional probability that the absolute sum increases.
+
+\begin{lemma}\label{l:escape}
+With an essential supremum relative to the law of $S$, we have
+\begin{equation}\label{e:escape}
+ \lim_{L\uparrow B}\limsup_{m\to\infty}
+ \operatorname*{ess\,sup}_{|s|\ge L}
+ \PP_m(|S^*|>|s|\mid S=s)=0 .
+\end{equation}
+Here and below $L\uparrow B$ means $L\to\infty$ when $B=\infty$.
+\end{lemma}
+
+\begin{proof}
+\emph{Step 1. Conditional probabilities for a sum.}
+Let $Y_1,\dots,Y_b$ be independent with a common positive symmetric log-concave density $g$, let $R:=\sum_i Y_i$ and set $g_q:=g^{*q}$. The density of $Y_1$ given $R=s$ is
+\begin{equation}\label{e:cond}
+ \frac{g(x)g_{b-1}(s-x)}{g_b(s)} .
+\end{equation}
+As $s$ increases, the ratio of the new density to the old one is nondecreasing in $x$ by log-concavity of $g_{b-1}$. Consequently $\PP(Y_1\le t\mid R=s)$ is nonincreasing in $s$ for fixed $t$. Indeed the difference of the two densities changes sign at most once, from negative to positive, and integrates to zero.
+
+For $s>0$ we have
+\begin{equation}\label{e:neg}
+ \PP(Y_1\le0\mid R=s)\le \frac{g_{b-1}(s)}{2g_b(s)}
+ \le\frac{b-1}{2g(0)s}.
+\end{equation}
+For the first inequality use $g_{b-1}(s-x)\le g_{b-1}(s)$ for $x\le0$. For the second, $(g*g)(y)\ge |y|g(0)g(y)$ by integrating between $0$ and $y$ and using log-concavity. Split one summand of a sum of $b-1$ variables into two. For $b>2$ this gives
+\begin{equation*}
+ g_b(s)\ge g(0)\int |y|g(y)g_{b-2}(s-y)\dd y
+ \ge \frac{s}{b-1}g(0)g_{b-1}(s)
+\end{equation*}
+by exchangeability of the $b-1$ summands given their sum. For $b=2$ use the convolution bound directly.
+
+For $t\ge0$ and $s>2bt$, on $\{0\le Y_1\le t,R=s\}$ some $j\ne1$ satisfies $Y_j\ge s/b$. Conditional on the other $b-2$ variables and $R=s$, the sum $z:=Y_1+Y_j$ is fixed. If $z\ge s/b$, the conditional density proportional to $g(x)g(z-x)$ is nondecreasing on $[0,z/2]$. Its integral on $[0,t]$ is at most $2t/z$ times its integral on $[0,z/2]$. Taking the union over $j$ yields
+\begin{equation}\label{e:small}
+ \PP(Y_1\le t\mid R=s)\le\frac{b-1}{2g(0)s}+\frac{2b(b-1)t}{s}.
+\end{equation}
+
+We also record a consequence for a sequence of such densities $g=g^{(m)}$ converging as in Lemma~\ref{l:compact} with finite limit endpoint $D$. For any $0\le t<D$, choose
+\begin{equation*}
+ (b-1)D+t<s_0<bD .
+\end{equation*}
+At $s_0$ the integral of \eqref{e:cond} over $x\le t$ tends to zero. Indeed the limit numerator vanishes there, the densities have a common integrable bound for the product, and the limit denominator is positive. The monotonicity in $s$ gives
+\begin{equation}\label{e:finite}
+ \lim_{m\to\infty}\sup_{s\ge s_0}\PP_m(Y_1\le t\mid R=s)=0 .
+\end{equation}
+
+\emph{Step 2. Alignment of the input signs.}
+For $t>0$ let
+\begin{equation*}
+ a_m(t):=\sup_{x\ge t}
+ \PP_m(\text{some }W_{11r}\le0\mid X_{11}=x).
+\end{equation*}
+By symmetry this also bounds, conditional on $|X_{11}|\ge t$ at each specified magnitude, the probability that the input signs are not all equal. More precisely, given the value of $X_{11}$ with $|X_{11}|\ge t$, the same bound applies for either sign. In each branch choose the child attaining the minimum of the $|X_{ik}|$. Ties have probability zero. Given all child sums, the conditional distributions of the inputs in their separate lists are the ones in \eqref{e:cond} for each single coordinate. In particular if $|V_i|>t$, the probability of unequal signs in that chosen child is at most $a_m(t)$.
+
+If the signs in the minimizing child agree, redrawing the signs cannot increase the magnitude of its sum. Hence it cannot increase the absolute value of that branch output. If also every $V_i>t$, then $S=\sum_i |V_i|$ and $|S^*|\le S$ whenever this agreement holds in each chosen child. It follows that, for almost every $s>0$,
+\begin{equation}\label{e:align}
+ \PP_m(|S^*|>|s|\mid S=s)
+ \le b\,\PP_m(V_1\le t\mid S=s)+b\,a_m(t).
+\end{equation}
+The same estimate with $|s|$ in place of $s$ holds for negative $s$ by simultaneous reversal of the first child sums before and after the resampling.
+
+If $A=\infty$, \eqref{e:neg} with $g=w_m$ gives $a_m(t)\le C/t$ for large $m$, since $w_m(0)$ stays bounded away from zero. For each fixed $t$ use \eqref{e:small} with $g=v_m$, whose value at zero also stays bounded away from zero, and then send $t$ to infinity. This proves \eqref{e:escape}. If $A<\infty$, fix $(b-1)A<t<K$. Applying \eqref{e:finite} to the input variables with threshold zero and $s_0=t$ gives $\lim_m a_m(t)=0$ by a union bound. Applying it to the branch variables with threshold $t$ and $(b-1)K+t<s_0<B$ controls the first term of \eqref{e:align} for all $s\ge s_0$. This proves \eqref{e:escape} in both cases.
+\end{proof}
+
+\begin{lemma}\label{l:kernel}
+Suppose $\|h_m(S)\|_2=1$ and $h_m\sqrt{f_m}$ converges weakly to zero in $L^2([-L,L],\mathrm d s)$ for every $0<L<B$. Then
+\begin{equation}\label{e:kernel}
+ \limsup_{m\to\infty}\E_m h_m(S)h_m(S^*)\le 2^{-b(b-1)} .
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+\emph{Step 1. The diagonal.}
+For almost every input list, in a given branch the absolute values of the signed sums for the different children and sign choices are all distinct except for simultaneous reversal within the same child. Indeed any other equality gives a nontrivial linear constraint on the magnitudes, and there are finitely many choices. To reproduce $|V_i|$ in a redrawn branch, the minimizing child must reuse its signs up to reversal. The chance is at most $2^{1-b}$. Given the redrawn magnitudes of all child sums and the original data, each redrawn child sum has a fair sign independently of the others, by symmetry under simultaneous reversal within that child. Matching the branch sign costs another factor $1/2$.
+
+Almost surely equality of the two full sums requires equality in every redrawn branch. To see this, on each piece with fixed input signs, new signs, signs of every original and redrawn child sum, and minimizing children, both sums are linear forms in the magnitudes. Equality of different forms is a null event. Equality of the forms requires equality of the coefficients in each branch, since they use disjoint variables. By independence of the redraws, the conditional probability of $S^*=S$ given the original list is therefore at most $2^{-b(b-1)}$. The contribution of the diagonal to \eqref{e:kernel} is bounded by this number.
+
+\emph{Step 2. Densities away from the diagonal.}
+On the pieces where the two linear forms differ, they are linearly independent. Indeed their coefficients agree on the retained branch, where at least one coefficient is nonzero. Thus the restriction of the joint law to $S\ne S^*$ has a density $q_m(s,t)$. It converges in $L^1(\R^2)$ to the corresponding density for the limit input law. This follows from convergence in total variation of the finite product input law and the fixed resampling rule, followed by restriction to the complement of the diagonal. On each piece use two input magnitudes with a nonzero two by two coefficient determinant as coordinates for $(s,t)$, keeping the other magnitudes fixed. The determinant has absolute value at least one. Moreover $S^*$ is a sum of $b^2$ signed input magnitudes, so at least one input is at least $|t|/b^2$ in magnitude. By monotonicity the product of the input densities at magnitudes $x_i$ satisfies
+\begin{equation*}
+ \prod_i w_m(x_i)\le C\sqrt{w_m(|t|/b^2)}\prod_i\sqrt{w_m(x_i)} .
+\end{equation*}
+The constant absorbs $\max(1,\sup_m\|w_m\|_\infty)^{(b^2\ell-1)/2}$. The two densities under square roots for the chosen coordinates are uniformly bounded. The others have uniformly bounded square-root integrals by Lemma~\ref{l:compact}. Summing over finitely many pieces and absorbing the factors from taking magnitudes gives
+\begin{equation}\label{e:densitybound}
+ q_m(s,t)\le C\sqrt{w_m(|t|/b^2)} .
+\end{equation}
+Consequently $q_m$ is uniformly bounded, hence converges also in $L^2$. For $L,M<B$ the kernels $q_m(s,t)/\sqrt{f_m(s)f_m(t)}$ converge in $L^2$ on $[-L,L]\times[-M,M]$, since the denominators converge uniformly to a positive continuous function there. Pairing against $h_m(s)\sqrt{f_m(s)}\, h_m(t)\sqrt{f_m(t)}$ gives a limit of zero. Indeed approximate the limit kernel by finite sums of products of square integrable functions and use weak convergence for each product. The approximation error is bounded by its $L^2$ norm by Cauchy--Schwarz.
+
+For fixed $L<B$, the contribution from $|s|\le L$, $|t|>M$ off the diagonal has absolute value bounded by
+\begin{equation*}
+ \left(\sup_{|s|\le L}\frac{1}{f_m(s)}
+       \int_{|t|>M} q_m(s,t)\dd t\right)^{1/2}
+\end{equation*}
+by Cauchy--Schwarz and the two unit norms, with an essential supremum understood. Its upper limit tends to zero as $M\uparrow B$ by \eqref{e:densitybound}, dominated convergence and $B=b^2 A$. By exchangeability the same holds with the two coordinates interchanged. Thus the off-diagonal integral where at least one absolute coordinate is at most $L$ tends to zero.
+
+\emph{Step 3. The remaining integral.}
+On $\{|S^*|>|S|\ge L\}$, Cauchy--Schwarz bounds the integral of $|h_m(S)h_m(S^*)|$ by the square root of the essential supremum in \eqref{e:escape}. Indeed the factor with $h_m(S)^2$ is bounded using that conditional probability and the other factor uses the unit norm. The reverse ordering contributes the same amount. Equality of the absolute values off the diagonal has zero measure by the density established in Step~2. Lemma~\ref{l:escape} now proves \eqref{e:kernel}.
+\end{proof}
+
+\section{A uniform bound for three generations}
+
+\begin{proposition}\label{p:gap}
+There is $\delta=\delta(b,\ell)>0$ such that for every symmetric log-concave density positive on $\R$ for the inputs $W$ of \eqref{e:Hr}, and every odd $h$ with $h(H_3)\in L^2$,
+\begin{equation}\label{e:gap}
+ \|P_{\ell^2}h(H_3)\|_2^2\le(1-\delta)\|h(H_3)\|_2^2.
+\end{equation}
+\end{proposition}
+
+\begin{proof}
+\emph{Step 1. Passing to the limit on the full list.}
+Suppose the assertion fails. Let $w_m$ be a sequence of input densities and $h_m$ odd functions with
+\begin{equation}\label{e:fail}
+ \|h_m(H_3)\|_2=1
+ \quad\text{and}\quad \lim_{m\to\infty}\|P_{\ell^2}h_m(H_3)\|_2^2=1 .
+\end{equation}
+By positive homogeneity, rescaling all inputs by $w_m(0)$ and composing the test with the inverse scaling preserves \eqref{e:fail}. Thus we can assume $w_m(0)=1$. Apply Lemma~\ref{l:compact}. Let $\rho_m$ denote the product density of the full list, $f_m$ the density of $H_3$, and $\rho,f$ their limits. Extract a further subsequence so that $h_m\sqrt{f_m}$ converges weakly in $L^2(\R,\mathrm d s)$ to an odd function $u$. Define $h:=u/\sqrt f$ on the support interior, and set $h=0$ elsewhere.
+
+On the set $\{\rho>0\}$ with Lebesgue measure, we claim
+\begin{equation}\label{e:weak}
+ h_m(H_3)\sqrt{\rho_m}\ \rightharpoonup\ h(H_3)\sqrt\rho
+ \quad\text{weakly in }L^2 .
+\end{equation}
+First test against $\psi\sqrt\rho$ with $\psi$ bounded and measurable. We can replace $\sqrt\rho$ in the test by $\sqrt{\rho_m}$ at cost at most $\|\psi\|_\infty\|\rho_m-\rho\|_1^{1/2}$. Let $a_m(s):=\E_m[\psi\mid H_3=s]$ and let $a$ be the analogous version for the limit, extending by zero off the support. The densities $a_m f_m$ converge in $L^1$ to $af$, by pushing forward the signed densities $\psi\rho_m$. Thus
+\begin{equation*}
+ \int |a_m-a|^2 f_m\dd s\le
+ 2\|\psi\|_\infty\big(\|a_m f_m-af\|_1+\|\psi\|_\infty\|f_m-f\|_1\big).
+\end{equation*}
+It follows that $a_m\sqrt{f_m}$ converges strongly to $a\sqrt f$ in $L^2$. Pairing with $h_m\sqrt{f_m}$ proves the claim on these tests. They are dense in $L^2(\{\rho>0\},\mathrm d x)$ by truncation of the quotient of a test by $\sqrt\rho$. The norms on the left of \eqref{e:weak} are bounded by one, proving the claim.
+
+The projection $P_{\ell^2}$ is the same finite average of sign changes in every input law, with fixed real coefficients. It commutes with multiplication by $\sqrt{\rho_m}$, by $\sqrt\rho$ and by the indicator of $\{\rho>0\}$, all invariant under sign changes. By \eqref{e:fail} the difference from its projection tends to zero strongly for the vectors on the left of \eqref{e:weak}. Hence the weak limit on $\{\rho>0\}$ equals its projection. Lemma~\ref{l:zero} now gives $h(H_3)=0$ for the limit law. In particular $u=0$ almost everywhere on $\{f>0\}$.
+
+\emph{Step 2. Exclusion of concentration.}
+Write $H_3$ as the two-generation expression \eqref{e:2} with the independent inputs
+\begin{equation}\label{e:compressed}
+ \widetilde W:=\Phi\big((H_{1,k})_{k=1}^\ell\big)
+\end{equation}
+on disjoint lists. Their densities satisfy the hypotheses of Section~\ref{s:resampling} by Lemma~\ref{l:compact}. In the original $W$ signs, the projection onto products involving only one outer branch is an upper bound in squared norm for $P_{\ell^2}$ by Lemma~\ref{l:degree}. Reversing every summand of $H_{1,1}$ in \eqref{e:compressed} reverses $\widetilde W$ and preserves all original magnitudes. Thus the projection averaging all original signs in inactive branches is dominated by the projection averaging just these independent reversals there. On a function of the $\widetilde W$ the latter projection is exactly $Q_i$. In particular, using \eqref{e:resample} and branch symmetry, we obtain
+\begin{equation}\label{e:bound}
+ \|P_{\ell^2} h_m(H_3)\|_2^2\le b\,\E_m h_m(S)h_m(S^*) ,
+\end{equation}
+where $S=H_3$ in the compressed representation.
+
+By Step~1, $h_m\sqrt{f_m}$ converges weakly to zero on every compact subinterval of $\{f>0\}$. Lemma~\ref{l:kernel} bounds the upper limit in \eqref{e:bound} by $b\,2^{-b(b-1)}<1$. This contradicts \eqref{e:fail} and proves \eqref{e:gap}.
+\end{proof}
+
+\section{Iteration of the odd correlation}
+
+We complete the proof of Theorem~\ref{t:main}. For fixed $p$ let
+\begin{equation}\label{e:rn}
+ r_n:=\sup_{h,k} |\E h(U_n)k(U_n')|,
+\end{equation}
+where the supremum is over odd functions with both norms equal to one. The law of $(U_n,U_n')$ is invariant under simultaneous negation. This is true on single bonds, and in \eqref{e:rec} one may simultaneously reverse the first child in every branch in both systems. The conditional expectation operator taking a function of $U_n'$ to its conditional expectation given $U_n$ preserves the even and odd subspaces. Its norm is at most one on the even subspace and is $r_n$ on the odd one.
+
+For independent copies of this pair the conditional expectation acts as a tensor product. On the subspace odd precisely in a prescribed set $I$ of coordinates and even in the others, the norm is at most $r_n^{|I|}$. This follows by applying the one-coordinate bounds successively with the other coordinates fixed, and integrating the squared bounds. Distinct parity subspaces remain orthogonal. They coincide with the product-of-signs decomposition used above, with arbitrary coefficients in the magnitudes.
+
+In \eqref{e:rec} an odd function of the output must use at least $\ell$ input signs. Indeed it is odd under simultaneous reversal of all branch outputs, and a selected branch uses all $\ell$ signs. Consequently
+\begin{equation}\label{e:one}
+ r_{n+1}\le r_n^\ell .
+\end{equation}
+For three generations, first apply \eqref{e:series} to each bottom group of $\ell$ copies of $U_n$, giving the independent $W$ in $H_3$. Each selected $W$ sign is the product of precisely $\ell$ input signs, with its magnitude a function of the magnitudes alone. Thus each degree $q$ in $W$ gives degree $\ell q$ in $U_n$, without changing its squared norm. Lemma~\ref{l:degree} and Proposition~\ref{p:gap} imply that in every normalized odd test of $U_{n+3}$ all degrees are at least $m:=\ell^3$, and the mass at $m$ is at most $1-\delta$. For the two tests in \eqref{e:rn}, let $a_I,b_I$ be the respective norms of their parity projections. The tensor product bound and $2a_I b_I\le a_I^2+b_I^2$ give
+\begin{equation}\label{e:three}
+ r_{n+3}\le r_n^m(1-\delta+\delta r_n) ,
+\end{equation}
+since $\sum_I(a_I^2+b_I^2)/2=1$ and the corresponding sum at degree $m$ is at most $1-\delta$.
+
+In the replacement and sign reversal rules the single-bond conditional expectation on odd functions is multiplication by $1-p$. For the Gaussian rule put $\lambda:=1-p$. On the generating function of the Hermite polynomials,
+\begin{equation*}
+ \E\big[e^{tJ'-t^2/2}\mid J\big]=e^{\lambda tJ-(\lambda t)^2/2}.
+\end{equation*}
+Taking Taylor coefficients gives eigenvalue $\lambda^q$ at degree $q$. Orthogonality follows by integrating the product of two generating functions at $s,t$, which gives $e^{st}$. The polynomials are complete since a square integrable function orthogonal to them has identically zero Gaussian Laplace transform by analyticity and vanishing of every derivative at zero. Analyticity follows by Cauchy--Schwarz against Gaussian exponential moments on every compact set of complex arguments. Restricting to imaginary arguments and using uniqueness of the Fourier transform gives the assertion. The odd degrees start at one, so $r_0=1-p$ for every rule.
+
+If $p=0$ the theorem follows from Cauchy--Schwarz. For $0<p\le1$ write $t_j:=-\log r_{3j}$ with $-\log 0:=+\infty$. Then $t_0\ge p$ and \eqref{e:three} gives
+\begin{equation*}
+ t_{j+1}\ge m t_j+\delta(1-e^{-t_j}) .
+\end{equation*}
+In particular $t_{j+1}\ge a t_j$ when $t_j\le1$, where $a:=m+\delta(1-e^{-1})>m$. Set $\alpha:=\log m/\log a$ and $j_0:=\lceil \log(1/p)/\log a\rceil$. Then $t_{j_0}\ge1$, and for $j\ge j_0$,
+\begin{equation*}
+ t_j\ge m^{j-j_0}\ge m^{j-1}p^\alpha.
+\end{equation*}
+Writing $n=3j+q$ with $q\in\{0,1,2\}$ and using \eqref{e:one} proves $-\log r_n\ge d_n p^\alpha/m$ when $j\ge j_0$. For $j<j_0$ one has $d_n p^\alpha<\ell^2<m$. Thus \eqref{e:main} holds with $c=1/m$ in both cases. Taking the sign test gives the asserted limit and threshold bound. The correlation is continuous in $p$ by the polynomial rule for discrete redraws and by $L^2$ approximation by polynomials for Gaussian interpolation. At $p=1$ it vanishes by \eqref{e:one}. This completes the proof.
+
+\section{Arbitrary pairs and the site overlap}\label{s:sites}
+
+Choose any ground states $\sigma,\sigma'$ of $D_n$ for the two disorders and put
+\begin{equation*}
+ q_n:=\frac{1}{|V(D_n)|}\sum_{x\in V(D_n)}\sigma_x\sigma'_x .
+\end{equation*}
+The square of $q_n$ is independent of the choices of global signs.
+
+\begin{corollary}\label{c:sites}
+For the exponent $\alpha$ in Theorem~\ref{t:main} there are $c_1,C>0$ depending only on $b,\ell$ such that for all $x,y\in V(D_n)$ and $0\le p\le1$,
+\begin{equation}\label{e:site}
+ \big|\E\,\sigma_x\sigma_y\sigma'_x\sigma'_y\big|
+ \le e\exp\big(-c_1\operatorname{dist}(x,y)p^\alpha\big)
+ \quad\text{and}\quad
+ \E q_n^2\le\frac{C}{1+d_n p^\alpha}.
+\end{equation}
+In particular the site overlap tends to zero in mean square whenever $d_n p^\alpha\to\infty$.
+\end{corollary}
+
+\begin{proof}
+\emph{Step 1. The pair estimate.}
+For $0\le h\le n$, view $D_n$ as $D_{n-h}$ with each edge replaced by a copy of $D_h$, called a block. Each block has diameter at most $\ell^h$. Indeed by induction every vertex lies on a shortest path between the terminals. For two vertices, the lengths of the routes through one terminal and through the other, using these paths, add to $2\ell^h$. Assign each vertex to one incident block, choosing deterministically at shared terminals.
+
+Set $R:=\operatorname{dist}(x,y)$. If $R>2$, take $h$ maximal with $2\ell^h<R$. Then $\ell^h\ge R/(2\ell)$ and the assigned blocks have disjoint vertex sets. Condition on all couplings of those two blocks in both disorders. The remaining blocks enter the maximization on the coarse graph only through their effective couplings by \eqref{e:coupling}. For each given terminal spin assignment, the maximizing configuration inside either of the two fixed blocks is determined almost surely, since there are finitely many assignments and the couplings are continuous. Hence $\sigma_x\sigma_y$ is a function of the remaining effective couplings with the two fixed blocks as parameters. The same assertion holds for the primed system.
+
+Reverse the coarse spins at both terminals of the block assigned to $x$. Change the sign of the remaining effective couplings on edges with exactly one of these terminals as an endpoint. These changes preserve the coarse score under the spin reversal. Neither fixed block has its terminal product changed. All spins of the block assigned to $x$ reverse, and the spins of the block assigned to $y$ stay unchanged. Thus the conditional function changes sign, for almost every realization. The transformation preserves the remaining coupling law, so the almost sure uniqueness up to global reversal applies also after this change. In the sign expansion, each term must use an odd number of the changed coordinates. In particular it has degree at least one. The same statement holds for the primed function. The remaining block pairs are independent and each has the law of $(U_h,U_h')$. The tensor product estimate preceding \eqref{e:one} bounds the conditional absolute correlation by $r_h$, since both tests have norm one. Averaging and using \eqref{e:main} proves the first bound in \eqref{e:site} with $c_1:=c/(2\ell)$ where $c=\ell^{-3}$. For $R\le2$ it follows from the bound by one.
+
+\emph{Step 2. Counting nearby pairs.}
+Let $x,y$ now be independent uniform vertices sampled independently of the disorder. The numbers of edges and vertices are
+\begin{equation*}
+ |E(D_j)|=(b\ell)^j\quad\text{and}\quad
+ |V(D_j)|=2+b(\ell-1)\sum_{i=0}^{j-1}(b\ell)^i ,
+\end{equation*}
+since each edge replacement adds $b(\ell-1)$ vertices. With $M:=(b\ell)^{n-h}$, the chance to be assigned to any one block is at most $|V(D_h)|/|V(D_n)|\le C/M$. If $R<\ell^h$, the assigned blocks must coincide or share a terminal. Indeed between blocks with disjoint terminal sets the route must connect two distinct coarse vertices, requiring a full block traversal. The coarse graph has maximum degree at most $2b^{n-h}$, since each replacement multiplies the old degrees by $b$ and introduces vertices of degree two. The number of ordered pairs of edges sharing a vertex, including identical edges, is therefore at most $\sum_v\deg(v)^2\le4M b^{n-h}$. Independence gives
+\begin{equation*}
+ \PP(R<\ell^h)\le C b^{n-h}/M=C\ell^h/d_n .
+\end{equation*}
+Taking the least $h$ with $\ell^h>t$ when $0\le t<d_n$, and using the trivial bound otherwise, gives $\PP(R\le t)\le C(1+t)/d_n$ for all $t\ge0$.
+
+For $p>0$ set $\lambda:=c_1p^\alpha$. Expanding the square, using the pair estimate and integrating the distribution bound gives
+\begin{equation*}
+ \E q_n^2\le e\,\E e^{-\lambda R}
+ =e\int_0^\infty\lambda e^{-\lambda t}\PP(R\le t)\dd t
+ \le \frac{C(1+\lambda^{-1})}{d_n}.
+\end{equation*}
+Together with $\E q_n^2\le1$ this proves \eqref{e:site}, including $p=0$.
+\end{proof}
+\end{document}

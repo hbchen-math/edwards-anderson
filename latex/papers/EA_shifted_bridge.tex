@@ -1,0 +1,153 @@
+\documentclass[11pt]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,microtype}
+\usepackage[a4paper,margin=1.04in]{geometry}
+\usepackage[colorlinks=true,allcolors=blue]{hyperref}
+\newcommand{\E}{\mathbb E}
+\newcommand{\R}{\mathbb R}
+\newcommand{\PP}{\mathbb P}
+\newcommand{\tr}{\operatorname{tr}}
+\newcommand{\av}[1]{\langle #1\rangle}
+\newcommand{\dd}{\,\mathrm d}
+\newcommand{\pn}[1]{\|#1\|_{2,n}}
+\newcommand{\one}{\mathbf 1}
+\newcommand{\cP}{\mathcal P}
+\newcommand{\cL}{\mathcal L}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\numberwithin{equation}{section}
+\setlength{\emergencystretch}{1.5em}
+\newcommand{\sgn}{\operatorname{sgn}}
+\newcommand{\op}{\mathrm{op}}
+\newcommand{\GG}{\mathsf{GG}}
+\newcommand{\dist}{\operatorname{dist}}
+\newcommand{\Lip}{\operatorname{Lip}}
+\newcommand{\cD}{\mathcal D}
+\newcommand{\cG}{\mathcal G}
+\newcommand{\Var}{\operatorname{Var}}
+\newcommand{\Cov}{\operatorname{Cov}}
+\title{Shifted Gaussian fields in the connected-set identities\\
+\large Concentration at the boundary of the log-concave range}
+\author{EA project research draft}
+\date{December 2026}
+\begin{document}
+\maketitle
+
+\section{Range of the extension}
+
+Keep the Gaussian bonds of \cite{bridge}, and take independent site fields with law $N(h,v)$ for fixed $h\in\R$, $v>0$. We use $h$ only for the mean, and write $u$ for an imposed field value.
+
+\begin{theorem}\label{t:main}
+If $h^2\le v$, the deleted-graph identity and low-rank comparison of \cite[Theorem~1.1]{bridge} hold with the same resource conditions and with constants allowed to depend on $h,v$. They also hold in the averaged inhomogeneous form needed in \cite[Section~4]{sparse}. Consequently the global overlap conclusions of \cite{sparse,optimal} hold throughout $h^2\le v$, with one deterministic choice of positive bond strengths working simultaneously at every fixed $\beta,v>0$ and $|h|\le\sqrt v$.
+\end{theorem}
+
+The restriction arises from the concentration step. We separate below the change of probability measure in the random-path comparison, where the corresponding shift of the Gaussian density can be made at every fixed mean.
+
+\section{A gauge and a quadratic tilt}
+
+For clarity write $w_{ij}=s_{ij}J_{ij}$ for the independent couplings, with $J_{ij}$ standard normal even when $s_{ij}=0$. With one Gibbs sample $e_i=\sigma_i^1$, set
+\[
+ y_{ij}=J_{ij}e_i e_j,\qquad z_i=H_i e_i/\sqrt v,\qquad \alpha=h/\sqrt v.
+\]
+For additional samples use the relative spins $\sigma_i^b e_i$. The marginal density $\pi$ of $(y,z)$ is proportional to
+\begin{equation}\label{e:g}
+ \exp\left(-\frac{|y|^2+|z|^2}{2}
+ +\sum_{i<j}s_{ij}y_{ij}+\sqrt v\sum_i z_i
+ -\log Z(y,\sqrt v z)\right)\prod_i\cosh(\alpha z_i).
+\end{equation}
+Here $Z$ uses couplings $s_{ij}y_{ij}$. Indeed in the original field density the sign-dependent factor is $\exp(\alpha\sum_i z_i e_i)$. All other factors of the joint transformed law are sign independent, including the relative Gibbs laws of the additional samples. Conditionally on the transformed disorder the $e_i$ are therefore independent with means $\tanh(\alpha z_i)$, independently of the relative samples.
+
+For $|\alpha|\le1$, the Hessian of the negative log density is bounded below by the orthogonal projection onto the bond coordinates. This follows from convexity of $\log Z$ and
+\[
+ \partial_{z_i}^2 \log\cosh(\alpha z_i)
+   =\alpha^2\operatorname{sech}^2(\alpha z_i)\le1 .
+\]
+In particular bond-linear observables satisfy
+\begin{equation}\label{e:bond}
+ \Var_\pi\left(\sum_e c_e y_e\right)\le\sum_e c_e^2 .
+\end{equation}
+To see this, tilt $\pi$ by $\exp(-\epsilon |z|^2/2)$, $0<\epsilon\le1$, and normalize to form $\pi_\epsilon$. The Hessian bound is now $\operatorname{diag}(I,\epsilon I)$. Apply the Brascamp--Lieb inequality to the linear function and let $\epsilon\downarrow0$. The coordinates have all finite moments since their absolute values were unchanged by gauging.
+
+For estimates involving all coordinates, notice that $|z|^2$ has under $\pi$ exactly the distribution of $\sum_i H_i^2/v$ in the original independent disorder. Hence for $0<\epsilon\le1/2$,
+\begin{equation}\label{e:rn}
+ \E_{\pi_\epsilon}\left(\frac{\dd\pi}{\dd\pi_\epsilon}\right)^2
+ =\E_\pi e^{-\epsilon |z|^2/2}\E_\pi e^{\epsilon |z|^2/2}
+ \le \exp(C n\epsilon^2).
+\end{equation}
+Indeed $\E_\pi e^{t z_i^2/2}$ equals $(1-t)^{-1/2}\exp(\alpha^2 t/(2(1-t)))$, and the terms linear in $t$ cancel.
+
+\begin{lemma}\label{l:net}
+Take the marks and rank bound $ne^{-\gamma d}$ of \cite[Section~2]{bridge}, allowing different mark functions at the roots as in \cite[Section~4]{sparse}. Take local tests $G_i(y,z)$, each on at most $d^{10}$ coordinates, with the lists of possible coordinates translates of one another. There is $\lambda>0$ such that if each supremum norm and Euclidean Lipschitz constant is at most $e^{\lambda d}$, then
+\[
+ n^{-1}\sum_i\left|\E[(F_i-\E F_i)G_i]\right|\le e^{-3\lambda d}.
+\]
+\end{lemma}
+
+\begin{proof}
+Reduce $\gamma$ to at most $1/2$ and set $\lambda=\gamma/100$. For fixed $|a_i|\le1$, $U_a=n^{-1}\sum_i a_i G_i$ has Lipschitz constant at most $d^5 e^{\lambda d}/\sqrt n$ by the multiplicity bound on the coordinate lists. Use $\epsilon=e^{-12\lambda d}$ and $r=e^{-4\lambda d}$. The Hessian criterion for the logarithmic Sobolev inequality under $\pi_\epsilon$ gives
+\[
+ \pi_\epsilon\{|U_a-\E_{\pi_\epsilon}U_a|>r\}
+ \le 2\exp(-c n d^{-10} e^{-22\lambda d}).
+\]
+By \eqref{e:rn} and Cauchy--Schwarz the same bound holds under $\pi$ after reducing $c$, since $e^{-24\lambda d}=o(d^{-10}e^{-22\lambda d})$. The difference of the two centering constants is at most $2r$ by the supremum bound.
+
+Choose signs removing the absolute values in the statement. The possible vectors of signed marks have a normalized Euclidean net of radius $e^{-6\lambda d}$ with log cardinality at most $n\exp(-\gamma d+o(d))$, as in \cite[Section~2]{bridge}. Use the preceding bound on each net vector. The union bound still gives probability at most $2\exp(-c' n d^{-10} e^{-22\lambda d})$, since $22\lambda<\gamma$. Thus the expected maximum of the absolute averages centered at their $\pi$ means is at most $4r$. The approximation error tested against $G_i-\E G_i$ is at most $2e^{-5\lambda d}$. This proves the assertion, including at $h^2=v$.
+\end{proof}
+
+\section{The compensation and sign average}
+
+We specify the changes to \cite[Sections~3--5]{bridge}. Use the same connected set $B$, the same signed internal densities and the same polynomial probes. The imposed field law on $B$ has denominator the product $N(h,v)$ density in its likelihood ratio. On the exterior draw $H'_j\sim N(h,v)$ independently and set $H_j=H'_j-\xi_j$, where $\xi_j=\sum_{i\in B:i\sim j}w_{ij}$. The exterior likelihood ratio in original coordinates is now
+\begin{equation}\label{e:R}
+ R=\exp\left(-\sum_{j\notin B}
+       \frac{2(H_j-h)\xi_j+\xi_j^2}{2v}\right).
+\end{equation}
+Exactly the same fourth-moment estimate holds by integrating first over $H_j-h$. On the positive first-sample event on $B$, put $\eta_j=\sum_{i\in B:i\sim j}s_{ij}y_{ij}$. Then $\xi_j=e_j\eta_j$ and
+\[
+ (H_j-h)\xi_j=(\sqrt v z_j-h e_j)\eta_j .
+\]
+
+Keep the indicator of $e_i=+1$ for $i\in B$ inside the probe. Truncate the complete probe as in the likelihood lemma of \cite{bridge}, in particular truncating \eqref{e:R} at $e^{\lambda d/2}$. The absolute error bounds hold in original coordinates before summation over the signs, since the centered fields have exactly the original centered Gaussian laws. For each fixed sign pattern on the affected coordinates the truncated expression in $y,z$ has supremum and Lipschitz bounds $e^{\lambda d/2+\lambda_1d+o(d)}$, where $\lambda_1=\lambda/20$, by the same cutoff and product estimates. The shift $h$ is fixed, and on the cutoff box the gradient of the log likelihood remains polynomial in $d$.
+
+Average this expression conditionally over the affected signs using the probabilities from \eqref{e:g}. This is valid in a product with any old mark, since the mark uses only relative spin products. In particular the probability of the positive event on $B$ is $\prod_{i\in B}(1+\tanh(\alpha z_i))/2$ and need not be constant. The Lipschitz bound after averaging grows by at most a polynomial factor. Indeed the total variation distance between two product sign laws on the affected sites is bounded by the sum of the distances of their marginals, each at most $|\alpha|\,|z_i-z_i'|/2$. The averaged probe therefore satisfies Lemma~\ref{l:net}. This gives the likelihood estimate with the same positive exponential accuracy as in \cite{bridge}, decreasing the constants if needed.
+
+The field quadrature density ratios and first derivatives are still bounded by $\exp(C m^2)$ at order $m$, since their supports satisfy $|u|=O(m)$ and $h$ is fixed. The subsequent cancellation estimates condition on the exterior disorder, and use only the Gaussian crossing rows, their variance bounds and the cancellation $H_j+\xi_j=H'_j$. The extracted exterior model now has exactly the shifted field distribution. This proves the identity and comparison claimed in Theorem~\ref{t:main}.
+
+Finally, \eqref{e:bond} gives the same strength gradient estimate used in \cite[Section~3]{sparse}. The estimates of \cite{sparse,optimal} otherwise require just the local array theorem in the relevant field and the averaged identity. In the final parameter-net argument include $h$ as an extra coordinate, using the $O(n)$ bound on the derivative of a bounded two-sample expectation with respect to the mean field. Nets on the compact part of $|h|\le\sqrt v$ can be taken internal. Their cardinality at mesh $n^{-2}$ is still $\exp(O(d))$. This gives the simultaneous assertion of Theorem~\ref{t:main}.
+
+\section{A shifted mean in the averaged path comparison}
+
+The Gaussian shift does not impose any further restriction in the insertion and second moment method of \cite{long}.
+
+\begin{proposition}\label{p:path}
+For every fixed $h\in\R$ and $v>0$, the random-path comparison in \cite[Theorem~1.1]{long} with independent $N(h,v)$ site fields follows by the same argument as for the centered fields. In using this statement we take as inputs the geometric and deterministic expansion bounds of that proof. The test on the spin list may be arbitrary and need not be gauge invariant.
+\end{proposition}
+
+\begin{proof}
+Write $\phi_v(y-h)$ for the ordinary field density. In the ordered insertion rule one still subtracts the new bond from the field of each already present neighbor. The positive-spin multiplier remains one after dividing by the common factor. The polynomial extrapolation is in $x=\exp(-2u)$, where $u$ is the actual imposed field, with precisely the same quadrature measures as before. The bounds for the last bounded set of insertions are uniform in the preceding disorder, so the law of that disorder is immaterial there.
+
+For the averaged prefix likelihood use the reference density $\phi_v(y-h)$ off the fixed vertices and $\phi_{\log d}(y-h)$ on them. The ordinary density before the compensating shift is now $\phi_v(y-h)$ at the vertices outside the prefix. Write $\xi_i,\xi'_i$ for the two compensating row sums as in \cite[Section~3]{long}. The product of the two likelihood factors integrated in the field coordinate gives the following cases.
+\begin{enumerate}
+\item Off both prefixes the factor remains $\exp(\xi_i\xi'_i/v)$ by the change of variable $y\mapsto y-h$.
+\item On the first prefix alone, with insertion measure $f_i(u)\dd u$, the factor is
+\[
+ \int f_i(u)\exp\left\{-\frac{2(u-\xi_i-h)\xi'_i+(\xi'_i)^2}{2v}\right\}\dd u .
+\]
+It equals the mass of the letter if $\xi'_i=0$. Subtracting this mass in the other cases gives exactly the same estimate because $|u-h|=O(\sqrt{\log d})$ on the quadrature supports. In particular noncontact difference letters still cancel exactly. The formula with the prefixes exchanged is identical after exchanging the shifts.
+\item On both prefixes the reciprocal reference density is evaluated at $u-\xi_i$. The change in its exponent due to the fixed mean is bounded by $C_h(1+|u|+|\xi_i|)$, with constants allowed to depend on $v$. This is absorbed in $d^{o(1)}\exp(C_{h,v}\xi_i^2)$ because $|u|=O(\sqrt{\log d})$. Thus the low-letter power cost still has arbitrarily small exponent for a sufficiently small low-order coefficient, and the high-letter cost remains bounded by a fixed power.
+\end{enumerate}
+
+On a fixed common vertex the extra factor $d^{o(1)}$ is harmless since the number of such vertices is bounded. On all other common vertices absorb it into the slack of the power estimates before summing over contacts. The row variances, independence and covariance terms for the two paths are unchanged. Thus the pair-likelihood estimate holds with the same form and the remaining geometric summation and stopping argument apply.
+\end{proof}
+
+This extension of the random-path comparison uses only the ordinary, ungauged input distributions. It does not enlarge the range $h^2\le v$ in Theorem~\ref{t:main}.
+
+\begin{thebibliography}{9}
+\raggedright
+\bibitem{bridge} EA project. Long paths as probes of joint overlaps. \texttt{EA\_bridge.tex}.
+\bibitem{long} EA project. Averaged path deletion. \texttt{EA\_long\_deletion.tex}.
+\bibitem{sparse} EA project. Global overlap saturation on a sparsely modified product torus. \texttt{EA\_sparse\_torus.tex}.
+\bibitem{optimal} EA project. Global saturation by changing only $O(n/d)$ sites. \texttt{EA\_sparse\_optimal.tex}.
+\end{thebibliography}
+\end{document}

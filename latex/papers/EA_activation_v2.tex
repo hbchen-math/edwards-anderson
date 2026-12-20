@@ -1,0 +1,349 @@
+\documentclass[11pt]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,booktabs,microtype}
+\usepackage[a4paper,margin=1.08in]{geometry}
+\usepackage[colorlinks=true,allcolors=blue]{hyperref}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{proposition}[theorem]{Proposition}
+\newcommand{\E}{\mathbb E}
+\newcommand{\PP}{\mathbb P}
+\newcommand{\R}{\mathbb R}
+\newcommand{\Var}{\operatorname{Var}}
+\newcommand{\tr}{\operatorname{tr}}
+\newcommand{\op}{\mathrm{op}}
+\newcommand{\HS}{\mathrm{HS}}
+\newcommand{\one}{\mathbf 1}
+\newcommand{\av}[1]{\langle #1\rangle}
+\newcommand{\dd}{\,\mathrm d}
+\numberwithin{equation}{section}
+\setlength{\emergencystretch}{1em}
+
+\newcommand{\EE}{\mathcal E}
+\newcommand{\cP}{\mathcal P}
+\newcommand{\cU}{\mathcal U}
+\newcommand{\FF}{\mathcal F}
+\newcommand{\norm}[1]{\|#1\|_{2,n}}
+\title{A cavity lower bound by random activation of sites\\
+\large Parisi pressure on diffuse graphs and comparison with complete multi-species models}
+\author{EA project research draft}
+\date{17 December 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+We obtain a quantitative lower bound by varying the density of active sites while preserving the expected variance incident to an active site. A small optimized hierarchical field makes the overlap of the neighbors of a vertex close to a scalar path. This allows the cavity calculation in the original finite graph. A scalar convexity inequality and a weighted Jensen inequality suffice even on bipartite graphs. The error below the Parisi value on a regular graph of degree $D$ is at most $C D^{-1/12}\log(eD)$ at bounded parameters. For heterogeneous variances and fields we compare the pressure in both directions to that of the complete multi-species model obtained by replicating each vertex. No assumption on the support of the Parisi measure enters the argument.
+\end{abstract}
+
+\section{Results}
+Let $S$ be a symmetric matrix with nonnegative entries, zero diagonal and row sums $s_i\le1$. Write $\bar f=n^{-1}\sum_i f_i$, $a_i=\sum_l S_{il}^2$, $a=n^{-1}\sum_i a_i$, and $B=\beta^2$. Use independent standard normal variables $J_{il}$ for $i<l$ and $g_i$ for the sites. Set
+\begin{equation*}
+ p_S=\frac1n\E\log\sum_{\sigma\in\{-1,1\}^n}
+ \exp\left(\beta\sum_{i<l}\sqrt{S_{il}}J_{il}\sigma_i\sigma_l+
+                \sum_i(h_i+\sqrt{v_i}g_i)\sigma_i\right).
+\end{equation*}
+All constants $C$ below are uniform under $B+|h_i|+v_i\le M$, $v_i\ge0$, and may depend on $M$. Put $e(a)=a^{1/12}\log(e/a)$ for $0<a\le1$ and $e(0)=0$.
+
+\begin{theorem}\label{t:main}
+For $h_i=h$ and $v_i=v$, with $P_*$ the scalar SK Parisi value in this normalization,
+\begin{equation}\label{e:main}
+ P_*-C\{1-\bar s+e(a)\}\le p_S\le P_*+Ca^{1/6}.
+\end{equation}
+For general fields let $p_{S,N}$ be the pressure per spin obtained by replacing each site by $N$ copies with the same parameters and using the variance matrix $S_{il}/N$ for each pair of copies at sites $i,l$, with all input normals independent. Then $p_{S,\infty}=\lim_{N\to\infty}p_{S,N}$ exists and
+\begin{equation}\label{e:complete}
+ p_{S,\infty}-C e(a)\le p_S\le p_{S,\infty}+Ca^{1/6}.
+\end{equation}
+\end{theorem}
+
+The homogeneous upper bound is Theorem~1.1 of \cite{finite}. We use the finite upper estimate of \cite{hetero} for the second assertion. The proofs of these estimates use the enriched comparison of Aronow and Lopatto \cite[Sections 3--4]{al} as a starting point. Their lower bound for tori and hypercubes uses message passing and a planted system. Here the lower bound comes from comparing the increment of the pressure with a one-spin recursion. We use only the Gaussian and scalar estimates of the companion papers, including the overlap estimate of \cite{row}. In particular we do not use the critical-value theorem quoted in the last section of \cite{hetero}.
+
+\paragraph{The idea.}
+Give each site an independent probability $t$ of being active and multiply the bond variances between active sites by $1/t$. Differentiation in $t$ gives the gain of activating one site and the cost of decreasing all variances. The first term sees overlaps averaged over a row of $S$. The second sees a product along an edge. They match through a family of approximate scalar fixed point equations. To make the approximation quantitative we put all the indicators in the first level of a finite Gaussian recursion. Inactive signs remain present in the sum. This keeps their squares equal to one in the Hessian estimate, while the total variance of their auxiliary fields is only $O(w)$ for mesh $w$.
+
+
+\section{Scalar quantities}
+Take $K\ge1$, $w=1/(K+1)$ and $\nu_j=jw$. For a nonnegative nondecreasing vector $A=(A_0,\ldots,A_K)$ and a standard normal $G$ set
+\begin{align*}
+ \phi_K(x)&=\log(2\cosh x),\\
+ \phi_{j-1}(x)&=\nu_j^{-1}\log\E\exp\{\nu_j\phi_j(x+\sqrt{A_j-A_{j-1}}G)\},\\
+ \Psi_i(A)&=A_K/2-\E\phi_0(h_i+\sqrt{A_0}G).
+\end{align*}
+Start at $X_0=h_i+\sqrt{A_0}G$ and use Gaussian transitions of variance $A_j-A_{j-1}$ from $x$ to $y$ tilted by $\exp\{\nu_j(\phi_j(y)-\phi_{j-1}(x))\}$. Put $T_i(A)_j=\E\phi'_j(X_j)^2$ under this law. Use $(b,c)=w\sum_{j=0}^K b_jc_j$, also written as an integral by identifying each entry with its value on $[jw,(j+1)w)$. Write $[b,c]=n^{-1}\sum_i(b_i,c_i)$ and $(Sb)_i=\sum_l S_{il} b_l$.
+
+By \cite[Sections 6--7]{finite}, $T_i(A)$ is ordered in $[0,1]$, the derivative of $\Psi_i$ is $T_i(A)/2$ in this pairing, including admissible one-sided derivatives, and $z\mapsto\Psi_i(z^2)$ is convex on ordered nonnegative vectors. Thus
+\begin{equation}\label{e:support}
+ \Psi_i(U)\ge\Psi_i(A)+(T_i(A)\sqrt A,\sqrt U-\sqrt A).
+\end{equation}
+The derivative gives the Lipschitz bound $\frac12\int |U-A|$. Repetition of coordinates on a refined mesh leaves the value and repeated responses unchanged. Thus $\Psi_i$ extends to bounded nonnegative nondecreasing paths by step approximation, and \eqref{e:support} holds for every such $U$ at mesh paths $A$.
+
+For ordered paths $q_i$ into $[0,1]$ define $A_i(q)=v_i+B(Sq)_i$ and
+\begin{equation}\label{e:trial}
+ \cU(q)=B\bar s/4+\bar v/2-\frac1n\sum_i\Psi_i(A_i(q))+\frac B4[q,Sq].
+\end{equation}
+The constant $v_i$ here is present even on the first interval. For common fields write $\Psi$ for the common function. The scalar Parisi value is
+\begin{equation}\label{e:parisi}
+ P_*=\inf_z\{B/4+v/2-\Psi(v+Bz)+B(z,z)/4\},
+\end{equation}
+over ordered paths into $[0,1]$. The path is the quantile of the trial measure. The recursion on intervals of constant cumulative mass and the final interval of mass one give \eqref{e:parisi} as in \cite[Section 9]{finite}. For a general first quantile $z_0$, the interval below $z_0$ has zero mass and adds precisely $Bz_0$ to the outer variance.
+
+\section{A marked cascade}\label{s:marks}
+
+We recall the facts needed about the cascade, including the conditioning of spins on the depth of a common ancestor. Use the same integer $K\ge1$. Set $\zeta_j=(j+1)/(K+1)$ for $0\le j<K$ and $w=\zeta_0$. At each vertex of depth $j<K$ on the tree with countably many children place an independent Poisson point process on $(0,\infty)$ with intensity $\zeta_j u^{-1-\zeta_j}\dd u$. Its atoms are the edge weights to the children. Each non-root vertex receives additionally a random mark, independent of all edge weights and conditionally independent of other branches given ancestor marks, with the same transition rule at each depth. The root is deterministic. For a leaf $\alpha\in\mathbb N^K$, write $W_\alpha$ for the product of its edge weights and $\pi_\alpha=W_\alpha/\sum_\gamma W_\gamma$.
+
+Let $Z_\alpha>0$ be a function of marks along a path, with all positive moments finite as will be the case for our finite Gaussian partition sums. The leaf sampling weights are proportional to $\pi_\alpha Z_\alpha$. Write $X_K=\log Z_\alpha$ and, recursively using the mark at level $j+1$,
+\begin{equation}\label{e:markrec}
+ X_j=\zeta_j^{-1}\log \E_{j+1} e^{\zeta_j X_{j+1}} .
+\end{equation}
+The following facts will be used.
+\begin{enumerate}
+\item For $L=\log\sum_\alpha\pi_\alpha Z_\alpha$, one has $\E L=X_0$ and $\Var L\le C_K$ independently of the marks and system size.
+\item Draw two leaves independently from the sampling weights conditionally on the tree and marks. Their common prefix length $k$ is uniform on $\{0,\ldots,K\}$ after averaging. Conditional on $k$, the two mark paths share the first $k$ transitions and are independent thereafter, with each transition law tilted by $e^{\zeta_j(X_{j+1}-X_j)}$.
+\end{enumerate}
+
+Here are the details. The sum of the atoms of a Poisson process of intensity $c\gamma u^{-1-\gamma}\dd u$ for $0<\gamma<1$ has Laplace transform $e^{-c\Gamma(1-\gamma)t^\gamma}$. It is almost surely positive and finite, has finite moments of all positive orders below $\gamma$ and finite second log moment. The moment assertions follow by integrating $1-\E e^{-tX}$ against $t^{-1-p}\dd t$ for $0<p<\gamma$ and $\E e^{-tX}$ against $t^{p-1}\dd t$ for negative moments of order $-p$. Multiplying its atoms by independent copies of a positive variable $V$ with finite $\gamma$ moment multiplies $c$ by $\E V^\gamma$, by the Poisson mapping theorem. Applying this observation from the bottom up proves that $W=\sum W_\alpha$ is such a stable sum of index $\zeta_0$, since the indices increase strictly.
+
+Multiply each edge weight from level $j$ by $e^{X_{j+1}-X_j}$. Conditional on ancestor marks the transformed weights have unchanged intensity and carry independent marks with the tilted transition law by \eqref{e:markrec}. Reordering children by these weights recursively gives an ordinary cascade independent of the reindexed tilted mark tree. The transformed total weight $\widetilde W$ then has the law of $W$ and $L=X_0+\log\widetilde W-\log W$, proving the expectation and variance bounds. Sampling uses the transformed weights alone. For $1\le j\le K$, the total weights below all prefixes at level $j$ are conditionally a Poisson process of index $\zeta_{j-1}$ given earlier transformed edge weights. This follows by multiplying by the subtree weights and superposing the processes of the parents. The scale is finite almost surely since the sum of the $\zeta_{j-1}$ powers of the parent weights is finite by the same stable sum argument with indices $\zeta_\ell/\zeta_{j-1}$ for $\ell<j-1$. For an atom sum $X=\sum u$ of index $\gamma$, the expected sum of normalized squares is
+\begin{equation*}
+ \E\sum_u (u/X)^2
+ =\int_0^\infty t e^{-c\Gamma(1-\gamma)t^\gamma}
+     c\gamma\Gamma(2-\gamma)t^{\gamma-2}\dd t=1-\gamma
+\end{equation*}
+by the Poisson integration formula. Thus $\mathbb P(k\ge j)=1-\zeta_{j-1}$. The probabilities and the conditional mark laws follow.
+
+
+\paragraph{Gaussian comparisons.}
+Take $Z_\alpha$ to be a sum over spins of exponentials at leaf $\alpha$. Each sample draws a leaf as above, then a spin with the corresponding Gibbs weights. Write $\EE$ for expectation including the tree, all inputs and conditionally independent samples. Vary a Gaussian term whose covariance derivative $D$ may depend on other marks, including the indicators, conditioning on those marks for Gaussian differentiation. Write $D_{ab}$ for evaluation on samples $a,b$ and $b_j$ for a change of deterministic exponent per unit parameter on sample $j$. Then
+\begin{equation}\label{e:price}
+ \partial X_0=\EE b_1+\tfrac12\EE(D_{11}-D_{12}).
+\end{equation}
+For a bounded observable $f$ of $m$ samples independent of the interpolation parameter and the varying Gaussian coordinates at fixed indices and spins,
+\begin{equation}\label{e:rep}
+ |\partial \EE f|\le C_m\EE\left[|f|
+ \left(\sum_{j\le m+2}|b_j|+\sum_{j,l\le m+2}|D_{jl}|\right)\right].
+\end{equation}
+One differentiation of a Gibbs average inserts $\sum_{j\le m} b_j-m b_{m+1}$. For covariance differentiation take two such derivatives in exponent coordinates, the second with $m+1$ samples, contract with $D/2$ and take absolute values. This gives \eqref{e:rep}, and differentiating the logarithm gives \eqref{e:price}. These identities follow first on finite trees, retaining a finite number of children at every vertex in order of decreasing original edge weight. Leaf sums converge under increasing finite truncations by positivity and integrability conditional on the weights. For fixed $n,K$ the logarithms have integrable bounds by a single leaf below and the full sum above, using the finite log moments of the weights and Gaussian exponential moments. The differentiated bounds have bounded kernels here at fixed positive activation parameter. Passing in the integrated identities and using continuity proves the formulas for full trees.
+
+
+\section{Activating sites in a fixed graph}
+For $w\le t\le1$, let the first mark contain independent Bernoulli indicators $\epsilon_i$ of mean $t$, as well as all the independent standard normals $J_{il},g_i$. In addition introduce at each level $j$ independent standard normals $z_{ij}$, independent of the first inputs. Use the exponent
+\begin{align}
+ H={}&\frac{\beta}{\sqrt t}\sum_{i<l}\sqrt{S_{il}}J_{il}\epsilon_i\epsilon_l
+                 \sigma_i\sigma_l+\sum_i\epsilon_i(h_i+\sqrt{v_i}g_i)\sigma_i
+                 -\sum_i(1-\epsilon_i)\log 2\nonumber\\
+   &+\sum_{i,j}\sqrt{d_{ij}}z_{ij}\sigma_i .\label{e:H}
+\end{align}
+Each leaf sums over all signs. With $d_{ij}\ge0$ write $X_0(t,d)$ for the resulting recursion. Put
+\begin{equation}\label{e:envelope}
+ F(t)=\max_d\left\{\frac{X_0(t,d)}n-
+       \frac1n\sum_{i,j}\left(\frac34 d_{ij}+w^2e^{-d_{ij}/w^2}\right)\right\}.
+\end{equation}
+At an optimizer $0<d_{ij}\le w^2\log 4$ by \cite[Theorem 1.1]{row}. In particular the maximum is attained in a fixed compact box. In this section take $a\le C_0 w^6$ for an absolute $C_0$. Write $U_i=\one_{\{k\ge1\}}\sigma_i^1\sigma_i^2$, $p_i(j)=\EE(U_i\mid k=j)$. The same theorem gives
+\begin{equation}\label{e:conc}
+ \frac1n\EE\|S(U-p(k))\|_2^2\le Cw .
+\end{equation}
+Here the random vector consisting of the first line of \eqref{e:H} over the spin configurations is a level-one input with all exponential moments, as required.
+
+Hold a maximizing $d$ fixed at the current $t$. Denote by $X_0^{i,b}$ and $\EE^{i,b}$ the log recursion and sample expectation with indicator $i$ forced to $b\in\{0,1\}$ at every first vertex. Put $\Delta_i=X_0^{i,1}-X_0^{i,0}$ and $\pi_i=\EE\epsilon_i^1$. For $j\ge1$ define
+\begin{equation*}
+ q_i(j)=\EE^{i,1}(U_i\mid k=j),\qquad q_i(0)=0,\qquad r_i=(Sq)_i .
+\end{equation*}
+Each $q_i$ is nondecreasing in $[0,1]$, by the martingale of conditional means along one tilted path. At $k\ge1$ both samples have the same indicators. For any pair observable of the paths and signs, conditioning also on $\epsilon_i^1=b$ gives exactly the forced pair law at that depth by the tilted transition rule. This conditioning statement is used only for $t<1$. At $t=1$ we use the forced laws by definition. The probability of this condition is $\pi_i$ or $1-\pi_i$, independently of $k$ on the positive depths.
+
+
+\begin{lemma}\label{l:coins}
+For $w\le t<1$ one has
+\begin{equation}\label{e:coin}
+ |\pi_i-t|\le Cw,\quad
+ |\EE\epsilon_i^1\epsilon_l^1-t^2|\le Cwt\quad(i\ne l),\quad
+ |\Delta_i|\le C .
+\end{equation}
+If $L_i=\sum_l S_{il}\epsilon_l^1$, then
+\begin{equation}\label{e:load}
+ \EE|L_i-ts_i|\le C(\sqrt{a_i}+w).
+\end{equation}
+The last bound holds also when site $i$ is forced and its incident bond variances are multiplied by any number in $[0,1]$, with additional independent Gaussian increments and bounded deterministic fields on this site.
+\end{lemma}
+\begin{proof}
+Fix the other indicators. Flipping an unforced indicator changes the log recursion by at most $C/t$. Indeed the deterministic change is bounded, the diagonal change in covariance is bounded by $C/t$, and the same holds in absolute value for every pair. Apply \eqref{e:price} along a linear interpolation. This applies also to flips at $l\ne i$ in the modified models. For a tilted path the conditional odds given all other indicators are the prior odds $t/(1-t)$ multiplied by the exponential of $w$ times this difference, by the first logarithmic average. Therefore the conditional probability differs from $t$ by at most $Ct(w/t)e^{Cw/t}\le Cw$. Sequential conditioning gives the same bounds. In particular the probability is at most $Ct$, yielding the pair estimate in \eqref{e:coin} by conditioning. Using common uniform random variables at each sequential choice sandwiches the unforced indicators between independent Bernoulli families with parameters $(t-Cw)_+$ and $(t+Cw)\wedge1$. Both weighted sums have standard deviation at most $\sqrt{a_i}$. Since $S_{ii}=0$, this proves \eqref{e:load}.
+
+To estimate $\Delta_i$, interpolate in the deterministic exponent change, site variance and incident bond variances at site $i$. The only potentially large covariance is bounded in absolute value by $BL_i/t$ on the diagonal and on pairs sharing the first mark, and is zero on other pairs. By the one-indicator bound above $\EE L_i\le Ct$ throughout. Formula \eqref{e:price} gives the remaining estimate.
+\end{proof}
+
+Put $V_l=\epsilon_l^1 U_l$. Define
+\begin{equation*}
+ f_i=|(SV)_i-t r_i(k)|.
+\end{equation*}
+At depth zero this equals zero. We claim
+\begin{equation}\label{e:base}
+ n^{-1}\sum_i\EE f_i\le C\sqrt w .
+\end{equation}
+Indeed given the first indicators, an inactive spin separates from all others in every remaining logarithmic average and in the tilted Gaussian law. At a positive depth its conditional pair mean averaged over marks with the indicators fixed belongs to $[0,Cw]$. To see this, the terminal mean is the hyperbolic tangent of its auxiliary field $Y$. The second moment of $Y$ is at most $Cw$ under the tilted transitions. Under the original Gaussian law its variance is at most $w\log 4$, and the product of the tilt densities has bounded second moment. For the latter assertion, each log recursion is one-Lipschitz in the accumulated field, so Gaussian concentration and Jensen bound the conditional second moment of each density by $e^{2\nu_j^2 d_{ij}}$. The conditional pair mean is bounded by the second moment of the terminal mean by Jensen. Thus $|p_i(j)-t q_i(j)|\le Cw$ by \eqref{e:coin}. Given the indicators and positive depth, inactive spin pairs are independent across inactive sites after averaging over their separate marks. Consequently $\EE|(S(U-V))_i|\le Cw+\sqrt{a_i}$. This and \eqref{e:conc} prove \eqref{e:base}.
+
+
+\section{The one-site comparison}
+We transfer \eqref{e:base} to a calculation in the forced system. A large conditional star variance at small $t$ requires care. In particular a bound exponential in $1/t$ would lose the claimed power.
+
+\begin{lemma}\label{l:star}
+At each site $i$ consider the two forced laws. Also consider interpolating from the active law to one in which the incident bonds are removed and replaced by an independent Gaussian field at $i$ with cumulative variances $B r_i(j)$ through level $j$. Retain the original field of variance $v_i$ at the first level. Uniformly over these laws, with separate choices permitted at each site,
+\begin{equation}\label{e:forced}
+ \frac1n\sum_i\EE^{\rm modified}_i f_i\le C\sqrt w .
+\end{equation}
+\end{lemma}
+\begin{proof}
+Interpolate first between the two forced systems, varying linearly the deterministic term and covariance at $i$, and then between the active and replacement systems, varying linearly the covariance. The indicator at $i$ can be treated as a fixed label in both interpolations since neither $f_i$ nor the other edges use it. Along either segment, the covariance derivative on samples $u,l$ satisfies
+\begin{equation*}
+ |D_{ul}|\le C\left(1+\frac{(L_i^{u}-ts_i)_+}t\right),
+ \qquad L_i^{u}=\sum_j S_{ij}\epsilon_j^{u}.
+\end{equation*}
+Indeed the incident term vanishes unless the samples share level one. Apply \eqref{e:rep} to the nonnegative $f_i\le2$, using \eqref{e:load} on the excess and retaining the observable for the constant part. In the segment parameter $x$,
+\begin{equation*}
+ |\partial_x\EE_x f_i|\le C\EE_x f_i+C(\sqrt{a_i}+w)/t .
+\end{equation*}
+At least one of the two initial forced laws has expectation at most $\EE f_i$ by the conditional mixture at positive depth. Integrating from this endpoint in either direction costs a bounded factor. For $t\ge\sqrt w$, averaging proves \eqref{e:forced}. For $w\le t<\sqrt w$ we use instead $f_i\le L_i+t$ and the one-indicator estimate $\EE_x L_i\le Ct$.
+\end{proof}
+
+Define $\widehat A_i$ by $\widehat A_i(0)=0$ and $\widehat A_i(j)=v_i+B r_i(j)$ for $j\ge1$. Put $\widehat q_i(0)=0$ and $\widehat q_i(j)=T_i(\widehat A_i)_j$ for $j\ge1$. Set $\eta(t)=\sqrt w/t$.
+\begin{proposition}\label{p:star}
+At every optimizer the following estimates hold,
+\begin{align}
+ \frac1n\sum_i\left|\Delta_i-\left(\frac{v_i+B s_i}2-\Psi_i(\widehat A_i)\right)\right|
+     &\le C\eta(t),\label{e:gain}\\
+ \frac1n\sum_i\int_0^1|q_i-\widehat q_i|&\le C\eta(t).\label{e:fp}
+\end{align}
+\end{proposition}
+\begin{proof}
+In the replacement step, take the derivative in the direction from the scalar field to the actual bonds. For a diagonal input it is
+$B(L_i/t-r_i(K))$. For two distinct samples the covariance derivative is
+\begin{equation*}
+ B\sigma_i^1\sigma_i^2\big((SV)_i/t-r_i(k)\big).
+\end{equation*}
+The averaged absolute difference of the diagonal derivative from $B(s_i-r_i(K))$ is bounded by $C(\sqrt{a_i}+w)/t$ by \eqref{e:load}, and the off-diagonal error is controlled by Lemma~\ref{l:star}. Thus the gain in $X_0$ from the replacement system back to the active one is $B(s_i-r_i(K))/2$ up to errors of mean absolute value at most $C\eta(t)$. For bounded observables the deterministic part of the diagonal derivative can be subtracted in \eqref{e:rep}. Indeed in the twice differentiated formula a constant diagonal contributes the same number for each of the first $m$ terms, canceled by the $-m$ term. Pairs with distinct sample labels still use their full covariance, even on coincidences. Hence for every $|b(k)|\le1$ the expectation of $b(k)U_i$ changes by errors with the same bound, uniformly in the choices of $b$ at each site.
+
+
+The inactive and replacement models factor at $i$ in the recursion, sharing the same system on the other sites. Delete the auxiliary field at $i$ in these two models. Its covariance is at most $w\log4$ in absolute value, so \eqref{e:price} and \eqref{e:rep} give errors at most $Cw$ for the log sums and the tested expectations. The inactive factor now has log value zero. The replacement factor has log value $(v_i+B r_i(K))/2-\Psi_i(\widehat A_i)$. Its tested expectation is $(b,\widehat q_i)$ by the tilted transitions and differentiation of the one-spin recursion in the accumulated field. Adding the preceding diagonal correction gives \eqref{e:gain}. Taking $b(j)$ to be the sign of $q_i(j)-\widehat q_i(j)$ gives \eqref{e:fp}.
+\end{proof}
+
+\section{Differentiation in the density}
+\begin{proposition}\label{p:der}
+The function $F$ is absolutely continuous on $[w,1]$. At almost every $t$ the paths associated with any optimizer satisfy
+\begin{equation}\label{e:der}
+ |F'(t)-\cU(q)|\le C\eta(t).
+\end{equation}
+Also $F(w)\ge -w$ and $F(1)\le p_S+Cw$.
+\end{proposition}
+\begin{proof}
+The maximization is over a fixed compact box by \eqref{e:envelope}. At fixed $n,K$ the objective and its partial time derivative are continuous on the box for $w\le t\le1$. This follows by summing over the indicators at the first level and differentiating the Gaussian integrals, whose derivatives have exponential envelopes there. Thus $F$ is Lipschitz and at a differentiability point its derivative agrees with that at any maximizer by testing the same maximizer on both sides.
+
+Varying only the indicator probabilities, the contribution at site $i$ to the derivative of the unnormalized $X_0$ is
+\begin{equation*}
+ \frac{e^{w\Delta_i}-1}{w(1-t+t e^{w\Delta_i})}
+   =\Delta_i+O(w).
+\end{equation*}
+This follows from the first logarithmic average and \eqref{e:coin}. By \eqref{e:gain}, the mean of these contributions is
+\begin{equation*}
+ \bar v/2+B\bar s/2-\frac1n\sum_i\Psi_i(A_i(q))+O(\eta(t)),
+\end{equation*}
+since changing the initial coordinate costs at most $wv_i/2$. Differentiating the bond factor gives by \eqref{e:price} the additional normalized term
+\begin{equation}\label{e:link}
+ -\frac B{4nt^2}\sum_{i,l}S_{il}
+    \EE(\epsilon_i^1\epsilon_l^1-V_i V_l).
+\end{equation}
+The diagonal covariance part equals $-B\bar s/4+O(w/t)$ by \eqref{e:coin}, using the zero diagonal of $S$. For the rest,
+\begin{align*}
+ \frac1n\sum_i\EE |V_i((SV)_i-t r_i(k))|
+     &\le \frac1n\sum_i \pi_i\EE^{i,1} f_i\le Ct\sqrt w,\\
+ \frac1n\sum_i\EE V_i\, t r_i(k)
+     &=\frac tn\sum_i\pi_i(q_i,r_i)
+       =t^2[q,Sq]+O(tw).
+\end{align*}
+Here we used Lemma~\ref{l:star} and the exact forced law at positive depths. Combining with \eqref{e:link} gives \eqref{e:der}.
+
+At $t=w$ test $d=0$. Jensen bounds the recursion below by the expected log sum. The log sum is nonnegative for each realization by averaging the spin exponent under uniform signs, including the normalization for inactive sites. The penalty is at most $w$. At $t=1$ the auxiliary fields increase $X_0$ by at most $\sum_{ij} d_{ij}$ by \eqref{e:price}. Without them $X_0=w^{-1}\log\E Z^w$ for the original partition sum. The squared Gaussian Lipschitz constant of $\log Z$ is at most $n(B/2+\bar v)$. Gaussian concentration proves the claimed upper endpoint estimate.
+\end{proof}
+
+
+\section{Scalar selection and the homogeneous formula}
+Suppose the parameters are common to all sites. By \eqref{e:support} the function of a nonnegative ordered path $u$ with values
+\begin{equation*}
+ \Psi\big(0,v+Bu_1^2,\ldots,v+Bu_K^2\big)
+\end{equation*}
+is convex. Indeed $\sqrt{v+Bx^2}$ is convex and increasing for $x\ge0$, and the outer function in the square roots is coordinatewise nondecreasing between ordered paths by its derivative. Its supporting derivative at $u=\sqrt{r_i}$ in the pairing is $B\widehat q_i\sqrt{r_i}$, also when some entries vanish. Set $z_i=q_i^{2/3} r_i^{1/3}$ pointwise. This is an ordered path into $[0,1]$. Changing the initial coordinate back to $v$ on both sides gives
+\begin{equation*}
+ \Psi(v+Bz_i)\ge\Psi(v+B r_i)
+    +B(q_i\sqrt{r_i},\sqrt{z_i}-\sqrt{r_i})
+    -B\int|q_i-\widehat q_i|-Cw .
+\end{equation*}
+Use $q_i\sqrt{r_i z_i}=z_i^2$. Substitution into \eqref{e:trial} using \eqref{e:parisi} and \eqref{e:fp} yields
+\begin{equation}\label{e:positive}
+ \cU(q)\ge P_*-\tfrac B4(1-\bar s)
+      +\tfrac{3B}4\{[z,z]-[q,Sq]\}-C\eta(t).
+\end{equation}
+
+At each depth the expression in braces after spatial averaging is nonnegative. For $q_i>0$ and $r_i>0$ use $x^{1/3}-1\ge(\log x)/3$ with $x=q_i/r_i$. Thus
+\begin{align*}
+ \sum_i(z_i^2-q_i r_i)
+ &\ge\frac13\sum_{i,l}S_{il} q_i q_l\log(q_l/r_i)\\
+ &\ge0 .
+\end{align*}
+In the first line symmetry replaces $\log q_i$ by $\log q_l$ after summation. In the second line apply Jensen to $x\log x$ at each $i$, with weights $S_{il}$ and missing weight $1-s_i$ at zero. Terms of zero weight in the first line are set to zero, and rows with $r_i=0$ contribute zero. This is where symmetry and substochasticity suffice in place of a spectral sign.
+
+Integrate \eqref{e:der} using \eqref{e:positive} and the endpoint bounds. The integral of $\eta$ is $\sqrt w\log(1/w)$. Since $|P_*|\le C$, we get the lower bound in \eqref{e:main} by taking $K+1=\max(2,\lceil a^{-1/6}\rceil)$ when $a>0$, with $C_0=64$ in \eqref{e:conc}. If $a=0$ send $K$ to infinity. This proves the first assertion of Theorem~\ref{t:main}.
+
+
+\section{Heterogeneous fields and a variational formula}
+Define a nonnegative defect at a family $q$ of ordered paths into $[0,1]$ by
+\begin{equation*}
+ \delta_i(q)=\sup_U\{\Psi_i(A_i(q))+(q_i\sqrt{A_i(q)},\sqrt U-\sqrt{A_i(q)})-\Psi_i(U)\},
+\end{equation*}
+with $U$ any bounded nonnegative nondecreasing path. The choice $U=A_i(q)$ gives zero. Define
+\begin{equation}\label{e:minimum}
+ P(S)=\inf_q\left\{\cU(q)+\frac1n\sum_i\delta_i(q)\right\}.
+\end{equation}
+This quantity is bounded by constants depending only on $M$. Indeed $\cU$ is uniformly bounded by scalar Lipschitz continuity, and at $q=0$ monotonicity gives $\delta_i(0)\le v_i/2$.
+
+\begin{lemma}\label{l:defect}
+At every optimizing family in \eqref{e:envelope}, $P(S)\le\cU(q)+C\eta(t)$.
+\end{lemma}
+\begin{proof}
+Use $b_i=q_i\wedge\widehat q_i$, the coordinatewise minimum. Write $A'_i=A_i(b)$. On the positive depths $A'_i\le\widehat A_i$. On the first interval $b_i=0$. Thus
+$b_i\sqrt{A'_i}\le T_i(\widehat A_i)\sqrt{\widehat A_i}$ everywhere, including on the first interval. Dropping the nonnegative surplus paired with $\sqrt U$ in \eqref{e:support} gives
+\begin{equation*}
+ \delta_i(b)\le \Psi_i(A'_i)-\Psi_i(\widehat A_i)
+            +(\widehat q_i,\widehat A_i)-(b_i,A'_i).
+\end{equation*}
+The replacement of $T_i$ by $\widehat q_i$ on the right uses $\widehat A_i(0)=0$. By \eqref{e:fp}, both the mean $L^1$ distances from $b$ to $q$ and to $\widehat q$ are at most $C\eta(t)$. Since the column sums of $S$ are at most one, the mean $L^1$ distance from $A'$ to $\widehat A$ is at most $C(w+\eta(t))$. Hence the average defect and $|\cU(b)-\cU(q)|$ are at most $C\eta(t)$, as asserted. The use of the minimum is important since the supremum defining the defect allows arbitrarily large $U$.
+\end{proof}
+
+\begin{proof}[Proof of \eqref{e:complete}]
+Integrating \eqref{e:der} with Lemma~\ref{l:defect} as in the homogeneous case gives $p_S\ge P(S)-Ce(a)$. By \cite[Theorem 1.1, including its defect estimate]{hetero},
+\begin{equation*}
+ p_S\le\cU(q)+\frac1n\sum_i\delta_i(q)+Ca^{1/6}
+\end{equation*}
+for every $q$ of finite defect. The hypotheses there hold with deterministic site fields $h_i$ and initial variances $v_i$. This gives $p_S\le P(S)+Ca^{1/6}$.
+
+For the copied graph the lower proof only needs a small change. In Lemma~\ref{l:defect}, the response $\widehat q_{i,k}$ is the same for every copy $k$ of site $i$, since the interaction rows and site parameters agree. Average the paths $q_{i,k}$ over copies, obtaining $q_i^{\rm av}$. This leaves $r$, and hence $\widehat q$, unchanged on the copies. The value of $\cU$ on the copied graph equals that of $\cU(q^{\rm av})$ on the original graph, by the explicit double sum. The discrepancy in \eqref{e:fp} only decreases on averaging. Lemma~\ref{l:defect} with the averaged paths therefore gives the same lower bound using $P(S)$, now with error $C e(a/N)$ since the mean squared row norm is $a/N$. For the reverse bound repeat any trial family on the copies, keeping its average defect unchanged. This yields
+\begin{equation*}
+ P(S)-C e(a/N)\le p_{S,N}\le P(S)+C(a/N)^{1/6}.
+\end{equation*}
+Taking $N$ to infinity proves $p_{S,\infty}=P(S)$ and \eqref{e:complete}.
+\end{proof}
+
+
+\begin{corollary}\label{c:exact}
+For fixed $S$ the infimum in \eqref{e:minimum} is attained by ordered paths $q$ with zero defect at every site. Consequently $p_{S,\infty}$ is the minimum of $\cU(q)$ over these families.
+\end{corollary}
+\begin{proof}
+In the copied graph use $w\to0$ as $N\to\infty$ with $a/N\le64w^6$. At differentiability points,
+$F'(t)-P(S)+C\eta(t)\ge0$ for a fixed sufficient $C$, and the integral of this quantity on $[w,1]$ tends to zero by the endpoint estimates and convergence of $p_{S,N}$. Choose a differentiability point in $[1/3,2/3]$ where it tends to zero. The averaged paths at these points satisfy $\cU(q^{\rm av})\to P(S)$, and the modified paths $b$ in Lemma~\ref{l:defect} do also, with mean defect tending to zero. By Helly selection take a subsequence converging in $L^1$ at each of the finitely many sites. The functional $\cU$ is continuous. Each defect is lower semicontinuous, being the supremum of continuous functions for fixed bounded $U$ by the square-root inequality $|\sqrt x-\sqrt y|\le\sqrt{|x-y|}$. Thus every defect vanishes at the limiting family.
+\end{proof}
+
+\paragraph{What the argument identifies.}
+The paths used in the proof describe the optimized, randomly activated recursion. Their construction proves the scalar pressure formula on nearly stochastic diffuse arrays, including the hypotheses on the pressure in the companion work on two systems. Neither the concentration estimate at auxiliary fields nor the compactness argument alone identifies the overlap distribution of the unperturbed Gibbs measure at identical disorder.
+
+\begin{thebibliography}{9}
+\bibitem{al} P. M. Aronow and P. Lopatto. \emph{The Parisi formula for the Edwards--Anderson model in the high-dimensional limit}. \href{https://hexagonmath.org/pdf/2610.00155v1}{Hexagon 2610.00155v1}.
+\bibitem{finite} EA project. \emph{A quantitative Parisi upper bound by Gaussian differentiation on diffuse variance profiles}. Companion draft, \texttt{EA\_finite\_Parisi\_upper.tex}.
+\bibitem{hetero} EA project. \emph{Parisi upper bounds at every self-consistent path for heterogeneous spin glasses}. Companion draft, \texttt{EA\_heterogeneous\_upper.tex}.
+\bibitem{row} EA project. \emph{Concentration of local overlaps in a finite Gaussian recursion}. Companion draft, \texttt{EA\_row\_concentration.tex}.
+\end{thebibliography}
+\end{document}

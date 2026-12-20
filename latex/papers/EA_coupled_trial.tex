@@ -1,0 +1,454 @@
+\documentclass[11pt]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,microtype}
+\usepackage[a4paper,margin=1in]{geometry}
+\usepackage[colorlinks=true,allcolors=blue]{hyperref}
+\newcommand{\E}{\mathbb E}
+\newcommand{\R}{\mathbb R}
+\newcommand{\PP}{\mathbb P}
+\newcommand{\tr}{\operatorname{tr}}
+\newcommand{\Var}{\operatorname{Var}}
+\newcommand{\Cov}{\operatorname{Cov}}
+\newcommand{\av}[1]{\langle #1\rangle}
+\newcommand{\dd}{\,\mathrm d}
+\newcommand{\pn}[1]{\|#1\|_{2,n}}
+\newcommand{\bn}[1]{\|#1\|_{1,n}}
+\newcommand{\one}{\mathbf 1}
+\newcommand{\CC}{\mathcal C}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\setlength{\emergencystretch}{1em}
+\newcommand{\st}{\mathcal S}
+\newcommand{\K}{\mathcal K}
+\newcommand{\Q}{\mathbb Q}
+\newcommand{\EE}{\mathcal E}
+\newcommand{\op}{\mathrm{op}}
+\newcommand{\KL}{\operatorname{KL}}
+\newcommand{\UU}{\mathcal U}
+\newcommand{\DD}{\mathcal D}
+\newcommand{\spec}{\operatorname{spec}}
+\numberwithin{equation}{section}
+\title{A coupled Parisi upper bound on diffuse graphs\\with a constant or Gaussian external field}
+\author{EA project research note}
+\date{17 December 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+We prove a quadratic overlap penalty estimate at small bond correlation for two Gaussian spin glasses on a common graph. The site fields can be a nonzero constant. The proof allocates part of the first Gaussian level of a finite Parisi recursion to a correlated field, then exchanges this field for correlated bonds. A conditional relative entropy inequality at every level bounds the cost of this exchange. A variational comparison with bounded monotone slopes permits the exchange even when the graph has large negative eigenvalues. Assuming the scalar pressure limit, the overlap formula for every bond correlation strictly between minus one and one follows by analyticity. We also obtain Gaussian fluctuations of the log partition function at scale $\sqrt n$.
+\end{abstract}
+
+\section{Results}
+Let $S=S_n$ be symmetric, entrywise nonnegative, with zero diagonal,
+\begin{equation}\label{eq:S}
+ S\one\le\one,\qquad n^{-1}\one^\top S\one\to1,\qquad n^{-1}\tr S^2\to0.
+\end{equation}
+Write $B=\beta^2>0$, $h\in\R$, $v\ge0$ with $h^2+v>0$. For independent standard normal variables $J_{ij},g_i$, set
+\[
+ H(\sigma)=\beta\sum_{i<j}\sqrt{S_{ij}}J_{ij}\sigma_i\sigma_j+
+ \sum_i(h+\sqrt v\,g_i)\sigma_i,\qquad
+ Z=\sum_{\sigma\in\{-1,1\}^n}e^{H(\sigma)} .
+\]
+Take two copies $H^1,H^2$ with jointly Gaussian inputs of bond correlation $\rho$ and field correlation $\eta$, i.e.\ $\E J_{ij}^1 J_{kl}^2=\rho\one_{\{(i,j)=(k,l)\}}$, $\E g_i^1g_j^2=\eta\one_{\{i=j\}}$ and no bond-field correlations. Given the disorders let $\sigma,\tau$ be independent Gibbs draws and set $X_i=\sigma_i\tau_i$. Use brackets for thermal averages and $\E$ for Gaussian expectation. For a vector $x$ let $\pn x=\|x\|_2/\sqrt n$.
+
+Take a fixed probability measure $\mu$ on $[0,1]$, $a=\min\operatorname{supp}\mu>0$. Define
+\begin{align*}
+ \partial_t\Phi&=-\tfrac B2(\Phi_{xx}+\mu([0,t])\Phi_x^2),\qquad
+ \Phi(1,x)=\log(2\cosh x),\\
+ \mathcal P(\mu)&=\E\Phi(0,h+\sqrt v\,G)-\tfrac B2\int_0^1 t\mu([0,t])\dd t,\qquad
+ F(x)=\Phi_x(a,x),\quad D=v+Ba,
+\end{align*}
+with $G$ standard normal. For $-D\le c\le D$ put
+\[
+ \K(c)=\E F(Y_1)F(Y_2)
+\]
+where $Y_1,Y_2$ have a joint Gaussian law with means $h$, variances $D$ and covariance $c$. Assume the scalar conditions
+\begin{equation}\label{eq:scalar}
+ \E F(h+\sqrt D G)^2=a,\qquad B\E F'(h+\sqrt D G)^2\le1 .
+\end{equation}
+For the scalar Parisi minimizer these and $a>0$ are the usual first variation conditions, recalled in \cite[Section~7]{pressure}. No interval support assertion enters the upper bound. For $|\rho|<1$, $|\eta|\le1$, let $r\in[-a,a]$ solve
+\begin{equation}\label{eq:r}
+ r=\K(v\eta+B\rho r).
+\end{equation}
+Indeed $|\K|\le a$ and $|\K'|\le 1/B$ by Gaussian differentiation and Cauchy--Schwarz, so this is a contraction.
+
+For a real symmetric matrix $S$, write $|S|=(S^2)^{1/2}$. Matrix inequalities $\preceq$ refer to quadratic forms.
+
+\begin{theorem}[Coupled upper bound]\label{thm:main}
+There are $\rho_*>0$ and $\lambda_*>0$ depending only on $B,h,v,a$ such that the following holds for $|\rho|\le\rho_*$ and every $|\eta|\le1$. For every deterministic $M$ satisfying
+\begin{equation}\label{eq:M}
+ 0\preceq M\preceq3I,\qquad -M\preceq S\preceq M,\qquad \tr M=o(n),
+\end{equation}
+put $A(x)=(x-r\one)^\top M(x-r\one)$. Then
+\begin{equation}\label{eq:main}
+ \limsup_n \frac1{2n}\E\log\sum_{\sigma,\tau}
+ \exp\big(H^1(\sigma)+H^2(\tau)+\lambda_* A(X)\big)\le\mathcal P(\mu).
+\end{equation}
+\end{theorem}
+
+\begin{corollary}[Spatial overlap]\label{cor:chaos}
+Suppose
+\begin{equation}\label{eq:pressure}
+ n^{-1}\E\log Z\longrightarrow\mathcal P(\mu).
+\end{equation}
+Then $n^{-1}\E\log\av{\exp(\lambda_* A(X))}\to0$ in the regime of Theorem~\ref{thm:main}. For every fixed $|\rho|<1$, $|\eta|\le1$, and every deterministic real matrix $P$ with $n$ columns such that
+\[
+ \|P\|_{\op}\le1,\qquad \tr(P^\top P)=o(n),\qquad
+ \sum_{i,j}|(P^\top P)_{ij}|=O(n),
+\]
+one has
+\begin{equation}\label{eq:overlap}
+ \frac1n\E\av{\|P(X-r\one)\|_2^2}\longrightarrow0 .
+\end{equation}
+This includes $P=S$ and the global average $P=\one\one^\top/n$.
+\end{corollary}
+
+For a deterministic nonzero field ($v=0$), \eqref{eq:r} is the SK disorder-chaos formula of Chen \cite{chen}. The graph extension here uses the direct Gaussian link estimate \cite{upper} and the variational trial in \cite{field}. Our coupled argument places the interpolation of \cite{curve} inside that Gaussian recursion. This permits constant fields for which there is no external variance available to change the correlation. The pressure assumption concerns a single system and must be proved separately. For example the construction in \cite[Sections~4--8]{pressure} gives the lower bound under the scalar support input stated there. The upper bound also follows from Theorem~\ref{thm:main} itself by discarding the nonnegative penalty.
+
+\section{The scalar trial with bounded slopes}
+Add the row deficits to the diagonal of $S$. We work henceforth with this stochastic matrix, still denoted by $S$. The added diagonal contributes independent Gaussian constants at different sites, of variance $B S_{ii}/2$ in each system and correlation $\rho$ between the two. They have zero effect on the expected log sum. Enlarge $M$ by the same diagonal of deficits, which increases the penalty, retains $\tr M=o(n)$ and gives $M\preceq4I$ and $-M\preceq S\preceq M$ for the enlarged matrices. Both $\tr S^2=o(n)$ and $\tr S=o(n)$ hold after the change.
+
+Use $K\ge1$, $w=1/(K+1)$, $\nu_j=jw$, and choose
+\[
+ a\le q_1\le\cdots\le q_K\le1,\qquad
+ \kappa=B|\rho r|,\qquad \theta(t)=v+(1-t)\kappa.
+\]
+Throughout take $\kappa\le Ba/2$, with further smallness conditions below. Let $\CC$ be the cone of nonnegative nondecreasing $K$-vectors. Use $(u,y)_w=w\sum_j u_j y_j$, $|u|_w^2=(u,u)_w$, and for arrays of $2n$ rows with $K$ entries write $[u,y]=(2n)^{-1}\sum_i(u_i,y_i)_w$ and $\|u\|^2=[u,u]$. Constants and single paths are extended to all entries or rows as appropriate. Products, quotients and square roots of vectors are coordinatewise unless a matrix acts on them. Denote by $\st=S\oplus S$ the matrix acting on rows of the two layers.
+
+At $y\in\CC$, $y_0=0$, put
+\begin{align*}
+ \phi_{K,y}(x)&=\log(2\cosh x),\\
+ \phi_{j-1,y}(x)&=\nu_j^{-1}\log\E\exp\big(\nu_j\phi_{j,y}(x+\sqrt{y_j-y_{j-1}}\,G)\big),\\
+ \Psi(y)&=\tfrac12(\theta(0)+y_K)-\E\phi_{0,y}(h+\sqrt{\theta(0)}\,G),\qquad
+ f_y(x)=\phi_{0,y}'(x).
+\end{align*}
+Write $d(y)$ for twice the gradient of $\Psi$ in $(\cdot,\cdot)_w$. It is a nondecreasing vector in $[0,1]^K$.
+
+\begin{lemma}\label{lem:scalar}
+There exists $c>0$ depending only on $B,h,v$ such that whenever $x,y\in\CC$ and $x_K,y_K\le2B$, one has
+\begin{align*}
+ &d_1(y)\ge c,\qquad d_j(y)-d_{j-1}(y)\ge c(y_j-y_{j-1})\quad(2\le j\le K),\\
+ &\Psi(y)\ge\Psi(x)+(d(x)\sqrt{\theta(0)+x},\sqrt{\theta(0)+y}-\sqrt{\theta(0)+x})_w+c|y-x|_w^2,\\
+ &|f_x(b)-f_y(b)|\le2|x-y|_w\qquad(b\in\R).
+\end{align*}
+\end{lemma}
+\begin{proof}
+These are the scalar estimates of \cite[Lemma~2.1]{field}. We justify their uniformity down to $\theta(0)=0$ when $h\ne0$. Under the tilted scalar recursion the conditional means $m_j=\phi'_{j,y}(X_j)$ form a martingale with $d_j(y)=\E m_j^2$. Each increment of the location $X$ with variance parameter $s$ is a Gaussian displacement tilted by $\exp(\nu_j\phi_{j,y})$. Its conditional exponential moments at argument $l$ are bounded by $\exp(s(l^2/2+|l|))$, by shifting the Gaussian and using $|\phi_{j,y}'|\le1$. Thus the locations have uniformly bounded tails, also for future displacements from any given location. In particular $\phi_{j,y}''(b)\ge\E(\operatorname{sech}^2 X_K\mid X_j=b)$ has a uniform positive lower bound on compact intervals. Since $h^2+v>0$, the initial variable $X_0=h+\sqrt{\theta(0)}G$ has uniformly positive probability of lying in a fixed compact set away from zero. Oddness then gives $d_j(y)\ge\E m_0^2\ge c_0>0$. The lower bound on consecutive differences follows as in \cite[Lemma~2.1]{field} by the conditional variance of $m_j$ on $|X_{j-1}|\le R$, using the two displacement ranges $\pm[1,2]\sqrt s$. The estimate on $f$ there is independent of the first field law.
+
+For the quadratic remainder, use the square-root Hessian calculation of \cite[Sections~6--7]{upper}. At the full variance path $s_0^2=\theta(0)$, $s_j^2=\theta(0)+y_j$, the $j$th scalar response $D_j(h)=d_j(y)$ satisfies
+\[
+ D_j(h)+s_j^2D_j''(h)\ge D_j(h)-4e^{-3/2}D_j(0)
+ \ge(1-4e^{-3/2})D_j(h),
+\]
+where the derivatives are in the shift and $D_j(0)\le D_j(h)$. In particular the right side stays strictly positive even if $D_j(0)$ becomes small. The Hessian in $s$ has nonpositive off-diagonal entries and sends $(1/s_j)_{j=0}^K$ to $(w(D_j(h)+s_j^2D_j''(h))/s_j)_{j=0}^K$. By expansion of squares this gives a uniform positive quadratic bound in the weighted norm for variations with zero initial component. Integrate on the segment in the square roots and use boundedness of their range. Boundary coordinates follow by continuity, approximating $\theta(0)=0$ by positive values if needed.
+\end{proof}
+
+Set $y^*=Bq-\kappa$, $d=d(y^*)$, $b=d\sqrt{v+Bq}$. Thus $b$ is nondecreasing with entries between $c\sqrt{Ba}$ and $\sqrt{v+B}$. Choose $m>0$ small enough that $2m<1$ and
+\begin{equation}\label{eq:m}
+ 2m< c\sqrt{Ba}/\sqrt{v+3B}.
+\end{equation}
+We further require $\kappa\le Bm$. Let $\UU$ be the arrays of nondecreasing rows with entries in $[2m,2]$. Define
+\begin{align}
+ V(t,y)&=\Psi(y^*)-(d,v+Bq)_w \notag\\
+ &\quad+\min_{u\in\UU}
+ \left\{\tfrac12[u,\theta(t)+y]+\tfrac12[b^2/u,1]+\tfrac{Bt}4[u,\st u]\right\}.\label{eq:trial}
+\end{align}
+
+\begin{lemma}\label{lem:trial}
+The minimizer $u$ is unique and
+\begin{align}
+ \nabla_y V&=u/2,\qquad
+ \partial_t V=\tfrac B4[u,\st u]-\tfrac\kappa2[u,1],\label{eq:Vder}\\
+ V(1,0)&\ge\Psi(y^*)-\tfrac B4(q,q)_w,\label{eq:terminal}\\
+ V(0,y)&\le \frac1{2n}\sum_i\Psi(y_i)-c_1\|y-y^*\|^2
+ \quad\text{if }\max_i y_{iK}\le 2B,\label{eq:initial}
+\end{align}
+with $c_1>0$ independent of $K,q,\kappa$. The spatial gradient is uniformly Lipschitz in the array norm.
+\end{lemma}
+\begin{proof}
+In the variables $\log u$ the feasible set is convex, and all terms are nonnegative sums of exponentials of linear forms. The reciprocal term is uniformly strongly convex since $u\le2$ and $\min b_j>0$ uniformly. Thus the minimizer is unique. The envelope formulas and Lipschitz bound follow as in \cite[Lemma~3.1]{field}. Explicitly, adding the strong convexity inequalities at the minimizers $u,u'$ for $y,y'$ gives
+$c_2\|\log u-\log u'\|^2\le [u-u',y'-y]/2$ and the exponential is $2$-Lipschitz on this range. At $(1,0)$ replace every row of $\log u$ by the site average. Jensen's inequality lowers all three terms, using both uniform marginals of $\st_{il}/(2n)$. With $z$ the resulting common exponential,
+\[
+ \tfrac12(z,v)_w+\tfrac12(b^2/z,1)_w+\tfrac B4(z,z)_w
+ \ge(d,v+Bq)_w-\tfrac B4(q,q)_w+\tfrac B4(z-q,z-q)_w
+\]
+by the arithmetic-geometric mean inequality. This proves \eqref{eq:terminal}.
+
+
+At $t=0$ consider one site and write $\theta=\theta(0)$. Assume first $y_1>0$. Minimize the one-site objective over all positive nondecreasing vectors without the two cutoffs. Existence follows by coercivity in the log variables. For the resulting minimizer $u^0$, put
+\[
+ x_j=b_j^2/(u_j^0)^2-\theta.
+\]
+The gradient in $u$ is $(y-x)/2$. Each final interval of $u^0$ can be increased, and can be decreased if it starts at a block boundary of the constant stretches. Hence all final interval sums of $y-x$ are nonnegative and each whole block sum is zero. On a block $x$ is nondecreasing. Its first value is at least the corresponding value of $y$, its last value at most the corresponding value of $y$. This proves $x\in\CC$ and $x_K\le y_K\le2B$. Also $(u,y-x)_w=0$ for every $u$ constant on these blocks.
+
+By \eqref{eq:m}, $u_j^0=b_j/\sqrt{\theta+x_j}>2m$. Use the feasible trial $u_j=\min(u_j^0,2)$, and let
+\[
+ \widetilde x_j=b_j^2/u_j^2-\theta=\max(x_j,b_j^2/4-\theta).
+\]
+This vector lies in $\CC$, is bounded by $2B$ since $b_j^2\le v+B$, and agrees with $x$ wherever $u_j<2$. At this trial the single-site value, including its constant term, is
+\[
+ \Psi(y^*)+(b,\sqrt{\theta+\widetilde x}-\sqrt{\theta+y^*})_w+
+ \tfrac12(u,x-\widetilde x)_w .
+\]
+Lemma~\ref{lem:scalar} bounds the first two terms by $\Psi(\widetilde x)-c|\widetilde x-y^*|_w^2$. Since $d_j(\cdot)\le1$ and $\widetilde x_j>x_j$ implies $u_j=2$, we have
+\[
+ \Psi(\widetilde x)+\tfrac12(u,x-\widetilde x)_w
+ \le\Psi(x)-\tfrac12(1,\widetilde x-x)_w
+ \le\Psi(x)-\tfrac1{4B}|\widetilde x-x|_w^2 .
+\]
+Finally, for $z=x+s(y-x)$, $0\le s\le1$, the vector $d(z)-c z$ is nondecreasing by Lemma~\ref{lem:scalar}. Its inner product with $y-x$ is nonnegative by summation by parts, as is that of $x$. Integrating the gradient gives $\Psi(y)-\Psi(x)\ge c|y-x|_w^2/4$. Combining the three quadratic bounds and summing over sites proves \eqref{eq:initial}, extending to $y_1=0$ by continuity.
+\end{proof}
+
+\section{The two-system Gaussian recursion}
+Take $t\in[0,1]$. In addition to the site paths $y_i\in\CC$ for $1\le i\le2n$, use independent standard normals $G_{ij}$ with $1\le j\le K$, and let $s_{ij}=y_{ij}-y_{i,j-1}$. Write $\zeta=(\sigma,\tau)$ and define
+\begin{align}
+ X_K^{\rm rec}
+ &=\log\sum_{\zeta}\exp\left\{\mathcal H_t(\zeta)+\lambda(t) A(X)
+       +\sum_{i=1}^{2n}\left(h+\sum_{j=1}^K\sqrt{s_{ij}}\,G_{ij}\right)\zeta_i\right\},\label{eq:terminalrec}\\
+ X_{j-1}^{\rm rec}&=\nu_j^{-1}\log\E_j\exp(\nu_j X_j^{\rm rec}),\qquad
+ \mathcal F(t,y)=\tfrac{Bt}4+\tfrac{\theta(t)}2+
+   \frac1{4n}\sum_{i=1}^{2n} y_{iK}-\frac{X_0^{\rm rec}}{2n}.\label{eq:F}
+\end{align}
+Here $\mathcal H_t$ consists of three independent Gaussian parts, all attached to level one. The first is the two bond Hamiltonians with the specified correlation $\rho$, multiplied by $\sqrt t$, including the diagonal constants. The second is the two Gaussian field terms of variance $v$ and correlation $\eta$. The third is a pair of extra fields with variance $(1-t)\kappa$ and covariance $(1-t)B\rho r$ at each site, independent across sites. This is feasible since $\kappa=B|\rho r|$. Thus at $t=1$ there is no extra field. The coefficient $\lambda(t)$ will decrease with $t$. The notation $\E_j$ integrates the Gaussian variables of level $j$ with previous levels fixed.
+
+Use the tilted law $\Q$ of the recursion, sampling the variables at level $j$ with density
+$\exp(\nu_j(X_j^{\rm rec}-X_{j-1}^{\rm rec}))$ relative to their original law and finally drawing the terminal spins according to \eqref{eq:terminalrec}. Let $\EE$ denote its expectation. Write $\mathcal G_j$ for the first $j$ levels before drawing the spins, and
+\[
+ m_i^j=\EE(\zeta_i\mid\mathcal G_j),\quad
+ P_{il}^j=\EE(\zeta_i\zeta_l\mid\mathcal G_j),\quad
+ p_{ij}=\EE(m_i^j)^2,\quad
+ L_j=\frac1{2n}\sum_{i,l}\st_{il}\EE(P_{il}^j)^2 .
+\]
+In these definitions the squares are inside the expectation. For $1\le j\le K$, sample the first $j$ levels once and continue twice conditionally independently, obtaining $(\sigma^1,\tau^1)$ and $(\sigma^2,\tau^2)$. Let $X^{12,j}=\sigma^1\tau^2$, with coordinatewise product.
+
+\begin{lemma}[Conditional entropy comparison]\label{lem:entropy}
+For each $j\ge1$ and $\lambda(t)>0$,
+\begin{equation}\label{eq:entropy}
+ \EE A(X^{12,j})\le \EE A(X).
+\end{equation}
+\end{lemma}
+\begin{proof}
+Fix the first $j$ levels. For a law $Q$ on the remaining levels and the terminal spin pair, put
+\[
+ \mathcal I_j(Q)=
+ \sum_{k=j+1}^K\nu_k^{-1}\E_Q
+   \KL(Q_k(\cdot\mid\mathcal G_{k-1})\Vert\gamma_k)
+   +\E_Q\KL(Q_{\rm spin}(\cdot\mid\mathcal G_K)\Vert\pi).
+\]
+The conditional laws are those under $Q$, $\gamma_k$ is the original standard Gaussian law at level $k$, and $\pi$ is uniform on all spin pairs. Iterating the Gibbs entropy formula shows that the conditional tilted law $Q^*$ maximizes the expectation of the exponent in \eqref{eq:terminalrec} minus $\mathcal I_j(Q)$, with the value $X_j^{\rm rec}-2n\log 2$. Each step follows by optimizing the next conditional law. All costs at this optimizer are finite by bounded spin observables and Gaussian exponential moments.
+
+Let $\widehat Q$ be the product of the two layer marginals of $Q^*$, taking all future Gaussian inputs and spins of a layer together. Since $j\ge1$, the reference laws $\gamma_k$ and $\pi$ factor by layer. For each future step, relative entropy of the joint transition against the product reference dominates the sum of entropies of its marginals given the full past. Conditioning each marginal only on its own past decreases its expected entropy by convexity. These are precisely the costs for $\widehat Q$. This argument also applies to the terminal spin step, so $\mathcal I_j(\widehat Q)\le\mathcal I_j(Q^*)$. Every term in the exponent except $\lambda(t)A(X)$ is additive in the two layers given the first $j$ levels. Optimality therefore gives the claimed inequality conditionally, since the spin product under $\widehat Q$ has the law of $X^{12,j}$.
+\end{proof}
+
+
+\begin{lemma}[Time derivative]\label{lem:time}
+Set $\lambda(t)=\lambda_0-t B|\rho|$ with $\lambda_0>B|\rho|$. Then
+\begin{align}
+ \nabla_y\mathcal F&=p/2,\label{eq:Fder}\\
+ \partial_t\mathcal F&\ge \tfrac B4\sum_{j=1}^K w L_j-\tfrac\kappa2[p,1]-\tfrac {B|\rho|w}4.\label{eq:Ftime}
+\end{align}
+The derivatives at time endpoints are one-sided.
+\end{lemma}
+\begin{proof}
+The spatial derivative is the Gaussian differentiation formula of \cite[Section~2]{upper}. The extra level-one inputs are held in their level and the penalty is a fixed spin potential in this derivative. For the Gaussian part of the time derivative let $\dot C$ be the derivative of the covariance of $\mathcal H_t$. The contribution to $\partial_t X_0^{\rm rec}$ equals
+\[
+ \tfrac12\EE\dot C(\zeta,\zeta)-
+ \tfrac12\sum_{j=1}^K w\EE\dot C(\zeta^1,\zeta^2),
+\]
+where the second term uses the two conditionally independent continuations at level $j$. To verify it for a variance parameter multiplying a spin observable $O$, integrate by parts in its level-one normal. The result for the derivative in that variance is half the tilted mean of the level-one Hessian in $O$ plus $\nu_1$ times the squared level-one conditional mean of $O$, also inside the half. The Hessian is $\nu_2$ times the level-one conditional variance plus $\sum_{k>1}w$ times the corresponding conditional expectations of the level-$k$ variances, by differentiating the recursion. This gives the displayed formula by linearity. The covariance varies as a sum of fixed Gaussian covariances times $t$, $1-t$ or constants. Continuity gives the endpoint derivatives.
+
+The same-layer part of $\dot C$ uses, for each layer with replica product $x$, the expression $Bx^\top Sx/2-\kappa\one^\top x$. Its self contribution cancels the derivative of $Bt/4+\theta(t)/2$ in \eqref{eq:F}. The two cross terms use
+\[
+ D_0(x)=\tfrac{B\rho}2 x^\top Sx-B\rho r\one^\top x
+       =\tfrac{B\rho}2\big((x-r\one)^\top S(x-r\one)-nr^2\big).
+\]
+Consequently the exact derivative is
+\begin{align*}
+ \partial_t\mathcal F
+ &=\tfrac B4\sum_j w L_j-\tfrac\kappa2[p,1]\\
+ &\quad-\frac1{2n}\left(
+ \EE D_0(X)-\sum_j w\EE D_0(X^{12,j})+\lambda'(t)\EE A(X)\right).
+\end{align*}
+By $-M\preceq S\preceq M$ and Lemma~\ref{lem:entropy}, the quadratic terms inside the parentheses are bounded above by
+$\tfrac{B|\rho|}2(1+Kw)\EE A(X)$ before adding the $\lambda'$ term. The chosen derivative cancels this upper bound. Since $1-Kw=w$, the residual constant contributes at worst $-B|\rho|w/4$ to $\partial_t\mathcal F$. This proves \eqref{eq:Ftime}.
+\end{proof}
+
+\section{Initial time with the overlap penalty}
+At time zero put $\theta=\theta(0)$, and let $U,U'$ be jointly Gaussian with means $h$, variances $\theta$, covariance $v\eta+B\rho r$. Define
+\begin{equation}\label{eq:rK}
+ r_K=\E f_{y^*}(U) f_{y^*}(U').
+\end{equation}
+We use the same $\lambda_0$ for all sufficiently small $|\rho|$.
+
+\begin{lemma}\label{lem:base}
+There is a choice $\lambda_0>0$ depending only on $B,h,v,a$ such that for each fixed mesh,
+\begin{equation}\label{eq:base}
+ \liminf_{n\to\infty}\inf_{\substack{y_i\in\CC\\ y_{iK}\le2B}}
+ \big(\mathcal F(0,y)-V(0,y)\big)\ge -Cw-C|r_K-r|.
+\end{equation}
+The constant is uniform in the mesh and correlations under consideration.
+\end{lemma}
+\begin{proof}
+First replace $\lambda_0 A(X)$ by a linear potential $l\cdot X$ with arbitrary $l\in\R^n$, and write $\mathcal F_l$ for the result. At time zero the recursion factorizes over site pairs. Condition on the two level-one fields at a given site, including the deterministic shift, with law $(U,U')$. Integrating the other Gaussian variables gives a two-spin recursion with output $T_i(l_i;U,U')$. The full level-zero log sum for this site is $w^{-1}\log\E\exp(wT_i)$. Its difference from $\E T_i$ is between zero and $2w\theta$ by Gaussian concentration, because the two field derivatives are bounded by one and the covariance operator norm is at most $2\theta$.
+
+At $l_i=0$ the conditional recursion splits into two independent scalar recursions. Write $y_i'$ for the row of the second layer corresponding to site $i$. Then
+\begin{align*}
+ T_i(0;U,U')&=\phi_{0,y_i}(U)+\phi_{0,y_i'}(U'),\\
+ \partial_{l_i}T_i(0;U,U')&=f_{y_i}(U)f_{y_i'}(U'),\qquad
+ 0\le\partial_{l_i}^2T_i(l_i;U,U')\le1 .
+\end{align*}
+The Hessian bound follows as in Lemma~\ref{lem:time}, or by the law of total variance since each tilt parameter is at most one and the observable is a sign. By Lemma~\ref{lem:scalar} the difference of the expected first derivative at zero from $r_K$ is at most $2|y_i-y^*|_w+2|y_i'-y^*|_w$. Taylor expansion and the quadratic remainder in \eqref{eq:initial} now give
+\begin{equation}\label{eq:linear}
+ \mathcal F_l(0,y)\ge V(0,y)-\frac{r_K}{2n}\one^\top l-C_0\pn l^2-C_0 w
+\end{equation}
+uniformly in $l$. Here $C_0$ is independent of the mesh and correlations.
+
+For fixed $\epsilon>0$, take a net $\mathcal N$ with centers in $M^{1/2}[-2,2]^n$, of radius $\epsilon$ in empirical Euclidean norm and with $\log|\mathcal N|=o(n)$. Indeed $\tr M=o(n)$ gives only $o(n)$ eigenvalues above any fixed positive threshold. Retain the corresponding subspace, cover the bounded ball there and take the threshold sufficiently small to control the remaining component, recentering in the image. With $z=M^{1/2}(X-r\one)$,
+\[
+ \lambda_0\|z\|_2^2\le\lambda_0 n\epsilon^2+
+ \max_{u\in\mathcal N}\left(l_u\cdot(X-r\one)-\lambda_0\|u\|_2^2\right),
+ \qquad l_u=2\lambda_0 M^{1/2}u.
+\]
+The maximum inside the exponent costs at most $w^{-1}\log|\mathcal N|$ beyond the maximum of the individual level-zero log sums. To see this, bound the terminal partition function by the sum of the candidate partition functions, raise to $\nu_K\le1$ and use subadditivity. After integrating the last level, use subadditivity with power $\nu_{K-1}/\nu_K$, and iterate until reaching $\nu_1=w$.
+
+Since $\|l_u\|_2^2\le16\lambda_0^2\|u\|_2^2$, choose $\lambda_0$ so that $16C_0\lambda_0^2\le\lambda_0/2$. Thus the quadratic cost in \eqref{eq:linear} is absorbed by the net penalty $\lambda_0\|u\|_2^2/(2n)$. Also $\pn{l_u}\le16\lambda_0$, controlling the error from $r_K-r$. First sending $n$ to infinity at fixed mesh and then $\epsilon$ to zero proves \eqref{eq:base}.
+\end{proof}
+
+Choose $\rho_*>0$ so small that $\rho_*\le1/2$, $B\rho_*\le\lambda_0/2$ and the two restrictions on $\kappa$ hold whenever $|\rho|\le\rho_*$. This is possible uniformly by $|r|\le a$.
+
+
+\section{Comparison and passage to the limit}
+For $z$ an array of nondecreasing paths with entries in $[m,2]$, set
+\begin{align*}
+ \mathcal D(t,y,z)&=\frac1{2\delta}\|y-(1-t)(B\st z-\kappa)\|^2,\\
+ R(y)&=\frac{\gamma}{2n}\sum_{i=1}^{2n} y_{iK}-
+       \frac{\gamma}{4nK}\sum_{i=1}^{2n}\sum_{j=1}^K\log s_{ij}
+\end{align*}
+with $\delta,\gamma>0$. Each row of $B\st z-\kappa$ is in $\CC$ and bounded by $2B$ since $\kappa\le Bm$. Put
+\[
+ e_K=4\sqrt w(1+\log(K+1)),\qquad
+ T=\tfrac B4(e_K+w)+2B\gamma+\epsilon,\qquad\epsilon>0.
+\]
+Minimize
+\begin{equation}\label{eq:min}
+ \mathcal F(t,y)-V(t,y)+\mathcal D(t,y,z)+R(y)+Tt
+\end{equation}
+over $0\le t\le1$, all positive increments $s_{ij}$ and all allowed $z$. Existence follows from the quadratic penalty, bounded spatial gradients, nonnegativity of $R$ and its divergence at the boundary for fixed $n$.
+
+\begin{lemma}\label{lem:link}
+At these minima with $t>0$, for fixed $K,\delta,\gamma,\epsilon$,
+\begin{equation}\label{eq:link}
+ \sum_j w L_j\ge[p,\st p]-e_K-o(1).
+\end{equation}
+\end{lemma}
+\begin{proof}
+We check the assumptions for the direct Gaussian estimate of \cite[Sections~2--4, Proposition~4.1]{upper}. At a minimum,
+\begin{equation}\label{eq:grad}
+ (p-u)/2=-\nabla_y\mathcal D-\nabla R.
+\end{equation}
+The inner product of the row $i$ equation with $y_i$ gives
+\[
+ |y_i|_w^2/\delta\le (2B/\delta+1)|y_i|_w+\gamma/2.
+\]
+Indeed the log part of $(\nabla_i R,y_i)_w$ equals $-\gamma/2$ in the normalized gradient. In the increment coordinates the same stationarity reads
+\[
+ \frac{\gamma}{2K s_{ij}}=\gamma+
+ \sum_{l\ge j}w\left((p_{il}-u_{il})/2+(\nabla_y\mathcal D)_{il}\right).
+\]
+The right side is bounded above independently of $n$, so the increments are bounded below. At fixed $t,z$ the increase of $X_0^{\rm rec}/(2n)$ in any one level direction $s_{\cdot j}\mapsto s_{\cdot j}+\alpha\st b$ with $\|b\|_\infty\le1$ is bounded by the increase of
+\[
+ \frac1{4n}\sum_i y_{iK}-V+\mathcal D+R .
+\]
+Their first variations agree and the latter has Lipschitz first derivative in $\alpha$ on a uniform neighborhood of zero by Lemma~\ref{lem:trial} and the increment bound. This is the required contact condition.
+
+For clarity, the cited proof remains valid with this layer coupling. At fixed $t$, the terminal potential $\lambda(t) A(X)$ is deterministic and the correlated Gaussian Hamiltonian belongs entirely to level one. The site Gaussians $G_{ij}$ used in the proof are still independent at each level. Differentiation in the accumulated fields gives exactly the conditional means, with the Hessian a nonnegative combination of conditional covariances as in Lemma~\ref{lem:time}. The argument in \cite[Section~3]{upper} uses this convexity, the bound one on site means, the contact condition and the covering numbers of $\st[-1,1]^{2n}$. The two integrations by parts of \cite[Section~4]{upper} differentiate only in the $G_{ij}$ and use the same conditional moment identities and $|\zeta_i|=1$. The diagonal remainder vanishes by $\tr\st/(2n)=o(1)$. In particular no independence of the two layers under the terminal Gibbs law is needed. This proves \eqref{eq:link}.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:main}]
+At a positive minimizing time let $z'=(p+u)/2$. Both arrays are nondecreasing along each row, by the martingale property for $p$ and the constraint for $u$. Since $2m\le u\le2$ and $0\le p\le1$, $z'$ is an admissible choice for $z$. If $t<1$, taking the derivative of $\mathcal D$ toward $z'$ gives
+\[
+ \partial_t\mathcal D=[B\st z-\kappa,\nabla_y\mathcal D]
+ \ge [B\st z'-\kappa,\nabla_y\mathcal D].
+\]
+If $t=1$ the value of the minimum is independent of $z$, so choose $z=z'$ there. The inequality then holds also for the left derivative at one. The array $B\st z'-\kappa$ is nonnegative, nondecreasing along each row and bounded by $2B$. Consequently
+$[B\st z'-\kappa,\nabla R]\le2B\gamma$, since the log term has nonpositive directional derivative.
+
+Now Lemmas~\ref{lem:trial}, \ref{lem:time} and \ref{lem:link} give
+\begin{align*}
+ \partial_t(\mathcal F-V+\mathcal D)
+ &\ge [B\st z'-\kappa,(p-u)/2+\nabla_y\mathcal D]
+          -\tfrac B4(e_K+w)-o(1)\\
+ &=-[B\st z'-\kappa,\nabla R]-\tfrac B4(e_K+w)-o(1)
+ \ge -T+\epsilon-o(1),
+\end{align*}
+where the equality uses \eqref{eq:grad}. This contradicts the nonpositive left derivative at a positive minimum for sufficiently large $n$. Hence the minimum is at time zero.
+
+At time zero replace $y$ by $B\st z-\kappa$ in $\mathcal F-V$. By the gradient bounds this costs at most $2\|y-(B\st z-\kappa)\|$, absorbed by $\mathcal D+2\delta$. Lemma~\ref{lem:base} and $R\ge0$ give a lower bound $-C(w+|r_K-r|)-2\delta-o(1)$ for the minimum. Evaluate \eqref{eq:min} at $t=1$ and $y_{ij}=\xi j$ for fixed $\xi>0$. Take $n\to\infty$ first, then $\gamma,\epsilon\downarrow0$, then $\xi\downarrow0$ at fixed $\delta$, finally $\delta\downarrow0$. The bounded gradients give uniform continuity in this last field approximation at fixed $K$. Using \eqref{eq:terminal} yields
+\begin{equation}\label{eq:comparison}
+ \liminf_n\mathcal F(1,0)\ge
+ \Psi(y^*)-\tfrac B4(q,q)_w-C(e_K+w+|r_K-r|).
+\end{equation}
+
+At $(1,0)$ only the first level is random. Jensen's inequality gives
+\[
+ \mathcal F(1,0)\le \tfrac B4+\tfrac v2-
+ \frac1{2n}\E\log\sum_{\sigma,\tau}
+ \exp\big(H^1(\sigma)+H^2(\tau)+\lambda(1)A(X)\big).
+\]
+Take $\lambda_*=\lambda_0/2\le\lambda(1)$. In \eqref{eq:comparison} the full variance path for $\Psi(y^*)$ is $(v+\kappa,v+Bq_1,\ldots,v+Bq_K)$. Replacing its initial coordinate by $v$ can only decrease $\Psi$, by the scalar derivative formula at coordinate zero of \cite[Section~6]{upper}. With $\mu_q=w\delta_0+w\sum_{j=1}^K\delta_{q_j}$, the finite recursion identity of \cite[Section~9]{upper} now gives
+\[
+ \tfrac B4+\tfrac v2-\Psi(y^*)+\tfrac B4(q,q)_w\le\mathcal P(\mu_q).
+\]
+Choose equal-weight quantiles in $[a,1]$ for the $q_j$ so that $\mu_q\to\mu$ weakly. The scalar functional converges, and $f_{y^*}(x)$ converges uniformly to $\Phi_x(\kappa/B,x)$. Indeed the finite recursion starting at $\kappa/B$ has the indicated increments $Bq_j-\kappa$ in cumulative coordinates, with any terminal additive constant immaterial for the derivative. The scalar control representation gives uniform convergence of the values as the distribution functions converge in $L^1$, and bounded spatial Hessians give uniform convergence of derivatives by difference quotients.
+
+Since $\mu$ has no mass below $a$, heat flow gives
+\[
+ \Phi_x(\kappa/B,x)=\E F(x+\sqrt{Ba-\kappa}\,G).
+\]
+Thus adding independent normals of variance $Ba-\kappa$ to $U,U'$ in \eqref{eq:rK} shows $r_K\to\K(v\eta+B\rho r)=r$. As $e_K\to0$, the upper bound follows.
+\end{proof}
+
+
+\section{Continuation and fluctuations}
+\begin{proof}[Proof of Corollary~\ref{cor:chaos}]
+Return to the original matrices before diagonal completion. By \eqref{eq:pressure}, subtracting the two marginal log sums proves the statement about the logarithmic moment. With $M=|S|+P^\top P$, \eqref{eq:M} holds since $\tr|S|\le\sqrt{n\tr S^2}=o(n)$. Jensen's inequality then proves \eqref{eq:overlap} for small $|\rho|$.
+
+Fix $\eta$, including either endpoint. For any spin observable $O$ bounded by one, expand its one-system Gibbs mean in orthonormal Hermite polynomials of the Gaussian inputs. The expected product of the two Gibbs means at correlations $(\rho,\eta)$ has a series $\sum_{k,l}c_{kl}\rho^k\eta^l$, where $c_{kl}$ is the squared coefficient mass in bond degree $k$ and field degree $l$. Thus $c_{kl}\ge0$ and $\sum c_{kl}\le1$. Take $O=\sigma_i$ and $O=\sigma_i\sigma_j$. In the expansion of \eqref{eq:overlap} this yields two functions of $\rho$, multiplying $1$ and $r$, with absolutely summable coefficients of uniformly bounded total variation by the entry sum assumption on $P^\top P$. The coefficient of $r^2$ is bounded too. Every subsequence therefore has a further subsequence converging locally uniformly on $|\rho|<1$ for these functions, by diagonal extraction and geometric tail bounds. For real $|\rho|<1$, $r$ is real analytic by the implicit function theorem, since $\K$ is analytic on $(-D,D)$ by its Hermite expansion and $|B\rho\K'|<1$. Each limiting expression vanishes on the small interval proved above and hence throughout $(-1,1)$. This proves the conclusion for the entire sequence.
+\end{proof}
+
+\begin{corollary}[Gaussian fluctuations]\label{cor:clt}
+Under \eqref{eq:pressure} let $L_n=(\log Z-\E\log Z)/\sqrt n$. For a fixed finite family of copies with any two valid bond and field correlation matrices, the variables $L_n$ converge jointly to a centered Gaussian vector. The covariance between two copies of correlations $(\rho,\eta)$ converges to
+\[
+ V(\rho,\eta)=\int_0^1
+ \left(v\eta\,r(t\rho,t\eta)+\tfrac{B\rho}2\,r(t\rho,t\eta)^2\right)\dd t ,
+\]
+where $r(\rho,\eta)$ is the solution of \eqref{eq:r}. The variance of one copy is
+\[
+ V(1,1)=\int_0^D\K(c)\dd c-\tfrac B2a^2>0.
+\]
+\end{corollary}
+\begin{proof}
+Apply the Gaussian interpolation of Chen, Dey and Panchenko \cite{cdp}, as in \cite{curve}. Write any fixed linear combination of the centered variables as $Y(G)$ using common independent standard normals $G$ to realize the correlations across copies. With an independent copy $\widetilde G$ let $G_t=tG+\sqrt{1-t^2}\widetilde G$. Gaussian differentiation of $\E[\varphi(Y(G))Y(G_t)]$ yields
+\[
+ \E Y(G)\varphi(Y(G))=\int_0^1\E\big[\varphi'(Y(G))
+                   \nabla Y(G)\cdot\nabla Y(G_t)\big]\dd t .
+\]
+For a pair of copies the corresponding gradient product equals the thermal average of
+$v\eta\one^\top X/n+B\rho X^\top S X/(2n)$ at correlations $(t\rho,t\eta)$. For $0\le t<1$ Corollary~\ref{cor:chaos} with the global average and $P=S$ gives convergence in $L^1$ to the stated integrand by Cauchy--Schwarz and \eqref{eq:S}. These products are uniformly bounded. The choice $\varphi(y)=y$ proves variance convergence. With $\varphi(y)=e^{isy}$ the same identity gives the limiting Gaussian characteristic function, since the characteristic function satisfies $\phi_n'(s)=-s V_Y\phi_n(s)+o(1)$ uniformly on bounded intervals for the limiting variance $V_Y$ of the linear combination.
+
+For one copy put $r_t=r(t,t)$, $c_t=t(v+Br_t)$. The function $\K$ has a power series in $c/D$ with nonnegative coefficients, at least one at degree two or higher since the bounded increasing response is nonconstant and nonaffine. Hence $\K(v+Bx)-x$ is strictly decreasing for $0\le x<a$ by \eqref{eq:scalar}, and vanishes at $a$. For $0\le t<1$, $r_t\ge0$ by fixed point iteration, so $r_t\to a$ as $t\uparrow1$. The derivative of $\int_0^{c_t}\K(c)\dd c-Bt r_t^2/2$ is $v r_t+B r_t^2/2$. Integrating gives the variance formula and positivity since $a>0$.
+\end{proof}
+
+\paragraph{Scope.}
+These results permit arbitrary growth of the graph size relative to diffuseness. For example they include high-dimensional nearest-neighbor tori of side at least three. They concern fixed noise levels, with no uniform claim as the two bond arrays become identical. They do not determine the law of the overlap with fully identical disorder.
+
+\begin{thebibliography}{9}
+\bibitem{chen} W.-K. Chen. \emph{Disorder chaos in the Sherrington--Kirkpatrick model with external field}. \href{https://arxiv.org/abs/1109.3249}{arXiv:1109.3249}.
+\bibitem{cdp} W.-K. Chen, P. Dey and D. Panchenko. \emph{Fluctuations of the free energy in the mixed $p$-spin models with external field}. \href{https://arxiv.org/abs/1509.07071}{arXiv:1509.07071}.
+\bibitem{pressure} EA project, \emph{A criterion for the Sherrington--Kirkpatrick pressure and a bound for estimating the magnetization}, companion \texttt{EA\_pressure\_criterion.tex}.
+\bibitem{upper} EA project, \emph{A direct Parisi upper bound by Gaussian differentiation on diffuse variance profiles}, companion \texttt{EA\_direct\_Parisi\_upper.tex}.
+\bibitem{field} EA project, \emph{What do all the site fields predict? A conditional Parisi bound on diffuse graphs}, companion \texttt{EA\_field\_only.tex}.
+\bibitem{curve} EA project, companion \texttt{EA\_chaos\_curve.tex}.
+\end{thebibliography}
+\end{document}

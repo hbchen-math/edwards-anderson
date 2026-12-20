@@ -1,0 +1,227 @@
+\documentclass[11pt]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,booktabs,microtype}
+\usepackage[a4paper,margin=1.08in]{geometry}
+\usepackage[colorlinks=true,allcolors=blue]{hyperref}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{proposition}[theorem]{Proposition}
+\newcommand{\E}{\mathbb E}
+\newcommand{\PP}{\mathbb P}
+\newcommand{\R}{\mathbb R}
+\newcommand{\Var}{\operatorname{Var}}
+\newcommand{\tr}{\operatorname{tr}}
+\newcommand{\op}{\mathrm{op}}
+\newcommand{\HS}{\mathrm{HS}}
+\newcommand{\one}{\mathbf 1}
+\newcommand{\av}[1]{\langle #1\rangle}
+\newcommand{\dd}{\,\mathrm d}
+\numberwithin{equation}{section}
+\setlength{\emergencystretch}{1em}
+\newcommand{\Cov}{\operatorname{Cov}}
+
+\newcommand{\T}{\mathsf T}
+\newcommand{\Lo}{\mathsf L}
+\newcommand{\Hi}{\mathsf H}
+\newcommand{\Df}{\mathsf D}
+\newcommand{\Er}{\mathsf E}
+\title{Joint polynomial predictions at high precision\\
+\large Independent displacements on a single lifted path}
+\author{EA project research notes}
+\date{December 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+A terminal average estimates a projected overlap with sampling error of inverse square-root order. For a product of a fixed number of overlaps one can avoid this loss by sampling the terminals at distinct, independently displaced positions. We prove a joint Ghirlanda--Guerra identity for polynomial tests of the projected overlaps at several sites, to any prescribed inverse power of the dimension. The same projected field has the usual local limit and admits a terminal Gram approximation with errors of arbitrarily high fixed polynomial order. The construction uses the local correction for a lifted deletion. A separate calculation shows that the hierarchy obtained by resampling adjacent cascade levels fails the new identity.
+\end{abstract}
+
+\section{The estimates}
+
+Work on a product of $d$ cycles of lengths at least three. The independent Gaussian nearest-neighbor interactions have mean zero and variance $\beta^2/(2d)$, and the independent site fields have law $N(h,v)$, with the signs of both terms positive in the exponent. Take $\beta,v>0$, $|h|\le 4\sqrt v/3$, or any mean admitted by the results of \cite{proj,lin}. Allow the fixed finite independent splitting of the Gaussian fields used in \cite{buf}. Denote by $\E_0$ expectation over the disorder and independent Gibbs samples in common disorder. Let $S$ be nearest-neighbor averaging, $X_i^{ab}=\sigma_i^a\sigma_i^b$ and $R^{ab}=SX^{ab}$. Fix an active set $A$ of between $d/3$ and $2d/3$ axes and put $k=\lfloor d/\log^4d\rfloor$.
+
+\begin{theorem}\label{t:main}
+Fix $B>0$, integers $l_0\ge2$ and $q\ge1$, and $0<\epsilon<1/2$. There are translation-equivariant projected pair fields $P^{ab}$, bounded in absolute value by a constant $K$ independent of $d$, with the following properties.
+\begin{enumerate}
+\item The fields may be used in the projected comparison of \cite[Theorem 1.1]{proj}. Their ordinary law is invariant under reflections of the active coordinates, and
+\begin{equation}\label{e:approx}
+ \E_0 |P_x^{12}-R_x^{12}|^2=o(1)
+\end{equation}
+uniformly in the root.
+\item Let $x_1,\ldots,x_q$ be sites whose pairwise displacements use only active axes and have graph lengths at most $k$. Repetition is allowed. Write $p^{ab}=(P_{x_i}^{ab})_{1\le i\le q}$. For $2\le l\le l_0$, let $F$ be any old projected mark of \cite{proj} of absolute value at most one with polynomial Lipschitz constant, on the first $l$ labels. For a polynomial $f$ of total degree at most $q$ with coefficient sum in absolute value at most one,
+\begin{equation}\label{e:main}
+ \left|l\E_0 F f(p^{1,l+1})-\sum_{i=2}^l\E_0 F f(p^{1i})
+        -\E_0 F\,\E_0 f(p^{12})\right|\le d^{-B}.
+\end{equation}
+The sites in $F$ may be arbitrary, with the same number restrictions as in \cite{proj}.
+\item For each list of sites in part 2 there is a connected deletion $D$ of size $O_q(k)$ and a vector $W^{ab}$ of $q$ terminal Gram arrays of diagonal one, formed from exterior products on its boundary, with
+\begin{equation}\label{e:terminal}
+ \PP_D\{\|p^{12}-W^{12}\|_\infty>d^{-1/2+\epsilon}\}\le d^{-B}.
+\end{equation}
+Here $\PP_D$ uses the ordinary induced graph off $D$, zero missing disorder and plus spins at missing sites. The old-mark comparison and the terminal predictions of \cite{proj} apply to this same deletion.
+\end{enumerate}
+\end{theorem}
+
+The rule defining $P$ can depend on the stated bounds and on the model. In particular the theorem is a family of finite-accuracy results. Part 2 is intended for boundedly many labels and fixed degrees. It is important that the error in \eqref{e:main} has no inverse square-root term. Admitting a coefficient sum $d^C$ simply requires using $B+C$ for the accuracy. The estimate in \eqref{e:terminal} serves a different purpose, retaining the positive Gram interpretation at the usual sampling scale.
+\section{A product on distinct marked layers}
+
+We give the necessary extension of \cite{buf} to keep track of precision. Fix two integers $p_0,b_0$ and $M>0$. Consider the nearest-neighbor base path $v_0,\ldots,v_n$ in that paper, $n\le d$, with distinct vertices and
+\begin{equation}\label{e:sep}
+ \operatorname{dist}(v_i,v_j)\le2\quad\Longrightarrow\quad |i-j|\le2 .
+\end{equation}
+There are at least $cd$ reserve axes unused by the base path. Use width $W$ and independent uniform draws $\alpha_i$ from disjoint pools according to the residue modulo $2W$, and put $[a,b]=\sum_{i=a}^b e_{\alpha_i}$. The lifted deletion starts at $v_0+[1,W]$ and includes, for each $j\ge1$, the three sites
+\[
+ v_j+[j,j+W-1],\qquad v_j+[j,j+W],\qquad v_j+[j+1,j+W].
+\]
+At a marked layer $j$ use the terminal $t_j=v_j+[j+1,j+W-1]$.
+
+We prescribe the same local rule near each mark, regardless of the parities of the centers. Take two disjoint families of $2W$ pools, each pool of size at least $c_Wd$. For draw indices within $8W$ of a marked $j$, use the first family periodically relative to $j$. Elsewhere use the second periodically in the absolute index. Use the analogous convention for row colors with two disjoint families of $3(2+5)$ colors, periodic in layer with period $2+5$, distinguishing the three row positions. Split the field into one base component of variance $v/2$ with mean $h$ and one independent centered component per color sharing the remaining variance equally. Marks are separated from one another and both ends by at least $250N$, where $N=40W(R_0+2)$ and $R_0$ is the stopping parameter of \cite{buf}.
+Thus in any interval of at most $2W$ consecutive draw indices all assigned pools are distinct, and like-colored sites are at distance greater than two. The same layerwise geometry, independent row factors and estimates of \cite[Sections 2--4]{buf} hold. Indeed the contact counts use only the minimum pool size and the bounded number of draw indices within $W+5$ of any given index. The local calculation of \cite{ident} is unchanged, the component variance still being a fixed positive number.
+
+\begin{lemma}\label{l:prod}
+Suppose the $8W$ steps centered at each mark are identical up to translation. There are parameters $W,R_0$ and a single bounded local rule $Z$ as in \cite{buf} such that the following holds. Take a set $J$ of at most $b_0$ distinct marked indices. Let $G$ be a test on at most $p_0$ replicas, bounded by one, fixed before lifting and changing by at most $e^{-cd}$ when arbitrarily modifying $d^3$ spins and disorder inputs. For any pair $a,b$ among those replicas,
+\begin{equation}\label{e:prod}
+ \left|\E_{\rm lift}\E_D G\prod_{j\in J}X_{t_j}^{ab}
+             -\E_0 G\prod_{j\in J} Z_{v_j}^{ab}\right|\le d^{-M}.
+\end{equation}
+The inputs, including the local rule, are as in the split field convention above.
+\end{lemma}
+
+\begin{proof}
+We specify the modifications of \cite[Sections 2--5]{buf}. All parameters can depend on $p_0,b_0,M$. Use the same compensated insertion with low and high signed field rules $\Lo,\Hi$, their difference $\Df=\Hi-\Lo$, and $\Er$ equal to absence minus $\Hi$.
+
+First, the bounded-segment estimate of \cite[Lemma 2.1]{buf} holds for at most $p_0$ replicas with a positive constant $b=b(p_0)$ in its powers. For clarity, for a normalized Gibbs numerator, one now specifies up to $p_0$ negative subsets in the segment instead of two.
+If their union is $I$, the moment of order $u\ge1$ of the dominating coefficient, after normalizing the old test by its absolute mean, is bounded by $\exp(Cp_0^2u^2|I|)$ on the same internal-bond event. This follows by Jensen since each crossing bond and auxiliary field has coefficient at most $2p_0$. The same bound holds after exposing any set of earlier bad rows, by the compensation. The number of sign choices per site is at most $2^{p_0}$ and the power of the denominator is bounded by $p_0$. Thus in the polydisc argument the nonconstant absolute sum still tends to zero and the denominator is bounded away from zero. The bound for real arguments on the discarded events costs a constant depending on the fixed length and $p_0$, by the same Gaussian calculation with $u=2$. These observations give the same polynomial savings after decreasing $b$, uniformly for every fixed length and all sufficiently large $d$ depending on that length.
+
+Next, every prescribed power in the local cancellation and full-prefix estimates of \cite[Lemmas 3.1, 3.2 and 4.1]{buf} can be increased. More precisely, take $M_1=100(M+b_0+p_0+1)$. Increase the thresholds $100$ in the choices of the parameters in \cite[Section 3]{buf} to $100 M_1$, first choosing the low exponent small, then the high exponent and $R_0$ so that
+\[
+ b A_0^2>100M_1,\qquad b a_0^2 R_0>100M_1
+\]
+for the high and low interpolation constants $A_0,a_0$, respectively. Then take the width with $W>10^6(B_0 R_0+100 M_1)$ for the single-contact cost $B_0$ of that paper, increasing it further as needed. The clipping error and the error of cancellation at one isolated mark are now at most $d^{-M_1}$ in the second norm of the spin supremum.
+Indeed a contact of two lists requires at least $W-2$ agreements, while the fixed-interval two-copy bound costs at most $d^{44W\epsilon_0+2B_0R_0+o(1)}$ with $\epsilon_0<10^{-6}$. Deterministic coordinate truncation costs less than any fixed inverse power by the Gaussian moment bounds. As in \cite{buf}, $Z$ is the clipped local average of the signed likelihood times the recorded product, using fewer than $R_0$ differences in the interval of layers $[j-3W,j+3W]$. The bound $K\ge1$ for $Z$ can be chosen fixed. The mean square identification in \cite[Theorem 2.1]{ident} applies.
+
+Use the expansion of absence as $\Lo+\Df+\Er$ from the start of the list, stopping at the first $\Er$ or when $R_0$ differences occur within $N$ consecutive layers. No restart is needed here. In the no-stop term write each marked product as
+\[
+ X_{t_j}^{ab}=Z_{v_j}^{ab}+(X_{t_j}^{ab}-Z_{v_j}^{ab}).
+\]
+This expansion is made only after all insertions and the passage to ordinary disorder. In the second norm of the spin supremum the averaged likelihood times the product differs from $\prod_{j\in J} Z_{v_j}^{ab}$ by at most $d^{-M_1/2}$. To see this, use the full-prefix proof in \cite[Section 4]{buf}. In the summand containing only $Z$ factors the constant pattern of the likelihood contributes exactly one, all the $Z$ factors being outside the lift average. Every summand containing a centered terminal either has an isolated one, with the above cancellation, or has a distant active row. In the latter bound, $h$ blocks containing distant active rows cost at most
+\[
+ \left(C_W d^{60W\epsilon_0+4B_0R_0+o(1)-(W-2)/4}\right)^{h/2}
+\]
+in second norm before summing at most $(C_W(d+1)^2)^h$ patterns.
+This also covers the nonconstant patterns in the all-$Z$ term. The fixed number of terminal factors costs at most $(2K)^{b_0}$ times a fixed combinatorial factor. Thus integrating against $G$ gives the asserted approximation for the no-stop term.
+
+For the other terms cut before the stopped segment as in \cite[Section 5]{buf}, using an empty prefix at an early stop and choosing every nonempty cut away from all marks. Condition on the segment and suffix draws. The averaged prefix likelihood times its raw terminal factors has spin supremum of second norm at most $d^{o(1)}$ by the proper-cut estimate of that paper. In detail one may use $X_{t_j}^{ab}=Z_{v_j}^{ab}+(X_{t_j}^{ab}-Z_{v_j}^{ab})$ in this prefix calculation and take each $Z$ outside the average. For any family produced by a stop the constant pattern costs at most one, and the proper-cut boundary uses only low letters. The raw prefix product, before this calculation, uses spin arguments only at exterior terminals. Its averaged likelihood uses no inputs changed by insertion of the stopped segment.
+
+Freeze $G$ at the inputs and spins preceding insertion of this bounded segment. The absolute error after integration is $O(e^{-cd})$ times the preceding prefix envelope, by the bounded real-moment estimate. Other terminals ignore the inserted spins. By the segment estimate the remaining integrated absolute bound for the group is at most $d^{-100M_1}$ times that same envelope, since the triggering error or all triggering differences lie in the segment. Summing the $O_W(d)$ groups gives the required estimate. This proof takes absolute values at the first stop and leaves all later positions absent. In particular it requires neither positivity of $G$ nor a comparison on a graph with many permanent omissions.
+\end{proof}
+\section{Independent positions on one path}
+
+Take an integer $b\ge q$ with $2b\epsilon>B+3$. Apply Lemma~\ref{l:prod} with $b_0=2b$, $p_0=l_0+1$ and $M> 4b+2B+20$. Reserve the two families of pools and $2P_0$ further inactive axes for a fixed corridor, with $P_0>300N$. Take the corridor to add once each of these $2P_0$ unit vectors in a prescribed order, with the mark at its center. This fixes the local rule $Z$. Let $T$ be the simple walk on active axes, and let $\Pi$ project onto its eigenspaces of absolute eigenvalue at least $1/2$. The rank fraction of $\Pi$ is at most $e^{-\gamma d}$ with $\gamma>0$. Indeed a uniform frequency makes the eigenvalue the average of $|A|$ independent centered cosines bounded by one. Put
+\begin{equation}\label{e:field}
+ J_0=\lceil C_M\log d\rceil,\qquad
+ P=\big[T^{J_0}\Pi Z\big]_{[-K,K]},\qquad
+ P^*=T^{J_0} Z .
+\end{equation}
+Here $C_M$ is sufficiently large depending on $M$. These formulas act on each pair. Clipping is pointwise. The field $P$ fits \cite{proj}, since the contraction and clipping give the projected Lipschitz bound there even with constant one. It changes by at most $e^{-cd}$ for arbitrary changes at $d^3$ inputs and spins, by the projection column norm bound and the polynomial support of $Z$. The spectral theorem in normalized Euclidean norm, translation invariance and $|P^*|\le K$ give
+\begin{equation}\label{e:ordinary}
+ \sup_x \E_0|P_x-P_x^*|^2\le K^2 4^{-J_0}\le d^{-2M}.
+\end{equation}
+All the defining choices of axes and local steps are outside $A$, giving the indicated reflection invariance.
+By \cite{ident} and Jensen, $P^*$ differs in ordinary mean square by $o(1)$ from the average of $X$ over active displacements of $J_0$ steps followed by the terminal offset of \cite{buf}. The weights are diffuse since at least one terminal draw is uniform over a fixed positive fraction of the axes. All locations are within $O(\log d)$ of the root. The diffuse averaging and short agreement estimates used in \cite[Section 1]{lin} therefore prove \eqref{e:approx}.
+
+Let $m=\lfloor d/\log^6d\rfloor$. Independently at each occurrence among $m$ copies of each root $x_i$, take an active displacement with law $T^{J_0}(0,\cdot)$. Keep the centers in this order, completing each group of $m$ before passing to the next root. Except on a set of probability less than every fixed inverse power of $d$, all centers are pairwise separated by at least ten. In fact for two independent displacements the probability of a difference equal to any prescribed value is at most $T^{2J_0}(0,0)$ by symmetry and Cauchy--Schwarz. A return requires at least $J_0$ repeated axes among the $2J_0$ steps, since an axis used exactly once cannot return. Thus
+\[
+ T^{2J_0}(0,0)\le 2^{2J_0}(2J_0/|A|)^{J_0}.
+\]
+This pays for all pairs and all displacements of length below ten. Condition on this separation.
+
+Place the fixed corridor at each center. Consecutive corridors can be joined through distinct sets of ten fresh inactive axes, disjoint from the reserve pools and the corridor axes. There is room for these choices since $qm=o(d)$. Starting at the end of a corridor, add the ten unit vectors of the corresponding set, follow a geodesic on active axes between the centers, adjust the corridor coordinates by a geodesic to the initial corridor coordinates of the next center, and remove the ten unit vectors. This entire joining path has length equal to the distance of its ends plus twenty.
+The total length is $O_q(m(J_0+P_0)+k)=O_q(k)$, since only the changes of group can require longer active geodesics. The concatenated path satisfies \eqref{e:sep}. To verify this, the central geodesic part of any join has all ten fresh coordinates present, so cannot be within two of a point outside this join. The initial and final runs of ten steps lie at different separated active centers, and each is geodesic together with its adjacent section of path inside the join. The two runs adjacent to a common corridor have different coordinate sets and are attached at points separated by $2P_0$. Within the corridor together with its two adjacent runs, all steps use distinct axes. Finally distinct centers are separated in active coordinates. These observations also prove distinctness of the vertices. The prescribed mark spacing and the reserve conditions hold along this one connected path.
+
+Index its marks by $(i,u)$, $1\le i\le q$, $1\le u\le m$, and write $T_{iu}^{ab}=X^{ab}_{t_{iu}}$ for the corresponding terminal products. Denote averaging over the conditioned centers and the lift by $\E_\circ$. For any list $\mathcal J$ of at most $2b$ distinct indices $(i,u)$ and any bounded projected mark $G$ as in Lemma~\ref{l:prod}, independent of these geometric choices,
+\begin{equation}\label{e:moment}
+ \E_\circ\E_D G\prod_{(i,u)\in\mathcal J} T_{iu}^{ab}
+  =\E_0 G\prod_{(i,u)\in\mathcal J} P_{x_i}^{ab}+O(d^{-M}).
+\end{equation}
+Indeed apply Lemma~\ref{l:prod}, remove the separation conditioning from the bounded ordinary expression at negligible cost, and integrate the independent displacements at fixed spins and disorder. This gives the product of $P^*$, after which \eqref{e:ordinary} suffices. Constants in this formula may depend on a fixed supremum bound for $G$.
+\begin{proof}[Proof of Theorem~\ref{t:main}]
+It remains to prove the two predictions. In \eqref{e:main} take a monomial and assign each occurrence a different terminal index in its group. At fixed geometry apply the terminal prediction of \cite[Theorem 1.1]{proj} with this set of terminals and the mark $F$. Its cost condition holds since $|D|=O_q(k)$ and there are at most $q$ factors. Replace $\E_D F$ in the centering term by $\E_0 F$ with exponentially small error, then average over the geometry and use \eqref{e:moment} for each term. The mark is admissible in that estimate by the same stability bound as for $P$ in \eqref{e:field}, with a possible decrease in $c$. The uniform error for each monomial is $O(d^{-M})$. This gives \eqref{e:main} by linearity.
+
+For \eqref{e:terminal} set $W_i=m^{-1}\sum_u T_{iu}$ on the deleted graph, taking the pair $12$ for the moment. At each fixed geometry these are Gram arrays of unit vectors. Expand $(W_i-P_{x_i})^{2b}$ as an average over ordered index tuples $(u_1,\ldots,u_{2b})$. Whenever an index occurs just once, its contribution vanishes up to $O(d^{-M})$ after averaging over geometry and disorder. Indeed expand the product of the $2b$ differences first, reduce even powers of terminal products to one, and apply \eqref{e:moment} with powers of $P_{x_i}$ in $G$. The two terms for the singleton cancel. There are at most $C_bm^b$ tuples with no singleton, each with bounded contribution. Thus
+\[
+ \E_\circ \E_D (W_i-P_{x_i})^{2b}
+ \le C_{b,K}(m^{-b}+d^{-M}).
+\]
+Markov's inequality at the stated tolerance and a union bound over $q$ groups give an averaged failure probability of order $O(d^{-2b\epsilon}\log^{6b}d)=o(d^{-B})$. Choose one geometry. The length of the full terminal list is $qm=O_q(k)$, so the estimates of \cite{proj} apply also to arbitrary bounded terminal tests under their stated conditions on the number of labels and on the old marks.
+\end{proof}
+
+The two conclusions need no common choice of a lift for the polynomial test. The first averages the identity, using that the mean of the old mark is fixed to exponential precision. The second chooses one deletion by a moment estimate. The scalar field defined in \eqref{e:field} is common to both.
+
+\section{An exactly positive semidefinite field}
+
+The projected statistic uses signed insertions. For the ordinary identities one can take a genuine weighted average with nonnegative weights. The essential observation is that one can change the entire insertion rule in a bounded neighborhood of a terminal after averaging the independent displacement. The new insertion can be expensive on a single configuration. In a second moment this expense is incurred only when two independent displacements are close.
+
+\begin{theorem}\label{t:psd}
+The ordinary assertions \eqref{e:approx} and \eqref{e:main} hold also with $P$ replaced by a pair field $Q$ which is a positive semidefinite array with diagonal one, pointwise for every disorder and every list of replicas. One may use $Q$ in the old mark at up to $d^{10}$ prescribed sites per pair, with any preassigned polynomial bound on the Lipschitz constant. The rule is translation equivariant and preserves active reflections. The field $Q$ can be taken to be an average of products $X_y^{ab}$, with common nonnegative weights depending only on the disorder, supported within distance $O(\log d)$ of the root. The same choice of $Q$ can satisfy \eqref{e:terminal}, with $Q$ replacing $P$ there. We keep $P$ for applications of the exponential projected identity on a fixed deletion.
+\end{theorem}
+\begin{proof}
+Use the construction above with all fixed precision parameters increased as necessary. We prove that for any fixed $M$ we can arrange
+\begin{equation}\label{e:psd}
+ \sup_x\E_0 |P_x^{12}-Q_x^{12}|^2\le d^{-M}.
+\end{equation}
+In the local definition of \cite[Section 3]{buf}, around a center $v$ take the bounded list of rows in the interval of layers $[j-3W,j+3W]$, treating all other sites as present. Write $\Lambda$ for the signed sum over words with fewer than $R_0$ differences, before clipping or input truncation. Let $\Lambda^+$ be the single product of the same row likelihoods with a positive probability density on the base field at every inserted row, supported in
+\[
+ [D_0\log d,D_0\log d+1],
+\]
+a translate of a fixed smooth bounded probability density. Here $D_0$ is sufficiently large, depending on $M$. Thus $\Lambda^+\ge0$ and $\E_{\rm dis}\Lambda^+=1$ for each fixed list. The subscript denotes ordinary disorder. The sum $\Lambda$ also has integral one. At fixed axes, the second norms of both likelihoods are bounded by
+\begin{equation}\label{e:exp}
+ \exp(C_{W,D_0}\log^2 d)
+\end{equation}
+by the independent row factors, the Gaussian density ratio and the bounded second moment of each compensation. Both absolute first moments are bounded by a constant independent of $d$ by the same independence and the bounded variations of the field rules.
+For a test $G$ of two samples ignoring the list spins and the disorder inputs changed by insertion of these rows, we have
+\begin{equation}\label{e:change}
+ \big|\E_0(\Lambda^+-\Lambda)G\big|
+ \le d^{-3M-5}\E_{\rm old}|G|
+\end{equation}
+after increasing the constants. Here the old graph omits just these rows. Indeed each rule gives the old expectation up to this relative precision. For $\Lambda$, fill in all omitted words relative to the all-high interpolating product. Each omitted word gains $d^{-b a_0^2 R_0}$ by the bounded-segment estimate and the number of words is fixed. Comparing all high insertions with absence then uses the error-letter estimate successively at the last inserted row, with the earlier high letters expanded as low plus difference. For $\Lambda^+$, the same comparison uses only the positive real partition sum. After division by the positive-spin term it is $1+U$ with $U\ge0$ a sum over nonempty negative subsets. All fugacities are at most $d^{-2D_0}$. Under the new row randomness, the expectation of $U$ is $O_W(d^{-2D_0})$ by the Gaussian moment formula. The normalized numerator terms with a nonempty negative subset in at least one replica obey the same estimate times the old absolute mean of $G$. This follows at each fixed pair of old configurations since the list size is bounded and the sum of the new Gaussian variances is bounded. Use $(1+U)^{-2}\le1$ and $1-(1+U)^{-2}\le2U$. This proves \eqref{e:change}.
+At fixed root $x$ take the displacement $v-x$ of law $T^{J_0}$ and then the local lift draws, writing $\E_*$ for this averaging at fixed disorder and spins. Let $t$ be the local terminal. Put
+\[
+ L_x=\E_*\Lambda^+,\qquad
+ Q_x^{ab}=\frac{\E_* \Lambda^+ X_t^{ab}
+                +(1-L_x)_+(T^{J_0}X^{ab})_x}{\max(1,L_x)} .
+\]
+These are convex weights of the required form. In particular they are common to all pairs. We may increase the constant $C_M$ in $J_0$ after choosing all local list parameters and $D_0$.
+
+For two independent displacements and lists write primes for the second copy. Except when the two centers are within a fixed distance $C_W$, the input supports of the two local calculations are disjoint. In this case use \eqref{e:change} with
+\[
+ G=X_t^{12} X_{t'}^{12}((\Lambda^+)'-\Lambda').
+\]
+The old absolute mean is bounded by a constant by disjointness, so the absolute cross expectation is $O(d^{-3M-5})$. Also the two copies of $\Lambda^+-1$ have zero covariance. On the exceptional set the bounds \eqref{e:exp} on the second norms suffice. The probability of the exception is at most
+\[
+ (2d+1)^{C_W+1}2^{2J_0}(2J_0/|A|)^{J_0}
+\]
+by the return estimate above. Taking $C_M$ large enough pays for the square of \eqref{e:exp} with an arbitrary fixed inverse power left over.
+Consequently
+\[
+ \E_0\left|\E_* (\Lambda^+-\Lambda)X_t^{12}\right|^2+
+ \E_{\rm dis}|L_x-1|^2=O(d^{-3M-5}).
+\]
+Replacing the numerator average $\E_* \Lambda^+X_t^{12}$ by $Q_x^{12}$ costs at most $|L_x-1|$ pointwise. The signed average differs from $P^*$ by at most the error from clipping the local rule in \cite{buf}, in ordinary second norm. We can make this error at most $d^{-2M-3}$ as in Lemma~\ref{l:prod}. Thus \eqref{e:ordinary} gives \eqref{e:psd} with all precisions chosen sufficiently large.
+
+In the ordinary identity, every replacement is now justified by Cauchy--Schwarz, the prescribed Lipschitz bounds and a sum over the polynomial number of old coordinates. Old functions may first be extended by clipping their arguments to $[-1,1]$. This proves the ordinary assertions. For the deletion assertion, the test $(Q^{12}_x-P^{12}_x)^2$ is bounded by a fixed constant and is fixed before the geometric choices. In the following paragraph we justify using this test in \eqref{e:moment} with $\mathcal J$ empty.
+For this purpose in $\Lambda^+$ use each compensation capped at $\exp(\log^2 d)$. The effect on the normalized $Q$ is smaller in ordinary second norm than every fixed inverse power. In fact the loss of total mass in expectation is smaller than every fixed inverse power by the uniform second moment of each compensation and independence of the field factors. The normalized averages change by at most a constant times this pointwise mass loss and never by more than two. With this convention the local products are deterministically bounded by $\exp(C_{W,D_0}'\log^2d)$. The chance over a displacement that its center is within distance $C_W$ of any prescribed input is at most
+\[
+ (2d+1)^{C_W+1}\big[2^{2J_0}(2J_0/|A|)^{J_0}\big]^{1/2}
+\]
+by the squared norm of the walk kernel. Increasing $C_M$ again makes $Q$ stable to every fixed inverse power under $d^3$ arbitrary modifications. The normalization preserves this bound, since the absolute numerator is bounded by the denominator and the denominator is at least one.
+In Lemma~\ref{l:prod} stability is used only for freezing a bounded segment in the stopped terms, with $O_W(d)$ groups. Hence the same proof works with this stability. By \eqref{e:moment} the mean squared error in \eqref{e:psd} is arbitrarily small in inverse powers also under the deleted law averaged over geometry. Apply the argument for \eqref{e:terminal} at half the tolerance and absorb this additional error by Markov's inequality before choosing the deletion. This proves the last assertion.
+\end{proof}
+\begin{thebibliography}{9}
+\raggedright
+\bibitem{buf} EA project. \texttt{EA\_buffered\_lift.tex}.
+\bibitem{ident} EA project. \texttt{EA\_local\_identification.tex}.
+\bibitem{proj} EA project. \texttt{EA\_local\_disorder\_bridge.tex}.
+\bibitem{lin} EA project. \texttt{EA\_linear\_range.tex}.
+\end{thebibliography}
+\end{document}

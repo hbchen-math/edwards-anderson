@@ -1,0 +1,333 @@
+\documentclass[11pt]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,microtype,amsthm}
+\usepackage[a4paper,margin=1.05in]{geometry}
+\usepackage[colorlinks=true,allcolors=blue]{hyperref}
+\newcommand{\E}{\mathbb E}
+\newcommand{\Cov}{\operatorname{Cov}}
+\newcommand{\Var}{\operatorname{Var}}
+\newcommand{\av}[1]{\langle #1\rangle}
+\newcommand{\dd}{\,\mathrm d}
+\newcommand{\one}{\mathbf 1}
+\newcommand{\sech}{\operatorname{sech}}
+\newcommand{\pn}[1]{\|#1\|_{2,n}}
+\newcommand{\bn}[1]{\|#1\|_{1,n}}
+\newcommand{\R}{\mathbb R}
+\newcommand{\HH}{\mathcal H}
+\newcommand{\FF}{\mathcal F}
+\newcommand{\LL}{\mathcal L}
+\newcommand{\CC}{\mathcal C}
+\newcommand{\PP}{\mathbb P}
+\newcommand{\tr}{\operatorname{tr}}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\numberwithin{equation}{section}
+\setlength{\emergencystretch}{1em}
+\title{Parisi upper bounds at every self-consistent path\\for heterogeneous spin glasses}
+\author{EA project research draft}
+\date{}
+\begin{document}
+\maketitle
+
+\begin{abstract}
+We give a finite-size upper bound for an Ising spin glass with a nonnegative symmetric array of bond variances. Each site may have its own field law. The bound holds at every self-consistent path of the scalar recursions coupled through the variance matrix. Its error is $O((\operatorname{tr}(S^2)/n)^{1/6})$ for bounded parameters. We impose no spectral sign condition and allow arbitrary partitions of the path interval. The proof uses the local Gaussian estimate of the companion paper and a convex minimization over reciprocal variables. For the model obtained by replacing each site by many copies with independent Gaussian interactions, a critical-value theorem of Chen, Issa and Mourrat then selects the minimum over self-consistent paths.
+\end{abstract}
+
+\section{Statement}
+
+Let $S$ be a symmetric entrywise nonnegative $n\times n$ matrix with zero diagonal and row sums at most one. Put
+\[
+ a=\operatorname{tr}(S^2)/n,\qquad
+ \bar s=n^{-1}\sum_{i,l}S_{il},\qquad B=\beta^2.
+\]
+Take independent random fields $H_i$ of finite second moment with arbitrary means and variances $\sigma_i^2$. Take independent standard Gaussian variables $g_i,J_{il}$ independent of the fields. For $v_i\ge0$, set
+\[
+ p_S=\frac1n\E\log\sum_{\sigma\in\{-1,1\}^n}
+ \exp\left(\beta\sum_{i<l}\sqrt{S_{il}}J_{il}\sigma_i\sigma_l+
+                 \sum_i(H_i+\sqrt{v_i}\,g_i)\sigma_i\right).
+\]
+Use overlines for site averages. Define $(f,g)=\int_0^1 f(x)g(x)\dd x$, and write
+\[
+ \langle f,Sg\rangle=\frac1n\sum_{i,l}S_{il}(f_i,g_l),\qquad
+ (Sg)_i=\sum_l S_{il}g_l.
+\]
+
+For a nonnegative nondecreasing bounded path $A$ on $[0,1)$ define $\Psi_h(A)$ first on steps. On a partition $0=x_0<x_1<\cdots<x_m<x_{m+1}=1$ let $A_j$ be its value on $[x_j,x_{j+1})$. Use standard Gaussian expectation for each step in
+\begin{align}
+ \phi_m(z)&=\log(2\cosh z),\nonumber\\
+ \phi_{j-1}(z)&=x_j^{-1}\log \E\exp\{x_j\phi_j(z+\sqrt{A_j-A_{j-1}}G)\},
+      \qquad 1\le j\le m,\label{e:psi}\\
+ \Psi_h(A)&=A_m/2-\E\phi_0(h+\sqrt{A_0}G).\nonumber
+\end{align}
+Write $\Psi_i(A)=\E\Psi_{H_i}(A)$. We discuss the $L^1$ extension below.
+
+Let $q_i$ be nondecreasing paths into $[0,1]$. Put $A_i=v_i+B(Sq)_i$ and $\lambda_i=q_i\sqrt{A_i}$. Call the paths self-consistent if at each site
+\begin{equation}\label{e:support}
+ \Psi_i(U)\ \ge\ \Psi_i(A_i)+(\lambda_i,\sqrt U-\sqrt{A_i})
+\end{equation}
+for all bounded nonnegative nondecreasing paths $U$. The ordinary scalar fixed-point equations imply this condition.
+
+\begin{theorem}\label{t:main}
+For every self-consistent family of paths,
+\begin{equation}\label{e:bound}
+ p_S\le\frac{B\bar s}{4}+\frac{\bar v}{2}
+       -\frac1n\sum_i\Psi_i(A_i)+\frac B4\langle q,Sq\rangle
+       +C(1+B+\bar v+\overline{\sigma^2})\,a^{1/6}
+\end{equation}
+with a universal constant $C$. More generally one can subtract $\delta_i\ge0$ on the right of \eqref{e:support} if one adds $\bar\delta$ to the right of \eqref{e:bound}.
+\end{theorem}
+
+The error is independent of the number of sites and of the number of steps. The theorem leaves open whether a minimizing self-consistent family attains the pressure.
+
+\paragraph{Fixed points on a partition.}
+For given $A$ and site $i$, start $Z_0=H_i+\sqrt{A_0}G$. Given $Z_{j-1}=z$, use a Gaussian increment of variance $A_j-A_{j-1}$ tilted by the density
+\[
+ \exp\{x_j(\phi_j(Z_j)-\phi_{j-1}(z))\}.
+\]
+Define $T_i(A)_j=\E(\phi_j'(Z_j))^2$, the mean of the square under this law. The equations are
+\begin{equation}\label{e:fp}
+ q_{ij}=T_i\big(v_i+B(Sq)_i\big)_j\qquad(0\le j\le m).
+\end{equation}
+They have at least one solution for any common partition. Indeed the right side is a continuous map of the compact convex product of ordered cubes into itself. The expectations are continuous by the finite recursion and boundedness of the slopes. The slopes form a martingale, giving monotonicity of their second moments. Apply Brouwer's fixed-point theorem.
+
+For a single interval \eqref{e:fp} reads $q_i=\E\tanh^2(H_i+\sqrt{v_i+B(Sq)_i}\,G)$. In that case the main terms on the right of \eqref{e:bound} reduce to
+\begin{equation}\label{e:rs}
+ \frac1n\sum_i\E\log(2\cosh(H_i+\sqrt{v_i+B(Sq)_i}\,G))
+   +\frac B{4n}\sum_{i,l}S_{il}(1-q_i)(1-q_l).
+\end{equation}
+For instance this applies to both parts of a complete bipartite graph with different field laws on the two sides.
+
+\section{Scalar facts and the local Gaussian estimate}
+
+We use two proved results from the companion draft \cite{finite}. We specify also the changes required for the heterogeneous model.
+
+\paragraph{Scalar facts.}
+On any partition, with $\omega_j=x_{j+1}-x_j$,
+\begin{equation}\label{e:der}
+ \partial_{A_j}\Psi_i(A)=\omega_j T_i(A)_j/2,
+ \qquad r\longmapsto\Psi_i(r^2)\ \text{is convex on ordered nonnegative vectors}.
+\end{equation}
+The derivatives are read in admissible directions at boundary points. For equal intervals these statements are the scalar differentiation and square-root convexity results of \cite[Sections~6--7]{finite}, followed by averaging the field. For rational partitions refine to equal intervals. Repeating a variance value adds a deterministic step, so both the scalar value and the repeated responses are unchanged. For arbitrary partitions use continuity as their endpoints vary. The derivative identity extends by integration along segments, with convergence of the integrals by the bounds $0\le T_i\le1$.
+
+Refining to a common partition gives $|\Psi_i(A)-\Psi_i(U)|\le\|A-U\|_{L^1}/2$. This proves the stated continuous extension. The supporting inequality \eqref{e:support} at a solution of \eqref{e:fp} follows from \eqref{e:der} on each common refinement of the step paths. Approximation gives it for all allowed $U$. Another consequence of \eqref{e:der} is
+\begin{equation}\label{e:order}
+ \Psi_i(Y)\ge\Psi_i(Z)\quad\text{if}\quad
+ \sum_{j\ge k}\omega_j(Y_j-Z_j)\ge0\quad\text{for every }k
+\end{equation}
+for ordered nonnegative $Y,Z$. Indeed the derivative along the segment from $Z$ to $Y$ is nonnegative because $T_i$ is nonnegative nondecreasing.
+
+\paragraph{Gaussian estimate.}
+Fix $K\ge1$, $w=1/(K+1)$ and $\nu_j=jw$. Use $y_{i0}=0$ and nondecreasing $y_{ij}$ for $1\le j\le K$ with increments $a_{ij}=y_{ij}-y_{i,j-1}=s_{ij}^2$. Clip $H_i$ to the interval of radius $1/w$ about its mean, writing $\widehat H_i$ for the result. For $0\le t\le1$ define
+\begin{align*}
+ X_K&=\log\sum_\sigma\exp\left(\sqrt{Bt}\sum_{i<l}\sqrt{S_{il}}J_{il}\sigma_i\sigma_l
+       +\sum_i\Big(\widehat H_i+\sum_{j=1}^K s_{ij}g_{ij}\Big)\sigma_i\right),\\
+ X_{j-1}&=\nu_j^{-1}\log\E_j\exp(\nu_j X_j),\qquad
+ F(t,y)=Bt\bar s/4+\overline{y_K}/2-X_0/n.
+\end{align*}
+Here the $g_{ij}$ are independent standard normals, $\E_j$ integrates level $j$, and level one contains the bonds and the clipped fields as well. Define $(f,g)_w=w\sum_{j=1}^K f_jg_j$ and $\langle f,Sg\rangle_w=n^{-1}\sum_{i,l}S_{il}(f_i,g_l)_w$. Write $f\succeq g$ for domination of the sums over final intervals, and $\CC=\{d:0\le d_1\le\cdots\le d_K\}$.
+
+Let $V$ be convex in the amplitudes, nondecreasing in the increments and differentiable at positive increments. By \cite[Sections~2--4]{finite}, at any local minimum in the amplitudes of $F-V+R$ with
+\[
+ R=w\overline{y_K}+\frac1n\sum_{ij}w^2 e^{-a_{ij}/w^2}
+\]
+all increments are positive. There are vectors $p_i\in\CC$ with entries at most one such that for $t>0$,
+\begin{equation}\label{e:contact}
+ \partial_{y_{ij}}F=\frac w{2n}p_{ij},
+ \qquad
+ \partial_t F\ge\frac B4\left\{\langle p,Sp\rangle_w-C_0(w+\sqrt a/w^2)\right\}.
+\end{equation}
+The time derivative at one is from the left. To check the hypotheses of that calculation, the additional variables $\widehat H_i$ occur only at level one. Conditional Gaussian integration by parts in any bond or field normal holds with these additional inputs fixed, and the logarithmic averages still give exactly the same tilted martingale and Hessian identities. No derivative in $\widehat H_i$ is taken. The constant part of the bond derivative is $B\bar s/4$ and cancels the new linear term in $F$. The matrix estimates of \cite[Sections~3--4]{finite} use only $\|S\|_{\rm op}\le1$, nonnegativity and $\operatorname{tr}(S^2)=na$. In particular the later use of equal row sums in the comparison of scalar paths in \cite[Section~7]{finite} is unnecessary here.
+
+We record the endpoint estimates
+\begin{align}
+ F(0,y)&\ge \frac1n\sum_i\Psi_i(0,y_{i1},\ldots,y_{iK})-Cw\overline{\sigma^2},
+       \label{e:initial}\\
+ F(1,y)\big|_{y_{ij}=v_i,\ j\ge1}
+   &\le B\bar s/4+\bar v/2-p_S+w\overline{\sigma^2}.\label{e:end}
+\end{align}
+The second follows by Jensen's inequality and $\E|H_i-\widehat H_i|\le w\sigma_i^2$. For the first, the zero-time logarithmic averages factor over the sites. With the site field fixed at $h$, the corresponding logarithmic average $\xi(h)=y_{iK}/2-\Psi_h(0,y_{i1},\ldots,y_{iK})$ is one-Lipschitz. Including the clipped field gives $w^{-1}\log\E e^{w\xi(\widehat H_i)}$. Write $U=\xi(\widehat H_i)-\xi(\E H_i)$. Since $|wU|\le1$ and $\E U^2\le\sigma_i^2$, Taylor's inequality implies
+\[
+ w^{-1}\log\E e^{wU}\le \E U+Cw\sigma_i^2.
+\]
+Applying the clipping bound once more proves \eqref{e:initial}.
+
+\section{A convex comparison function}
+
+Set $I_j=[jw,(j+1)w)$ for $0\le j\le K$. Use the constants
+\[
+ c_i=\Psi_i(A_i)-(q_i,A_i)-\delta_i,\qquad
+ \lambda_{ij}=w^{-1}\int_{I_j}\lambda_i(x)\dd x\quad(1\le j\le K).
+\]
+Thus $(\lambda_{ij})_{j=1}^K$ is ordered and nonnegative. Choose
+\begin{equation}\label{e:V}
+ V(t,y)=\bar c+
+  \inf_{d_i\in\CC}
+   \left\{\frac1{2n}\sum_{ij}w\left(y_{ij}d_{ij}+\frac{\lambda_{ij}^2}{d_{ij}}\right)
+             +\frac{Bt}4\langle d,Sd\rangle_w\right\},
+\end{equation}
+with $0/0=0$ and a positive number divided by zero interpreted as $+\infty$.
+
+\begin{lemma}\label{l:V}
+The function $V$ is upper semicontinuous, nondecreasing in the increments and convex in the amplitudes. When each $y_{ij}>0$ for $j\ge1$ there is a unique minimizing $d$ and
+\begin{equation}\label{e:vder}
+ \partial_{y_{ij}}V=\frac w{2n}d_{ij},\qquad
+ \partial_t V=\frac B4\langle d,Sd\rangle_w.
+\end{equation}
+\end{lemma}
+\begin{proof}
+The same infimum results from taking all $d_{ij}>0$ by approximation with $d+\varepsilon\one$. This gives upper semicontinuity and monotonicity. To see convexity set $u_{ij}=1/d_{ij}$. The admissible $u_i$ are positive and nonincreasing. The summands become nonnegative multiples of
+\[
+ \frac{\sum_{k\le j}s_{ik}^2}{u_{ij}},\qquad \lambda_{ij}^2 u_{ij},
+ \qquad\frac1{u_{ij}u_{lj}}.
+\]
+The first function is a perspective of a squared norm. The last is log-convex on positive arguments. Hence these are jointly convex functions of the amplitudes and $u$. Partial minimization over the convex domain of $u$ preserves convexity.
+
+For positive $y_{ij}$ the objective is coercive in $d$ and lower semicontinuous on the closed cone. Any zero $\lambda_{ij}$ belongs to an initial interval at its site. All corresponding $d_{ij}$ must vanish since replacing them by zero preserves order and strictly decreases the objective if any is positive. On the remaining coordinates $y_{ij}/u_{ij}$ is strictly convex. This proves uniqueness. Nearby parameters have uniformly bounded minimizers by the same coercivity, and the minimizers converge by uniqueness, using lower semicontinuity and testing the original minimizer. Taking difference quotients of the infimum proves \eqref{e:vder}.
+\end{proof}
+
+\begin{lemma}\label{l:start}
+For all $y$,
+\[
+ V(0,y)\le \frac1n\sum_i \Psi_i(0,y_{i1},\ldots,y_{iK}).
+\]
+\end{lemma}
+\begin{proof}
+First suppose that each $y_{ij}$ with $j\ge1$ is positive. At $t=0$ minimization separates across sites. Suppress the site index. On the coordinates where $d_j>0$ put $z_j=(\lambda_j/d_j)^2$ and use $z_j=0$ elsewhere. On each maximal constant positive block of $d$ the sum of $y_j-z_j$ is zero by varying the whole block in both directions. On each final part of that block the sum is nonnegative by increasing only that part. Thus $y\succeq z$ and $(y-z,d)_w=0$.
+
+Within each positive block $z_j$ is nondecreasing. At the first index of the block $z_j\ge y_j$ by subtracting the tail from the full block, and at its last index $z_j\le y_j$ by the last-coordinate inequality. Consequently $z$ is ordered also across blocks. We may therefore apply \eqref{e:order}, with the initial coordinate zero in both paths, and then \eqref{e:support} with its possible defect. This gives
+\[
+ \Psi_i(0,y)\ge\Psi_i(0,z)\ge c_i+\sum_{j=1}^K w\lambda_{ij}\sqrt{z_j}
+   =c_i+\frac12\sum_{j=1}^K w(y_jd_j+\lambda_{ij}^2/d_j).
+\]
+The equality uses $(y-z,d)_w=0$. Average over sites. If some $y_{ij}$ vanish, increase all coordinates with $j\ge1$ by $\varepsilon$ and use monotonicity of $V$ and continuity of the scalar functions.
+\end{proof}
+
+\begin{lemma}\label{l:end}
+At $y_{ij}=v_i$ for $1\le j\le K$,
+\[
+ V(1,y)\ge \frac1n\sum_i\Psi_i(A_i)-\bar\delta
+            -\frac B4\langle q,Sq\rangle-w(\bar v+3B/4).
+\]
+\end{lemma}
+\begin{proof}
+Set $Q_{ij}=\inf_{x\in I_j}q_i(x)$. By monotonicity
+\[
+ \lambda_{ij}\ge Q_{ij}\sqrt{v_i+B(SQ)_{ij}}.
+\]
+Replacing $\lambda_{ij}$ in the infimum by this lower bound can only decrease the value. For the resulting objective $d=Q$ gives the global minimum. Indeed one may discard the coordinates where $Q$ is zero by setting the corresponding $d$ to zero, which decreases the objective weakly and preserves order. On the positive coordinates put $d_{ij}=e^{r_{ij}}$. The new objective is a sum of exponentials of linear forms with nonnegative coefficients. Its derivative in each $r_{ij}$ at $d=Q$ is
+\[
+ \frac w{2n}\left\{v_i Q_{ij}-Q_{ij}(v_i+B(SQ)_{ij})+B Q_{ij}(SQ)_{ij}\right\}=0.
+\]
+Convexity proves minimality, including via limits any boundary values with finite objective. Evaluating there gives
+\[
+ V(1,y)\ge\bar c+\frac1n\sum_{ij}w v_i Q_{ij}
+                 +\frac{3B}4\langle Q,SQ\rangle_w .
+\]
+For a nondecreasing $f$ valued in $[0,1]$, the difference between $\int_0^1 f$ and $w\sum_{j=1}^K\inf_{I_j}f$ lies in $[0,w]$. Indeed the omitted first interval contributes at most $w$ times its supremum, and the subsequent oscillations telescope. Apply this to $q_i$ and $q_i q_l$, for which the infima are respectively $Q_{ij}$ and $Q_{ij}Q_{lj}$. Substitution of $c_i$ gives the result.
+\end{proof}
+
+\section{The comparison}
+
+Take $\varepsilon>0$ and set
+\[
+ e_K=C_0(w+\sqrt a/w^2),\qquad \tau=\tfrac B4(e_K+8w)+\varepsilon .
+\]
+Minimize $F-V+R+\tau t$ over $0\le t\le1$ and all nonnegative amplitudes. The objective is lower semicontinuous. It is coercive since $F$ is bounded below by $F(0,0)$ by the nonnegative derivatives of the Gaussian recursion. Testing the constant $d_{ij}=w$ in \eqref{e:V} gives $V\le C_{K,n}+(w/2)\overline{y_K}$ for fixed parameters, and $R\ge w\overline{y_K}$.
+
+Suppose the minimum occurs at $t>0$. By Lemma~\ref{l:V} and \eqref{e:contact} all increments there are positive. Stationarity in $a_{ij}$ implies
+\[
+ \frac12\sum_{k\ge j}w(p_{ik}-d_{ik})=e^{-a_{ij}/w^2}-w\ge-w.
+\]
+Thus $p_i'=p_i+2e^{(K)}\succeq d_i$ where $e^{(K)}$ is the last coordinate vector. Both vectors belong to $\CC$. Domination of final sums implies domination of inner products against any vector in $\CC$. Apply this at each end of each edge to obtain
+\[
+ \langle d,Sd\rangle_w\le \langle p',Sp'\rangle_w
+     \le\langle p,Sp\rangle_w+8w
+\]
+using $p_{iK}\le1$. By \eqref{e:contact} and \eqref{e:vder}, the time derivative of the objective is at least $\varepsilon$. This contradicts minimality, also at $t=1$.
+
+Hence the minimum occurs at zero and is at least $-Cw\overline{\sigma^2}$ by \eqref{e:initial} and Lemma~\ref{l:start}. Evaluate the objective at $t=1$, $y_{ij}=v_i$ for $j\ge1$, using \eqref{e:end}, Lemma~\ref{l:end} and $R\le w(\bar v+1)$. Sending $\varepsilon$ to zero proves \eqref{e:bound} with error
+\[
+ C(1+B+\bar v+\overline{\sigma^2})w+CB\sqrt a/w^2+\bar\delta .
+\]
+For $a>0$ choose $K+1=\max(2,\lceil a^{-1/6}\rceil)$. For $a=0$ let $K$ tend to infinity. This proves the theorem.
+\qed
+
+
+\section{Comparison with the complete multi-species model}\label{s:blow}
+
+In this section let $H_i=h_i$ be deterministic. All the independent Gaussian shifts of variance $v_i$ remain. At fixed $n$ replace each vertex by $N$ copies, independently resampling the Gaussian variables. The variance matrix on the $nN$ spins is
+\[
+ S^{(N)}_{(i,k),(l,r)}=S_{il}/N,\qquad 1\le k,r\le N.
+\]
+Use the same $h_i,v_i$ on each copy and denote the pressure per spin by $p_N$. Let $\mathcal Q$ denote the families of paths satisfying \eqref{e:support} for the original $n$ sites. Define
+\[
+ \mathcal U(q)=
+ \frac{B\bar s}{4}+\frac{\bar v}{2}
+ -\frac1n\sum_i\Psi_i\big(v_i+B(Sq)_i\big)+\frac B4\langle q,Sq\rangle .
+\]
+
+\begin{theorem}\label{t:blow}
+For every fixed $S$ as in Theorem~\ref{t:main},
+\begin{align}
+ p_\infty(S)&:=\lim_{N\to\infty}p_N=\min_{q\in\mathcal Q}\mathcal U(q),\label{e:complete}\\
+ p_N&\le p_\infty(S)+C(1+B+\bar v)(a/N)^{1/6}.\label{e:comp}
+\end{align}
+In particular $p_S\le p_\infty(S)+C(1+B+\bar v)a^{1/6}$ for the original graph. The minimum in \eqref{e:complete} is attained at paths satisfying the scalar derivative equations $q_i=2\partial\Psi_i(v_i+B(Sq)_i)$, where derivatives use the $L^2$ pairing.
+\end{theorem}
+
+The fixed-species pressure in external fields has already been identified by Boursier and Mourrat \cite{bm} through an optimization over martingales. Here we use instead the critical-value bounds of Chen, Issa and Mourrat \cite[Theorem~A.3]{cim} and Theorem~\ref{t:main}. This yields a selection rule among the critical values and the explicit one-sided estimate \eqref{e:comp}. The result does not give the reverse comparison for general sequences of sparse graphs.
+
+\begin{proof}
+Every path family in $\mathcal Q$ lifts to the copies by repetition. Its trial value is unchanged, and $\operatorname{tr}((S^{(N)})^2)/(nN)=a/N$. Thus
+\begin{equation}\label{e:lift}
+ p_N\le\inf_{q\in\mathcal Q}\mathcal U(q)+C(1+B+\bar v)(a/N)^{1/6}.
+\end{equation}
+At $B=0$ the claim follows by direct factorization, with the one-interval fixed point \eqref{e:fp}. Suppose $B>0$.
+
+To obtain the opposite limiting inequality, use the vector spin normalization in \cite[Sections~1.1--1.2]{cm}. Group the $n$ spins of copy $k$ into a vector $x^k$ with coordinates $\sigma_{ik}/\sqrt n$, for $1\le k\le N$. The reference law $P_1$ is the product of the sign distributions with weights $e^{h_i\sigma_i}/(2\cosh h_i)$ under this scaling. It is supported in the closed unit ball. Take covariance function, time and constant matrix path
+\begin{equation*}
+ \xi(M)=\frac{n^2}2\sum_{i,l}S_{il}M_{ii}M_{ll},\qquad
+ t=B/2,\qquad Q=\frac n2\operatorname{diag}(v_i).
+\end{equation*}
+The centered vector Hamiltonian has covariance $N\xi(N^{-1}\sum_k x^k(x'^k)^\top)$. Substituting $x_i^k=\sigma_{ik}/\sqrt n$ shows this is exactly the covariance of the bond term of the copied system before multiplication by $\beta$. This also constructs the polynomial Gaussian model on unrestricted vectors by bilinear extension of the bonds. The field term $\sqrt{2Q}\,G\cdot x$ has the prescribed independent Gaussian shifts. The self-overlap has constant diagonal $1/n$.
+
+Write $\mathcal F_N$ and $\psi$ for the compensated negative free energy per vector and its initial condition in \cite[(1.5)--(1.6)]{cm}. With $L_i=\log(2\cosh h_i)$ the normalizations give
+\begin{align}
+ \mathcal F_N(t,Q)/n&=-p_N+\bar L+B\bar s/4+\bar v/2,\label{e:normal}\\
+ \psi\big((n/2)\operatorname{diag}(U_i)\big)
+    &=\sum_i\{\Psi_i(U_i)+L_i\}.\label{e:diag}
+\end{align}
+Indeed the compensators are half the variances of the Gaussian terms, yielding the last two terms in \eqref{e:normal}. For diagonal step paths the single-vector recursion separates across the independent sign coordinates at every logarithmic average. Its field variances in the sign normalization are $U_i$, proving \eqref{e:diag} by \eqref{e:psi}. The identity extends by continuity, using \cite[Corollary~5.2]{cm}.
+
+By \cite[Theorem~A.3]{cim}, there is a bounded nondecreasing positive semidefinite matrix path $P$ such that
+\begin{align}
+ P&=\partial\psi(Q+t\nabla\xi(P)),\label{e:critical}\\
+ \limsup_{N\to\infty}\mathcal F_N(t,Q)
+    &\le\psi(Q+t\nabla\xi(P))-t\int_0^1\xi(P(x))\dd x .\label{e:cim}
+\end{align}
+Here we used $M\cdot\nabla\xi(M)-\xi(M)=\xi(M)$ by homogeneity. This is the upper critical-value bound in the negative free energy convention, which gives a lower bound on pressure.
+
+Set $q_i=nP_{ii}$. These paths are nonnegative nondecreasing and
+\[
+ Q+t\nabla\xi(P)=(n/2)\operatorname{diag}\big(v_i+B(Sq)_i\big).
+\]
+Off-diagonal entries of $P$ do not enter either this expression or $\xi(P)$. Differentiating \eqref{e:diag} along admissible diagonal variations, \eqref{e:critical} gives $2\partial\Psi_i(A_i)=q_i$ at $A_i=v_i+B(Sq)_i$. The differentiability used here follows from \cite[Corollary~5.2]{cm}. Testing in the direction of the indicator of any final interval and using the $1/2$-Lipschitz bound in $L^1$ shows that the average of $q_i$ on each such interval is at most one. Hence $q_i\le1$.
+
+For any bounded nonnegative nondecreasing $U$, the map
+\[
+ r\longmapsto\Psi_i\big(((1-r)\sqrt{A_i}+r\sqrt U)^2\big)
+\]
+is convex on $[0,1]$ by \eqref{e:der} and step approximation. Its right derivative at zero is $(q_i\sqrt{A_i},\sqrt U-\sqrt{A_i})$ by the preceding derivative formula. Indeed the linearized path $(1-2r)A_i+2r\sqrt{A_i U}$ is admissible for $0\le r\le1/2$ and the remainder is $O(r^2)$ in $L^1$. This proves \eqref{e:support}, so $q\in\mathcal Q$.
+
+Finally $t\int_0^1\xi(P(x))\dd x/n=B\langle q,Sq\rangle/4$. Substituting \eqref{e:normal} and \eqref{e:diag} into \eqref{e:cim} gives $\liminf_N p_N\ge\mathcal U(q)$. Together with \eqref{e:lift} this proves both assertions, including attainment at a derivative fixed point.
+\end{proof}
+
+\begin{thebibliography}{9}
+\bibitem{finite} EA project. \emph{A quantitative Parisi upper bound by Gaussian differentiation on diffuse variance profiles}. Companion draft, \texttt{EA\_finite\_Parisi\_upper.tex}.
+\bibitem{bm} J.~Boursier and J.-C.~Mourrat. \emph{Free energy of non-convex multi-species Ising spin glasses with external fields}. \href{https://arxiv.org/abs/2610.18350}{arXiv:2610.18350}, 2026.
+\bibitem{cim} H.-B.~Chen, V.~Issa and J.-C.~Mourrat. \emph{Free energy of non-convex multi-species spin glasses with centered Ising spins}. \href{https://perso.ens-lyon.fr/jean-christophe.mourrat/centered.pdf}{Author manuscript}, Appendix~A, 2026.
+\bibitem{cm} H.-B.~Chen and J.-C.~Mourrat. \emph{On the free energy of vector spin glasses with non-convex interactions}. \href{https://perso.ens-lyon.fr/jean-christophe.mourrat/crit_points.pdf}{Author manuscript}, 2025.
+\end{thebibliography}
+\end{document}

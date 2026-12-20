@@ -1,0 +1,294 @@
+\documentclass[11pt]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,booktabs,microtype}
+\usepackage[a4paper,margin=1.08in]{geometry}
+\usepackage[colorlinks=true,allcolors=blue]{hyperref}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{proposition}[theorem]{Proposition}
+\newcommand{\E}{\mathbb E}
+\newcommand{\PP}{\mathbb P}
+\newcommand{\R}{\mathbb R}
+\newcommand{\Var}{\operatorname{Var}}
+\newcommand{\tr}{\operatorname{tr}}
+\newcommand{\op}{\mathrm{op}}
+\newcommand{\HS}{\mathrm{HS}}
+\newcommand{\one}{\mathbf 1}
+\newcommand{\av}[1]{\langle #1\rangle}
+\newcommand{\dd}{\,\mathrm d}
+\numberwithin{equation}{section}
+\setlength{\emergencystretch}{1em}
+\newcommand{\Cov}{\operatorname{Cov}}
+\newcommand{\pn}[1]{\|#1\|_{2,n}}
+\newcommand{\KL}{\operatorname{KL}}
+\newcommand{\cG}{\mathcal G}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\cD}{\mathcal D}
+\newcommand{\cA}{\mathcal A}
+\title{Chaos under a vanishing density of resampled bonds\\
+\large Selection of the lower Parisi endpoint at a moving coupling}
+\author{EA project research draft}
+\date{December 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+We give a proposed proof that resampling a vanishing fraction of the bonds makes the local overlaps concentrate at the bottom of the Parisi support in nonzero field, provided the fraction dominates a normalized spectral rank. This implies selection of that endpoint at a negative replica coupling approaching zero. The rank condition allows exponentially small perturbations on high-dimensional tori. We use the ordinary local cascade, its spatial synchronization, and a separate exponential estimate below the first point of the support. An orthogonal projection on the fresh bond variables controls mixed overlap differences. A geometric argument using the two within-system arrays then determines their mutual overlaps.
+\end{abstract}
+
+\section{Statements}
+
+Let $W_{ij}$, $1\le i<j\le n$, be independent centered bonds of variances $C_{ij}$. Extend both arrays symmetrically with zero diagonal. Suppose
+\[
+ d_i=\sum_j C_{ij},\qquad
+ \frac1n\sum_i|d_i-1|\to0,\qquad
+ \frac1n\sum_{i<j}\E W_{ij}^2\one_{\{|W_{ij}|>\delta\}}\to0
+ \quad(\delta>0).
+\]
+Use the Ising exponent
+\[
+ \mathcal H(\sigma)=\beta\sum_{i<j}W_{ij}\sigma_i\sigma_j+H\cdot\sigma,\quad
+ \sigma\in\{-1,1\}^n,\quad 0<\beta<\infty,
+\]
+where $H_i\sim\mathcal N(h,v)$ are independent, independent of the bonds, $v\ge0$, $h^2+v>0$. Let $a>0$ be the smallest point of the support of the SK Parisi measure $\mu$ with covariance $\beta^2 q^2/2$ and this field. Write
+\[
+ S_{ij}=\frac{C_{ij}}{\max(1,d_i,d_j)},\qquad
+ \Delta=\frac{\tr S^2}{n},\qquad \pn x^2=\frac1n\sum_i x_i^2 .
+\]
+We have $S\one\le\one$, $\one^\top S\one/n\to1$ and $\Delta\to0$, as in \cite{lower}. Use $X^{rs}=\sigma^r\sigma^s$ for coordinatewise products and $R^{rs}=SX^{rs}$. For ordinary replicas at the same disorder put
+\[
+ \eta_n=\frac1n\sum_{ij}S_{ij}\E(R_i^{12}-R_j^{12})^2,\qquad
+ e_n=1-\frac1n\one^\top S\one .
+\]
+The synchronization assertion of \cite[Theorem~1.1]{local} gives $\eta_n\to0$. Choose any deterministic $\rho_n\downarrow0$ sufficiently slowly that $(\eta_n+e_n)/\rho_n\to0$. Define
+\begin{equation}\label{e:rank}
+ P=\one_{[1-\rho_n,1]}(S),\qquad
+ r_n=\frac{\operatorname{rank}P}{n}
+ \le \frac{\Delta}{(1-\rho_n)^2}
+\end{equation}
+for large $n$. This spectral projection includes at least one eigenvector eventually, by the Rayleigh quotient on $\one$.
+
+\begin{theorem}\label{t:chaos}
+Given the original disorder, for each bond independently replace it with probability $s_n$ by an independent sample from its original distribution. Keep the fields fixed. Draw one independent thermal sample in each system given their disorders. If $s_n\to0$ and $r_n=o(s_n)$, then for their spin product $X$,
+\begin{equation}\label{e:chaos}
+ \E\pn{SX-a\one}^2\to0 .
+\end{equation}
+\end{theorem}
+
+\begin{corollary}\label{c:couple}
+For two samples at the original identical disorder put
+\[
+ Q=\frac1n\sum_i X_i^{12},\qquad
+ p_n(\lambda)=\frac1n\E\log\av{e^{n\lambda Q}},
+\]
+with the uncoupled brackets. If $\lambda_n<0$, $\lambda_n\to0$ and $r_n=o(|\lambda_n|)$, then
+\[
+ p_n'(\lambda_n)\to a,\qquad p_n(\lambda_n)/\lambda_n\to a,\qquad
+ \E\av{\pn{R^{12}-a\one}^2}_{\lambda_n}\to0 ,
+\]
+where the subscript denotes the normalized pair tilt. For a suitable constant $C_\eps$ independent of $n$,
+\[
+ -\frac1n\E\log\av{\one_{\{\pn{R^{12}-a\one}<\eps\}}}
+ \le C_\eps(r_n+n^{-1/2})
+\]
+eventually for each fixed $\eps>0$.
+\end{corollary}
+
+Both moving-parameter conclusions hold in particular when $\Delta$ is negligible compared with the perturbation. For nearest-neighbor tori $(\mathbb Z/L\mathbb Z)^d$, $L\ge3$, $d\to\infty$, with variances $1/(2d)$ on edges, \eqref{e:rank} satisfies
+\[
+ r_n\le e^{-cd}\quad\text{eventually for some absolute }c>0,\qquad
+ \begin{cases}
+ r_n=n^{-1+o(1)},&L\text{ bounded},\\
+ d^{-1}\log r_n\to-\infty,&L\to\infty .
+ \end{cases}
+\]
+Indeed, as in \cite[Section~7]{global}, for every $t>0$,
+\[
+ r_n\le\frac1n\tr e^{td(S-(1-\rho_n)I)}
+ =\left(e^{t\rho_n}\frac1L\sum_{j=0}^{L-1}
+                e^{-t(1-\cos(2\pi j/L))}\right)^d .
+\]
+Take $t=1$ and use Hoeffding for a centered variable in $[-1,1]$. Then take arbitrary fixed $t$ and let $t\to\infty$ after $d\to\infty$. The parenthesized average without $e^{t\rho_n}$ tends to $1/L$ for fixed $L$ as $t\to\infty$, and to the circle integral for fixed $t$ as $L\to\infty$. The latter integral vanishes as $t\to\infty$. The constant mode gives the matching bound $r_n\ge1/n$ for bounded sides.
+
+\section{Two systems with a common base}
+
+Given the base disorder $\cD=(W^0,H)$, resample the bonds independently in each of two systems $A,B$ at probability $p=1-\sqrt{1-s_n}$. Thus $r_n=o(p)$, $p\to0$. The joint disorder of $A,B$ is exactly the one in Theorem~\ref{t:chaos}. At a given edge the two copies use the same original draw with probability $(1-p)^2$, and otherwise use independent draws. Given the two systems draw independent thermal replicas $\sigma^\alpha$ in $A$ and $\tau^b$ in $B$. All expectations below include these inputs and thermal samples unless otherwise specified. Within either system use its own $R^{\alpha\alpha'}$ or $R^{bb'}$, and write the mixed overlaps as
+\[
+ T^{\alpha b}=S(\sigma^\alpha\tau^b).
+\]
+
+We record three earlier inputs.
+\begin{enumerate}
+\item For a uniform independent site $I$, either within-system array at $I$ converges in law on all finite restrictions to the nonnegative scalar Ruelle cascade of $\mu$ by \cite[Theorem~1.1]{local}. The diagonal tends to one. Together with spatial synchronization this also gives, for every fixed bounded Lipschitz function of finitely many entries of the two within-system arrays evaluated at each site, with resulting vector $F$,
+\begin{equation}\label{e:smooth}
+ \E\pn{F-PF}^2\le\frac{\E F^\top(I-S)F}{n\rho_n}
+ \le C_F\frac{\eta_n+e_n}{\rho_n}\to0 .
+\end{equation}
+Indeed use the squared edge differences plus the row deficit term in the quadratic form. Diagonal entries may be replaced by one since their deviations have vanishing mean square, or controlled in the form by the row deficits.
+\item There is a bounded field mark $\psi_i=f(H_i)$ of magnitude at most one and a constant $m>0$ such that for an ordinary thermal sample
+\begin{equation}\label{e:band}
+ \E\pn{S(\psi\sigma)-m\one}^2\longrightarrow0 .
+\end{equation}
+Take $f(x)=\Phi_x(0,x)$ for the scalar Parisi equation and $m=\E f(H)^2>0$. This follows from \cite[Section~2]{local} by the single-sample estimate there applied to $f(H_i)\sigma_i-m$, testing with the admissible vector $S^2(f(H)\sigma-m\one)/2$. Its normalized squared image under $S$ then vanishes, and the row deficit gives \eqref{e:band}.
+\item Every mixed entry in any joint limit of the root arrays satisfies
+\begin{equation}\label{e:lower}
+ T^{\alpha b}_I\ \ge a \quad\text{in the limit, almost surely}.
+\end{equation}
+Indeed, conditional on $A$ the expected relative entropy cost per site of the resampled thermal pair, averaged over $A$, relative to a pair at identical disorder is $O(s_n)$. To see this use convexity before averaging the resampling and cancel the expected log partition functions. The resulting bound is
+\[
+ \frac\beta n\sum_{e=\{i,j\}}\E (W^B_e-W^A_e)\av{\tau_i\tau_j}_B
+ \le \frac{\beta^2s_n}n\sum_e C_e .
+\]
+The conditional mean of $W_e^A$ given the $B$ system is $(1-s_n) W_e^B$. Subtracting the thermal product mean at the bond set to zero and using the $\beta$-Lipschitz bound proves the inequality. The exponential spatial lower tail and entropy conclusion of \cite[Theorem~1.1]{lower} imply \eqref{e:lower}.
+\end{enumerate}
+
+\section{An orthogonal projection on the resampled bonds}
+
+We prove a covariance estimate in one of the systems given $\cD$. Denote the conditional average over its resampling variables by $\E_A$ and the thermal average by $\av{\cdot}_A$. A vector $Z=Z(\sigma,W^A,\cD)$ will approximate $m\sigma$ in one sample. The purpose of the construction is that a bound on the sum of squared covariances will be exact, without summing small per-entry approximation errors over all $n^2$ pairs.
+
+\begin{lemma}\label{l:bessel}
+There exists a uniformly bounded vector $Z$ such that
+\begin{equation}\label{e:proxy}
+ \E\pn{Z-m\sigma}^2\to0,\qquad
+ L_{ij}:=\E_A\Cov_A(\sigma_i,Z_j),\qquad
+ \sum_{ij}|L_{ij}|^2\le C_\beta n/p
+\end{equation}
+almost surely in the base for the last bound. Here $\Cov_A$ is thermal covariance at fixed inputs.
+\end{lemma}
+\begin{proof}
+Let $\pi_e$ denote the original law of bond $e$ and let $U_e\sim\pi_e$ be its independent replacement, used when the independent indicator $B_e$ of parameter $p$ equals one. Thus $W^A_e=(1-B_e)W^0_e+B_e U_e$. Choose $b=b_n\downarrow0$ slowly enough that
+\begin{equation}\label{e:cut}
+ b^{-2}\sum_e\E W_e^2\one_{\{|W_e|>b\}}=o(n).
+\end{equation}
+This is possible by a diagonal choice from Lindeberg. Put $\alpha_e=\pi_e([-b,b])$, and for $\alpha_e>0$ set
+\[
+ g_e(x)=\one_{\{|x|\le b\}}(x-\bar x_e),
+ \qquad \bar x_e=\alpha_e^{-1}\int_{[-b,b]} x\,\pi_e(\dd x),
+ \qquad v_e=\int g_e^2\,\dd\pi_e\le C_e .
+\]
+If $\alpha_e=0$ use $g_e=0$ and $v_e=0$. The variables $B_e g_e(U_e)$ are centered and orthogonal given $\cD$, with squared norms $pv_e$. Write $M_i=\av{\sigma_i}_A$ and define
+\[
+ D_{ie}=p^{-1}\E_A[B_e g_e(U_e)M_i].
+\]
+Bessel's inequality yields $\sum_{e:v_e>0} D_{ie}^2/v_e\le1/p$ for each $i$.
+
+We represent this coefficient by a weighted thermal covariance. Call $e$ active if $|W^0_e|\le b$ and $C_e>0$. For an active edge $e=\{j,k\}$ write $x=W_e^A$, $q=\av{\sigma_j\sigma_k}_A$, and define
+\begin{equation}\label{e:theta}
+ \theta_e=
+ \frac{\one_{\{|x|\le b\}}}{1-p+p\alpha_e}
+ \int g_e(s)\frac{\tanh(\beta(s-x))}{1+q\tanh(\beta(s-x))}\,\pi_e(\dd s).
+\end{equation}
+Set $\theta_e=0$ otherwise. For fixed other bonds, changing just this coupling from $x$ to $s$ changes $M_i$ by exactly
+\[
+ \Cov_A(\sigma_i,\sigma_j\sigma_k)
+       \frac{\tanh(\beta(s-x))}{1+q\tanh(\beta(s-x))}.
+\]
+This follows by writing the density ratio with numerator $1+\sigma_j\sigma_k\tanh(\beta(s-x))$. Integrate against $g_e(s)\pi_e(\dd s)$. The resulting difference integral is independent of the current value $x$ because $\int g_e\dd\pi_e=0$. The prefactor outside the integral in \eqref{e:theta} has conditional mean one on active edges, given the base and all other bonds. It follows that
+\begin{equation}\label{e:exact}
+ \E_A[\theta_e\Cov_A(\sigma_i,\sigma_j\sigma_k)]
+   =\one_{\{e\ \mathrm{active}\}}D_{ie}.
+\end{equation}
+
+On the integration interval for $|x|\le b$, the derivative in $s$ of the fraction in \eqref{e:theta} is $\beta+O_\beta(b)$ uniformly in $|q|\le1$. Subtract the value at $\bar x_e$ in this integral. Hence it is $\beta v_e+O_\beta(bv_e)$, and $|\theta_e|\le C_\beta C_e$ for $p<1/2$. Further,
+\begin{equation}\label{e:thetaerr}
+ \sum_e\E|\theta_e-\beta C_e|=o(n).
+\end{equation}
+For clarity, $\sum_e(C_e-v_e)=o(n)$. When $\alpha_e\ge1/2$, the omitted second moment plus $\alpha_e\bar x_e^2$ is at most twice the omitted second moment by centering and Cauchy--Schwarz. Otherwise $C_e$ is at most twice the omitted second moment since the retained mass is smaller and lies at smaller magnitudes. Also
+\[
+ \sum_e C_e\,\PP(|W_e|>b)=o(n)
+\]
+because for $C_e\le1$ this sum is bounded by the left side of \eqref{e:cut} and $\sum_{C_e>1} C_e=o(n)$ by Lindeberg. These estimates handle inactive edges and the current cutoff, since $W^A_e$ has the original marginal law. Finally the inverse normalization is $1+O(p)$ on active edges, proving \eqref{e:thetaerr}.
+
+Set $c_e=S_e/C_e$ on edges of positive variance and zero otherwise. Define
+\[
+ Z_j=\beta^{-1}\sum_{k\ne j} c_{\{j,k\}}\psi_k\theta_{\{j,k\}}\,\sigma_j\sigma_k .
+\]
+The bound on $\theta$ and the row bounds on $S$ give $|Z_j|\le C_\beta$. By \eqref{e:thetaerr} its average absolute difference from $\sigma_j(S(\psi\sigma))_j$ tends to zero, hence its mean squared difference does as well by boundedness. This gives the first assertion of \eqref{e:proxy} by \eqref{e:band}. For the second, by \eqref{e:exact} and Cauchy--Schwarz,
+\[
+ |L_{ij}|^2\le\beta^{-2}
+ \left(\sum_{e\ni j}c_e^2 v_e\right)
+ \left(\sum_{e\ni j:\,v_e>0}\frac{D_{ie}^2}{v_e}\right).
+\]
+The first sum is at most one since $c_e^2v_e\le S_e$. Each edge occurs twice in the sum over $j$. The Bessel bound now proves \eqref{e:proxy}.
+\end{proof}
+
+\section{Mixed differences}
+
+Take two distinct labels $\alpha,\alpha'$ in $A$ and two distinct labels $b,b'$ in $B$. Define the vectors
+\[
+ D=(\sigma^\alpha-\sigma^{\alpha'})(\tau^b-\tau^{b'}),\qquad
+ D_Z=(Z^\alpha-Z^{\alpha'})(Z^b-Z^{b'}),
+\]
+using the construction of Lemma~\ref{l:bessel} in each respective system with the same base. They are uniformly bounded and $\E\pn{D_Z-m^2D}^2\to0$. Given the base, the two systems are independent with identical conditional laws, so
+\[
+ \E[D_i(D_Z)_j\mid\cD]=4L_{ij}^2.
+\]
+Indeed each factor averaged over thermal samples at fixed disorder gives twice its covariance. Consequently
+\begin{align*}
+ m^2\E\pn{PD}^2
+ &=\frac1n\E D^\top P D_Z+o(1)
+   =\frac4n\sum_{ij}P_{ij}\E L_{ij}^2+o(1)\\
+ &\le\frac4n(\tr P^2)^{1/2}
+        \left(\sum_{ij}\E L_{ij}^4\right)^{1/2}+o(1)
+ \le C_\beta\sqrt{r_n/p}+o(1)\to0 .
+\end{align*}
+The first equality uses that $P$ is an orthogonal projection, and the last bound uses \eqref{e:proxy} and uniform boundedness of $L_{ij}$. No sign condition on $P$ is needed.
+
+For $F$ as in \eqref{e:smooth}, since $S$ commutes with $P$ and has norm at most one,
+\[
+ \frac1n\E F^\top SD
+ =\frac1n\E (PF)^\top S(PD)+o(1)\to0.
+\]
+Take any joint limit of all overlap arrays at a uniform independent site $I$ and omit the site subscript there. Conditional on both within-system arrays, with generated sigma field $\cA$, the limiting mixed entries satisfy
+\begin{equation}\label{e:add}
+ \E[T^{\alpha b}-T^{\alpha' b}-T^{\alpha b'}+T^{\alpha' b'}\mid\cA]=0 .
+\end{equation}
+This follows first by testing Lipschitz functions of finitely many entries and then by approximation. The countable family of identities holds simultaneously almost surely.
+
+\section{Geometry of the two cascades}
+
+\begin{lemma}\label{l:geometry}
+Suppose two countably infinite blocks of a Gram matrix have diagonal one, off-diagonal entries at least $a\in[0,1)$, and ultrametric entries in each block. In each block suppose that for arbitrarily small $\eps>0$ there are infinitely many classes of the equivalence relation given by inner product greater than $a+\eps$. If the cross entries $t_{\alpha b}$ are at least $a$ and their mixed second differences vanish, then every cross entry is $a$.
+\end{lemma}
+\begin{proof}
+Realize the two blocks by unit vectors $v_\alpha,w_b$ in a common Hilbert space. The closed convex hull of either block has distance $\sqrt a$ from the origin. The lower bound follows by expanding the squared norm, and the upper bound follows by averaging $k$ representatives of different classes, of squared average norm at most $a+\eps+1/k$. Write $z_v,z_w$ for the two nearest points. Their inner product is at least $a$ by the cross inequalities, hence they coincide at a point $z$. For each fixed $v_\alpha$ choose the $k$ representatives in its own block also outside its class. Their average has inner product at most $a+\eps$ with $v_\alpha$. As $\eps\to0$, $k\to\infty$, the averages converge in norm to $z$ by the projection inequality for a closed convex set. Thus $\langle v_\alpha,z\rangle=a$ and similarly $\langle w_b,z\rangle=a$. Vanishing mixed differences give
+\[
+ \langle v_\alpha-v_{\alpha'},w_b-w_{b'}\rangle=0 .
+\]
+Take convex combinations over $\alpha'$ and $b'$ and pass to $z$ on each side. The resulting identity $\langle v_\alpha-z,w_b-z\rangle=0$ proves the assertion.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{t:chaos}]
+The root arrays jointly form a positive semidefinite matrix since the finite overlaps are Gram matrices with site weights $S_{Ij}\ge0$. The diagonal tends to one by the row sums. Take the entrywise conditional expectation given $\cA$. Positivity is preserved by applying the conditional expectation to every finitely supported rational quadratic form. Both diagonal blocks remain unchanged, and \eqref{e:add} gives the required mixed differences for the conditional cross entries. These entries are at least $a$ by \eqref{e:lower}.
+
+Each within-system cascade almost surely has the class property of Lemma~\ref{l:geometry}. Indeed fix $a<r<1$, and let $k$ old labels occupy $l$ classes at threshold $r$. By the Ghirlanda--Guerra identities, conditional on this block's old overlaps alone, the probability that the new label joins a class of size $j$ is $(j-1+\mu((r,1]))/k$. These events are disjoint by ultrametricity. The probability of a new class is therefore $l\mu([0,r])/k\ge\mu([0,r])/k$. Since $a$ belongs to the support, the coefficient is positive. The probability of no further new class after any fixed label is zero by the divergent harmonic series. Apply this at countably many $r\downarrow a$ in each block. No independence of the two limiting blocks is needed.
+
+Lemma~\ref{l:geometry} now yields $\E[T^{\alpha b}\mid\cA]=a$ for each pair. The original entries are at least $a$ almost surely by \eqref{e:lower}, so they equal $a$ almost surely. This applies on every converging subsequence and proves \eqref{e:chaos} by boundedness.
+\end{proof}
+
+\section{Response and pressure cost}
+
+\begin{proof}[Proof of Corollary~\ref{c:couple}]
+Choose $s_n$ with $r_n=o(s_n)$ and $s_n=o(|\lambda_n|)$. The resampling trial pair of Section~2 has entropy cost $O(ns_n)$ and expected overlap tending to $a$ by Theorem~\ref{t:chaos}, since
+$|Q-n^{-1}\sum_i R_i^{12}|\le e_n$ at fixed spins. Thus
+\[
+ p_n(\lambda_n)\ge\lambda_n(a+o(1))-O(s_n),
+ \qquad p_n'(\lambda_n)\le p_n(\lambda_n)/\lambda_n\le a+o(1)
+\]
+by the entropy inequality, convexity and the negative sign of $\lambda_n$. The tilted pair law has relative entropy at most $2n|\lambda_n|$ at fixed disorder. Hence \cite[Theorem~1.1]{lower} makes its expected site average of $(a-R_i^{12})_+$ tend to zero. This gives the matching lower bound for the derivative and, by boundedness, the mean square assertion.
+
+Finally fix $\eps>0$ and the event $E=\{\pn{R^{12}-a\one}<\eps\}$. There is a fixed $K_\eps$ such that resampling at $s_n=K_\eps r_n$ gives joint probability of $E$ at least $3/4$ eventually. Otherwise for successive integers $K$ one could choose increasing sizes with $K r_n\le1/K$ and failure of this bound, contradicting Theorem~\ref{t:chaos} on that subsequence. Let $\nu$ be this conditional resampling pair law given the original system and $Y=-\log\av{\one_E}$. The event is nonempty eventually by the trial probability. The normalized covariance assumptions and Efron--Stein give $\Var Y=O(n)$, since the two log sums have bounded Lipschitz constants in each single bond and field. Hence
+\[
+ \tfrac34\E Y\le\E[\nu(E)Y]+O(\sqrt n)
+ \le\E\KL(\nu\|\cG^{\otimes2})+\log2+O(\sqrt n)
+ \le C_\eps n r_n+O(\sqrt n).
+\]
+This gives the stated cost.
+\end{proof}
+
+\begin{thebibliography}{9}
+\bibitem{local} EA project. \emph{The local overlap array under a Lindeberg condition}. Research draft \texttt{EA\_universal\_RPC.tex}.
+\bibitem{lower} EA project. \emph{The lower Parisi endpoint at identical disorder}. Research draft \texttt{EA\_lower\_endpoint.tex}.
+\bibitem{global} EA project. \emph{The global overlap on tori of diverging dimension}. Research draft \texttt{EA\_global\_overlap\_v2.tex}.
+\end{thebibliography}
+\end{document}

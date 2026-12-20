@@ -1,0 +1,210 @@
+\documentclass[11pt]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,booktabs,microtype}
+\usepackage[a4paper,margin=1.08in]{geometry}
+\usepackage[colorlinks=true,allcolors=blue]{hyperref}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{proposition}[theorem]{Proposition}
+\newcommand{\E}{\mathbb E}
+\newcommand{\PP}{\mathbb P}
+\newcommand{\R}{\mathbb R}
+\newcommand{\Var}{\operatorname{Var}}
+\newcommand{\tr}{\operatorname{tr}}
+\newcommand{\op}{\mathrm{op}}
+\newcommand{\HS}{\mathrm{HS}}
+\newcommand{\one}{\mathbf 1}
+\newcommand{\av}[1]{\langle #1\rangle}
+\newcommand{\dd}{\,\mathrm d}
+\numberwithin{equation}{section}
+\setlength{\emergencystretch}{1em}
+\newcommand{\Cov}{\operatorname{Cov}}
+
+\newcommand{\pn}[1]{\|#1\|_{2,n}}
+\newcommand{\sech}{\operatorname{sech}}
+\newcommand{\cD}{\mathcal D}
+\title{From loss of bond overlap to loss of local spin overlap\\
+\large The volume exponent for disorder chaos on tori of bounded side}
+\author{EA project research draft}
+\date{December 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+At positive temperature, vanishing mean bond overlap under a vanishing fraction of independent bond replacements forces vanishing mean square spin overlap in the variance neighborhoods. We use a degree bound in a single incident row and a conditional variance at its center. Combining this with the zero-field bond estimate gives a crossover at inverse volume up to subpower factors on high-dimensional tori with bounded side length, including non-Gaussian interactions. We give the analogous exponent in a field and a formulation in terms of the interaction orders in the orthogonal product expansion.
+\end{abstract}
+
+\section{Two experiments}
+
+Take independent centered $W_{ij}$, $i<j$, with variances $C_{ij}$, extending by symmetry and zero diagonal. Assume
+\begin{equation}\label{e:input}
+ d_i=\sum_j C_{ij},\qquad
+ \frac1n\sum_i|d_i-1|\to0,\qquad
+ \frac1n\sum_{i<j}\E W_{ij}^2\one_{\{|W_{ij}|>\delta\}}\to0\quad(\delta>0).
+\end{equation}
+At fixed $0<\beta<\infty$ use exponent $\beta\sum_{i<j}W_{ij}\sigma_i\sigma_j+\sum_i H_i\sigma_i$, where the $H_i$ are independent $N(h,v)$ independent of the bonds. Let $S_{ij}=C_{ij}/\max(1,d_i,d_j)$ and $\pn x^2=n^{-1}\sum_i x_i^2$.
+From a base disorder $\cD=(W^0,H)$ draw independent copies $A,B$ conditionally on $\cD$, each by refreshing each bond with probability $p$, independently, and keeping the fields. Thus $A,B$ are a pair at resampling probability $s=1-(1-p)^2$. Given both systems, take independent thermal samples $\sigma,\tau$ and put $X_i=\sigma_i\tau_i$. Use brackets for one system, and write
+\[
+ M_{ij}=\E[\av{\sigma_i\sigma_j}_A\mid\cD],\qquad
+ \mathcal E(s)=\frac1n\sum_{ij} S_{ij}\E M_{ij}^2,\qquad
+ \mathcal V(s)=\E\pn{SX}^2 .
+\]
+
+
+By conditional independence $\mathcal E(s)=n^{-1}\E X^\top S X$ and $\mathcal V(s)=n^{-1}\sum_{jk}(S^2)_{jk}\E M_{jk}^2$. A deterministic inequality between these two quadratic forms is unavailable for general $S$, in particular for bipartite graphs.
+
+\begin{theorem}\label{t:main}
+If $s=s_n\to0$ and $\mathcal E(s_n)\to0$, then $\mathcal V(s_n)\to0$.
+\end{theorem}
+
+\section{A derivative estimate in one row}
+
+Write $Y_{ij}(\sigma)=\sigma_i\sigma_j$. Let
+\[
+ L_{ij,ik}=\E[\Cov_A(Y_{ij},Y_{ik})\mid\cD]
+\]
+where $\Cov_A$ is thermal covariance. The indices $j,k$ can coincide.
+
+\begin{lemma}
+If the hypotheses of Theorem~\ref{t:main} hold, then
+\begin{equation}\label{e:l}
+ \frac1n\sum_{ijk}S_{ij}S_{ik}\E L_{ij,ik}^2\to0 .
+\end{equation}
+\end{lemma}
+\begin{proof}
+Keep only rows with $d_i\le2$ at first. The others cost $o(1)$ by the row condition and boundedness. At fixed $i,j$, consider $F=M_{ij}$ as a function of the base disorder. For a base edge $e$ let $\nabla_e$ be subtraction of the conditional mean given all other base inputs. The commuting orthogonal projections $\nabla_e$ satisfy
+\[
+ \sum_{e\ni i}\|\nabla_e F\|_{L^2}^2
+ \le\|F\|_{L^2}\left(
+ \sum_{e,f\ni i}\|\nabla_e\nabla_f F\|_{L^2}^2\right)^{1/2}.
+\]
+Indeed apply Cauchy--Schwarz to $F$ and $\sum_{e\ni i}\nabla_e F$. For $e=f$ the squared term is bounded by $C_\beta C_e$ by uniform boundedness of the single derivative of the thermal mean. For distinct edges it is at most $C_\beta C_e C_f$ by the mixed derivative bound. To see this take independent copies of both coordinates, use the rectangular difference and conditional Jensen. Derivatives pass through the mixture over retained edges and fresh variables since the thermal derivatives are bounded cumulants. Thus the first sum is at most $C_\beta(\E M_{ij}^2)^{1/2}$ on the retained rows.
+
+
+For $e=\{i,k\}$ of positive variance let $\E_e$ integrate the base bond only, $g(x)$ be $F$ with this bond set to $x$, and $D_e=\E_e[W^0_e F]$. At every fixed value of the other inputs,
+\[
+ |D_e|\le C_\beta C_e,\qquad
+ \E_e|D_e-C_e g'(W_e^0)|
+ \le C_\beta\left(\E |W_e|^2\min(1,|W_e|)+C_e\min(1,\sqrt{C_e})\right).
+\]
+The bounds follow by centering and Taylor expansion at zero with the bounded first two derivatives. Differentiation gives
+\[
+ |g'(W_e^0)-\beta L_{ij,ik}|\le \beta p,
+\]
+since the derivative sees only the retained part of the mixture while $L$ also averages the covariance on refresh. By conditional Cauchy--Schwarz, $\E D_e^2/C_e\le\|\nabla_e F\|_{L^2}^2$. Thus for
+$b_e=\E W_e^2\min(1,|W_e|)+C_e\min(1,\sqrt{C_e})$,
+\[
+ \beta^2 S_{ik}\E L_{ij,ik}^2
+ \le \|\nabla_e F\|_{L^2}^2 +C_\beta(b_e+p C_e).
+\]
+Here we compared the squares of the two bounded quantities $D_e/C_e$ and $\beta L_{ij,ik}$, then used $S_{ik}\le C_e$. The estimate is trivial when $C_e=0$. By \eqref{e:input}, $\sum b_e=o(n)$ (on $C_e>2\delta^2$ at least half the variance comes from $|W_e|>\delta$). Sum in $k$, multiply by $S_{ij}/n$ and sum over retained $i,j$. Cauchy--Schwarz bounds the result by $C_\beta\sqrt{\mathcal E(s)}+o(1)$, proving \eqref{e:l}.
+\end{proof}
+
+
+\begin{proof}[Proof of Theorem~\ref{t:main}]
+Fix the base and the independent sample $\tau$ in $B$. Then
+\[
+ \E\!\left[\Var_A\left(\sum_j S_{ij}\tau_j Y_{ij}(\sigma)\right)
+        \,\middle|\,\cD,\tau\right]
+ =\sum_{jk} S_{ij}S_{ik}\tau_j\tau_k L_{ij,ik}.
+\]
+The average in $i$ and expectation of this nonnegative quantity tend to zero by \eqref{e:l} and Cauchy--Schwarz. But conditional on all spins of $A$ off $i$, the variance in the left hand side dominates after averaging the expression
+\[
+ \left(\sum_j S_{ij}\tau_j\sigma_j\right)^2
+ \sech^2\left(H_i+\beta\sum_j W_{ij}^A\sigma_j\right).
+\]
+Indeed $S_{ii}=0$, so the quantity being measured is a multiple of the single spin at $i$ when all others are fixed.
+
+The total field at a uniform site is tight. For $U_i=\beta\sum_jW_{ij}^A\sigma_j$,
+$\E |U_i|\le\E[\sigma_i U_i]+2\E |H_i|+C$ since $x\tanh x\ge |x|-C$. The normalized sum of the first terms is bounded by $2\beta^2\sum_{i<j}C_{ij}/n$, by centering each bond and using the derivative bound $\beta$ for its thermal spin product. Restricting to total fields of absolute value at most any fixed $M$ now bounds the mean square without the hyperbolic secant by $\cosh^2 M$ times the preceding vanishing average plus the field tail probability. Send $M$ to infinity. This last removal uses positive temperature essentially.
+\end{proof}
+
+\section{A scale in high dimension}
+
+
+Let $\mu$ be the SK Parisi measure, $a=\min\operatorname{supp}\mu$ and $b_2=\int q^2\mu(\dd q)$. Use the bond estimate of \cite{link} in zero field and the local resampling result of \cite{moving} otherwise. Write
+\[
+ e_n=1-\one^\top S\one/n,\quad
+ \eta_n=\frac1n\sum_{ij}S_{ij}\E(R_i-R_j)^2,\qquad R=SX\ \text{at }s=0.
+\]
+Both vanish by the local results \cite{signed,univ}. Let $\rho_n$ tend to zero sufficiently slowly that $(e_n+\eta_n)/\rho_n\to0$ and put
+\[
+ r_n=n^{-1}\operatorname{rank}\one_{[1-\rho_n,1]}(S).
+\]
+One has $1/n\le r_n\le \tr S^2/(n(1-\rho_n)^2)$ eventually by the Rayleigh quotient of the constant vector and the trace bound.
+
+\begin{theorem}\label{t:scale}
+For $s_n\to0$ we have
+\[
+ n s_n\to0\ \Longrightarrow\ \mathcal V(s_n)\to b_2,\qquad
+ r_n=o(s_n)\ \Longrightarrow\ \E\pn{SX-a\one}^2\to0 .
+\]
+In particular on nearest-neighbor tori $(\mathbb Z/L_d\mathbb Z)^d$ with $3\le L_d\le L_0$ and variance $1/(2d)$ per edge, if $a^2<c<b_2$ then for $n=L_d^d$,
+\[
+ s_n(c)=\inf\{s\in[0,1]:\mathcal V(s)\le c\},\qquad
+ \frac{\log s_n(c)}{\log n}\longrightarrow-1 .
+\]
+These claims assume \eqref{e:input}, satisfied for instance by scaling any fixed centered unit-variance law. At zero field the nonempty range of thresholds occurs for every fixed $\beta>1$.
+\end{theorem}
+
+
+\begin{proof}
+For stability, compare the joint experiment at the original disorder with one replica sampled at a perturbed disorder. For the latter conditional Gibbs law relative to the original one the expected entropy is
+\[
+ \beta\,\E\sum_{i<j}(W'_{ij}-W_{ij})
+       \av{\tau_i\tau_j}_{W'} \le \beta^2s_n\sum_{i<j}C_{ij}.
+\]
+The log sums cancel in expectation. On refreshed edges use independence of the old bond and the new disorder, then centering and the derivative bound. Convexity gives the same bound after averaging the refreshed inputs. Thus when $ns_n\to0$ the total variation difference tends to zero. Use the local array theorem at identical disorder to get $\mathcal V(0)\to b_2$.
+
+For the second assertion in zero field, $\mathcal E(s_n)\to0$ by \cite{link}. Apply Theorem~\ref{t:main} and $a=0$. In nonzero field use \cite{moving} directly. In either case $\mathcal V(s_n)\to a^2$.
+
+To verify monotonicity expand $m_{jk}=\av{\sigma_j\sigma_k}$ in the orthogonal decomposition over subsets $F$ of the bonds, keeping the external fields fixed. Equivalently apply products of averaging and complementary centering operators in each independent coordinate. Write $(m_{jk})_F$ for each term. Conditional expectation given the base multiplies that term by $(1-p)^{|F|}$. Hence
+\begin{equation}\label{e:spectrum}
+ \mathcal V(s)=\sum_{l\ge0}\omega_n(l)(1-s)^l,\qquad
+ \omega_n(l)=\frac1n\sum_{jk}(S^2)_{jk}
+       \sum_{|F|=l}\E (m_{jk})_F^2\ge0 .
+\end{equation}
+On tori Fourier diagonalization gives for each $t>0$
+\[
+ r_n\le \left[e^{t\rho_n}\frac1{L_d}
+ \sum_{l=0}^{L_d-1}e^{-t(1-\cos(2\pi l/L_d))}\right]^d .
+\]
+For bounded sides take $d\to\infty$ first and then $t\to\infty$ to see $\log(n r_n)=o(d)$. Thus $s_n(c)$ lies between $n^{-1-\epsilon}$ and $n^{-1+\epsilon}$ eventually for every $0<\epsilon<1$. This proves the exponent. The zero-field nontriviality uses \cite[Theorem B.1]{lop}.
+\end{proof}
+
+
+\begin{corollary}\label{c:spectrum}
+On the bounded-side tori, for $0<\epsilon<1$ the weights in \eqref{e:spectrum} obey
+\begin{align*}
+ \sum_{l\le n^{1-\epsilon}}\omega_n(l)&\to a^2,\qquad
+ \sum_{n^{1-\epsilon}<l\le n^{1+\epsilon}}\omega_n(l)\to b_2-a^2,\qquad
+ \sum_{l>n^{1+\epsilon}}\omega_n(l)\to0 .
+\end{align*}
+The bounded orders account for the first mass, as $\lim_{M\to\infty}\lim_n\sum_{l\le M}\omega_n(l)=a^2$.
+\end{corollary}
+\begin{proof}
+At $s=n^{-1-\epsilon/2}$ use $\mathcal V(0)-\mathcal V(s)\to0$ to bound the last sum. At $s=n^{-1+\epsilon/2}$ the multiplier on the first range is uniformly $1-o(1)$, giving its upper bound. At $s=n^{-1+3\epsilon/2}$ when $3\epsilon/2<1$ the multiplier above the first range tends uniformly to zero, giving the reverse bound. For larger $\epsilon$ one can instead use $s=n^{-1+(1+\epsilon)/2}$. Subtract for the middle sum.
+
+For fixed $0<s<1$ the earlier decorrelated formula \cite{paths} yields $\lim\mathcal V(s)=r(1-s)^2$, where $r$ is the scalar noisy-overlap solution, identically zero at zero field. At nonzero field $r(t)\to a$ as $t\uparrow1$ by the scalar fixed point and strict contraction in the open covariance interval, as in \cite{moving,global}. Every coefficient has a limit, since the bounded nonnegative coefficient sums give subsequential convergence on compact subdisks and the real values determine the power series uniquely. Monotone convergence as $s\downarrow0$ gives total limiting coefficient mass $a^2$.
+\end{proof}
+
+The degree here counts distinct bonds in a product-space decomposition. Even for Gaussian disorder the experiment replaces bonds outright. There is no identification of this degree with total Hermite degree.
+
+
+\begin{corollary}[Gaussian Ornstein--Uhlenbeck noise]
+For Gaussian bonds replace the perturbed bond by $(1-s)W_e+\sqrt{s(2-s)}\,W'_e$, with $W'$ independent. The same exponent for $\mathcal V$, and Corollary~\ref{c:spectrum} with total Hermite degree, hold in this experiment on bounded-side tori. On general graphs $\mathcal V\to a^2$ if $s\to0$ and $r_n=o(s)$.
+\end{corollary}
+\begin{proof}
+Expand the same $m_{jk}$ in the normalized Hermite basis of the bonds. The multiplier is $(1-s)$ to total degree, so the new $\mathcal V$ is bounded above by that for outright replacement, termwise. It is bounded below at vanishing noise by its value at each fixed positive noise by monotonicity, with limiting lower bound $a^2$ on sending the fixed noise to zero by \cite{paths}. For stability the entropy proof is unchanged, since the conditional mean of the old bond given the new is $(1-s)$ times the new one. Repeat the coefficient argument with total Hermite degree.
+\end{proof}
+
+\begin{thebibliography}{9}\raggedright
+\bibitem{link} EA project. \texttt{EA\_zero\_link\_chaos.tex}. The zero-field mixed bond estimate.
+\bibitem{moving} EA project. \texttt{EA\_moving\_chaos.tex}. Vanishing bond resampling in a field.
+\bibitem{signed} EA project. \texttt{EA\_signed\_Lindeberg.tex}. Signed cascade universality.
+\bibitem{univ} EA project. \texttt{EA\_universal\_RPC.tex}. The local array in a field.
+\bibitem{global} EA project. \texttt{EA\_global\_overlap\_v2.tex}. Overlaps on tori.
+\bibitem{paths} EA project. \texttt{EA\_bond\_paths\_v3.tex}. Fixed bond correlations under a Lindeberg condition.
+\bibitem{lop} P.~Lopatto. \emph{Parisi measure of the Sherrington--Kirkpatrick model with external field}. \href{https://arxiv.org/abs/2610.00127}{arXiv:2610.00127}, 2026.
+\end{thebibliography}
+\end{document}

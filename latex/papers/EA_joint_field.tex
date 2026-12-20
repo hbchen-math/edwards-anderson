@@ -1,0 +1,260 @@
+\documentclass[11pt]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,booktabs,microtype}
+\usepackage[a4paper,margin=1.08in]{geometry}
+\usepackage[colorlinks=true,allcolors=blue]{hyperref}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{proposition}[theorem]{Proposition}
+\newcommand{\E}{\mathbb E}
+\newcommand{\PP}{\mathbb P}
+\newcommand{\R}{\mathbb R}
+\newcommand{\Var}{\operatorname{Var}}
+\newcommand{\tr}{\operatorname{tr}}
+\newcommand{\op}{\mathrm{op}}
+\newcommand{\HS}{\mathrm{HS}}
+\newcommand{\one}{\mathbf 1}
+\newcommand{\av}[1]{\langle #1\rangle}
+\newcommand{\dd}{\,\mathrm d}
+\numberwithin{equation}{section}
+\setlength{\emergencystretch}{1em}
+\newcommand{\Cov}{\operatorname{Cov}}
+\newcommand{\pn}[1]{\|#1\|_{2,n}}
+\newcommand{\cL}{\mathcal L}
+\newcommand{\cC}{\mathcal C}
+\newcommand{\cR}{\mathcal R}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\ii}{\mathrm i}
+\title{The joint law of the incident bonds, local field and spin\\
+\large What one row of Gaussian couplings predicts}
+\author{EA project research draft}
+\date{17 December 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+On a diffuse graph with nonzero external field, the incident bond sum is jointly Gaussian with the initial displacement of the scalar Parisi diffusion. The endpoint displacement is the physical local field. We identify this joint law by evaluating the derivative in the comparison of \cite{probe}. Observing all couplings incident to a vertex and its external field gives asymptotically the same conditional prediction as observing just their weighted sum and the external field there. The proof controls gradients orthogonal to the sum by independent-system overlap concentration after one row is removed.
+\end{abstract}
+
+\section{The limiting experiment}
+Use a symmetric nonnegative matrix $S=S_n$ with zero diagonal and
+\[
+ s_i=\sum_j S_{ij}\le1,\qquad n^{-1}\sum_i s_i\to1,\qquad
+ n^{-1}\tr S^2\to0.
+\]
+Let $J_{ij}=J_{ji}$ on unordered pairs and $g_i$ at sites be independent standard normals. Fix $B=\beta^2>0$, $\beta>0$, $H_i=h+\sqrt v\,g_i$, $v\ge0$, $h^2+v>0$. Given these inputs, draw $\sigma\in\{-1,1\}^n$ from the Gibbs distribution with exponent
+\[
+ \beta\sum_{i<j}\sqrt{S_{ij}}J_{ij}\sigma_i\sigma_j+\sum_i H_i\sigma_i .
+\]
+Write $\av{\cdot}$ for the thermal expectation, and $\E$ for expectation including a spin draw where relevant. Observe
+\[
+ G_i=\beta\sum_j\sqrt{S_{ij}}J_{ij},\qquad
+ U_i=\beta\sum_j\sqrt{S_{ij}}J_{ij}\sigma_j,\qquad
+ \cR_i=\sigma\big(H_i,(J_{ij})_{j\ne i}\big)
+\]
+where the last expression denotes the generated sigma field.
+
+Let $\mu$ be the SK Parisi minimizer in this normalization, $\alpha(t)=\mu([0,t])$, and $a=\min\operatorname{supp}\mu>0$. Define $\Phi$ by
+\[
+ \partial_t\Phi=-\tfrac B2\big(\Phi_{xx}+\alpha\Phi_x^2\big),\qquad
+ \Phi(1,x)=\log(2\cosh x).
+\]
+For independent $H\sim N(h,v)$, standard Brownian motion $W$, and standard normal $Z$, put
+\begin{align}
+ m&=\E\Phi_x(0,H)=\E\Phi_x(a,H+\beta W_a),\nonumber\\
+ X_t&=H+\beta W_t+B\int_0^t\alpha(s)\Phi_x(s,X_s)\dd s,\label{eq:sde}\\
+ G&=\beta\left(\frac ma W_a+\sqrt{1-\frac{m^2}a}\,Z\right),\qquad
+ U=X_1-H .\label{eq:gu}
+\end{align}
+The heat equation below $a$ gives the second expression for $m$. By the scalar first variation $\E\Phi_x(a,H+\beta W_a)^2=a$, so $m^2\le a$ \cite[Section 1]{trial}. Given the Gaussian inputs draw $\Sigma\in\{-1,1\}$ with mean $\tanh X_1$. In particular $G$ has variance $B$ and covariance $Bm$ with $X_a-H$.
+
+For a continuous $f$ of polynomial growth in its three real coordinates, write
+\[
+ f_i=f(H_i,G_i,U_i,\sigma_i),\quad
+ \bar f=\E f(H,G,U,\Sigma),\quad
+ k_f(x,g)=\E[f(H,G,U,\Sigma)\mid H=x,G=g].
+\]
+Use the continuous version given by starting \eqref{eq:sde} at time $a$ from
+\begin{equation}\label{eq:initial}
+ X_a=x+mg+\sqrt{B(a-m^2)}\,N
+\end{equation}
+with an independent standard normal $N$ and independent Brownian increments after $a$. In this construction $U=X_1-x$. Continuity and polynomial growth follow from boundedness and spatial Lipschitz continuity of the drift and the Gaussian moments.
+
+\begin{theorem}\label{th:main}
+Let $\pn z=|z|/\sqrt n$, and let $\cC_n$ be deterministic subsets of $\{c:\pn c\le1\}$ with covering numbers $\exp(o(n))$ at each fixed positive radius in this norm. Then
+\begin{align}
+ \E\sup_{c\in\cC_n}\Big|\frac1n\sum_i c_i(f_i-\bar f)\Big|&\longrightarrow0,\label{eq:net}\\
+ \frac1n\sum_i\E\big|\E[f_i\mid\cR_i]-k_f(H_i,G_i)\big|^2&\longrightarrow0.\label{eq:row}
+\end{align}
+In particular $n^{-1}\sum_i |\E f_i-\bar f|\to0$. For the spin, the predictor in \eqref{eq:row} is
+\begin{equation}\label{eq:spin}
+ k_{\rm spin}(x,g)=\E_N\Phi_x\big(a,x+mg+\sqrt{B(a-m^2)}\,N\big).
+\end{equation}
+\end{theorem}
+In \eqref{eq:row} the other external fields are unobserved. In a centered Gaussian external field $m=0$, so the entire incident row adds asymptotically no information about the spin beyond $H_i$ under squared loss. Both assertions concern a typical vertex in the indicated averages.
+
+\begin{corollary}\label{cor:matrix}
+For deterministic matrices $P$ with $n$ columns, $\|P\|_{\op}\le1$ and $\tr P^\top P=o(n)$,
+\[
+ \E\pn{P(f-\bar f\one)}^2\to0
+\]
+where $f$ in the vector expression has entries $f_i$.
+\end{corollary}
+\begin{proof}
+Take $\cC_n=P^\top\{z:|z|\le\sqrt n\}$. The covering condition follows by discarding singular values below a fixed small threshold and covering a ball of dimension $o(n)$ in the remaining subspace. The supremum in \eqref{eq:net} is the norm in question. Uniform fourth moments proved below complete the argument.
+\end{proof}
+
+\section{Evaluation of the scalar response}
+
+We specify the input from \cite[Sections 2 and 5]{probe}. Take $\gamma>0$ sufficiently small as in that proof, $r=\beta\gamma m$, $u=r^2$. For a jointly Gaussian label vector $Z^p$ with independent standard normal coordinates, independent of the external fields, use
+\[
+ \E Z_i^p J_{kl}=\gamma\sqrt{S_{kl}}(\one_{i=k}+\one_{i=l}).
+\]
+Given the disorder take the added noise independent of the spins. Fix real $d,l$ and a smooth complex function $\varphi$ of the local external field and spin, bounded by one with bounded derivatives. For
+\[
+ A_i^p=\Re\{\varphi(H_i,\sigma_i)e^{\ii d Z_i^p+\ii l U_i}\}
+\]
+the comparison there gives, for every convergent subsequence of scalar responses $A_K\to A_*$,
+\begin{equation}\label{eq:input}
+ \E\max_{c\in D_n}\Big|n^{-1}\sum_i c_i(A_i^p-A_*)\Big|\to0
+\end{equation}
+whenever $D_n\subset[-1,1]^n$ is deterministic of size $\exp(o(n))$. Indeed the proof gives exponential tails for each fixed deviation inside one common band with vanishing complementary probability. The limit in $n$ is taken at fixed scalar mesh before taking its subsequential limit.
+
+We now compute the full limit of $A_K$, denoted by $A(y^*)$ in \cite{probe}. Set $w=1/(K+1)$, $\nu_j=jw$, $q_j=\inf\{t:\alpha(t)\ge jw\}$, $1\le j\le K$. Write
+\[
+ \phi_K(x)=\log(2\cosh x),\qquad
+ \phi_{j-1}(x)=\nu_j^{-1}\log\E\exp\{\nu_j\phi_j(x+\sqrt{B(q_j-q_{j-1})}\,N)\}
+\]
+for $2\le j\le K$. For independent standard normals $Z^0,N_1$, independent of $H$, let
+\[
+ T_1=rZ^0+\sqrt{Bq_1-u}\,N_1,\qquad Y_1=H+T_1.
+\]
+Bias the joint law of $(H,Z^0,N_1)$ by $e^{w\phi_1(Y_1)}$ divided by its expectation. Given $Y_{j-1}=x$, draw $Y_j$ from $N(x,B(q_j-q_{j-1}))$ tilted by
+$e^{\nu_j(\phi_j(Y_j)-\phi_{j-1}(x))}$ for $2\le j\le K$. Draw $\Sigma_K=\pm1$ with conditional mean $\tanh Y_K$. Differentiating the logarithmic averages at zero perturbation gives
+\begin{equation}\label{eq:AK}
+ A_K=\Re\E\left[\varphi(H,\Sigma_K)e^{\ii dZ^0}
+ \exp\left\{\ii l(Y_K-H+\Sigma_K B(1-q_K))-\tfrac{l^2}2 B(1-q_K)\right\}\right].
+\end{equation}
+Indeed the initial total variance of the bond part at the last level is $u+y_K^*=Bq_K$, and the first log average integrates the external variables and the first increment together. The derivative at each average is expectation under its tilted kernel. The factors in \eqref{eq:AK} have modulus at most one. Removing the initial bias costs $O(w)$ since $\phi_1$ is $1$-Lipschitz, $Y_1$ has bounded Gaussian variance before biasing, and an additive constant in $\phi_1$ cancels.
+
+Define a step function $\alpha_K$ equal to zero below $q_1$, to $\nu_j$ on $[q_{j-1},q_j)$ for $2\le j\le K$, and to one on $[q_K,1]$. Empty intervals have no effect. Let $\Phi^K,X^K$ be the corresponding scalar solution and diffusion. After removing that initial bias we can take
+\begin{equation}\label{eq:z0}
+ Y_1=H+\beta W_{q_1},\qquad
+ Z^0=\frac{\gamma m}{q_1}W_{q_1}+\sqrt{1-\gamma^2m^2/q_1}\,Z .
+\end{equation}
+This matches all covariances. On an interval of constant mass $b>0$, $e^{b\Phi^K}$ solves the backward heat equation. The ratio of its values at the end and start of a Brownian displacement of variance rate $B$ therefore gives the diffusion transition density relative to that displacement. Indeed It\^o's formula gives the stochastic exponential with integrand $b\beta\Phi^K_x$, which is bounded. Changing measure adds drift $bB\Phi^K_x$. At the mesh points $\Phi^K(q_j,x)=\phi_j(x)+B(1-q_K)/2$. This gives exactly the kernels above, so we may set $Y_j=X^K_{q_j}$.
+
+At the final interval, $b=1$. Given $Y_K=y$, write $D=B(1-q_K)$. The transition to $X^K_1=z$ has law
+\[
+ N(y,D)(\dd z)\,\frac{\cosh z}{e^{D/2}\cosh y}.
+\]
+Drawing a final sign $s$ with probability $e^{sz}/(2\cosh z)$ yields the joint kernel
+\[
+ \frac{e^{sy}}{2\cosh y}\,N(y+sD,D)(\dd z).
+\]
+Thus the last exponential in \eqref{eq:AK} integrates exactly the missing terminal displacement. This also applies when $D=0$. Up to $O(w)$, $A_K$ is the expectation of
+$\Re\{\varphi(H,\Sigma^K)e^{\ii dZ^0+\ii l(X^K_1-H)}\}$, with $\Sigma^K$ drawn at the endpoint as in \eqref{eq:gu}.
+
+For clarity, $\alpha_K$ converges uniformly to $\alpha$ with error at most $2w$, and $q_1\to a$. The scalar equations satisfy
+\[
+ |\Phi_x^K|\le1,\qquad 0\le\Phi^K_{xx}\le1-(\Phi^K_x)^2.
+\]
+At a log average the new second derivative is the tilted mean of the old one plus the mass times the variance of the old first derivative. This propagates both inequalities, starting at $\log(2\cosh)$. The scalar control formula of \cite[Section 9]{finite} starting at any $(t,x)$ gives
+$\|\Phi^K-\Phi\|_\infty\le 2B\|\alpha_K-\alpha\|_1$. For step functions this follows by comparing the same bounded control in the two formulas, then passing to their continuous extension. The spatial derivative bounds and finite differences imply uniform convergence of the derivatives, and the same Lipschitz bound on $\Phi_x$. Gronwall's inequality now gives uniform pathwise convergence of $X^K$ to $X$ with the same inputs. Integrating the sign by its conditional probabilities and using \eqref{eq:z0} proves
+\begin{align}
+ \lim_K A_K
+ &=\Re\E\left[\varphi(H,\Sigma)e^{\ii lU}
+ e^{\ii d(\gamma m W_a/a+\sqrt{1-\gamma^2m^2/a}\,Z)}\right]\nonumber\\
+ &= e^{-d^2(1-\gamma^2)/2}
+ \Re\E\left[\varphi(H,\Sigma)e^{\ii lU+\ii d\gamma G/\beta}\right].
+ \label{eq:limit}
+\end{align}
+The last equality integrates a Gaussian independent of $H,W,\Sigma$. Finally on each step interval the conditional endpoint spin mean given the current location is the scalar derivative, by differentiating the log average. The same coupling from any fixed time and location passes this identity to $\Phi_x$. Conditioning at $a$ and using \eqref{eq:initial} proves \eqref{eq:spin}.
+
+\section{From the Gaussian probes to the joint law}
+Given the original experiment, integrating out the label noise gives
+\[
+ \E[e^{\ii dZ_i^p}\mid J,H,\sigma]
+ = e^{-d^2(1-\gamma^2s_i)/2}e^{\ii d\gamma G_i/\beta}.
+\]
+Apply conditional Jensen to the maximum in \eqref{eq:input}. The scalar factors here differ in average absolute value from the positive constant in \eqref{eq:limit} by $o(1)$ since the mean row deficit vanishes. As $d$ varies, every frequency in $G_i$ occurs. Using both complex phases of $\varphi$ proves \eqref{eq:net} for trigonometric polynomials, initially for finite subexponential families in the cube.
+
+We record a bound on changes of measure used twice below. Delete all bonds incident to vertex $i$, keeping all site fields, and denote the resulting Gibbs expectation by $\av{\cdot}_0$. Let $R(\sigma)=\sigma_i U_i$. The density of one sample after restoring the row is
+\begin{equation}\label{eq:density}
+ D(\sigma)=\frac{e^{R(\sigma)}}{\av{e^R}_0}
+ \le e^{R(\sigma)-\av R_0}.
+\end{equation}
+With the deleted data and spins fixed, both terms on the right in the exponent are linear in independent incident Gaussians with coefficient norm at most $\beta$. Hence $D$ has bounded moments of every fixed positive order under the deleted experiment. This also holds for a fixed product of such densities under several deleted experiments with common incident variables, by H\"older's inequality. For the reverse direction under the restored law,
+\[
+ \E\av{D^{-2}}=\E\av{e^R}_0\av{e^{-R}}_0\le e^{2B},
+\]
+by using two independent deleted draws and integrating the incident Gaussians. In particular $\sup_{i,n}\E e^{b|U_i|}<\infty$ for each finite $b>0$ by \eqref{eq:density} and Gaussian integration. All other continuous coordinates at finite $n$ or in the limiting experiment also have uniformly bounded moments of every finite order.
+
+Cut off $f$ continuously on large cubes and approximate the resulting function separately for each sign by trigonometric polynomials on a larger periodic cube. Fej\'er averages keep their global bound at most the supremum of the cutoff function. Outside the cube this bound grows at most polynomially with the cutoff radius, so the moment bounds make the mean errors uniformly small. This proves the finite-family result for $f$. For sets in the unit ball of $\pn{\cdot}$, clip the coordinates of each probe to $[-M,M]$. This changes each pairing with $z_i=f_i-\bar f$ by at most
+\[
+ \sup_{\pn c\le1}\left(n^{-1}\sum_{i:|c_i|>M}|z_i|^2\right)^{1/2}
+ \le M^{-1/2}\left(n^{-1}\sum_i |z_i|^4\right)^{1/4}.
+\]
+For fixed $M$ take a finite net of the clipped vectors and divide by $M$ to apply the cube result. The net error is at most the radius times $\pn z$. Taking the large-$n$ limit, decreasing the radius and increasing $M$ proves \eqref{eq:net}. Choosing a single deterministic probe of signs gives the assertion about the site means.
+
+\section{Predicting with the entire incident row}
+
+\subsection{Prediction from the sum}
+First suppose $f$ is bounded and smooth with bounded first derivatives, separately for each spin. Set $p_i(x,g)=\E[f_i\mid H_i=x,G_i=g]$. Omit sites with $s_i<1/2$, of which there are $o(n)$. For the other sites, conditioning on $G_i=g$ adds a deterministic contribution $gS_{ij}/s_i$ to each incident coefficient $\beta\sqrt{S_{ij}}J_{ij}$ relative to a Gaussian array independent of $g$. Therefore varying $g$ by $b$ varies $U_i$ and the full exponent at a fixed spin sample by at most $|b|$ each. Varying $x$ has the analogous direct effect. Differentiation of a Gibbs average, with the covariance term bounded by twice the sup norm of the test times the exponent derivative bound, gives a common Lipschitz constant for all $p_i$. These versions are defined for all $x,g$, even for constant $H_i$.
+
+Let $\lambda$ be the product law $N(h,v)\otimes N(0,B)$, and $k=k_f$. For each bounded continuous $b$, use the site-mean conclusion of \eqref{eq:net} with test $bf$. Since $G_i$ has variance $Bs_i$, the product law of $(H_i,G_i)$ differs from $\lambda$ in total variation by $o(1)$ on average, by continuity of normal densities at positive variance and the vanishing mean deficit. Thus
+\begin{equation}\label{eq:tested}
+ \frac1n\sum_{i:s_i\ge1/2}\left|\int b(p_i-k)\dd\lambda\right|\to0 .
+\end{equation}
+The family $p_i-k$ is bounded and equicontinuous on every compact set. Take a finite uniform net there from the family and use each of its members as $b$ in \eqref{eq:tested}. The integral of $(p_i-k)^2$ is bounded by the maximum absolute tested integral, plus a constant times the net radius and the mass outside the compact set. Sending these errors to zero and returning to the actual product laws proves
+\begin{equation}\label{eq:predsum}
+ n^{-1}\sum_i \E|p_i(H_i,G_i)-k(H_i,G_i)|^2\to0.
+\end{equation}
+
+\subsection{Two systems with one row in common}
+For each $i$, couple two copies of the full experiment by sharing just the variables in $\cR_i$, otherwise independently. Use $\E^{(i)}$ for this expectation. Define
+\[
+ Q_i(\sigma^1,\sigma^2)=\sum_j S_{ij}(\sigma_j^1-m)(\sigma_j^2-m).
+\]
+We claim
+\begin{equation}\label{eq:oneshare}
+ n^{-1}\sum_i\E^{(i)}|Q_i|\to0.
+\end{equation}
+For two completely independent systems the corresponding claim follows with a squared absolute value from \cite[Theorem 1.1]{pair}, with pressure equality from \cite[Theorem 1.1]{act}. Indeed apply the matrix conclusion with $P=S$ to the product and to each single spin. The random site centers in that result are independent across sites, with means $m^2$ for the product and $m$ for each spin. Their centered images under $S$ have normalized mean square $O(n^{-1}\tr S^2)$. Expanding $Q_i$ gives the claim.
+
+For each $i$ now delete its row separately in both independent copies. By Cauchy--Schwarz and the reverse density bound following \eqref{eq:density}, the deleted expectation of $|Q_i|$ is at most a constant times the square root of the preceding independent expectation of $Q_i^2$. Hence it tends to zero on average. In the deleted law the spins off $i$ are independent of $H_i$ and of the incident bonds. Since $S_{ii}=0$, sharing these variables does not change the deleted expectation. Restore the common row in both systems. The product of forward densities has bounded second moment under the shared deleted law by \eqref{eq:density}, while $|Q_i|\le4$. Another Cauchy--Schwarz inequality followed by averaging proves \eqref{eq:oneshare}.
+
+\subsection{Orthogonal directions}
+Write $P_i=\E[f_i\mid\cR_i]$ and differentiate with respect to the incident normals. Given one disorder sample let $\sigma,\tau$ be independent Gibbs replicas. Denote the derivatives with respect to the second and third arguments of $f$ by $f_g,f_u$, evaluated at the first spin sample. Then for $j\ne i$,
+\begin{align*}
+ \partial_{J_{ij}} P_i
+ &=\beta\sqrt{S_{ij}}\,\E\left[
+ f_g+ (f_u+f_i\sigma_i)\sigma_j-f_i\tau_i\tau_j\mid\cR_i\right].
+\end{align*}
+This follows by differentiating the numerator and the normalization in the finite Gibbs sum. The conditional distribution of the unobserved disorder is independent of the row, so the bounded derivative estimates permit differentiation under expectation.
+
+Replacing both $\sigma_j$ and $\tau_j$ by $m$ gives a vector parallel to $(\sqrt{S_{ij}})_{j\ne i}$. The difference is the sum of two terms of the form
+\[
+ \beta\sqrt{S_{ij}}\,\E[A_i(\omega_j-m)\mid\cR_i],
+\]
+where $A_i$ is uniformly bounded, independent of the index $j$ in this expression, and $\omega$ is one of the two replicas. The squared norm of such a vector, averaged over the row and its field, equals
+\[
+ B\E^{(i)}\big[A_i^1 A_i^2 Q_i(\omega^1,\omega^2)\big]
+ \le C\E^{(i)}|Q_i|.
+\]
+Here each system under $\E^{(i)}$ includes its own replica pair. The marginal of the indicated replica in each system gives exactly the coupling used in \eqref{eq:oneshare}. Consequently the expected squared norm of the orthogonal projection of $\nabla P_i$ away from the sum direction vanishes on average. Given $H_i,G_i$, the remaining incident Gaussian coordinates have standard covariance on this orthogonal subspace. Gaussian Poincar\'e there yields
+\[
+ n^{-1}\sum_i\E|P_i-p_i(H_i,G_i)|^2\to0.
+\]
+For rows of zero weight, $P_i$ is already independent of those Gaussian coordinates. Combining with \eqref{eq:predsum} proves \eqref{eq:row} for the smooth bounded class.
+
+Finally approximate continuous tests of polynomial growth by bounded smooth tests on growing compact sets, separately for each spin, using polynomially bounded cutoffs. The uniform moments from Section 3 give uniform $L^2$ approximation in the original experiment. The same bounds hold when drawing $(H_i,G_i)$ with its actual finite-$n$ law and then generating the remaining coordinates by \eqref{eq:initial}, since the drift is bounded. Conditional Jensen on both sides of \eqref{eq:row} proves the general assertion. This completes the proof of Theorem~\ref{th:main}.
+
+\begin{thebibliography}{9}
+\bibitem{probe} EA project. \emph{Probes of the physical local field}. \texttt{EA\_field\_probes.tex}.
+\bibitem{trial} EA project. \texttt{EA\_coupled\_trial.tex}.
+\bibitem{finite} EA project. \texttt{EA\_finite\_Parisi\_upper.tex}.
+\bibitem{pair} EA project. \texttt{EA\_conditional\_pair.tex}.
+\bibitem{act} EA project. \texttt{EA\_activation\_v2.tex}.
+\end{thebibliography}
+\end{document}

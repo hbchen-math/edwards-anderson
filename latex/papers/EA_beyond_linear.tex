@@ -1,0 +1,264 @@
+\documentclass[11pt]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,microtype}
+\usepackage[a4paper,margin=1.05in]{geometry}
+\usepackage[colorlinks=true,allcolors=blue]{hyperref}
+\newcommand{\E}{\mathbb E}
+\newcommand{\PP}{\mathbb P}
+\newcommand{\R}{\mathbb R}
+\newcommand{\dd}{\,\mathrm d}
+\newcommand{\Var}{\operatorname{Var}}
+\newcommand{\Lip}{\operatorname{Lip}}
+\newcommand{\eps}{\varepsilon}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\numberwithin{equation}{section}
+\setlength{\emergencystretch}{1.5em}
+\title{A power beyond the linear side length\\
+\large Local predictions and spatial overlap variance on high-dimensional tori}
+\author{EA project research draft}
+\date{19 December 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+We obtain the complete-graph overlap law for tori of side $O(d^{1+\delta/3})$ for some absolute $\delta>0$, under the local and marked path estimates of the companion papers. We use many independent short displacements along each long coordinate. On every restriction of the resulting Boolean cube, marked ultrametricity controls the first Fourier degree by the higher degrees. This gives a differential inequality for the expected variance on random restrictions. An average over the short step lengths then controls an arbitrary prescribed displacement. The power gain is uniform over the one-point overlap laws, including laws with atoms.
+\end{abstract}
+
+\section{Statement and inputs}
+
+On $V=\prod_{i=1}^d\mathbb Z/L_i\mathbb Z$ with all $L_i\ge3$, use independent nearest-neighbor interactions of law $N(0,\beta^2/(2d))$ and site fields of law $N(h,v)$ in the Ising exponent. Take fixed $\beta,v>0$ and $|h|\le4\sqrt v/3$, or any further means admitted by the local and projected comparisons of \cite{linear,dis}. Let $X_x^{ab}=\sigma_x^a\sigma_x^b$ for independent Gibbs replicas in common disorder. Put $R^{ab}=SX^{ab}$ for nearest-neighbor averaging $S$ and omit the superscripts for the pair $12$. Use $\PP_0$ for ordinary disorder and replicas, $\PP_D$ on the induced graph off $D$, and $u_i(x,z)$ for the circular distances of the coordinates. Denote the SK Parisi law for these parameters by $\mu$ and the bottom of its support by $a_*$.
+
+\begin{theorem}\label{t:main}
+Under the inputs of \cite{linear}, including the marked path estimates of \cite{buffer,identify}, and the Boolean cube bound of \cite{cube}, there exists an absolute $\delta>0$ such that
+\begin{equation}\label{e:result}
+ \E_0 |R_x-R_z|^2\longrightarrow0
+ \qquad\text{uniformly for}\qquad
+ \sum_i u_i(x,z)^2\le d^{3+\delta}.
+\end{equation}
+On any deterministic window of this squared diameter, the weighted overlap array for any deterministic probability $\pi$ supported there with $\sum_x\pi_x^2=o(1)$ converges to the SK Ruelle cascade. This holds jointly with the complete-graph law of the replicated spins, site fields and incident interaction fields at each fixed number of distinct prescribed sites in the window. In particular this applies to the volume overlap on tori with all sides $O(d^{1+\delta/3})$.
+\end{theorem}
+
+Take $C_{\rm cube}\ge1$ to be a numerical constant in \cite[Theorem 1.1]{cube}, and set
+\begin{equation}\label{e:params}
+ c_*=(1+C_{\rm cube})^{-1},\qquad
+ \delta=c_*/5000,\qquad
+ r=d^{-1/1000},\qquad s=d^{-1/2+\delta},\qquad
+ k=\lfloor d/\log^4d\rfloor.
+\end{equation}
+We do not optimize this choice. It suffices to treat displacements on one of two groups of axes of sizes differing by at most one. We call the group being treated active. Indeed a single intermediate position then handles all displacements.
+
+\subsection{The projected field}
+
+Fix $0<\eps<1$. Use the active walk and projected field $P_x^{ab}\in[-1,1]$ of \cite{linear}, at the scales $k,s$ of \eqref{e:params}. Write $U$ for the conditioned walk template with law $\PP_*$, independent of the model. The walk is shared by all sites and pairs. Put
+\begin{equation}\label{e:F}
+ F_x^{ab}=\psi(P_x^{ab}),\qquad \psi(y)=\tfrac12(y-a_*-\eps)_+.
+\end{equation}
+This is a $[0,1]$-valued field. For each fixed walk its law is invariant under translations. Averaged over the walk it is also invariant under separate reflections of the active coordinates. We use the following consequences of the proof in \cite{linear}.
+\begin{enumerate}
+\item We have $\E_*\E_0|P_x-R_x|^2=o(1)$ uniformly. For every prescribed pair differing only in active coordinates at graph distance at most $k$,
+\begin{equation}\label{e:short}
+ (\PP_*\PP_0)\{|F_x-F_z|>s\}\le e^{-d^{\delta}}
+\end{equation}
+for all sufficiently large $d$. In fact the exponent there is at least a fixed positive multiple of $ks^2/\log^2 d$, larger than $d^\delta$.
+\item Apart from a set of templates of probability at most $e^{-d^{1/4}}$, there is, at a given root $x$, a connected deletion $D$ of size $O(k)$ with a terminal Gram array $W^{ab}$ of diagonal one given by averages over $O(k)$ exterior boundary sites. At this fixed template,
+\begin{equation}\label{e:goodwalk}
+ \PP_D\{|P_x^{12}-W^{12}|>d^{-1/4}\}\le e^{-d^{1/4}},\qquad
+ \PP_D\{W^{12}\le a_*+\eps/4\}\ge\alpha,
+\end{equation}
+where $0<\alpha=\alpha(\eps)<1$ may also depend on the model. Indeed use the exponential moment estimate in \cite{linear} before the choice of the final tolerance, at tolerance a small multiple of $d^{-1/4}$. Its exponent is of order $k d^{-1/2}$. Bounded connecting pieces lose only a constant factor in this exponent. Markov's inequality gives the first bound for a suitable lift. For the second, use the mass estimate there at $a_*+\eps/8$, a projected cutoff, and the first bound. The mass estimate follows from the ordinary local law with no rate of convergence, since $\eps$ is fixed. Translation gives the same assertions at every root for each such template, using translates of the deletion.
+\item For this deletion use \cite[Theorem 1.1]{dis}. Projected old marks have their expected values preserved from $\PP_D$ to $\PP_0$ to error $e^{-cd}$. For $l$ old labels, a bounded terminal test $f$ and a projected mark $G$, the prediction is
+\begin{equation}\label{e:pred}
+ \left|l\E_D G f(W^{1,l+1})-\sum_{i=2}^l\E_D G f(W^{1i})
+                  -\E_D G\,\E_D f(W^{12})\right|\le e^{-cd}
+\end{equation}
+for tests bounded by one. We use polynomially many distinguished labels and polynomial Lipschitz constants in the projected entries, including at most $d^{10}$ prescribed sites per pair. Further labels, up to $l\le e^{d^{1/6}}$, occur only through repeated factors $1-H(P_x^{1i})$ with $0\le H\le1$ Lipschitz. The budget is $O(k\log^2d)=o(d)$ for the deletion and terminal list, and $\log l=o(d)$. The terminal Walsh coefficient sum costs at most $2^{O(k)}$.
+\end{enumerate}
+The second and third assertions will be used at fixed templates. The first is an averaged estimate, also when comparing a large family of short moves.
+
+\section{One-point estimates with a fixed walk}
+
+Fix any template satisfying \eqref{e:goodwalk}. Write $\nu_U$ for the one-pair law of $F_x^{12}$ under $\PP_0$, identical at all roots for this template. It need not be the same at different templates. We keep the template fixed in this section.
+
+\begin{lemma}\label{l:gg}
+Let $B,C$ denote two different pairs from $12,13,23$. For $\mathbf F^B$ the values at any list of at most $\lceil r^{-101}\rceil$ sites, any root $x$, and every bounded Lipschitz $f$ in the maximum norm,
+\begin{align}
+ \bigg|\E_0 f(\mathbf F^B,F_x^C)
+ -\tfrac12\E_0\int f(\mathbf F^B,y)\dd\nu_U(y)
+ -\tfrac12\E_0 f(\mathbf F^B,F_x^B)\bigg|
+ \le r^{50}(\|f\|_\infty+\Lip(f)).
+ \label{e:gg}
+\end{align}
+\end{lemma}
+\begin{proof}
+Normalize the sum of the two norms to one. Interpolate $f$ linearly in the last variable on a uniform mesh in $[0,1]$ with $M=\lceil d^{1/16}\rceil$ intervals. The uniform error is at most $1/M$. Each of the $M+1$ terms is a product of a function of the old list of norm and Lipschitz constant at most one, and a hat function in the last variable, bounded by one with Lipschitz constant $M$. For each term apply \eqref{e:pred} at $l=2$, ordering the common label first, with the hat function evaluated on $\psi(W)$. Replace the terminal entries by $\psi(P_x)$ in all three terms at cost $O(M d^{-1/4}+e^{-d^{1/4}})$ by \eqref{e:goodwalk}. Restore the resulting projected products or individual means by the old-mark comparison, including with three distinguished labels. The total error is $O(d^{-1/16}+d^{-1/8})\le r^{50}$ for large $d$. The list length fits the projection budget. No old site is required to be close to $x$.
+\end{proof}
+
+For three values let $g$ be their second smallest minus their smallest. We next give a power bound on the failure of the ultrametric inequality, uniform in its power over all positive values of the fixed low mass $\alpha$.
+
+\begin{lemma}\label{l:um}
+For the same templates and all large $d$,
+\begin{equation}\label{e:um}
+ \PP_0\{g(F_x^{12},F_x^{13},F_x^{23})>r\}\le e^{-d^{1/100}}.
+\end{equation}
+\end{lemma}
+\begin{proof}
+Write $q=d^{-1/100}$ and $\Delta=q^2/10^4$. If the assertion fails then, after choosing one ordering of the three labels and binning the three entries of $P_x$ in a mesh of side $\Delta$, some box has probability at least $e^{-2d^{1/100}}$ in the violation event. Choose targets from that event in the box and write them as $c,b,a$ for $12,13,23$ respectively. By the definition of $\psi$,
+\[
+ c\ge b>a+2q,\qquad c\ge a_*+\eps .
+\]
+A projected cutoff, equal to one within $\Delta$ of the targets and zero from $2\Delta$ onwards, transfers to the deletion. Thus with probability at least $e^{-H_0}$ under $\PP_D$ all three entries of $P_x$ are within $2\Delta$ of their targets, where
+\[
+ H_i=d^{(2+3i)/100},\quad 0\le i\le3,\qquad N=\lceil1/\Delta\rceil .
+\]
+
+In round $i=1,2,3$, replace the single label of type $i$ by $N$ labels. We keep the entries of $P_x$ between different types within $(2+2i)\Delta$ of the corresponding targets, with entries within any type at most $c+(2+2i)\Delta$. The probability for these constraints on specified labels will be at least $e^{-H_i}$. We provide the quantitative argument because the number of labels grows.
+
+Let the label being replaced serve as anchor. The other labels are witnesses, with total distinguished count $m\le2N+1$ including the anchor. Use a cutoff $G_0$ equal to one under the preceding constraints and tapering to zero at an additional $\Delta$ of tolerance. Then $\E_D G_0\ge e^{-H_{i-1}}$ and on its positive set every anchor-to-witness entry in $P_x$ is at most $u=c+(1+2i)\Delta$. Use
+\[
+ h(y)=\left[2(y-u-\Delta/2)/\Delta\right]_{[0,1]},
+ \qquad f(w)=\mathbf 1_{\{w>u+\Delta/4\}}.
+\]
+Here $[\cdot]_{[0,1]}$ denotes clipping. The low mass estimate gives $\E_D f(W^{12})\le1-\alpha$, and $d^{-1/4}<\Delta/8$ for large $d$. Apply the geometric counting estimate of \cite[Section 2]{geo} with
+\[
+ T=\exp(4H_{i-1}/\alpha),\quad L=\lceil T^2\rceil,
+ \qquad G_j=G_0\prod_{m<l\le m+j}(1-h(P_x^{1l})).
+\]
+These tests satisfy \eqref{e:pred} through $j=L$, since $\log(m+L)=O_\alpha(d^{8/100})$. For a geometric variable $J$ on nonnegative integers with mean $T$ the estimate gives
+\[
+ \E_D[(J+1)G_J]\ge
+ (1+T)\left(\tfrac12\alpha T^{-(1-\alpha)}e^{-H_{i-1}}-C_\alpha e_1\right),
+\]
+including expectation over $J$, where
+\[
+ e_1=C\left((m+T+1)e^{-d^{1/4}}+(m+L+T+1)e^{-L/(1+T)}\right).
+\]
+In particular the lower bound exceeds $3N$. Truncation to $J\le L$ costs at most $(L+T+2)e^{-L/(1+T)}$. Thus for some $j\le L$ one has $(j+1)\E_D G_j>2N$.
+
+By exchangeability the expected number among these $j+1$ candidates with positive $G_0$ against the witnesses and all entries to other candidates below $u+\Delta$ exceeds $2N$. Indeed each $G_j$ is at most the indicator of those conditions on its anchor. The count is at most $j+1$, so with probability at least $1/(j+1)$ it reaches $N$. A union bound over at most $(j+1)^N$ subsets and exchangeability give the required constraints on $N$ specified candidates with probability at least $(L+1)^{-N-1}\ge e^{-H_i}$. The last inequality uses $N=O(d^{2/100})$ and $H_i/H_{i-1}=d^{3/100}$. This proves the induction.
+
+After the three rounds, $O(N^2)$ uses of \eqref{e:goodwalk} show that the terminal array $W$ realizes all constraints with tolerance $9\Delta$ with positive probability, since $H_3=d^{11/100}$. Let $v_1,v_2,v_3$ be the means of the unit Gram vectors for the three groups. Then $\|v_i\|^2\le c+9\Delta+2/N$ and $v_1\cdot v_2\ge c-9\Delta$. Hence
+\[
+ b-a\le18\Delta+|(v_1-v_2)\cdot v_3|
+       \le18\Delta+\sqrt{36\Delta+4/N}<q,
+\]
+a contradiction. We used positivity of the Gram matrix only for the terminal array.
+\end{proof}
+
+\section{Variance on a cube of short displacements}
+
+Let $n\le d^2$ and let $y:\{-1,1\}^n\to V$ be any deterministic map taking each cube edge to an active displacement of graph length at most $k$. Repetitions of a site are allowed. Form the three random functions
+\[
+ f_B(\omega)=F_{y(\omega)}^B,\qquad B=12,13,23 .
+\]
+All corner variables below are uniform and independent of the field. For any restriction, freeze a deterministic set of bits at fixed values, using the other bits as a smaller cube. Write $A_B^2$ and $B_B^2$ for the squared norms of the degree-one and the degree-at-least-two parts on this smaller cube, with orthonormal Walsh monomials. Denote its first-degree coefficient vector by $b_B$.
+
+\begin{lemma}\label{l:coerc}
+Uniformly over all such restrictions, with $\E=\E_*\E_0$,
+\begin{equation}\label{e:coerc}
+ \E A_{12}^2\le C_{\rm cube}\E B_{12}^2+C r.
+\end{equation}
+\end{lemma}
+\begin{proof}
+For any bit $i$ still free and any $B$, let $p_{B,i}$ be the fraction of corners where the change in $f_B$ on reversing bit $i$ exceeds $s$ in absolute value. Pairing the corners along that bit gives $|b_{B,i}|\le (s+p_{B,i})/2$ since the range is in $[0,1]$. By \eqref{e:short}, $\E p_{B,i}\le e^{-d^\delta}$. As $s<r$, a union bound gives
+\[
+ (\PP_*\PP_0)\left\{\max_B\|b_B\|_\infty>r\right\}
+ \le 3d^2 r^{-1}e^{-d^\delta}.
+\]
+Thus by Markov's inequality, except on a set of templates of probability $o(r)$, the probability over the model of this event is at most $r^8/2$. Exclude also the exceptional templates of \eqref{e:goodwalk}.
+
+For every remaining fixed template, the three functions satisfy the hypotheses of \cite[Theorem 1.1 and the finite-list lemma]{cube} with law $\nu_U$. Indeed Lemma~\ref{l:um} gives a failure probability smaller than $r^8/2$ at an independent uniform corner. Lemma~\ref{l:gg} gives the required predictions for the old values on any list of at most $\lceil r^{-101}\rceil$ corners and the new coordinate at one of them. Random lists in that lemma depend only on auxiliary randomness, so we can condition on each list. In particular no prediction on exponentially many sites is required. The cube bound gives
+\[
+ \sum_B\E_0 A_B^2\le C_{\rm cube}\sum_B\E_0 B_B^2+C_{\rm cube}r.
+\]
+Average over templates using boundedness on the exceptional set and use replica symmetry. This proves \eqref{e:coerc}. The exceptional set can depend on the chosen restriction, as the conclusion is separately averaged for each one.
+\end{proof}
+
+For the unrestricted cube write $f=f_{12}$ and $a_S=\E\widehat f(S)^2$ for $S\subseteq\{1,\ldots,n\}$. Free each bit independently with probability $p$ and freeze all others independently and uniformly. The expected variance on this restriction is
+\[
+ D(p)=\sum_{S\ne\varnothing}(1-(1-p)^{|S|})a_S.
+\]
+Indeed a monomial survives in the variance exactly when it meets the free set. Distinct monomials projecting to the same free set have orthogonal frozen factors. The expected squared first-degree norm is accordingly
+\[
+ \sum_{S\ne\varnothing}|S|p(1-p)^{|S|-1}a_S=pD'(p).
+\]
+Averaging \eqref{e:coerc} over this restriction gives
+\begin{equation}\label{e:ode}
+ pD'(p)\le (1-c_*)D(p)+Cr .
+\end{equation}
+There is also a direct bound for every $p$,
+\begin{equation}\label{e:direct}
+ D(p)\le p\sum_S |S|a_S
+ =\frac p4\sum_{i=1}^n\E\E_\omega |f(\omega)-f(\omega^{(i)})|^2
+ \le Cpn s^2 ,
+\end{equation}
+where $\omega^{(i)}$ reverses bit $i$ and the last step uses \eqref{e:short}.
+
+Integrate \eqref{e:ode} after multiplication by $p^{-2+c_*}$ from $r$ to one. Since $c_*\le1/2$, this proves
+\begin{equation}\label{e:variance}
+ \E\Var_\omega f=D(1)
+ \le r^{-1+c_*}D(r)+C r^{c_*}
+ \le C r^{c_*}(1+n s^2).
+\end{equation}
+In particular, for
+\begin{equation}\label{e:size}
+ n\le d+d^{3+\delta}/k^2
+\end{equation}
+the bound is $O(d^{-c_*/1000+3\delta}\log^8d)=o(1)$ by \eqref{e:params}. The strict coefficient in \eqref{e:ode} is the source of the power beyond the linear side length.
+
+\section{Arbitrary prescribed displacements}
+
+Take a pair $x,z$ differing only in active axes. Let $u_i=u_i(x,z)$ and assume $\sum_i u_i^2\le d^{3+\delta}$. We may omit zero distances. Give axis $i$ a group of $n_i=\lceil u_i^2/k^2\rceil$ bits, so the total $n$ satisfies \eqref{e:size}. Independently draw an integer $A_{ij}$ uniformly in $\{1,\ldots,k\}$ for each bit. Take the map
+\begin{equation}\label{e:map}
+ y(\omega)=x+\sum_{i,j}\frac{1+\omega_{ij}}2 A_{ij}e_i
+\end{equation}
+with addition on the cycles. Every realization satisfies the short-edge requirement, so \eqref{e:variance} applies uniformly.
+
+The required comparison follows from the covariance spectrum of the stationary field $F=F^{12}$ under the joint walk and model law. Let $w_\theta=\E|\widehat F(\theta)|^2$ for characters $e^{\mathrm i\theta\cdot x}$, with normalized counting measure on $V$ and frequencies represented in $[-\pi,\pi]$. By averaging translations and Parseval,
+\[
+ \E F_xF_{x+u}=\sum_\theta w_\theta\cos(\theta\cdot u).
+\]
+Separate coordinate reflections imply
+\begin{equation}\label{e:target}
+ \tfrac12\E |F_x-F_z|^2=
+ \sum_\theta w_\theta\Big(1-\prod_i\cos(u_i\theta_i)\Big).
+\end{equation}
+On the other hand, using two independent corners with the same step lengths in \eqref{e:map} gives
+\begin{equation}\label{e:cubespec}
+ \E_A\E\Var_\omega F_{y(\omega)}
+ =\sum_\theta w_\theta\Big(1-\prod_i m_k(\theta_i)^{n_i}\Big),
+ \qquad
+ m_k(t)=\frac12+\frac1{2k}\sum_{a=1}^k\cos(at).
+\end{equation}
+Indeed a single bit contributes the squared modulus of $(1+e^{\mathrm i at})/2$ before averaging the length $a$.
+
+For $|t|\le\pi$ and large $k$, $0\le m_k(t)\le1$ and
+\[
+ 1-m_k(t)\ge c\min(1,k^2t^2).
+\]
+For $k|t|\le 2\pi$ use the first $\lfloor k/4\rfloor$ terms in the sum of $1-\cos(at)$ and the quadratic bound on $[-\pi/2,\pi/2]$. Otherwise the geometric sum has normalized modulus at most $1/(k|\sin(t/2)|)\le\pi/(k|t|)\le1/2$. It follows that
+\begin{align*}
+ 1-\prod_i m_k(\theta_i)^{n_i}
+ &\ge c'\min\left(1,\sum_i n_i\min(1,k^2\theta_i^2)\right)\\
+ &\ge c'\min\left(1,\sum_i u_i^2\theta_i^2\right).
+\end{align*}
+The last inequality uses $n_i\ge1$ on every included axis and $n_i k^2\ge u_i^2$. The factor in parentheses in \eqref{e:target} is at most $2\min(1,\sum_i u_i^2\theta_i^2)$ by telescoping and $|\cos|\le1$. Nonnegativity of $w_\theta$ now bounds \eqref{e:target} by a numerical multiple of \eqref{e:cubespec}, which tends uniformly to zero. This argument also covers one exceptionally long axis.
+
+\begin{proof}[Proof of Theorem~\ref{t:main}]
+We have proved agreement of the clipped fields for active displacements at each fixed $\eps$. By \eqref{e:F} and the approximation in Section 1, the same holds in mean square for $(R_x-a_*-\eps)_+$. The squared error of replacing $R_x$ by $a_*+\eps+(R_x-a_*-\eps)_+$ has upper limit at most $\eps^2$ by the ordinary local law and the support of $\mu$. Send $\eps$ to zero, and then combine the two groups of axes by the triangle inequality. All exponents were independent of $\eps$ and $\alpha$.
+
+For the weighted overlap, the diffuse averaging estimate of \cite{traj} gives $\E_0|\sum_x\pi_x(X_x-R_x)|^2=o(1)$ uniformly on arbitrary tori. Jensen's inequality and \eqref{e:result} reduce the remaining weighted average to one root. Use the local cascade law on every fixed collection of replica pairs. The prescribed-site insertion argument of \cite[Section 4]{rect} uses the same uniform agreement at the finitely many selected roots and their bounded displacements. Such displacements are harmless by the triangle inequality and the short-distance case of \eqref{e:result}. Finally $\sum_i L_i^2=O(d^{3+2\delta/3})$ for the claimed side range, which suffices for large $d$.
+\end{proof}
+
+\begin{thebibliography}{9}
+\raggedright
+\bibitem{linear} EA project. \texttt{EA\_linear\_range.tex}.
+\bibitem{dis} EA project. \texttt{EA\_local\_disorder\_bridge.tex}.
+\bibitem{buffer} EA project. \texttt{EA\_buffered\_lift.tex}.
+\bibitem{identify} EA project. \texttt{EA\_local\_identification.tex}.
+\bibitem{cube} EA project. \texttt{EA\_cube\_coercivity.tex}.
+\bibitem{geo} EA project. \texttt{EA\_geometric.tex}.
+\bibitem{traj} EA project. \texttt{EA\_trajectory\_law.tex}.
+\bibitem{rect} EA project. \texttt{EA\_rectangular\_tori.tex}.
+\end{thebibliography}
+\end{document}

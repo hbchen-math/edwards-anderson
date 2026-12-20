@@ -1,0 +1,980 @@
+\documentclass[11pt]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,microtype}
+\usepackage[margin=1.03in]{geometry}
+\usepackage[colorlinks=true,allcolors=blue]{hyperref}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\newcommand{\E}{\mathbb E}
+\newcommand{\Pp}{\mathbb P}
+\newcommand{\R}{\mathbb R}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\cH}{\mathcal H}
+\newcommand{\supp}{\operatorname{supp}}
+\newcommand{\one}{\mathbf 1}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\N}{\mathbb N}
+\newcommand{\tr}{\operatorname{tr}}
+\newcommand{\dd}{\,\mathrm d}
+\numberwithin{equation}{section}
+\setlength{\emergencystretch}{1.5em}
+\title{The marginal Hermite degrees of a ground-state spin product}
+\author{}
+\date{}
+\begin{document}
+\maketitle
+\begin{abstract}
+For the Gaussian Edwards--Anderson ground state in a free cube of any fixed dimension at least two, let $N_j$ count bonds of degree exactly $j$ in the squared Hermite spectrum of a pair of spins. We show that $\E N_j=(2/\pi)Wj^{-3/2}+O(Wj^{-2})$, uniformly in the cube and both sites. Here $W$ is the Gaussian mass of separating ties with a marked changed bond, in the normalization given below. We prove a uniform bounded-variation estimate for the density of the coupling at the mark, even after summing variations over the separate interfaces. This identifies the limiting distribution of the interface seen from a high multiplicity. We also obtain the uniform parity-resolved tail asymptotics and a strict comparison of the initial slopes for resampling and sign perturbations. We couple the joint degrees near a marked occurrence of degree $j$ to the bond indicators of the separating cut after division by $j$. The comparison holds on growing regions and implies a connected cluster of comparable degrees under the occurrence bias. At a prescribed bond, conditioning on an exact degree also yields a comparison for weighted sums of degrees through the Gaussian resolvent. A short-time Fourier transform gives simultaneous comparison on $o(\sqrt j)$ tests. Independent Poisson sampling extends the comparison to joint counts on larger regions. A separate Fourier estimate on the faces of the threshold cells shows that observing all innovation magnitudes and cycle signs on $o(p^{-1-1/(4d+2)})$ prescribed bonds gives vanishing additional squared prediction gain as the correlation deficit $p$ tends to zero.
+\end{abstract}
+
+\section{Statements}\label{sec:statements}
+
+Let $V=\{1,\ldots,L\}^d$, $d\ge2$, with nearest-neighbor bonds $E$. Maximize $\sum_{e=uv\in E}J_e\sigma_u\sigma_v$ over $\sigma\in\{-1,1\}^V$ for independent standard Gaussian scores $J_e$. A bond word is the vector $(\sigma_u\sigma_v)_{uv\in E}$. Distinct words have distinct scores almost surely and the winning spins are unique up to global reversal. Take distinct $x,y\in V$, put $R=|x-y|_1$ and let $f=\sigma_x\sigma_y$ for a maximizing configuration. Write $\phi,\Phi$ for the standard Gaussian density and distribution function and $\cH_j$ for the normalized Hermite polynomials with positive leading coefficient. We use the probability law
+\begin{equation*}
+ \Pi(\alpha)=\left(\E f(J)\prod_{e\in E}\cH_{\alpha_e}(J_e)\right)^2,\qquad
+ \alpha\in\{0,1,\ldots\}^E.
+\end{equation*}
+For $j\ge1$ put $N_j=\#\{e:\alpha_e=j\}$. Write $A=\{e:\alpha_e\text{ is odd}\}$ and $B=\supp\alpha$.
+
+A facet $F$ is a nonempty relatively open part of the tie hyperplane of two words where exactly these two words maximize. Take one facet for each such unordered pair. Write $I_F$ for the set of bonds on which they differ, $k_F=|I_F|$, and
+\begin{equation*}
+ w_F=\frac{1}{\sqrt{k_F}}\int_F\phi_{|E|}(z)\dd S(z),
+ \qquad W=\sum_{F\ \mathrm{separating}} k_F w_F .
+\end{equation*}
+Here $\phi_{|E|}$ is the joint Gaussian density and $\mathrm dS$ is Euclidean hyperplane measure. A facet is separating if the two words have different products of the spins at $x,y$.
+
+\begin{theorem}\label{thm:plane}
+In any fixed dimension $d\ge2$ one has, with an implied constant depending only on $d$, for every integer $j\ge1$,
+\begin{equation}\label{eq:indiv}
+ \E_\Pi N_j=\frac{2W}{\pi j^{3/2}}+O_d\left(\frac W{j^2}\right).
+\end{equation}
+Moreover $c W j^{-3/2}\le \E_\Pi N_j\le C W j^{-3/2}$ for all $j\ge1$ with $c,C>0$ depending only on $d$.
+\end{theorem}
+
+\begin{theorem}\label{thm:all}
+In any fixed dimension $d\ge2$ there are constants $c_d,C_d>0$ such that
+\begin{equation}\label{eq:compare}
+ R\le\E_\Pi |A|,\qquad c_d W\le \E_\Pi|A|\le C_d W,\qquad
+ 1+c_d\le \frac{\E_\Pi |B|}{\E_\Pi |A|}\le 2-c_d .
+\end{equation}
+For either $b=0,1$, uniformly in $L,x,y$,
+\begin{equation}\label{eq:tail}
+ \frac{\sqrt k}{W}\,\E_\Pi\sum_{\substack{j\ge k\\j\equiv b\;(2)}} N_j
+ \longrightarrow \frac{2}{\pi}
+ \quad\text{as } k\to\infty .
+\end{equation}
+The error in \eqref{eq:tail} is $O_d(k^{-1/2})$.
+\end{theorem}
+
+To interpret \eqref{eq:compare}, let $C^{\rm sign}(p)$ and $C^{\rm res}(p)$ be $\E f(J)f(K)$ under two perturbations. Independently on each bond, in the first case reverse the sign with probability $p/2$, and in the second replace the coupling by an independent copy with probability $p$. Both have bond correlation $1-p$. The Hermite multipliers are $1-p$ on odd degrees for the first kernel and on positive degrees for the second, with multiplier one elsewhere. Thus the two correlations equal $\E_\Pi(1-p)^{|A|}$ and $\E_\Pi(1-p)^{|B|}$. The last inequality of \eqref{eq:compare} compares the absolute values of their derivatives at zero. It also applies after averaging over distinct pairs in any observation window. An initial slope comparison alone does not compare levels at positive noise.
+
+\section{A single marked coordinate}\label{sec:mark}
+
+For each $e$ omit $J_e$ and choose the two sector winners with product at $e$ prescribed as $+1,-1$. These words are unique for almost every off-mark input. They exchange optimality at a threshold $T_e$ depending only on these inputs. Write $D_e$ for the event that they have opposite products at $x,y$. For nonnegative tests $g$, define the measure $\nu$ on $\R$ by
+\begin{equation}\label{eq:nu}
+ W\int g(u)\,\nu(\mathrm du)=
+ \sum_{F\ \mathrm{separating}}\frac1{\sqrt{k_F}}\sum_{e\in I_F}
+ \int_F g(z_e)\phi_{|E|}(z)\dd S(z)
+ =\sum_{e\in E}\E[\one_{D_e}\phi(T_e)g(T_e)].
+\end{equation}
+The second equality follows by projection off $e$. The unit normal of the facet has absolute $e$-component $1/\sqrt{k_F}$, and each off-mark input has exactly one threshold outside a null set. We justify $W>0$ below. This projection identity also holds for tests of the whole array, and with any specified restriction on the facet, using the corresponding restriction on the two sector winners.
+
+For $n\ge0$ put $a_n(u)=\phi(u)\cH_n(u)^2$ and $\overline\Phi=1-\Phi$. We claim
+\begin{align}
+ \E_\Pi N_j&=\frac{4W}{j}\int a_{j-1}(u)\,\nu(\mathrm du),\qquad j\ge1,\label{eq:formula}\\
+ \E_\Pi |A|&= W\int \frac{2\overline\Phi(|u|)}{\phi(u)}\,\nu(\mathrm du),\label{eq:sign}\\
+ \E_\Pi |B|&= W\int \frac{4\Phi(|u|)\overline\Phi(|u|)}{\phi(u)}\,\nu(\mathrm du).\label{eq:res}
+\end{align}
+Indeed, conditional on the other inputs, $f$ as a function of $J_e$ is either constant or a signed copy of $\operatorname{sgn}(J_e-T_e)$, the latter precisely on $D_e$. For $j\ge1$, integration of the Gaussian derivative $-(\phi\cH_{j-1})'=\sqrt j\,\phi\cH_j$ gives the coefficient on $D_e$ up to sign as $2\phi(T_e)\cH_{j-1}(T_e)/\sqrt j$. Square it and apply Parseval in all other inputs, then sum in $e$ and use \eqref{eq:nu}. For odd degrees together use the squared norm of the odd part, which is $2\overline\Phi(|T_e|)$ on $D_e$. For positive degrees together use the conditional variance $4\Phi(|T_e|)\overline\Phi(|T_e|)$ there. This proves the three identities.
+
+Reversing the signs on all bonds incident to a vertex corresponds to flipping its spin. By this symmetry and Hermite parity the vertices of odd incidence in $A$ are precisely $x,y$ under $\Pi$. Hence $|A|\ge R$. Also $\overline\Phi(t)/\phi(t)\le\int_0^\infty e^{-s^2/2}\dd s$ for $t\ge0$. The unnormalized identity \eqref{eq:sign} now gives $W\ge c R>0$. Thus $\nu$ in \eqref{eq:nu} is a probability measure.
+
+The individual asymptotic also describes which interfaces supply a high multiplicity. Fix $j\ge1$. Sample a bond $e$ with probabilities proportional to $\Pi(\alpha_e=j)$, equivalently by biasing $\Pi$ by $N_j$ and choosing one occurrence uniformly. Independently of the remaining degrees given $e$, draw the off-mark inputs with density proportional to the squared coefficient of $\cH_j(J_e)$ of the site product as a function of the mark. The sector winners give a separating facet $F$. Denote the resulting law of $(F,e)$ by $\mathcal P_j$.
+
+\begin{theorem}\label{thm:geometry}
+For all $d\ge2$,
+\begin{equation}\label{eq:geom}
+ \sum_{F\ \mathrm{separating}}\sum_{e\in I_F}
+ \left|\mathcal P_j(F,e)-\frac{w_F}{W}\right|\le C_d j^{-1/2}.
+\end{equation}
+Thus the approximation holds also for the law of the whole separating cut with its mark. It does not assert that the cut is measurable from the rest of the Hermite index.
+\end{theorem}
+
+\section{Uniform estimates on a separating tie}\label{sec:geom}
+
+Two distinct bonds are adjacent here if they belong to a common elementary plaquette. A cut is the boundary of a subset of vertices. An edge set is a cut precisely when it has even intersection with each elementary plaquette. Indeed adjacent steps along different axes in a lattice path can be interchanged within the box, preserving intersection parity under this condition. Sorting the steps by coordinate and cancelling backtracks proves equality of the parity along any two paths with the same endpoints. The parity from a fixed root therefore provides the two shores of the cut.
+
+Each $I_F$ is a cut, by taking the relative spins of the two maximizing words. It has no proper nonempty subcut. Otherwise the two disjoint nonempty cut pieces have nonnegative costs from either maximizing word and total cost zero, giving a third winner. Each component for plaquette adjacency would itself be a cut, so $I_F$ is connected. Also $k_F\ge2$ since every edge belongs to some plaquette. Each separating $I_F$ meets a fixed Manhattan path $P$ of $R$ steps from $x$ to $y$.
+
+Write $I^+$ for the union of $I$ with its neighboring bonds. Use the marked probability from the middle expression in \eqref{eq:nu}, normalized by $W$, on triples $(F,e,z)$, and denote its expectation by $\E_\circ$.
+
+\begin{lemma}\label{lem:tight}
+Uniformly in $L,x,y$ one has
+\begin{equation}\label{eq:sqmoment}
+ \E_\circ\left[\frac1{k_F}\sum_{g\in I_F^+}z_g^2\right]\le C_d .
+\end{equation}
+
+\end{lemma}
+\begin{proof}
+There are at most $C_d^l$ connected sets of $l$ bonds through a given bond $f$, by traversing a spanning tree twice in a graph of bounded degree. To count a separating facet use one of its marks $f\in P$ for projection, in place of the original mark. For a fixed connected candidate $I$ through $f$ of size $l$, the integral over facets with $I_F=I$, using the weight $\phi_{|E|}(z)/\sqrt l$, of the event $\sum_{g\in I^+}z_g^2\ge t l$ is at most
+\begin{equation*}
+ e^{-tl/4}\sup_{u\in\R}(e^{u^2/4}\phi(u))
+ \prod_{g\in I^+\setminus\{f\}}\E e^{J_g^2/4}\le C_d^l e^{-tl/4}.
+\end{equation*}
+Indeed project off $f$ by \eqref{eq:nu}, bound its Gaussian density together with its own exponential and drop all remaining restrictions. The sum over original marks supplies a factor $l$. The $R$ choices of root cost a bounded factor after division by $W\ge cR$. Thus for large $t$ the normalized upper bound is $C\sum_{l\ge2} l C_d^l e^{-tl/4}$, integrable at infinity. This proves \eqref{eq:sqmoment}.
+
+\end{proof}
+
+\begin{lemma}\label{lem:bv}
+For each separating facet $F$ and $e\in I_F$, let $w_{F,e}$ denote the density of the subprobability measure
+\begin{equation*}
+ \frac{1}{W\sqrt{k_F}}\int_F \delta_{z_e}\,\phi_{|E|}(z)\dd S(z).
+\end{equation*}
+These densities exist, and with $\operatorname{Var}_{\R}$ denoting total variation on the line,
+\begin{equation}\label{eq:bv}
+ \sum_{F\ \mathrm{separating}}\sum_{e\in I_F}
+ \big(\|w_{F,e}\|_\infty+\operatorname{Var}_{\R}(w_{F,e})\big)\le C_d .
+\end{equation}
+In particular $\nu$ has a density $w$ with $\|w\|_\infty+\operatorname{Var}_{\R}(w)\le C_d$.
+\end{lemma}
+\begin{proof}
+For each $(F,e)$ choose a neighboring bond $g\in I_F$ by a deterministic order. Such a bond exists by plaquette parity. We group the marked facets according to the ordered pair $(e,g)$. For the moment work without the divisor $W$.
+
+Fix $e,g$ and freeze the disorder off these two coordinates. Write $u=J_e$, $v=J_g$. All four pairs of signs on $e,g$ are feasible, since two distinct edges of the lattice form a forest. Within each sector the maximizing word is unique for almost every frozen input and independent of $u,v$. Its score is
+\begin{equation*}
+ a u+b v+c_{ab},\qquad (a,b)\in\{-1,1\}^2 .
+\end{equation*}
+Attach to each of these four words its product at $x,y$, called its label. A facet contributing to the chosen ordered pair ties two opposite corners of the sign square, because both bonds change. It must also have opposite labels. The deterministic choice of $g$ is fixed by the two words.
+
+By reflecting $u$ or $v$, we may analyze a tie of the corners $++$ and $--$. Their equality gives $v=t-u$ for a constant $t$. Along this line their common score is constant, while the other two scores have slopes $2$ and $-2$ in $u$. The range where just these two corners maximize is therefore a bounded open interval $(a_0,b_0)$, possibly empty. By projection off $g$ in \eqref{eq:nu}, the contribution to the density of $u$ for this frozen input is
+\begin{equation*}
+ h(u)\one_{(a_0,b_0)}(u),\qquad h(u)=\phi(u)\phi(t-u),
+\end{equation*}
+up to reflection of $u$. Its variation is at most
+\begin{equation}\label{eq:endcharge}
+ h(a_0)+h(b_0)+\int_{a_0}^{b_0}(|u|+|t-u|)h(u)\dd u ,
+\end{equation}
+and its supremum is bounded by this same quantity. Only nonempty intervals are used.
+
+At each endpoint exactly one other corner also maximizes. This third label differs from at least one of the two labels of the diagonal pair. The tie between that corner and the endpoint word with different label extends from the endpoint along an axis-parallel ray of maximizing ties. Indeed these two words agree on one of the signs. Increasing the corresponding signed coordinate preserves their tie and strictly improves both relative to the other two corners. On the open ray exactly these two words maximize and the tie is separating. For example if the ray is vertical, from $(u_0,v_0)$, its varying coordinate is $v$ and its changed coordinate is $e$. Then
+\begin{equation*}
+ \phi(u_0)\phi(v_0)\le
+ \phi(u_0)\int_{\text{ray}} |v|\phi(v)\dd v
+\end{equation*}
+by integrating $-\phi'(v)=v\phi(v)$ on the half-line. This is a marked separating-facet integral projected off $e$, with weight $|J_g|$. A horizontal ray gives the analogous integral projected off $g$, with weight $|J_e|$.
+
+There are at most two opposite pairs of corners and a bounded number of endpoints in this calculation. Integrate \eqref{eq:endcharge} in the frozen coordinates and sum over all ordered adjacent pairs. The diagonal integrals charge a marked separating facet with weight at most $|z_e|+|z_g|$. Each endpoint integral charges a separating facet marked at one of the two neighboring bonds, with the absolute value of the other coordinate as weight. Each ordered pair occurs with bounded multiplicity at any fixed input. Thus after division by $W$ the sum is at most
+\begin{equation*}
+ C_d\E_\circ\left[ |z_e|+\sum_{g\text{ adjacent to } e}|z_g|\right]\le C_d
+\end{equation*}
+by \eqref{eq:sqmoment}, since the mark is uniform on $I_F$ given $F,z$ and the adjacency degree is bounded. For each $(F,e)$, integrating the corresponding interval densities gives a version of $w_{F,e}$. The supremum and variation of an integral are bounded by the corresponding integrals of the suprema and variations, proving \eqref{eq:bv}.
+\end{proof}
+
+\section{Individual multiplicities and marked interfaces}\label{sec:individual}
+
+\begin{lemma}\label{lem:hermite}
+For any probability density $w$ on the line with $\|w\|_\infty+\operatorname{Var}_{\R}(w)+\int u^2 w(u)\dd u\le C_0$, uniformly for integers $n\ge1$,
+\begin{equation}\label{eq:osc}
+ \int a_n(u)w(u)\dd u=\frac{1}{2\pi\sqrt n}+O_{C_0}(n^{-1}).
+\end{equation}
+\end{lemma}
+\begin{proof}
+Write $\psi=\phi^{1/2}\cH_n$, so $a_n=\psi^2$. First, $|\psi(u)|\le C$ uniformly in $n,u$. Indeed extract a coefficient of $e^{zu-z^2/2}$ on $|z|=\sqrt n$, multiply by $\sqrt{n!}\phi(u)^{1/2}$, and use Stirling's bound to obtain
+\begin{equation*}
+ |\psi(u)|\le C n^{1/4}\int_0^{2\pi}\exp\big(-(\sqrt n\cos\theta-u/2)^2\big)\dd\theta .
+\end{equation*}
+The preimage of any interval of length $l$ under $\cos$ on this circle has length at most $C\sqrt l$, by integrating $(1-t^2)^{-1/2}$ on the intersection with $[-1,1]$. Splitting the integral into unit bands of $|\sqrt n\cos\theta-u/2|$ gives the bound.
+
+On $|u|\le\sqrt n$ put $q=n+1/2-u^2/4$ and $E=\psi'^2+q\psi^2$. The Hermite equation gives $\psi''=-q\psi$ and $E'=-u\psi^2/2$. At the origin
+\begin{equation*}
+ E(0)=\frac{\sqrt n}{\pi}+O(n^{-1/2}).
+\end{equation*}
+Indeed for $n=2l$ use $\psi(0)^2=(2\pi)^{-1/2}(2l)!/(4^l(l!)^2)$ and $\psi'(0)=0$. For odd $n$ use $\psi(0)=0$ and $\psi'(0)=\sqrt n\,\phi(0)^{1/2}\cH_{n-1}(0)$, then apply Stirling's formula. Since $q\ge3n/4$ and $E\le E(0)$, we have $\psi^2\le C/\sqrt n$, $|\psi\psi'|\le C$, and $|E(u)-E(0)|\le C u^2/\sqrt n$ on this interval.
+
+The identity $2q\psi^2=E-(\psi\psi')'$ now gives \eqref{eq:osc}. Indeed the integral of $w E/(2q)$ on this interval differs from the integral of $w/(2\pi\sqrt n)$ there by at most $C n^{-3/2}\int(1+u^2)w(u)\dd u$. The remaining derivative term costs at most $C_{C_0}/n$ by integration by parts, since $w/(2q)$ has supremum and total variation at most $C_{C_0}/n$ on the interval. The contribution outside is at most $C_{C_0}/n$ by the global bound on $\psi$ and the second moment of $w$.
+\end{proof}
+
+\begin{proof}[Proof of Theorems~\ref{thm:plane}, \ref{thm:all} and~\ref{thm:geometry}]
+Apply Lemmas~\ref{lem:tight}, \ref{lem:bv} and~\ref{lem:hermite} to \eqref{eq:formula}. This proves \eqref{eq:indiv} and both inequalities for large $j$. For each of the remaining finitely many $j$, the bounded second moment puts at least three quarters of the mass in a fixed compact interval. The uniform density bound permits removal of small neighborhoods of all zeros of $\cH_{j-1}$ while leaving at least half the mass. The function $a_{j-1}$ is bounded below by a positive constant on the remaining compact set. This proves the lower bound, and the upper bound follows by boundedness of $\cH_{j-1}^2\phi$.
+
+By \eqref{eq:sqmoment} and Lemma~\ref{lem:bv}, a fixed positive fraction of $\nu$ lies in an interval of absolute values bounded above and away from zero, uniformly in the cube and sites. On this interval the weight in \eqref{eq:sign} is bounded below and $2\Phi(|u|)$ stays away from both one and two. Thus \eqref{eq:sign} and \eqref{eq:res} give \eqref{eq:compare}. Summing \eqref{eq:indiv} on either parity gives \eqref{eq:tail} with the stated error.
+
+Finally the error in \eqref{eq:osc} for a nonnegative integrable density $w_0$ of any mass is bounded by
+\begin{equation*}
+ \frac Cn\left(\|w_0\|_\infty+\operatorname{Var}_{\R}(w_0)+\int(1+u^2)w_0(u)\dd u\right),
+\end{equation*}
+as follows from the proof term by term. Apply this to each $w_{F,e}$ from Lemma~\ref{lem:bv}, which has mass $w_F/W$. By the single-mark calculation in \eqref{eq:formula},
+\begin{equation*}
+ (\E_\Pi N_j)\mathcal P_j(F,e)=\frac{4W}{j}\int a_{j-1}(u) w_{F,e}(u)\dd u .
+\end{equation*}
+Using \eqref{eq:sqmoment} and \eqref{eq:bv} to sum the absolute errors gives, for $j\ge2$,
+\begin{equation*}
+ \sum_{F\ \mathrm{separating}}\sum_{e\in I_F}
+ \left|(\E_\Pi N_j)\mathcal P_j(F,e)-\frac{2w_F}{\pi j^{3/2}}\right|
+ \le C_d W j^{-2}.
+\end{equation*}
+Divide by the expected count and use Theorem~\ref{thm:plane} to obtain \eqref{eq:geom}, increasing $C_d$ to cover $j=1$ as well.
+\end{proof}
+
+\begin{corollary}\label{cor:size}
+In each fixed dimension $d\ge2$, for $b=0,1$ and $k\ge1$,
+\begin{equation*}
+ \E_\Pi\sum_{j\equiv b\;(2),\ j\ge1}\min\{j,k\}N_j
+ =\frac4\pi W\sqrt k+O_d(W\log(2k)).
+\end{equation*}
+Furthermore, writing $\Pi^*(\alpha)=|B|\Pi(\alpha)/\E_\Pi |B|$ and $K=\sum_e\alpha_e$, we have for $D\ge1$ and $c>0$ depending only on $d$,
+\begin{equation*}
+ \Pi^*\{K>D |B|\}\ge c/D .
+\end{equation*}
+\end{corollary}
+\begin{proof}
+Sum the tails in \eqref{eq:tail} up to $k$. For the second bound take $k=\lceil C D^2\rceil$ with $C$ sufficiently large. By the first assertion and \eqref{eq:compare} the expected truncated sum over both parities is at least $2D\E_\Pi |B|$. On $K\le D|B|$ it is at most $D|B|$, and everywhere it is at most $k|B|$. Rearrangement proves the assertion.
+\end{proof}
+
+The bias by $|B|$ in Corollary~\ref{cor:size} is essential to the stated proof. The first moments in these results allow large counts of high degrees to occur on rare samples. They do not by themselves rule out a positive unweighted mass at total degree $O(R)$.
+
+\section{Joint degrees near a high multiplicity}\label{sec:joint}
+
+We show that a high degree on one bond carries information about the degrees elsewhere. Let $\Pi_j$ be the law of a marked Hermite index $(\alpha,e)$ obtained by biasing $\Pi$ by $N_j$ and choosing one of the $N_j$ occurrences uniformly. Thus
+\begin{equation*}
+ \Pi_j(\alpha,e)=\Pi(\alpha)\one_{\{\alpha_e=j\}}/\E_\Pi N_j .
+\end{equation*}
+Let $\mathcal T$ be the ordinary marked separating tie law on $(F,e')$ giving mass $w_F/W$ to each $e'\in I_F$.
+
+\begin{theorem}\label{thm:joint}
+Fix $m\ge1$ injective partial maps $\tau_l:E\to E$, $1\le l\le m$, with $\tau_l(e)\ne e$ when defined. For each $j\ge1$ and $0<\eps<1/2$ there is a coupling of $\Pi_j$ and $\mathcal T$ in which, except with probability at most $C_d m j^{-1/4}/\eps$, we have $e=e'$ and
+\begin{equation}\label{eq:match}
+ \left|\frac{\alpha_{\tau_l(e)}}{j}-\one_{\{\tau_l(e)\in I_F\}}\right|\le\eps
+ \qquad\text{for every }l\text{ with }\tau_l(e)\text{ defined}.
+\end{equation}
+The maps may depend on the geometry and $j$. They are fixed in advance of sampling.
+\end{theorem}
+
+For example one can take all bonds within maximum-norm distance $h$ of the mark with $m\le C_d(h+1)^d$, by using each displacement and pair of edge directions separately. One can also test the entire cube with $m=|E|-1$ by using cyclic permutations of a fixed ordering of the bonds. The coupling in Theorem~\ref{thm:joint} may use the other degrees to select the facet. In Theorem~\ref{thm:geometry} only the mark is used for that selection.
+
+\subsection{A local estimate in one further coordinate}
+
+For each $e$ let $h_e$ be the coefficient of $\cH_j(J_e)$ in $f$ with all remaining coordinates fixed, and write
+\begin{equation*}
+ Z_j(u)=\frac2{\sqrt j}\phi(u)\cH_{j-1}(u).
+\end{equation*}
+By Section~\ref{sec:mark} we have $h_e=\pm Z_j(T_e)$ on $D_e$, and $h_e=0$ otherwise. Let $F_e$ be the facet of the two sector winners. On null sets all these choices can be arbitrary. Put $\mathcal L=\bigoplus_{e\in E}L^2(\gamma_{-e})$, using product Gaussian measure on the other coordinates in each summand, and $h=(h_e)_e$. By Parseval $\|h\|^2=\E_\Pi N_j$.
+
+Fix one partial map $\tau$ as in the theorem. Define two families of orthogonal projections on $\mathcal L$, each indexed by $c\in\{0,1,*\}$ and summing to the identity. In summand $e$ with $g=\tau(e)$ defined, let $P_c$ for $c=0,1$ retain Hermite degrees $n$ of coordinate $g$ with $|n/j-c|\le\eps$. Let $P_*$ retain the remaining degrees. Let $Q_c$ for $c=0,1$ be multiplication by the indicator that $\one_{\{g\in I_{F_e}\}}=c$, and put $Q_*=0$. For undefined $\tau(e)$ assign the entire summand to index $0$ in both families.
+
+\begin{lemma}\label{lem:localize}
+Partition all marked facets $(F,e)$ into any finite set of classes $b$. Let $h_b$ be $h$ restricted in each summand to the class of $(F_e,e)$ being $b$. Then
+\begin{equation}\label{eq:localize}
+ \sum_b\sum_{c=0,1,*}\|(P_c-Q_c)h_b\|^2
+ \le C_d\eps^{-2} j^{-1/2}\|h\|^2 .
+\end{equation}
+\end{lemma}
+\begin{proof}
+It suffices to consider $j\ge4$. Fix a summand $e$ with $g=\tau(e)$ defined. Freeze the inputs off $e,g$ as in Lemma~\ref{lem:bv}, and write $v=J_g$. The threshold $T_e$ as a function of $v$ is half the difference of two maxima of pairs of affine functions with slopes $\pm1$. Thus it has at most three open intervals of affine dependence, with the two sector winners constant on each. On any interval where their labels differ, write
+\begin{equation*}
+ T_e(v)=a v+b_0,\qquad a\in\{0,1,-1\},\qquad a^2=\one_{\{g\in I_{F_e}\}} .
+\end{equation*}
+Call these the active intervals. Each belongs to one class $b$ and one value of $a^2$. The class may vary from one interval to the next.
+
+\emph{Step 1. Controlling the ends of the intervals.}
+In the following estimates write $\sum\!\int$ for the sum over all $e$ with $g$ defined, integration over the frozen Gaussian inputs and summation over the active intervals $J$. Put $t=T_e(v)$ on such an interval and $H(v)=\phi(v)\phi(t)$. Then
+\begin{align}
+ \sum\!\int\int_J (1+t^2+v^2)H(v)\dd v&\le C_d W,\label{eq:massinterval}\\
+ \sum\!\int \sup_{v\in J}H(v)&\le C_d W .\label{eq:supinterval}
+\end{align}
+For \eqref{eq:massinterval} project off $e$ and use the proof of \eqref{eq:sqmoment} with $I^+$ enlarged by $\tau(I)$ and $\tau^{-1}(I)$ wherever defined. That proof only uses the count of $I$ and the size of its deterministic enlargement, still $O_d(|I|)$ by injectivity. Averaging over the mark proves the bound.
+
+For \eqref{eq:supinterval}, on an unbounded interval the threshold is constant and the supremum is at most $\int_J |v|H(v)\dd v$, by the Gaussian half-line bound. A bounded interval with nonzero slope is a diagonal segment of the two-coordinate diagram of Lemma~\ref{lem:bv}. Its supremum is bounded by the sum of the endpoint values and $\int_J(|v|+|t|)H(v)\dd v$. The same endpoint argument charges a separating ray, either at the original mark $e$ with weight $|z_g|$ or at mark $g$ with weight $|z_e|$. The first charge is controlled by the estimate for $\tau(I)$ and the second by that for $\tau^{-1}(I)$. The bounded multiplicity here follows from injectivity and the four-corner diagram. This proves \eqref{eq:supinterval}. If the two breakpoints coincide, only the two unbounded intervals occur. In fact between distinct breakpoints exactly one of the two sector maximizers has changed its slope, so the middle interval has nonzero slope.
+
+\emph{Step 2. An approximate eigenfunction.}
+Use a smooth cutoff $\chi$ supported on $[-3/4,3/4]$ and equal to one on $[-1/2,1/2]$, with values in $[0,1]$. On each $J$ put $\ell=j^{-1/2}$ and choose a smooth function $\eta_J$ taking values in $[0,1]$, zero off $J$ and equal to one except within distance $\ell$ of a finite endpoint inside $J$. Its first two derivatives have bounds $C/\ell$ and $C/\ell^2$, by multiplying one-sided scaled cutoffs. Denote these endpoint bands inside $J$ by $U_J$. The approximation to $Z_j(t)\one_J$ is
+\begin{equation*}
+ H_J(v)=\eta_J(v)\chi(t/\sqrt j)Z_j(t)
+\end{equation*}
+extended by zero. In this formula $H_J$ denotes a function of $v$, distinct from the density $H$ in Step 1.
+
+For all $t$, $Z_j(t)^2\le Cj^{-1}\phi(t)$ by the global Hermite bound of Lemma~\ref{lem:hermite}. On $|t|\le 3\sqrt j/4$, its proof and $Z_j'(t)=-2\phi(t)\cH_j(t)$ give
+\begin{equation}\label{eq:pointwave}
+ |Z_j(t)|^2\le C j^{-3/2}\phi(t),\qquad
+ |Z_j'(t)|^2\le C j^{-1/2}\phi(t).
+\end{equation}
+The squared error summed over all active intervals is bounded by
+\begin{equation}\label{eq:approx}
+ \sum\!\int\|Z_j(t)\one_J-H_J\|_{L^2(\gamma)}^2\le C_d W j^{-2}.
+\end{equation}
+Indeed $|t|>\sqrt j/2$ costs at most $Cj^{-1}$ times the mass in \eqref{eq:massinterval} restricted to this tail with weight one, hence $C_d W j^{-2}$ by the second moment. On endpoint bands use \eqref{eq:pointwave} for the cutoff part and $\sum\!\int\int_{U_J}H\le2\ell\sum\!\int\sup_J H$.
+
+Let $\mathcal N=-\partial_v^2+v\partial_v$, with eigenvalues $n$ on $\cH_n(v)$. The identity $Z_j''+t Z_j'+j Z_j=0$ follows from the Hermite equation. On a single interval
+\begin{equation*}
+ (\mathcal N-ja^2) Z_j(t)=(a^2 t+a v)Z_j'(t).
+\end{equation*}
+Consequently on the support of the cutoffs, by the product rule and \eqref{eq:pointwave},
+\begin{equation*}
+ \big|j^{-1}(\mathcal N-ja^2)H_J(v)\big|^2
+ \le C j^{-3/2}\phi(t)\left(\frac{1+t^2+v^2}{j}+\one_{U_J}(v)\right).
+\end{equation*}
+Indeed the derivative and second derivative of $\chi(t/\sqrt j)$ are bounded by $C j^{-1/2}$ and $C j^{-1}$, and those of $\eta_J$ by $C\sqrt j$ and $Cj$ on $U_J$. Integrating as in \eqref{eq:approx} gives
+\begin{equation}\label{eq:eigen}
+ \sum\!\int\|j^{-1}(\mathcal N-ja^2)H_J\|_{L^2(\gamma)}^2\le C_d W j^{-2}.
+\end{equation}
+
+\emph{Step 3. Spectral projections.}
+Gaussian integration by parts twice and Parseval show that the squared norm of $H_J$ outside $|n/j-a^2|\le\eps$ is at most $\eps^{-2}$ times the squared norm in \eqref{eq:eigen} on that interval. The cutoffs justify integration by parts even on rays, where the function is constant sufficiently far out. By \eqref{eq:approx} the same summed estimate with a changed constant holds for the original functions on the intervals. The signed coefficients in $h_e$ on different intervals may have different signs, but there are at most three intervals for each frozen input. Applying the squared triangle bound to each class and summing yields
+\begin{equation*}
+ \sum_b\sum_{c=0,1}\|(I-P_c)Q_c h_b\|^2\le C_d\eps^{-2} W j^{-2}.
+\end{equation*}
+For any vector $z$, write $(P_c-Q_c)z=P_c(I-Q_c)z-(I-P_c)Q_c z$. In the first term expand $I-Q_c$ over the other indices. By orthogonality of the $P_c$ and the bounded number of indices, the sum over $c$ of the squared differences is at most a constant times $\sum_{c=0,1}\|(I-P_c)Q_c z\|^2$. Finally $\|h\|^2\ge c_d W j^{-3/2}$ by Theorem~\ref{thm:plane}. This proves \eqref{eq:localize}.
+\end{proof}
+
+\subsection{Joint comparison}
+
+\begin{proof}[Proof of Theorem~\ref{thm:joint}]
+Each family of projections $(P_c)$ gives an isometry $z\mapsto (P_c z)_c$ to a direct sum of three copies, and similarly for $(Q_c)$. Apply the isometries for the $m$ maps in order, on each summand obtained at the preceding step. Start with $h/\|h\|$. Compare the two resulting arrays by replacing the $P$ isometries by the $Q$ isometries one at a time, in order from the first to the last. At a given replacement, the preceding $Q$ projections partition the input into classes according to the marked facet. The subsequent $P$ isometries preserve the norm of the difference. Thus by Lemma~\ref{lem:localize} the norm of the difference at each replacement is at most $C_d j^{-1/4}/\eps$. The final arrays differ by at most $C_d m j^{-1/4}/\eps$ in norm.
+
+Index each array by its summand $e$ and the outputs of all $m$ tests. The laws given by the squared norms of these components have total variation distance at most the norm of the array difference, by Cauchy--Schwarz. In the first array the projections are all diagonal in the Hermite basis. The law is therefore that of the rounded degrees under $\Pi_j$. In the second, all projections are multiplication operators, so the law is that of the tested cut memberships under $\mathcal P_j$. Replace this last law by the memberships under $\mathcal T$ using \eqref{eq:geom}. The resulting two laws can be coupled to coincide except with probability at most their total variation distance, by matching the minimum mass at each outcome. Complete both samples by their respective conditional laws. On a match there is no $*$ outcome, and \eqref{eq:match} follows.
+\end{proof}
+
+\begin{corollary}\label{cor:cluster}
+Use plaquette adjacency on the bonds. For $s\ge1$ integral, under $\Pi_j$ the probability that the connected component of the mark in $\{g:\alpha_g\ge3j/4\}$ has fewer than $s$ bonds is at most
+\begin{equation}\label{eq:cluster}
+ C_d s^d\left(R^{-1}+j^{-1/4}\right).
+\end{equation}
+\end{corollary}
+\begin{proof}
+Apply Theorem~\ref{thm:joint} with $\eps=1/4$ to all other bonds within maximum-norm distance $3s+3$ of the marked midpoint. Under $\mathcal T$ the probability that the mark is within $3s+3$ of either probe is at most $C_d s^d/W\le C_d s^d/R$ by projection off a mark. Outside this event the separating cut must have at least $s$ edges. Indeed if it has fewer, connectivity places all its edges within distance $s+1$ of the mark, so the two probes are connected outside that region. To check this last fact one may assume $L>4s+6$, since otherwise the bound in \eqref{eq:cluster} is trivial with a larger constant. The complement in the box of the maximum-norm ball of radius $s+1$ about the midpoint is a union of coordinate slabs, with at least one slab in each direction. Slabs for different coordinate axes intersect, so the union is connected. This contradicts separation. A connected cut of at least $s$ edges contains a connected subset of $s$ edges starting at the mark, all within the tested distance. On a successful coupling these have degree at least $3j/4$.
+\end{proof}
+
+Thus a typical occurrence of a high multiplicity, sampled with the stated bias, is accompanied by a growing connected set of comparable degrees when both $R$ and $j$ tend to infinity. The adjacency in this statement follows the physical cut geometry. The path carrying the odd set is connected by shared vertices and need not follow that cut.
+
+\section{An exact degree at a specified bond}\label{sec:bond}
+
+Here the observable is the maximizing product $u_e$ at a specified bond $e$. Write $\Pi_e$ for its squared Hermite law. Put $w_e=\E\phi(T_e)$ and let $\mathcal T_e$ give mass $w_F/w_e$ to each facet through this mark. Thus $\mathcal T_e$ is the law of the two sector winners under off-mark disorder biased by $\phi(T_e)$. The sector winners differ on a cut denoted by $I_F$ as before. The estimate below holds at every bond, including a perimeter bond.
+
+\begin{proposition}\label{prop:bond}
+Uniformly in $L,e,j\ge1$,
+\begin{equation}\label{eq:bond}
+ c_d\le w_e\le C_d,\qquad
+ \Pi_e(\alpha_e=j)=\frac{2w_e}{\pi j^{3/2}}+O_d(j^{-2}),\qquad
+ \Pi_e(\alpha_e=j)\ge c_d j^{-3/2}.
+\end{equation}
+Conditionally on $\alpha_e=j$, for any $m$ other specified bonds, their degrees divided by $j$ couple to their memberships in the cut under $\mathcal T_e$ with all errors at most $\eps$, except with probability at most $C_d m j^{-1/4}/\eps$ for $0<\eps<1/2$.
+\end{proposition}
+\begin{proof}
+Now $D_e$ always holds. Comparing the opposite sectors by flipping one endpoint of $e$ shows that $|T_e|$ is at most the sum of the magnitudes on the other bonds incident to that endpoint. This proves the bounds on $w_e$. Use the single-mark identity of Section~\ref{sec:mark}, keeping only this bond. The second moment estimate for $T_e$ under the tie follows from $\sup_t t^2\phi(t)<\infty$ and $w_e\ge c_d$. The bounded-variation proof of Lemma~\ref{lem:bv} also applies with $e$ fixed. In the two-coordinate diagram the labels are the signs in the $e$ sector. At either endpoint of an active diagonal the separating ray changes the $e$ sector, so the projection used for its charge is always off $e$. For every other bond $g$ the resulting first absolute moments are bounded by $\E[(|T_e|+|J_g|)\phi(T_e)]\le C$. The original choice of neighbor $g$ has only boundedly many possibilities. This proves \eqref{eq:bv} for the restricted family with normalization $w_e$. Consequently the individual-multiplicity argument gives \eqref{eq:bond} and also
+\begin{equation}\label{eq:bondgeom}
+ \sum_{F:\,e\in I_F}
+ \left|\frac{\E[\one_{\{F_e=F\}} Z_j(T_e)^2]}{\E Z_j(T_e)^2}-\frac{w_F}{w_e}\right|
+ \le C_d j^{-1/2}.
+\end{equation}
+In the proof of Lemma~\ref{lem:localize}, the same ray observation gives \eqref{eq:supinterval} with $C_d$ in place of $C_d W$, and \eqref{eq:massinterval} follows from $\E[(1+T_e^2+J_g^2)\phi(T_e)]\le C$. Thus that lemma holds on the single summand for $e$. The comparison of arrays in Theorem~\ref{thm:joint} using \eqref{eq:bondgeom} proves the coupling.
+\end{proof}
+
+For weighted sums of degrees we can test many more bonds. The continuity of $T_e$ as the difference of two convex functions gives a way to avoid a separate error at each change of the winners.
+
+\begin{theorem}\label{thm:resolvent}
+For arbitrary deterministic weights $s_g\ge0$ on $g\ne e$ and every integer $j\ge1$,
+\begin{equation}\label{eq:resolvent}
+ \left|\E_{\Pi_e}\left[\frac1{1+j^{-1}\sum_{g\ne e}s_g\alpha_g}\,\middle|\,\alpha_e=j\right]
+ -\E_{\mathcal T_e}\frac1{1+\sum_{g\in I_F\setminus\{e\}}s_g}\right|
+ \le \frac{C_d}{\sqrt j}\left(1+\sum_{g\ne e}s_g\right).
+\end{equation}
+\end{theorem}
+\begin{proof}
+Work in off-mark Gaussian space with coordinates $x=(J_g)_{g\ne e}$. Put $S=\operatorname{diag}(s_g)$, $D=S^{1/2}\nabla$, $\mathcal N_S=\sum_{g\ne e}s_g(-\partial_g^2+x_g\partial_g)$ and $R_j=(1+\mathcal N_S/j)^{-1}$, defined on the Hermite basis by its diagonal multipliers. Let
+\begin{equation*}
+ H(t)=j^{3/4} Z_j(t),\qquad H''+t H'+j H=0 .
+\end{equation*}
+We have $\|H\|_\infty\le C$ and $\sup_t(1+|t|)|H'(t)|\le C\sqrt j$. On $|t|\le 3\sqrt j/4$ these follow from \eqref{eq:pointwave}, and elsewhere from the global bound of Lemma~\ref{lem:hermite} and Gaussian decay, enlarging $C$ for $j<4$.
+
+The first expectation in \eqref{eq:resolvent} is exactly
+\begin{equation}\label{eq:resratio}
+ \frac{\E[H(T_e) R_j H(T_e)]}{\E[H(T_e)^2]},
+\end{equation}
+by the Hermite expansion on the remaining coordinates. Its denominator equals $j^{3/2}\Pi_e(\alpha_e=j)\ge c_d$. We prove that the numerator differs from $\E[H(T_e)^2/(1+|DT_e|^2)]$ by at most $C(1+\tr S)/\sqrt j$, where $\tr S=\sum_{g\ne e}s_g$.
+
+First use a smooth threshold $T=(V_- -V_+)/2$. Here $V_\pm$ approximate the two maximal scores off the mark, replacing the maximum of scores $l_u$ in each sector by $\delta\log\sum_u e^{l_u/\delta}$ for $\delta>0$. Both functions are convex, with all coordinate derivatives bounded by one. As $\delta\downarrow0$ the threshold and its gradient converge almost surely to $T_e,\nabla T_e$, by uniqueness in each sector. For $a=DT$ put $J=S^{1/2}(\nabla^2 T)S^{1/2}$. Its trace norm satisfies
+\begin{equation}\label{eq:tracebudget}
+ \E\|J\|_*\le\tfrac12\sum_{\pm}\sum_{g\ne e}s_g\E\,\partial_g^2 V_\pm
+ =\tfrac12\sum_{\pm}\sum_{g\ne e}s_g\E[x_g\partial_g V_\pm]\le C\tr S,
+\end{equation}
+since each sector Hessian is positive semidefinite and by Gaussian integration by parts.
+
+Write $b=(1+|a|^2)^{-1}$, $z=R_j H(T)$. Then
+\begin{equation*}
+ \|z\|_\infty\le C,\qquad \sup_x |Dz(x)|\le C\sqrt j.
+\end{equation*}
+Indeed $R_j=\int_0^\infty e^{-u}\exp(-u\mathcal N_S/j)\dd u$ by the diagonal formula. The semigroup averages against independent Gaussian coordinates with means $e^{-u s_g/j}x_g$ and variances $1-e^{-2u s_g/j}$. Differentiating this density in a weighted unit direction shows that the norm of its weighted gradient acting on a bounded function is at most the supremum norm times
+\begin{equation*}
+ \max_{g:s_g>0}\frac{\sqrt{s_g}}{\sqrt{e^{2u s_g/j}-1}}
+ \le\sqrt{j/(2u)} .
+\end{equation*}
+This is the standard deviation bound on the linear combination of independent centered normals in the derivative. Coordinates of weight zero require no differentiation. Integration gives the assertion.
+
+Use $(1+\mathcal N_S/j)z=H(T)$, multiplying by $bH(T)$ and integrating by parts. For a vector field $v$ put $\operatorname{div}_S v=\sum_{g\ne e}\sqrt{s_g}\,\partial_g v_g$. A second integration by parts gives
+\begin{align*}
+ \E[bH(T)^2]
+ &=\E[bH(T)z]+\frac1j\E[H(T)Db\cdot Dz]+\frac1j\E[bH'(T)a\cdot Dz]\\
+ &=\E[bH(T)z]+\frac1j\E[H(T)Db\cdot Dz]\\
+ &\quad +\frac1j\E\left[z\left(-b|a|^2 H''(T)
+ +H'(T)\big(b(S^{1/2}x)\cdot a-\operatorname{div}_S(ba)\big)\right)\right].
+\end{align*}
+All functions here are smooth at fixed $\delta$ with bounded derivatives of the orders used, as is seen for $z$ by the semigroup formula. Differentiating $b$ gives $|Db|+|\operatorname{div}_S(ba)|\le C\|J\|_*$. Also $\E|(S^{1/2}x)\cdot a|\le C\tr S$ since $|\partial_g T|\le1$. Use the equation for $H$ in the term with $H''$. The term $b|a|^2 H(T)z$ combines with $b H(T) z$ to give $H(T)z$. The residual term is bounded by $C/\sqrt j$ since $b|a|^2\le1$ and $|T H'(T)|\le C\sqrt j$. By \eqref{eq:tracebudget} and the bounds on $z,H$, the other errors are at most $C\tr S/\sqrt j$ together. This proves the claimed estimate for $T$, uniformly in $\delta$. Pass to the limit by bounded convergence and $L^2$ contraction of $R_j$.
+
+Almost everywhere $|\partial_g T_e|$ equals the indicator that $g$ changes between the two sector winners. Thus $|DT_e|^2=\sum_{g\in I_{F_e}\setminus\{e\}}s_g$. Divide by the denominator of \eqref{eq:resratio} and apply \eqref{eq:bondgeom} to the bounded function of that cut. This proves \eqref{eq:resolvent}.
+\end{proof}
+
+\begin{corollary}\label{cor:rounding}
+Write $X_g=\alpha_g/j$ for $g\ne e$ under the conditional law $\Pi_e(\cdot\mid\alpha_e=j)$. For all weights as in Theorem~\ref{thm:resolvent} and any fixed $0<q<1$, its conclusion remains true with $\sum_{g\ne e}s_g X_g$ replaced by $\sum_{g\ne e}s_g\one_{\{X_g>q\}}$, at the cost of the larger upper bound
+\begin{equation}\label{eq:rounded}
+ C_{d,q}\left(\frac{1+\sum_{g\ne e}s_g}{\sqrt j}
+       +\sqrt{\frac{\sum_{g\ne e}s_g}{\sqrt j}}\right).
+\end{equation}
+\end{corollary}
+\begin{proof}
+First, uniformly for each other bond $g$, we have
+\begin{equation}\label{eq:energy}
+ \E_{\Pi_e}[X_g\mid\alpha_e=j]=\mathcal T_e\{g\in I_F\}+O_d(j^{-1/2}).
+\end{equation}
+Indeed the exact expectation is
+\begin{equation*}
+ \frac{\E|\partial_g Z_j(T_e)|^2}{j\,\E Z_j(T_e)^2}
+ =
+ \frac{j+1}{j}\,\frac{\E[Z_{j+1}(T_e)^2\one_{\{g\in I_{F_e}\}}]}{\E Z_j(T_e)^2}.
+\end{equation*}
+For the first equality with the expectation use the Gaussian derivative identity and Parseval. The function $Z_j(T_e)$ is Lipschitz in $J_g$ and continuous at each change of the maximizing sectors, so its ordinary almost-everywhere derivative is its weak derivative. For the displayed equality use $Z_j'=-\sqrt{j+1}\,Z_{j+1}$ and $(\partial_g T_e)^2=\one_{\{g\in I_{F_e}\}}$. Now apply \eqref{eq:bond} and \eqref{eq:bondgeom} at $j,j+1$.
+
+The function
+\begin{equation*}
+ F(x)=\frac{x(x-1)^2}{(1+x)(1+2x)},\qquad x\ge0,
+\end{equation*}
+is a linear combination of $1,x,(1+x)^{-1},(1+2x)^{-1}$. It is nonnegative and vanishes at $0,1$. Thus \eqref{eq:energy} and Theorem~\ref{thm:resolvent} applied at a single bond imply $\E_{\Pi_e}[F(X_g)\mid\alpha_e=j]\le C_d/\sqrt j$. For fixed $q$ we have
+\begin{equation*}
+ |x-\one_{\{x>q\}}|\le C_q(F(x)+\sqrt{xF(x)}).
+\end{equation*}
+On $[0,q]$ this follows since $F(x)/x$ is bounded below away from zero, and on $[q,\infty)$ use $\sqrt{x F(x)}=x|x-1|/\sqrt{(1+x)(1+2x)}$. Write $U=\sum s_g X_g$, $V=\sum s_g\one_{\{X_g>q\}}$ and $Z=\sum s_g F(X_g)$. Cauchy--Schwarz gives $|U-V|\le C_q(Z+\sqrt{UZ})$. Therefore
+\begin{equation*}
+ |(1+U)^{-1}-(1+V)^{-1}|\le C_q(Z+\sqrt Z).
+\end{equation*}
+Take expectations, using $\E Z\le C_d(\sum s_g)/\sqrt j$, and combine with \eqref{eq:resolvent}.
+\end{proof}
+
+\section{Detecting the mass on diverging cuts in the square}\label{sec:application}
+
+In this section we use Theorem~1 of the project note \cite{scales}. We state its precise input. In a square window of side $r$ of an arbitrary larger free square let $B_r$ be the internal bonds. For a set of lengths $U\subseteq\N$ put
+\begin{equation*}
+ \mu_r(U)=\frac2{r^2}\sum_{e\in B_r} w_e\,\mathcal T_e\{k_F\in U\}.
+\end{equation*}
+By the single-coordinate projection this is the marked tie mass of \cite{scales}. The input states that $\mu_r(\N)\to e_2$ and $\mu_r((m,\infty))\to\eta_2$ whenever $m\to\infty$ and $m=o(\sqrt r)$, uniformly in ambient size and window placement. Here $e_2>0$ also follows from \eqref{eq:bond}. The possible mass $\eta_2$ can be zero.
+
+Choose $e$ uniformly in $B_r$, then draw $\alpha$ under $\Pi_e$, and condition this entire experiment on $\alpha_e=j$. Denote the resulting law by $\mathbb P_{r,j}$. Write $S_m(e)$ for all other ambient bonds whose midpoints have maximum-norm distance at most $m$ from the midpoint of $e$.
+
+\begin{corollary}\label{cor:escape}
+Let $r,j,m\to\infty$ be integers with $m=o(\min\{\sqrt r,\sqrt j\})$. For any fixed $0<c<2$ and $0<q<1$ one has
+\begin{equation}\label{eq:escape}
+ \mathbb P_{r,j}\left\{\sum_{g\in S_m(e)}\alpha_g>c j m\right\}
+ \longrightarrow \frac{\eta_2}{e_2}.
+\end{equation}
+In this same range, the probability that at least $m$ distinct bonds of $S_m(e)$ have degrees above $qj$ also tends to $\eta_2/e_2$.
+\end{corollary}
+\begin{proof}
+By \eqref{eq:bond} the law of $e$ under $\mathbb P_{r,j}$ differs by $O(j^{-1/2})$ in total variation from weights proportional to $w_e$. Use these latter weights to choose $e$ in a second experiment, then draw the facet from $\mathcal T_e$. For any fixed $t>0$ apply Theorem~\ref{thm:resolvent} with weight $t/m$ on $S_m(e)$ and zero elsewhere. Thus the expectations of $(1+t z)^{-1}$ in the two experiments differ by $O_t((1+m)/\sqrt j)=o(1)$ at
+\begin{equation*}
+ z=\frac1{j m}\sum_{g\in S_m(e)}\alpha_g\qquad\text{and}\qquad
+ z=\frac{|I_F\cap S_m(e)|}{m},
+\end{equation*}
+respectively. By Corollary~\ref{cor:rounding} the same conclusion holds with the first $z$ replaced by $m^{-1}\sum_{g\in S_m(e)}\one_{\{\alpha_g>qj\}}$. Consequently the two expectations differ by $o(1)$ for every continuous function on $[0,\infty]$. Indeed the closed linear span of these tests and the constants is an algebra, since products at distinct positive parameters reduce by partial fractions and equal parameters follow by uniform approximation. The tests separate points, so polynomial approximation in $(1+z)^{-1}$ gives the assertion.
+
+In the second experiment the probability that $e$ is within distance $m+2$ of the physical perimeter is $O(m/r)=o(1)$ by \eqref{eq:bond}. Elsewhere a cut of size greater than $2m$ supplies at least $2m$ other bonds in $S_m(e)$. Indeed it is a simple dual cycle, or a simple dual path between perimeter tips when the exterior face is split into tips. The first $m$ edges in either direction from the mark are distinct and each successive midpoint step has maximum norm at most one. Thus the second $z$ is at least two on those large cuts. On size at most $\delta m$ it is at most $\delta$ for fixed $0<\delta<\min(c,1)$. The intervening sizes have mass $o(1)$ by the input applied at both cutoffs. Continuous upper and lower approximations with transitions in $(\delta,2)$ now give the claimed limits for $z>c$ in the original experiment and $z\ge1$ in the rounded version.
+\end{proof}
+
+The conditional experiment uses one exact multiplicity, whereas the earlier marked test in Section~14 of the project manuscript \emph{EA dimension}, version 14, used a bias by the response to a single perturbed bond. Neither the resolvent estimate nor the conditional experiment determines the sign of $\eta_2$ beyond nonnegativity.
+
+\section{A larger region of simultaneous comparison}\label{sec:fourier}
+
+We return to the product at an arbitrary pair of sites. The following improvement of Theorem~\ref{thm:joint} uses a joint position and frequency measurement on the off-mark coordinates. It is useful for comparing the degrees in several regions at once.
+
+\begin{theorem}\label{thm:fourier}
+For any fixed $0<\eps<1/2$, the coupling in Theorem~\ref{thm:joint} can be made to satisfy \eqref{eq:match} and $e=e'$ except with probability at most
+\begin{equation}\label{eq:strong}
+ C_{d,\eps}\sqrt m\,j^{-1/4}.
+\end{equation}
+In particular the number of simultaneous tests may be $o(\sqrt j)$. In \eqref{eq:cluster} the upper bound may be replaced by
+\begin{equation*}
+ C_d\left(\frac{s^d}{R}+\frac{s^{d/2}}{j^{1/4}}\right).
+\end{equation*}
+The coupling estimate \eqref{eq:strong} also holds in Proposition~\ref{prop:bond} at a prescribed bond.
+\end{theorem}
+
+The difficulty in improving the direct comparison of Section~\ref{sec:joint} is that projecting onto Hermite degrees involves interference between contributions from different facets. We will compare the Hermite degrees to Fourier frequencies, then add a small independent displacement in frequency space. After this displacement one can separate the contributions of different facets at a cost controlled by the probability of moving from one facet to another in a simultaneous spatial displacement.
+
+\subsection{Hermite and Fourier tests}
+
+All Fourier transforms use angular frequency and the unitary normalization. On $L^2(\R,\mathrm dv)$ write $X$ for multiplication by $v$, $A=-\partial_v^2$ and $B=A+X^2/4-1/2$. The functions $\phi^{1/2}\cH_n$ form an orthonormal eigenbasis of $B$ with eigenvalues $n$. Its spectral definition suffices for all calculations below.
+
+\begin{lemma}\label{lem:oscillator}
+If $\rho$ is smooth on $[0,\infty)$ and constant for sufficiently large arguments, then for $j\ge1$,
+\begin{equation}\label{eq:oscillator}
+ \|(\rho(B/j)-\rho(A/j))v_0\|_2
+ \le C_\rho j^{-1/2}(\|Xv_0\|_2+\|v_0\|_2).
+\end{equation}
+\end{lemma}
+\begin{proof}
+Put $R_C=(1+C/j)^{-1}$ for $C=A,B$. In the eigenbasis of $B$, $X$ sends index $n$ to its neighbors with coefficients $\sqrt n,\sqrt{n+1}$. The diagonal entries $r_n=j/(j+n)$ of $R_B$ satisfy $|r_{n+1}-r_n|\le j/(j+n)^2$. Thus
+\begin{equation*}
+ \|X R_B\|\le C\sqrt j,\qquad
+ \|[X,R_B]\|\le C/\sqrt j,\qquad
+ \|X[X,R_B]\|\le C,
+\end{equation*}
+where the norms are operator norms, using the bounded number of diagonals. Consequently $X^2R_B v_0=X R_B Xv_0+X[X,R_B]v_0$ has norm at most $C\sqrt j\|Xv_0\|_2+C\|v_0\|_2$. On finite Hermite sums the resolvent identity yields
+\begin{equation*}
+ R_B-R_A=j^{-1}R_A(1/2-X^2/4)R_B.
+\end{equation*}
+This proves \eqref{eq:oscillator} for the resolvents. Finite Hermite sums are dense for the norm $\|v_0\|_2+\|Xv_0\|_2$. Indeed one can first approximate by smooth compactly supported functions. Their coefficients decay faster than any inverse power by successive integrations against $B$, so their Hermite series converge also in this norm.
+
+Similarly $\|[X,e^{it R_B}]\|\le C |t|/\sqrt j$ by the diagonal differences. Integrating the derivative of $e^{i(t-u)R_A}e^{iu R_B}$ from $0$ to $t$ now gives
+\begin{equation*}
+ \|(e^{itR_B}-e^{itR_A})v_0\|_2
+ \le C j^{-1/2}(|t|+t^2)(\|Xv_0\|_2+\|v_0\|_2).
+\end{equation*}
+Choose a smooth compactly supported function on the line agreeing with $s\mapsto\rho(1/s-1)$ on $(0,1]$. Its Fourier transform has finite absolute moments of all orders. Applying Fourier inversion to the two resolvents proves the lemma.
+\end{proof}
+
+In the direct sum of off-mark spaces, pass to Lebesgue measure by multiplying by the square root of the Gaussian density $\phi_{-e}$ of the remaining coordinates. We write $z$ for these coordinates. Define
+\begin{equation*}
+ \psi_e(z)=j^{3/4}\chi(T_e(z)/\sqrt j)h_e(z)\phi_{-e}(z)^{1/2},
+ \qquad
+ \Psi=(\psi_e)_e ,
+\end{equation*}
+with the cutoff from Lemma~\ref{lem:localize}. We use this notation for $j\ge4$. By \eqref{eq:pointwave},
+\begin{equation}\label{eq:maj}
+ |\psi_e(z)|^2\le C\one_{D_e}\phi(T_e(z))\phi_{-e}(z).
+\end{equation}
+Discarding the cutoff changes the vector by at most $C_d\sqrt W j^{-1/4}$ in norm. Indeed outside $|T_e|\le\sqrt j/2$ use the global estimate $j^{3/2} Z_j(T_e)^2\le C\sqrt j\,\phi(T_e)$ and the second moment in \eqref{eq:sqmoment}. Therefore $\|\Psi\|^2\asymp_d W$ for sufficiently large $j$. In all subsequent comparisons we use squared amplitudes divided by the corresponding squared norm. Restoring the original vector in any isometric measurement changes its probability law by at most $C_d j^{-1/4}$ in total variation by Cauchy--Schwarz.
+
+Restrict the maps in order to avoid repeated tests of the same bond at the same mark. For each $e$ denote the tested coordinates by $G_e$. If $g=\tau_l(e)$ is defined, \eqref{eq:maj} and \eqref{eq:massinterval} give
+\begin{equation}\label{eq:position}
+ \sum_{e:\,g=\tau_l(e)\ \mathrm{defined}} \|X_g\psi_e\|_2^2\le C_d W .
+\end{equation}
+For a fixed $0<a<1/2$, take smooth real functions $\rho_0,\rho_1,\rho_*$ with squares summing to one, each constant near infinity. Require $\rho_b=1$ on $|s-b|\le a/2$ and $\rho_b=0$ for $|s-b|\ge a$, $b=0,1$, on $s\ge0$. Such functions are obtained by smooth sine and cosine transitions.
+
+Apply the three-component isometry with entries $\rho_b(B_g/j)$ on each tested coordinate, giving output $0$ on an undefined test. Compare it to the corresponding isometry with $A_g$. By \eqref{eq:oscillator} and \eqref{eq:position} the norm cost of each replacement is at most $C_{d,a}\sqrt{W/j}$. Indeed the other isometries act on distinct coordinates in each summand, so they commute with this replacement and preserve its norm. Hence the laws of the output arrays, including the mark, differ in total variation by at most
+\begin{equation}\label{eq:testtv}
+ C_{d,a} m/\sqrt j .
+\end{equation}
+For $B_g$ the output can be drawn from the Hermite degree $n_g$ by the probabilities $\rho_b(n_g/j)^2$. For $A_g$ it can be drawn from the squared Fourier amplitude at frequency $\xi_g$ by the probabilities $\rho_b(\xi_g^2/j)^2$. In both cases the randomizations are conditionally independent given the respective spectral variables.
+
+\subsection{Removing interference between the facets}
+
+Write $\Psi_F$ for $\Psi$ restricted to the event $F_e(z)=F$ in each summand, for a separating facet $F$. With the mark $e$ included in all measurements, consider two Fourier laws on the tested coordinates. The first uses the squared Fourier amplitude of $\Psi$. The second first selects $F$ with probabilities proportional to $\|\Psi_F\|^2$ and uses the squared Fourier amplitude of $\Psi_F$. The transformation in each summand acts only on $G_e$, integrating out all untested coordinates in the squared amplitude. Let $0<b_0<1$ be fixed.
+
+\begin{lemma}\label{lem:dephase}
+There is an independent random displacement in each tested frequency, supported on $[-b_0\sqrt j,b_0\sqrt j]$, such that after these displacements the two laws just defined have total variation distance at most
+\begin{equation}\label{eq:dephase}
+ C_{d,b_0}\sqrt m\,j^{-1/4}.
+\end{equation}
+\end{lemma}
+\begin{proof}
+Take an even real Schwartz function $w$ of $L^2$ norm one with Fourier support in $[-1,1]$, and put $\ell=(b_0\sqrt j)^{-1}$, $w_\ell(u)=\ell^{-1/2}w(u/\ell)$. Use the short-time Fourier transform $V$ on the tested coordinates of each summand. For fixed position centers $x=(x_g)_{g\in G_e}$, multiply the input by $\prod_{g\in G_e} w_\ell(z_g-x_g)$ and Fourier transform in those coordinates. The output has variables $x$, the frequencies, and the untested coordinates. This is an isometry by Plancherel and the normalization of $w_\ell$. Integrating the squared output over the centers gives the Fourier intensity convolved in each tested coordinate with $|\widehat w_\ell|^2$. This follows by Plancherel in the centers, since Fourier transformation in $x$ introduces a frequency translation in the input transform and a factor $\widehat w_\ell$ for each coordinate. These densities give the required independent displacements.
+
+Assign the output of $V\Psi$ to a single class by evaluating the sector winners at the centers $x$ and the unchanged untested coordinates. Include one extra class for nonseparating ties, for which the input $\Psi_F$ is zero. Denote the class projections in the output by $Q_F$. In this paragraph $z'$ denotes $z$ shifted on the tested coordinates by independent increments with density $|w_\ell|^2$. Denote the class at $z$ by $c_e(z)$. By Plancherel in the frequency variables,
+\begin{align}
+ \sum_F\|Q_F V\Psi-V\Psi_F\|^2
+ &=2\sum_e\int |\psi_e(z)|^2
+       \Pp\{c_e(z')\ne c_e(z)\}\dd z .\label{eq:simshift}
+\end{align}
+Define the nonnegative functions
+\begin{equation*}
+ u_{e,F}(z)=\one_{\{F_e(z)=F\}}\,[\phi(T_e(z))\phi_{-e}(z)]^{1/2}
+\end{equation*}
+for separating $F$ only. By \eqref{eq:maj} the right side of \eqref{eq:simshift} is bounded by
+\begin{equation*}
+ C\sum_{e,F}\int \E|u_{e,F}(z')-u_{e,F}(z)|^2\dd z .
+\end{equation*}
+The latter expression is bounded by the sum of its one-coordinate versions. Indeed, by Fourier transformation the simultaneous shift difference has multiplier $2(1-\prod_{g\in G_e}a_g)$ in the squared integral, where each $a_g$ is the real characteristic function of its shift evaluated at the corresponding frequency. For $-1\le a_g\le1$,
+$1-\prod a_g\le\sum(1-a_g)$ by telescoping.
+
+For one partial map and a fixed shift $s$, the one-coordinate integrals summed over $e,F$ are at most $C_d W(|s|+s^2)$. To see this, freeze the variables off $e,g$ as in Lemma~\ref{lem:localize}. On each active interval the nonzero function after removing the frozen Gaussian factor is $[\phi(v)\phi(t)]^{1/2}$ with $t=T_e(v)$ affine of slope $a\in\{0,1,-1\}$. If $v,v+s$ belong to the same interval, use Cauchy--Schwarz along the segment and integrate. This costs at most $s^2$ times the integral of the squared derivative, bounded by \eqref{eq:massinterval} after summation since the logarithmic derivative is $-(v+at)/2$. Otherwise each nonzero endpoint value is within $|s|$ of an end of its active interval. Bound the squared difference by twice the two squared values and use \eqref{eq:supinterval}. This costs at most $C_d W|s|$, as claimed.
+
+Average over the shifts and sum in the maps. The result bounds \eqref{eq:simshift} by $C_d m W(\ell+\ell^2)$. Taking squared amplitudes of the two arrays in \eqref{eq:simshift} and forgetting the centers and classes gives the two displaced Fourier laws. Cauchy--Schwarz and $\|\Psi\|^2\asymp_d W$ prove \eqref{eq:dephase}.
+\end{proof}
+
+\subsection{Completing the coupling}
+
+\begin{proof}[Proof of Theorem~\ref{thm:fourier}]
+We may suppose $j$ large and $m\le\sqrt j$. Fix $a=\eps/10$ and $b_0=\eps/100$. Under the second Fourier law, before displacement, the following event has probability at least $1-C_{d,\eps}m/\sqrt j$:
+\begin{equation}\label{eq:second}
+ \left|\xi_g^2/j-\one_{\{g\in I_F\}}\right|<a
+ \quad\text{for every }g\in G_e.
+\end{equation}
+In fact the corresponding Hermite isometry with the parameter $a$ gives the right indicators under the facet-separated input array $(\Psi_F)_F$ except with probability $C_{d,\eps}m/\sqrt j$. For a single test use Lemma~\ref{lem:localize} with tolerance $a/2$ and classes given by the facets. On each class and summand the correct indicator is constant. The squared norm outside the correct interval is thus bounded after summation by $C_{d,\eps}j^{-1/2}$ in normalized units. The cutoff in $\Psi$ preserves this bound by the squared triangle inequality and the squared norm estimate following \eqref{eq:maj}. A union bound gives the assertion about the Hermite isometry. Apply \eqref{eq:testtv} to this array, keeping the class as well as the mark. The position bound \eqref{eq:position} is unchanged after summing over the classes. A correct Fourier output requires \eqref{eq:second}, proving the claim.
+
+Couple the two displaced Fourier laws by Lemma~\ref{lem:dephase}, matching marks and displaced frequencies. Complete each by its conditional law before displacement, retaining the facet on the second side. On a match the two original frequency vectors differ by at most $2b_0\sqrt j$ per coordinate. Under \eqref{eq:second} the first vector therefore satisfies
+\begin{equation*}
+ |\xi_g^2/j-\one_{\{g\in I_F\}}|\le a+4b_0\sqrt{1+a}+4b_0^2<\eps/2
+\end{equation*}
+in every tested coordinate. Use the smooth isometry now with parameter $\eps$ on the first Fourier law. Its outputs equal the cut indicators on this success event.
+
+By \eqref{eq:testtv} couple those outputs and the mark to the Hermite outputs on $\Psi$, with failure probability at most $C_{d,\eps}m/\sqrt j$. Restore the original vector at total variation cost $C_d j^{-1/4}$ and draw the Hermite index conditionally on the outputs. This has law $\Pi_j$ together with its mark. Matching a cut indicator forces the Hermite degree ratio to lie within $\eps$ of that indicator, by the support of the corresponding test function. The law of $(F,e)$ on the second side differs from $\mathcal T$ by at most $C_d j^{-1/4}$ in total variation, by restoring the cutoff and applying Theorem~\ref{thm:geometry}. All these couplings may be joined by taking conditional laws over the common marginals. Summing the errors and using $m/\sqrt j\le\sqrt m\,j^{-1/4}$ proves \eqref{eq:strong}.
+
+The cluster bound follows by the proof of Corollary~\ref{cor:cluster}. For the prescribed bond case use just the corresponding summand throughout, with the moment, endpoint and localization bounds in the proof of Proposition~\ref{prop:bond} and with $w_e$ in place of $W$.
+\end{proof}
+
+\section{Simultaneous counts in several regions}\label{sec:thinning}
+
+Counting the high degrees permits still larger test sets. The regions may be far apart and need not be connected. Their positions may depend deterministically on the mark. Fix $0<q<1$, write $Y_{eg}=\one_{\{\alpha_g>qj\}}$ under $\Pi_j$ and $Z_{eg}=\one_{\{g\in I_F\}}$ under $\mathcal T$, using $e$ as the mark in both laws. For a nonnegative deterministic array $\lambda=(\lambda_{eg})$ with zero diagonal put
+\begin{equation*}
+ \Delta(\lambda)=\max\left\{\max_e\sum_g\lambda_{eg},\ \max_g\sum_e\lambda_{eg}\right\}.
+\end{equation*}
+
+\begin{theorem}\label{thm:poisson}
+For any function $h_0$ of the mark of absolute value at most one,
+\begin{equation}\label{eq:poisson}
+ \left|\E_{\Pi_j}h_0(e)\exp\left(-\sum_g\lambda_{eg}Y_{eg}\right)
+ -\E_{\mathcal T}h_0(e)\exp\left(-\sum_g\lambda_{eg}Z_{eg}\right)\right|
+ \le C_{d,q}\sqrt{1+\Delta(\lambda)}\,j^{-1/4}.
+\end{equation}
+Consequently, for any fixed number of such arrays $\lambda^{(i)}$ with $\Delta(\lambda^{(i)})=o(\sqrt j)$, the joint weighted counts $\sum_g\lambda^{(i)}_{eg}Y_{eg}$ and $\sum_g\lambda^{(i)}_{eg}Z_{eg}$ have expectations differing by $o(1)$ against any fixed continuous function on the corresponding product of $[0,\infty]$. This assertion also holds after multiplying the function by $h_0(e)$.
+\end{theorem}
+\begin{proof}
+Express $\lambda$ as a sum of matrices of injective partial maps $\tau_l$, with coefficients $a_l\ge0$ summing to $\Delta(\lambda)$. For rational weights, multiply through by a common denominator and view the result as a bipartite multigraph on two copies of the bonds. Add edges to make all degrees equal to the maximum by pairing deficits on the two sides. A regular bipartite multigraph of positive degree has a perfect matching, since the neighbors of every vertex subset on one side number at least the size of that subset by counting incident edges. Here we use Hall's marriage theorem. Remove a perfect matching repeatedly, then delete the added edges. Dividing by the common denominator proves the decomposition. For arbitrary weights use approximation, combining equal maps and using compactness in the finite collection of possible maps.
+
+Take independent Poisson variables of means $a_l$ and select each map with positive count. Given $e$ and the high-degree indicators, the probability of selecting no map testing a positive indicator is $\exp(-\sum_g\lambda_{eg}Y_{eg})$. The same formula holds with $Z$. Conditionally on the maps selected use Theorem~\ref{thm:fourier} with $\eps<\min(q,1-q)$. The two indicators of no detection agree when all tests succeed, as do the marks. For no maps use just the mark comparison of Theorem~\ref{thm:geometry}. The expected number selected is at most $\sum_l a_l$. Cauchy--Schwarz proves \eqref{eq:poisson}. For the final assertion apply this bound to each nonnegative integer combination of the arrays and approximate continuously in the variables $\exp(-z_i)\in[0,1]$ by polynomials.
+\end{proof}
+
+For example, take a collection of offsets of bond midpoints, with directions specified. The number of offsets divided by the count normalization bounds $\Delta$, irrespective of the mutual distances. A region fixed in absolute coordinates can incur a larger column sum if it is tested from many possible marks.
+
+\begin{corollary}\label{cor:dense}
+Let $j,R,m\to\infty$ with $m^d=o(R)$ and $m^{d-1}=o(\sqrt j)$. Under $\Pi_j$, with probability tending to one there are at least $cm$ distinct other bonds of degree above $qj$ within maximum-norm distance $m$ of the marked midpoint, for every fixed $0<c,q<1$.
+\end{corollary}
+\begin{proof}
+Take $\lambda_{eg}=1/m$ on these other bonds and zero elsewhere, so $\Delta\le C_d m^{d-1}$. Under $\mathcal T$ the mark is outside the balls of radius $3m+6$ around the two probes except with probability $O_d(m^d/R)$. By the connected-cut argument of Corollary~\ref{cor:cluster} the cut then contains at least $m+1$ bonds. From the mark explore a connected subset of $m+1$ bonds. Each step moves its midpoint by at most one in maximum norm, so at least $m$ other bonds are tested. Thus the physical weighted count is at least one with probability tending to one. Apply Theorem~\ref{thm:poisson} to a continuous function equal to one below $c$ and zero above one.
+\end{proof}
+
+In a free square this gives counts at distances $m=o(\min(\sqrt R,\sqrt j))$. The comparison for connected components in Theorem~\ref{thm:fourier} uses all individual tests and gives the smaller range $m=o(\min(\sqrt R,j^{1/4}))$. Both statements concern the occurrence bias. Large conditional clusters can coexist with a small probability of seeing any high multiplicity in the original law $\Pi$.
+
+\section{A large fraction of the total degree at one remote bond}\label{sec:remote}
+
+The occurrence bias alone does not give a sufficiently small estimate for a high degree at one remote bond with only a bounded multiple of that degree in the entire index. We prove a separate estimate for this event. The gain comes from projecting the boundaries between two affine pieces of the exchange threshold, in place of the facets of that threshold itself.
+
+Writing $m_e$ for the midpoint of $e$, define $d_e=\min\{|m_e-x|_\infty,|m_e-y|_\infty\}$. Put
+\begin{equation*}
+ N=\sum_{f\in E}\alpha_f,\qquad
+ b_j=\left(\frac{\log(3+j)}{\log\log(20+j)}\right)^{1/d}.
+\end{equation*}
+\begin{theorem}\label{thm:remote}
+Fix $D\ge1$. There are positive constants $c,C$ depending only on $d,D$ such that, for integers $j\ge2$ and $h$ with $C\le h\le c b_j$, whenever $d_e\ge10h$ one has
+\begin{equation}\label{eq:remote}
+ \Pi\{\alpha_e=j,\ N\le Dj\}\le C j^{-2} h^{-1/2}.
+\end{equation}
+In particular the probability is $o_D(j^{-2})$ if both $d_e$ and $j$ tend to infinity, uniformly in the ambient cube.
+\end{theorem}
+
+\subsection{A finite-dimensional calculation}
+
+Fix $h$ as in the theorem and let $G$ be the bonds other than $e$ at midpoint distance at most $2h$ from $e$. Write $n=|G|\le C_d h^d$. We will use $C_n$ for bounds of the form $\exp(C_{d,D} n\log(2+n))$, allowing the fixed constant in this expression to increase. Freeze the inputs off $G\cup\{e\}$. For every feasible local word on these bonds the optimal extension is unique simultaneously outside a null set of frozen inputs. This follows by comparing the finitely many different extensions. Thus the score within either sector at $e$ is a maximum of at most $2^n$ affine functions in $z=(J_g)_{g\in G}$ with slopes in $\{-1,1\}^n$, plus the contribution at $e$. Each local word has a fixed label, the product at $x,y$ in its optimal extension.
+
+The cells on which both sector winners are fixed are open convex polyhedra, intersections of strict affine inequalities. We use full-dimensional cells only. Their number and the number of all their faces of codimension one are at most $C_n$. Call a cell active when the two labels differ. On an active cell $P$ write
+\begin{equation}\label{eq:linear}
+ T_e(z)=a_P\cdot z+t_P,\qquad
+ a_P\in\{0,1,-1\}^n,\qquad k_P=|a_P|^2\ge h .
+\end{equation}
+Indeed the support of the slope is the part of a separating cut $I$ in $G$. This cut contains $e$, is connected by plaquette adjacency, and cannot lie entirely within midpoint radius $2h$ of $e$. Otherwise the probes would be connected outside its endpoint box, as in Corollary~\ref{cor:cluster}. The distance hypothesis ensures that this box does not span a coordinate direction of the cube. The first steps along a path in $I$ to a bond outside this radius give the lower bound.
+
+On each active cell consider a function
+\begin{equation*}
+ F_P(z)=\one_P(z)\,c_P\,A_P(z)\exp(i\lambda a_P\cdot z),\qquad
+ A_P(z)=\phi_n(z)^{1/2}\phi(a_P\cdot z+t_P)^{1/2},
+ \qquad |c_P|\le1 .
+\end{equation*}
+The constants may be complex. The next estimate also holds with all the slopes in the exponential negated.
+\begin{lemma}\label{lem:leakage}
+For any fixed $B\ge1$ and $h$ sufficiently large in terms of $B$, uniformly in the frozen input and in $\lambda\ge1$,
+\begin{equation}\label{eq:leakage}
+ \int_{|\xi|\le B\lambda}
+ \left|\sum_{P\ \mathrm{active}}\widehat F_P(\xi)\right|^2\dd\xi
+ \le \frac{C_{d,B}}{\lambda\sqrt h}+\frac{C_n}{\lambda^2},
+\end{equation}
+allowing the constant in $C_n$ to depend also on $B$.
+\end{lemma}
+
+\begin{proof}
+Use a real frequency cutoff $0\le\chi\le1$ equal to one on the ball of radius $B$ and zero outside radius $2B$. We can take its derivatives through order $n+4$ bounded by $C_n$. For example on the transition apply to $(|\xi|^2-B^2)/(3B^2)$ the decreasing integral from that argument to one of $[t(1-t)]^{n+5}$ normalized by its integral on $[0,1]$. Its normalizing reciprocal is at most exponential in $n$ by restricting to the middle third, and the polynomial coefficients and derivatives have the required bounds.
+
+For a fixed cell abbreviate $a=a_P$, $k=k_P$ and define
+\begin{equation*}
+ m_P(\xi)=\frac{\chi(\xi)}{1-a\cdot\xi/k}
+\end{equation*}
+on the support of $\chi$, extended by zero elsewhere. Its modulus is bounded by two for $\sqrt h\ge4B$ and its derivatives through order $n+4$ by $C_n$, by the product rule. In the Fourier integral integrate once by parts in direction $a/k$. This gives
+\begin{align}
+ \chi(\xi/\lambda)\widehat F_P(\xi)
+ &=\frac{c_P m_P(\xi/\lambda)}{i\lambda}
+ \left(\sum_{H}\frac{a\cdot n_H}{k}\,
+    \widehat{A_P e^{i\lambda a\cdot z}\,\mathrm dS_H}(\xi)
+   -\widehat{\one_P e^{i\lambda a\cdot z}\,a\cdot\nabla A_P/k}(\xi)\right),\label{eq:parts}
+\end{align}
+where $H$ runs through the relatively open faces of $P$ of codimension one, $n_H$ is the outward unit normal, and $\mathrm dS_H$ denotes surface measure restricted to $H$. Gaussian decay justifies the operation on unbounded cells. We use the unitary ambient normalization also for transforms of measures. The last term inside parentheses has squared $L^2$ norm at most $C_n$ by Plancherel, since a polynomial times a Gaussian is bounded in the threshold variable and the remaining factor has Gaussian decay in $z$. The sum of all these terms after the prefactor thus costs at most $C_n/\lambda^2$.
+
+\emph{Step 1. Faces with a large tangential slope.}
+Let $a_\parallel$ be the projection of $a$ on the tangent space of $H$. For $|a_\parallel|>2B+1$ the integral of the squared modulus of the surface transform on $|\xi|\le2B\lambda$ is at most $C_n$. Indeed its modulus is $(2\pi)^{-1/2}$ times the modulus of the unitary tangential transform of $A_P\one_H$, translated in frequency by $\lambda a_\parallel$. The normal frequency ranges over an interval of length at most $4B\lambda$. The tangential frequencies before translation have norm at least $\lambda$.
+
+For completeness, the squared tail of the latter tangential transform above $\lambda$ is at most $C_n/\lambda$. On the supporting hyperplane write $w=A_P\one_H$. Then
+\begin{equation*}
+ \int|w(z+u)-w(z)|^2\dd S(z)\le C_n (|u|+|u|^2)
+\end{equation*}
+for every tangent displacement $u$. When both endpoints are in $H$, integrate the squared derivative on the segment as in Lemma~\ref{lem:dephase}. Its integral is bounded by $C_n$ by Gaussian decay. Otherwise a nonzero endpoint lies within distance $|u|$ in the hyperplane of one of at most $C_n$ bounding hyperplanes of the face. The integral of $\phi_n$ in each such strip is at most $C|u|$, by orthogonal Gaussian coordinates. Average the difference estimate in a centered tangential Gaussian of covariance $\lambda^{-2}I$. By Plancherel the multiplier in the squared integral is $2(1-e^{-|\xi|^2/(2\lambda^2)})$, bounded below on the tail. This proves the assertion. All faces in Step 1 together are now covered by the $C_n/\lambda^2$ term in \eqref{eq:leakage}.
+
+\emph{Step 2. Grouping the remaining faces.}
+Each face $H$ comes from a tie of two local maximizing words in one of the sectors at $e$. If two sectors change on the same face, choose either. The unit normal is a signed vector with entries of absolute value $1/\sqrt q$ on the set $D_0$ of the $q$ bonds in $G$ on which these two words differ, and zero elsewhere. Put $K_0=(2B+1)^2$. On the faces still under consideration,
+\begin{equation*}
+ k-K_0\le (a\cdot n_H)^2\le\min\{|\supp a\cap D_0|,\ k^2/q\}.
+\end{equation*}
+The first upper bound is by Cauchy--Schwarz, the second by $|a\cdot n_H|\le k/\sqrt q$. Thus $q\le2k$ for $h\ge2K_0$, and at most $K_0$ of the slope bonds fail to belong to $D_0$. By the initial connected portion of $I$ used in \eqref{eq:linear}, we can choose a bond $g\in D_0$ within distance $K_0+2$ of $e$.
+
+Group the faces according to $g$, the breaking sector, and whether the incident cell lies above or below the supporting graph in the coordinate $z_g$. There are at most $C_{d,B}$ groups. Within one group the projections of the relative interiors off $g$ are disjoint up to null sets. In fact, at fixed other coordinates, the specified sector at $e$ has one exchange point between its $g$ signs, whenever both signs are feasible. The two sign-constrained optimizers are unique for almost every choice of these other coordinates by distinct affine slopes. There is at most one cell immediately on each side of this point since both sectors have piecewise affine maxima. Thus there cannot be two distinct faces with a common open projection and the same chosen side. In particular
+\begin{equation}\label{eq:facediag}
+ \sum_{(P,H)\ \mathrm{in\ one\ group}}\frac1{k_P}\int_H |A_P|^2\dd S_H
+ \le \sum_{(P,H)}\frac{C\sqrt q}{k_P}
+        \int_{\mathrm{proj}_{-g} H} \phi_{n-1}(z_{-g})\dd z_{-g}
+ \le \frac C{\sqrt h}.
+\end{equation}
+Here the second sum is over the same group and the area factor is $1/|(n_H)_g|=\sqrt q$.
+
+\emph{Step 3. Summing the transforms in a group.}
+For each face, the squared integral of its surface transform on $|\xi|\le2B\lambda$ is at most $C_B\lambda\int_H |A_P|^2\dd S_H$, by tangential Plancherel with the indicated normal frequency range. The coefficient $|a\cdot n_H|/k$ is at most $1/\sqrt k$. Therefore by \eqref{eq:facediag} the diagonal terms in the squared norm for a group, including the prefactor in \eqref{eq:parts}, cost at most $C_B/(\lambda\sqrt h)$.
+
+We verify that every cross term within the group costs at most $C_n/\lambda^2$. Without the factors $1/\lambda$ the relevant kernel between points $z,z'$ on two faces, after absolute values, is bounded by
+\begin{equation*}
+ C_n\lambda^n(1+\lambda|z-z'|)^{-n-4}.
+\end{equation*}
+Indeed it is the scaled inverse Fourier transform of $m_P\overline{m_{P'}}$ up to normalization and unit phases. Integrate by parts $n+4$ times in a coordinate of largest displacement, using the derivative bounds above. For a fixed $z$, integration in $z'$ over the second supporting hyperplane is bounded by
+\begin{equation*}
+ C_n\lambda(1+\lambda\operatorname{dist}(z,\operatorname{aff} H'))^{-3}.
+\end{equation*}
+This follows by retaining three decay powers for the distance and integrating the remaining $n+1$ powers in the tangential variables. If the two hyperplanes are nonparallel, the gradient of the signed distance on the first has norm at least $1/n$, since the two normals before normalization have integer entries and lengths at most $\sqrt n$. Integrating the last display in $z$ against $|A_P(z)|\le C_n e^{-|z|^2/4}$ therefore costs at most $C_n$, uniformly in their offsets.
+
+For parallel planes the projected open convex faces are disjoint by Step 2. Separate them by an affine hyperplane in the projection space. Then $|z-z'|$ is at least the distance of $z_{-g}$ to this separator. Retaining three powers of decay for that distance gives the same integral estimate, since the projection Jacobian costs at most $\sqrt n$ and $|A_P(z)|\le C_n e^{-|z_{-g}|^2/4}$. This includes coincident supporting hyperplanes. Summing over the at most $C_n$ cross terms, and using the squared triangle bound between the bounded number of groups, completes the proof.
+\end{proof}
+
+\subsection{Returning to the Hermite law}
+
+\begin{proof}[Proof of Theorem~\ref{thm:remote}]
+For $H_j(t)=j^{3/4}Z_j(t)$ the following elementary approximation suffices:
+\begin{equation}\label{eq:planeapprox}
+ H_j(t)=\phi(t)^{1/2}\big(c_j^+ e^{i\sqrt j\,t}+c_j^- e^{-i\sqrt j\,t}\big)
+       +O(j^{-1/2}),\qquad |c_j^+|+|c_j^-|\le C .
+\end{equation}
+It is uniform in $t$. Indeed $v(t)=2j^{1/4}\phi(t)^{1/2}\cH_{j-1}(t)$ solves
+$v''+jv=(1/2+t^2/4)v$. On $|t|\le\sqrt j/2$ one has $|v(t)|\le C$ and $|v'(0)|\le C\sqrt j$ by Lemma~\ref{lem:hermite}. Variation of constants around the solution of $v''+jv=0$ with the same initial data gives an error at most $C(|t|+|t|^3)/\sqrt j$. Multiply by $\phi(t)^{1/2}$. The exterior of this interval is covered by Gaussian decay and the global Hermite bound in that lemma.
+
+In the frozen system let $u(z)=j^{3/4}h_e(z)\phi_n(z)^{1/2}$. By \eqref{eq:planeapprox} and the signed threshold formula it is, up to an error $O(j^{-1/2})$ in norm, a sum of the two types in Lemma~\ref{lem:leakage}, allowing a universal constant in their coefficients. Also $|u(z)|\le C\phi_n(z)^{1/2}$. For the Hermite number operator $B^{(n)}=\sum_{g\in G}B_g$ in Lebesgue coordinates take a smooth test $\rho$ equal to one on $[0,D]$ and zero beyond $D+1$. Then
+\begin{equation*}
+ \|\one_{\{B^{(n)}\le Dj\}}u\|_2
+ \le \|\rho(-\Delta/j)u\|_2+C_n j^{-1/2}.
+\end{equation*}
+Indeed Lemma~\ref{lem:oscillator} applies with $A=-\Delta$ and $B=B^{(n)}$, with the norm on its right replaced by $C_{D}(1+n)(\|u\|_2+\sum_{g\in G}\|X_g u\|_2)$. To verify this, apply the same commutator bounds for each $X_g$ separately, since the total eigenvalue changes by one and the coefficient of a shift is bounded by the square root of the total eigenvalue plus one. Sum in the resolvent identity for $B-A=\sum_g X_g^2/4-n/2$ and use the same Fourier inversion. The displayed Gaussian bound gives $\|X_g u\|_2\le C$ for each $g$.
+
+Apply Lemma~\ref{lem:leakage} with $B=\sqrt{D+1}$ and $\lambda=\sqrt j$. When computing the probability in \eqref{eq:remote}, keep the restriction on the total degree in $G$ alone and drop all restrictions on the remaining degrees outside $G\cup\{e\}$. By Parseval in those remaining coordinates this gives at most $j^{-3/2}$ times the mean of the squared norm on the left of the last display. Hence
+\begin{equation*}
+ \Pi\{\alpha_e=j,\ N\le Dj\}
+ \le C_{d,D} j^{-2}/\sqrt h+C_n j^{-5/2}.
+\end{equation*}
+For $h\le c b_j$ with $c=c_{d,D}$ small, $C_n\le j^{1/4}$ for large enough $j$, since $n\le C_d h^d$. Enlarging the lower bound on $h$ if necessary proves \eqref{eq:remote}.
+\end{proof}
+
+\section{Information in the innovation magnitudes and cycle signs}\label{sec:innov}
+
+Let $J'= (1-p)J+\sqrt\beta Z$ with $\beta=p(2-p)$ and $Z$ an independent standard Gaussian array. Here $\beta$ denotes the variance coefficient of the innovation. Fix a deterministic set $S$ of bonds. Reveal in addition to $J$ all $|Z_e|$ on $S$ and every product of the signs of $Z$ along a cycle of $S$. Write $\mathcal I_S$ for these additional observations. The gain in squared prediction of the daughter product $f(J')$ is
+\begin{equation*}
+ G_S=\E\left|\E[f(J')\mid J,\mathcal I_S]-\E[f(J')\mid J]\right|^2 .
+\end{equation*}
+\begin{corollary}\label{cor:innovation}
+Along any sequence with $p\to0$, in every fixed dimension $d\ge2$,
+\begin{equation}\label{eq:innovation}
+ |S|p=o\left(\left(\frac{\log(1/p)}{\log\log(1/p)}\right)^{1/(2d)}\right)
+ \qquad\Longrightarrow\qquad G_S\longrightarrow0 .
+\end{equation}
+The convergence holds uniformly in the ambient cube and the two probes. In particular it includes $|S|=O(1/p)$. This extends the range $|S|p\to0$ in entry E112 of the planar note \cite{planarnotes}.
+\end{corollary}
+\begin{proof}
+We include the thinning identity of entry E107 of \cite{planarnotes}. Draw $\alpha$ under $\Pi$ and, independently on the bonds conditionally on $\alpha$, draw $M_e$ binomial of parameters $\alpha_e,\beta$. Then $G_S$ is the probability of all three events
+\begin{equation}\label{eq:thin}
+ \sum_e M_e>0,\qquad M_e=0\ (e\notin S),\qquad
+ \sum_{e\ni v}M_e\ \text{is even for every vertex }v .
+\end{equation}
+Indeed expand each normalized Hermite polynomial at $(1-p)J_e+\sqrt\beta Z_e$ using the generating function. The squared coefficients for splitting degree $\alpha_e$ between $J_e$ and $Z_e$ give the stated binomial probabilities. The split multi-indices are orthogonal over the full product space and determine $\alpha$. Integrating unrevealed coordinates removes terms with $M_e>0$ off $S$. On $S$, signs with the specified cycle products form one orbit of the vertex sign gauges, as is seen by fixing the signs along a spanning forest. They are conditionally uniform on this orbit. Thus gauge averaging keeps exactly the terms with even incidence. The zero innovation degree cancels on subtracting the conditional mean given $J$, proving \eqref{eq:thin}.
+
+Suppose $\beta\le1/2$ and fix $M>1$, $0<\delta<1$. Put $V_0=\sum_e\min(1,\beta\alpha_e)$. On $V_0>M$ the conditional probability of the last event in \eqref{eq:thin} is at most $e^{-c_d M}$. In fact on one vertex class of the bipartite graph the incidence counts are independent binomials with respective numbers of trials $n_v=\sum_{e\ni v}\alpha_e$. Each even probability is $(1+(1-2\beta)^{n_v})/2\le e^{-c\min(1,\beta n_v)}$, and $\sum_v\min(1,\beta n_v)\ge V_0/(2d)$ on that class. If $\beta\sum_{e\notin S}\alpha_e>M$ the second event costs at most $e^{-M}$.
+
+On the remaining indices, if all $\alpha_e$ on $S$ are below $\delta/\beta$, a nonzero retained count with even incidence supported on $S$ requires at least two retained units on $S$ incident to some vertex of the chosen class. The union bound using the second factorial moments costs at most $C_d\delta M$, since the incident mean on $S$ is at most $2d\delta$ and the sum of those means is at most $M$. Otherwise choose $e$ with the largest degree on $S$ and put $j=\alpha_e\ge\delta/\beta$. There are at most $M$ bonds on $S$ with $\beta\alpha_g\ge1$ and the total degree on the others is at most $M/\beta$. Including the degrees off $S$ gives
+\begin{equation*}
+ N\le Mj+2M/\beta\le (M+2M/\delta)j .
+\end{equation*}
+
+Use Theorem~\ref{thm:remote} at this fixed $D=M+2M/\delta$, with $h$ a sufficiently small constant times $(\log(1/\beta)/\log\log(1/\beta))^{1/d}$ rounded down. The same $h$ applies to every $j\ge\delta/\beta$ for small $\beta$. For bonds with $d_e\ge10h$, summing \eqref{eq:remote} over these $j$ and $S$ costs at most $C_{d,M,\delta}|S|\beta/\sqrt h=o(1)$. The $O_d(h^d)$ bonds nearer the two probes cost at most $C_{d,\delta}h^d\sqrt\beta=o(1)$ by $\Pi(\alpha_e=j)\le C j^{-3/2}$ at any fixed mark. The latter follows immediately from $\sup_t|j^{3/4} Z_j(t)|\le C$ and the signed threshold formula. Therefore $\limsup G_S\le C e^{-c_d M}+C_d\delta M$. Send $\delta$ to zero and then $M$ to infinity.
+\end{proof}
+
+At a level with $p=O(1/r)$ in a growing square window, the conclusion in particular applies to any deterministic set of $O(r)$ bonds. For the full disorder in a square of side $r$ it applies at $p=O(r^{-2})$. It does not give screening of the whole innovation at every possible central level.
+
+\section{A power improvement by Gaussian smoothing}\label{sec:power}
+
+We give a further improvement of Sections~\ref{sec:remote} and~\ref{sec:innov}. The proof uses the same finite system of cells but avoids counting their faces. The ingredients are an exact Gaussian smoothing formula and a bound for the probability of changing a face when all coordinates of its projection move simultaneously.
+
+\begin{theorem}\label{thm:power}
+For each fixed $D\ge1$ and $d\ge2$ there is $C=C_{d,D}$ such that
+\begin{equation}\label{eq:power}
+ \Pi\{\alpha_e=j,\ N\le Dj\}\le C j^{-2} h^{-1/2}
+ \qquad(\max(C,\log j)\le h\le j^{1/(2d+1)},\ d_e\ge10h)
+\end{equation}
+for integers $h,j$. Consequently $G_S\to0$ in Corollary~\ref{cor:innovation} whenever
+\begin{equation}\label{eq:gainpower}
+ p\to0,\qquad |S|p^{1+1/(4d+2)}\to0 .
+\end{equation}
+\end{theorem}
+
+For a fixed large integer $h$ use the block $G$, dimension $n$, frozen inputs and notation of Lemma~\ref{lem:leakage}. In this section $C$ does not depend on $n$ or $h$. Write $G_\sigma$ for the centered Gaussian density of covariance $\sigma^2 I$, in the appropriate Euclidean dimension. For $\lambda\ge1$ we will show
+\begin{equation}\label{eq:heat}
+ \left\|G_{1/\lambda}*\sum_P F_P\right\|_2^2
+ \le C_d\left(e^{-h}+\frac{1}{\lambda\sqrt h}+\frac{n}{\lambda^2}\right).
+\end{equation}
+The sum uses only active cells. On $|\xi|\le B\lambda$ the convolution multiplier is at least $e^{-B^2/2}$, so this will improve the needed part of Lemma~\ref{lem:leakage}.
+
+\subsection{Integrating one coordinate at a time}
+
+For each active cell choose a simple path in the separating cut $I$ by plaquette adjacency from $e$ to a bond outside radius $2h$. Make this choice by a deterministic rule on the two maximizing words. Denote the first $h$ bonds after $e$ by $g_1,\ldots,g_h$. They lie in the block $G$, and $g_l$ has midpoint distance at most $l$ from $e$. Write $a=a_P$ and $k=|a|^2$ as before. For $1\le l\le h$ let $u_l$ be $a$ restricted to the single coordinate $g_l$. For $1\le l\le h+1$ set $v_l=\sum_{i<l}u_i$. The $u_l$ are orthogonal unit vectors. Put
+\begin{align*}
+ b_u(w)&=\int_0^1 e^{-(1-s^2)/2}e^{i(1-s)\lambda u\cdot w}\dd s,\\
+ K_l(x,z)&=G_{1/\lambda}(x-z)
+ \exp\big(i\lambda[a\cdot z+v_l\cdot(x-z)]\big).
+\end{align*}
+For every $1\le l\le h$ one has
+\begin{equation}\label{eq:heatidentity}
+ K_l=e^{-1/2} K_{l+1}
+ -\frac{i}{\lambda}u_l\cdot\nabla_z\big(K_l b_{u_l}(x-z)\big).
+\end{equation}
+Indeed differentiate $K_l e^{-(1-s^2)/2}e^{i(1-s)\lambda u_l\cdot(x-z)}$ in $s$. Its derivative is $-i u_l\cdot\nabla_z/\lambda$ applied to that same function since $u_l\cdot(a-v_l)=1$. Integrate from zero to one.
+
+Iterate \eqref{eq:heatidentity} from $l=1$ to $h$, integrate against $c_P A_P(z)$ on $P$, and sum in the cells. The final term with $K_{h+1}$ has norm at most $C e^{-h/2}$ by disjointness of the cells, $A_P\le C\phi_n^{1/2}$ and $L^2$ contraction of Gaussian convolution. For each derivative integrate by parts. The total interior contribution has norm at most $C\sqrt n/\lambda$, using the same disjointness and contraction, since $|b_u|\le1$,
+\begin{equation*}
+ |u_l\cdot\nabla A_P(z)|\le C(1+|z|)\phi_n(z)^{1/2}
+\end{equation*}
+and the coefficients $e^{-(l-1)/2}$ are summable. Here each coordinate of $a$ has modulus at most one and the derivative of the threshold factor is bounded on the line. The remaining terms have a common factor $-i/\lambda$ and are surface contributions
+\begin{equation}\label{eq:surface}
+ e^{-(l-1)/2} c_P(u_l\cdot n_H)
+ \int_H A_P(z) K_l(x,z)b_{u_l}(x-z)\dd S_H(z).
+\end{equation}
+
+Fix $l$. We need only faces whose normal has nonzero coordinate at $g=g_l$, since the others have zero coefficient in \eqref{eq:surface}. Group them by $g$, one breaking sector at $e$ and the side of the graph incident to the cell, choosing the sector in a fixed order when both break. This is the grouping by projected faces used in Step 2 of Lemma~\ref{lem:leakage}. The key point is that there are now at most $C_d(l+1)^d$ groups, because $g$ lies within distance $l$ of $e$. Let $q$ count the changed coordinates in the breaking sector and let $a_\parallel$ be the projection of $a$ on the tangent space of the face. Then
+\begin{equation}\label{eq:tangent}
+ \sqrt q\,|u_l\cdot n_H|=1,\qquad
+ |a_\parallel|^2=k-(a\cdot n_H)^2\ge k-q\ge h-q.
+\end{equation}
+The second bound holds because $n_H$ has $q$ nonzero coordinates, of absolute value $1/\sqrt q$ each.
+
+\subsection{Moving the projected coordinates}
+
+Fix one group at a fixed $l$. Use $y=z_{-g}$ as the projection variable. Almost every $y$ belongs to the projected interior of at most one face of the group, by Step 2 of Lemma~\ref{lem:leakage}. Let $L(y)$ encode that face and cell, with a default value when there is no such face. At its nondefault values the surface is parametrized by
+\begin{equation*}
+ z=z(y)=(y,t(y)),\qquad t(y)=b\cdot y+b_0,\qquad |b|^2=q-1
+\end{equation*}
+with the coordinate $g$ written last. These affine functions and $a,c_P,A_P,u_l,v_l$ may vary with the label.
+
+Let $Y$ be standard Gaussian in projection space, and $U$ independent centered Gaussian of covariance $2\lambda^{-2}I$. Then
+\begin{equation}\label{eq:labelshift}
+ \Pp\{L(Y+U)\ne L(Y)\}\le C n/\lambda .
+\end{equation}
+To see this, on a line in any one projection coordinate $z_f$, fix the other coordinates. For almost every such line there are at most eight candidate words after fixing the signs at $e,g,f$. Within each sign choice the best extension including all frozen coordinates is fixed and unique, since all other coefficients of the scores are fixed and distinct words have different remaining slopes or distinct frozen scores. The upper diagrams in the plane of $z_f,z_g$ for the two sectors at $e$ therefore use only boundedly many lines. The selected sector's $g$ exchange graph is piecewise affine with a bounded number of pieces, and crossing the lines of the other sector subdivides it into only boundedly many further intervals. Coincident lines preserve both one-sided choices in their relative interiors. Each cell is convex and each face of a cell is determined by that cell and a supporting equality. Hence the label, including the fixed rule for choosing the sector, path bond and side, changes only a bounded number of times along the projection line. The one-coordinate change probability for a fixed shift $u$ of $z_f$ is at most $C|u|$ by the bounded Gaussian density. For a simultaneous shift one may expose the independent coordinates in order. At each step the current coordinate is still an independent standard normal and the remaining coordinates have an absolutely continuous law. The line bound and the union bound give \eqref{eq:labelshift}.
+
+\begin{lemma}\label{lem:group}
+For a fixed group let $V_g$ be the sum of its expressions \eqref{eq:surface}. Then
+\begin{equation}\label{eq:group}
+ \|V_g\|_2^2\le C e^{-c l}\left(\lambda h^{-1/2}+n\right).
+\end{equation}
+\end{lemma}
+\begin{proof}
+First set aside the common factor $e^{-(l-1)/2}$ in \eqref{eq:surface}. On a given projected face absorb $c_P\sqrt q\,(u_l\cdot n_H)$ into a coefficient $c(y)$ of modulus at most one, by \eqref{eq:tangent}. Write $A(y)=A_P(z(y))$ and $\gamma=\phi_{n-1}$. We have $A(y)\le C\sqrt{\gamma(y)}$. Expand the squared norm as a double integral in $y,y'$, integrating first over $x$. For $z=z(y)$ and $z'=z(y')$ the Gaussian densities obey
+\begin{equation*}
+ G_{1/\lambda}(x-z)G_{1/\lambda}(x-z')=G_{\sqrt2/\lambda}(z-z')\,
+ G_{1/(\sqrt2\lambda)}(x-(z+z')/2).
+\end{equation*}
+With $b_{u_l}$ bounded by one, the absolute integrand after the $x$ integration is at most
+\begin{equation}\label{eq:heatbound}
+ C\lambda\sqrt{\gamma(y)\gamma(y')}\,G_{\sqrt2/\lambda}(y-y').
+\end{equation}
+The last density is in projection space. Thus the contribution of unequal labels costs at most $Cn$, by bounding the geometric mean by the arithmetic mean, using symmetry and \eqref{eq:labelshift}.
+
+On equal nondefault labels the affine data are those of $y$. Extend the $y'$ integration to the entire projection space using those same data, still with $y$ restricted to the given label. For the additional terms the bound \eqref{eq:heatbound} remains valid since the extended Gaussian factors are bounded by $C\sqrt{\gamma(y')}$. The sum of the extension errors costs at most $Cn$ by the same argument. We now have a single affine function in $y'$ for each $y$.
+
+Replace the extended amplitude $A_P(z(y'))$ by $A_P(z(y))$. The total error is at most $Cn$. Indeed, on this affine extension the amplitude at $v$ is $\sqrt{\gamma(v)}$ times
+\begin{equation*}
+ \phi(t(v))^{1/2}\phi(a\cdot z(v)+t_P)^{1/2},
+\end{equation*}
+which is bounded and has Lipschitz constant at most $C\sqrt n$. Indeed $|b|\le\sqrt n$ and the gradient of the second affine argument is $a_{-g}+a_g b$, of norm at most $2\sqrt n$ since each coordinate of $a$ has modulus at most one. For the factor $\sqrt\gamma$ itself one has
+$\|\sqrt\gamma(\cdot+u)-\sqrt\gamma\|_2\le |u|/2$ by integrating its directional derivative in $L^2$. Hence for $y'=y+u$ the integral in $y$ of the absolute amplitude error times $A(y)$ is at most $C(1+\sqrt n)|u|$, by Cauchy--Schwarz. All estimates here use the bound on the affine factors pointwise, so no count of the labels enters. Use the kernel bound as in \eqref{eq:heatbound} and $\E|U|\le C\sqrt n/\lambda$.
+
+It remains to evaluate the oscillation on a single extended plane. Write $s,s'$ for the two variables in the defining integrals of $b_{u_l},\overline{b_{u_l}}$ and put
+\begin{equation*}
+ w=a-v_l-\big(1-(s+s')/2\big)u_l.
+\end{equation*}
+Including the phases from $K_l$, integration in $x$ with the Gaussian centered at the midpoint produces the factor
+\begin{equation*}
+ \exp\big(-(s-s')^2/4\big)\exp\big(i\lambda w\cdot(z-z')\big).
+\end{equation*}
+Now $z'-z=(u,b\cdot u)$. Integration in $u$ against $G_{\sqrt2/\lambda}(z-z')$, in the original ambient dimension, gives the additional normalizing factor and tangential characteristic function
+\begin{equation*}
+ \frac{\lambda}{2\sqrt{\pi q}}\,
+ \exp\big(-|w_\parallel|^2\big).
+\end{equation*}
+Indeed $\sqrt q\,\mathrm du$ is surface measure on the plane, and the tangential covariance is $2\lambda^{-2}I$.
+
+Restore the squared prefactor $e^{-(l-1)}$. Since $|w-a|\le\sqrt l$, one has $|a_\parallel|^2\le2|w_\parallel|^2+2l$. It follows from \eqref{eq:tangent} that
+\begin{equation*}
+ \frac{e^{-(l-1)-|w_\parallel|^2}}{\sqrt q}
+ \le C e^{-l/2}\frac{e^{-|a_\parallel|^2/4}}{\sqrt q}
+ \le C e^{-l/2} h^{-1/2}.
+\end{equation*}
+For the last step either $q\ge h/2$ or $|a_\parallel|^2\ge h/2$. Integrate in $s,s'$ over $[0,1]$ with the bounded real weights and in $y$ using $|c(y)|^2 A(y)^2\le C\gamma(y)$. The previous error terms also carry the squared prefactor. This proves \eqref{eq:group}.
+\end{proof}
+
+There are at most $C_d(l+1)^d$ groups per $l$. Summing the norms from \eqref{eq:group} over the groups and $l$, using the exponential decay, bounds the norm of the sum of all surface terms before division by $\lambda$ by
+\begin{equation*}
+ C_d\big(\sqrt\lambda\, h^{-1/4}+\sqrt n\big).
+\end{equation*}
+Combining with the two interior terms proves \eqref{eq:heat}.
+
+\subsection{Consequences}
+
+\begin{proof}[Proof of Theorem~\ref{thm:power}]
+Return to the proof of Theorem~\ref{thm:remote} at $\lambda=\sqrt j$. The approximation \eqref{eq:planeapprox} costs at most $C/\sqrt j$ in norm independently of $n$. Here we compare with the Hermite projection directly by the Gaussian semigroup. Put $2\sinh t=1/j$ and $E_t(z)=\exp(-\tanh(t/2)|z|^2/4)$. For the Lebesgue version $B^{(n)}$ of the Hermite number operator the kernel of $e^{-t B^{(n)}}$ is
+\begin{equation*}
+ e^{nt/2} E_t(x)G_{1/\sqrt j}(x-z) E_t(z).
+\end{equation*}
+This follows by multiplying the Gaussian transition density with mean $e^{-t}x$ and covariance $(1-e^{-2t})I$ by $\phi_n(x)^{1/2}/\phi_n(z)^{1/2}$ and completing squares. The transition acts with multiplier $e^{-tm}$ on each Hermite product of total degree $m$ by the generating function. For $u$ as in the proof of Theorem~\ref{thm:remote},
+\begin{equation*}
+ \|\one_{\{B^{(n)}\le Dj\}}u\|_2\le e^{Djt}\|e^{-tB^{(n)}}u\|_2
+ \le C_{d,D}\big(\|G_{1/\sqrt j}*u\|_2+n/j\big).
+\end{equation*}
+Indeed $t\le1/(2j)$, $n\le C_d j$, and $\|(1-E_t)u\|_2\le Cn/j$ from $|u|\le C\phi_n^{1/2}$ and the fourth moment of the Gaussian norm. Apply \eqref{eq:heat} to the two waves in \eqref{eq:planeapprox}, conjugating the negative frequency if needed. The estimate after Parseval is therefore
+\begin{equation*}
+ \Pi\{\alpha_e=j,\ N\le Dj\}
+ \le C_{d,D}j^{-3/2}\left(e^{-h}+\frac1{\sqrt{j h}}+\frac{n}j\right).
+\end{equation*}
+For $h\ge\log j$ the first term in parentheses is at most $1/j$. Since $n\le C_d h^d$ and $h\le j^{1/(2d+1)}$, the last term is at most $C_d/\sqrt{jh}$. This proves \eqref{eq:power}.
+
+In the proof of Corollary~\ref{cor:innovation} use $h=\lfloor j^{1/(2d+1)}\rfloor$ separately for each $j\ge\delta/\beta$. The total cost for the bonds with $d_e\ge10h$ is at most $C_{d,M,\delta}|S|\beta^{1+1/(4d+2)}$, by summing \eqref{eq:power}. The others cost at most
+\begin{equation*}
+ C_d\sum_{j\ge\delta/\beta} j^{d/(2d+1)}j^{-3/2}=O_{d,\delta}(\beta^{1/(4d+2)}).
+\end{equation*}
+Both vanish under \eqref{eq:gainpower}. The same limiting argument proves the gain assertion.
+\end{proof}
+
+In dimension two this permits $|S|=o(p^{-11/10})$. In particular it applies to every innovation magnitude and cycle sign in a whole free square of side $r$ when $p=o(r^{-20/11})$. Whether this information has vanishing gain throughout the actual transition is open.
+
+\begin{thebibliography}{9}
+\raggedright
+\bibitem{planarnotes} EA model project, \emph{Notes on planar ground states}, \texttt{PLANAR\_NOTES.md}, entries E107 and E112. Archived statements, December 2026.
+\bibitem{scales} EA model project, \emph{The mass of intermediate cuts in the planar Edwards--Anderson model}, \texttt{EA\_planar\_cut\_scales\_v2.tex}, Theorem 1. Internal research note, December 2026.
+\end{thebibliography}
+
+\end{document}

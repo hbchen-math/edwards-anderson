@@ -1,0 +1,225 @@
+\documentclass[11pt]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,booktabs,microtype}
+\usepackage[a4paper,margin=1.08in]{geometry}
+\usepackage[colorlinks=true,allcolors=blue]{hyperref}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{proposition}[theorem]{Proposition}
+\newcommand{\E}{\mathbb E}
+\newcommand{\PP}{\mathbb P}
+\newcommand{\R}{\mathbb R}
+\newcommand{\Var}{\operatorname{Var}}
+\newcommand{\tr}{\operatorname{tr}}
+\newcommand{\op}{\mathrm{op}}
+\newcommand{\HS}{\mathrm{HS}}
+\newcommand{\one}{\mathbf 1}
+\newcommand{\av}[1]{\langle #1\rangle}
+\newcommand{\dd}{\,\mathrm d}
+\numberwithin{equation}{section}
+\setlength{\emergencystretch}{1em}
+\newcommand{\Cov}{\operatorname{Cov}}
+\title{An explicit range of growing tori for the nearest-neighbor overlap law}
+\author{EA project research notes}
+\date{December 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+We separate the cost of reaching a terminal from the cost of attaching to it. Long parts of the sampling walks are replaced by independent paths in disjoint coordinate pools. The signed comparison on all paths uses a single final Cauchy--Schwarz inequality. Only bounded end pieces require the less accurate comparison. Optimizing a Gaussian tail and a conditional Bernstein bound gives an explicit exponent for the side length.
+\end{abstract}
+
+\section{Claim and dependencies}
+Use the nearest-neighbor Gaussian model on a product of cycles of lengths $L_i\ge3$. There are independent $N(0,\beta^2/(2d))$ bonds and independent $N(h,v)$ fields in the exponent. Fix $\beta,v>0$ and $|h|\le 4\sqrt v/3$, or use the wider sufficient conditions for the local and bridge estimates in \cite{field,coercive}. Let $S$ be simple random walk and $X_i^{ab}=\sigma_i^a\sigma_i^b$ for thermal replicas in common disorder.
+
+\begin{theorem}\label{t:main}
+Assume the local overlap and connected deletion inputs of \cite{rect}, including the repeated-test extension in \cite{align}. On equal sides $L=O(d^\kappa)$ with
+\begin{equation}\label{e:power}
+ 0\le\kappa<\frac{1}{5+2\beta^2/v},
+\end{equation}
+the global overlap array converges to the SK cascade array at the same parameters. This holds jointly with the complete-graph limiting law of the replicated spins, site fields and incident interaction fields at any fixed number of prescribed distinct sites.
+\end{theorem}
+
+The same argument gives the anisotropic and window conclusions of \cite[Theorem 1.1]{rect} with any $0<\xi<1/(5+2\beta^2/v)$ and all sufficiently small $\zeta>0$ depending on the slack. For example, when $\beta^2=v$ every $\kappa<1/7$ is admitted. We use the scale $k=\lfloor d/\log^4d\rfloor$ in that theorem. The proof below replaces precisely its construction of the common terminals. In particular the original unspecified power in the short deletion theorem no longer constrains $\xi$.
+
+\section{Bounded pieces with explicit errors}
+Use $\E_D$ for the ordinary induced model after deleting $D$, with two thermal samples extended by plus. Write $\E_0$ for full expectation. Choose positive $a,b,\rho$ satisfying
+\begin{equation}\label{e:par}
+ b<\frac{a^2 v}{2\beta^2},\qquad
+ a^2/2+2b+\rho<1.
+\end{equation}
+
+\begin{lemma}\label{l:one}
+On any induced subgraph, let $U_1,\ldots,U_N$ be mutually disjoint and nonadjacent sets of one to four sites, with $c_0d\le N\le d$. For $0\le G\le1$ of two samples ignoring all these sites,
+\begin{equation*}
+ \frac1N\sum_{j=1}^N \E_{U_j}G
+ \le (1+d^{-b})\E_0G+e^{-d^\rho}.
+\end{equation*}
+\end{lemma}
+\begin{proof}
+We detail the constants in the single-block argument of \cite{short}. Fix one alternative $U$. Given ordinary inputs off $U$ let $g$ be the thermal mean of $G$. Insert all sites of $U$ with their internal and crossing bonds ordinary, subtracting $\xi_i=\sum_{u\in U,\ u\sim i}w_{iu}$ from each exterior field $H'_i$. Let $x_u=e^{-2H_u}$ be the new field variables. After division by the all-plus term the one-sample partition is
+\begin{equation*}
+ D(x)=1+\sum_{\varnothing\ne S\subseteq U}r_S x^S .
+\end{equation*}
+
+For $g>0$ the normalized two-sample test divided by $g$ is $N(x)/D(x)^2$. The numerator has constant one and nonnegative coefficients, with uniformly bounded moments of every fixed order in the new bonds. Indeed its reference measure is the exterior two-sample law weighted by $G/g$. Apply Jensen and the Gaussian moments for each negative-set pair. This also bounds the supremum of the ratio on the real cube $[0,1]^U$ by $N(\mathbf1)$. The case $g=0$ is automatic.
+
+\paragraph{A sparse field grid.}
+Write $L=\log d$. Take a fixed small mesh $\epsilon>0$, and a fixed integer $P_0$ with $P_0\epsilon>a+1$. For $1\le j\le P_0$ interpolate evaluation at zero using
+\begin{equation*}
+ x_i=e^{-2j\epsilon\sqrt{vL}}(1+i/M)u,\quad 0\le i\le M,\quad M=\lceil K\sqrt L\rceil ,
+\end{equation*}
+averaging $u$ with a smooth probability density on $(1,2)$. Write $Q_j$ for the resulting field measure. As in \cite{short}, it has mass one, supremum and variation $e^{O(M)}$, supported on $|H-j\epsilon\sqrt{vL}|\le1$. Put $Q_0=0$, take $Q_{P_0+1}$ to be evaluation at $x=0$, and write $B_j=Q_j-Q_{j-1}$. Expand the tensor of zero evaluations into tensors of these differences. Retain the tensors satisfying
+\begin{equation}\label{e:retain}
+ \sum_{i\in U}(j_i\epsilon)^2\le a^2 .
+\end{equation}
+This signed measure has a density $q$, integral one, with variation $d^{o(1)}$ and
+\begin{equation}\label{e:sup}
+ \sup_H \left(|q(H)|\Big/\prod_{i\in U}\phi_v(H_i-h)\right)
+ \ \le\ d^{a^2/2+o(1)}
+\end{equation}
+where $\phi_v$ denotes the centered Gaussian density of variance $v$. Indeed only the all-first tensor has nonzero mass. The support bound and \eqref{e:retain} control the reciprocal Gaussian density.
+
+We show that every omitted tensor contributes $o(d^{-b})$ in absolute value after bond integration. Define $h_i=(j_i-2)_+\epsilon$ and select the positions with $h_i>0$. By the triangle inequality,
+$\sum_i h_i^2>(a-4\epsilon)^2$. Select $\epsilon$ small enough that this last lower bound times $v/(2\beta^2)$ exceeds $b$. The selected letters kill moments through order $M$, including zero, and use $x_i$ of magnitude at most $4e^{-2(h_i+\epsilon)\sqrt{vL}}$.
+
+Fix all internal bonds at absolute values at most one, which costs a discarded term $O(e^{-c d})$ by the moment estimate above. Fix unselected arguments and their crossing rows. At any stage let $I$ be the remaining selected sites. Normalize the one-sample denominator to one at zero on $I$. Write $r_S^I$ for the coefficient indexed by $S\subseteq I$, including $r_\varnothing^I=1$. The reference measure with $I$ positive is independent of these rows by compensation. Declare a set $S$ bad if
+\begin{equation*}
+ \log r_S^I>2\sqrt{vL}\sum_{i\in S}h_i .
+\end{equation*}
+For a minimal bad set, order it by increasing $h_i$ and denote the successive prefixes by $S_j$, with added site $i_j$. All proper prefixes pass. Summation by parts as in \cite{mixed} gives
+\begin{equation*}
+ \sum_{j=1}^{|S|} h_{i_j}\log(r_{S_j}^I/r_{S_{j-1}}^I)
+ >2\sqrt{vL}\sum_{i\in S}h_i^2 .
+\end{equation*}
+
+Given the preceding rows, the ratio is an average in the preceding negative-set law of the exponential of the next row against the exterior spins, with a bounded internal correction. Its conditional moment of order $p\ge1$ is at most $\exp(2\beta^2p^2+Cp)$ by Jensen. Take successive moment orders $h_{i_j}\sqrt{vL}/(2\beta^2)$ and apply exponential Markov. The probability that the prescribed set is minimally bad is at most
+\begin{equation*}
+ d^{-(v/(2\beta^2))\sum_{i\in S}h_i^2+o(1)} .
+\end{equation*}
+Only rows of $S$ are used among the remaining ones.
+
+If some set fails, expose the first minimal bad set in a fixed order, integrate its arguments in absolute variation and take the absolute value of the remaining integral. At this point drop the priority conditions, retaining minimality within $S$. Continue on the smaller set. For any fixed choice of exposed real variables the probabilities of a specified removal history are bounded by the product of the stated bounds, by successive conditioning. There are boundedly many histories.
+
+At the final stage with no failure the normalized denominator differs from one by $o(1)$ on radii $e^{-2(h_i+\epsilon/2)\sqrt{vL}}$. The removed normalization is at least one. The test ratio there is bounded by $4N(\mathbf1)$. For a nonempty final set the Cauchy estimate and geometric summation give a bound
+\begin{equation*}
+ d^{o(1)} 4N(\mathbf1)\left(4e^{-\epsilon\sqrt{vL}}\right)^{M+1}
+\end{equation*}
+after cancellations, which suffices by increasing $K$. For an empty final set use $N(\mathbf1)$ and the probability for all rows removed. H\"older with sufficiently large fixed moment retains an exponent strictly greater than $b$. These estimates include the $d^{o(1)}$ variation factors. This proves the claimed omitted-tensor bound. In particular the average after inserting with $q$ differs from $g$ by $o(d^{-b})g$ uniformly in the exterior disorder.
+
+\paragraph{Truncation and conditional concentration.}
+Relative to ordinary disorder, insertion has signed density $Q_j R_j$, with $Q_j$ the density ratio from \eqref{e:sup} for block $U_j$ and
+\begin{equation*}
+ R_j=\exp\left(-\sum_{i\notin U_j}
+             \frac{2(H_i-h)\xi_i+\xi_i^2}{2v}\right).
+\end{equation*}
+Truncate $R_j$ from above at $d^\eta$ for a sufficiently small fixed $\eta>0$, forming $L_j=Q_j\min(R_j,d^\eta)$. As in \cite{short}, this costs $o(d^{-b})$ relative to $g$ except on a set of exterior probability $e^{-c d}$. Indeed in the inserted law $H_i=H'_i-\xi_i$. Write $r_i=\Var\xi_i\le C/d$, $\sum_i r_i\le4\beta^2$. Except for that exterior set $\sum_i r_i(H'_i-h)^2\le C$ by Gaussian quadratic concentration. Thus $\log R_j$ in inserted variables is a sum of a centered Gaussian of bounded variance and a quadratic with an exponentially small tail above a fixed large constant. The chance of truncation is $O(e^{-c_\eta L^2})$, which suffices by the numerator moment bound and the variation estimate. On the exceptional exterior set use the same moment bound without a truncation saving. Consequently
+\begin{equation*}
+ (1-o(d^{-b}))\E_{U_j}G\le \E_0 L_j G+O(e^{-c'd}).
+\end{equation*}
+
+Condition under ordinary disorder on the fields outside all candidate sets. The $L_j$ are independent by nonadjacency and independent bonds. Each $Q_j$ has mean one independently of $R_j$ conditionally, and first absolute moment at most $d^{o(1)}$. Thus
+\begin{equation*}
+ |L_j|\le d^{a^2/2+\eta+o(1)},\qquad
+ \E(L_j^2\mid\text{fields})\le d^{a^2/2+2\eta+o(1)} .
+\end{equation*}
+
+Each conditional mean is at most the untruncated conditional mean of $R_j$, equal to $\prod_{i\notin U_j}\phi_{v+r_i}(H_i-h)/\phi_v(H_i-h)$ by convolution, where zero increments give one. Its log has nonpositive expectation and centered part a sum of centered Gaussian squares with coefficients $O(r_i)$. The log moment generating function of this centered sum at $|t|\le c d$ is at most $Ct^2/d$ by the elementary Gaussian integral. Thus, except with probability $O(d)e^{-c d^{1-2b}}$, all conditional means are at most $1+d^{-b}/4$. Conditional Bernstein bounds the probability that the average exceeds its conditional mean by $d^{-b}/4$ by
+\begin{equation*}
+ \exp\{-d^{1-2b-a^2/2-2\eta+o(1)}\}.
+\end{equation*}
+Choose $\eta$ using the strict slack in \eqref{e:par}. Multiply the averaged likelihood by the common thermal mean of $G$, bounded between zero and one, and absorb the polynomial supremum on exceptional events. This proves the lemma.
+\end{proof}
+
+\section{Several lifted paths}
+Fix $0<\tau<1$. Suppose at most $d^{1-\tau}$ geodesics of lengths at most $d$ use together $o(d)$ axes, with every base point in the same coset of the subgroup generated by these axes. Use the independent residue-class construction in \cite{lift} on each, with separate disjoint pools of at least $c d^\tau$ unused axes. Use a common fixed width $W$ and call the union of the lists $B$. For each geodesic the first vertex is shifted by the sum of the first $W$ unit vectors sampled, and at step $j$ the three shifts use intervals $[j,j+W-1]$, $[j,j+W]$, $[j+1,j+W]$. Thus the ends are within $W$ of the prescribed endpoints. No condition of connectedness is imposed yet.
+
+\begin{lemma}\label{l:many}
+For a sufficiently large fixed $W$ and each fixed two-sample test $0\le G\le1$ chosen before the lifts,
+\begin{equation*}
+ \E_{\rm lifts}\E_B G\le 2(\E_0 G^2)^{1/2}
+\end{equation*}
+for all large $d$.
+\end{lemma}
+
+\begin{proof}
+Use the stopped expansion of \cite[Sections 2--4]{lift}, with precision parameter $\lambda=5$ and length exponent one. We explain both changes needed for its use here.
+
+First, in the one-path prefix estimate a prescribed set of $u$ hits now has probability at most $(C_W d^{-\tau})^u$. In the notation of that estimate take the small power for shared low letters to be $\eta_0<\tau/1000$ by shrinking the low interpolation constant. Choose the upper interpolation constant and allowed cluster size $R$ so all nonboundary stops cost at most $d^{-10}$, using the relative estimate in that paper. Then enlarge $W$ until
+\begin{equation*}
+ \tau W/3-36W\eta_0-40B_0R>30 ,
+\end{equation*}
+where $B_0$ is the fixed cost exponent of shared high letters there. The two generating function bounds of its prefix proof have $d^{-\tau}$ and $d^{-\tau W/3}$ in place of $d^{-1}$ and $d^{-W/3}$. Thus all conditional prefix norms remain bounded by $C_W$. The complete averaged density with no stop at the initial start differs from one in second norm by at most $d^{-5}$ for large $d$. These comparisons are unchanged by deletions at distance at least three from every possible list site.
+
+Second, any two possible lists from different paths are at distance at least $2W$ by the private coordinates. Perform a complete expansion on one path with all later paths absent. For each stopped group use the relative estimate to replace the segment by an omitted piece and a nonnegative test summed over its possible spin assignments. All resulting absolute prefix densities depend on local inputs only, and are unaffected by inserting the other paths. A completed part without a stop may also be bounded by the absolute value of its averaged density. Thus one can apply the expansion afresh on the next path before making any Cauchy--Schwarz comparison. The fixed test on the remaining paths does not depend on their lift choices. In particular no square root is iterated.
+
+After all expansions use the fixed-hole inequality of \cite[Section 4]{lift} once with the union of omitted sites. With $r$ stops in all, the number of assignments and the cost of this inequality together are at most $C_W^r$. The second norms multiply because different paths have disjoint possible input neighborhoods and because of the guard intervals within each path. The sum of resulting factors for a given path is bounded by
+\begin{equation*}
+ 1+d^{-5}+C_Wd^{-9}\sum_{r\ge1}
+       \left(C_W(d^{-9}+d^{-c_1})\right)^{r-1}
+ \le1+2d^{-5}
+\end{equation*}
+for some $c_1>0$. Here there are at most $C_Wd$ nonboundary groups at each start, and only restarts have the boundedly many boundary groups of cost $d^{-c_1}$. The expression includes the factors for assignments, bounded prefix norms after a stop, and the fixed-hole cost. The product of these bounds over at most $d$ paths tends to one. This proves the lemma.
+\end{proof}
+
+\section{Joining the paths and choosing the powers}
+\begin{proof}[Proof of Theorem~\ref{t:main}]
+Fix $\kappa<\xi<1/(5+2\beta^2/v)$. Choose $b>2\xi$, $\rho>\xi$ and $a^2>2\beta^2 b/v$ so close to their respective lower limits that \eqref{e:par} holds. This is possible since the limiting left hand side of its second inequality is $(5+2\beta^2/v)\xi$. Choose $\zeta>0$ sufficiently small that
+\begin{equation}\label{e:slack}
+ 4\xi+40\zeta<1,\qquad 2\xi+21\zeta<b,\qquad \xi+9\zeta<\rho .
+\end{equation}
+Use the notation of \cite[Section 3]{rect}. For any $D_0\to\infty$ with $D_0\le d$ let
+\begin{equation*}
+ s=D_0^{-\zeta},\quad H=D_0^\xi,\quad B_i=Hs^{-i},\quad
+ B_9/2\le j\le B_9,\quad m=\lceil H^3s^{-29}\rceil,\quad
+ t=H^{-1}s^{10}.
+\end{equation*}
+
+Take $m$ independent $j$-step lazy walks from each of two poles $x,z$ within distance $k$. Use $W_u$ for the empirical end average of $X^{12}$ at pole $u$, and $Y_u$ for the clipped low-rank projection of the lazy walk average of depth $j$ as in \cite{rect}. By Hoeffding and the spectral bound there, averaging in the walks,
+\begin{equation}\label{e:hoeff}
+ \E_{\rm walks}\PP_0\left(\max_{u=x,z}|W_u-Y_u|>t/4\right)
+ \le Ce^{-c m t^2}+Ct^{-2}(3/4)^{2j}\le e^{-c' B_9}.
+\end{equation}
+
+Fix the walks. Choose a geodesic between the poles and one from the appropriate pole to each end, even for repeated or coinciding ends. Together these use at most $k+2mj=o(d)$ axes, taking all arm axes from their corresponding walks. Apply Lemma~\ref{l:many} with $\tau=1-3\xi-30\zeta>0$. There are $O(d^{3\xi+29\zeta})=o(d^{1-\tau})$ paths. The pools may exclude all the walk axes as well. The resulting $B$ has $O(k+mj)=O(k)$ sites, misses every terminal, and uses only $o(d)$ axes in its realized displacements.
+
+For each lifted path connect each end to its base endpoint by dropping its $W$ displacements one by one. The union of these preliminary paths has $O_W(m)$ vertices. Together with $B$ it is connected, and every terminal is on a preliminary path. For each component of the preliminary union take a spanning tree. For every vertex and tree edge choose an axis by a uniform injection of all the choices into the unused directions. At each vertex $y$ put a junction at $y+e_{\alpha_y}$. For each tree edge $yy'$ use its assigned direction $\gamma$ and put in the four sites
+\begin{equation*}
+ y+e_{\alpha_y}+e_\gamma,\quad y+e_\gamma,\quad
+ y'+e_\gamma,\quad y'+e_{\alpha_{y'}}+e_\gamma .
+\end{equation*}
+
+Call the resulting union with $B$ the deletion $D$. The junction graph of each tree is connected by the four-site paths and touches each core end on that tree by an edge. Thus $D$ is connected and every terminal is exterior and adjacent. Its size is $O(k)$. Conditional on $B$ the union of all possible extra sites has size $O_W(md^2)$.
+
+Apply Lemma~\ref{l:one} successively to restore the four-site connectors first and the junctions second. Given the other still needed axes, the next axis is uniform among at least $d/2$ possibilities. Blocks for distinct possibilities are disjoint and nonadjacent since their respective fresh coordinates disagree in at least two places. The other still deleted positions are already fixed, and all candidate sites belong to the remaining graph. After averaging one choice the law on the remaining choices is again uniform injection. The order of restoration is essential for the junction choices.
+
+As in \cite{short} set spins to plus on all possible extra sites in the projected test, which changes $Y_u$ by $O_W(\sqrt{md^2}\,e^{-c d})=o(t)$, and leaves $W_u$ unchanged. Using the threshold $3t/4$ for this fixed test, then undoing the convention, gives
+\begin{align*}
+ \E_{D\mid B}\PP_D\left(\max_u|W_u-Y_u|>t\right)
+ \le e^{C_W m d^{-b}}
+ \left(\PP_B\left(\max_u|W_u-Y_u|>t/2\right)
+                   +C_W m e^{-d^\rho}\right).
+\end{align*}
+The event on the right is now a fixed two-sample test given the walks. Apply Lemma~\ref{l:many} and then Jensen in \eqref{e:hoeff}. Since
+\begin{equation*}
+ m d^{-b}/B_8=O(D_0^{2\xi+21\zeta}d^{-b})=o(1),\qquad
+ B_9=o(d^\rho),
+\end{equation*}
+the full average is at most $e^{-B_8}$. Some deterministic lists and connected deletion therefore meet the common terminal estimate in \cite[Section 3]{rect}.
+
+The rest of that section uses only the terminal estimate, the size and boundary conditions on $D$, the repeated-test bridge and $4\xi+40\zeta<1$. It applies at every dyadic depth in the smoothing argument by the uniformity in $D_0$. Therefore the short-distance tail and the local approximation hypotheses in \cite[Theorem 1.1]{rect} hold with the stated powers. Its spatial and finite-site arguments now give the conclusions, since $d^\kappa=o(d^{\xi+2\zeta}/\log^4d)$ and $\kappa<1/2$.
+\end{proof}
+
+\paragraph{Remaining range.}
+The exponent is sufficient for this proof. Its optimal value is unknown. Its degeneration as $v\downarrow0$ comes from the field likelihood. The zero-field argument requires separate estimates.
+
+\begin{thebibliography}{9}
+\bibitem{rect} EA project. \texttt{EA\_rectangular\_tori.tex}.
+\bibitem{field} EA project. \texttt{EA\_field\_transport.tex}.
+\bibitem{coercive} EA project. \texttt{EA\_field\_coercivity.tex}.
+\bibitem{align} EA project. \texttt{EA\_rare\_alignment.tex}.
+\bibitem{short} EA project. \texttt{EA\_rare\_deletion.tex}.
+\bibitem{mixed} EA project. \texttt{EA\_mixed\_grid\_v1.tex}.
+\bibitem{lift} EA project. \texttt{EA\_restarted\_lift\_v3.tex}.
+\end{thebibliography}
+\end{document}

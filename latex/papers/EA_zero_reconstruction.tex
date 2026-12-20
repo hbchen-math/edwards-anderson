@@ -1,0 +1,257 @@
+\documentclass[11pt]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,microtype}
+\usepackage[a4paper,margin=1.04in]{geometry}
+\usepackage[colorlinks=true,allcolors=blue]{hyperref}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{proposition}[theorem]{Proposition}
+\newcommand{\E}{\mathbb E}
+\newcommand{\PP}{\mathbb P}
+\newcommand{\R}{\mathbb R}
+\newcommand{\C}{\mathbb C}
+\newcommand{\one}{\mathbf 1}
+\newcommand{\av}[1]{\langle #1\rangle}
+\newcommand{\dd}{\,\mathrm d}
+\newcommand{\op}{\mathrm{op}}
+\newcommand{\HS}{\mathrm{HS}}
+\newcommand{\tr}{\operatorname{tr}}
+\newcommand{\dist}{\operatorname{dist}}
+\newcommand{\Lip}{\operatorname{Lip}}
+\newcommand{\GG}{\mathsf{GG}}
+\newcommand{\pn}[1]{\|#1\|_{2,n}}
+\newcommand{\sgn}{\operatorname{sgn}}
+\numberwithin{equation}{section}
+\setlength{\emergencystretch}{1em}
+\title{Recovering the local Gibbs hierarchy from two-point correlations\\
+\large Zero-field Gaussian Edwards--Anderson models in high dimension}
+\author{EA project research draft}
+\date{19 December 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+We give a reconstruction of the ordinary local overlap array at fixed disorder from the matrix of two-point spin correlations on the neighborhood of one vertex. A finite list of pairs of pins chosen from this matrix identifies, up to an arbitrarily small residual mass, the top classes of the limiting signed cascade. We recover their masses and mutual overlaps. Reading the spins at the selected sites on a fresh sample gives a predictor of its signed class. This predicts the actual overlap between independent samples in mean square. The same matrix reconstructs all fixed-order local correlation tensors in normalized Hilbert--Schmidt norm. We use the project results on the ordinary signed cascade and selection by two neighboring spins, and the positive endpoint atom of the SK Parisi measure.
+\end{abstract}
+
+\section{Observed data and construction}
+Fix $\beta>1$. On the product of $d$ cycles of lengths at least two use independent centered Gaussian couplings of variance $\beta^2/m$ in the nearest-neighbor Ising exponent, where $m\in[d,2d]$ is the degree. There are no external fields. Write $G_w$ for the Gibbs measure at fixed disorder $w$, and $\av{\cdot}$ for integration against independent samples at that disorder. Fix a deterministic site $x$ and put $V=\{j:j\sim x\}$ and $\mathcal N_x=\{x+e_i:1\le i\le d\}$. Write
+\begin{equation*}
+ v(\sigma)=m^{-1/2}(\sigma_j)_{j\in V},\qquad
+ R_{ab}=v(\sigma^a)\cdot v(\sigma^b).
+\end{equation*}
+The input data are
+\begin{equation*}
+ C_{ij}=\av{\sigma_i\sigma_j},\qquad i,j\in V.
+\end{equation*}
+We also use the deterministic upper endpoint $q_*$ of the SK Parisi measure $\mu$ for this $\beta$ in zero field. In particular, no reference samples enter the reconstruction rule.
+
+For each unordered pair $e=\{z,z'\}$ of distinct sites in $\mathcal N_x$ put
+\begin{align*}
+ P_e&=\{\sigma_z=\sigma_{z'}=+1\},&
+ a_e&=(1+C_{zz'})/4,\\
+ (u_e)_j&=\frac{C_{zj}+C_{z'j}}{(1+C_{zz'})\sqrt m},&
+ B_{ef}&=u_e\cdot u_f.
+\end{align*}
+By spin reversal symmetry $a_e=G_w(P_e)$ and $u_e=G_w(v\mid P_e)$, using conditional expectation in the latter expression. In particular $0<a_e\le1/2$, $\|u_e\|\le1$ and
+\begin{equation}\label{e:cross}
+ a_e a_f B_{ef}=\av{\one_{P_e}(\sigma^1)\one_{P_f}(\sigma^2)R_{12}} .
+\end{equation}
+
+Fix $K\ge1$ and $0<\delta,\epsilon<q_*$. Choose a list of at most $K$ distinct pairs maximizing $\sum_e 2a_e$ subject to
+\begin{equation}\label{e:program}
+ B_{ee}\ge q_*-\epsilon,\qquad
+ |B_{ef}|\le q_*-\delta \quad(e\ne f).
+\end{equation}
+The empty list is allowed. Order the selected pairs $e_i$ by decreasing $a_{e_i}$, resolving ties everywhere by a deterministic rule. Use the abbreviations
+\begin{equation*}
+ \widehat p_i=2a_{e_i},\quad u_i=u_{e_i},\quad
+ B_{ij}=B_{e_i e_j},\quad \widehat q_{ij}=|B_{ij}|.
+\end{equation*}
+Use zeros and empty events to fill unused positions. Write $S=\sum_{i=1}^K\widehat p_i$.
+
+The predicted law $\widehat{\mathcal A}$ samples indices independently with probabilities $\widehat p_i/S$ and signs independently and fairly. On distinct labels $a,b$ it returns
+\begin{equation}\label{e:predlaw}
+ \xi_a\xi_b\widehat q_{I_a I_b}.
+\end{equation}
+If $S=0$ use the all-zero off-diagonal array. The diagonal is always set to one. There is also a rule on actual configurations. Write $-P_e$ for the event with both spins negative. Let $J(\sigma)$ be the first selected index at which both spins agree, and $s(\sigma)$ their common value. If none agree take $J=0$, $s=0$ and $B_{0i}=B_{i0}=0$. For two samples output
+\begin{equation}\label{e:actual}
+ \widehat R_{12}=s(\sigma^1)s(\sigma^2)B_{J(\sigma^1),J(\sigma^2)}.
+\end{equation}
+This last rule reads at most $2K$ spins on each sample and uses the signed inner products. For each $r\ge1$ the predicted moment tensor is
+\begin{equation}\label{e:tensor}
+ \widehat M_r=\begin{cases}
+ \sum_{i=1}^K\widehat p_i u_i^{\otimes r} & r\text{ even},\\
+ 0 & r\text{ odd}.
+ \end{cases}
+\end{equation}
+
+\section{The reconstruction theorem}
+
+Write $\mathcal A_d$ for the ordinary law of the local overlap array at fixed disorder. Use the weak metric
+\begin{equation*}
+ D(\mathcal L,\mathcal L')=
+ \sum_{r\ge2}2^{-r}d_r(\mathcal L,\mathcal L'),
+\end{equation*}
+where $d_r$ tests functions on arrays of $r$ labels bounded by one and Lipschitz with constant one for the maximum norm. All array laws are taken on the compact space of symmetric arrays with entries in $[-1,1]$ and diagonal one. Let $M_r=\av{v^{\otimes r}}$. The squared Hilbert--Schmidt norm of the error in $M_r$ is the average squared error of the unscaled spin correlations over all ordered $r$-tuples from $V$.
+
+The inputs are the following.
+\begin{enumerate}
+ \item Under disorder averaging the local array converges on all finite sets of labels to the signed cascade $T_{ab}=\xi_a\xi_b Q_{ab}$ of \cite{local}. The signs are independent and fair and independent of the nonnegative cascade with marginal $\mu$. The array $Q$ is ultrametric, and its Ghirlanda--Guerra prediction holds.
+ \item The zero-field SK Parisi measure has support $[0,q_*]$, $q_*>0$, no atom at zero, and an atom of positive mass at $q_*$, by \cite[Theorem B.1]{lop}.
+ \item For an ordinary sample $\sigma^1$ and fixed $t\in(0,q_*)$ with $\mu\{t\}=0$,
+ \begin{equation}\label{e:selector}
+ \E\av{\min_e G_w\big(P_e\triangle
+ \{\tau:R_{1,\tau}>t\}\big)}\longrightarrow0 .
+ \end{equation}
+ Here the bracket averages the reference, $G_w$ acts on a fresh configuration $\tau$, and $R_{1,\tau}=v(\sigma^1)\cdot v(\tau)$. This is the positive-event conclusion of \cite{pins}.
+\end{enumerate}
+
+For the limiting array form the classes of labels at level $q_*$, so that two distinct labels belong to the same class precisely when $Q_{ab}=q_*$. Rank these classes by decreasing frequencies $p_i$. Write $q_{ij}$ for their mutual magnitudes, including $q_{ii}=q_*$. We justify these definitions below. Write $\mathcal A_\infty$ for the random probability law in \eqref{e:predlaw} with these countably many weights and magnitudes.
+
+\begin{theorem}\label{t:reconstruct}
+Assume the three inputs above. For every fixed $K$, as $d\to\infty$ followed by $\epsilon\downarrow0$ and then $\delta\downarrow0$, one has the joint convergence in distribution
+\begin{equation}\label{e:joint}
+ \big(\mathcal A_d,(\widehat p_i)_{i\le K},(\widehat q_{ij})_{i,j\le K}\big)
+ \ \Longrightarrow\
+ \big(\mathcal A_\infty,(p_i)_{i\le K},(q_{ij})_{i,j\le K}\big)
+\end{equation}
+in the sense that the iterated upper limit of the weak distance between their laws is zero. For every fixed $r\ge1$,
+\begin{align}\label{e:estimate}
+ \limsup_{K\to\infty}\limsup_{\delta\downarrow0}
+ \limsup_{\epsilon\downarrow0}\limsup_{d\to\infty}
+ \E\Big[
+ D(\mathcal A_d,\widehat{\mathcal A})+
+ \av{|R_{12}-\widehat R_{12}|^2}
+ +\|M_r-\widehat M_r\|_{\HS}^2\Big]=0 .
+\end{align}
+In particular there are deterministic choices $K_d\uparrow\infty$, $\delta_d,\epsilon_d\downarrow0$ giving the vanishing expected errors for all fixed orders simultaneously. One can take $K_d$ to grow more slowly than any prescribed diverging bound.
+\end{theorem}
+
+For example, $\widehat p_1$ estimates the weight of the largest absolute class. In the second-moment assertion $M_2=C/m$, so \eqref{e:tensor} gives a low-rank approximation using the selected columns. At orders four and above it recovers correlations beyond the input data. All assertions refer to the ordinary Gibbs array local to $x$. The pins are used as tests of samples and as tools for computing conditional means. No pin is imposed on the ordinary law being estimated.
+
+\section{The limiting classes and empirical laws}
+Put $\alpha=1-\mu\{q_*\}\in(0,1)$. Conditional on the old array on $n$ labels, the probability that the next label joins a given top class of size $l$ is $(l-\alpha)/n$. Indeed the prediction against any member gives this formula by testing equality to $q_*$. Joining the different classes gives disjoint events.
+
+This is the one-level process of \cite[Section 4]{hier}. In creation order its limiting frequencies are
+\begin{equation}\label{e:freq}
+ V_i\prod_{j<i}(1-V_j),\qquad
+ V_i\sim{\rm Beta}(1-\alpha,i\alpha)
+ \quad\text{independently}.
+\end{equation}
+For clarity, separating the first class from the rest gives a two-color P\'olya urn starting at weights $1-\alpha,\alpha$. Its successive choices after the first arrival have the law of independent choices conditional on the beta fraction $V_1$, by the beta moment formula. Conditional on passing the first class, the remaining seating rule uses denominator $n_{\rm rem}+\alpha$, with $n_{\rm rem}$ the number already seated in the remainder, and numerator $l-\alpha$ to enter any of its existing classes. Use fresh independent choices for this rule. Repeating gives \eqref{e:freq} by the law of large numbers, since each residual fraction at a finite stage is positive. The expected residual mass goes to zero since $\sum_i\E V_i=\infty$. Thus the frequencies sum to one almost surely. They are distinct by the conditional continuous density of each new fraction. In particular their decreasing ranking is well defined, and the ranked weights have Poisson--Dirichlet law with parameters $(\alpha,0)$.
+
+By ultrametricity the magnitude between any two distinct classes is well defined, and is strictly smaller than $q_*$. Each class splits into two oriented parts of frequency $p_i/2$ by the independent signs. Two labels from one oriented part have entry $q_*$. Labels from opposite parts of the same class have entry $-q_*$. Between any two oriented parts the entry is constant on distinct labels.
+
+We often use the following elementary passage to the limit. For a bounded continuous test on $r$ labels take its empirical average on all ordered distinct $r$-tuples among the first $L$ samples. Conditional on $w$ its mean is $\mathcal A_d$ applied to the test, and its conditional variance is bounded by $O_r(1/L)$ times the squared supremum norm. This follows by counting tuples with shared labels. It still holds for tests of overlaps and event marks on these samples, even when the events are selected using $w$. When the events also depend on a fixed finite initial list of samples, use only subsequent samples in this assertion, conditioning on that initial list as well.
+
+All variables to which we apply this argument are in compact metrizable spaces, including countable products for infinitely many labels. Along joint weakly convergent subsequences the empirical error estimate passes to the limit for every fixed $L$ by continuity, taking each event mark as a separate binary coordinate. Thus when the limiting empirical averages converge almost surely they identify the limiting conditional test expectations, by letting $L\to\infty$.
+
+In particular in any joint subsequential limit including $\mathcal A_d$ and the ordinary sampled array, the law coordinate equals $\mathcal A_\infty$ almost surely, computed from that same limiting array. Indeed the empirical tests of the limiting array converge to the tests of $\mathcal A_\infty$. To see this, sampling labels with replacement changes their average by $O_r(1/L)$ for tests bounded by one. The empirical distribution on oriented parts converges in total variation to their frequencies, by pointwise convergence and unit total mass. The repeated-label error is $O_r(1/L)$. A countable determining family completes the identification.
+
+\section{Competitors for the optimization}
+
+Choose deterministic continuity points $t_d\uparrow q_*$ sufficiently slowly to have \eqref{e:selector} with $t_d$ in place of $t$ and, on the ordinary array,
+\begin{equation}\label{e:slow}
+ (R_{ab},\one_{\{R_{ab}>t_d\}})_{a<b}
+ \ \Longrightarrow\ (T_{ab},\one_{\{T_{ab}=q_*\}})_{a<b}.
+\end{equation}
+Indeed for a fixed continuity point we have convergence on every finite set of labels. Along fixed thresholds increasing to $q_*$ the limiting indicators then converge almost surely to the indicated events. A diagonal choice proves the assertion, taking the minimum error in \eqref{e:selector} into account at each stage.
+
+For each label $a$ take the minimizing pair $f(a)$ in \eqref{e:selector} with that reference and threshold $t_d$, using deterministic tie breaking. Include in any joint subsequence the numbers $a_{f(a)}$, $B_{f(a)f(b)}$ and the marks $\one_{P_{f(a)}}(\sigma^b)$ for $a\ne b$. In every limit the latter marks coincide simultaneously with $\one_{\{T_{ab}=q_*\}}$ by \eqref{e:selector} and \eqref{e:slow}.
+
+Let $c(a)$ denote the rank of the class of label $a$ in the limit. Empirical averaging on labels after $a,b$ and \eqref{e:cross} show that almost surely
+\begin{equation}\label{e:competitors}
+ 2a_{f(a)}\ \longrightarrow\ p_{c(a)},\qquad
+ |B_{f(a)f(b)}|\ \longrightarrow\ q_{c(a)c(b)},\qquad
+ B_{f(a)f(a)}\ \longrightarrow\ q_* .
+\end{equation}
+Here and in what follows arrows for coordinates along a joint subsequence mean identification in its limit, equivalently convergence under an almost sure representation of that subsequence. For the second formula we apply the empirical argument to the product with both masses in \eqref{e:cross}, then divide since the limiting oriented masses are positive. These conclusions hold simultaneously for the countable family of labels.
+
+Define the event
+\begin{equation}\label{e:sep}
+ H_\delta=\{q_{ij}<q_*-\delta\text{ for }1\le i<j\le K\}.
+\end{equation}
+At fixed $\epsilon,\delta>0$ the limiting objective $S$ of the maximizing list satisfies
+\begin{equation}\label{e:lower}
+ S\ge\sum_{i\le K}p_i\quad\text{on }H_\delta.
+\end{equation}
+In fact each of the top $K$ classes has a representative among the countable ordinary labels. Choose one for each class in an almost sure representation. The $K$ competitor pairs in \eqref{e:competitors} are eventually feasible, since the inequalities are then strict in the limit. They are eventually distinct, since coincident pairs would have the same diagonal and cross value, contrary to \eqref{e:competitors} on $H_\delta$. Their objective tends to the right hand side of \eqref{e:lower}. The use of random representatives in this comparison is valid by simultaneous convergence for the countable family. The optimizer itself uses no reference labels.
+
+\section{Identifying any optimizer}
+Fix $\delta>0$ and first take joint limits as $d\to\infty$ at each fixed $\epsilon>0$ along any desired subsequences.
+
+Include the selected lists' numerical data, the ordinary labels and array law, and the binary marks
+\begin{equation*}
+ X_{ai}^+=\one_{P_{e_i}}(\sigma^a),\qquad
+ X_{ai}^-=\one_{-P_{e_i}}(\sigma^a).
+\end{equation*}
+Include also any bounded conditional test expectations used below. Compactness applies with $K$ fixed. In each first limit adjoin the coordinates $p_i,q_{ij}$ defined from the ordinary limiting array. Now pass to any further limit as $\epsilon\downarrow0$. The joint law of the ordinary limiting array, its masses and magnitudes and $\mathcal A_\infty$ is the same at every intermediate stage, so their identification is preserved. The failure of \eqref{e:lower} is an open condition in the adjoined finite coordinates together with $S$. Thus \eqref{e:lower} persists. The empirical mean-square estimates of Section 3 also persist for every fixed number of labels. In the rest of this section all variables denote these successive limits.
+
+For each $i$ let $a_i=\widehat p_i/2$. By the self constraint in \eqref{e:program} and \eqref{e:cross} we have
+\begin{equation*}
+ \E[X_{1i}^+X_{2i}^+(q_*-T_{12})]\le0.
+\end{equation*}
+Indeed before the limits the expectation with $R_{12}$ is at most $\epsilon\E a_i^2$, including unused slots. The integrand in the limit is nonnegative. By exchangeability and countability all labels marked plus in a slot belong to one oriented part, if any exist. The identical argument applies to minus marks, and
+\begin{equation*}
+ \E[X_{1i}^+X_{2i}^-(q_*+T_{12})]\le0
+\end{equation*}
+by reversing the second sample in the finite model. Thus opposite marks at the same slot come from opposite parts of the same class whenever both signs occur.
+
+The empirical frequencies of the two marks are $a_i$ for each sign almost surely. Here we may first use the empirical mean-square bound on the dyadic sequence of numbers of labels to get almost sure convergence on that sequence. This suffices for all frequency comparisons below. Thus if $a_i>0$ the slot is associated with a definite absolute class $k(i)$, and
+\begin{equation*}
+ \widehat p_i\le p_{k(i)},\qquad B_{ii}=q_*.
+\end{equation*}
+For the second assertion use \eqref{e:cross} on distinct empirical labels. For two positive slots this same identity gives $B_{ij}$ equal to the common entry between the oriented parts selected by the two plus marks, so that $|B_{ij}|=q_{k(i)k(j)}$. In particular $k(i)\ne k(j)$ for distinct positive slots by the cross constraint with $\delta>0$. The empirical argument is valid even if the two sets of labels intersect, since diagonal pairs are omitted. We obtain
+\begin{equation*}
+ S\le\sum_{i\le K}p_i .
+\end{equation*}
+On $H_\delta$ equality holds by \eqref{e:lower}. Since the $p_i$ are strictly decreasing and positive, all $K$ slots are then positive and $k(i)=i$, $\widehat p_i=p_i$ in the prescribed order. Consequently on this event
+\begin{equation}\label{e:match}
+ |B_{ij}|=q_{ij},\qquad
+ B_{ij}=b_i b_j q_{ij}\qquad(1\le i,j\le K)
+\end{equation}
+for some $b_i\in\{-1,1\}$ specifying the signs of the plus parts in the limiting signed cascade. For this formula one may use the fair signs in a realization of the ordinary signed array, extended to the joint law by conditional sampling. Equivalently one may orient the classes using the signs of the observed entries, up to a common reversal.
+
+On $H_\delta$ the selected marks exhaust the indicated oriented parts on the countable labels almost surely. Indeed the union of the two marked sets in slot $i$ has dyadic frequency $p_i$ and lies in class $i$. The unmarked remainder of class $i$ therefore has dyadic frequency zero. The event $H_\delta$, the ranked classes and these unmarked remainders respect finite permutations of labels. Hence the probability that any fixed label belongs to such a remainder on $H_\delta$ equals the expected empirical fraction with this event imposed, which tends to zero. A countable union proves the assertion.
+
+Since $\PP(H_\delta)\to1$ as $\delta\downarrow0$ for fixed $K$, the identification on $H_\delta$ proves \eqref{e:joint}. More explicitly, every successive limit at fixed $\delta$ couples the displayed variables with their desired targets with equality outside an event of probability at most $\PP(H_\delta^c)$. Taking subsequences realizing the upper limits of weak distances proves the assertion for the iterated upper limit.
+
+\section{Reconstruction errors}
+In the same successive limits put $t_K=\sum_{i>K}p_i$. On $H_\delta$ the predicted law equals the law obtained from $\mathcal A_\infty$ by conditioning all sampled indices individually to lie in the first $K$ classes. This follows by continuity of the finite formula at $S>0$ and \eqref{e:match}. Thus its $D$ distance to $\mathcal A_\infty$ is at most $C t_K$, by coupling $r$ indices at cost at most $r t_K$ in error probability. The distance is always bounded by one.
+
+The prediction \eqref{e:actual} is a continuous function of the numerical data and finitely many binary marks. It is exactly right on $H_\delta$ when both limiting labels belong to the first $K$ classes, by \eqref{e:match} and exhaustion of the parts. The probability that one of the two labels lies outside these classes is at most $2\E t_K$ by exchangeability and the class frequencies. Thus every successive limit of the expected squared error is bounded by $8\E t_K+4\PP(H_\delta^c)$.
+
+Finally $M_r=0$ for odd $r$ by reversal. For even $r$ the finite squared error is
+\begin{equation}\label{e:hs}
+ \av{R_{12}^r}
+ -2\sum_{i\le K}\widehat p_i\av{(v\cdot u_i)^r}
+ +\sum_{i,j\le K}\widehat p_i\widehat p_j B_{ij}^r.
+\end{equation}
+The middle averages are included in our joint limits. To identify them use
+\begin{equation*}
+ a_i^r\av{(v\cdot u_i)^r}
+ =
+ \left\langle\prod_{b=2}^{r+1} X_{bi}^+ R_{1b}\right\rangle ,
+\end{equation*}
+where in the finite formula $a_i=a_{e_i}$, taken as zero on empty slots. By the empirical argument, on $H_\delta$ this converges in the joint representation to
+\begin{equation*}
+ (p_i/2)^r\sum_{j\ge1} p_j q_{ij}^r .
+\end{equation*}
+Indeed the $r$ marked labels must lie in the selected oriented part of class $i$, and the sign in the product from any first label disappears since $r$ is even. Averaging over ordered distinct labels gives the limit by the part frequencies and the negligible proportion of repeated labels. The first term in \eqref{e:hs} converges to $\sum_{i,j\ge1}p_i p_j q_{ij}^r$ by the ordinary empirical argument. Substitution in \eqref{e:hs} gives exactly
+\begin{equation*}
+ \sum_{i,j>K}p_i p_j q_{ij}^r\le t_K^2
+ \qquad\text{on }H_\delta.
+\end{equation*}
+Everywhere else the squared error is bounded by $(1+K)^2$, harmless as $\delta\downarrow0$ for fixed $K$. Now $\E t_K\to0$ by dominated convergence. This proves \eqref{e:estimate}. The simultaneous choices follow by diagonalization, treating finitely many orders at each stage and delaying the next increase of $K$ as needed.
+
+\paragraph{Data precision.}
+The construction can also use estimates $\widetilde C$ with a uniform error tending to zero in probability, provided the selected list uses only data independent of the test samples conditional on the disorder. To see this, at fixed $K,\delta,\epsilon$ discard pairs with estimated probability below a fixed cutoff $b>0$. Clip estimated probabilities to $[0,1/2]$ and project estimated vectors into the unit ball before forming the inner products. On eligible pairs the uniform errors of the numerical data then tend to zero in probability, since the exact denominators are bounded below by $2b$ with probability tending to one. Thus all successive-limit arguments carry over, with the lower comparison on $H_\delta\cap\{p_K>2b\}$ and the same upper bounds. Take $b\downarrow0$ together with $\delta$ after $\epsilon\downarrow0$ to obtain the same results. For example, averaging the two-spin products over $L_d$ independent training samples with $L_d/\log d\to\infty$ gives such data by Hoeffding's inequality and a union bound over $m^2$ entries.
+
+\begin{thebibliography}{9}\small
+\bibitem{local} EA project. \texttt{EA\_zero\_RPC.tex}.
+\bibitem{lop} P.~Lopatto. \emph{Parisi measure of the Sherrington--Kirkpatrick model with external field}. \href{https://arxiv.org/abs/2610.00127}{arXiv:2610.00127}, Appendix B.
+\bibitem{pins} EA project. \texttt{EA\_zero\_two\_pins.tex}.
+\bibitem{hier} EA project. \texttt{EA\_zero\_pinned\_hierarchies.tex}.
+\end{thebibliography}
+\end{document}

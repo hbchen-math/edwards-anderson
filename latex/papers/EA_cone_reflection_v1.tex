@@ -1,0 +1,153 @@
+\documentclass[11pt]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,microtype}
+\usepackage[a4paper,margin=1.04in]{geometry}
+\usepackage[colorlinks=true,allcolors=blue]{hyperref}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\numberwithin{equation}{section}
+\newcommand{\E}{\mathbb E}
+\newcommand{\PP}{\mathbb P}
+\newcommand{\R}{\mathbb R}
+\newcommand{\one}{\mathbf 1}
+\newcommand{\dd}{\,\mathrm d}
+\newcommand{\sgn}{\operatorname{sgn}}
+\newcommand{\osc}{\operatorname{osc}}
+\newcommand{\cH}{\mathcal H}
+\setlength{\emergencystretch}{1em}
+\newcommand{\calU}{\mathcal U}
+\newcommand{\calN}{\mathcal N}
+\newcommand{\calK}{\mathcal K}
+\newcommand{\calT}{\mathcal T}
+\title{Projection toward the opposite ground state\\
+\large Small flexibility, an orthogonal reflection and its output density}
+\author{EA project research note}
+\date{19 December 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+We give a directed sign reversal for a Gaussian Ising ground state. Project the disorder onto the optimality cone of its best opposite-pair word and reflect through that projection. A one-bond estimate bounds the expected squared displacement on a specified event. The output density is an integer counting faces. Every pair of distinct cuts active in any of the preimage faces must intersect. Consequently a failure estimate and a test for three intersecting cuts, both under ordinary disorder, suffice for the planar half level. Their required joint bound remains open.
+\end{abstract}
+
+\section{The reversal}
+
+Fix a connected finite graph with $m$ edges and standard independent Gaussian couplings $J$. Denote by $\calU$ the spin bond words. The sign of a word is the product of its two spins at distinct fixed probes $x,y$, and $f(J)$ denotes the sign of the optimizer of $J\cdot u$. Discard ties of words. Let $z=z(J)\in\calU$ be the maximizing word of opposite sign to $f(J)$ and put
+\begin{equation*}
+ G=\tfrac12\big(\max_{u\in\calU}J\cdot u-J\cdot z\big),\qquad
+ X=zJ ,
+\end{equation*}
+where multiplication of vectors is coordinatewise. For any edge set $D$ write $X(D)=\sum_{e\in D}X_e$. The all-plus chamber and the chamber with just the pair sign prescribed are
+\begin{align*}
+ K&=\{X:X(D)\ge0\text{ for every cut }D\},\\
+ K_0&=\{X:X(D)\ge0\text{ for every cut }D\text{ not separating }x,y\}.
+\end{align*}
+In these definitions cuts are edge boundaries of vertex sets. The vector $X$ belongs to $K_0\setminus K$. Let
+\begin{equation*}
+ L_*=\min\{|D|:D\text{ a cut and }X(D)<0\}.
+\end{equation*}
+Equivalently $L_*$ is the smallest number of differing bonds between $z$ and any word beating it. A minimizing set in this definition is an inclusion-minimal nonempty cut, by decomposition into disjoint minimal cuts.
+
+Let $P_K$ be Euclidean projection and define
+\begin{equation}\label{eq:map}
+ Y=2P_K X-X,\qquad J'=zY .
+\end{equation}
+The sign $f(J')$ is opposite to $f(J)$ almost surely, as shown below.
+
+\begin{theorem}[Size of the displacement]\label{thm:move}
+For $g>0$ and integer $1\le l\le m$,
+\begin{equation}\label{eq:dist}
+ \E\big[\|J'-J\|^2\one_{\{G\le g,\ L_*\ge l\}}\big]
+ \le 4\sqrt{2/\pi}\,\frac{mg^3}{l^2}.
+\end{equation}
+No planarity is needed.
+\end{theorem}
+
+\begin{proof}
+For an edge $e$, let $H_e$ be half the score deficit of the best word reversing the winning bond product at $e$. Fix all other couplings. If the best scores omitting the term at $e$ under the two bond signs are $M_e^+$ and $M_e^-$, then
+\begin{equation*}
+ H_e=|J_e-(M_e^--M_e^+)/2|,\qquad
+ \PP(H_e\le g)\le\sqrt{2/\pi}\,g .
+\end{equation*}
+Set $A=\{e:H_e\le g\}$. On the event in \eqref{eq:dist}, the word $z$ and every word beating it have score deficit at most $2g$. Where such a word differs from $z$, one of them must reverse the ordinary winner's bond product. Therefore every cut with $X(D)<0$ is contained in $A$. Its size is at least $l$, and $X(D)\ge-G\ge-g$. The vector $X+(g/l)\one_A$ belongs to $K$, since all other cut sums can only increase. The projection distance is bounded by the size of this particular shift. Taking expectations, using $\E|A|\le\sqrt{2/\pi}\,mg$ and multiplying by four for the reflection proves the claim.
+\end{proof}
+
+\section{The number of preimages}
+
+Let $\gamma$ be standard Gaussian measure and $\nu$ its conditional law on $K$. The input $X$ has the Gaussian law conditioned on $K_0\setminus K$ and $\gamma(K_0\setminus K)=\gamma(K)$. To see this, fix a possible opposite word $z$. In its gauge the event of choosing $z$ is exactly $K_0\setminus K$, up to null sets. All gauges preserve the Gaussian law. These events partition the disorder, as do the ordinary winning chambers indexed by the same words.
+
+Put $P=P_K X$ and $v=P-X$. Projection onto the intersection of the cut half-spaces gives
+\begin{equation}\label{eq:normal}
+ v=\sum_{D\in\mathcal F} c_D\one_D,\qquad c_D\ge0,\qquad
+ \mathcal F=\{D:D\text{ a minimal cut},\ P(D)=0\}.
+\end{equation}
+Here a minimal cut means an inclusion-minimal nonempty cut. Only those inequalities are needed, since every cut decomposes into disjoint minimal cuts. The formula is the normal cone condition for projection onto a polyhedron. In particular $v$ is coordinatewise nonnegative and $P=X+v$. Every nonempty nonseparating cut has strictly positive sum in $X$ almost surely, hence also in $P$, so every member of $\mathcal F$ separates the probes. As $Y=P+v$, all its cut sums are nonnegative. For each active $D$,
+\begin{equation}\label{eq:antisym}
+ Y(D)=v(D)=-X(D).
+\end{equation}
+
+For each fixed active family $\mathcal F$, the vector $P$ is the orthogonal projection of $X$ on the orthogonal complement of $\operatorname{span}\{\one_D:D\in\mathcal F\}$, by \eqref{eq:normal}. Thus $X\mapsto Y$ is a fixed orthogonal reflection on that piece. There are only finitely many pieces, so $Y$ is almost surely in the interior of $K$. This proves the sign reversal. Also $Y$ determines at most one preimage per active family.
+
+Restrict success to
+\begin{equation}\label{eq:suc}
+ G\le g,\qquad L_*\ge l,\qquad \|Y-X\|<a.
+\end{equation}
+The density $v_{\rm out}$ of successful $Y$ relative to $\nu$, without renormalization, equals the number of successful preimages almost everywhere. This follows from the piecewise orthogonal formula and equal normalizing probabilities. The same assertion holds after further measurable restrictions in the $X$ coordinates.
+
+\begin{lemma}\label{lem:cross}
+At almost every $Y$ all the distinct minimal cuts occurring in active families of successful preimages are pairwise intersecting. If their combined number is $j$, then $v_{\rm out}(Y)\le 2^j-1$. For each such cut $D$ and every successful preimage $X$ of this $Y$,
+\begin{equation}\label{eq:near}
+ |D|\ge l,\qquad |X(D)|\le\min\{g,a\sqrt{|D|}\}.
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+For a preimage $X_1$ where $D$ is active, \eqref{eq:antisym} gives $0<Y(D)=-X_1(D)\le g$, $|D|\ge l$ and $Y(D)<(a/2)\sqrt{|D|}$. For any other preimage $X=Y-2v$, $v\ge0$ and $2\|v\|<a$. Thus $X(D)\le Y(D)$, $X(D)\ge-g$ by optimality of the ordinary winner, and $X(D)>-a\sqrt{|D|}$. This proves \eqref{eq:near}.
+
+Suppose another cut $B$ is active in a preimage $X_2$ and $D\cap B=\varnothing$. Their union is a nonseparating cut. Hence
+\begin{equation*}
+ 0<X_1(D)+X_1(B)\le-Y(D)+Y(B).
+\end{equation*}
+The same argument at $X_2$ gives the reverse strict inequality, a contradiction. These statements hold off the finite union of null sets transferred by the orthogonal branches. Finally a preimage has a nonempty active family and is determined by it. This gives the count.
+\end{proof}
+
+\section{A test in ordinary disorder}
+
+Consider the averaged distinct-pair correlation in a side-$r$ window of a free Gaussian square. For an independent copy $Z$ of $J$ set
+\begin{equation*}
+ C(p)=\E f(J) f((1-p)J+\sqrt{p(2-p)}Z),\qquad
+ p_{1/2}=\inf\{p:C(p)\le1/2\}.
+\end{equation*}
+The same random probes are used throughout. In the next test $m$ is the number of bonds of the ambient square. Define $\calT(X)$ to be the event that three distinct, pairwise intersecting, minimal separating cuts satisfy \eqref{eq:near} at $X$.
+
+\begin{theorem}\label{thm:criterion}
+Suppose there are $g>0$, $1\le l\le m$ integral and $a>0$, varying with the windows, such that
+\begin{equation}\label{eq:scale}
+ a=o(r^{-1/2}),\qquad \frac{mg^3}{l^2a^2}=o(1)
+\end{equation}
+and
+\begin{equation}\label{eq:event}
+ \limsup\PP\big(\{G>g\}\cup\{L_*<l\}\cup\calT(X)\big)\le\tfrac14 .
+\end{equation}
+Then $r p_{1/2}\to0$.
+\end{theorem}
+\begin{proof}
+Use \eqref{eq:suc} and further require $\calT(X)$ to fail. The failure probability $\delta$ has limit superior at most $1/4$ by Theorem~\ref{thm:move} and Markov's inequality. Every successful output has at most three successful preimages by Lemma~\ref{lem:cross}. Thus $v_{\rm out}\le3$ almost everywhere and
+\begin{equation*}
+ \delta+\E_\nu\frac{(v_{\rm out}-1)_+^2}{v_{\rm out}+1}
+ \le\delta+\tfrac13(1-\delta).
+\end{equation*}
+Here $\nu$ is augmented by the independent probes and we used $(s-1)_+^2/(s+1)\le s/3$ for $0\le s\le3$.
+
+To apply the directed criterion of \cite[Theorem 1.1]{directed}, the ordinary input there is the disorder gauged by the actual winning word, with law $\nu$. From this input one recovers $X$ by gauging with the best opposite word in those coordinates. The resulting $X$ has the law used in Section 2. The actual and opposite gauges differ by a separating cut. Thus the pair of cone inputs in that criterion are neighbors at radius $a$ since $\|Y-X\|<a$. This gives an admissible directed proposal with cost of limit superior at most $1/2$, proving the assertion.
+\end{proof}
+
+\paragraph{Limit of the criterion.}
+The minimum $L_*$ ranges over all words beating the best opposite word. The distance between the two sector winners alone need not give this minimum. The three cuts in \eqref{eq:event} are tested at the input after the opposite gauge, and need not themselves be optimizing interfaces. We have not established \eqref{eq:scale} and \eqref{eq:event} jointly on growing squares.
+
+\begin{thebibliography}{9}
+\raggedright
+\bibitem{directed} EA project. \emph{Moving ordinary disorder across a change of ground state}, \texttt{EA\_directed.tex}, December 2026.
+\end{thebibliography}
+\end{document}

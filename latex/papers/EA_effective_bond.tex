@@ -1,0 +1,311 @@
+\documentclass[11pt]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,microtype}
+\usepackage[a4paper,margin=1in]{geometry}
+\usepackage[colorlinks=true,allcolors=blue]{hyperref}
+\newcommand{\E}{\mathbb E}
+\newcommand{\R}{\mathbb R}
+\newcommand{\PP}{\mathbb P}
+\newcommand{\tr}{\operatorname{tr}}
+\newcommand{\Var}{\operatorname{Var}}
+\newcommand{\Cov}{\operatorname{Cov}}
+\newcommand{\av}[1]{\langle #1\rangle}
+\newcommand{\dd}{\,\mathrm d}
+\newcommand{\pn}[1]{\|#1\|_{2,n}}
+\newcommand{\bn}[1]{\|#1\|_{1,n}}
+\newcommand{\one}{\mathbf 1}
+\newcommand{\op}{\mathrm{op}}
+\newcommand{\cP}{\mathcal P}
+\newcommand{\cA}{\mathcal A}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\numberwithin{equation}{section}
+\setlength{\emergencystretch}{1em}
+\title{Two adjustable fields and the effective interaction\\
+\large A statistic of the coupling through the remainder of the graph}
+\author{EA project research draft}
+\date{17 December 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+We vary the fields at both endpoints of a sampled edge in a Gaussian spin glass with diffuse variance profile. Under equality in the SK pressure bound, even for a constant external field, the expected squared connected correlation as a function of these two local fields is determined by a scalar Parisi kernel. Integrating over both variables removes the random effective fields. The resulting identity gives an explicit positive statistic of the effective coupling through the rest of the network whenever the Parisi measure is nontrivial.
+\end{abstract}
+\section{Local field changes}
+Let $S=S_n$ be symmetric, entrywise nonnegative with zero diagonal, $S\one\le\one$, $n^{-1}\one^\top S\one\to1$, $n^{-1}\tr S^2\to0$. The exponent is
+\[
+ H(\sigma)=\beta\sum_{i<j}\sqrt{S_{ij}}J_{ij}\sigma_i\sigma_j+
+ \sum_i H_i\sigma_i,
+ \qquad H_i=h+\sqrt v\,g_i,\qquad B=\beta^2>0,\quad h^2+v>0
+\]
+with independent standard normals. Write $\E_J$ for expectation conditional on the full vector $H$ of fields. Assume that the limiting expected pressure per site at this parameter is
+\[
+ \cP=\E\Phi(0,H_1)-\frac B2\int_0^1t\mu([0,t])\dd t,
+\]
+where $\mu$ is the scalar SK Parisi minimizer, $a=\min\operatorname{supp}\mu>0$, and
+\[
+ \partial_t\Phi=-\tfrac B2(\Phi_{xx}+\mu([0,t])\Phi_x^2),
+ \qquad \Phi(1,x)=\log(2\cosh x).
+\]
+For the diffusion $\dd Y_t=B\mu([0,t])\Phi_x(t,Y_t)\dd t+\beta\dd W_t$, $Y_0=x$, set
+\[
+ d_t(x)=\E_x\Phi_x(t,Y_t)^2,\qquad
+ K(x,y)=\Cov_{T\sim\mu}(d_T(x),d_T(y)),\qquad
+ L_t=\int_\R(1-d_t(x))\dd x.
+\]
+For $i\ne j$ let $C_{ij}(x,y)$ be the thermal covariance of the two spins with the fields at those two sites changed to $x$ and $y$, leaving all other fields unchanged. Given the disorder, the spin law on that pair is proportional to
+\begin{equation}\label{e:pair}
+ \exp\{(x+A_{ij})\sigma_i+(y+A_{ji})\sigma_j+J^*_{ij}\sigma_i\sigma_j\}.
+\end{equation}
+This defines real $A_{ij},A_{ji},J^*_{ij}$ independent of the two endpoint fields. Put
+\[
+ J^{\circ}_{ij}=J^*_{ij}-\beta\sqrt{S_{ij}}J_{ij},\qquad
+ f(z)=2z\coth(2z)-1,\qquad f(0)=0.
+\]
+The first quantity is the effective interaction when the direct edge has been removed.
+
+\begin{theorem}\label{t:main}
+For every compact set $D\subset\R^2$,
+\begin{equation}\label{e:response}
+ \frac1n\sum_{i\ne j}S_{ij}\E\sup_{(x,y)\in D}
+  \left|\E_J C_{ij}(x,y)^2-\tfrac13 K(x,y)\right|\to0.
+\end{equation}
+For $T\sim\mu$ the indirect interaction satisfies
+\begin{equation}\label{e:indirect}
+ \frac1n\sum_{i\ne j}S_{ij}\E\left|\E_J f(J^\circ_{ij})-\frac14\Var(L_T)\right|
+           \longrightarrow 0.
+\end{equation}
+The limiting statistic $\theta=\Var(L_T)/4$ is positive exactly when $\mu$ has more than one support point. In that case for every $0<\eta<\theta/2$,
+\[
+ \liminf_n\frac1n\sum_{i\ne j}S_{ij}\PP(|J^\circ_{ij}|>\eta)
+ \ge\frac{(\theta-2\eta)^2}{4B}.
+\]
+\end{theorem}
+
+\paragraph{Positive field variance.}
+By \cite[Theorem~1.1]{edge},
+\[
+ \frac1n\sum_{i\ne j}S_{ij}\E
+ \left|\E_J C_{ij}(H_i,H_j)^2-\tfrac13 K(H_i,H_j)\right|\to0 .
+\]
+For each pair the function inside the absolute value before evaluation at $(H_i,H_j)$ is independent of these two variables. Its Lipschitz constant is uniformly bounded. Indeed differentiating thermal averages costs at most twice the bound on the observable, and the scalar diffusion has bounded drift derivative and $|\Phi_{xx}|\le1$. A discrepancy exceeding $\epsilon$ anywhere on a fixed compact set would imply a discrepancy at least $\epsilon/2$ on a ball of fixed positive Gaussian probability, uniformly in the center. This proves \eqref{e:response} if $v>0$.
+
+\section{A constant external field}
+
+Suppose $v=0$, $h\ne0$. We condition on auxiliary labels while varying the edge intensities separately. The trial slopes will now depend on the labels at every site.
+
+Set $M=\Phi_x(0,h)\ne0$ and $(Dz)_{ij}=\sqrt{S_{ij}}(z_i+z_j)$ for $i<j$. Then $\|D\|_{\op}^2\le2$. For a small constant $\gamma>0$ realize the bonds as
+\[
+ J=\widehat J+\gamma DZ,\qquad
+ \widehat J\sim N(0,\Sigma),\quad \Sigma=I-\gamma^2 DD^\top,\qquad
+ Z\sim N(0,I_n)
+\]
+with independent residuals and labels. Put $s=\beta\gamma M$, $u=s^2<Ba/2$, $U_i=h+s Z_i$. For $t\ge a$ define
+\[
+ d_t^*(z)=\E[\Phi_x(t,Y_t)^2\mid Y_{u/B}=z],
+ \quad b^*(z)=\int d_t^*(z)\mu(\dd t),\quad
+ K^*(z,z')=\Cov_{T\sim\mu}(d_T^*(z),d_T^*(z')) .
+\]
+The conditional diffusion starts at the specified time and point. Heat flow up to $a$ gives $\E_Z d_t^*(x+sZ_1)=d_t(x)$, in particular $\E d_t^*(U_i)=t$ on the support. Write
+\[
+ b_i=b^*(U_i),\qquad d_i(r)=d^*_{q(r)}(U_i),\qquad R_{ij}=\int_0^1 d_i(r)d_j(r)\dd r
+\]
+with $q$ the quantile function of $\mu$.
+
+The restriction
+\[
+ \cA_\epsilon=\{\sigma:\pn{S\sigma-M\one}\le\epsilon\},
+ \qquad \pn z=\|z\|_2/\sqrt n
+\]
+has expected Gibbs mass tending to one under the original law by \cite[Section~3]{moment}. For $c(\sigma)_{ij}=\sqrt{S_{ij}}\sigma_i\sigma_j$ the identity $D^\top c(\sigma)=\sigma(S\sigma)$ shows that the revealed contribution can be replaced on the band by $s Z\cdot\sigma$ with error at most $n\beta\gamma\epsilon\pn Z$. Also
+\begin{equation}\label{e:cov}
+ \left|B\gamma^2 c(\sigma)^\top DD^\top c(\tau)-u\sigma\cdot\tau\right|
+ \le 2n B\gamma^2\epsilon\qquad(\sigma,\tau\in\cA_\epsilon).
+\end{equation}
+
+\begin{lemma}\label{l:upper}
+Complete $S$ on the diagonal by its row deficits to obtain $S_0$. For any symmetric $T$ with $|T_{ij}|\le S_{ij}$, $|y_i|\le1$, and small real $r$, put $S'=S_0+rT$ and $\delta_i=-u+r y_i$. Given the labels consider a centered Gaussian process on the band with covariance within $n\eta$ uniformly of
+\[
+ \tfrac B2(\sigma\tau)^\top S'(\sigma\tau)+\sum_i\delta_i\sigma_i\tau_i .
+\]
+Here $\sigma\tau$ is the coordinatewise product. The covariance of the actual process must be positive semidefinite. With deterministic linear term $U\cdot\sigma$ its expected log sum per site obeys
+\begin{equation}\label{e:upper}
+ p_{\rm band}\le\cP+\frac{Br}{4n}\sum_{ij}T_{ij}(1-R_{ij})
+                      +\frac{r}{2n}\sum_i y_i(1-b_i)
+                      +C(r^2+\eta)+e_n(Z),
+\end{equation}
+where the nonnegative error tends to zero in probability over the labels. One error works for all the indicated choices. The estimate holds for sufficiently small $\gamma$ fixed first.
+\end{lemma}
+\begin{proof}
+We adapt the signed comparison of \cite[Section~2]{moment} to site-dependent slopes. Set $w=1/(k+1)$ and take quantile meshes $a\le q_1\le\cdots\le q_k\le1$ for $\mu$. For nonnegative ordered paths write $(x,z)_w=w\sum_j x_j z_j$, and $[x,z]$ for this inner product averaged over sites. Put
+\[
+ A_j=Bq_j-u,\qquad
+ \Psi_i(x)=x_k/2-\phi_{0,x}(U_i),\qquad
+ D_i=2\nabla\Psi_i(A),\qquad \lambda_i=D_i\sqrt A .
+\]
+Here $\phi_{0,x}$ integrates $\log(2\cosh)$ backwards in Gaussian increments of variances $x_j-x_{j-1}$ at log moment parameters $jw$, with $x_0=0$. We use $D_i$ for a scalar path only in this proof. Its coordinates are in $[c_*,1]$ uniformly, for some $c_*>0$. Indeed the first increment has variance at least $Ba/2$. The conditional slopes at that increment are odd, increasing, and bounded away from zero on $[1,\infty)$ uniformly in the later increments by the lower Hessian bound on compacts in \cite[Lemma~2.1]{coupled}. The absolute value of the first Gaussian displacement plus $U_i$ has a uniformly positive probability of exceeding one, and the exponential tilt by the even increasing scalar function can only increase this probability. The squared response is nondecreasing in the level. In particular $\min\lambda_{ij}\ge c_0>0$ uniformly.
+
+Use
+\begin{align*}
+ V(t,x)={}&\frac1n\sum_i\{\Psi_i(A)-(D_i,A)_w\}\\
+ &+\min_z\left\{\tfrac12[z,x+t\delta]+\tfrac12[\lambda^2/z,1]
+                         +\tfrac{Bt}4[z,S'z]\right\}
+\end{align*}
+over ordered rows in $[2m,2]$ with $2m<\min(c_*,c_0/\sqrt{2B})$. Require $|r|<1/4$ and $u+|r|\le\min(Bm/2,B/8,c_0^2/8)$. In the logarithms of $z$ the objective is uniformly strongly convex since $\lambda^2/z+t\delta z$ has second derivative at least $c_0^2/2-2(u+|r|)$. Thus the minimizer is unique, Lipschitz in $x$, and the two derivatives of $V$ are $z/2$ and $[z,\delta]/2+B[z,S'z]/4$.
+
+At time zero and $\max_i x_{ik}\le2B$,
+\begin{equation}\label{e:start}
+ V(0,x)\le n^{-1}\sum_i\Psi_i(x_i).
+\end{equation}
+Indeed $\Psi_i$ is convex in the square roots of the path even at field zero, by \cite[Section~2]{hetero}. In the block calculation of \cite[Section~3]{hetero} the unconstrained positive ordered minimizer of the one-row objective gives a nondecreasing path $p=\lambda_i^2/z^2$ whose consecutive constant-$z$ blocks have the same sums as $x_i$ and no larger final partial sums. Hence $0\le p\le2B$ and the lower cutoff is inactive. Clipping $z$ above at two replaces $p$ by $\widetilde p=\max(p,\lambda_i^2/4)$, still a path in this range. The value at the clipped trial is at most $\Psi_i(\widetilde p)+(z,p-\widetilde p)_w/2$ by the square-root support inequality at $A$. This is at most $\Psi_i(p)$ since $z=2$ wherever the path increased and the gradient is bounded by $1/2$. The final-sum order gives $\Psi_i(p)\le\Psi_i(x_i)$. Approximate zero increments by positivity if needed.
+
+At time one evaluate at $x=0$. The gradient in logarithms at the admissible point $z_i=D_i$ is $D_i(\delta_i+B(S'D)_i-A)/2$. Strong convexity therefore bounds the minimum below by the value at this point minus $C\|\delta+B S'D-A\|^2\le C'(r^2+\|S_0 D-q\|^2)$ in the norm of $[\cdot,\cdot]$, with $q$ denoting the mesh. Consequently
+\begin{equation}\label{e:finish}
+ V(1,0)\ge\overline{\Psi_i(A)}-\tfrac12[D,A]+\tfrac12[D,\delta]+\tfrac B4[D,S'D]
+                      -C'\big(r^2+\|S_0D-q\|^2\big).
+\end{equation}
+Use the indicated Gaussian process scaled by $\sqrt t$ at level one, the terminal band restriction and independent Gaussian site increments. The corrected negative log sum per site is
+\[
+ \mathcal F(t,x)=tB\one^\top S'\one/(4n)+t\bar\delta/2+
+           (2n)^{-1}\sum_i x_{ik}-X_0^{\rm rec}/n .
+\]
+With $p_{ij}$ the tilted mean square of the spin mean after integrating future levels and $\mathcal L_j$ the normalized $S'$-weighted average of squared conditional spin-pair means, Gaussian differentiation gives
+\[
+ \nabla_x\mathcal F=p/2,\qquad
+ \partial_t\mathcal F\ge\tfrac B4\sum_j w\mathcal L_j+\tfrac12[p,\delta]-\eta.
+\]
+Indeed the self covariance cancels the two deterministic time terms. Each pair of configurations in the derivative belongs to the band.
+
+Add to $\mathcal F-V$ the penalties
+\[
+ \mathcal D=\frac{\|x-(1-t)(B S'z'+\delta)\|^2}{2\tau},
+ \quad R_\rho=\frac\rho n\sum_i x_{ik}
+ -\frac\rho{2nk}\sum_{i,j}\log(x_{ij}-x_{i,j-1}),\qquad T_0t,
+\]
+and minimize over time, positive increments and ordered $z'$ with entries in $[m,3/2]$. Each moving profile before multiplication by $1-t$ lies in $[0,2B]$ by the choices above and the row bounds $3/4\le(S'\one)_i\le5/4$. As in \cite[Lemma~5.1]{coupled}, at fixed $\tau,\rho>0$ and mesh, stationarity gives positive uniform lower bounds on the increments. Pairing the equation $(p-z)/2+\nabla\mathcal D+\nabla R_\rho=0$ row by row with $x_i$ first bounds its row norm. Taking the derivative in a single increment then bounds its reciprocal. The Lipschitz gradient of $V$ gives the required upper quadratic contact estimate for the log sum. Thus at a positive minimizing time
+\[
+ \sum_jw\mathcal L_j\ge[p,S'p]-8\sqrt w(1+\log(k+1))-o(1).
+\]
+For this application use $S'/2$ in \cite[Sections~3--4]{direct} and multiply the result by two. The proof there only needs row sums at most one in the net and moment bounds, nonnegative entries, $n^{-1}\tr (S')^2=o(1)$ and $n^{-1}\tr S'=o(1)$. The independent site increments and bounded spin variables are unaffected by the restriction. The contact constants are uniform in the labels, restrictions and covariance errors.
+
+Vary $z'$ toward $z''=(p+z)/2$, or choose $z'=z''$ at $t=1$. The time derivative of the minimized expression with the other variables fixed is bounded below by
+\[
+ T_0-[BS'z''+\delta,\nabla R_\rho]-2B\sqrt w(1+\log(k+1))-\eta-o(1).
+\]
+The pairing is at most $2B\rho$ by monotonicity and nonnegativity of the direction. Choosing $T_0$ above the errors by a fixed positive margin excludes a positive minimizing time. At zero replace $x$ by $BS'z'+\delta$ at cost $\mathcal D+2\tau$ by the gradient bounds. Enlarge the spin sum and apply \eqref{e:start}. At time one test with $x_{ij}=j\xi$, then send $n$ to infinity, $\rho$ and the margin to zero, $\xi$ to zero, $\tau$ to zero, and finally refine the mesh. Jensen at time one bounds the expected log sum by $X_0^{\rm rec}$.
+
+In these limits $D_i$ converges in expected path norm to $d_i$ by the scalar mesh approximation of \cite[Lemma~2.1]{edge} applied from time $u/B$. The omitted first interval has vanishing length. The estimate $\E\|S_0 D-\E D\|^2\le n^{-1}\tr S_0^2$ and $\E d_i=q$ show that the last path error in \eqref{e:finish} vanishes. The scalar average $\overline{\Psi_i(A)}$ tends to $(B-u)/2-\Phi(0,h)$ by heat flow up to $u/B$ and the law of large numbers. These convergences hold in probability. Thus the zeroth-order terms in the pressure upper bound obtained from \eqref{e:finish} tend to $B/4-u/2-(B-u)/2+\Phi(0,h)+B\int q^2/4=\cP$. The linear terms give exactly \eqref{e:upper}. Errors involving $T,y$ in replacing the finite slopes by their limits are bounded by constants times the average absolute errors using the row bounds. The contact estimates are uniform since any violating sequence with the stated uniform constants would contradict the same contact estimate along that sequence. This proves the lemma.
+\end{proof}
+
+\section{Conditional edge response in the projected model}
+
+Keep $v=0$. Let $m_{ij}=\av{\sigma_i\sigma_j}$ and $m_i=\av{\sigma_i}$ at the original field $h$. We show
+\begin{equation}\label{e:conditional}
+ \frac1n\sum_{i\ne j} S_{ij}\E_Z
+ \left|\E_{\widehat J} C_{ij}(h,h)^2-\tfrac13 K^*(U_i,U_j)\right|\to0 .
+\end{equation}
+Here $C_{ij}(h,h)$ is evaluated on the actual bonds $\widehat J+\gamma DZ$. We detail both the bond and the site derivative.
+
+\paragraph{Varying the residual covariance.}
+For any symmetric $|T_{ij}|\le S_{ij}$ chosen from the labels, let $L$ be diagonal on edges with entries $L_{ij,ij}=T_{ij}/S_{ij}$ on positive edges and zero otherwise. On the band keep the exact revealed term and replace the residual covariance by $\Sigma+r L$, positive definite for small $|r|$. The conditional expected log sum per site is denoted by $P_\epsilon(r)$. A diagonal completion of the undeformed covariance can be implemented by an independent Gaussian constant, which leaves this expected log sum unchanged. By \eqref{e:cov}, the bound \eqref{e:upper} applies with $y=0$, additional cost $C\epsilon(1+\pn Z)$, and $\eta=O(\epsilon)$.
+
+At zero, $P_\epsilon(0)\to\cP$ in probability. Indeed the conditional unrestricted pressure concentrates by Jensen from the full pressure in Gaussian bonds. Its mean tends to $\cP$ by hypothesis. The expected restriction loss is $o(1)$ by the band estimate, splitting according to whether the Gibbs mass of the band is at least half and using the bounded second moment of the normalized maximum absolute energy on the complement. Also
+\[
+ P_\epsilon(r)\ge P_\epsilon(0)+rP_\epsilon'(0)-Cr^2,\qquad
+ P_\epsilon'(0)=\frac B{4n}\sum_{ij}T_{ij}(1-\E_{\widehat J}(m_{ij}^\epsilon)^2),
+\]
+where the superscript indicates the restricted Gibbs average. To see the lower estimate, realize the deformed residual by applying $\Sigma^{1/2}(I+r\Sigma^{-1/2}L\Sigma^{-1/2})^{1/2}$ to standard normals. The second-order remainder has operator norm $O(r^2)$ uniformly and hence contributes at most $Cnr^2$ in expected supremum by the Gaussian maximum bound on $2^n$ configurations. Use convexity on the affine part. The derivative is direct Gaussian differentiation.
+
+Taking $T_{ij}=S_{ij}\operatorname{sign}(R_{ij}-\E_{\widehat J}m_{ij}^2)$ in the upper and lower estimates gives
+\begin{equation}\label{e:edge}
+ \frac1n\sum_{ij}S_{ij}\E_Z\left|\E_{\widehat J}m_{ij}^2-R_{ij}\right|\to0 .
+\end{equation}
+In detail, the conditional band and full pair moments agree up to a total variation error vanishing in probability by the band estimate. At each fixed $r>0$ the discrepancy is therefore bounded by $C(r+\epsilon/r)+o_{\PP}(1)$ since $\pn Z\to1$. Send $\epsilon$ to zero and then $r$ to zero. Boundedness gives convergence in mean.
+
+\paragraph{Site probes.}
+Let $X_i^{ab}=\sigma_i^a\sigma_i^b$ for replicas at the same disorder and define
+\[
+ F_i=\sigma_i^1 (D^\top\Sigma^{-1}\widehat J)_i,
+ \qquad k_i=\beta M(1-b_i).
+\]
+Let $P=P(Z)$ have nonnegative entries, row and column sums at most one and $\tr(P^\top P)/n\to0$ in probability. We claim
+\begin{equation}\label{e:score}
+ \frac1n\E\|P(F-k)\|_1\to0 .
+\end{equation}
+Add $r y\cdot F$ to the exponent, with $|y_i|\le1$. The new covariance has first-order change
+\[
+ r\beta\sum_i y_i\sigma_i\tau_i\big((S\sigma)_i+(S\tau)_i\big).
+\]
+This follows from $\Sigma\Sigma^{-1}=I$. The quadratic change has absolute value at most $Cnr^2$ because $\Sigma^{-1}$ and $D$ have bounded operator norms. Thus \eqref{e:upper} applies with $T=0$, $\delta_i=-u+2r\beta M y_i$ and $\eta\le C(\epsilon+r^2)$, rescaling $r$ by a fixed constant as needed. Subtracting the conditional original unrestricted pressure shows that the restricted log sum for the centered probe $r y\cdot(F-k)$, divided by $n$ and compared with the unrestricted original log sum, has conditional expectation at most
+\[
+ C(r^2+\epsilon)+o_{\PP}(1)
+\]
+uniformly over all probes. At fixed $r$ both normalized log sums are $O(n^{-1/2})$-Lipschitz in standard normals generating the residual array. For any $d>0$ choose $r>0$ and then $\epsilon>0$ so that the bound is less than $rd/2$ on a label event of probability tending to one. Gaussian concentration and exponential Markov now give conditional probability at most $e^{-c_d n}$ for a sample in the band with $y\cdot(F-k)>nd$, uniformly in the probes. Take an internal net of $P^\top[-1,1]^n$ at each fixed normalized accuracy. Its size is $\exp(o(n))$ on a label event with probability tending to one, by singular-value truncation. The supremum of the centered probes is $\|P(F-k)\|_1$. Remove the band, bound the net error and the exceptional events by the uniform second moment of $\pn{F-k}$, then decrease the accuracy and $d$ to zero. This proves \eqref{e:score}.
+
+Conditional Gaussian integration by parts in $\widehat J$ gives, for $\mathcal G_l$ generated by the labels and the first $l$ full replicas,
+\[
+ \E[F_i\mid\mathcal G_l]=\beta\E\left[
+ (S\sigma^1)_i+\sum_{a=2}^l X_i^{1a}(S\sigma^a)_i
+       -l X_i^{1,l+1}(S\sigma^{l+1})_i\,\middle|\,\mathcal G_l\right].
+\]
+The covariance $\Sigma$ again cancels the inverse. After applying $P$, all $(S\sigma^a)_i$ may be replaced by $M$ with vanishing mean error in normalized $\ell^1$ by the band estimate. Divide by $\beta M$ and use \eqref{e:score} to obtain
+\[
+ \frac1n\E\left\|\E[P X^{1,l+1}\mid\mathcal G_l]
+       -\frac1l P\Big(b+\sum_{a=2}^l X^{1a}\Big)\right\|_1\to0 .
+\]
+As in \cite[Section~4]{edge}, applying $l=1$ to identical rows with entries $n^{-1}\one_{\{\E_{\widehat J}m_i^2>b_i\}}$ and their complementary selectors gives vanishing site error for $\E_{\widehat J}m_i^2-b_i$. For $l=2$ test by $X_i^{12}$ in row $i$ with arbitrary $0\le P_{ij}\le S_{ij}$ and use \eqref{e:edge}. The conditional expectation of $m_i m_j m_{ij}$ agrees with $(b_i b_j+R_{ij})/2$ in edge-weighted mean absolute error by taking positive and negative selectors. For $l=3$ start at replica three and test by the same spin product. This gives $(2b_i b_j+R_{ij})/3$ for the conditional expectation of $m_i^2 m_j^2$. Expansion of the square proves \eqref{e:conditional}.
+
+\paragraph{Shifting two labels.}
+For a fixed pair $(x,y)$ put $p=(x-h)/s$, $q'=(y-h)/s$. Multiply the conditional discrepancies in \eqref{e:conditional} by
+\[
+ \exp\{pZ_i+q' Z_j-(p^2+(q')^2)/2\}
+\]
+before integrating the labels. This preserves vanishing averaged absolute error by boundedness and Cauchy--Schwarz, since $i\ne j$. On the right these shifts give precisely $K(x,y)/3$ after averaging, by the heat identity for $d_t^*$. In the actual Gibbs exponent they add
+\[
+ (x-h)\sigma_i(S\sigma)_i/M+(y-h)\sigma_j(S\sigma)_j/M .
+\]
+Replacing the factors $(S\sigma)_i/M,(S\sigma)_j/M$ by one costs vanishing expected error averaged over edges. In fact for each bounded observable the two normalized averages differ by at most a fixed constant times the original thermal mean of $|(S\sigma)_i-M|+|(S\sigma)_j-M|$, using boundedness of both exponents. Apply the band estimate, the row bounds and symmetry, and use a telescoping sum for products of means. This proves \eqref{e:response} for fixed $(x,y)$. The uniform Lipschitz bound and finite nets give the compact-set result.
+
+\section{The integrated kernel}
+For a fixed realization of \eqref{e:pair}, abbreviate $J^*_{ij}=z$, $p=\tanh z$, $t=\tanh(y+A_{ji})$. Summing over the second spin gives the first spin mean
+\[
+ \tanh\big(x+A_{ij}+\operatorname{atanh}(p t)\big).
+\]
+Differentiating in $y$ gives $C_{ij}(x,y)$. Integrating its square first in $x$ and then in $y$ yields
+\begin{align*}
+ \int_{\R^2} C_{ij}(x,y)^2\dd x\dd y
+ &=\frac43\int_{-1}^1\frac{p^2(1-t^2)}{(1-p^2t^2)^2}\dd t
+ =\frac43\left((1+p^2)\frac{\operatorname{atanh}p}{p}-1\right)
+ =\frac43 f(z).
+\end{align*}
+For the middle integral decompose its numerator as $(p^2-1)(1+p^2t^2)/2+(1+p^2)(1-p^2t^2)/2$ and integrate the first term using the derivative of $t/(1-p^2t^2)$. At $p=0$ take continuity.
+
+We justify passing to the full plane. The cavity field at $i$ with any fixed field at $j$ is an odd $\beta$-Lipschitz function of the independent standard Gaussian bonds incident to $i$ conditional on all other inputs. This follows by differentiating the half log ratio of the spin sums at $i$ and using the row bound. Thus that cavity field has conditional exponential moment at $t$ at most $e^{Bt^2/2}$. Writing $\xi$ for this cavity field, the first spin variance is $\operatorname{sech}^2(x+\xi)$. The conditional expectation of its square is at most $16 e^{8B-4|x|}$. The same bound holds for the second spin with $y$. The covariance inequality and Cauchy--Schwarz thus give
+\[
+ \E_J C_{ij}(x,y)^2\le16e^{8B-2|x|-2|y|}
+\]
+uniformly in all other fields. Also $1-d_t(x)\le 1-\Phi_x(0,x)^2\le C_B e^{-2|x|}$ since the scalar slope is a martingale and the drift of its spatial argument is bounded by $B$. Thus $L_t$ is finite and bounded. Fubini gives
+\[
+ \int_{\R^2} K(x,y)\dd x\dd y
+ =\int_{\R^2}\Cov_{T\sim\mu}(1-d_T(x),1-d_T(y))\dd x\dd y
+ =\Var(L_T).
+\]
+Taking the absolute difference of the integrals inside the edge average and bounding it by the integral of absolute differences, dominated convergence in \eqref{e:response} proves \eqref{e:indirect} for $J^*_{ij}$. The function $f$ has bounded derivative by its Taylor expansion at zero and its asymptotics at infinity. Replacing $J^*_{ij}$ by $J^\circ_{ij}$ costs at most
+\[
+ C\beta n^{-1}\sum_{ij}S_{ij}^{3/2}\le C\beta\sqrt{n^{-1}\tr S^2}\to0.
+\]
+Finally $\partial_t d_t(x)=B\E_x\Phi_{xx}(t,Y_t)^2>0$ by the martingale derivative formula. Hence $L_t$ is strictly decreasing and its variance is positive precisely for a nonsingleton measure. For the probability estimate, the indirect coupling is half the difference of two cavity fields at $i$ with the direct edge deleted and spin $j$ fixed first to $+1$ and then to $-1$. Conditional on the fields and the nonincident bonds it is odd and $\beta$-Lipschitz in the incident standard normals. Thus $\E_J(J^\circ_{ij})^2\le B$. Since $0\le f(z)\le2|z|$, splitting at $\eta$ and applying Cauchy--Schwarz in the joint edge and disorder average gives
+\[
+ \theta+o(1)\le2\eta+2\sqrt{B}\left(\frac1n\sum_{ij}S_{ij}\PP(|J^\circ_{ij}|>\eta)\right)^{1/2}.
+\]
+This proves Theorem~\ref{t:main}.
+
+\begin{thebibliography}{9}
+\bibitem{edge} EA project. The susceptibility on an edge at identical disorder. \texttt{EA\_edge\_kernel.tex}.
+\bibitem{moment} EA project. The mean site overlap in a constant field by varying the bond covariance. \texttt{EA\_constant\_field\_moment.tex}.
+\bibitem{coupled} EA project. A coupled Parisi upper bound on diffuse graphs with a constant or Gaussian external field. \texttt{EA\_coupled\_trial.tex}.
+\bibitem{hetero} EA project. Parisi upper bounds at every self-consistent path for heterogeneous spin glasses. \texttt{EA\_heterogeneous\_upper.tex}.
+\bibitem{direct} EA project. A direct Parisi upper bound by Gaussian differentiation on diffuse variance profiles. \texttt{EA\_direct\_Parisi\_upper.tex}.
+\end{thebibliography}
+\end{document}

@@ -1,0 +1,347 @@
+\documentclass[11pt]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,booktabs,microtype}
+\usepackage[a4paper,margin=1.08in]{geometry}
+\usepackage[colorlinks=true,allcolors=blue]{hyperref}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{proposition}[theorem]{Proposition}
+\newcommand{\E}{\mathbb E}
+\newcommand{\PP}{\mathbb P}
+\newcommand{\R}{\mathbb R}
+\newcommand{\Var}{\operatorname{Var}}
+\newcommand{\tr}{\operatorname{tr}}
+\newcommand{\op}{\mathrm{op}}
+\newcommand{\HS}{\mathrm{HS}}
+\newcommand{\one}{\mathbf 1}
+\newcommand{\av}[1]{\langle #1\rangle}
+\newcommand{\dd}{\,\mathrm d}
+\numberwithin{equation}{section}
+\setlength{\emergencystretch}{1em}
+\newcommand{\Cov}{\operatorname{Cov}}
+
+\newcommand{\T}{\mathsf T}
+\newcommand{\Lo}{\mathsf L}
+\newcommand{\Hi}{\mathsf H}
+\newcommand{\Df}{\mathsf D}
+\newcommand{\Er}{\mathsf E}
+\title{Counting rare overlap profiles by normalized sampling\\
+\large A differential inequality below the resolution of the terminal average}
+\author{EA project research notes}
+\date{December 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+Suppose a selected class of high-energy overlap profiles has a single distinguishable tag, up to errors of arbitrarily high polynomial order among three ordinary replicas. We bound the probability of the class by order $d^{-1+\delta}$. The key is to sample the class conditionally with a regularizing mass $\exp(-d^{1-\delta})$. Exceptional noncopies in an ordinary star might dominate under the new sampling rule. A second prediction, applied to two different observed tags, bounds the derivative of this exceptional probability by its ordinary size. This permits integration through an interval of length $d^{1-\delta}$ in the logarithmic parameter. Using the ordering theorem for incident tags, we obtain a bound $d^{-1/2+\delta}$ on the expected sum of squared directional differences. The result uses the positive-variance Gaussian Edwards--Anderson model and the cited finite-accuracy estimates.
+\end{abstract}
+
+\section{Notation and assertions}
+We use the assumptions of \cite{poly,tag}. The graph is a product of $d$ cycles of lengths at least three. In the Ising exponent the independent Gaussian bond coefficients have law $N(0,\beta^2/(2d))$ and the independent site fields have law $N(h,v)$ with $\beta,v>0$, $|h|\le4\sqrt v/3$, also allowing any means covered by all the cited estimates. Choose a set of between $d/3$ and $2d/3$ active axes and set $k=\lfloor d/\log^4d\rfloor$. Use the projected field $P$ of \cite[Theorem 1.1]{poly}, bounded by a fixed constant $K\ge1$, and its positive semidefinite approximation $Q$ of \cite[Theorem 4.1]{poly}.
+Each is a function of the disorder and a pair of samples. The expectation $\E$ uses the ordinary disorder and replicas sampled independently from the Gibbs law $\nu$ given this disorder. The first label is called the anchor. Write $\mu$ for the limiting one-site overlap law and $a_*$ for the minimum of its support.
+
+Fix a smooth function $\psi$ as in \cite[Section 3]{copy}, bounded by one, with derivative in $[0,1]$, zero up to a fixed level $e>a_*$ and strictly increasing above it in $[-1,1]$. We take a smooth bounded continuation to the real line, with bounded derivatives of each fixed order. At a site $x$, for each of a set of active directions take $1\le h_i\le k/8$. For $U=P^{ab}$ the profile at all sites being used, put
+\[
+ D_i(U)=\psi(U(x+h_i e_i))-\psi(U(x-h_i e_i)),\qquad
+ E(U)=\sum_iD_i(U)^2.
+\]
+Here $e_i$ denotes the corresponding unit vector. Use the same notation for $Q^{ab}$. A fixed choice of $\psi$ flat above $1$ can also be used when strictly increasing up to $1$.
+
+\begin{theorem}\label{t:main}
+For every $\delta>0$ the field parameters can be chosen so that uniformly in $x$ and the deterministic list of directions and lengths,
+\begin{equation}\label{e:energy}
+ \E E(P^{12})+\E E(Q^{12})\le d^{-1/2+\delta}.
+\end{equation}
+The same fields work for all these lists. Both fields are $o(1)$ in ordinary second norm from the nearest-neighbor overlap, uniformly over all positions.
+\end{theorem}
+
+The proof uses \cite[Theorem 1.1]{tag} for ordinary labels. In particular it does not require that theorem under a rare conditional law. We first develop the predictions used for such laws. All small errors denoted by $\mathcal E$ are bounded in absolute value by any prescribed inverse power by choosing the fixed parameters of the construction sufficiently large. We will use only polynomial sums, products with polynomial coefficients and fixed powers of such errors.
+
+\section{Predictions with normalized sampling}
+Write $U(\sigma)=P^{1,\sigma}$ for the profile formed from the anchor and a sample $\sigma$. All profiles in this section are projected. Fix a function $0\le B\le1$ of the profile with polynomial Lipschitz bound, using at most polynomially many sites. For $t>0$ put
+\[
+ p=\nu[B(U)],\quad R=(1+tp)^{-1},\quad
+ \lambda=tp R,\quad
+ \nu_B(d\sigma)=p^{-1}B(U(\sigma))\nu(d\sigma).
+\]
+The first three quantities depend on the disorder and the anchor. When $p=0$, define $\nu_B=\nu$. A subscript $B$ on an expectation means that the indicated leaves are independently sampled with law $\nu_B$ conditionally on these same data. Thus $\E_B$ keeps the ordinary law of the disorder and the anchor. For a fresh score $f$ of the anchor and one leaf, put $\bar f=\nu[f(U)]$, $\bar f_B=\nu_B[f(U)]$, and $m_f=\E f(P^{12})$.
+
+\begin{lemma}\label{l:normalized}
+Fix $0<\kappa<1$. For $w=1,2$, take $w$ leaves $U_j=U(\sigma^j)$, $2\le j\le w+1$, and any old projected mark $F$ of the anchor and these leaves with polynomial supremum and Lipschitz bounds. Let $f$ be a product of a fixed number of fixed smooth functions with bounded derivatives on $[-K,K]$, on a fixed number of profile sites whose pairwise differences are on active axes and of graph length at most $k$. Uniformly for $1\le t\le\exp(d^\kappa)$,
+\begin{align}
+ \E_B\lambda^w F\left[
+ (1+w-w\lambda)\bar f+w\lambda\bar f_B
+ -\sum_{j=2}^{w+1}f(U_j)-m_f\right]=\mathcal E .
+ \label{e:normalized}
+\end{align}
+Polynomially many tests may be summed with old polynomially bounded Lipschitz coefficients, interpreting $m_f$ in each term by keeping these coefficients fixed. All polynomial bounds and needed fixed degrees can be prescribed in advance.
+\end{lemma}
+
+\begin{proof}
+First consider the connected deletion with a terminal list from \cite[Section 3]{poly} for the sites used in $f$. Let $T$ denote a bounded score on the terminal products for the anchor and a leaf. At fixed geometry use the identity of \cite[Theorem 1.1]{proj} with $1+w$ distinguished labels and $j$ repeated factors $1-B(U)$ on further labels. The initial mark is
+\[
+ F\prod_{i=2}^{w+1}B(U_i).
+\]
+Use arbitrary bounded normalization for polynomial suprema. Multiply by $t^w$ times the probability that the sum of $w$ independent geometric variables on the nonnegative integers of mean $t$ equals $j$. Sum over $j$, truncating first at $\lceil\exp(3d^\kappa)\rceil$. The tail and its first moment, even after multiplying by $t^w$, are smaller than every inverse power by a union bound and geometric decay. The bridge has error $e^{-cd}$ before multiplication. Its budget holds because the number of distinguished labels is fixed, the size of the deletion is $O(k)$, the number of terminals is $O(k)$ and the logarithm of the list length is $o(d)$.
+
+Integrating the repeated factors gives the generating function $R^w$. The contribution of the $j$ new-minus-repeated terms, before the factor $t^w$ and the initial mark, is
+\[
+ wtR^{w+1}\big(\nu[B T]-p\nu[T]\big).
+\]
+This follows by differentiating the generating function. After conditioning the $w$ leaves on $B$, the resulting identity has the form \eqref{e:normalized} under the deleted law, with $T$ in place of the fresh and old scores, and the deleted-law terminal mean for $m_f$. The mean of the initial weighted mark $\E_{D,B}\lambda^w F$ multiplying that marginal can be replaced by $\E_B\lambda^w F$ by the same summation of the comparison of means in \cite{proj}.
+
+\paragraph{Uniform terminal moments.}
+Every term at issue is a bounded test on the anchor, at most three leaves drawn from $\nu_B$ and at most one ordinary extra leaf, multiplied by $\lambda^aR^b$, with $a$ the number of leaves drawn from $\nu_B$ and $b=0$ or $1$. Indeed $1+w-w\lambda=1+wR$ and $w\lambda$ multiplies the term with an additional restricted leaf. The marginal uses $a=b=0$. We claim that the moment formula of \cite[Section 3]{poly} holds with these weights, uniformly in $t$. Explicitly for a fixed list of distinct terminal indices corresponding to profile sites $x_{i_1},\ldots,x_{i_j}$, with raw terminal signs $T_c$ on a tested pair $1,u$, and a bounded projected mark $G$ on the indicated labels, the formula is
+\begin{align}
+ \E_\circ\E_{D,B}\lambda^a R^b G\prod_{c=1}^j T_c
+ =\E_B\lambda^a R^b G\prod_{c=1}^j P_{x_{i_c}}^{1u}
+ +\mathcal E .\label{e:moment}
+\end{align}
+Here $\E_\circ$ averages the geometry. The powers $a,b$, $G$ and the label laws on each side follow the preceding convention. The choice of $G$ is independent of the geometry.
+
+We give the details for the stopped bounded segments in \cite[Lemma 2.1]{poly}. At real insertion parameters the entire measure on exterior labels has mass at most one for each disorder. On freezing the modified inputs and inserted spins in $B,G$, their pointwise changes are $e^{-cd}$ up to polynomial bounds by \cite{proj}. In the unconditioned leaf representation the density is
+\[
+ t^a R^{a+b}\prod_{\text{restricted leaves }i} B(U_i).
+\]
+Thus replacing the test and this density costs at most $C(1+t)^{a+1}e^{-cd}$ after decreasing $c>0$, since $|dR/dp|\le t$. The cost remains exponentially small throughout the allowed range.
+
+For the frozen test use the bounded-segment notation of \cite[Section 2]{many}. At an unresolved set of rows the exterior Gibbs law is $U_x(\sigma)\nu_+(d\sigma)/Z(x)$, where $x$ now denotes the fugacities, $U_0=1$, $Z=\nu_+(U_x)$ and all coefficients are nonnegative. Fix the exterior spin of the anchor under $\nu_+$, denoting it by $\omega$. For an ordinary leaf the multiplier relative to $\nu_+$ is $U_x/Z$, as it is for the anchor. Set
+\[
+ b_0=\nu_+[B(\omega,\cdot)],\qquad
+ Z_B(x)=\nu_+[B(\omega,\cdot)U_x]/b_0.
+\]
+If $b_0=0$, terms with a restricted leaf vanish identically, and in any other term $R=1$. Otherwise use the reference measure $B(\omega,\sigma)\nu_+(d\sigma)/b_0$ for each restricted leaf. Its multiplier, including its factor $\lambda$, is exactly
+\[
+ \frac{t b_0}{1+t b_0}\frac{U_x(\sigma)}{Z_*(x)},\qquad
+ Z_*=\frac{Z+t b_0Z_B}{1+t b_0}.
+\]
+The additional $R^b$ contributes $(Z/((1+t b_0) Z_*))^b$. All reference measures are independent of the unresolved Gaussian rows after conditioning on internal bonds, and $Z_*$ is normalized by a positive probability mixture.
+
+For clarity one may fix all exterior sample arguments before the local coefficient tests. For each denominator $Z,Z_*$ and numerator $Z$ or $U_x(\sigma)$ a coefficient on a nonempty set $S$ of rows has moment of order $u\ge1$ bounded by $\exp(Cu^2|S|)$, by the same Gaussian and Jensen calculation as in \cite[Section 2]{many}. Here $C$ is independent of $t$, the segment length and $b_0$. This uses the usual restriction that the sum of absolute internal bonds be at most one.
+
+Here is a direct way to control the mixed derivatives. For the $m$ selected rows write $L_i(\sigma)$ for the exponential of their Gaussian linear contributions in $U_x$ and put $B_i=1+L_i$, using a subscript to distinguish it from the restriction $B$. Thus
+\[
+ U_x(\sigma)=\sum_{S\subseteq[m]} c_S(\sigma)x^S\prod_{i\in S}L_i(\sigma),
+ \qquad c_\emptyset=1,\quad e^{-C}\le c_S\le e^C .
+\]
+As usual other rows at real arguments can be included in the exterior sample. For $A=Z,Z_*$, write $A=\zeta(U_x)$ with $\zeta$ the corresponding reference probability and $\zeta_x=U_x\zeta/A$. For distinct differentiations on a set $S$,
+\[
+ |\partial_S A|/A\le e^{2C}\zeta_x\Big(\prod_{i\in S} B_i\Big)
+ \le e^{2C}\prod_{i\in S} (\zeta_x B_i^m)^{1/m}.
+\]
+Compare each monomial with the one with those indices removed. The same bound holds for $U_x(\sigma)$ with $B_i(\sigma)$ in the product. Repeated indices on a single such factor give zero.
+
+Consequently the Gaussian expected absolute derivative of multi-order $\alpha$, $N=|\alpha|$, of the entire multiplier at fixed samples is bounded by
+\[
+ \exp\left(C_*\sum_i\alpha_i^2 + C_m(1+N\log(N+1))\right)
+\]
+uniformly on the nonnegative unit cube, with $C_*$ independent of $m$. To see this, the product and reciprocal rules give at most $\exp(C_m(1+N\log(N+1)))$ terms counting their coefficients, each an undifferentiated multiplier times normalized derivatives as above. The undifferentiated denominators are at least one, and each of the bounded number of numerator factors costs at most $e^C\prod_i B_i$ at a fixed or independent reference sample.
+For a power $p'\le\alpha_i$ used on $(\zeta_x B_i^m)^{1/m}$, Jensen's inequality and $B_i\ge1$ bound this power by $\zeta_x B_i^{p'+m}$. Use one additional sample for each such factor after combining powers for the same row and measure, bounding its density by $U_x$. Thus there are at most $2m$ additional samples. The total exponent in row $i$ is at most $\alpha_i+C'_m$. All reference samples now being independent of the rows, H\"older's inequality within each row and Gaussian integration give the claim as in \cite[Section 3]{constraint}. Integrate in the reference measures last.
+
+The Taylor argument of \cite[Section 4]{constraint} now gives the bounded-segment gain. In detail each difference or final error annihilates powers up to its interpolation order $m_0$ and uses fugacities at most $\exp(-c m_0)$. Take Taylor remainders with $h=\lfloor c_1m_0\rfloor$ derivatives per selected row. Only the full mixed remainder survives, costing at most
+\[
+ \exp(-cmm_0 h+C_* m h^2+O_m(1+h\log(h+1))).
+\]
+Take $c_1$ sufficiently small independently of $m$. The exceptional internal-bond event uses the real mass bound one and has exponentially small probability at fixed segment size. These gains allow all prescribed fixed precisions in the stopping argument. The prefix envelope still uses only the tested pair and is independent of the stopped segment inputs before insertion, so the same argument works with that envelope factored out. The full no-stop error uses just the second norm of a spin supremum against a measure of mass at most one. This proves \eqref{e:moment} by the independent center displacements exactly as in \cite[Sections 2--3]{poly}. In particular no large power of $t$ was used in a polynomial accuracy estimate.
+
+\paragraph{Smooth scores.}
+To avoid any issue with values of $P$ outside the unit interval, independently randomize each terminal sign into a value in $\{-K,K\}$ with conditional mean equal to the original sign. Always average out this extra randomness in the terminal score used in the bridge. Products on distinct indices are unchanged in expectation, and even powers at a single index are deterministic. Consequently \eqref{e:moment} identifies all fixed mixed moments of the averages over $m'=\lfloor d/\log^6 d\rfloor$ terminals per root with those of independent random variables in $\{-K,K\}$ of means given by the corresponding $P$ entries. More precisely the comparison is in expectation against each of the weighted marks, with the deleted law on the left and ordinary law on the right. It also holds for centered moments about $P$, by putting additional powers of $P$ in the mark. In particular the weighted absolute centered moment of order $2b'$ is $O_{b',K}((m')^{-b'})+\mathcal E$ for each fixed $b'$, since in an independent centered moment no singleton contributes.
+
+Apply the Bernstein correction of \cite[Section 1]{copy}, scaling its cube by $K$. For the product Bernstein operator $\mathcal B$ of the independent averages the terminal score is $\sum_{j=0}^{b'-1}(I-\mathcal B)^jf$ on the randomized averages. Its derivatives of each fixed order are bounded by constants, and the uniform error of its image under $\mathcal B$ from $f$ is $O_{b',K,f}((m')^{-b'})$ by the derivative estimates there. Taylor expansion of the score about $P$ through order $2b'-1$ gives the corresponding comparison in each weighted term by \eqref{e:moment} and the absolute centered moment bound. The Taylor coefficients use the tested leaf as an additional argument in $G$, which is allowed in that equation. Choose $b'$ sufficiently large. Averaging the geometric identity over geometry, using the earlier replacement of the mean of the initial mark and the marginal comparison, proves \eqref{e:normalized}.
+\end{proof}
+
+\section{Counting a single class}
+Fix $\gamma<1$, $\gamma>0$, put $r_0=d^{-\gamma}$, and choose $\xi>0$ so that $2\xi+\gamma<1$. Write $s=d^{-1/2+\xi}$. Suppose the support of $B$ is restricted to $E(U)\ge r_0/2$. Use
+\[
+ L_U(V)=\frac{\sum_iD_i(U)D_i(V)}{\max(E(U),r_0/4)}.
+\]
+Let $C_U(V)$ be zero for $L_U(V)\le1/3$, one for $L_U(V)\ge2/3$ and linear between. All these functions have polynomial supremum and Lipschitz bounds. For the profile norm $\|\cdot\|_\infty$ use the list of all tested sites, of size polynomial and pairwise distance at most $k$ on the active slice.
+
+\begin{lemma}\label{l:single}
+Suppose that, with $U=P^{12}$ and $V=P^{13}$ sampled ordinarily, one has
+\begin{equation}\label{e:one}
+ \E B(U) B(V) (1-C_U(V))=\mathcal E .
+\end{equation}
+Assume also that except on an ordinary event of probability $\mathcal E$ for $V$, whenever $B(U)>0$ and $\|U-V\|_\infty\le d^{-A_0}$ one has $B(V)=1$. Here $A_0$ is any fixed sufficiently large constant and the exceptional event depends only on $V$. Then
+\[
+ \E B(P^{12})\le C d^{-\kappa}.
+\]
+For this bound only a sufficiently large fixed inverse power in the two assumptions is needed, independent of $A_0$ after fixing $\gamma,\xi,\kappa$. The precisions in the predictions and copy estimates may also depend on $A_0$ and the polynomial bounds for $B$.
+\end{lemma}
+
+\begin{proof}
+Use Lemma~\ref{l:normalized} throughout. For an independent fresh profile $V'$ with the ordinary marginal and $U$ fixed in the support of $B$,
+\begin{equation}\label{e:ind}
+ \E_{V'} |L_U(V')|^{2j}
+ \le C_j (2s^2/r_0)^j+\mathcal E .
+\end{equation}
+Indeed reflection symmetry randomizes the signs of the different $D_i(V')$ independently, and $\max|D_i(V')|\le s$ except with probability $\mathcal E$ by the short comparison of \cite[Section 2]{copy} and the ordinary approximation to $Q$. One may use a slightly smaller exponent there before passing from $Q$ to $P$. The even moment of a sum of independent signed numbers is bounded by a constant depending only on $j$ times the sum of squares raised to $j$. This proves \eqref{e:ind}, paying for the polynomial bound on $L$ on the exceptional event. Choose a fixed $j$ large enough to make \eqref{e:ind} smaller than any required inverse power, also at $j+1$ and $2j$.
+
+For $w=1$ write $U=U_2$. Use as fresh score on $V$ the nonnegative quantity
+\[
+ L_U(V)^{2j}\left[(1-L_U(V))^2+
+                \sum_z (U(z)-V(z))^2\right].
+\]
+Expand the fixed powers. Every term has old coefficients as allowed in Lemma~\ref{l:normalized} and a fixed product of smooth functions in the fresh coordinates. The old score is zero identically on $B(U)>0$. The independent mean is negligible by \eqref{e:ind}. Both fresh contributions are nonnegative. Thus the integral of this score is $\mathcal E$ in both of the following finite measures:
+\begin{align}
+ &\lambda\,\nu_B(dU)\nu(dV),\qquad
+ \lambda^2\,\nu_B(dU)\nu_B(dV),\label{e:meas}
+\end{align}
+including averaging over disorder and anchor. We use leaf laws also for the induced profile laws.
+
+The same prediction with score $L_U(V)^{4j}$ gives a bounded integral in each measure. Consequently
+\begin{equation}\label{e:replace}
+ \int |L_U(V)^{2j}-C_U(V)|=\mathcal E
+\end{equation}
+in each. For $L\le1/2$ use $L^{2j}\le4L^{2j}(1-L)^2$, and on $L>1/2$ use $|1-L^{2j}|\le C_j|1-L|(1+L^{2j})$ and Cauchy--Schwarz. The transition strip has negligible probability. More explicitly, apart from mass $\mathcal E$ in either measure, $C_U(V)$ is zero or one, and if positive then $\|U-V\|_\infty\le d^{-A_0}$, by Markov's inequality. We can and do take the latter tolerance small enough that two profiles of energy at least $r_0/2$ within $2d^{-A_0}$ have $C_U(V)=1$. This follows from
+\[
+ |L_U(V)-1|\le C\sqrt{d/r_0}\,\|U-V\|_\infty .
+\]
+In particular in the first measure of \eqref{e:meas} we have $C_U(V)\le B(V)$ except on mass $\mathcal E$ by the boundary assumption, since the $V$ marginal there is dominated by the ordinary law.
+
+Let $U,V$ be two restricted leaves and set
+\[
+ A(U,V)=1-C_U(V),\quad
+ N(t)=\E_B\lambda^2 A(U,V),\qquad D=t\,d/dt .
+\]
+Then $D\lambda=\lambda(1-\lambda)$ and
+\[
+ DN(t)=2\E_B\lambda^2(1-\lambda)A(U,V).
+\]
+Use $w=2$, mark $A(U,V)$ and fresh score on $W$ given by $L_U(W)^{2j}+L_V(W)^{2j}$. Replace each power by the associated $C$ by \eqref{e:replace}.
+Indeed all two-leaf marginals in these replacements are dominated by the corresponding measures in \eqref{e:meas}, except for evaluating a tag on itself, which is exact. On $A>0$ the old sum is two up to negligible error, since the tags are distinct in both orientations there except on mass $\mathcal E$. Also
+\[
+ C_U(W)+C_V(W)\le 1
+\]
+on this event except on negligible mass, as two matches would put $U,V$ within $2d^{-A_0}$. For an ordinary fresh $W$ the sum is even at most $B(W)$ with the same exception convention. Thus \eqref{e:normalized} implies
+\begin{align}
+ 0\le DN(t)&\le 3\E_B\lambda^2 p A(U,V)+\mathcal E
+ \le 3\big(\E_B p^2 A(U,V)\big)^{1/2}+\mathcal E=\mathcal E .
+ \label{e:ode}
+\end{align}
+The last equality uses precisely the ordinary estimate \eqref{e:one}. Also $N(1)\le\E_B p^2 A(U,V)$. Integrating in $\log t$ over the whole range costs only $d^\kappa$, so $N(t)=\mathcal E$ uniformly. This differential step avoids dividing an ordinary exceptional probability by $p^2$.
+
+Now take $w=1$ and score $L_U(W)^{2j}$. By \eqref{e:replace} the same equation reads
+\[
+ \E\lambda
+ =\E_B\lambda(2-\lambda)\nu[C_U(W)]
+     +\E\lambda^2-N(t)+\mathcal E .
+\]
+Here and below expectations of $\lambda$ alone average just the disorder and anchor. Writing $h(t)=\E\lambda$, we have
+\[
+ Dh(t)\ge
+ \E\lambda(2-\lambda)p
+ -2\E_B p A(U,V)-N(t)-|\mathcal E|
+ \ge \E p-1/t-|\mathcal E|.
+\]
+In the first inequality retain just the $B$ part of the ordinary fresh measure. In the second use \eqref{e:one} and $p(1-\lambda)^2\le1/t$. Integration over $0\le\log t\le d^\kappa$ gives $d^\kappa\E p\le 2+|\mathcal E|$, as required. All differentiations concerned bounded rational functions of $tp$ on finite intervals. The costs on \eqref{e:one} and the boundary error in this argument are at most a square root and two polynomial factors $d^\kappa$, justifying the precision convention in the statement.
+\end{proof}
+
+\section{From ordering to an energy estimate}
+
+\begin{proposition}\label{p:group}
+For any $\delta>0$ and the same uniform choices as in Theorem~\ref{t:main}, the energy on any $m\le d$ of the allowed directions satisfies
+\begin{equation}\label{e:subgroup}
+ \E E(P^{12})+\E E(Q^{12})
+ \le d^\delta(d^{-1}+m d^{-3/2}).
+\end{equation}
+\end{proposition}
+
+\begin{proof}
+Take $0<\delta<1/4$, $\kappa=1-\delta/8$, $\gamma=1-\delta/8$ and $\xi=\delta/100$. Let $r_0,s$ be as in Section 3. It suffices to consider $m\ge1$. Take the $2m$ sites of the differences as our list and write $X_U(z)=\psi(U(z))$. For ordinary profiles we may work on the following good event, whose complement has probability $\mathcal E$.
+\begin{enumerate}
+\item At each of two ordinary edges $12,13$ sharing the anchor, $|D_i|\le s$ for every selected direction, by the short bound in the proof of \eqref{e:ind}.
+\item When both projected energies are at least $r_0/2$, the two vectors $X_U,X_V$ are ordered coordinatewise in one of the two directions up to $d^{-10}$.
+\end{enumerate}
+For the second assertion apply \cite[Theorem 1.1]{tag} to $Q$, with energy exponent slightly larger than $\gamma$, a crossing gap $d^{-12}$ and a fixed $\epsilon>0$ smaller than $(e-a_*)/2$. Choose the approximation to $P$ to give coordinate errors at most $d^{-15}$ with the required probability. A strict gap between two $X$ entries greater than $d^{-10}$ forces the larger untransformed entry above $e$, and forces an untransformed gap of at least $d^{-10}$ by the Lipschitz bound.
+ Every pair of list positions is at distance at most $k/4$, so all order tests are allowed, and the possible pairs cost only a polynomial factor.
+
+For each dyadic $r=2^j r_0$, $j\ge0$, up to $2d$, use the scalar statistic
+\[
+ M(U)=\frac1{2m}\sum_i\big(X_U(x+h_i e_i)+X_U(x-h_i e_i)\big),
+ \qquad
+ a=\min\{1,r/(1000 m s)\}.
+\]
+If both energies exceed $r/2$ and $|M(U)-M(V)|\le a$, then on the good event
+\[
+ \sum_i |D_i(U)-D_i(V)|\le 2m(a+2d^{-10}),
+\]
+since the one-sided deficiency in each coordinate is at most $d^{-10}$. Consequently
+\[
+ |L_U(V)-1|\le 4ms(a+2d^{-10})/r<1/3.
+\]
+Thus all profiles in this energy range and one such bin have the same tag under ordinary star sampling, with the stipulated negligible errors.
+
+Here are details for using continuous cutoffs without any regularity assumption on a marginal. Choose a grid of intervals of length $a$ with offset uniform in $[0,a]$, and independently an energy threshold uniform in $[r/2,3r/4]$. For a fixed large $H$ take $b=d^{-H}$. The expected ordinary mass within $3b$ of any grid endpoint or the energy threshold is at most $C b(1/a+1/r)$. Fix choices attaining this bound. On each interval use $B$ equal to the product of cutoffs on $M$ in the interval and on $E$ above the threshold, vanishing on and beyond the respective boundaries and one from distance $b$ inside, with linear transitions. These cutoffs have polynomial Lipschitz bounds. Take $H$ large enough for the boundary exception in Lemma~\ref{l:single} and to make the omitted mass at most $d^{-10}$. Take $A_0>H+5$, since $M$ and $E$ have Lipschitz bounds $O(d)$ in the profile norm.
+
+There are $O(1+ms/r)$ bins meeting the range of $M$. Lemma~\ref{l:single} and ordinary ordered comparability therefore give
+\[
+ \PP\{E(P^{12})\ge r\}\le C d^{-\kappa}(1+ms/r)+d^{-10}.
+\]
+The event on the left is negligible for $r>ms^2$ by the ordinary good event. Sum the dyadic shells starting from $r_0$, bounding the contribution below $r_0$ by $r_0$. This yields
+\[
+ \E E(P^{12})\le r_0+C d^{-\kappa}ms\log d+O(d^{-8})
+\]
+where if the first shell already exceeds $ms^2$, the contribution of all shells is absorbed by the ordinary good-event error. The approximation to $Q$ gives the same estimate to any additional chosen accuracy in inverse powers. This proves \eqref{e:subgroup} and Theorem~\ref{t:main}.
+
+All choices were uniform over the lists. The auxiliary grid and energy thresholds are chosen after the fields are fixed, which is allowed by uniformity over the mark bounds. In more detail, first choose $\delta,\kappa,\gamma,\xi$, the required fixed powers in Lemma~\ref{l:single} and $H,A_0$. Then choose $j$ in \eqref{e:ind} to absorb these powers and all polynomial costs in the nonnegative score estimates. Finally choose the precisions for the polynomially many smooth and old tests and for the ordinary comparisons, including \cite{tag}. The smooth functions in the fresh scores are fixed functions of bounded derivatives; the dependence on the chosen fixed $K$ in the Bernstein constants costs no power of $d$.
+\end{proof}
+
+\section{Large rectangular tori}
+
+For a pair of vertices $x,z$ let $u_i$ be their shortest coordinate distances. Let $X_y^{ab}=\sigma_y^a\sigma_y^b$ and let $R_x^{ab}$ here denote the average of $X_y^{ab}$ over the $2d$ neighbors of $x$, unrelated to the reciprocal in Section 2.
+
+\begin{theorem}\label{t:spatial}
+For every fixed $\epsilon>0$, uniformly over the tori and pairs satisfying
+\begin{equation}\label{e:range}
+ \max_i u_i\le d^{3/2-\epsilon},
+ \qquad \sum_i u_i^2\le d^{7/2-\epsilon},
+\end{equation}
+one has
+\[
+ \E |R_x^{12}-R_z^{12}|^2\longrightarrow0.
+\]
+In particular this holds throughout tori with all side lengths at most $d^{5/4-\epsilon}$. If all pairs of roots of a family of tori satisfy \eqref{e:range}, the volume overlaps of any fixed number of samples converge jointly to the local limiting overlap array. This last conclusion also holds for deterministic probability weights with maximum weight tending to zero.
+\end{theorem}
+
+\begin{proof}
+It suffices to work within one active group, as the axes can be partitioned into two such groups. Fix $\psi$ and put $F_x=\psi(Q_x^{12})$. For signed representatives of the displacements split each into an even displacement $v_i$ and a remainder $0$ or $\pm1$, with $|v_i|\le u_i$. The sum of the remainders is handled by at most $1+d/k$ successive moves of graph length at most $k$. By the ordinary short comparison used in Section 3 the second norm of the difference of $F$ over these moves is at most $C(1+d/k)(s+d^{-5})=o(1)$ by the triangle inequality. This step is needed because the directional differences alone do not see a period-two mode.
+
+For any fixed vector $v$ on active axes, translation invariance and separate reflections give
+\begin{equation}\label{e:sum}
+ \E |F_{x+v}-F_x|^2\le
+       \sum_i \E|F_{x+v_i e_i}-F_x|^2.
+\end{equation}
+Indeed writing $w_\theta=\E|\widehat F(\theta)|^2$ for the expected squared Fourier coefficients under normalized counting measure, the left side is $2\sum_\theta w_\theta(1-\prod_i\cos(v_i\theta_i))$ by averaging translations and reflections. Telescope the product using $|\cos|\le1$ and apply the one-coordinate formula.
+
+Let $b=\lfloor k/8\rfloor$, and for nonzero $v_i$ put
+\[
+ a_i=\max_{1\le h\le b}\E |F_{x+2h e_i}-F_x|^2.
+\]
+A shortest sequence in that coordinate using even steps of magnitude at most $2b$ needs at most $1+u_i/(2b)$ steps. The triangle inequality in second norm gives an upper bound $C(1+u_i^2/k^2)a_i$ for its summand in \eqref{e:sum}. By stationarity and simultaneous choice of maximizing lengths in Proposition~\ref{p:group}, every subset $I$ satisfies
+\[
+ \sum_{i\in I} a_i\le d^\delta(d^{-1}+|I|d^{-3/2}).
+\]
+Therefore, for any nonnegative weights $c_i$, integration over the subsets $\{i:c_i>y\}$ for $y\ge0$ gives
+\[
+ \sum_i c_i a_i\le d^\delta
+       \left(d^{-1}\max_i c_i+d^{-3/2}\sum_i c_i\right).
+\]
+With $c_i=1+u_i^2/k^2$ this tends to zero under \eqref{e:range} if $0<\delta<\min(\epsilon/2,1/4)$. This proves the comparison for $F$.
+
+By ordinary approximation the same conclusion holds for $\psi(R_x^{12})$. For $e\downarrow a_*$ take smooth nondecreasing $\psi$ approximating a fixed positive multiple of $(q-e)_+$ uniformly on $[-1,1]$, with the bounds specified above. For instance use a smooth derivative between zero and $1/3$, positive just above $e$ and constant $1/3$ outside a small transition. The limiting law of $R_x^{12}$ is supported on $[a_*,1]$ by the local law used in \cite{copy}. Thus the second norm cost of this approximation to $(R_x^{12}-a_*)/3$ can be made arbitrarily small in the limit. This proves the first assertion by the two active groups and the triangle inequality.
+
+For deterministic weights $\pi$ of small maximum, the diffuse averaging estimate used in \cite{beyond} gives $\E|\sum_y\pi_y(X_y^{12}-R_y^{12})|^2=o(1)$. Jensen's inequality and the comparison just proved reduce $\sum_y\pi_y R_y^{12}$ to a single root in second norm. Apply this to each fixed replica pair and use the local limiting overlap array. Uniform volume weights qualify since there are at least $3^d$ vertices.
+\end{proof}
+
+\begin{thebibliography}{9}
+\raggedright
+\bibitem{poly} EA project. \texttt{EA\_polynomial\_marks.tex}.
+\bibitem{tag} EA project. \texttt{EA\_tag\_order.tex}.
+\bibitem{copy} EA project. \texttt{EA\_copy.tex}.
+\bibitem{proj} EA project. \texttt{EA\_local\_disorder\_bridge.tex}.
+\bibitem{many} EA project. \texttt{EA\_many\_old\_labels.tex}.
+\bibitem{constraint} EA project. \texttt{EA\_constraint\_marks.tex}.
+\bibitem{beyond} EA project. \texttt{EA\_beyond\_linear.tex}.
+\end{thebibliography}
+\end{document}

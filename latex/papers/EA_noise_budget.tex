@@ -1,0 +1,199 @@
+\documentclass[11pt]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,microtype}
+\usepackage[a4paper,margin=1.02in]{geometry}
+\usepackage[colorlinks=true,allcolors=blue]{hyperref}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\numberwithin{equation}{section}
+\newcommand{\E}{\mathbb E}
+\newcommand{\PP}{\mathbb P}
+\newcommand{\R}{\mathbb R}
+\newcommand{\one}{\mathbf 1}
+\newcommand{\dd}{\,\mathrm d}
+\newcommand{\cD}{\mathcal D}
+\newcommand{\sgn}{\operatorname{sgn}}
+\setlength{\emergencystretch}{1.5em}
+\title{Testing a hidden defect with spatially concentrated noise}
+\author{EA project research notes}
+\date{December 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+We give a necessary test for persistence of a linear Hermite component in the ordinary planar Gaussian ground state. The entire noise budget can be placed on one deterministic dual path, at an arbitrary fixed correlation strictly above zero. A single decision rule works even when the noise law is concealed and chosen differently under the two hypotheses. We also allow correlations between the perturbations on different edges. The proof uses coordinate-dependent analytic rotations and conditional Gaussian Poincar\'e. Establishing ambiguity for an admissible pair of experiments remains open.
+\end{abstract}
+
+\section{Statement}
+Use the $m$ by $m$ grid of unit faces in $Q_m=\{0,\ldots,m\}^2$. For real inputs $J$ on the dual edges (the primal bonds off the perimeter), let $T$ be the set of odd vertices of the negative dual edges. Record
+\begin{equation*}
+ \mathcal L(J)=\big(W_{|J|}(T\mathbin{\triangle} C)-W_{|J|}(T)\big)_{C}
+\end{equation*}
+where $C$ runs over even subsets of the outermost faces. Here $W_a(D)$ is the minimum $a$-cost of an edge set with odd vertices $D$. For faces $s_0,s$ write $D_s$ for any dual path between them. A superscript $D_s$ on an input reverses the signs along this path. The record depends on the endpoints alone for this operation.
+
+Let $X^1,X^2$ have standard Gaussian vector marginals, jointly Gaussian with cross covariance $C_0$ satisfying
+\begin{equation}\label{e:budget}
+ I\succeq C_0\succeq \operatorname{diag}(e^{-b_e}),\qquad
+ b_e\ge0,\qquad \sum_e b_e\le A m .
+\end{equation}
+Here $A<\infty$ is fixed. We permit mixtures over these matrices, chosen before drawing the Gaussians. Set $J^a=X^a$, or in both copies use $J^a=\eta|X^a|$ coordinatewise for common independent fair signs $\eta$. Observe just
+\begin{equation}\label{e:obs}
+ \mathcal L(J^1),\qquad \mathcal L((J^2)^{D_s}).
+\end{equation}
+
+The choice of noise law, including the sign convention, can depend on the hidden face $s$. It need not be revealed. Denote the observation law by $\mathsf P_s$. One can additionally resample independently a prescribed $o(m)$ coordinates of the second Gaussian, with the cardinality bound uniform over the hypotheses.
+
+\begin{theorem}\label{t:main}
+Suppose that for some $C,\xi>0$ the following holds along a sequence of pairs $x,y$ in free Gaussian squares, $d=|x-y|_1\to\infty$, with $x$ at distance at least $\xi d$ from the outer boundary. For the optimized site product $f_{xy}=\sigma_x\sigma_y$ and orthonormal Hermite basis $H_\alpha$ assume
+\begin{equation}\label{e:mass}
+ \limsup\sum_{|\alpha|\le Cd}(\E f_{xy}H_\alpha)^2>0 .
+\end{equation}
+Using the stationary crossing result \cite{corr}, uniformly over the above experiments and reference faces $s_0$,
+\begin{equation}\label{e:concl}
+ \sup_{s,t}\frac{|s-t|_2}{m}
+       (1-\|\mathsf P_s-\mathsf P_t\|_{\rm TV})\longrightarrow0 .
+\end{equation}
+Total variation has maximum one. For any prior on the hidden face, two independent draws from its posterior have expected distance $o(m)$, uniformly in the prior.
+\end{theorem}
+
+For example fix faces $s_0,t$ at distance at least $\delta m$ and a path between them of length at most $3m$. Take identical inputs off this path and coordinatewise correlation $\rho$ on it, with any fixed $0<\rho<1$. Compare the records with and without the full sign reversal on the path. The theorem forces testing error tending to zero in this particular experiment. This remains true if the path and positive correlation profile are hidden, within the budget. At $\rho=0$ a full reversal is undetectable in the ordinary Gaussian experiment, which explains the strict positivity condition. The two cases illustrate the possible discontinuity that a proof of persistence would have to accommodate.
+
+\section{An anisotropic Gaussian lemma}
+Let $K$ be an auxiliary variable, and $X$ a standard Gaussian vector independent of $K$. Let $B=B(K)$ be a symmetric positive semidefinite matrix. Write $P_{tB}$ for the Gaussian averaging operator with mean $e^{-tB}X$ and covariance $I-e^{-2tB}$ conditional on $(X,K)$. We allow the dimension and $K$ to vary along a sequence. For a Hilbert-valued Gaussian Sobolev function $F(X,K)$ suppose
+\begin{equation}\label{e:en}
+ \|F\|\le1,\qquad \E\|F\|^2\to1,\qquad
+ \E\operatorname{tr}(DF B DF^*)\le C_1 .
+\end{equation}
+Here $DF$ acts from the Gaussian coordinate space into the Hilbert space.
+\begin{lemma}\label{l:rot}
+Under \eqref{e:en},
+\begin{equation*}
+ \lim_{\delta\downarrow0}\limsup
+    \PP(\|P_B F\|\le\delta)=0 .
+\end{equation*}
+\end{lemma}
+
+\begin{proof}
+Diagonalize $B$ measurably given $K$. Let $\lambda_i$ be its eigenvalues. The Hermite multiplier at $\alpha$ is $e^{-t\alpha\cdot\lambda}$. This gives
+$\E\|P_{tB}F-F\|^2\le C_1t$ for $t\ge0$.
+Suppose there are events $E$ of probability bounded below on which $\|P_BF\|\to0$ uniformly. Take $E$ measurable in $(X,K)$. For a fixed $v>0$ put
+\begin{equation*}
+ \theta_i=\arccos(e^{-v\lambda_i}),\qquad
+ X_i(u)=X_i\cos(u\theta_i)+Y_i\sin(u\theta_i)
+\end{equation*}
+with $Y$ independent standard Gaussian. Then $\theta_i^2\le 2v\lambda_i$ by $\log\cos \theta\le-\theta^2/2$.
+
+As in the scalar rotation argument of \cite{fixed}, the stationary process $\|P_B F(X(u),K)\|^2$ extends by the complex bilinear square to a tight family of random analytic functions on $|\Im u|<1/(3\sqrt v)$. Indeed the complex Hermites remain orthogonal, with squared norms $\prod_i\cosh(2\theta_i\Im u)^{\alpha_i}$ by the generating functions. After applying the multiplier their squared norms are bounded by
+\begin{equation*}
+ \exp\big((-2+4v|\Im u|^2)\alpha\cdot\lambda\big)\le1.
+\end{equation*}
+Parseval, followed by the disk mean value inequality applied to the tails, gives an analytic version with expected modulus at most one. The same disk bound gives tightness on compacts by the normal family theorem.
+
+Every subsequential limit is stationary on the real axis. Its value at zero almost surely vanishes only if the limit is identically zero, by Fubini and isolation of zeros. Hence
+$\E \one_E\|P_B F(X(1),K)\|^2\to0$.
+Indeed the joint event that the value at zero is arbitrarily small and the value at one exceeds a fixed positive number has vanishing limiting probability, and real values are bounded by one. Conditional Jensen over $Y$ now gives $\E\one_E\|P_{(1+v)B}F(X,K)\|^2\to0$. This works for every fixed $v>0$.
+
+The analytic functions $\E\one_E\langle P_{zB}F,P_{zB}F\rangle_{\rm bilinear}$ are bounded by one on $\Re z>0$ by the Hermite multipliers. Every compact limit vanishes on $(1,\infty)$ and hence everywhere. Thus at every fixed $t>0$,
+$\limsup\E\one_E\|F\|^2\le 2C_1t$. Letting $t\downarrow0$ contradicts \eqref{e:en}.
+\end{proof}
+
+\section{Proof of the test}
+Use the placements and functions of \cite[Section 3]{fixed}, whose construction uses only \eqref{e:mass} and \cite[Theorem 1.1]{corr}. Recall the needed properties. A rectangle of half-width $w=km$ for fixed large integer $k$ carries a score-measurable function $g$ of norm at most one, with expected square at least $1-\epsilon_m$, $\epsilon_m\downarrow0$. Its total gradient energy is at most $Mw$ and at most $\epsilon_m w$ off a strip of width $2\epsilon_m w$ around a fixed sloping line. The score is the full list of differences of optimized values at fixed rim signs. The function is invariant under every vertex gauge except in small windows at the two ends, and odd under the joint gauges of either window.
+
+Randomly rotate $Q_m$ by zero or a quarter turn and place it inside the rectangle. The horizontal offset is uniform over order $m$ positions and the vertical offset conditional on it is uniform over order $m$ positions around the line. Use $n\to\infty$ parallel placements separated vertically by $\lceil4\epsilon_mw+4\rceil$, with total shift $o(m)$. Let $I_j$ be the resulting mutually disjoint sets of interior bonds inside the respective strips. Use independent Gaussian exterior completions for the different tests, the same completion in both copies. Denote by $K$ all placements, completions, common signs if used, and the noise parameters for analysis. The functions of the untwisted Gaussian inputs in these tests are denoted by $F_j(X,K)$.
+
+The observer evaluates the mean $V$ of the $n$ inner products of the two observed vectors. The record suffices since the optimized score at prescribed perimeter signs on the nonperimeter bonds is $\sum_e |J_e|-2W_{|J|}(T\mathbin{\triangle} C)$ with $C$ determined by those signs. The constant cancels in all score differences. With $\zeta_s$ the sign of the side of the line containing $s$ in the original placement, the sign and separation estimates of \cite[Section 3]{fixed} give
+\begin{align}
+ \PP(\zeta_s\ne\zeta_t)&\ge c|s-t|_2/m-O(1/m),\label{e:sep}\\
+ \zeta_s\zeta_{s_0} V&=\frac1n\sum_{j=1}^n
+  \langle F_j(X^1,K),F_j(X^2,K)\rangle+o_{L^1}(1).\label{e:test}
+\end{align}
+Those estimates use only the marginal iid laws. In the second, the path reversal is moved by vertex gauges to two rays away from the strip. The loss is bounded using the off-strip energy and the horizontal random offset. The rule uses no noise parameters.
+
+Condition on a deterministic choice of noise parameters. For each edge $e$ and each test $j$,
+\begin{equation}\label{e:av}
+ \E\|\partial_e F_j\|^2\le C/m,\qquad
+ \E\one_{\{e\notin I_j\}}\|\partial_e F_j\|^2\le C\epsilon_m/m .
+\end{equation}
+Indeed the probability of placing $e$ at any prescribed rectangle bond is $O(m^{-2})$. Conditional on placement the entire rectangle is iid, also for the folded signs after averaging in $\eta$. The absolute-value map preserves the derivative norm almost everywhere in that case by Sobolev reflection on orthants. Summing the energy bounds proves \eqref{e:av}. In particular we may omit the extra independent resampling on $o(m)$ bonds at a cost $o(1)$ in \eqref{e:test}, by conditional Gaussian Poincar\'e.
+
+Set $B=-\frac12\log C_0$. Then $0\preceq2B\preceq\operatorname{diag}(b_e)$ by operator monotonicity of the logarithm, which also follows by integrating resolvents. Also $\Sigma=I-C_0\preceq\operatorname{diag}(b_e)$. Generate
+\begin{equation*}
+ X^a=e^{-B}X+\Sigma^{1/2}Y^a,\qquad a=1,2,
+\end{equation*}
+with $X,Y^1,Y^2$ independent standard Gaussian vectors independent of $K$. The conditional mean of the average on the right of \eqref{e:test} given $(X,K)$ is
+\begin{equation*}
+ Z=n^{-1}\sum_j\|P_B F_j(X,K)\|^2 .
+\end{equation*}
+
+Apply conditional Gaussian Poincar\'e in $Y^1,Y^2$. For each copy $a$ the derivative with respect to its input at $e$ is an average of scalars $v_{je}^a$ bounded by $\|\partial_e F_j(X^a,K)\|$. The contribution to the mean conditional variance is at most
+\begin{equation*}
+ \sum_e b_e\E\left|\frac1n\sum_j v_{je}^a\right|^2
+ \le \frac2{n^2}\sum_{e,j} b_e\E |v_{je}^a|^2
+ +\frac2n\sum_{e,j} b_e\E\one_{\{e\notin I_j\}}|v_{je}^a|^2
+ \le C A(n^{-1}+\epsilon_m).
+\end{equation*}
+The first inequality after the variance bound uses disjointness of the $I_j$ for the inside terms and Cauchy--Schwarz for the outside terms. Thus $\zeta_s\zeta_{s_0} V=Z+o_{L^1}(1)$.
+
+By \eqref{e:av} and the matrix bound on $B$, a uniformly chosen $F_j$, with its index included in $K$, satisfies \eqref{e:en}. If $Z\le\delta^2/2$, at least half the norms in the sum are at most $\delta$. Lemma~\ref{l:rot} therefore makes the probability of this event arbitrarily small as $\delta\downarrow0$ in the limit. It follows that $\zeta_{s_0}\sgn V$ predicts $\zeta_s$ with error $o(1)$, along every sequence of allowed laws and faces.
+
+For any two fixed hypotheses, on a separating placement the sum of the two conditional errors is at least one minus their total variation distance. Average over placements and use \eqref{e:sep}. For posterior draws use the same randomized decision on the common records. Both errors are $o(1)$, and \eqref{e:sep} integrated over the posterior pair gives the expected distance claim. This proves Theorem~\ref{t:main}.
+
+\section{One noisy line and information in one record}
+
+The preceding theorem gives a one-record test which does not involve a hidden defect in its statement. Fix any straight segment $D$ of the dual grid joining two faces at distance at least $\delta m$, $\delta>0$. Use standard Gaussian inputs, and write $K$ for all bonds off this segment. Given $K=k$ put
+\begin{equation*}
+ \mathcal I_m(k,\rho)= I\left(\mathcal L(J)\,;\,
+     \rho J_D+\sqrt{1-\rho^2}\,Z_D\ \big|\ K=k\right),
+\end{equation*}
+where $I$ is mutual information in nats, $Z_D$ is fresh standard Gaussian, and the conditioning denotes the information in the fixed experiment at $k$.
+
+\begin{corollary}\label{c:single}
+If \eqref{e:mass} holds, then $\mathcal I_m(K,\rho)\to\infty$ in probability for every fixed $0<\rho<1$, uniformly over the indicated segments. Consequently a tight subsequence, or even a fixed positive probability of bounded information along a subsequence, implies $r p_q\to0$ for every $0<q<1$ in the ordinary Gaussian square-window problem.
+\end{corollary}
+
+\begin{proof}
+Fix an arbitrary integer $M\ge2$ and choose $M$ faces along the segment with spacing at least $\delta m/(2M)$ for large $m$. Let $S$ be uniform on them, independent of the inputs, and take the reference at one endpoint. In the two-record experiment use correlation $\rho$ everywhere on $D$ and identical inputs off $D$. Theorem~\ref{t:main} implies that $S$ can be recovered from the records $U,V$ with error tending to zero, by posterior sampling and the spacing. In particular giving the observer $K$ also, the minimum conditional error tends to zero in probability over $K$. Thus
+\begin{equation*}
+ I(S\,;\,U,V\mid K=k)\ge \log M-o_{\PP}(1)
+\end{equation*}
+by the entropy bound for a decoding error (condition on whether a wrong answer was given).
+
+In this experiment $S$ is independent of each of $U,V$ separately, even after conditioning on $K=k$, by Gaussian sign symmetry. Thus
+\begin{align*}
+ I(S\,;\,U,V\mid K=k)
+ &= I(U\,;\,V\mid S,K=k)-I(U\,;\,V\mid K=k)\\
+ &\le I(U\,;\,V\mid S,K=k)\le\mathcal I_m(k,\rho).
+\end{align*}
+The last step is data processing. Given $S,k$, the second record is a deterministic function of the noisy line, by reversing a known initial segment. All mutual informations here are finite by comparison with the full Gaussian channel. Since $M$ was arbitrary, this proves divergence. The implication for the noise levels follows by excluding \eqref{e:mass} for every $C,\xi$ and the Hermite argument of \cite[Corollary 1.2]{corr}.
+\end{proof}
+
+\paragraph{A sharper conditional test.}
+For each $k$ let $W(k)$ be the minimum of the following costs over all Borel maps of a noisy line to a standard Borel space. Require that every record formed after sign reversal along an initial segment be a measurable function of the map and $k$ (up to null sets). Take as cost the mutual information of the first record with that map at $k$. The minimum is attained by retaining precisely the tuple of records for all possible initial segments, by data processing. The same proof gives $W(K)\to\infty$ in probability. Knowing this divergence is only a necessary condition. In particular it does not rule out a signal carried by many boundary responses with negligible relevance for recovery of the defect.
+
+
+\section{Singularity relative to independent observations}
+There is a stronger test using a single likelihood ratio. Keep the setup of Corollary~\ref{c:single}. Write $U=\mathcal L(J)$ and let $Y$ be either the noisy line or the tuple of records in the preceding paragraph. Denote by $P$ the law of $(K,U,Y)$, and by $Q$ the law with the same $K$ and conditionally independent $U,Y$ having the original conditional marginals. Put $\Lambda=\dd P/\dd Q$. The ratio exists by absolute continuity for the underlying pair of Gaussian lines and data processing.
+
+\begin{corollary}\label{c:sing}
+Under \eqref{e:mass}, $\log\Lambda\to+\infty$ in $P$-probability. In particular $\|P-Q\|_{\rm TV}\to1$, and the conditional total variation distance tends to one in probability over $K$. This also holds with every magnitude revealed as part of $K$ when $Y$ uses independent binary sign noise with any fixed crossover probability $0<q<1/2$ on $D$, preserving the magnitudes.
+\end{corollary}
+
+\begin{proof}
+For the sign case include in $K$ the off-line bonds and all magnitudes. In this case $Y$ uses the noisy signs or the tuple computed from these signs. Use the sign comparison of \cite[Theorem 1.1]{sign} for the decoding step, since the sum of the negative log sign correlations is $|D|\log(1/(1-2q))=O(m)$. Absolute continuity here is immediate on each finite conditional space. In either experiment independently draw $S$ uniformly over the $M$ faces of the preceding proof. Compute $V$ from $Y,K,S$ by the prescribed initial reversal. Under $Q$ the triple $(U,V,K)$ is independent of $S$ by sign symmetry, hence every decoder succeeds with probability $1/M$. Under $P$ the decoder using just $U,V$ succeeds with probability $1-o(1)$. The extended likelihood ratio is still $\Lambda$. Consequently, for any fixed real $a$,
+\begin{equation*}
+ P(\log\Lambda\le a)\le P(\text{decoding error})+e^a/M .
+\end{equation*}
+Take the limit first in $m$ and then in $M$. Total variation follows by testing $\{\Lambda>e^a\}$ and sending $a$ to infinity. Its unconditional value is the expectation of the conditional total variation because the two laws of $K$ agree.
+\end{proof}
+
+In the sign experiment it follows also that
+$\max_u P(U=u\mid K)\to0$ in probability. Indeed, on an atom of mass at least $\gamma$ the conditional likelihood is bounded by $1/\gamma$. If such an atom existed for a positive fraction of the exterior data along a subsequence, the likelihood would remain bounded with positive probability. This formulation exposes a possible route to the original question. A single conditional atom of fixed positive mass with probability bounded below would suffice to exclude persistence. The argument has not produced such an atom.
+
+
+\begin{thebibliography}{9}
+\bibitem{corr} EA project, \emph{A stationary crossing process for the odd Hermite support}, \texttt{EA\_stationary\_corridors.tex}.
+\bibitem{fixed} EA project, \emph{Locating a plaquette defect at fixed linear noise}, \texttt{EA\_fixed\_noise\_defect.tex}.
+\bibitem{sign} EA project, Sign noise on prescribed sets, \texttt{EA\_sign\_budget.tex}.
+\end{thebibliography}
+\end{document}

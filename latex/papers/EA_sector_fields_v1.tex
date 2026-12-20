@@ -1,0 +1,149 @@
+\documentclass[11pt]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,microtype}
+\usepackage[a4paper,margin=1.04in]{geometry}
+\usepackage[colorlinks=true,allcolors=blue]{hyperref}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\numberwithin{equation}{section}
+\newcommand{\E}{\mathbb E}
+\newcommand{\PP}{\mathbb P}
+\newcommand{\R}{\mathbb R}
+\newcommand{\one}{\mathbf 1}
+\newcommand{\dd}{\,\mathrm d}
+\newcommand{\sgn}{\operatorname{sgn}}
+\newcommand{\osc}{\operatorname{osc}}
+\newcommand{\cH}{\mathcal H}
+\setlength{\emergencystretch}{1em}
+\newcommand{\Var}{\operatorname{Var}}
+\newcommand{\Tr}{\operatorname{tr}}
+\newcommand{\divg}{\operatorname{div}}
+\newcommand{\calP}{\mathcal P}
+\title{A Gaussian vector field for constrained critical cuts\\
+\large An interface bound and a triangular change of variables}
+\author{EA project research note}
+\date{19 December 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+Group bonds by equality of their critical cuts after fixing a relative spin in a finite Gaussian Ising system. We bound the expected size of the interface between the two sector optimizers at small pair gaps by the second moment of the constrained class sizes in any prescribed small band of flexibilities. The same vector field gives an injective change of variables with an explicit determinant for each tied class. We do not control the required class-size distribution on growing squares.
+\end{abstract}
+
+\section{Constrained cuts}
+
+On a finite connected graph with $m$ independent standard Gaussian couplings $J_e$ let $M_\pm$ be the maximum of the Ising score in the two sectors $\sigma_x\sigma_y=\pm1$ for fixed distinct probes. Denote by $u^\pm$ their almost surely unique bond words, and write
+\begin{equation*}
+ D=\{e:u_e^+\ne u_e^-\},\qquad d=|D|,\qquad
+ G=\tfrac12|M_--M_+|.
+\end{equation*}
+Use the plus sector alone to form the following partition, a constrained version of the critical classes in \cite{classes}. For each edge whose product can vary in that sector let $H_e$ be half the score loss to the best word reversing that product. Let $A_e$ be the cut on which this word and $u^+$ differ. In the gauge $X=u^+J$,
+\begin{equation}\label{eq:min}
+ H_e=\min\{X(A): e\in A,\ A\text{ a cut not separating }x,y\},
+ \qquad X(A)=\sum_{f\in A}X_f .
+\end{equation}
+Form classes $B\in\calP$ by equality of the full cuts $A_e$ and write $H_B$ for the common value in the class. Edges with fixed product in the plus sector have $H_e=+\infty$ and are omitted from the partition.
+
+\begin{theorem}\label{thm:main}
+For every $a,g>0$ and deterministic set $S$ of $m_S$ edges,
+\begin{align}
+ \E\left[|D\cap S|\one_{\{G\le g\}}\right]
+ &\le 2\sqrt{2/\pi}\,m_S a \nonumber\\
+ &\quad+\sqrt{2}\,g\left(m_S+\frac4{a^2}
+   \E\sum_{B\in\calP}|B\cap S|^2\one_{\{a/2<H_B<a\}}\right)^{1/2}.
+ \label{eq:bound}
+\end{align}
+\end{theorem}
+
+For example, put $s=\E[|D\cap S|\one_{\{G\le g\}}]$. If $s\ge4g\sqrt{m_S}>0$, then for every $0<a\le s/(8m_S)$,
+\begin{equation}\label{eq:necessary}
+ \E\sum_{B\in\calP}|B\cap S|^2\one_{\{a/2<H_B<a\}}
+ \ge c\,\frac{a^2s^2}{g^2}
+\end{equation}
+with an absolute $c>0$. This follows by rearranging \eqref{eq:bound}. Thus a long interface at small gap requires large second moments on a whole range of flexibility bands. With $S$ the full graph this also applies to the proposed displacement in \cite{reflect}. Indeed $d$ is at least the minimum size $L_*$ of a change from the best opposite word to a better word, so $s\ge l\PP(G\le g,L_*\ge l)$.
+
+\section{A divergence identity}
+
+Let $\psi:[0,\infty)\to[0,1]$ be nondecreasing, Lipschitz, piecewise continuously differentiable with $\psi(0)=0$, and set $\psi(\infty)=1$. Define
+\begin{equation}\label{eq:field}
+ V_e=\one_{\{e\in S\}}u_e^+\psi(H_e),\qquad
+ \delta V=J\cdot V-\divg V .
+\end{equation}
+This field has a globally Lipschitz version at finite size. In fact for a variable product $H_e=|J_e-T_e|$, $u_e^+=\operatorname{sgn}(J_e-T_e)$ with $T_e$ independent of $J_e$ and Lipschitz in the other coordinates. This follows by maximizing separately with the product fixed to each of the two signs. The signed extension of $\psi$ is Lipschitz because it vanishes at zero. In particular
+\begin{equation}\label{eq:threshold}
+ \PP(H_e\le a)\le\sqrt{2/\pi}\,a.
+\end{equation}
+
+\begin{lemma}\label{lem:stein}
+For the field \eqref{eq:field},
+\begin{equation}\label{eq:stein}
+ \E(\delta V)^2=\E\|V\|^2+
+    \E\sum_{B\in\calP}|B\cap S|^2\psi'(H_B)^2 .
+\end{equation}
+\end{lemma}
+\begin{proof}
+Gaussian integration by parts gives
+\begin{equation*}
+ \E(\delta V)^2=\E\|V\|^2+\E\Tr((DV)^2).
+\end{equation*}
+For smooth fields one differentiates the divergence and applies integration by parts once more. Bounded Lipschitz fields follow by convolution and dominated convergence of the functions and their almost everywhere derivatives.
+
+Order the variable edges by increasing $H_e$. Except on a null set the minimizing cuts in \eqref{eq:min} are unique and equal heights mean equal cuts, since the list of linear forms in any fixed winner gauge is finite. If $f\in A_e$ then $H_f\le H_e$ by \eqref{eq:min}. Thus the derivative matrix is block lower triangular, since at ordinary points
+\begin{equation*}
+ \partial_f V_e=\one_{\{e\in S\}}\psi'(H_e)u_e^+u_f^+\one_{\{f\in A_e\}} .
+\end{equation*}
+Each diagonal block for $B$ is a rank-at-most-one matrix with trace $|B\cap S|\psi'(H_B)$, because every edge in that class belongs to the common cut. Fixed edges have zero derivatives and belong to no such cut. The trace of the matrix square gives \eqref{eq:stein}.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:main}]
+Take $\psi$ zero up to $a/2$, affine up to value one at $a$, and constant thereafter. Put $T=(M_--M_+)/2$ and let $h=-\min(1,\max(0,T/g))$. Its gradient almost everywhere is
+\begin{equation*}
+ \partial_e h=g^{-1}\one_{\{0<T<g\}}u_e^+\one_{\{e\in D\}}.
+\end{equation*}
+By a gauge reversing the probe product, $(D,T)$ has the same law as $(D,-T)$, and by finiteness of the collection of nonconstant Gaussian linear forms, $T$ has no atoms. Consequently $\E h^2\le1/2$ and
+\begin{align*}
+ g\E h\delta V
+ &=g\E V\cdot\nabla h
+ =\E\one_{\{0<T<g\}}\sum_{e\in D\cap S}\psi(H_e)\\
+ &\ge\tfrac12\E[|D\cap S|\one_{\{G\le g\}}]-\sqrt{2/\pi}\,m_S a .
+\end{align*}
+Use \eqref{eq:threshold} for the last step. Cauchy--Schwarz and \eqref{eq:stein} give the result.
+\end{proof}
+
+\section{The finite change of variables}
+
+\begin{proposition}\label{prop:map}
+For $t\ge0$ the map $F_t(J)=J+tV(J)$ is injective off the null set of constrained ties. It preserves the best plus-sector word. Its Jacobian determinant almost everywhere is
+\begin{equation}\label{eq:jac}
+ \det DF_t=\prod_{B\in\calP}\big(1+t|B\cap S|\psi'(H_B)\big).
+\end{equation}
+Writing $\gamma$ for product Gaussian law and $D_{\rm KL}$ for relative entropy,
+\begin{align}
+ D_{\rm KL}((F_t)_\#\gamma\Vert\gamma)
+ &=\tfrac12t^2\E\|V\|^2+
+ \E\sum_{B\in\calP}\big(q_B-\log(1+q_B)\big)\nonumber\\
+ &\le \tfrac12t^2\E(\delta V)^2,\qquad
+ q_B=t |B\cap S|\psi'(H_B).\label{eq:entropy}
+\end{align}
+\end{proposition}
+
+\begin{proof}
+In the plus winner's gauge the coordinates are increased by $t\one_{\{e\in S\}}\psi(H_e)$, so the old constrained winner remains unique. To check injectivity for $t>0$, take two inputs with a common image, hence a common constrained winner. Use the same gauge to write them as $X,Y$. Among coordinates with different values choose one $e$ where the smaller of the two heights $H_e(X),H_e(Y)$ is minimal. Such coordinates must lie in $S$ and have variable product. Interchange inputs to have $H_e(X)<H_e(Y)$, so $X_e>Y_e$. For any $f$ in the minimizing cut $A_e(X)$, $H_f(X)\le H_e(X)$. If $Y_f>X_f$, equality of images forces $H_f(Y)<H_f(X)$, contradicting minimality at $e$. Hence $Y(A_e(X))<X(A_e(X))$, implying $H_e(Y)<H_e(X)$, a contradiction.
+
+The block structure in the preceding proof gives \eqref{eq:jac}. Change of variables for the injective Lipschitz map yields
+\begin{equation*}
+ D_{\rm KL}((F_t)_\#\gamma\Vert\gamma)
+ =\E\left(tJ\cdot V+\tfrac12t^2\|V\|^2-\log\det DF_t\right).
+\end{equation*}
+Use $\E J\cdot V=\E\divg V$ and \eqref{eq:jac} to obtain the equality in \eqref{eq:entropy}. The inequality follows from $q-\log(1+q)\le q^2/2$ for $q\ge0$ and Lemma~\ref{lem:stein}.
+\end{proof}
+
+This map moves toward a fixed sector for both initial signs. Its entropy estimate concerns that one direction. It does not on its own supply opposite-sign transport with the two prescribed marginals.
+
+\begin{thebibliography}{9}
+\raggedright
+\bibitem{classes} EA project. \emph{Critical cut classes and instability on an arbitrary set of bonds}, \texttt{EA\_critical\_classes.tex}, December 2026.
+\bibitem{reflect} EA project. \emph{Projection toward the opposite ground state}, \texttt{EA\_cone\_reflection\_v1.tex}, December 2026.
+\end{thebibliography}
+\end{document}

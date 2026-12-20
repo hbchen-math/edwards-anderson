@@ -1,0 +1,437 @@
+\documentclass[11pt]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,microtype}
+\usepackage[a4paper,margin=1.02in]{geometry}
+\usepackage[colorlinks=true,allcolors=blue]{hyperref}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\numberwithin{equation}{section}
+\newcommand{\E}{\mathbb E}
+\newcommand{\PP}{\mathbb P}
+\newcommand{\R}{\mathbb R}
+\newcommand{\one}{\mathbf 1}
+\newcommand{\dd}{\,\mathrm d}
+\newcommand{\cD}{\mathcal D}
+\newcommand{\sgn}{\operatorname{sgn}}
+\newcommand{\trunc}{\operatorname{clip}}
+\setlength{\emergencystretch}{1.5em}
+\title{Locating a single plaquette defect from optimized boundary scores\\
+\large A finite matching criterion for the planar Gaussian overlap scale}
+\author{EA project research draft}
+\date{December 2026}
+\begin{document}
+\maketitle
+
+\begin{abstract}
+We give a necessary condition for appreciable mass at linear Hermite degree in a free Gaussian square. Consider a square grid with independent half-normal costs and a uniform odd set of vertices. Toggle a further vertex $s$ to obtain an even set, compute the minimum join cost, and record the changes in this cost under all even sets of boundary toggles. Call two vertices equivalent when their records agree. Equivalence holds precisely when the optimizing switch between the two vertices uses the same path with the same signed changes for every boundary choice. If the linear Gaussian noise scale persists for window overlaps, then the expected area fraction of the largest equivalence class tends to zero on arbitrarily long ranges of side lengths. With the separate stationary crossing theorem this holds at all large sizes. In fact, from the records of a known reference vertex and a uniform hidden vertex, an observer can locate the latter to sublinear error without the costs or the odd set. The estimate allows additional noise in the second record. We also prove that persistence of the linear scale would force exponential decay of connectivity for every fixed-radius local version of this equivalence test. The actual overlap scale remains open.
+\end{abstract}
+
+\section{A finite experiment}
+
+Let $Q_m=\{0,\ldots,m\}^2$ be the square of primal vertices, $m\ge 2$, and let $G_m$ be the $m$ by $m$ grid of its unit faces. Edges of $G_m$ correspond exactly to primal bonds off the perimeter. Write $V_m$ for its vertices and $R_m$ for the vertices on its outermost rows or columns. Each edge $e$ has an independent cost $a_e$ with the law of the absolute value of a standard normal variable. For an even set $D\subset V_m$ let
+\[
+ M_a(D)=\arg\min\left\{\sum_{e\in F}a_e:\ \partial F=D\right\},\qquad
+ W_a(D)=\sum_{e\in M_a(D)}a_e.
+\]
+Here $\partial F$ is the set of odd-degree vertices of $F$. The minimum is unique simultaneously for all even sets almost surely. Below $\oplus$ means symmetric difference, and a single vertex in such an expression means its singleton.
+
+Sample an odd subset $U$ of $V_m$ uniformly and independently of the costs. Associate to $s\in V_m$ the vector
+\begin{equation}\label{eq:record}
+ L_s(a,U)=\big(W_a(U\oplus s\oplus B)-W_a(U\oplus s)\big)_
+                   {B\subset R_m,\ |B|\ {\rm even}}.
+\end{equation}
+The zero coordinate for $B=\varnothing$ is included for convenience. Write $s\sim t$ if $L_s=L_t$. Define
+\[
+ \kappa_m=\frac{1}{m^4}\sum_{s,t\in V_m}\PP(s\sim t)
+          =\E\sum_{\mathcal C}\left(\frac{|\mathcal C|}{m^2}\right)^2 ,
+\]
+where the sum is over equivalence classes. Equivalently $\kappa_m$ is the expected fraction of the grid covered by the class of a uniform vertex.
+
+\begin{proposition}\label{prop:path}
+For distinct $s,t$ and each even boundary set $B$, put $M_v^B=M_a(U\oplus v\oplus B)$. Then $M_s^B\oplus M_t^B$ is a simple path from $s$ to $t$. Almost surely $s\sim t$ if and only if
+\[
+             \one_{M_s^B}-\one_{M_t^B}
+\]
+is the same vector for all $B$.
+\end{proposition}
+\begin{proof}
+The difference has odd vertices exactly $s,t$. Any contained cycle could be toggled in either optimum, preserving feasibility and giving opposite changes of cost. This contradicts strict optimality. The difference is therefore a simple path. Equivalence requires the scalar product of the displayed vector with $a$ to be independent of $B$. Almost surely the entries of $a$ are linearly independent over the rationals, so the vector itself must be constant. The converse follows by summation.
+\end{proof}
+
+Allow noise in the record. For independent standard normals $Z_e$ independent also of $(a,U)$ set
+\[
+ a'_e=\big|(1-p)a_e+\sqrt{2p-p^2}\,Z_e\big|,\qquad 0\le p\le1.
+\]
+Take $S$ uniform on $V_m$, independently of everything else. Fix a known reference vertex $s_0$. Consider either of two data sets
+\begin{equation}\label{eq:data}
+ \big(L_{s_0}(a,U),L_S(a',U)\big),\qquad
+ \big(L_{s_0}(a,U),L_S(a',U\oplus \partial N)\big),
+\end{equation}
+where
+\[
+ N=\{e:(1-p)a_e+\sqrt{2p-p^2}\,Z_e<0\}.
+\]
+The second option includes the changes in frustration of a genuine Gaussian perturbation. In both experiments each individual record has a distribution independent of $S$, since $U$ is uniform among odd sets. The costs, the odd set and the noise are all hidden.
+
+Write $S'$ for an independent posterior copy of $S$ given the data. Put $\mathcal R_m(p)$ equal to the maximum of $m^{-1}\E|S-S'|_2$ over the two experiments and all reference vertices. For fixed experiment and reference this mean normalized loss of posterior sampling lies between the infimum loss of any estimator and twice that infimum by the triangle inequality. At $p=0$, if one also reveals $a,U$, the posterior is uniform on the class of $S$.
+
+We compare this experiment with the ground state on an arbitrary free square $[L]^2$ with independent standard Gaussian bonds $J_e$. Let $f_{xy}=\sigma_x\sigma_y$ for spins maximizing $\sum_{e=uv}J_e\sigma_u\sigma_v$, and put $d=|x-y|_1$. The bond word is unique almost surely. Sample the multi-index $\alpha$ with probability $\pi_{xy}(\alpha)=\widehat f_{xy}(\alpha)^2$ in the orthonormal product Gaussian Hermite basis and put $D=\sum_e\alpha_e$.
+
+\begin{theorem}\label{th:main}
+Suppose that for some $C<\infty$ and $\delta>0$, on a sequence with $d\to\infty$ and $\operatorname{dist}(x,\partial[L]^2)\ge\delta d$,
+\begin{equation}\label{eq:low}
+             \limsup \pi_{xy}\{D\le Cd\}>0.
+\end{equation}
+There exist constants $K,\beta>0$ depending only on $C,\delta$ such that, for every sufficiently small $\epsilon>0$, there are arbitrarily large integers $b$ with
+\begin{equation}\label{eq:estimate}
+ \mathcal R_m(p)\le K\left(\frac{\epsilon b+1}{m}+pm\right)
+ \quad (2\le m\le\beta b,\ 0\le p\le1).
+\end{equation}
+In particular one can choose $b\to\infty$ as $\epsilon\downarrow0$ so that
+\[
+ \sup_{\sqrt{\epsilon}b\le m\le\beta b}
+ \left(\kappa_m+\sup_{0\le p\le\epsilon/m}\mathcal R_m(p)\right)
+       \longrightarrow0 .
+\]
+On these same ranges $\E\max_{\mathcal C}|\mathcal C|/m^2\to0$ uniformly.
+\end{theorem}
+
+Call a set of side lengths relatively dense on the logarithmic scale if for some finite $A>1$ every sufficiently large interval $[m,Am]$ meets the set.
+
+\begin{corollary}\label{cor:scale}
+Suppose $\kappa_m$ is bounded below by a positive constant on a relatively dense set of side lengths on the logarithmic scale. The same conclusion below holds if instead $\mathcal R_m(p_m)$ has such a lower bound for some $p_m=o(1/m)$. For any $z>0$ and any fixed $0<a_0<1$,
+\[
+ \lim_{r\to\infty}\sup_{L,W} C_W(z/r)=0,\qquad
+ \lim_{r\to\infty}\sup_{L,W} r p_{a_0}(W)=0.
+\]
+Here $W$ ranges over all side-$r$ square windows in free squares of arbitrary size, $C_W(p)$ is the ordered distinct-pair average of $\E_{\pi_{xy}}(1-p)^D$ and $p_{a_0}(W)$ is its correlation deficit at level $a_0$.
+\end{corollary}
+\begin{proof}
+Either hypothesis precludes \eqref{eq:low} by choosing $\epsilon$ small and then $b$ large, using \eqref{eq:estimate} directly for the noisy case. In the window average discard pairs at distance below $\eta r$ and those with $x$ closer than $\eta r$ to the window boundary. Their fraction is $O(\eta+r^{-1})$. The remaining pairs have $d\ge\eta r$ and $x$ at distance at least $\eta d/2$ from the outer boundary. The contribution from $D\le Cd$ tends uniformly to zero by the sequential criterion and the rest is at most $e^{-C\eta z}$. Take $C\to\infty$, then $\eta\downarrow0$. The second limit follows by monotonicity. By Mehler's identity $C_W$ is the normalized, diagonal-removed mean squared site overlap.
+\end{proof}
+
+\section{An interior form of the tangent rectangle test}
+
+We use the geometric and tensor estimates in \cite{tan}. A rectangle here has columns $0,\ldots,b+1$, consecutive integer rows, all nearest-neighbor bonds except vertical bonds on the two end columns, and all boundary spins prescribed. Write $\mathcal S$ for the list of optimum scores at the different prescriptions, minus the score at the all-plus prescription. For each edge $e$ with midpoint $(u_e,v_e)$ use the horizontal coordinate $u_e-1/2$. A horizontal bond on cut $j$ joins columns $j,j+1$. Denote by $\mathcal D_E(g)=\sum_{e\in E}\E\|\partial_e g\|^2$ the Gaussian Dirichlet integral over the indicated bonds.
+
+\begin{lemma}\label{le:rect}
+Under \eqref{eq:low} with the interior-distance condition, for each sufficiently small $\epsilon>0$ there are arbitrarily large $b$, a rectangle as above, a line $\ell$ of slope bounded by $K_0=K_0(C,\delta)$ and an $\ell^2$-valued Gaussian Sobolev function $g$ of $\mathcal S$ with the following properties.
+\begin{enumerate}
+\item On each of the end columns form a window of radius $\epsilon b$ about the ordinate $\ell(0)$ or $\ell(b)$ respectively. Both are nonempty and at distance at least $b$ from either horizontal boundary.
+\item Reversing the incident bond signs at any vertex outside the windows preserves $g$. Simultaneously doing so at all vertices of either window negates $g$.
+\item With $E_{\rm off}=\{e:|v_e-\ell(u_e-1/2)|>\epsilon b\}$,
+\[
+ \E\|g\|^2=1,\quad \E(\|g\|-1)^2\le\epsilon,\quad
+ \mathcal D_{\rm all}(g)\le K_0 b,\quad
+ \mathcal D_{E_{\rm off}}(g)\le\epsilon b.
+\]
+\end{enumerate}
+\end{lemma}
+
+The point of this variation is to make both horizontal boundaries prescribed. A line next to a free boundary need not have room for the square experiment on both sides.
+
+\begin{proof}
+We describe the localization and the changes to Proposition 3.1 and Section 5 of \cite{tan}. In the notation of that proposition the small geometric parameter will be $a_*$, independent of $d$. Pass to a subsequence where the mass in \eqref{eq:low} is at least $\kappa>0$.
+
+For any contributing $\alpha$, the odd bonds $A$ have odd-degree vertices exactly $x,y$ by vertex gauges. Fix $\rho=\min(\delta/8,1/32)$ and choose the four distances of the sides of an axis-aligned box about $x$ independently and uniformly among integers in $[\rho d,2\rho d]$. Choose one of its sides uniformly, independently. The box contains $x$ and excludes $y$. With probability at least $1/4$ the cut across the chosen side has odd $A$-parity, counting only exits through that side. Orient the coordinates so the chosen side is on the right. Let $X$ be its column and let $[Y_-,Y_+]$ be the row range of the box. Put $w=\lfloor c d\rfloor$ for a sufficiently small constant $c=c(C,\rho)>0$. Consider the slab of columns $X,\ldots,X+w$ on the same rows. It is strictly inside the original square, excluding both probes.
+
+Require also that no odd vertical edge crosses the top or bottom of the slab on columns $X+1,\ldots,X+w-1$. For a fixed edge the probability of being such an edge is at most $K w/(\rho d)^2$ for an absolute $K$, by independence of the side positions. When $D\le Cd$, a union bound makes this extra failure probability at most $1/16$ by taking $c$ small. Thus with probability at least $3/16$ we have both requirements. They imply odd parity on the last horizontal cut by summing the parities of the intermediate vertices. These requirements are on exterior bonds in the selection below.
+
+Make a synthetic index on the original square. Keep the actual entries on the slab except for vertical bonds on its two end columns, and set all remaining entries to zero. On each end column add zero or one on each vertical edge to leave a single odd vertex at the row of $x$. This is possible since there is odd parity at each end and the vertical bonds form a path. The resulting two odd vertices are at distance $w$ and the total degree is at most $C' w$ for a constant $C'$ depending only on $C,\delta$.
+
+Apply the grids and descriptions of \cite[Proposition 3.1]{tan} to this synthetic index, with $w,C'$ in place of $d,C$. The horizontal range in the proof of that proposition puts every used slab strictly between the two new end columns. For the actual score projections keep as blocks only those grid rectangles with all rows strictly between $Y_-,Y_+$. Every retained block therefore has prescribed horizontal boundaries, and all remaining bonds are exterior. This filtering is fixed by the grids and the original random box. The terminal labels of the retained blocks together with exterior bond parities determine acceptance of every original description on the synthetic index. Indeed the index agrees with the original on the retained blocks, and its parities elsewhere are either the original exterior parities, zero, or determined by the two end-column completions. In particular no internal degree test is used for acceptance.
+
+Delete discarded blocks from each accepted description and require at least $w/(40b)$ remaining blocks. This additional requirement costs $o(1)$ probability as $d\to\infty$ with the finite scales of \cite{tan} fixed. To verify it, write $b_{\max}$ for their maximum and $H b$ for the row cell height. Each deleted selected block contained an odd mark at its left end cut. This is an original odd horizontal bond because the synthetic index retained horizontal entries only on the slab. Such marks are distinct within a description and lie within $H b_{\max}+2$ rows of $Y_-$ or $Y_+$. The expected total number of original odd bonds in these bands is $O_{C,\rho}(H b_{\max}+2)$ by uniform choice of the side positions. Markov's inequality bounds the probability that this count exceeds $w/(40 b_{\max})$ by $o(1)$. The unfiltered descriptions each had at least $w/(20b)$ blocks. The estimate applies simultaneously to all filtered descriptions, without conditioning the band count on the parity tests.
+
+Thus with probability at least $(3/16)(1/4)-o(1)$ on every input of degree at most $Cd$ there is an accepted description. On the same event the weighted cost bound of Proposition 3.1 holds for all accepted descriptions since deleting blocks only lowers it. By averaging, for some fixed grids and box these properties hold on $\pi_{xy}$-mass at least $\kappa/32$ for large $d$. The count of possible descriptions is still at most $\exp(\omega_{C'}(a_*)w/b)$, with $\omega_{C'}(a_*)\to0$ as $a_*\to0$.
+
+For precision, the product estimate in Section 5 of \cite{tan} now uses the actual $f_{xy}$, the retained blocks and the filtered descriptions. Both probes are exterior. The function depends only on the lists of normalized boundary scores and the exterior bonds since the internal optimizations separate with terminal spins prescribed. All sign projections used for selecting the first accepted description commute with these score projections, as in that section. Its equation for retaining low spectral cost has lower bound $(\kappa/32)\exp(-tK_{C'}w)$ for the Gaussian quadratic forms at time $t$. The number of blocks in its tensor estimate is at least $w/(40b)$, so the factor $20$ in the resulting estimate for $-\log A_R(t,\theta)$ is replaced by $40$. These fixed constants do not affect the subsequent compactness argument there. Taking the small geometric parameter sufficiently small gives the asserted bounds. The end margins and the nonempty windows follow from the geometry and the odd terminal marks.
+\end{proof}
+
+\section{Inserting a defect in the tangent rectangle}
+
+\subsection{Boundary costs from the join record}
+Take a copy of $Q_m$ strictly inside the rectangle. Write $\mathcal I$ for its bonds off the perimeter. The dual of $\mathcal I$ is $G_m$. Let $A_-$ consist of the negative couplings on $\mathcal I$ and let $T=\partial A_-$ in $G_m$. For fixed spins on the perimeter let $B$ consist of the faces incident to an odd number of perimeter edges with opposite endpoint spins. This set lies in $R_m$ and has even size. The unsatisfied bonds on $\mathcal I$ have dual boundary $T\oplus B$. Conversely every such join is feasible. Indeed prescribe the bond products on $\mathcal I$ according to the join and coupling signs, retaining the prescribed products on the perimeter. The product around every elementary square is one. Integrating the products along paths gives spins realizing them, with global sign chosen to match the prescribed perimeter. Consequently the best score on $\mathcal I$ is
+\begin{equation}\label{eq:score}
+              \sum_{e\in\mathcal I}a_e-2 W_a(T\oplus B).
+\end{equation}
+If $T=U\oplus s$, all its differences between prescriptions can be computed from the record \eqref{eq:record}. Together with the remaining rectangle couplings this suffices to compute $\mathcal S$, since an additive constant independent of all prescriptions cancels.
+
+Fix a reference face $s_0\in V_m$. Given $a,U$, sample the negative signs on $\mathcal I$ uniformly subject to $T=U\oplus s_0$. Unconditionally these signs are independent fair signs. This follows since the boundary map of a connected graph has image all even sets and fibers of equal size. Complete the rectangle with independent standard Gaussian couplings and call the entire input $J$. It has the iid Gaussian law. For $s\in V_m$, fix any simple path $D_s$ inside $G_m$ from $s_0$ to $s$, empty if they coincide. Use $J^F$ to denote sign reversal on the bonds in $F$. The restriction of $J^{D_s}$ has syndrome $U\oplus s$.
+
+Leave the exterior of $\mathcal I$ fixed. In the first experiment let $J'_s$ have the signs of $J^{D_s}$ and the magnitudes $a'$ on $\mathcal I$. In the second set
+\[
+ (J'_s)_e=\sgn((J^{D_s})_e)
+            \left((1-p)a_e+\sqrt{2p-p^2}\,Z_e\right)
+            \qquad(e\in\mathcal I).
+\]
+In this case the syndrome is $U\oplus s\oplus\partial N$, and the pair with $J^{D_s}$ is a Gaussian noise pair on $\mathcal I$ because the random signs multiplying the fresh Gaussian vector do not change its conditional distribution. In either experiment each $J'_s$ has the iid Gaussian law for fixed $s$.
+
+An observer knowing only the data in \eqref{eq:data} can compute both $g(J)$ and $g(J'_S)$ using independent exterior Gaussian inputs and \eqref{eq:score} separately with the two records. The interior sign sampling above realizes their joint distribution for the proof. It is unnecessary for the observer. Choose a measurable representative for the function of the normalized scores. The iid marginal ensures that exceptional null sets do not affect this construction.
+
+\subsection{Energy estimates}
+For every fixed $F$ and fixed $s$ one has
+\begin{align}
+ \E\|g(J^F)-g(J)\|^2
+   &\le4\mathcal D_F(g),\label{eq:sign}\\
+ \E\|g(J'_s)-g(J^{D_s})\|^2
+   &\le2p\,\mathcal D_{\mathcal I}(g).\label{eq:fold}
+\end{align}
+Indeed a sign reversal changes only Hermite indices of odd total degree in $F$, giving \eqref{eq:sign}. In the second experiment \eqref{eq:fold} follows from Mehler and $1-(1-p)^j\le pj$ for Hermite degree $j$. In the first experiment condition on the signs on $\mathcal I$ and the inputs elsewhere, then apply the Gaussian noise identity in the variables whose absolute values supply the magnitudes. These variables can be standard Gaussian pairs of correlation $1-p$ since the folded pair has the required conditional transition. For each Hermite degree $j$, use $1-(1-p)^j\le pj$. The energy after folding, averaged over the independent signs, is exactly $\mathcal D_{\mathcal I}(g)$ by the chain rule on the orthants. This identity follows first for smooth functions, then by Gaussian Sobolev approximation since the averaged squared norms and energies are preserved.
+
+\section{Recovering the location}
+
+\begin{proof}[Proof of Theorem \ref{th:main}]
+Take the rectangle from Lemma \ref{le:rect} and let $\lambda$ be the slope of $\ell$. In this proof constants denoted by $K$ can change and depend only on $K_0$. Put $A=\lceil K_0+5\rceil$ and choose $\beta>0$ so small that $(A+K_0+3)\beta<1/8$.
+
+Independently of the square experiment, rotate $Q_m$ by either zero or ninety degrees with equal probability. Write $(i_s,j_s)\in\{0,\ldots,m-1\}^2$ for the rotated face indices starting at the lower left. Place the lower left vertex of the rotated square at
+\[
+           (h,\ \operatorname{round}(\ell(h))+l),
+\]
+where $h$ is a uniform integer in $[b/4,b/2]$ and $l$ is a uniform integer in $[-Am,Am]$, independently. This places the square strictly inside the rectangle for $m\le\beta b$ and all sufficiently large $b$. In fact the nonempty windows give a vertical margin at least $(1-\epsilon)b$ for the whole line between the two end columns.
+
+Define the signed height
+\[
+ H_s=\operatorname{round}(\ell(h))+l+j_s+1/2-\ell(h+i_s).
+\]
+Let $\zeta_s=+1$ for $H_s\ge0$ and $-1$ otherwise. Say $s$ is safe when $|H_s|>\epsilon b+2$. For every fixed face the probability of failing this test is at most $K(\epsilon b+1)/m$, by the uniform choice of $l$.
+
+For safe faces $s_0,s$ form two straight vertical dual paths, starting at these faces and continuing up to the upper exterior if the corresponding sign is positive, down to the lower exterior otherwise. These paths cross only horizontal bonds, including the top or bottom boundary bond when exiting. Write $F$ for their symmetric difference. All its bonds belong to $E_{\rm off}$. Adding the inner switch path gives the sign identity
+\begin{equation}\label{eq:flip}
+ g(J^{D_s\oplus F})=\zeta_{s_0}\zeta_s\,g(J).
+\end{equation}
+Indeed the incident parity is now even on every interior dual face, so the reversal is a primal vertex gauge. End columns carry constant gauges since the paths stay away from them and the neighboring columns. Along the top row the parity between ends equals the number of upper exits modulo two. Thus the two end gauges differ precisely when the faces lie on opposite sides. The window and gauge properties of Lemma \ref{le:rect} give \eqref{eq:flip}.
+
+With $\E_{\rm pl}$ denoting the random placement and rotation, for every $s$ we have
+\begin{align*}
+ \E_{\rm pl}\!\left[\one_{\{s_0,s\ {\rm safe}\}}\mathcal D_F(g)\right]
+ &\le \frac Kb\mathcal D_{E_{\rm off}}(g)\le K\epsilon,\\
+ \E_{\rm pl}\mathcal D_{\mathcal I}(g)
+ &\le K\frac mb\mathcal D_{\rm all}(g)\le Km .
+\end{align*}
+For the first line, each specified bond can be used by either of two vertical paths, each with a horizontal coordinate of point probabilities at most $K/b$. For the second line it suffices that the horizontal coordinate lies within the square. No independence of the line and the placement is required beyond the specified sampling of the offsets.
+
+Use the two computable vectors $g(J),g(J'_S)$ to predict $\zeta_S$. Choose the sign $\nu$ making $\nu g(J)$ closest to $g(J'_S)$ and return $\nu\zeta_{s_0}$. On safe placements the mean squared deviation
+\[
+ \E\big[\one_{\{s_0,S\ {\rm safe}\}}
+       \|g(J'_S)-\zeta_{s_0}\zeta_Sg(J)\|^2\big]
+ \le K(\epsilon+pm)
+\]
+follows by \eqref{eq:sign}--\eqref{eq:flip}, conditioning first on the placement and $S$, since the pair $J^{D_s},J^{D_s\oplus F}$ has the law of $J,J^F$. A wrong choice entails deviation at least $\|g(J)\|$, and the probability of $\|g(J)\|<1/2$ is at most $4\epsilon$. Including the unsafe placements, the error probability is bounded by
+\begin{equation}\label{eq:error}
+                K\left((\epsilon b+1)/m+pm\right).
+\end{equation}
+
+Apply the same prediction to an independent posterior copy $S'$ with all the same observed data, placement and auxiliary random choices. Its error probability is the same, since the auxiliary choices only use the data and independent randomization. Hence $\PP(\zeta_S\ne\zeta_{S'})$ is at most twice \eqref{eq:error}. The posterior pair is independent of placement. For fixed $s,t$, fixed orientation and $h$, the two heights as functions of $l$ cross zero at two thresholds in $[-Am,Am]$ separated by
+\[
+         |(j_s-j_t)-\lambda(i_s-i_t)|.
+\]
+Consequently the probability of different signs over $l$ is at least this separation minus one, divided by $2Am+1$. In the two orientations the separations are $|y-\lambda x|$ and $|x+\lambda y|$ for the two original coordinate differences $x,y$. Their sum is at least $\sqrt{1+\lambda^2}\sqrt{x^2+y^2}$. Averaging and absorbing the rounding error proves \eqref{eq:estimate}.
+
+The prediction proof also applies when additional data $a,U$ are given, by using exactly the same estimator and repeating the posterior-pair argument with the enlarged data. Write $\mathcal R_m^+(0)$ for the resulting normalized posterior loss at $p=0$. A uniform pair from the same class then gives
+\[
+ \mathcal R_m^+(0)=\E\sum_{\mathcal C}
+   \frac{1}{m^3|\mathcal C|}\sum_{s,t\in\mathcal C}|s-t|_2 .
+\]
+For every $u>0$ the contribution to $\kappa_m$ from pairs at distance at most $um$ is at most $(2u+1/m)^2$, by counting. For the other pairs it is at most $\mathcal R_m^+(0)/u$ since $|\mathcal C|\le m^2$. This gives the stated uniform convergence on choosing $b$ with $\epsilon b\to\infty$. The expected largest fraction is bounded by $\sqrt{\kappa_m}$ by Jensen.
+\end{proof}
+
+\section{A uniform two-sample test}
+
+The conclusion is stronger than small mean posterior error. For any even set $B\subset V_m$, write $\mathsf P_B$ for the law of the two records
+\[
+ \left( (W_a(T\oplus C)-W_a(T))_C,\
+ (W_{a'}(T'\oplus C)-W_{a'}(T'))_C \right)
+\]
+where $C$ ranges over even sets in $R_m$, $T$ is uniform even independent of $(a,Z)$, and $T'=T\oplus B$ or $T'=T\oplus B\oplus\partial N$ according to the chosen noise convention. Conditioning on $S=s$ in \eqref{eq:data} gives $B=s_0\oplus s$. In particular $\mathsf P_\varnothing$ describes two copies at the same reference vertex.
+
+\begin{corollary}\label{cor:two}
+Under the hypothesis and at the scales in Theorem \ref{th:main},
+\begin{equation}\label{eq:tv}
+ \frac{|s-t|_2}{m}
+ (1-\|\mathsf P_{s_0\oplus s}-\mathsf P_{s_0\oplus t}\|_{\rm TV})
+ \le K\left(\frac{\epsilon b+1}{m}+pm\right)
+\end{equation}
+for every $s_0,s,t\in V_m$ and either noise convention. Total variation is normalized to have maximum one. In particular, uniformly over $s,t$,
+\begin{equation}\label{eq:uniform}
+             |s-t|_2\,\PP(s\sim t)\le K(\epsilon b+1).
+\end{equation}
+\end{corollary}
+\begin{proof}
+The error bound \eqref{eq:error} held for each fixed target. For each placement distinguishing $s$ and $t$ by their signs, the sum of the two errors is at least one minus the indicated total variation, since any randomized prediction gives a binary test. Integrate over placements and apply the same geometric lower bound as in the theorem, absorbing the rounding error. At $p=0$ set $s_0=s$. The first law in \eqref{eq:tv} is supported on identical records, and the second puts mass $\PP(s\sim t)$ there with diagonal submeasure dominated by the first law. The overlap of the laws is exactly that mass.
+\end{proof}
+
+In Corollary \ref{cor:scale} it therefore suffices at each of the indicated sizes to find just one pair $s,t$ at distance at least $\delta_0m$ with $\PP(s\sim t)\ge\delta_0$, for some fixed $\delta_0>0$. A positive lower bound on the overlap of the corresponding two-sample laws at $p_m=o(1/m)$ also suffices, with any chosen common reference and either noise convention.
+
+\section{Classes chosen after observing the disorder}
+
+The area test misses thin classes. The next necessary condition rules out classes carrying probability measures of slightly higher dimension than a curve. It applies to a class chosen using all the costs and defects.
+
+\begin{theorem}\label{th:thin}
+Fix $H<\infty$ and $\gamma>0$. In the ranges $\sqrt\epsilon b\le m\le\beta b$ of Theorem \ref{th:main}, with $\epsilon b\to\infty$, the following event has probability tending uniformly to zero. Some equivalence class supports a probability measure $\mu$ with
+\begin{equation}\label{eq:frost}
+ \mu(B_\infty(u,r))\le H (r/m)^{1+\gamma}
+       \qquad(u\in V_m,\ 1\le r\le m).
+\end{equation}
+The same conclusion holds with $H(r/m)/(1+\log(m/r))^{2+\gamma}$ on the right.
+\end{theorem}
+\begin{proof}
+Use the same random placement, reference face and interior sign coupling as before, with $p=0$. Choose a witness measure depending only on $a,U$ if the event holds and the zero measure otherwise. Such a choice is measurable since the partition takes finitely many values. Its law is independent of placement. Use the aligned vectors
+\[
+       Y_s=\zeta_s g(J^{D_s}),\qquad Y_*=\zeta_{s_0}g(J).
+\]
+For each fixed $s$ the previous path estimate gives
+\begin{equation}\label{eq:base}
+ \E\left[\one_{\{s_0,s\ {\rm safe}\}}\|Y_s-Y_*\|^2\right]\le K\epsilon .
+\end{equation}
+We need a finer estimate for nearby faces. For $|s-t|_\infty\le r$, let $G_{st}$ denote the placement event on which the heights have the same sign and a fixed shortest coordinate path joining the two faces lies in $E_{\rm off}$. Then
+\begin{equation}\label{eq:close}
+        \E\left[\one_{G_{st}}\|Y_s-Y_t\|^2\right]\le K\epsilon r/m .
+\end{equation}
+Indeed changing from $D_s$ to $D_t$ amounts to flipping this coordinate path, up to a closed dual chain supported inside the square. The latter is a gauge with equal end signs. For fixed placement the input $J^{D_s}$ has iid law. Each of at most $2r$ edges of the coordinate path has point probabilities at most $K/(bm)$ by the two independent offsets. Now use \eqref{eq:sign} and the off-line energy bound.
+
+Fix $\lambda>0$ small, independent of $\epsilon$. We claim
+\begin{equation}\label{eq:adapt}
+ \E\sum_s\mu(s)\one_{\{|H_s|>\lambda m,\ s_0\ {\rm safe}\}}\,
+                 \|Y_s-Y_*\|^2 \le K_{\lambda,H,\gamma}\epsilon .
+\end{equation}
+Partition the face grid into dyadic squares of side $r$, clipped to the grid, starting from the largest dyadic $r_0\le\lambda m/(100(1+K_0))$ down to side one. Choose a fixed representative in each cell. Along the nested cells of any face with $|H_s|>\lambda m$, for sufficiently small $\epsilon$ all representatives are safe and each consecutive pair satisfies the event in \eqref{eq:close}. This follows from the slope bound since the joining path stays in the parent cell. Telescope from $Y_*$ to the first representative and then through the others using the triangle inequality in the squared-integrable space with random weights on the left of \eqref{eq:adapt}. The first difference has squared norm at most $K_\lambda\epsilon$ by \eqref{eq:base} summed over the bounded number of first representatives. From a parent at side $2r$ to its child at side $r$, the squared norm is at most
+\[
+ K(m/r)^2\,H(r/m)^{1+\gamma}\,\epsilon r/m
+      =K H\epsilon(r/m)^\gamma.
+\]
+Here we used only the deterministic mass bound for that child and summed \eqref{eq:close} over the fixed representatives. The square roots are summable over these scales. For the logarithmic variant the decay factor before taking square roots is $(1+\log(m/r))^{-2-\gamma}$, still sufficient. This proves \eqref{eq:adapt}.
+
+Whenever the measure is nonzero, two independent draws from it have probability at least $1/2$ of being at distance at least $c_{H,\gamma}m$ by the ball bound. Given $a,U$, any such pair has probability bounded below over placements to have opposite signs and both absolute heights above $\lambda m$, taking $\lambda$ small enough. This follows from the two rotations and threshold separation in Section 4, subtracting at most $K\lambda+O(1/m)$ for the height exclusions. On this event $g(J^{D_s})=g(J^{D_t})$ because the records coincide. Therefore $Y_s=-Y_t$ and
+\[
+       \|Y_s-Y_*\|^2+\|Y_t-Y_*\|^2\ge2\|Y_*\|^2.
+\]
+The probability that $s_0$ is unsafe or $\|Y_*\|<1/2$ tends uniformly to zero. Integrating in the two draws and applying \eqref{eq:adapt} proves the assertion.
+\end{proof}
+
+\section{An all-scale consequence of the stationary crossing argument}
+
+The preceding derivation used the earlier tangent theorem. A separate project argument \cite{stationary} strengthens the sizes available in Lemma \ref{le:rect}, and therefore removes the scale-density condition from the two-sample test.
+
+\begin{corollary}\label{cor:all}
+Under the hypothesis of Theorem \ref{th:main}, using \cite[Theorem 1.1]{stationary}, for every sequence $p_m=o(1/m)$ one has
+\begin{align*}
+ \lim_{m\to\infty}\mathcal R_m(p_m)&=0,\qquad
+ \lim_{m\to\infty}\kappa_m=0,\\
+ \lim_{m\to\infty}\sup_{s_0,s,t\in V_m}
+ \frac{|s-t|_2}{m}\big(1-
+   \|\mathsf P_{s_0\oplus s}-\mathsf P_{s_0\oplus t}\|_{\rm TV}\big)&=0
+\end{align*}
+for either noise convention in the last line, at $p=p_m$. The event in Theorem \ref{th:thin} has probability tending to zero through all integer side lengths. Consequently a positive limsup in any of these tests, even along a sparse sequence, implies the two overlap limits in Corollary \ref{cor:scale}.
+\end{corollary}
+\begin{proof}
+The centered rectangle of \cite[Theorem 1.1]{stationary} has columns $0,\ldots,2w$, rows $-Hw,\ldots,Hw$, and slope $s$ with $|s|\le H-5$. Its estimate holds for every sufficiently large integer $w$ at any fixed small accuracy $a>0$. Use $b=2w-1$ and $\ell(u)=s(u+1/2-w)$ in our coordinates. The midpoint coordinates then give exactly the same strip up to enlargement of the width. The two window centers move by at most $|s|/2$. Taking $a\le\epsilon/8$ and $w$ large permits enlarging to windows of radius $\epsilon b$ and leaves margin greater than $b$ to the horizontal boundaries. Enlarging either window preserves the gauge identities.
+
+For the original vector $g$ the cited result gives $\|g\|\le1$ and $\E\|g\|^2\ge1-a$. Divide by $(\E\|g\|^2)^{1/2}$. The mean squared deviation of the new norm from one is at most $2(1-\sqrt{1-a})$. The energies increase by a factor at most $(1-a)^{-1}$ and therefore satisfy Lemma \ref{le:rect} with constants independent of $a$. We now have its conclusion for every sufficiently large odd $b$.
+
+At each sufficiently large $m$ choose the first odd $b\ge m/\beta$, reducing $\beta$ if necessary for the new constants. At fixed $\epsilon$ the bounds \eqref{eq:estimate} and \eqref{eq:tv} have upper limit at most $K\epsilon/\beta$. Let $\epsilon$ tend to zero. The bound on $\kappa_m$ follows as before or from \eqref{eq:uniform}. The same choice with $\epsilon\downarrow0$ sufficiently slowly gives the assertion for Theorem \ref{th:thin}. The final consequence follows by contraposition and the pair averaging argument.
+\end{proof}
+
+\section{A sufficient test at one fixed size}
+
+Equivalence in a smaller grid persists under extension. This gives a sufficient condition for the faster noise scale using only a finite distribution. The probability threshold below is chosen for a short counting proof.
+
+\begin{lemma}\label{le:extend}
+Let $D$ be a square subgrid of $G_m$. Use the restricted costs in $D$. For its local odd set take $U\cap D$ with any change on the outermost vertices of $D$ that makes its size odd. Equivalence computed there implies equivalence in $G_m$. Moreover the local partition depends only on the costs of edges inside $D$ and the bits of $U$ strictly inside $D$.
+\end{lemma}
+\begin{proof}
+Changing the odd set by an even boundary set simply permutes all boundary prescriptions and changes the subtracted coordinate, preserving equality. For any global boundary change fix the join outside the edge set of $D$. The residual parity problem inside $D$, with the toggled vertex $s\in D$, is the local one with some even boundary change. Indeed all crossing edges and all possible global boundary vertices in $D$ meet its outermost vertices. The admissible exterior choices are identical for two possible locations $s,t$ in $D$, since solvability inside a connected graph only requires even parity. If $s,t$ are locally equivalent, switching between them adds the same cost for every exterior choice. Minimizing over those choices preserves that constant, independent of the global boundary change. This gives global equivalence and proves the lemma.
+\end{proof}
+
+For a positive integer $n$, draw the experiment on the grid $[-2n,2n]^2$ with its integer vertices. Let $E_n$ be the event that one equivalence class contains the four nearest-neighbor crossings specified below within $[-n,n]^2$.
+\begin{itemize}
+\item a vertical crossing from bottom to top in each of its left and right halves,
+\item a horizontal crossing from left to right in each of its upper and lower halves.
+\end{itemize}
+The halves are closed, including their dividing line.
+
+\begin{corollary}\label{cor:finite}
+If for even one fixed $n$ one has $\PP(E_n)>1-10^{-200}$, then the conclusions of Corollary \ref{cor:scale} hold.
+\end{corollary}
+\begin{proof}
+Place translated copies with centers on a grid of spacing $n$ inside $G_m$, retaining a square array of $k$ by $k$ centers, where $k\sim m/n$ and the entire translated grids lie in $G_m$. Call a center good if the translated event holds, and choose a witness class on that event. Neighboring good centers have their witness classes in the same global class. In fact in a horizontal adjacency there is a vertical crossing of the overlap and a horizontal crossing of that overlap by restricting a full horizontal crossing in the other square. They intersect by planarity. Vertical adjacency is identical after rotation. Apply Lemma \ref{le:extend}.
+
+The bits of $U$ strictly inside $G_m$ are independent fair bits by the uniform odd law. Within each of the 25 residue classes of the center indices modulo five in both coordinates the good events are independent by Lemma \ref{le:extend} since their entire grids are disjoint.
+
+Open a coarse edge if both endpoints are good. For any $l$ distinct specified coarse edges, the probability that all are closed is at most
+\[
+       2^l (10^{-200})^{l/100}=(1/50)^l .
+\]
+Indeed specify one bad endpoint per edge. At least $l/4$ distinct bad centers are required and one residue class contains at least $l/100$ of them.
+
+Two fixed distinct coarse vertices in the central half of the array are connected by open edges with probability at least $1/2$ for large $k$. To see this, disconnection yields a simple closed dual contour separating them, or a dual arc to the perimeter separating them, using only closed edges. This follows by decomposing the cut of one open cluster into simple dual cycles, including the exterior face, and retaining one with odd intersection with a path between the vertices. A contour missing the exterior face has length $l\ge4$ and surrounds one of the vertices. There are at most $2(2l+3)^2 4^l$ such contours, counting a start within $l+1$ of that vertex. Their total probability is at most
+\[
+             \sum_{l\ge4}2(2l+3)^2(4/50)^l<1/4.
+\]
+An arc to the perimeter meets a path between the vertices within the central half, so it has length at least $k/4-2$. There are at most $4k\,4^l$ choices at length $l$ by starting on the perimeter, with total probability tending to zero.
+
+Choose a representative face in the witness class of each good center. Any one face can occur at most nine times if the representative is chosen in the inner square. The expected number of ordered connected pairs of distinct centers in the central half is at least a constant times $k^4$. Hence the expected number of globally equivalent ordered face pairs is at least a constant times $k^4/81$. This bounds $\kappa_m$ below by a positive constant depending on $n$ for all sufficiently large $m$. Corollary \ref{cor:scale} finishes the proof.
+\end{proof}
+
+\section{Exponential decay for every fixed local test}
+
+Put independent half-normal edge costs and independent fair vertex bits on the entire face lattice $\mathbb Z^2$, independent of one another. Fix an integer $R\ge2$. In the square of radius $R$ in maximum norm about any face, use the bits as the odd set, correcting parity on its rim. Lemma \ref{le:extend} makes the choice of correction immaterial. Declare neighboring faces joined if they are equivalent in the square centered at either of the two faces. Denote the resulting nearest-neighbor graph by $\mathcal G_R$. This is a finite-range process invariant under translations and quarter turns. It uses only finite matching problems, with no prescribed infinite-volume ground state.
+
+\begin{theorem}\label{th:localdecay}
+Under the hypothesis of Theorem \ref{th:main}, for each fixed $R$ there exist $A_R,c_R>0$ such that
+\begin{equation}\label{eq:expdecay}
+ \PP\big(0\text{ has a path in }\mathcal G_R
+             \text{ to maximum-norm distance }n\big)
+ \le A_R e^{-c_R n}\qquad(n\ge1).
+\end{equation}
+Consequently failure of exponential decay for even one fixed $R$ implies the two limits of Corollary \ref{cor:scale}.
+\end{theorem}
+
+\begin{proof}
+In a large square $G_m$, couple all the strict interior bits with those of the infinite experiment, completing the odd set on the rim with the correct uniform conditional law. All paths whose certifying squares lie in $G_m$ belong to single equivalence classes there, by Lemma \ref{le:extend}. This holds simultaneously for all the paths.
+
+\paragraph{A uniform bound for straight crossings.}
+Set $L_0=10^4(R+1)$. We claim that the probability of a lengthwise crossing in $\mathcal G_R$ of any rectangle of length $L\ge L_0$ and width $L/10$, at any position and orientation, is at most $1-\eta$ for an absolute $\eta>0$. Crossings use the straight-line drawing of occupied edges, permitting partial edges at the ends. Take $\eta=10^{-1500}$, for example.
+
+Otherwise let $t,n$ be the two unit vectors parallel to the axes of a rectangle violating this bound. Form an array of translated rectangles indexed by $i,j$ using the nearest integer translates to $(L/4)(it+jn)$. At each index put also a quarter-turned copy of the original rectangle with center within one unit of the translated center, obtained by rotating the original about the origin and then using an integer translation. Ask for both crossings at each index, with failure probability at most $2\eta$. At the same and neighboring good indices the crossings connect. Indeed for neighbors in direction $t$ the long crossing of the unrotated rectangle at the first index meets the transverse crossing at the second, by perpendicular crossings of the overlap square. The spacing $L/4$ and the error at most three in either coordinate leave the full overlap square within both rectangles. The other direction follows by exchanging the axes. All connections are connections in the graph by planarity.
+
+The event at each index is determined within Euclidean distance $L$ of its ideal center, including the local matching queries. Residue classes modulo twelve in both indices give independence within each of 144 classes. As in the preceding edge count, $l$ specified coarse edges failing to have two good endpoints have probability at most
+\[
+              2^l(2\eta)^{l/576}\le(1/50)^l.
+\]
+A square array of side comparable to $m/L$ fits in $G_m$ including all queries, for $m$ large relative to this fixed $L$. The contour argument above gives a positive lower bound on the expected fraction of connected pairs of indices in its central half. Representatives of the good indices can be chosen on their crossings, with bounded multiplicity because the spacing is $L/4$ and they are within $L$ of their ideal centers. Lemma \ref{le:extend} now gives $\liminf_m\kappa_m>0$, contradicting Theorem \ref{th:main}. This proves the crossing bound.
+
+\paragraph{A measure on every macroscopic path.}
+We use the finite-cutoff roughness estimate of Aizenman and Burchard \cite[Sections 5 and 6, in particular (6.4) and (6.8)]{ab}. Here is the specific implication. In a compact planar region suppose that for some fixed aspect ratio the simultaneous lengthwise crossing probability for $k$ well separated rectangles of lengths at least $\delta$ is at most $C\rho^k$ for some $\rho<1$, uniformly as $\delta\downarrow0$. Well separated means that the distance between two rectangles is at least the larger of their diameters. Then for some $s>1$ and any fixed $h>0$ and $\theta>0$, with probability at least $1-\theta$ every curve of diameter at least $h$ in the family supports a probability measure $\nu$ with
+\begin{equation}\label{eq:cap}
+       \iint \max\{|u-v|_2,\delta\}^{-s}
+                      \dd\nu(u)\dd\nu(v)\le C_{h,\theta}.
+\end{equation}
+This uses the exponent chosen just after (6.8) in \cite{ab}. For the fixed dilation in that proof stop the straight runs at a constant multiple $C\delta$ so the shorter rectangles after subdivision have length at least $\delta$. Reducing the energy cutoff from $C\delta$ to $\delta$ costs a factor at most $C^s$. Curves can have smaller individual edge lengths.
+
+Apply this estimate in a unit square to all simple paths of $\mathcal G_R$ drawn in the central half of $G_m$, scaling distances by $1/m$ and taking $\delta=L_0/m$. The simultaneous crossing hypothesis holds with $\rho=1-\eta$. Indeed the events of occupied crossings in the full graph depend only on the edges and bits within distance $3(R+1)$ of the respective rectangles before scaling. They are independent by the separation. These full-graph events dominate the restricted crossing events.
+
+Restrict $\nu$ to the points with potential in \eqref{eq:cap} at most $2C_{h,\theta}$, retaining at least half the mass, normalize and round to vertices of the path at distance at most $1/m$. A ball of unscaled radius $r\ge1$ with positive resulting mass comes from a set of diameter at most $5r/m$. Evaluating the potential at one retained point there bounds the mass by
+\[
+                   4C_{h,\theta}(5+L_0)^s(r/m)^s .
+\]
+All the path vertices lie in a common class in $G_m$ for large $m$. Theorem \ref{th:thin} now shows that along the side lengths it supplies, the probability of any path in the central half of diameter at least $hm$ has upper limit at most $\theta$. Since $\theta$ is arbitrary, this probability tends to zero for every fixed $h>0$.
+
+\paragraph{Decay beyond a fixed scale.}
+Choose one such large $m$, set $l=\lfloor m/20\rfloor$ and tile the plane by squares of $l$ by $l$ sites. Mark a tile if an occupied path goes from it to outside the concentric three-by-three array of tiles. This test uses only that array, its immediate neighboring sites, and the local queries there. By the preceding bound with $h=1/30$, its probability $q$ can be made arbitrarily small, since the path up through the first exit fits in a translate of the central half. For $l$ sufficiently large relative to $R$ these events are independent in each residue class of tile indices modulo five.
+
+If the origin connects to maximum-norm distance $n>10l$, every tile visited on this path is marked, since its three-by-three array cannot contain both endpoints. There is a simple chain of marked tiles starting at the origin tile with at least $\lfloor n/l\rfloor-1$ steps. The probability of such a chain of $k$ steps is at most $4^k q^{(k+1)/25}$ by counting walks and using the most frequent residue class. Taking $q<8^{-25}$ proves \eqref{eq:expdecay} for this fixed $l$. Its contrapositive implies the stated overlap conclusion by the pair-averaging proof of Corollary \ref{cor:scale}.
+\end{proof}
+
+\section{The unresolved estimate}
+
+The record in \eqref{eq:record} uses every even boundary change. Showing that the optimizing switch is common for a few chosen changes would leave open the equality of the records. Conversely, proving that most records are distinct would settle neither the noisy localization experiment nor the overlap scale. Corollary \ref{cor:scale} identifies two sufficient lower bounds for the faster scale. Neither one is established here. In particular no probability estimate meeting Corollary \ref{cor:finite} is claimed. We also leave open whether any one of the fixed local graphs fails \eqref{eq:expdecay}.
+
+\begin{thebibliography}{9}
+\bibitem{ab} M.~Aizenman and A.~Burchard, \emph{H\"older regularity and dimension bounds for random curves}, \href{https://arxiv.org/abs/math/9801027}{arXiv:math/9801027}, Sections 5--6.
+\bibitem{stationary} EA project, \emph{A stationary crossing process for the odd Hermite support}, research draft \texttt{EA\_stationary\_corridors.tex}.
+\bibitem{tan} EA project, \emph{A necessary condition for linear Hermite degree in the planar Edwards--Anderson model}, research draft \texttt{EA\_tangent\_scores.tex}.
+\end{thebibliography}
+\end{document}

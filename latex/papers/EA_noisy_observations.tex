@@ -1,0 +1,305 @@
+\documentclass[11pt]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,microtype}
+\usepackage[margin=1.04in]{geometry}
+\usepackage[colorlinks=true,allcolors=blue]{hyperref}
+\newcommand{\E}{\mathbb E}
+\newcommand{\Pp}{\mathbb P}
+\newcommand{\R}{\mathbb R}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\Var}{\operatorname{Var}}
+\newcommand{\one}{\mathbf 1}
+\newcommand{\dd}{\,\mathrm d}
+\newcommand{\av}[1]{\langle #1\rangle}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{proposition}[theorem]{Proposition}
+\setlength{\emergencystretch}{1em}
+\title{Comparing spin products by noisy observations of Gaussian bonds}
+\author{}
+\date{}
+\begin{document}
+\maketitle
+\vspace{-2em}
+\begin{abstract}
+We consider an Ising spin glass on a graph of bounded degree. Changing the deterministic strengths of $b$ Gaussian bonds changes the Hermite coefficients of the pair expectations by at most $b\exp(Ck)$ in total squared norm through degree $k$, uniformly in temperature. On indices using at most $h\le k$ coordinates the cost is $b(Ck/h)^{Ch}$. We construct observations that preserve the vertex gauge symmetry and leave the conditional disorder strongly log-concave. They allow exact reconstruction of the part of a Hermite monomial left after extracting a bounded product along one path. The estimate gives a bulk susceptibility uniform in the position of a window of side $r$ for perturbations with $p\log r/\log\log r\to\infty$.
+\end{abstract}
+
+\section{Changing bond strengths}
+Let $G=(V,E)$ be a finite simple graph of maximum degree at most $\Delta$, where $\Delta\ge1$. For independent standard Gaussians $J=(J_e)_{e\in E}$ and real deterministic strengths $w=(w_e)$ use the spin law
+\begin{equation}\label{eq:gibbs}
+ \Pp_w(\sigma\mid J)
+ = \frac{\exp(\beta\sum_{e\in E} w_e J_e\sigma_e)}
+ {\sum_{s\in\{-1,1\}^V}\exp(\beta\sum_{e\in E} w_e J_e s_e)},
+ \qquad \sigma_{ij}=\sigma_i\sigma_j.
+\end{equation}
+Here $0\le\beta\le\infty$ and the endpoint $\beta=\infty$ means the uniform law on maximizers. In particular components disconnected by vanishing strengths have independent uniform signs. Put $f^w_{xy}(J)=\av{\sigma_x\sigma_y}_w$ and let $\|\cdot\|_2$ refer to Gaussian disorder. We use normalized probabilists' Hermite polynomials $H_j$ and their products $H_\alpha$. Write
+\begin{equation*}
+ |\alpha|=\sum_e\alpha_e,\qquad
+ s(\alpha)=\#\{e:\alpha_e>0\}.
+\end{equation*}
+Let $P_{k,h}$ project orthogonally onto indices with $|\alpha|\le k$ and $s(\alpha)\le h$.
+
+\begin{theorem}\label{thm:transfer}
+Suppose $w,w'$ agree off $B\subset E$ and that $P\subset V$ contains all endpoints of bonds in $B$. For $1\le h\le k$,
+\begin{equation}\label{eq:main}
+ \sum_{x,y\in V}\|P_{k,h}(f^w_{xy}-f^{w'}_{xy})\|_2^2
+ \le |P|\left(\frac{Ck}{h}\right)^{Ch},
+\end{equation}
+where $C$ depends only on $\Delta$. In particular the right side for $h=k$ is bounded by $2|B|\exp(Ck)$ if $P$ is the set of endpoints.
+\end{theorem}
+
+We prove the theorem at finite $\beta$ with constants independent of $\beta$. The assertion at infinity follows by bounded convergence of the spin expectations. Our observations will be applied to an auxiliary field $z_e=J_e\sigma_e$. Conditional on the observations, we can couple two such fields for $w,w'$ with mean squared distance bounded by $C(k/h)|P|$. Gauge invariance will keep the distribution of the observations unchanged. We then use paths in the Hermite indices to turn the coupling into a bound summed over all pairs.
+
+\section{Observing a Gaussian field}
+Put
+\begin{equation}\label{eq:parameters}
+ \theta=h/k,\qquad a=\tfrac12-\theta/4,\qquad
+ \delta=\frac{\sqrt{\theta}}{16\Delta}.
+\end{equation}
+For an input $z\in\R^E$ generate observations $Y=(R,\eta)$ as follows. Independently over edges take
+\begin{equation}\label{eq:observations}
+ R_e=z_e^2+D_e,\quad D_e\sim{\rm Exp}(a),\qquad
+ \Pp(\xi_e=\pm1\mid R,z)=\tfrac12(1\pm\delta z_e/\sqrt{1+R_e}).
+\end{equation}
+The exponentials have rate $a$ and the signs are conditionally independent. With independent fair signs $s_i$ at vertices, independent of all preceding variables, report $\eta_e=s_e\xi_e$ where $s_{ij}=s_i s_j$. A vertex gauge is the transformation $z_e\mapsto t_e z_e$ for a vector of signs $(t_i)_{i\in V}$. The channel \eqref{eq:observations} with its final random gauge has the same law at every input obtained by a vertex gauge.
+
+When the input is an independent standard Gaussian vector, call the output law $\lambda$. Under $\lambda$ the $R_e$ are independent, and the $\eta_e$ are independent fair signs independent of $R$. Indeed, before the final gauge the raw Gaussian signs make the $\xi_e$ conditionally independent fair signs given $R$. Let $\mu_Y$ be the conditional Gaussian input law given $Y$. Up to normalization its density on the box $K_R=\prod_e[-\sqrt{R_e},\sqrt{R_e}]$ is
+\begin{equation}\label{eq:posterior}
+ \exp(-\theta |z|^2/4)\,L_Y(z),\qquad
+ L_Y(z)=2^{-|V|}\sum_s\prod_e(1+c_e z_e s_e),
+ \qquad c_e=\frac{\delta\eta_e}{\sqrt{1+R_e}}.
+\end{equation}
+This follows by multiplying the original Gaussian density by the shifted exponential densities and the sign likelihoods. The law $\mu_Y$ is invariant under every vertex gauge.
+
+\begin{lemma}\label{lem:convex}
+The negative log density of $\mu_Y$ has Hessian at least $(\theta/4)I$ on the interior of $K_R$, for $\lambda$-almost every $Y$.
+\end{lemma}
+\begin{proof}
+We give a variance bound for the law $\pi$ on vertex signs with weights $\prod_e(1+c_e z_e s_e)$. Since $|c_e z_e|\le\delta$, the interactions $\operatorname{arctanh}(c_e z_e)$ have hyperbolic tangents of modulus at most $\delta$. Changing one adjacent spin changes the conditional single-spin law by at most $\delta$ in total variation. Indeed the mean of a spin in field $u$ is $\tanh u$, and
+\begin{equation*}
+ \tfrac12|\tanh(u+b)-\tanh(u-b)|\le|\tanh b|.
+\end{equation*}
+Consider the Markov operator that resamples one uniformly chosen vertex from its conditional distribution. Two initial configurations differing at one vertex can be coupled after this step to have expected Hamming distance at most $1-(1-\Delta\delta)/|V|$. Updating the discrepant vertex gives agreement, and updating a neighbor adds a discrepancy with probability at most $\delta$. Thus the operator contracts the Lipschitz seminorm in Hamming distance by this factor, first on adjacent configurations and then along shortest paths. It is self-adjoint in $L^2(\pi)$, so its eigenvalues on nonconstant eigenfunctions are at most this factor in absolute value. Its Dirichlet form is the average of the single-site conditional variances. Consequently
+\begin{equation}\label{eq:signvar}
+ \Var_\pi\Big(\sum_e b_e s_e\Big)
+ \le \frac{1}{1-\Delta\delta}\sum_i\Big(\sum_{e\ni i}|b_e|\Big)^2
+ \le\frac{2\Delta}{1-\Delta\delta}\sum_e b_e^2 .
+\end{equation}
+
+For a direction $v$, the second derivative of $\log L_Y(z)$ is a sum of a nonpositive term and
+\begin{equation*}
+ \Var_\pi\Big(\sum_e\frac{c_e v_e s_e}{1+c_e z_e s_e}\Big).
+\end{equation*}
+In the variance the coefficient of $s_e$ is $c_e v_e/(1-c_e^2 z_e^2)$ and the rest is constant. By \eqref{eq:signvar} the variance is at most
+\begin{equation*}
+ \frac{2\Delta\delta^2}{(1-\Delta\delta)(1-\delta^2)^2}|v|^2
+ \le (\theta/4)|v|^2.
+\end{equation*}
+The Gaussian factor in \eqref{eq:posterior} contributes curvature $\theta/2$. This proves the lemma.
+\end{proof}
+
+\section{The coupling after observing the bonds}
+\begin{lemma}\label{lem:transport}
+Suppose a probability measure $\mu$ on a compact box has positive continuous density $q$ there, with $-\nabla^2\log q\ge\kappa I$ in the interior for some $\kappa>0$. If each of $\nu,\nu'$ has density at most $e^b$ relative to $\mu$, there is a coupling $(U,U')$ with
+\begin{equation*}
+ \E|U-U'|^2\le 8b/\kappa .
+\end{equation*}
+\end{lemma}
+\begin{proof}
+For bounded Borel functions $\phi,\psi$ on the box satisfying $\phi(x)+\psi(y)\le\kappa|x-y|^2/4$, the density bound at the midpoint gives
+\begin{equation}\label{eq:midpoint}
+ \left(\int e^\phi\dd\mu\right)\left(\int e^\psi\dd\mu\right)\le1.
+\end{equation}
+Here are details of the integral step. The functions $f=e^\phi q$, $g=e^\psi q$, $h=q$ satisfy $\sqrt{f(x)g(y)}\le h((x+y)/2)$. On one coordinate interval, normalize the first two sections to have integral one, writing $A,B$ for their original integrals and $X,Y$ for their quantiles on $(0,1)$. The densities are bounded above and below by positive constants, so the quantiles have almost everywhere derivatives $A/f(X), B/g(Y)$. For $M=(X+Y)/2$, the pointwise inequality and arithmetic-geometric mean give $h(M)M'\ge\sqrt{AB}$ almost everywhere. Integrating proves $\int h\ge\sqrt{AB}$ on this coordinate, with remaining coordinates at their corresponding midpoints. Iteration proves \eqref{eq:midpoint}.
+
+Partition the box into finitely many Borel cells of diameter at most $\varepsilon$, and take the infimum of $\kappa|x-y|^2/4$ as transport cost between each pair of cells. In the finite linear programming dual, the test functions constant on cells satisfy the premise of \eqref{eq:midpoint}. Jensen's inequality and the density bounds give
+\begin{equation*}
+ \nu\phi+\nu'\psi
+ \le 2b+\log\int e^\phi\dd\mu+\log\int e^\psi\dd\mu\le2b.
+\end{equation*}
+By finite linear programming duality there is a coupling of cell masses with cost at most $2b$. Sample both measures conditionally within the matched cells. The additional cost tends uniformly to zero as $\varepsilon\downarrow0$ by compactness. Taking a weak limit proves the claim.
+\end{proof}
+
+Let $\nu_w$ be the law of $z=J\sigma$ in bond coordinates for \eqref{eq:gibbs}. Relative to standard Gaussian measure it has density $2^{|V|}\Pp_w(+\mid z)$, where $+$ is the all-plus configuration. This follows by changing the signs of the couplings separately for each possible spin configuration. Since the observations are gauge invariant in law, applying them to $z$ still gives marginal $\lambda$. Its conditional law $\nu_{w,Y}$ satisfies
+\begin{equation}\label{eq:density}
+ \frac{\dd\nu_{w,Y}}{\dd\mu_Y}(z)=2^{|V|}\Pp_w(+\mid z).
+\end{equation}
+
+\begin{proposition}\label{prop:couple}
+For $\lambda$-almost every output $Y$ the laws $\nu_{w,Y},\nu_{w',Y}$ admit a coupling $(U,U')$ with
+\begin{equation}\label{eq:cost}
+ \E |U-U'|^2\le C\theta^{-1}|P|.
+\end{equation}
+\end{proposition}
+\begin{proof}
+Pin every spin in $P$ to plus and let $\Pp^+_w$ be the resulting Gibbs law. This law is the same for both strengths since the changed edges have both endpoints pinned. Use the common reference measure
+\begin{equation*}
+ \dd\mu_Y^+(z)=2^{|V\setminus P|}\Pp^+_w(+\mid z)\dd\mu_Y(z).
+\end{equation*}
+The right side has integral one. Indeed the vertex gauges fixing the pinned sites act transitively on allowed configurations and leave $\mu_Y$ invariant. The log probability of the all-plus word in the pinned system is concave in $z$, being linear minus a log sum of exponentials of linear functions. Hence the reference measure has the curvature of Lemma~\ref{lem:convex}. The ratio of \eqref{eq:density} to its pinned analogue equals $2^{|P|}\Pp_w(\sigma_P=+\mid z)$, which is at most $2^{|P|}$. This holds for both strengths. Apply Lemma~\ref{lem:transport} with $b=|P|\log 2$ and $\kappa=\theta/4$.
+\end{proof}
+
+\section{Inverting the observations}
+For any continuously differentiable function $F$ of polynomial growth with derivative of polynomial growth on $[0,\infty)$ write
+\begin{equation}\label{eq:inverse}
+ {\cal I}F(u)=F(u)-a^{-1}F'(u).
+\end{equation}
+Integration by parts gives $\E[{\cal I}F(v+D)]=F(v)$ for $D\sim{\rm Exp}(a)$ and every $v\ge0$. For even $j$ and odd $j$, respectively, write
+\begin{equation*}
+ H_j(x)=P_j(x^2)\quad (j\text{ even}),\qquad
+ H_j(x)=xQ_j(x^2)\quad (j\text{ odd}).
+\end{equation*}
+On a single output coordinate define
+\begin{align}
+ B_j(R,\eta)&={\cal I}P_j(R) &&(j\text{ even}),\label{eq:even}\\
+ B_j(R,\eta)&=\delta^{-1}\eta\sqrt{1+R}\,{\cal I}Q_j(R)
+ &&(j\text{ odd}),\label{eq:odd}\\
+ C_j(R)&={\cal I}\big[u\mapsto\sqrt{1+u}\,Q_j(u)\big](R)
+ &&(j\text{ odd}).\label{eq:path}
+\end{align}
+In particular $B_0=1$. Prior to the final vertex gauge, the conditional mean of $B_j(R,\xi)$ given $z$ is $H_j(z)$, by \eqref{eq:observations} and \eqref{eq:inverse}. Under the marginal $\lambda$, $B_j(R,\eta)$ is centered for $j\ge1$. In \eqref{eq:path} the derivative acts also on the square root. With $b(z)=z/\sqrt{1+z^2}$,
+\begin{equation}\label{eq:path-id}
+ b(z)\,\E[C_j(R)\mid z]=H_j(z) \qquad (j\text{ odd}).
+\end{equation}
+
+\begin{lemma}\label{lem:inverse}
+With constants depending only on $\Delta$, the squared $L^2(\lambda)$ norms in \eqref{eq:even}--\eqref{eq:path} for $j\ge1$ are at most
+\begin{equation}\label{eq:single}
+ C\theta^{-1}(j+1)^3 e^{Cj\theta}.
+\end{equation}
+\end{lemma}
+\begin{proof}
+Under $\lambda$ the one-coordinate density of $R$ is
+\begin{equation*}
+ \frac{a}{\sqrt{2\pi}}e^{-a u}\int_0^u v^{-1/2}e^{-(1/2-a)v}\dd v
+ \le C\sqrt{u}\, e^{-a u},\qquad u>0.
+\end{equation*}
+Hence for any nonnegative $F$,
+\begin{equation}\label{eq:densityR}
+ \E F(R)\le C \E[X^2 F(X^2)],\qquad X=G/\sqrt{2a},
+\end{equation}
+where $G$ is standard Gaussian. The generating function
+$\sum_{j\ge0}H_j(x)t^j/\sqrt{j!}=e^{tx-t^2/2}$
+and orthogonality give
+\begin{equation}\label{eq:hermite}
+ \E H_j(sG)^2
+ =\sum_{l=0}^{\lfloor j/2\rfloor}
+ \frac{j!s^{2(j-2l)}}{(j-2l)!(l!)^2}\left(\frac{s^2-1}{2}\right)^{2l}
+ \le (s^2+|s^2-1|)^j .
+\end{equation}
+The inequality keeps a subset of the terms in the trinomial expansion with entries $s^2,|s^2-1|/2,|s^2-1|/2$. For $s^2\le1/(2a)$ this bound is at most $e^{Cj\theta}$. The recurrence
+$xH_l=\sqrt{l+1}H_{l+1}+\sqrt l H_{l-1}$ implies that multiplication by $G$ on polynomials of $G$ of degree at most $j$ has $L^2$ operator norm at most $2\sqrt{j+1}$. We use the convention $H_{-1}=0$.
+
+For even $j\ge2$, $X P'_j(X^2)=\sqrt j H_{j-1}(X)/2$. Hence \eqref{eq:densityR} and \eqref{eq:hermite} bound both $\E P_j(R)^2$ and $\E P'_j(R)^2$ by $C(j+1)e^{Cj\theta}$. For odd $j$, use $X Q_j(X^2)=H_j(X)$ to get
+\begin{equation*}
+ \E (1+R)Q_j(R)^2\le C(j+1)e^{Cj\theta}.
+\end{equation*}
+For $j\ge3$ integrate the derivative of $H_j$ to obtain
+\begin{equation*}
+ Q_j(u)=\sqrt j\int_0^1 H_{j-1}(t\sqrt u)\dd t,\qquad
+ X Q'_j(X^2)=\frac{\sqrt{j(j-1)}}2\int_0^1 tH_{j-2}(tX)\dd t .
+\end{equation*}
+The latter equality holds also for negative $X$ by parity. Jensen, \eqref{eq:densityR}, \eqref{eq:hermite} and the multiplication bound give
+\begin{equation*}
+ \E (1+R)Q'_j(R)^2\le C(j+1)^3 e^{Cj\theta}.
+\end{equation*}
+For $j=1$ the derivative is zero. Substituting into \eqref{eq:even}--\eqref{eq:path}, using $a\ge1/4$ and $\delta^{-2}\le C\theta^{-1}$, proves the lemma.
+\end{proof}
+
+\section{Summing the coefficients}
+For a multi-index $\alpha$, let $\partial\alpha$ be the vertices with odd incident multiplicity. The gauge character of $H_\alpha$ is $\prod_{v\in\partial\alpha}s_v$. For $x\ne y$ this gives
+\begin{equation}\label{eq:pair}
+ \E f^w_{xy}(J)H_\alpha(J)
+ =\one_{\{\partial\alpha=\{x,y\}\}}\int H_\alpha(z)\dd\nu_w(z).
+\end{equation}
+Indeed a vertex gauge at any discrepancy between the two characters forces the left side to vanish, and $H_\alpha(J\sigma)=\sigma_x\sigma_y H_\alpha(J)$ when the characters agree.
+
+If $\partial\alpha=\{x,y\}$, choose deterministically a simple path $L$ from $x$ to $y$ among the edges with odd $\alpha_e$. Such a path exists since the component containing $x$ has an even number of odd vertices. On $s(\alpha)\le h$ it has at most $h$ edges. Define
+\begin{equation*}
+ A_L(z)=\prod_{e\in L}b(z_e),\qquad
+ D_{\alpha,L}(Y)
+ =\prod_{e\in L} C_{\alpha_e}(R_e)
+  \prod_{e\notin L} B_{\alpha_e}(R_e,\eta_e).
+\end{equation*}
+The odd indices off $L$ have empty boundary. Their product of signs is unchanged by the hidden vertex gauge. Thus, by conditional independence before that gauge, \eqref{eq:even}--\eqref{eq:path-id} imply
+\begin{equation}\label{eq:exact}
+ H_\alpha(z)= A_L(z)\,\E[D_{\alpha,L}(Y)\mid z].
+\end{equation}
+The identity holds even where some $z_e=0$.
+
+\begin{lemma}\label{lem:bessel}
+For each fixed path $L$ let $\mathcal A_L$ consist of the indices assigned to $L$ with $|\alpha|\le k$ and $s(\alpha)\le h$. For every $g\in L^2(\lambda)$,
+\begin{equation}\label{eq:bessel}
+ \sum_{\alpha\in\mathcal A_L}
+ \left|\int g\,D_{\alpha,L}\dd\lambda\right|^2
+ \le (Ck/h)^{Ch}\int|g|^2\dd\lambda .
+\end{equation}
+\end{lemma}
+\begin{proof}
+Outputs on distinct edges are independent under $\lambda$. For $s=s(\alpha)$, Lemma~\ref{lem:inverse} and arithmetic-geometric mean give
+\begin{equation*}
+ \|D_{\alpha,L}\|_{L^2(\lambda)}^2
+ \le (C/\theta)^s(1+k/s)^{3s}e^{Ck\theta}
+ \le (Ck/h)^{Ch}.
+\end{equation*}
+Here $s\log(1+k/s)$ is increasing and $k\theta=h$. If two supports differ, there is a coordinate in their symmetric difference outside $L$. The product with this coordinate contains a centered factor, so the two functions are orthogonal. For a fixed support of size $s$, the number of positive multiplicity choices of total degree at most $k$ is $\binom{k}{s}\le(ek/s)^s\le(ek/h)^h$. Apply Cauchy--Schwarz within each support, first projecting $g$ onto the span belonging to that support. These subspaces are orthogonal across supports. This proves \eqref{eq:bessel}.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:transfer}]
+Write
+\begin{equation*}
+ g_L(Y)=\nu_{w,Y} A_L-\nu_{w',Y} A_L .
+\end{equation*}
+By \eqref{eq:pair}, \eqref{eq:exact} and the common output marginal, the difference of the coefficients assigned to $L$ is $\int g_LD_{\alpha,L}\dd\lambda$. It suffices by Lemma~\ref{lem:bessel} to bound the sum of squared norms of the $g_L$. Diagonal spin products are constant, and each other index determines one unordered pair.
+
+Fix $Y$ and use any coupling from Proposition~\ref{prop:couple}. Since $|b|\le1$ and $|b'|\le1$, telescoping the product gives
+\begin{equation*}
+ |g_L(Y)|^2\le |L|\sum_{e\in L}\E|U_e-U'_e|^2 .
+\end{equation*}
+There are at most $\sum_{j=1}^h 2j\Delta^{j-1}\le C^h$ oriented paths of length at most $h$ through any prescribed edge, by fixing its position and orientation first. Consequently, pointwise in $Y$,
+\begin{equation*}
+ \sum_L |g_L(Y)|^2
+ \le h C^h\E|U-U'|^2
+ \le h C^{h+1}\theta^{-1}|P|.
+\end{equation*}
+Only this pointwise inequality is integrated, so no measurable selection of couplings is needed. Combining the estimates and absorbing the two orders of each pair proves \eqref{eq:main}.
+\end{proof}
+
+\section{A consequence for the bulk susceptibility}
+On $\Z^d$ take free finite boxes with unit strengths on all internal edges. Let $W$ be a cube of side $r$ inside such a box $\Lambda$ and write $n=r^d$. Sample the two spin systems independently given their disorders $J$ and $J'=(1-p)J+\sqrt{p(2-p)}Z$, where $Z$ is an independent copy of $J$ and $p\in(0,1]$. For a common inverse temperature $\beta$ put
+\begin{equation*}
+ X_W=n^{-1/2}\sum_{x\in W}\sigma_x\tau_x,\qquad
+ \chi^\Lambda_W(\beta,p)=\E X_W^2.
+\end{equation*}
+\begin{corollary}\label{cor:bulk}
+The limit $\chi(\beta,p)=\lim_{r\to\infty}\chi^{[r]^d}_{[r]^d}(\beta,p)$ exists and lies in $[1,C_d p^{-d}]$. For $r\ge2$ and all $\Lambda,W,\beta$ as above,
+\begin{equation}\label{eq:bulk}
+ |\chi^\Lambda_W(\beta,p)-\chi(\beta,p)|
+ \le C_d\left(r^{-1/4}+p^{-d}e^{-c_d p\log r}
+                 +\frac{1}{rp^{d+1}}\right).
+\end{equation}
+In particular the error is $o((\log r)^{-A})$ for each fixed $A>0$ if $p\log r/\log\log r\to\infty$.
+\end{corollary}
+
+\begin{proof}
+For $f=f^\Lambda_{xy}$ the Hermite generating function and independence give
+\begin{equation*}
+ \E[f(J)f(J')]
+ =\sum_\alpha(1-p)^{|\alpha|}\big(\E f H_\alpha\big)^2
+ \le e^{-p|x-y|_1}.
+\end{equation*}
+The last bound uses \eqref{eq:pair}, since every index joins the two sites when they differ. We use $0^0=1$ on the diagonal. Summing over ordered pairs and dividing by $n$ gives $\chi_W^\Lambda$ and its asserted upper and lower bounds.
+
+Delete the bonds from $W$ to its complement in $\Lambda$. Their endpoints number at most $C_d n/r$. For pairs in $W$ the new expectations equal $f^W_{xy}$. At degrees at most $k$, only $C_d n k^d$ pairs can contribute. Since the coefficient vectors have norm at most one, the difference of the two weighted squared norms for a pair is at most twice the distance of the projected coefficient vectors. By Theorem~\ref{thm:transfer} with $h=k$ and Cauchy--Schwarz, the normalized sum of these differences is at most $e^{C_d k}r^{-1/2}$. At higher degrees the error from both systems is at most
+\begin{equation*}
+ \frac2n\sum_{x,y\in W} e^{-p(k+|x-y|_1)/2}
+ \le C_d p^{-d}e^{-pk/2}.
+\end{equation*}
+Thus the sum of the last two bounds controls $|\chi^\Lambda_W-\chi^W_W|$.
+
+Tile a cube of side a multiple of $r$ by cubes of side $r$. At displacement $v$ the fraction of starting sites crossing a tile boundary is at most $|v|_1/r$, counting only pairs present in the large cube. The contribution of these pairs is at most $r^{-1}\sum_v |v|_1e^{-p|v|_1}\le C_d/(rp^{d+1})$. The remaining contributions may be replaced by the isolated cube value by the preceding comparison. Choosing $k=\lfloor c'_d\log r\rfloor$ for sufficiently small $c'_d>0$ gives the right side of \eqref{eq:bulk} at large $r$, enlarging the constant for bounded $r$. Comparing any two side lengths with a common multiple proves the Cauchy criterion at fixed $\beta,p$. Taking the limit and using the single-window comparison proves \eqref{eq:bulk}.
+\end{proof}
+
+\end{document}

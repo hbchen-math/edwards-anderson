@@ -1,0 +1,303 @@
+\documentclass[11pt]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amsthm,amssymb,microtype}
+\usepackage[a4paper,margin=1in]{geometry}
+\usepackage[hidelinks]{hyperref}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\numberwithin{equation}{section}
+\newcommand{\E}{\mathbb E}
+\newcommand{\PP}{\mathbb P}
+\newcommand{\R}{\mathbb R}
+\newcommand{\1}{\mathbf 1}
+\newcommand{\Var}{\operatorname{Var}}
+\newcommand{\dist}{\operatorname{dist}}
+\newcommand{\dd}{\,\mathrm d}
+\newcommand{\cL}{\mathcal L}
+\newcommand{\cA}{\mathcal A}
+\newcommand{\eps}{\varepsilon}
+\setlength{\emergencystretch}{1.5em}
+\title{Separated excitation gaps at the inverse-distance scale\\in the planar Edwards--Anderson model}
+\author{EA project research draft}
+\date{17 December 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+Suppose a relative ground-state spin retains positive correlation under a Gaussian perturbation with correlation deficit of order the inverse separation. We prove that the expected number of bonds changing sign with their two half-gaps in disjoint fixed positive intervals is at least a constant times the separation. At each mark the optimal reversal of the bond also reverses the tested spin product in each environment. We give a further condition on one ordinary disorder, with positive probability. A linear number of shells each contain a bond with positive half-gap near configurations realizing any one of an arbitrarily large fixed list of separated gap bands and signs. The permitted perturbations have Euclidean norm of order at most the square root of the logarithm divided by the square root of the separation. The proof uses additional Gaussian averaging within a shell to control the lower tail of a conditional count. Whether this test excludes the inverse-distance scale in the square remains open.
+\end{abstract}
+
+\section{Marked excitations and the window question}
+
+In the free square $\Lambda=[L]^2$ let $E$ be the nearest-neighbor bonds. Maximize $J\cdot u$ over bond words $u_{ij}=\sigma_i\sigma_j$, with $\sigma_i\in\{-1,1\}$ and independent standard normal couplings $J_e$. Two distinct words have different scores almost surely. At each mark $e$, let $u^+,u^-$ be the maximizing words with $u_e=+1,-1$, respectively. Write $M_e^+,M_e^-$ for their scores with the term at $e$ omitted. These words and numbers are independent of $J_e$. Put
+\[
+ t_e=(M_e^- - M_e^+)/2,\qquad
+ H_e=|J_e-t_e|,\qquad
+ C_e=\{b:u_b^+\ne u_b^-\}.
+\]
+The optimum has $u_e=\operatorname{sign}(J_e-t_e)$, and $H_e$ is half the loss to the optimal opposite sign. Reversing the signs on $C_e$ in the winning word produces this opposite optimizer.
+
+Fix sites $x,y$ at graph distance $d$. Write $f=\sigma_x\sigma_y$ for the relative spin of the optimizer and $f^+,f^-$ for the two sector values at $e$. Call $e$ active if $f^+\ne f^-$. Its orientation is $f^+$ when active and zero otherwise. Thus an active mark reverses the tested pair, and its orientation is $u_e f$. Use shells
+\[
+ S_j=\{vw:\min(\dist(x,v),\dist(x,w))=j,\
+                 \max(\dist(x,v),\dist(x,w))=j+1\},
+ \quad d/8\le j\le d/4 .
+\]
+They are disjoint, each has at most $Cd$ bonds and there are at least $cd$ shells for large $d$. All statements allow arbitrary placements of $x,y$ including near the rim.
+
+For $0<p<1$ set $\rho=1-p$ and use the representation
+\begin{equation}\label{e:copies}
+ J^{(i)}=\sqrt\rho\,W+\sqrt p\,Z_i ,
+\end{equation}
+where $W,Z_1,Z_2,\ldots$ are independent standard Gaussian arrays. Every pair has the actual homogeneous correlation $\rho$ on each bond. Fix $a,z>0$ and suppose
+\begin{equation}\label{e:persistence}
+ pd\ge z,\qquad \E f(J^{(1)})f(J^{(2)})\ge a .
+\end{equation}
+Constants below can depend on $a,z$ and on the integer $m$ of gap bands per sign.
+
+A list $\cL$ consists of an orientation $\omega\in\{-1,1\}$ and $2m$ closed intervals $I_{s,k}$ indexed by $s\in\{-1,1\}$ and $1\le k\le m$. For some $\delta>0$ all intervals are contained in $[\delta,\delta^{-1}]$ and their pairwise distances are at least $\delta$. For a label $\lambda=(s,k)$ let
+\begin{equation}\label{e:event}
+ \cA_{e,\lambda}
+ =\{e\text{ active},\ f^+=\omega,\ u_e=s,\ H_e\in I_{s,k}\}.
+\end{equation}
+On this event $f=\omega s$. Require uniqueness of the unconstrained and both constrained optimizers in each such set. The sets depend on $x,y$ and the list. Define
+\[
+ q_e(W)=\min_{\lambda}\PP(J^{(1)}\in\cA_{e,\lambda}\mid W),\qquad
+ D_e(J)=\max_{\lambda}\dist_2(J,\cA_{e,\lambda})
+\]
+in the full coupling space, with $+\infty$ for distance to an empty set.
+
+\begin{theorem}\label{t:main}
+For each fixed $m\ge1$ there are constants $c,\delta,\gamma>0$, $C<\infty$ and a finite collection of lists with the preceding separation. Whenever \eqref{e:persistence} holds and $d$ is sufficiently large, one of these lists has both properties below.
+\begin{enumerate}
+\item With probability at least $c$ over $W$, at least $cd$ shells satisfy
+\begin{equation}\label{e:conditional}
+ \sum_{e\in S_j:\ q_e(W)\ge c/\sqrt d} q_e(W)^2\ge c.
+\end{equation}
+\item For a single ordinary Gaussian $J$, with probability at least $c$, at least $cd$ shells satisfy
+\begin{equation}\label{e:distance}
+ \sum_{\substack{e\in S_j:\ H_e(J)\ge\delta,\\
+                   D_e(J)\le C\sqrt{\log d/d}}}
+        \exp\{-\gamma d D_e(J)^2\}\ge c.
+\end{equation}
+\end{enumerate}
+The choice of list is deterministic for the given pair and parameters.
+\end{theorem}
+
+For example, on \eqref{e:distance} one can choose at each contributing mark a nearby disorder with the opposite winning bond sign. If $m\ge2$, its gap can be required to differ from the original by at least $\delta/2$. This holds simultaneously for all the marks at the same original disorder. The nearby disorders may differ from mark to mark.
+
+\begin{corollary}\label{c:count}
+Under \eqref{e:persistence}, for any two labels $\lambda,\lambda'$ the expected number of marks in the shells for which
+\[
+ J^{(1)}\in\cA_{e,\lambda},\qquad J^{(2)}\in\cA_{e,\lambda'}
+\]
+is at least $cd$. More precisely on the event in part 1, the conditional expectation is at least $c$ in each indicated shell. In particular opposite signs force an actual reversal at the bond and the pair, with two separated half-gaps at least $\delta$. With $m\ge2$ the same lower bound with separated gaps holds on agreement of both signs. For $k\ge2$ fixed copies and any prescribed labels, the expected number of common marks is at least $c_k d^{2-k/2}$.
+\end{corollary}
+\begin{proof}
+Conditional independence gives the products of the corresponding probabilities. On the displayed subset of each shell in \eqref{e:conditional} their product is at least $q_e(W)^2(c/\sqrt d)^{k-2}$. Sum over the shells.
+\end{proof}
+
+The conditional result concerns a first moment over the remaining innovations. It does not give a positive lower bound on the probability of a linear number of realized common marks in a single pair. Part 2 is a positive-probability statement about accessible competitors from one sample.
+
+\paragraph{The half-overlap threshold.}
+For a square window of side $r$, removing the diagonal and normalizing the expected squared site overlap gives the average of $\E f(J^{(1)})f(J^{(2)})$ over ordered distinct pairs in the window. For fixed $z_0>0$, if this average stays above $a_0>0$ at $p=z_0/r$, then at least a fixed positive fraction of pairs satisfy \eqref{e:persistence} with fixed $a,z>0$ and $d\ge cr$. Indeed pairs with $d<\eta r$ have fraction at most $C\eta^2$ for large $r$, and each correlation belongs to $[0,1]$. A single list then works for a fixed positive fraction by finiteness. In particular a positive lower bound on $rp_{1/2}$ along any sequence forces these conclusions there by monotonicity. Ruling out \eqref{e:distance} in this sense for every $z_0>0$ and $a_0=1/2$ would give $rp_{1/2}\to0$. We use no hypothesis about infinite-volume ground-state uniqueness.
+
+The starting point is the distance argument of Chatterjee \cite{Ch}. The planar note \cite{project} records an obstruction to approximating threshold profiles by a bounded number of steps in E72. E109 concerns common marks at half-gaps of order at most $\sqrt p$. Here we work at fixed positive gaps and separate the values in an arbitrary finite number of bands.
+
+\section{A comparison on a single shell}
+
+Write $P_b$ for Gaussian averaging with correlation $b\in[0,1]$, acting on all coordinates unless a subset is specified. Let $g=P_{\sqrt\rho}f$. Thus $|g|\le1$ and $\E g^2\ge a$. Changing all signs in $S_j$ reverses $f$ by the spin gauge on the ball of radius $j$. This also reverses $g$. In particular $g$ has mean zero in each shell conditional on its complement.
+
+We use the Hermite identities
+\[
+ P_b H_\alpha=b^{|\alpha|}H_\alpha,\qquad
+ \E|\nabla P_b F|^2=\sum_{\alpha}|\alpha|b^{2|\alpha|}|\widehat F(\alpha)|^2
+\]
+for the normalized product basis. Every index with nonzero coefficient of $f$ has degree at least $d$ since it must be odd in each of the disjoint shells at distances $0,\ldots,d-1$. Consequently
+\begin{equation}\label{e:global}
+ a\le \rho^d\le e^{-pd},\qquad
+ \E |\nabla g|^2\le 1/p\le d/z .
+\end{equation}
+For at least $cd$ intermediate shells $S=S_j$ we therefore have $\E|\nabla_S g|^2\le A$ for a uniform constant $A$. Fix such a shell. With $\E_e$ denoting integration in $W_e$ alone set
+\[
+ v_e=\Var_e g,\qquad b_e=\E_e|\partial_e g|^2,\qquad
+ h=P_{1/2,S}g,\qquad w_e=\Var_e h.
+\]
+Here $v_e,b_e,w_e$ are functions of $W_{-e}$. We have $\sum_{e\in S}\E v_e\le\sum_{e\in S}\E b_e\le A$ by the Gaussian Poincar\'e inequality.
+
+\begin{lemma}\label{l:weights}
+There is a fixed $B\ge1$ such that
+\begin{equation}\label{e:weights}
+ \E\left(\sum_{e\in S}w_e\right)^2\le B,\qquad
+ \sum_{e\in S}\E\big[v_e\1_{G_e}\big]\ge B^{-1},
+ \quad G_e=\{0<v_e\le B w_e,\ b_e\le B v_e\}.
+\end{equation}
+\end{lemma}
+\begin{proof}
+Write $h_e=\partial_e h$. Conditional Gaussian integration by parts in the smoothing variables and Bessel's inequality give $\sum_{e\in S}h_e^2\le1/3$ pointwise, since $|g|\le1$. Also
+\[
+ \sum_{e,b\in S}\E |\partial_b h_e|^2
+ \le \sup_{k\ge0} k(k-1)4^{-k}
+\]
+by the Hermite formula applied to the shell alone. For smooth functions $F_e$ one has
+\begin{equation}\label{e:div}
+ \left\|\sum_{e\in S}(I-\E_e)F_e\right\|_2^2
+ \le \sum_{e,b\in S}\|(I-\E_b)F_e\|_2^2
+ \le\sum_{e,b\in S}\E |\partial_b F_e|^2.
+\end{equation}
+For the first inequality the projections commute. In a cross term insert $I-\E_b$ on the first vector and $I-\E_e$ on the second, then bound twice the product by the sum of squares. The second inequality is one-coordinate Poincar\'e. Since $w_e\le\E_e h_e^2$, apply \eqref{e:div} to $F_e=h_e^2$ and use the two gradient bounds to obtain the first assertion.
+
+For the second consider
+\[
+ \sum_{e\in S}\E\big[(g-\E_e g)(h-\E_e h)\big]
+   =\sum_{\alpha} n_S(\alpha) 2^{-k_S(\alpha)}
+                          |\widehat g(\alpha)|^2 ,
+\]
+where $k_S$ is the shell degree and $n_S$ the number of occupied coordinates there. Here $k_S\ge1$, and the sum of $k_S|\widehat g(\alpha)|^2$ is at most $A$. Thus degrees up to $\lceil 2A/a\rceil$ give a fixed positive lower bound $b_0$. Conditional Cauchy--Schwarz gives $\sum_e \E\sqrt{v_ew_e}\ge b_0$. On $v_e>B w_e$ the contribution is at most $A/\sqrt B$. On $b_e>Bv_e$ the sum of the expectations of $v_e$ is at most $A/B$, so that part is at most $A/\sqrt B$ as well, using $\sum_e\E w_e\le A$. Choose $B$ large and apply Cauchy--Schwarz on the remaining set to deduce \eqref{e:weights}, increasing $B$ if needed.
+\end{proof}
+
+The extra averaging in $h$ is only a comparison for the proof. The profiles in the next section use $g$ at the actual noise.
+
+\section{From variation to separated bands}
+
+Let $\mu$ be standard Gaussian measure on the line.
+\begin{lemma}\label{l:profile}
+For the fixed $B,m$ there is a finite list of tests. A test has a sign $\omega$, a bounded open interval $U$, and $2m$ bounded open intervals $V_{s,k}=(l_{s,k},r_{s,k})$. For $s=+1$ these lie to the left of $U$, for $s=-1$ to its right. There are $\eps>0$ and corresponding gap lists as above such that for every centered real $G$ with $\int G^2\dd\mu=1$ and $\int |G'|^2\dd\mu\le B$, at least one test satisfies
+\begin{equation}\label{e:steps}
+ \omega (G(r_{s,k})-G(l_{s,k}))\ge\eps
+                     \quad\text{for all }s,k.
+\end{equation}
+For every test $\mu(U)\ge\eps$ and $b|w-t|\in I_{s,k}$ whenever $w\in U$, $t\in V_{s,k}$ and $1-\eps\le b\le1$.
+\end{lemma}
+\begin{proof}
+The family of profiles with the stated Gaussian bounds is compact for local uniform convergence, taking continuous representatives. On bounded intervals the unweighted Sobolev norms are bounded, giving equicontinuity and local boundedness. In Gaussian $L^2$ the Hermite mass above degree $N$ is at most $B/(N+1)$, so every locally convergent subsequence converges in $L^2$ as well. The derivative bound passes by lower semicontinuity.
+
+Each profile is nonconstant. After changing overall sign if needed pick two ordered points with a strict increase. Choose $2m$ strictly increasing intermediate levels and the first points attaining them after the first endpoint. Choose a center between the two middle points avoiding all pairwise midpoints. Distances to the chosen points are positive and distinct. Each first hit has strictly smaller values arbitrarily close to its left. Thus we can take arbitrarily short intervals around the hits with strict increments in the same direction, using the hits as right endpoints. A sufficiently small $U$ about the center and $b$ near one give pairwise separated compact positive gap intervals. The strict increment inequalities persist in a neighborhood in the local uniform topology. A finite subcover with common positive margins proves the claim.
+\end{proof}
+
+Fix $e\in S$ and freeze $W_{-e}$ on $G_e$. Apply Lemma~\ref{l:profile} to the normalized profile
+\[
+ G(s)=\frac{g(W_{-e},s)-\E_e g}{\sqrt{v_e}}
+\]
+and choose the first passing test. By \eqref{e:global} we have $\sqrt\rho\ge1-\eps$ for large $d$. For one fresh array in \eqref{e:copies} define, conditionally on $W_{-e}$,
+\[
+ T=\frac{t_e(J^{(1)}_{-e})-\sqrt p\,(Z_1)_e}{\sqrt\rho}.
+\]
+The orientation $o_e$ depends only on $J^{(1)}_{-e}$. As a function of the remaining common coordinate $s$, the tested spin product is constant if $o_e=0$, and otherwise equals $o_e\operatorname{sign}(s-T)$. The distribution of $T$ has no atoms by the independent fresh scalar. Thus for any increment $(l,r)$ the difference of the unnormalized profile values is exactly $2\E[o_e\1_{l<T<r}\mid W_{-e}]$. In particular
+\[
+ \PP(o_e=\omega,\ T\in V_{s,k}\mid W_{-e})\ge (\eps/2)\sqrt{v_e}.
+\]
+Throughout $W_e\in U$ these outcomes realize \eqref{e:event}, since $u_e=\operatorname{sign}(W_e-T)$ and $H_e=\sqrt\rho|W_e-T|$. This gives all labels at once, with a common lower bound on their conditional probabilities.
+
+\begin{proof}[Proof of Theorem~\ref{t:main}]
+For a test $i$ and a good shell $S$ in the sense following \eqref{e:global} put
+\[
+ R_{S,i}=\sum_{e\in S} v_e\1_{G_e}
+      \1_{\{\text{test }i\text{ chosen at }e\}}
+      \1_{\{W_e\in U_i\}} .
+\]
+By independence of $W_e$ from the selection at $e$, $\sum_i\E R_{S,i}\ge \eps/B$. Moreover $\sum_i R_{S,i}\le B\sum_e w_e$, whose second moment is bounded by \eqref{e:weights}. By finiteness a single test $i$ gives $\E R_{S,i}\ge c_0$ for at least $c_0 d$ shells, for a uniform $c_0>0$. Use its list below. Deleting terms $v_e<c_1/d$ for sufficiently small fixed $c_1$ costs at most $c_0/4$ per shell. The retained total is at least $c_0/4$ with probability bounded below by a constant in every indicated shell, by Cauchy--Schwarz. The expected number of such successful shells is at least $c_2 d$, hence with probability at least $c_2/2$ there are at least $c_2 d/2$ of them. On the retained terms $q_e(W)\ge(\eps/2)\sqrt{v_e}$, proving part 1.
+
+For part 2 put $J=J^{(1)}$. Delete in addition contributions with $H_e(J)<\delta$. This costs at most $C\delta\sum_e\E v_e\le C\delta A$ in expectation on a shell. Indeed after conditioning off $W_e$ including all the fresh array, the gap is $\sqrt\rho|W_e-T|$ and $v_e$ is fixed. Choose $\delta$ smaller if necessary, keeping all list separations, so this loss is at most $c_0/8$.
+
+For each retained term require also
+\begin{equation}\label{e:near}
+ D_e(J)^2\le C_m p\log(C_m/v_e).
+\end{equation}
+To bound the extra loss condition on $W$. Each of the $2m$ events in the standard Gaussian fresh coordinates has probability $q\ge (\eps/2)\sqrt{v_e}$. The distance to such a set is one-Lipschitz. Gaussian concentration bounds its mean by $\sqrt{2\log(1/q)}$ by its mass at zero, and its upper deviation by $\sqrt{2\log(2m/\eta)}$ except on probability $\eta/(2m)$. A union bound and the factor $\sqrt p$ in returning to coupling space give \eqref{e:near} except on conditional probability $\eta$ with $C_m$ sufficiently large depending also on $B,\eps,\eta$. Here one can use the Gaussian concentration bound $\PP(\pm(F-\E F)>u)\le e^{-u^2/2}$ for one-Lipschitz $F$, with the closed-tail version at positive $u$. For a short proof represent the Gaussian input as standard Brownian motion at time one. Its conditional expectation martingale for $F$ has integrand the gradient of the heat extension at the remaining time, of norm at most one. The exponential martingale inequality gives the bound by passing to time one.
+The loss in expectation is at most $\eta A$, made at most $c_0/8$. The deletions only decrease the second moment. Repeating the argument by Cauchy--Schwarz and counting successful shells gives, with fixed positive probability, a retained total at least a positive constant on at least a constant times $d$ shells.
+
+By \eqref{e:global} and $v_e\ge c_1/d$, condition \eqref{e:near} implies
+\[
+ D_e(J)\le C\sqrt{\log d/d},\qquad \exp(-\gamma dD_e(J)^2)\ge c v_e
+\]
+for a sufficiently small fixed $\gamma>0$. The resulting assertion \eqref{e:distance} depends only on $J$, which has the ordinary Gaussian law.
+\end{proof}
+
+\section{Consequences for actual cuts and a single-disorder test}
+
+For any two disorders $J,K$ and winning words $u,v$ let $I$ denote the bonds where the two words differ. If a cut $B$ is contained in $I$ and contains $e$, reversing that cut in each word shows that
+\begin{equation}\label{e:work}
+ H_e(J)+H_e(K)\le \sum_{b\in B}(J_b-K_b)u_b
+       \le\min\big\{ \|J-K\|_2\sqrt{|B|},\,\sum_{b\in B}|J_b-K_b|\big\}.
+\end{equation}
+Here any cut means the edge boundary of a site subset. The entire set $I$ is a cut by the relative spin labels. It decomposes into edge-disjoint inclusion-minimal nonempty cuts by repeatedly removing such a cut.
+
+We now estimate the lengths in the actual disagreement. We use a version of the entropy argument for short cuts in \cite{reentry}. For an ordinary optimizer one can use all possible outgoing bonds of a plaquette as separate children and charge only children whose minimum cost exceeds the best one.
+
+\begin{lemma}\label{l:tree}
+Put $M_b=J_bu_b(J)$ and $M(B)=\sum_{b\in B}M_b$. For every bond $e$, integer $s\ge1$ and $\beta\ge1$,
+\begin{equation}\label{e:tree}
+ \E\bigg[1+\sum_{\substack{B\ni e\text{ minimal cut}\\|B|\le s}}
+                  e^{-\beta M(B)}\bigg]\le \exp(Cs/\beta).
+\end{equation}
+\end{lemma}
+\begin{proof}
+The law of $M$ is that of independent standard Gaussians conditioned on $M(B)\ge0$ for all cuts $B$. Indeed fixing the winning word and multiplying by it is a Gaussian symmetry taking its chamber to the all-plus chamber. In particular the conditional law of a coordinate given all the others is a standard Gaussian restricted to an upper ray.
+
+A minimal cut is a simple dual cycle, with the unbounded face treated as one vertex, since cuts are exactly the even dual subgraphs. The latter equivalence follows by parity on elementary plaquettes, which generate the cycles of the primal graph. Split the exterior vertex into individual tips, turning a cycle through the exterior into a path. Make a tree with the empty set and the cuts in \eqref{e:tree} as leaves. The root first splits off the empty set. Start from $e$ in a fixed direction and follow the cycle until it closes or reaches a tip. In the latter case continue from the other end of $e$ to the other tip. At each new plaquette branch by the outgoing bond, suppressing infeasible choices. Each visited plaquette is used once by simplicity, and each descendant leaf uses just its own outgoing bond among the choices there. Hence for each child $i$ of a node there is a coordinate $b_i$ in every descendant cut of this child and in no cut of its siblings. The empty child, always minimal at the root, needs no coordinate. The nonempty child at the root uses $e$.
+
+At a node let $Z$ be the sum of $e^{-\beta M(B)}$ over its descendants and $m_*$ the minimum of their costs. Denote the child quantities by $Z_i,m_i$ and put $\pi_i=Z_i/Z$. Write $\mathcal H$ for Shannon entropy. Choose a minimizing child $k$. With $h$ binary entropy,
+\[
+ \mathcal H(\pi)\le\sum_{i\ne k} h(\pi_i).
+\]
+Indeed the indicators of the nonchosen labels determine the label. For $i\ne k$, freeze the variables off $b_i$ and put $x=M_{b_i}$. The cost excess $m_i-\min_{j\ne i}m_j$ equals $x-x_0$ for some fixed $x_0$, and $Z_{-i}=Z-Z_i$ is constant. Ties are null. On $x>x_0$, with $t=\beta(x-x_0)$ and $y=Z_i/Z_{-i}$, we have
+\[
+ \frac{Z h(\pi_i)-\beta Z_i(m_i-m_*)}{Z_{-i}}
+ =(1+y)\log(1+y)-y\log y-yt
+ \le-\log(1-e^{-t})
+\]
+by maximizing over $y>0$. The upper bound is integrable in $t>0$. On the conditional ray $x\ge\ell$ the supremum of the standard Gaussian density $\phi$ is at most $\int_\ell^\infty |x|\phi(x)\dd x$. Integrating, dividing by the Gaussian mass of the ray, and using $Z_{-i}\le Z$ therefore gives
+\[
+ \E\bigg[Z\mathcal H(\pi)-\beta\sum_i Z_i(m_i-m_*)\bigg]
+ \le \frac C\beta\,\E\bigg[Z\sum_i(1+|M_{b_i}|)\bigg],
+\]
+where the right side omits the empty child. Nodes with a single child need no test.
+
+Sum over nodes. The first term telescopes since $Z\mathcal H(\pi)=Z\log Z-\sum_i Z_i\log Z_i$. The increments of the minima telescope on each path from zero to $M(B)$. Together the left sides sum to $\E[Z_*\log Z_*]$, with $Z_*$ the root sum. Along each path the costs on the right use at most $Cs$ bonds in a connected set about $e$ under adjacency by a common plaquette, with multiplicity at most three. Let $Y$ be the maximum over such sets of the sum of $1+|J_b|$ on them. There are at most $e^{Cs}$ sets by traversing a spanning tree in a graph of bounded degree. Thus $\E e^Y\le e^{Cs}$ by Gaussian exponential moments. The root sum satisfies $1\le Z_*\le e^{Cs}$ by the depth and branching bounds. Jensen under the tilt by $Z_*$ gives $\E[Z_*Y]\le Cs\E Z_*$. Consequently $\E[Z_*\log Z_*]\le(Cs/\beta)\E Z_*$, proving \eqref{e:tree} by convexity.
+\end{proof}
+
+\begin{corollary}\label{c:length}
+In the two-copy reversal conclusion of Corollary~\ref{c:count} the same order of expected count holds if we require also that every cut through the mark contained in the actual disagreement have length at least $c d^{2/3}$. In the one-disorder conclusion \eqref{e:distance}, for each mark in the sum, for every nearby target $K$ of opposite bond sign within $2C\sqrt{\log d/d}$, the corresponding lower bound is $cd/\log d$.
+\end{corollary}
+\begin{proof}
+For the latter assertion use the first bound in \eqref{e:work} with both gaps at least $\delta$. For actual copies write $J=J^{(1)}$, $K=J^{(2)}$. A cut $B$ contained in the disagreement satisfies $\sum_{b\in B}K_b u_b(J)\le0$ by optimality at $K$. Conditional on $J$, this sum has mean $\rho M(B)$ and variance $(1-\rho^2)|B|$. For $|B|\le s$, $B\ni e$, $H_e(J)\ge\delta$ and $\rho\ge1/2$, the probability of this inequality is at most
+\[
+ e^{-M(B)^2/(16ps)}
+ \le \exp\{-\delta^2/(32ps)+8\beta^2ps-\beta M(B)\}
+\]
+by completing the square. Sum over minimal cuts and apply Lemma~\ref{l:tree} with $\beta=p^{-1/3}$. The probability at one mark is at most
+\[
+ \exp\{-\delta^2/(32ps)+Csp^{1/3}\}.
+\]
+With $s=\lfloor c_\delta p^{-2/3}\rfloor$ for small enough $c_\delta$, this is at most $\exp(-c'_\delta p^{-1/3})$. There are $O(d^2)$ possible marks. By \eqref{e:global} their total exceptional expectation is $o(1)$. The decomposition of a general cut gives the claim.
+\end{proof}
+
+For an alternative test define for a single ordinary disorder
+\[
+ R_e(J)=\inf\{\|J-K\|_2 : u_e(K)=-u_e(J),\ H_e(K)\ge\delta\},
+\]
+requiring a unique optimum at $K$. This allows all other pair behavior and is independent of the list. Put
+\[
+ N_j(t)=\#\{e\in S_j:H_e(J)\ge\delta,\ R_e(J)\le\sqrt{t/d}\}.
+\]
+\begin{corollary}
+Under \eqref{e:persistence}, with probability at least $c$, each of at least $cd$ shells has an integer $1\le t\le C\log d$ for which
+\[
+ N_j(t)\ge c\exp(\gamma t/2).
+\]
+The choice of $t$ can depend on the shell and sample.
+\end{corollary}
+\begin{proof}
+For every summand in \eqref{e:distance} one has $R_e\le D_e$ by choosing an opposite label. Round $dD_e^2$ up to a positive integer $t$. The left side of \eqref{e:distance} is at most $\sum_{1\le t\le C'\log d}e^{-\gamma(t-1)}N_j(t)$. A geometric sum proves the assertion.
+\end{proof}
+
+These implications concern the original free square. A bound excluding the last simultaneous event, or its more restrictive version \eqref{e:distance}, would improve the threshold upper bound. The estimates here do not exclude either event.
+
+\begin{thebibliography}{9}
+\bibitem{Ch} S. Chatterjee, \emph{Spin glass phase at zero temperature in the Edwards--Anderson model}, Theorem 2, \href{https://arxiv.org/abs/2301.04112}{arXiv:2301.04112}.
+\bibitem{project} EA project, \emph{Notes on planar ground states}, entries E72 and E109, \texttt{PLANAR\_NOTES.md}.
+\bibitem{reentry} EA project, \emph{Short cuts at a long ground-state tie in the free square}, Section 3, \texttt{EA\_planar\_reentry\_v2.tex}.
+\end{thebibliography}
+\end{document}

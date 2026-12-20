@@ -1,0 +1,186 @@
+\documentclass[11pt]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,microtype}
+\usepackage[a4paper,margin=1.06in]{geometry}
+\usepackage[colorlinks=true,allcolors=blue]{hyperref}
+\newcommand{\E}{\mathbb E}
+\newcommand{\PP}{\mathbb P}
+\newcommand{\dd}{\,\mathrm d}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\supp}{\operatorname{supp}}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\numberwithin{equation}{section}
+\setlength{\emergencystretch}{1.5em}
+\title{The global overlap law from a common random walk\\
+\large A side-length bound for Gaussian Edwards--Anderson tori}
+\author{EA project research draft}
+\date{19 December 2026}
+\begin{document}
+\maketitle
+
+\begin{abstract}
+We combine the trajectory projection and connector estimates with the negative binomial comparison of two overlap statistics. In dimension $d$, for bonds of variance $\beta^2/(2d)$ and Gaussian fields of variance $v>0$ in the stated mean range, this gives the complete-graph overlap law on equal-side tori of side $O(d^\kappa)$ for every
+$\kappa<1/2+v/(2(v+\beta^2))$.
+We give a more general criterion for windows in arbitrary rectangular tori. The exponent uses the particular connector estimate specified in the proof.
+\end{abstract}
+
+\section{Statement}
+
+Let $V=\prod_{i=1}^d \mathbb Z/L_i\mathbb Z$ with $L_i\ge3$. For $\sigma\in\{-1,1\}^V$ take Gibbs weights proportional to
+\[
+ \exp\left(\sum_{\{x,y\}}J_{xy}\sigma_x\sigma_y+\sum_{x\in V}H_x\sigma_x\right),
+ \qquad J_{xy}\sim N(0,\beta^2/(2d)),\quad H_x\sim N(h,v),
+\]
+with independent inputs and nearest-neighbor edges counted once. Fix $\beta,v>0$. We use the range of field means for which the local law and the projected deletion identity hold by the gauged concentration results of \cite{field,coercive}. In particular one can take $|h|\le 4\sqrt v/3$. The result concerns the ordinary, unperturbed model.
+
+For independent thermal replicas at common disorder set
+\[
+ X_x^{ab}=\sigma_x^a\sigma_x^b,\qquad
+ R_x^{ab}=(S X^{ab})_x,\qquad
+ Q^{ab}=|V|^{-1}\sum_{x\in V}X_x^{ab},
+\]
+where $S$ is simple nearest-neighbor walk. Let $\mu$ be the SK Parisi law at covariance second derivative $\beta^2$ and the same site field. Let $\mathcal R_\mu$ denote its Ruelle cascade array. Expectations include disorder and the thermal replicas. Array convergence means convergence on each fixed finite set of labels.
+
+Use the scales
+\begin{equation}\label{e:scale}
+ \lfloor d/\log^4 d\rfloor\le k=o(d/\log^2 d),\qquad
+ s\downarrow0,\qquad \ell=\log(2+1/s),\qquad H=ks^2/\ell^2 .
+\end{equation}
+Assume that for some fixed $p$,
+\begin{equation}\label{e:precision}
+ 0<p<\frac{v}{v+\beta^2},\qquad
+ d^{-p}=o(s^2/\ell^2).
+\end{equation}
+These conditions imply $s^{-1}\le d^C$ for some fixed $C$, $H/\log d\to\infty$ and $H=o(k)$. For the circular coordinate distances $u_i$ of $x,z$ define
+\begin{equation}\label{e:cost}
+ D_s(x,z)=s^2+\frac{\ell^2}{k^2}\sum_i u_i+
+                         \frac{s^2}{k^2}\sum_i u_i^2 .
+\end{equation}
+
+\begin{theorem}\label{t:global}
+Under the project estimates specified below, $\E|R_x^{12}-R_z^{12}|^2\to0$ whenever $D_s(x,z)\to0$. The conclusion is uniform over any collection of pairs on which the cost tends uniformly to zero. If a deterministic window $B\subset V$ satisfies $\sup_{x,z\in B}D_s(x,z)\to0$, then the following assertions hold.
+\begin{enumerate}
+\item For any deterministic probability $\pi$ supported on $B$ with $\sum_x\pi_x^2\to0$,
+\[
+ \sup_{x\in B}\E\left|\sum_{z\in B}\pi_z X_z^{12}-R_x^{12}\right|^2\longrightarrow0 .
+\]
+The weighted array converges to $\mathcal R_\mu$.
+\item At any fixed number of distinct prescribed sites in $B$, the replicated spins, site fields and incident interaction fields converge jointly with the overlap array at any base site in $B$ to the corresponding complete-graph limit of \cite[Theorem 1.1]{rect}. The same holds jointly with the weighted array in part 1.
+\end{enumerate}
+In particular $Q$ converges to $\mathcal R_\mu$ if
+\begin{equation}\label{e:sides}
+ \sum_i L_i=o(k^2/\ell^2),\qquad \sum_i L_i^2=o(k^2/s^2).
+\end{equation}
+\end{theorem}
+
+\begin{corollary}\label{c:powers}
+For equal sides $L=O(d^\kappa)$ the global conclusions hold if
+\[
+ \kappa<\frac12+\frac{v}{2(v+\beta^2)}.
+\]
+More generally they hold if $\sum_i L_i^2=O(d^{2+q})$ for any fixed $q<v/(v+\beta^2)$.
+\end{corollary}
+\begin{proof}
+Take $k=\lfloor d/\log^4 d\rfloor$ and $s=d^{-\zeta}$ with $\max(0,q)<2\zeta<p<v/(v+\beta^2)$. Then \eqref{e:precision} holds and the quadratic condition in \eqref{e:sides} follows from $q<2\zeta$. The linear condition follows by Cauchy--Schwarz since $\sum_i L_i=O(d^{(3+q)/2})$ and $q<1$. For equal sides use $q=2\kappa-1$.
+\end{proof}
+
+\section{The short-distance comparison}
+
+Take $a_*=\min\supp\mu$ and fix $0<\eps\le1$. If $a_*+\eps>1$ the event in \eqref{e:short} below is empty. Take a walk $U=(U_j)_{0\le j<k}$ from zero with transition operator $(I+S)/2$, conditioned on the event $\mathcal T$ of \cite[Theorem 1.1]{connect}. This law, denoted by $\PP_*$, is independent of the physical model. Use the same walk for every site. Define
+\[
+ (B_U f)(x)=\frac1{2k}\sum_{j=0}^{k-1}\big(f(x+U_j)+f(x-U_j)\big).
+\]
+Suppress the replica indices when they equal $12$. For each pair set
+\[
+ W_x=(B_U X)(x),\qquad Y_x=(B_U h_X)(x),
+\]
+where $h_X$ denotes the approximation determined by the projection of \cite[Theorem 1.1]{path}. Repeated positions count with multiplicity in the averages. In the following argument $\PP_0$ is the law of the full model with the chosen template fixed. For a deletion $D$, $\PP_D$ is the ordinary model on its complement with plus extension, as in \cite{connect}. The statistics are defined by the same functions in both models.
+
+\begin{proposition}\label{p:short}
+There is $c_\eps>0$ such that for every fixed pair at distance at most $k$, except on a set of $\PP_*$-probability at most $e^{-c_\eps H}$,
+\begin{equation}\label{e:short}
+ \PP_0\left(|W_x-W_z|>s,\quad
+                  \max(W_x,W_z)\ge a_*+\eps\right)\le e^{-c_\eps H}.
+\end{equation}
+All constants are uniform over the pair. The exceptional set can depend on that pair.
+\end{proposition}
+
+\begin{proof}
+It suffices to treat distinct sites. In the notation of \cite[Theorem 1.1 and Corollary 1.2]{nb} take $a_0=a_*$, $\lambda=\eps/16$, $\tau=\lambda s/200$ and $N=\lceil1/\tau\rceil$. We use
+\[
+ P=(Y_x,Y_z),\qquad W=(W_x,W_z)
+\]
+as the projected and terminal statistics for each pair of labels. Each terminal array is Gram with diagonal one because it averages spin products with nonnegative weights summing to one.
+
+The lower mass parameter can be chosen independently of the precision. Indeed by \cite[Theorem 1.1]{connect} for every $U\in\mathcal T$,
+\begin{equation}\label{e:approx}
+ \sup_x\E_0|W_x-R_x|^2\longrightarrow0
+\end{equation}
+uniformly in that choice. The local law \cite[Theorem 1.1]{local} and translation invariance give $R_x\Rightarrow\mu$. Choose $0<\alpha<1/2$ so small that, for all large $d$, the probability under $\PP_0$ of $W_x\le a_*+\eps/16$ is at least $3\alpha$ for every such template and every $x$. This is possible since the support starts at $a_*$. With that $\alpha$, choose the constants $c_\alpha,C_*$ of \cite{nb} and put
+\begin{equation}\label{e:delta}
+ \delta=c_\alpha\tau/\log(N+1),\qquad u=\delta/4.
+\end{equation}
+We may decrease $c_\alpha$ if necessary. Since $u$ is comparable to $s/\ell$ up to fixed positive factors depending on $\eps,\alpha$, we have $ku^2\asymp_\eps H$ and $d^{-p}=o(u^2)$.
+
+By \cite[Theorem 1.1]{connect}, except for templates of $\PP_*$-probability at most $e^{-c_1 H}$ there is a connected deletion $D$ of size $O(k)$ with all the terminal positions on its exterior vertex boundary and
+\begin{equation}\label{e:terminal}
+ \max_{\mathsf P\in\{\PP_0,\PP_D\}}
+ \mathsf P\left(\max_{y=x,z}|W_y-Y_y|>u\right)\le e^{-c_1 H}.
+\end{equation}
+The constants here can depend on $\eps,\alpha$ and the fixed model parameters. They are independent of the sites. Fix such a template and deletion.
+
+We check the projected estimates for this choice. The repeated-test deletion identity of \cite[Theorem 1.1]{mixed} applies to the $Y$ marks by \cite[Theorem 1.1]{path}. The number of projected coordinates per replica pair needed here is two. The distinguished label counts $r$ and factor Lipschitz constants in \cite{nb} are polynomial in $d$, and the logarithm of the total label count is $O(H)=o(d)$. For any subset $A$ of the terminal sites the budget is
+\[
+ |D|\log^2(dr)+|A|\log d=O(k\log^2d)=o(d).
+\]
+A bounded test $f(W_x,W_z)$ of one new pair is a function of at most $4k$ spin products at terminal positions. Its Walsh expansion has coefficient sum in absolute value at most $2^{4k}$. Repetitions do not increase this bound. Thus the prediction errors after this expansion are still at most $e^{-c_2d}$, since $k=o(d)$. The same error bound holds for transferring the expectations of the old projected marks between $\PP_0$ and $\PP_D$.
+
+To verify the low mass assumption in the deleted model, use a projected cutoff equal to one below $a_*+\eps/8$ and zero above $a_*+3\eps/16$, with linear interpolation. Its full expectation at either site is at least $3\alpha-e^{-c_1 H}$ by \eqref{e:terminal}. Transfer the cutoff by the preceding comparison and use \eqref{e:terminal} under $\PP_D$ to obtain
+\[
+ \PP_D(W_y\le a_*+\eps/4)\ge\alpha\qquad (y=x,z).
+\]
+Here $u<\eps/16$ for sufficiently large $d$. For every fixed template the ordinary pair of terminal statistics is symmetric in law under exchange of the sites. Indeed the reflection $w\mapsto x+z-w$ preserves the model and interchanges the two symmetrized lists.
+
+Apply \cite[Corollary 1.2]{nb} with its exponent parameter equal to $c_3H$ for $c_3>0$ chosen so small that $C_*c_3<c_1$. The required errors are at most $e^{-C_*c_3H}$ by \eqref{e:terminal} and the projected estimates. The tolerance is at most $\delta$ in the deleted model and $\delta/4$ in the ordinary model. The prediction estimates hold for all label counts requested, since their logarithms are at most $C_*c_3H$. Finally $\log d=o(c_3 H)$. The corollary now gives \eqref{e:short} with exponent $c_3H/2$. Decreasing the constant to accommodate the exceptional set proves the proposition.
+\end{proof}
+
+\section{Spatial propagation}
+
+\begin{proof}[Proof of Theorem~\ref{t:global}]
+Proposition~\ref{p:short} gives the inputs of \cite[Section 4]{connect} with $H$ from \eqref{e:scale}. In particular, with the common conditioned template, integrate \eqref{e:short} at each deterministic pair. The resulting probability that the clipped field $F_x=(W_x-a_*-\eps)_+$ changes by more than $s$ at distance at most $k$ is bounded by $2e^{-c_\eps H}$. Its joint law is invariant under translations and coordinate reflections. The product-grid estimate of \cite[Section 2]{rect} as applied in \cite{connect} therefore gives
+\[
+ (\PP_*\PP_0)(|F_x-F_z|>C_\eps s+t)
+ \le 4\exp\left(-\frac{c'_\eps t^2}{D_s(x,z)}\right)+e^{-c'_\eps H},
+ \qquad 0<t\le2 ,
+\]
+for the sequences with $D_s(x,z)\to0$. The cost in that estimate is
+\[
+ s^2\left(1+\frac{\sum_i u_i}{kH}+\frac{\sum_i u_i^2}{k^2}\right)
+ =D_s(x,z).
+\]
+This step uses an exceptional probability at each prescribed pair. There is no union bound over all pairs in the torus.
+
+Boundedness yields mean square agreement of the clipped fields for each $\eps$. The limiting mean square error of $F_x+a_*+\eps$ as an approximation of $W_x$ is
+$\int(a_*+\eps-q)_+^2\,\mu(\dd q)\le\eps^2$ by \eqref{e:approx}. Use \eqref{e:approx} again and then let $\eps$ decrease to zero. This proves agreement for $R$. Uniformity follows by choosing a violating sequence if necessary.
+
+The weighted and prescribed-site assertions now follow from the spatial consequence of \cite[Section 4]{connect}. To recall the weighted step, the averaging estimate of \cite[Section 6]{local} applied to convolution by $\pi$ gives $\E|\sum_z\pi_z(X_z^{12}-R_z^{12})|^2\to0$ by translation invariance, since the normalized squared Hilbert--Schmidt norm is $\sum_z\pi_z^2$. Uniform agreement takes care of the remaining sum of the $R$ entries. The same estimates hold simultaneously on each finite set of pairs of labels. The finite-site insertion argument of \cite[Section 4]{rect} uses only ordinary local convergence and this agreement at the sites and their bounded displacements, together with the original finite-site deletion estimates. The enlarged comparison of Proposition~\ref{p:short} is used only to obtain the agreement. Finally \eqref{e:sides} implies uniform vanishing of the cost on $V$, proving the global conclusion.
+\end{proof}
+
+\paragraph{Dependence on connector accuracy.}
+Condition \eqref{e:precision} enters only through \eqref{e:terminal} and its exceptional probability. Any stronger version of the trajectory connector estimate with the same budget and errors at tolerance comparable to $s/\ell$ gives Theorem~\ref{t:global} for the corresponding new range, provided $s^{-1}$ is polynomial and $H/\log d\to\infty$. The equal-side exponent in Corollary~\ref{c:powers} is sufficient. No necessity assertion follows from this proof.
+
+\begin{thebibliography}{9}
+\raggedright
+\bibitem{nb} EA project. \texttt{EA\_negative\_binomial.tex}.
+\bibitem{connect} EA project. \texttt{EA\_trajectory\_connectors.tex}.
+\bibitem{path} EA project. \texttt{EA\_path\_projection.tex}.
+\bibitem{mixed} EA project. \texttt{EA\_mixed\_grid\_v1.tex}.
+\bibitem{local} EA project. \texttt{EA\_local\_RPC.tex}.
+\bibitem{rect} EA project. \texttt{EA\_rectangular\_tori.tex}.
+\bibitem{field} EA project. \texttt{EA\_field\_transport.tex}.
+\bibitem{coercive} EA project. \texttt{EA\_field\_coercivity.tex}.
+\end{thebibliography}
+\end{document}

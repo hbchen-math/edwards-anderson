@@ -1,0 +1,142 @@
+\documentclass[11pt]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,microtype}
+\usepackage[a4paper,margin=1.04in]{geometry}
+\usepackage[colorlinks=true,allcolors=blue]{hyperref}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\numberwithin{equation}{section}
+\newcommand{\E}{\mathbb E}
+\newcommand{\PP}{\mathbb P}
+\newcommand{\R}{\mathbb R}
+\newcommand{\one}{\mathbf 1}
+\newcommand{\dd}{\,\mathrm d}
+\newcommand{\sgn}{\operatorname{sgn}}
+\newcommand{\osc}{\operatorname{osc}}
+\newcommand{\cH}{\mathcal H}
+\setlength{\emergencystretch}{1em}
+\newcommand{\Var}{\operatorname{Var}}
+\newcommand{\Tr}{\operatorname{tr}}
+\newcommand{\divg}{\operatorname{div}}
+\newcommand{\calP}{\mathcal P}
+\title{A conditional Gaussian test on the ground-state interface\\
+\large Weighted distances to the two constrained walls}
+\author{EA project research note}
+\date{19 December 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+Fix both constrained optimizers and all bonds where their products agree. The interface then carries a Gaussian conditioned by symmetric strips. We construct vector fields tangent to these strips. Their Gaussian divergences have a covariance matrix given by the probabilities that two bonds have the same nearest wall, plus a diagonal correction. This gives a computable noise bound with weights optimized separately on each conditional law. We calibrate it on trees. Its strength in a growing square remains open.
+\end{abstract}
+
+\section{The conditional law}
+
+On a finite connected graph with independent standard Gaussian bonds $J$ let $M_+,M_-$ be the maxima of $\sum_{e=ij} J_e\sigma_i\sigma_j$ in the two sectors $\sigma_x\sigma_y=\pm1$ for distinct probes $x,y$. Write $u^+,u^-$ for their almost surely unique bond words. Set
+\begin{equation*}
+ D=\{e:u^+_e\ne u^-_e\},\quad d=|D|,\quad
+ T=(M_+-M_-)/2,\quad f=\sgn T.
+\end{equation*}
+Thus $D$ is a cut separating the probes and $d\ge1$. With $Z$ an independent copy of $J$, define
+\begin{equation*}
+ C(p)=\E[f(J) f((1-p)J+\sqrt{p(2-p)} Z)].
+\end{equation*}
+We allow a random pair independent of the disorder, fixed across both evaluations.
+
+Condition on the probes, both words and the couplings off $D$. Put $X_e=u_e^+ J_e$ and $X(B)=\sum_{e\in B} X_e$. Let $z=X_D\in\R^D$ be the remaining variable. Its law $\mu$ is standard Gaussian conditioned on the interior of
+\begin{equation}\label{eq:cell}
+ K=\{z: |z(A\cap D)|\le X(A\setminus D)
+               \text{ for all cuts }A\text{ not separating }x,y\}.
+\end{equation}
+Indeed the two inequalities for each cut are exactly the two required optimality inequalities. Thus $K$ is centrally symmetric and, for almost every conditioning, has nonempty interior. On the cell $T=z(D)$. Write $\mu h$ for the conditional integral of $h$.
+
+For a bond $e\in D$ let $r_e$ be the smaller of its two constrained flexibilities, measured as half the score loss. Equivalently,
+\begin{equation}\label{eq:slack}
+ r_e(z)=\min_{A\ni e}\big(X(A\setminus D)-|z(A\cap D)|\big)
+\end{equation}
+over the same cuts. This is the distance to the closest endpoint of the allowed interval when moving only $z_e$. For a bond directly joining the probes there is no such cut. Use $r_e=1$ for this exceptional bond and omit it from every wall class. Each other bond belongs almost surely to a unique class of bonds attaining the same minimum affine form. Identical affine forms are counted only once.
+
+\section{Optimizing weights in each cell}
+
+Denote the partition into these classes by $\calP(z)$. The following matrix, diagonal matrix and vector are all conditional on the data of Section~1.
+\begin{align}
+ Q_{ef}&=\mu\{e,f\text{ belong to one common class}\},\qquad
+ A_{ee}=\mu r_e^2,\label{eq:QA}\\
+ F_e&=\frac{2}{\sqrt d\,\gamma_d(K)}
+  \int_{K\cap\{z(D)=0\}} r_e(z)\,\phi_d(z)\dd\cH^{d-1}(z).
+ \label{eq:F}
+\end{align}
+Here $\phi_d$ is the standard Gaussian density and $\gamma_d$ its law. The matrix $Q$ is positive semidefinite, being the average of sums of outer products of class indicators, and $A$ is positive definite.
+
+\begin{theorem}\label{thm:bound}
+For $s>0$,
+\begin{equation}\label{eq:criterion}
+ C(1-e^{-s})\le
+ 1-\E\left[F^{\mathsf T}\big(Q+(1+1/s)A\big)^{-1}F\right].
+\end{equation}
+The expression inside the expectation is between zero and one. In particular, for probes in a side-$r$ window, a limit inferior at least $1/2$ of the expectation along some $s=o(1/r)$ suffices for $rp_{1/2}\to0$, where $C(p_{1/2})=1/2$ and the probes are uniform ordered distinct vertices in the window.
+\end{theorem}
+
+\subsection{A tangential divergence}
+
+For arbitrary fixed real weights $w_e$ in the cell use
+\begin{equation*}
+ V_e=w_e r_e,\qquad \delta V=z\cdot V-\divg V.
+\end{equation*}
+No regularity of the weights across different conditional problems is required. In particular the weights may depend on the bond values outside $D$.
+
+\begin{lemma}\label{lem:cov}
+For smooth $h$ of polynomial growth with polynomially bounded derivatives,
+\begin{align}
+ \mu[h\delta V]&=\mu[V\cdot\nabla h],\qquad
+ \mu[f\delta V]=w^{\mathsf T} F,\label{eq:first}\\
+ \mu[(\delta V)^2]&= w^{\mathsf T}(A+Q)w.\label{eq:second}
+\end{align}
+\end{lemma}
+\begin{proof}
+On a facet with normal supported on $B\subset D$ one has $V_e=0$ for every $e\in B$. Thus the Gaussian integration by parts has no boundary term. Applying it separately on the two halves of the cell gives the term on the central hyperplane in \eqref{eq:F}.
+
+We explain the second integration by parts because tangential jumps between different cells are possible. Extend the minimum of the affine forms defining each variable $r_e$ to the whole space. Replace this extension by $(r_e-\eta)_+$ and smooth it at radius less than $\eta/(2\sqrt d)$. Keep constant components unchanged. Each smoothed component vanishes in a neighborhood of all facets on which its normal coordinate is nonzero. For a smooth field with this property use
+\begin{equation*}
+ \partial_i\delta V=V_i+
+  \sum_j(z_j-\partial_j)\partial_i V_j .
+\end{equation*}
+The first integration by parts tests against $\delta V$. In the second one the boundary term contains $\sum_{i,j} V_i\partial_i V_j n_j$ and vanishes by the neighborhood property. The Gaussian decay handles infinity. On sending $\eta$ to zero, the functions converge with at most linear growth and the derivatives converge almost everywhere with a uniform bound at fixed dimension. Hence
+\begin{equation*}
+ \mu[(\delta V)^2]=\mu|V|^2+\mu\Tr((DV)^2).
+\end{equation*}
+
+Order the variable bonds by increasing $r_e$. If the minimizing affine form for $e$ has support containing $j$, the same form is available for $j$, so $r_j\le r_e$. Ties almost surely mean equality of the minimizing forms. The matrix $DV$ is therefore block lower triangular in this order, with constant components contributing zero. On a diagonal block $B\in\calP(z)$ the entries have the form $\varepsilon_B w_e$ for row $e\in B$, with the same $\varepsilon_B\in\{-1,1\}$ throughout the block. The trace of its square is $(\sum_{e\in B}w_e)^2$. Averaging gives \eqref{eq:second}. This extends the triangular computation for a single sector in \cite{single}.
+\end{proof}
+
+\subsection{Passing to ordinary Gaussian noise}
+
+\begin{proof}[Proof of Theorem~\ref{thm:bound}]
+For a polynomial $h$ in the disorder, write $\nabla_z$ for its derivatives inside the cell. Its norm is bounded by the norm of the full gradient. Lemma~\ref{lem:cov} and Cauchy--Schwarz give
+\begin{align*}
+ |\mu[f h]|^2
+ &\le\left(\mu(f-\delta V)^2+s^{-1}\mu|V|^2\right)
+       \left(\mu h^2+s\mu|\nabla_z h|^2\right).
+\end{align*}
+The first factor is $1-2w^{\mathsf T}F+
+w^{\mathsf T}(Q+(1+1/s)A)w$. Its minimum is nonnegative and equals one minus the expression in \eqref{eq:criterion}. Apply Cauchy--Schwarz once more when averaging over the conditioning. The supremum of $|\E[f h]|^2/(\E h^2+s\E|\nabla h|^2)$ is $\E(1+sN)^{-1}$ for $N$ drawn from the squared orthonormal Hermite coefficients of $f$ by total degree. This follows by expansion and truncation, allowing $h$ to depend on the probes. Since $\E e^{-sN}= C(1-e^{-s})$, we obtain \eqref{eq:criterion}.
+
+For the window assertion, every contributing Hermite index has degree at least the probe distance $n$ by reversing the bonds of each successive separating shell. The fraction of pairs with $n<\epsilon r$ is bounded by $C_0\epsilon^2$ for large $r$. Choose $\epsilon$ so this is less than $1/4$. If $C(1-e^{-s})\le1/2+o(1)$, an additional time $b/r$ with any fixed $b>0$ multiplies the contribution from the other pairs by at most $e^{-\epsilon b}$. The resulting correlation is eventually less than $1/2$. Let $b$ tend to zero.
+\end{proof}
+
+\section{Calibration on a tree}
+
+For a tree with probe distance $n\ge2$ the interface consists of the weakest bond of the unique path. The other bonds on the path are satisfied. The conditional cell is $[-R,R]$ with $R$ the second smallest of the $n$ absolute couplings. Indeed changing the chosen bond within a sector requires also changing another path bond. Consequently $r=R-|z|$, $Q=1$, $A\le R^2$, and
+\begin{equation*}
+ F=\frac{2R\phi_1(0)}{\gamma_1([-R,R])}\ge1.
+\end{equation*}
+The bound becomes $C(1-e^{-s})\le (1+1/s)\E R^2\le C_1(1+1/s)n^{-2}$. For the last inequality let $b(t)=\PP(|Z|>t)$ for a standard Gaussian scalar. Then $b(t)\le e^{-ct}$ for all $t\ge0$ by log-concavity, and $1-b(t)\le C_2t$. The survival probability $b(t)^n+n(1-b(t))b(t)^{n-1}$ of $R$ gives the claim by integration.
+
+The test uses conditional data in place of a transport across different optimizer cells. Even when the gaps are small, the fluctuations in the nearest-wall classes can change its value. No lower bound of $1/2$ on the required expectation in the free square is proved here.
+
+\begin{thebibliography}{9}
+\raggedright
+\bibitem{single} EA project. \emph{A Gaussian vector field for constrained critical cuts}, \texttt{EA\_sector\_fields\_v1.tex}, December 2026.
+\end{thebibliography}
+\end{document}

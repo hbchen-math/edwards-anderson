@@ -1,0 +1,189 @@
+\documentclass[11pt]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,booktabs,microtype}
+\usepackage[a4paper,margin=1.08in]{geometry}
+\usepackage[colorlinks=true,allcolors=blue]{hyperref}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{proposition}[theorem]{Proposition}
+\newcommand{\E}{\mathbb E}
+\newcommand{\PP}{\mathbb P}
+\newcommand{\R}{\mathbb R}
+\newcommand{\Var}{\operatorname{Var}}
+\newcommand{\tr}{\operatorname{tr}}
+\newcommand{\op}{\mathrm{op}}
+\newcommand{\HS}{\mathrm{HS}}
+\newcommand{\one}{\mathbf 1}
+\newcommand{\av}[1]{\langle #1\rangle}
+\newcommand{\dd}{\,\mathrm d}
+\numberwithin{equation}{section}
+\setlength{\emergencystretch}{1em}
+\newcommand{\sA}{\mathcal A}
+\newcommand{\dist}{\operatorname{dist}}
+\title{An arcsine upper bound for spin overlap\\from a packing of separating cuts}
+\author{Research draft}
+\date{17 December 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+At two sites of graph distance $l$, in two disorders of correlation $\rho$, the mean product of relative spins is at most $(2/\pi)\arcsin(\rho^l)$. The argument applies to any gauge-covariant spin rule on a finite graph with Gaussian couplings. It gives a bound by the minimum cost of a $T$-join for multipoint functions with inhomogeneous perturbations. In a free square window of side $r$ the resulting limiting upper constant for $r$ times the half-overlap deficit is $0.575456\ldots$. We prove a strict improvement over this constant for the actual planar ground state. The proof combines the classical Gaussian noise-stability inequality on each cut with convexity in the noise times. The order of the half-overlap deficit remains open.
+\end{abstract}
+
+\section{One cut at a time}
+
+Let $G=(V,E)$ be a finite connected graph. For $g\in\{-1,1\}^V$ write $(gJ)_{xy}=g_xg_yJ_{xy}$. A spin law $\mu_J$ is gauge covariant if $\mu_{gJ}$ is the image of $\mu_J$ by pointwise multiplication by $g$, almost surely. Examples are the zero-field Ising Gibbs law with score $\sum_e J_e\sigma_e$ and the uniform law on its maximizers. The arrays $J,K$ have independent standard coordinates in each array. Each pair is jointly Gaussian, independently over edges, with correlations $e^{-t_e}$, $t_e\ge0$. Conditional on the disorders, draw independently a spin configuration $\sigma$ at $J$ and a configuration $\tau$ at $K$. Their two sampling rules may differ.
+
+For a nonempty even set of sites $T$ write
+\[
+ L_T=\min\Big\{\sum_{e\in B}t_e:B\subset E,\quad\partial B=T\Big\},
+ \qquad \sA(s)=\frac2\pi\arcsin(e^{-s}).
+\]
+Here $\partial B$ denotes the vertices of odd degree. The cost $L_T$ is the minimum weight of a $T$-join. For two sites it is their weighted graph distance.
+
+\begin{theorem}\label{th:cut}
+For gauge-covariant sampling,
+\[
+ \left|\E\prod_{x\in T}\sigma_x\tau_x\right|\le\sA(L_T).
+\]
+If the two rules agree, the expectation is nonnegative.
+\end{theorem}
+\begin{proof}
+Write $f(J)=\mu_J[\prod_{x\in T}\sigma_x]$ and $h$ for the other rule. For their orthonormal Hermite coefficients the expectation in question equals
+$\sum_\alpha\widehat f(\alpha)\widehat h(\alpha)e^{-\alpha\cdot t}$.
+By Cauchy--Schwarz it suffices to use $h=f$. Put
+\[
+ S_f(t)=\sum_\alpha\widehat f(\alpha)^2e^{-\alpha\cdot t}.
+\]
+This is nonnegative, decreasing in each coordinate, and convex jointly in the times.
+
+A $T$-cut $C$ consists of the bonds crossing the boundary of a set containing an odd number of terminals. Reversing all these bonds reverses $f$. At fixed outside couplings $f$ is thus a bounded odd function of the cut coordinates. In particular it has Gaussian mean zero on that section. Borell's Gaussian noise-stability theorem \cite{borell,mn} gives
+\begin{equation}\label{eq:one}
+ S_f(s\one_C)\le \sA(s).
+\end{equation}
+In detail, apply the inequality at correlation $e^{-s}$ to $(1+f)/2$ of mean $1/2$. For a sign this compares to a centered halfspace, whose sign correlation is $\sA(s)$ by the two-dimensional angle formula. For a function in $[0,1]$ one can realize it by a subgraph event using an extra normal and its distribution function. With independent auxiliary coordinates the two-event probability equals the functional expression. Giving these coordinates the same positive correlation as the cut only increases this probability by Hermite positivity. Integrate over the exterior.
+
+By the Edmonds--Johnson description of the $T$-join dominant \cite{ej} and linear programming duality, there are nonnegative numbers $w_C$ on $T$-cuts with
+\[
+ \sum_C w_C=L_T,\qquad \sum_C w_C\one_C\le t.
+\]
+For two sites this needs only the cuts of successive weighted distance balls centered at the first site. Integrate their indicators over radii from zero to the distance of the second. The total length of radii that cut any one edge is at most its weight. If $L_T>0$, monotonicity and convexity yield
+\[
+ S_f(t)\le\sum_C\frac{w_C}{L_T}S_f(L_T\one_C)\le\sA(L_T).
+\]
+The zero cost case is immediate. Independent resampling by a fresh Gaussian on a prescribed set is included by limits $t_e\to\infty$.
+\end{proof}
+
+For equal temperatures and a site pair the earlier distance bound of Chatterjee \cite{ch} gives $e^{-L_T}$ at homogeneous noise in the free model. The new expression is strictly smaller for positive finite $L_T$ and has a square-root loss as $L_T$ decreases to zero. It also gives a bound on the conditional prediction advantage. If one predicts $f(K)$ from $J$, the second moment of the conditional mean is $S_f(2t)\le\sA(2L_T)$ by two independent innovations.
+
+\paragraph{Sharpness of the gauge argument.}
+Take $m$ disjoint paths of length $l\ge2$ sharing only their two endpoints, with independent unit Gaussian edges. The sign of the sum over paths of the product of their couplings transforms as a spin pair at the endpoints. It can be realized by a gauge-covariant rule by imposing this product on the two endpoint spins, choosing one of them fairly and all other spins independently and fairly. For fixed $l$ the two sums divided by $\sqrt m$ converge to centered normals of correlation $\rho^l$. The limiting sign correlation is exactly $\sA(-l\log\rho)$. Choosing $m$ large enough for each $l$ also gives examples as $l\to\infty$. This construction does not select the energy optimizer.
+
+\section{A strict loss for the planar optimizer}
+
+Let the graph be a free square of side at least two, and $f(J)=\sigma_x(J)\sigma_y(J)$ for distinct sites in a maximizing spin word. Its value is almost surely unambiguous because distinct bond words have distinct scores. Set $l=\|x-y\|_1$. For clarity we prove the short spectral estimate needed from the earlier project's rigidity argument (entry C6 of \cite{proj}).
+
+\begin{lemma}\label{lm:gap}
+There are universal $c,\delta>0$ such that
+\[
+ \sum_{|\alpha|\le(1+\delta)l}\widehat f(\alpha)^2\le C e^{-cl}.
+\]
+\end{lemma}
+\begin{proof}
+For magnitudes $r_e=|J_e|$ take the Walsh coefficient $g_B(r)$ of $f$ as a function of the independent signs at edge set $B$. By the vertex gauge only $\partial B=\{x,y\}$ contributes, so $|B|\ge l$. The component with these odd coordinates is $g_B(r)\prod_{e\in B}\operatorname{sign}J_e$.
+
+For any $e\in B$ choose a unit square incident to $e$. Take as block all edges incident to the four vertices of the square. Suppose the other three sides have magnitudes larger than 20 and all remaining block magnitudes, including $r_e$, are below one. Every optimizer satisfies the three strong sides. Indeed, fixing the rest, one can satisfy the entire tree on four vertices and recover more than any possible loss on the remaining incident bonds. The product on $e$ is then fixed by that tree, so changing its sign adds the same constant to every such score. Thus $g_B$ vanishes on this event. There are at least $c_0|B|$ disjoint chosen blocks by a greedy choice and bounded lattice geometry. Constants here are deliberately crude.
+
+Within one block the minimal total Hermite degree compatible with the prescribed parity is the number of its odd edges. Its eigenspace is spanned by the product of the corresponding $J_e$'s, of norm one. The integral of its square on the forbidden event is bounded below by a universal $\eta>0$, since there are only finitely many block types and parities. The orthogonal projection to this minimal space, restricted to functions vanishing on the event, has squared norm at most $1-\eta$ by Cauchy--Schwarz. Consequently the degree multiplier $e^{-(N-N_{\min})/2}$ in the block, with $N$ the Hermite degree there, has squared norm at most $1-\eta(1-e^{-2})$ on the same restricted parity subspace. Every other compatible degree exceeds the minimal one by at least two.
+
+Tensorize over the disjoint blocks. The forbidden sets depend only on their own coordinates, so a function vanishing on their union lies in the tensor product of the restricted subspaces, with the prescribed parity. The remaining coordinates cost at most one. Hence
+\[
+ \sum_{\alpha:\,\alpha\bmod 2=B}
+ e^{-(|\alpha|-|B|)}\widehat f(\alpha)^2\le e^{-c_1|B|}\E g_B^2 .
+\]
+Sum over $B$ and take $\delta<c_1$. The squared Walsh norms sum to one.
+\end{proof}
+
+
+\begin{theorem}\label{th:strict}
+Given any compact interval $I\subset(0,\infty)$, there exist $\epsilon_I>0$ and $l_I<\infty$ such that for $l\ge l_I$,
+\[
+ \E f(J) f(K)\le \sA(s)-\epsilon_I,\qquad t_e=s/l,\quad s\in I.
+\]
+The bound is uniform over the ambient free square and placements of the two sites.
+\end{theorem}
+\begin{proof}
+Use the $l$ vertical and horizontal cuts between the sites, disjoint as edge sets. Give the Hermite multi-index probability $\widehat f(\alpha)^2$. Write $N_i$ for the total degree on cut $i$ and $H=|\alpha|/l$. Each $N_i$ is odd, and $l^{-1}\sum_i N_i\le H$. For $g(u)=e^{-su}$, the tangent inequality gives
+\begin{equation}\label{eq:def}
+ \frac1l\sum_i g(N_i)-g(H)
+ \ge \frac1l\sum_i\one_{\{N_i=1\}}
+ e^{-s}\Big[1-(1+s(H-1))e^{-s(H-1)}\Big].
+\end{equation}
+Indeed the first-order term from the average is nonnegative and every Taylor remainder is nonnegative.
+
+Suppose the claim fails. Pass to a sequence with $s\to s_0\in I$, $l\to\infty$ and response tending to $\sA(s_0)$. Replacing $s$ by $s_0$ changes each averaged expression by $o(1)$ since $u e^{-su}$ is bounded uniformly for $u\ge0$ and $s\in I$. Both inequalities in the cut argument must approach equality. By Lemma~\ref{lm:gap}, $H\ge1+\delta$ except on a set of vanishing probability. The bracket in \eqref{eq:def} is then bounded below by a positive constant. Hence
+\[
+ \frac1l\sum_i\PP(N_i=1)\longrightarrow0.
+\]
+On the other hand take a uniform cut and condition on its exterior. The resulting balanced Boolean function has nonnegative deficit in Borell's inequality at fixed correlation $e^{-s_0}$. Its average deficit tends to zero. By the dimension-free stability theorem of Mossel and Neeman \cite[Theorem 1.4]{mn}, its distance in Gaussian measure from a halfspace tends to zero in probability. In the formulation by a Gaussian distribution function of an affine form, threshold the approximation at $1/2$. For an indicator this costs at most twice the $L^1$ error. Balance allows the halfspace to be centered, since the change in mass is at most the original distance. Thus the expected squared norm of its degree-one projection tends to $2/\pi$, the value for the sign of a standard normal. This follows by $L^2$ contraction of the projection and boundedness of the norms. By Parseval on the exterior coordinates that expectation is precisely $l^{-1}\sum_i\PP(N_i=1)$. This is a contradiction.
+\end{proof}
+
+The strict loss also follows without a quantitative stability theorem on intervals where $\sA(s)>e^{-3s}$. Indeed $\E g(N_i)\le e^{-3s}+(e^{-s}-e^{-3s})\PP(N_i=1)$. This suffices to improve the half-level constant since such intervals occur among macroscopic pair distances there.
+
+\section{The square half-level}
+
+For a square $W$ of side $r$ in a free square of arbitrary side at least $r$ set
+\[
+ Q_W=r^{-2}\sum_{x\in W}\sigma_x\tau_x,\qquad
+ C_W(p)=\frac{\E Q_W^2-r^{-2}}{1-r^{-2}},\qquad
+ p_{1/2}(W)=\inf\{p:C_W(p)\le1/2\}.
+\]
+Both words are ground states and $t_e=-\log(1-p)$. The response is the average over ordered distinct pairs, continuous strictly decreasing from one to zero by Hermite positivity. Define
+\[
+ \Psi(z)=4\int_0^1\int_0^1(1-a)(1-b)\sA(z(a+b))\dd a\dd b .
+\]
+
+\begin{corollary}\label{cor:scale}
+For every fixed $z>0$,
+\[
+ \limsup_{r\to\infty}\ \sup_{L,W} C_W(z/r)<\Psi(z).
+\]
+Consequently for the unique root $\Psi(z_*)=1/2$,
+\[
+ \limsup_{r\to\infty}\ \sup_{L,W} r p_{1/2}(W)< z_*,
+ \qquad 0.575456< z_*<0.575457 .
+\]
+\end{corollary}
+\begin{proof}
+For the two coordinate distances of two independent uniform points divided by $r$, the joint limit has density $4(1-a)(1-b)$ on $[0,1]^2$. Dropping the diagonal makes a vanishing difference. Theorem~\ref{th:cut} gives the integral by bounded convergence of the averages, since $-r\log(1-z/r)\to z$. On, for example, $0.7r\le l\le1.1r$, Theorem~\ref{th:strict} gives a fixed saving on a positive fraction of the pairs. This holds uniformly for $z$ in a compact neighborhood of $z_*$. Continuity and strict decrease therefore give the strict bound at the half-level.
+
+For evaluation use the power series of arcsine. With $j=2m+1$ set
+\[
+ c_m=\frac{2}{\pi}\frac{\binom{2m}m}{4^m(2m+1)},\quad
+ B(v)=\frac{2(v+e^{-v}-1)}{v^2},\qquad
+ \Psi(z)=\sum_{m\ge0}c_m B(jz)^2.
+\]
+Since $\sum c_m=1$ and $B(v)\le 2/v$, the tail from $m=N$ is at most $4/((2N+1)z)^2$. The included interval calculation uses $N=20000$ and the two displayed endpoints.
+\end{proof}
+
+The earlier pure distance envelope gives $B(z)^2$ and the corresponding root about $1.143$. The constant $z_*$ is an upper comparison, not a proposed limiting constant. In particular the estimate is compatible with $r p_{1/2}\to0$ and with faster power laws.
+
+\paragraph{A susceptibility consequence.}
+For any bulk or boundary site $x$, summing shells gives
+\[
+ \sum_y \E[\sigma_x\tau_x\sigma_y\tau_y]\le
+ 1+4\sum_{l\ge1}l\sA(tl),\qquad t=-\log(1-p).
+\]
+Multiplying by $p^2$ and taking the upper limit as $p\downarrow0$ bounds the result by $4\sum_{m\ge0}c_m/(2m+1)^2=2.60584\ldots$. In fact there is a strict saving in this constant, uniformly over all free squares. On $1\le tl\le2$, each available site gains the gap in Theorem~\ref{th:strict} and every missing site gains the entire comparison value. Summing over the full shell of $4l$ sites gives a positive saving after rescaling. For the series limit use $t^2\sum_{l\ge1} l e^{-jtl}\le j^{-2}$.
+
+\paragraph{What would change the power.}
+The inequality \eqref{eq:def} compares the degrees of a random cut and the average over all cuts. A bounded nonconstant average is compatible with a fixed positive loss in this comparison. To force $r p_{1/2}\to0$ by spectral estimates one needs control of the mass that stays at every fixed multiple of $r$. The present rigidity argument excludes a neighborhood of the smallest such multiple, and the arcsine comparison puts a quantitative restriction on the remainder.
+
+\begin{thebibliography}{9}
+\bibitem{borell} C. Borell. Geometric bounds on the Ornstein--Uhlenbeck velocity process. \emph{Z. Wahrscheinlichkeitstheorie verw. Gebiete} \textbf{70} (1985), 1--13.
+\bibitem{ch} S. Chatterjee. \href{https://arxiv.org/abs/2301.04112}{Spin glass phase at zero temperature in the Edwards--Anderson model}. See Theorem 2, version 6.
+\bibitem{ej} J. Edmonds and E. L. Johnson. Matching, Euler tours and the Chinese postman. \emph{Mathematical Programming} \textbf{5} (1973), 88--124.
+\bibitem{mn} E. Mossel and J. Neeman. \href{https://arxiv.org/abs/1210.4126}{Robust optimality of Gaussian noise stability}. \emph{J. Eur. Math. Soc.} \textbf{17} (2015), 433--482. Theorem numbers refer to the preprint.
+\bibitem{proj} EA project, \emph{Notes on planar ground states}, entries C1--C6, 3 December 2026. See also the project note on even degrees for a stronger off-path conclusion.
+\end{thebibliography}
+\end{document}

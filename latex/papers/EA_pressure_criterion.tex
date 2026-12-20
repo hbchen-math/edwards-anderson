@@ -1,0 +1,505 @@
+\documentclass[11pt]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,microtype}
+\usepackage[margin=1in]{geometry}
+\usepackage[colorlinks=true,allcolors=blue]{hyperref}
+\newcommand{\E}{\mathbb E}
+\newcommand{\R}{\mathbb R}
+\newcommand{\PP}{\mathbb P}
+\newcommand{\tr}{\operatorname{tr}}
+\newcommand{\Var}{\operatorname{Var}}
+\newcommand{\Cov}{\operatorname{Cov}}
+\newcommand{\ent}{\operatorname{ent}}
+\newcommand{\diag}{\operatorname{diag}}
+\newcommand{\KL}{\operatorname{KL}}
+\newcommand{\av}[1]{\langle #1\rangle}
+\newcommand{\dd}{\,\mathrm d}
+\newcommand{\pn}[1]{\|#1\|_{2,n}}
+\newcommand{\bn}[1]{\|#1\|_{1,n}}
+\newcommand{\one}{\mathbf 1}
+\newcommand{\G}{\mathcal G}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\title{A criterion for the Sherrington--Kirkpatrick pressure\\and a bound for estimating the magnetization}
+\author{Research draft for the EA project}
+\date{}
+\begin{document}
+\maketitle
+
+\begin{abstract}
+We consider Ising spin glasses with independent Gaussian bonds and deterministic variances of mean row sum one. We show that convergence to the Sherrington--Kirkpatrick pressure at every temperature and constant field is equivalent to two conditions. The row sums must converge to one in empirical $L^1$, and bonds of any fixed positive variance must carry a vanishing fraction of the total variance. Necessity follows from the annealed deficit and a trial measure in a strong field. For sufficiency we extend the lower bound of Aronow and Lopatto to all regular graphs of diverging degree by a concentration argument for finite query histories. We also treat independent Gaussian fields. In centered Gaussian fields we identify the optimal mean squared error of magnetization estimates in a class of stable algorithms. It is the mean of the Parisi measure minus the least point in its support. The positive results depend on recent preprints and the Gaussian field upper bound specified below.
+\end{abstract}
+
+\section{The pressure criterion}
+Let $S=(s_{ij})_{1\le i,j\le n}$ be symmetric and entrywise nonnegative with zero diagonal. Put $d_i=\sum_j s_{ij}$. Let $W$ be symmetric with entries $W_{ij}=\sqrt{s_{ij}}J_{ij}$, where $(J_{ij})_{i<j}$ and $(Z_i)_i$ are independent standard Gaussian variables. For $\beta,v\ge0$, $h\in\R$ and $H_i=h+\sqrt v Z_i$, write
+\begin{equation*}
+ p_S(\beta,h,v)=\frac1n\E\log\sum_{\sigma\in\{-1,1\}^n}
+ \exp\left(\frac{\beta}2 \sigma^\top W\sigma+H\cdot\sigma\right).
+\end{equation*}
+We denote the corresponding Gibbs average by $\av{\cdot}$ and the limit for $s_{ij}=1/n$ off the diagonal by $P(\beta,h,v)$. This is the SK pressure. For a vector $u$ we write $\|u\|_{p,n}=(n^{-1}\sum_i |u_i|^p)^{1/p}$.
+
+\begin{theorem}\label{thm:criterion}
+Let $n\to\infty$ and $n^{-1}\sum_i d_i\to1$. Fix $0<\beta_0<1$ and a sequence of real numbers $h_k\to+\infty$. The following are equivalent.
+\begin{enumerate}
+\item $p_S\to P$ locally uniformly in $(\beta,h,v)$.
+\item At $\beta_0$ and $v=0$, $p_S\to P$ for $h=0$ and for every $h=h_k$.
+\item Both limits below hold.
+\begin{equation}\label{eq:criterion}
+ \frac1n\sum_i |d_i-1|\longrightarrow0
+ \quad\text{and}\quad
+ \frac1n\sum_{i,j} s_{ij}\min(1,s_{ij})\longrightarrow0 .
+\end{equation}
+\end{enumerate}
+The implication from (ii) to (iii) is independent of the preprints used for sufficiency.
+\end{theorem}
+
+For a simple graph of average degree $D>0$ the choice $S=A/D$, with $A$ its adjacency matrix, gives precisely the conditions $D\to\infty$ and $\sum_i|\deg(i)-D|=o(nD)$. Thus, among regular graphs only the degree matters. Neither connectedness nor a sign restriction on the spectrum is needed. For the nearest-neighbor box $[L]^d$ with free boundary and $L\ge2$, $D=2d(1-1/L)$. The degree at a uniform vertex is a sum of $d$ independent variables in $[1,2]$. Condition~\eqref{eq:criterion} holds as $d\to\infty$ with arbitrary $L=L(d)$. Replacing $D$ by $2d$ changes the limiting inverse temperature if $L$ is fixed.
+
+Along any ray $(\beta,h,\sqrt v)=t(\beta',h',\sqrt{v'})$ the pressure divided by $t$ differs from the expected maximum exponent at $t=1$ per spin by at most $(\log2)/t$. Consequently (iii) also gives convergence of these maxima to their SK limits.
+
+\paragraph{Inputs and scope.}
+Our sufficiency proof uses the regular graph upper bound of \cite[Proposition~4.1]{AL} at $v=0$ and its Gaussian field extension in the companion note \cite{upper}. The lower bound uses the posterior method and the relative entropy estimate of \cite[Theorems~1--2]{posterior}, which develops the argument of \cite[Sections~6--7]{AL}, and the strict moment inequality of \cite[Theorem~2.3 and (B.1)]{L}. We give the changes needed for random fields and growing query depths. These inputs are taken as stated. This is a conditional research draft and does not certify the proofs in those sources. At replica symmetry the lower bound needs no support theorem. Sections~\ref{sec:cavity}--\ref{sec:lower} give an independent construction of the centers, inspired by \cite[Section~5]{AL}. Section~\ref{sec:mag} proves the magnetization result. The pressure limit alone does not identify an overlap distribution.
+
+
+\section{Necessity}\label{sec:necessary}
+Write $\bar d=n^{-1}\sum_i d_i$. At $h=v=0$ the deficit from the annealed bound is
+\begin{equation*}
+ A(\beta)=\log2+\frac{\beta^2\bar d}4-p_S(\beta,0,0).
+\end{equation*}
+For the SK sequence this tends to zero at $\beta_0$. Indeed the second moment of the partition function divided by the square of its mean is bounded by
+$\E\exp(\beta_0^2(\sum_i \xi_i)^2/(2n))\le(1-\beta_0^2)^{-1/2}$ for independent fair signs $\xi_i$, by introducing one Gaussian variable. Paley--Zygmund and Gaussian concentration of the log partition function at scale $O(\sqrt n)$ imply the claim. Under (ii) it follows that $A(\beta_0)\to0$.
+
+Gaussian integration by parts gives
+\begin{equation*}
+ A'(\beta)=\frac\beta{2n}\sum_{i,j}s_{ij}u_{ij},
+ \qquad u_{ij}=\E\av{\sigma_i\sigma_j}^2 .
+\end{equation*}
+Since $\E J_{ij}\av{\sigma_i\sigma_j}=\beta\sqrt{s_{ij}}(1-u_{ij})$, we have $u_{ij}\ge\beta^2s_{ij}(1-u_{ij})^2$. Separating $u_{ij}\ge1/2$ and $u_{ij}<1/2$, then integrating over $[\beta_0/2,\beta_0]$, proves the second limit in \eqref{eq:criterion}.
+
+\paragraph{Variance incident to small sets.}
+Fix a deterministic set $B$ of $o(n)$ sites, put $I=B^c$, $t_i=\sum_{j\in B}s_{ij}$ for $i\in I$, and take $\beta=\beta_0$. For each prescribed assignment on $B$, the restricted log partition function is Gaussian Lipschitz with constant at most $\beta\sqrt{n\bar d/2}$. Its mean is independent of the assignment by sign symmetry. Taking the maximum over assignments costs at most $\beta\sqrt{n\bar d\,|B|\log2}$ in expectation. The extra logarithm from summing over assignments is at most $|B|\log2$. In a fixed assignment the bonds internal to $B$ contribute zero in expectation. The cross bonds give independent fields of variances $\beta^2t_i$. Jensen's inequality over the bonds internal to $I$ gives
+\begin{equation*}
+ A(\beta)\ge\frac{\beta^2}{2n}\sum_{\substack{i<j\\i,j\in B}}s_{ij}
+ +\frac1n\sum_{i\in I}\left(\frac{\beta^2t_i}2-\E\log\cosh(\beta\sqrt{t_i}Z)\right)-o(1),
+\end{equation*}
+where $Z$ is standard Gaussian. The function in parentheses is bounded below by $c_\beta\min(t_i^2,t_i)$ with $c_\beta>0$, by Taylor expansion at zero, strict Jensen for positive arguments, and $\log\cosh x\le|x|$ at infinity. By Cauchy--Schwarz on $t_i\le1$, we conclude $\sum_{i\in B}d_i=o(n)$. Thus the empirical laws of $d_i$ are uniformly integrable along the sequence. Indeed for any diverging cutoff the sites above it have vanishing density by Markov's inequality. Every subsequential weak limit $\rho$ has mean one.
+
+\paragraph{A trial measure in a strong field.}
+For the SK sequence, subtract the interaction at the all-plus configuration before applying Jensen. A configuration with negative sites $C$ has interaction difference of variance at most $4|C|$ before multiplication by $\beta$. It follows that
+\begin{equation}\label{eq:skhigh}
+ P(\beta,h,0)-h\le\log(1+e^{-2h+2\beta^2}).
+\end{equation}
+For a general profile let $X_i=\sum_jW_{ij}$, fix $b>0$ and set $I_b=\{i:d_i\le b\}$. Use the product trial measure with means $m_i=\tanh(h+\beta X_i)$ for $i\in I_b$ and $m_i=1$ otherwise. Denote the entropy of a sign of mean $u$ by $\ent(u)$. At active sites $\ent(m_i)+(h+\beta X_i)m_i=\log(2\cosh(h+\beta X_i))$. Applying the Gibbs variational inequality and integrating by parts gives
+\begin{align*}
+ p_S(\beta,h,0)-h
+ &\ge\frac1n\sum_{i\in I_b}\E\log(1+e^{-2h-2\beta X_i})
+ -\frac{\beta^2}n\sum_{i,j\in I_b}s_{ij}\E(1-m_i^2)(1-m_j)\\
+ &\ge\frac{e^{-2h}}n\sum_{i\in I_b}e^{2\beta^2d_i}-C_{\beta,b}e^{-4h}.
+\end{align*}
+In the first line each derivative of $m_i$ in the interaction contributes $\beta^2s_{ij}(1-m_i^2)m_j$, while subtracting $\beta X_i m_i$ contributes $-\beta^2s_{ij}(1-m_i^2)$. The second line uses $\log(1+x)\ge x-x^2/2$, $1-\tanh x\le2e^{-2x}$ and the Gaussian exponential moments with variances bounded by $b$.
+
+At each continuity point $b$ of $\rho$, pass first to the subsequential limit at $h=h_k$ and then let $k\to\infty$. By (ii) and \eqref{eq:skhigh}, $\int_{[0,b]} e^{2\beta^2t}\rho(\mathrm dt)\le e^{2\beta^2}$. Letting $b\to\infty$ and using strict Jensen proves $\rho=\delta_1$. Uniform integrability proves the first limit of \eqref{eq:criterion}.
+
+
+\section{Reduction of sufficiency to regular graphs}\label{sec:round}
+For each unordered edge $e$ and any nonnegative variance vector, Gaussian differentiation yields
+\begin{equation}\label{eq:derivative}
+ 0\le\partial_{s_e}p_S\le\frac{\beta^2}{2n}
+ \quad\text{and}\quad
+ |\partial_{s_e}^2p_S|\le\frac{C\beta^4}{n}.
+\end{equation}
+Indeed conditional on the remaining disorder the log partition function as a function of $\beta W_e$ is a constant plus a translated $\log\cosh$, whose second and fourth derivatives are bounded. The heat equation gives the estimates including one-sided derivatives at zero.
+
+Suppose \eqref{eq:criterion} holds. Decrease variances symmetrically, passing once through all rows, removing the current excess over one whenever positive. This costs at most $\sum_i|d_i-1|$ in unordered variance. Cap each remaining entry at $1/D$ for an integer $D\to\infty$ so slowly that $D\sum_{i,j}s_{ij}\min(1,s_{ij})=o(n)$. This costs $o(n)$ more. By \eqref{eq:derivative} both changes give $o(1)$ in pressure. Write $S'$ for the result.
+
+Sample a simple graph with independent edges of probabilities $Ds'_{ij}$. Taylor expansion one edge at a time using \eqref{eq:derivative} shows that its expected pressure at variance $1/D$ per edge differs from $p_{S'}$ by at most $C\beta^4\sum_{i<j}s'_{ij}/(nD)$. Let $k_i$ be its degrees. Since $\E k_i\le D$ and $\Var(k_i)\le D$, we have
+\begin{equation*}
+ \E\sum_i|k_i-D|\le n\sqrt D+D\sum_i\left(1-\sum_j s'_{ij}\right)=o(nD).
+\end{equation*}
+Delete edges at vertices above $D$ until all degrees are at most $D$. At most $\sum_i|k_i-D|$ deletions suffice, and the sum of deficits is at most $3\sum_i|k_i-D|$. Make $2D+2$ copies of the resulting graph. For each vertex of deficit $r$, connect its copies in a simple $r$-regular graph by taking both cyclic directions at distances $1,\ldots,\lfloor r/2\rfloor$ and adding the antipodal matching for odd $r$. Disjoint copying preserves the pressure and the total expected change due to the edits is $o(1)$ by \eqref{eq:derivative}. Thus convergence for all sequences of regular graphs of degree tending to infinity suffices. Such convergence is uniform over the graphs at each degree by selection of a sequence. Finally, \eqref{eq:derivative} gives equicontinuity in $\beta^2$ for bounded $\bar d$, and the pressures are Lipschitz in $h,\sqrt v$ with constants at most one.
+
+The same sufficiency statement holds when the $J_{ij}$ are independent with a common centered law of variance one. Indeed the contributions of edges with $s_{ij}>\delta$ can be removed for $o(1)$ by Taylor expansion to first order and the bounded second derivative in $\beta W_{ij}$. On each other edge the second-order Taylor remainder after expectation is at most
+\begin{equation*}
+ \frac{C_\beta s_{ij}}{n}\,\E[J_{ij}^2\min(1,\sqrt\delta |J_{ij}|)].
+\end{equation*}
+Comparing one edge at a time to a Gaussian and letting $\delta\downarrow0$ proves the assertion by dominated convergence.
+
+
+\section{State evolution on substochastic variance matrices}\label{sec:cavity}
+In Sections~\ref{sec:cavity}--\ref{sec:mag} suppose
+\begin{equation*}
+ S\one\le\one,\qquad
+ \eta=\frac1n\sum_i(1-d_i)\longrightarrow0
+ \quad\text{and}\quad
+ \rho=\frac1n\tr S^2\longrightarrow0.
+\end{equation*}
+For a $D$-regular graph with $S=A/D$ we have $\eta=0$ and $\rho=1/D$. The added generality will be useful for free boundaries. Let $A_i$ be independent copies of a standard Gaussian vector $A$ of fixed dimension, independent of the bonds. They include $Z_i$ and may include auxiliary randomness.
+
+For fixed $T$, take polynomials $f_t(A,u^1,\ldots,u^t)$ for $0\le t<T$. Define $U=(U^1,\ldots,U^T)$ to be centered Gaussian independent of $A$, with covariance determined recursively by
+\begin{equation}\label{eq:se}
+ \E U^{t+1}U^{r+1}=\E f_t f_r,\qquad f_j=f_j(A,U^1,\ldots,U^j).
+\end{equation}
+The covariance may be singular. Write $b_{ts}=\E\partial_{u^s}f_t$ for $1\le s\le t$. On the graph use the recursion
+\begin{equation}\label{eq:amp}
+ x_i^t=f_t(A_i,u_i^1,\ldots,u_i^t)
+ \quad\text{and}\quad
+ u^{t+1}=Wx^t-\sum_{s=1}^t b_{ts}x^{s-1}.
+\end{equation}
+
+\begin{lemma}\label{lem:se}
+For every continuous test of polynomial growth, its expectation at $(A_i,u_i^1,\ldots,u_i^T)$ converges to its expectation at $(A,U)$ in empirical $L^1$ in $i$. In the stochastic case with $\max_{i,j}s_{ij}\to0$ this is uniform in $i$. In particular
+\begin{equation}\label{eq:energy}
+ \frac1{2n}\E (x^t)^\top W x^t\longrightarrow \E f_t U^{t+1}
+ \quad\text{and}\quad
+ \limsup \E\pn{Wx^t}^2\le4\E f_t^2 .
+\end{equation}
+\end{lemma}
+\begin{proof}
+We first compare polynomial moments at a root between this matrix, the complete graph with off-diagonal variance $1/(n-1)$, and the infinite regular tree with variance $1/k$ as $k\to\infty$. The comparison also permits sums excluding the immediately preceding vertex. Every monomial after expanding the recursions is a sum over assignments of indices to a fixed finite rooted tree. Each tree edge contributes the corresponding $W_{ij}$, and each vertex carries powers of its labels. Products join trees at their roots. Exclusions impose inequalities between specified indices. Partition the assignments by coincidences of indices. For each admissible pattern the quotient is connected, with $a$ vertices and $l$ edge occurrences. A loop gives zero. For nonzero expectation every distinct edge must occur an even number of times. Label moments and Gaussian pairing counts are constants depending only on the pattern. Keep one variance per edge of a spanning tree. Summing its weights with the root fixed and the other indices unrestricted gives at most one. This gives uniform moment bounds since all additional variances are at most one.
+
+Average now over the root. An unrestricted tree has average weight at least $1-(a-1)\eta$. Indeed sample along its edges from the root using the substochastic rows, terminating with failure on the missing mass. Under a uniform initial root the marginal mass at each vertex before failure is bounded by $1/n$ at each site, by the column sums, so each step costs at most $\eta$. A collision of two vertices at tree distance $j\ge2$ costs at most $\tr S^j/n\le\rho$, by summing away branches outside the path, using symmetry and the spectral bound $\|S\|_{2\to2}\le1$. Adjacent collisions have zero weight. If $l/2>a-1$, keep one extra variance between vertices at tree distance $j\ge1$, and bound the rest by one. This costs at most $\tr S^{j+1}/n\le\rho$. Thus precisely doubled trees have limiting weight one, all other weights vanish, and convergence holds in empirical $L^1$ since the weights lie in $[0,1]$. For stochastic $S$ with vanishing maximum entry, unrestricted tree weights are one and each collision or extra variance costs at most $\max_{i,j}s_{ij}$ even at fixed root, by successive sampling. This also proves the comparison on both reference graphs.
+
+
+On the regular tree define directed messages
+\begin{equation*}
+ c_{i\to j}^{t+1}=\sum_{\ell\sim i,\,\ell\ne j}
+ W_{i\ell} f_t(A_\ell,c_{\ell\to i}^1,\ldots,c_{\ell\to i}^t).
+\end{equation*}
+Use $c_i$ for the version with no omission. Summands on different branches are independent and centered. Induction gives convergence to \eqref{eq:se} in all joint moments. In detail, for several times at once a product of branch sums has leading terms indexed by pair partitions, since each contributing branch occurs at least twice and the $p$th absolute moments of summands are $O(k^{-p/2})$. Each pair has limiting covariance \eqref{eq:se} by the preceding step, and the labels at the root are independent of these sums.
+
+We check that $c_i$ solves \eqref{eq:amp} up to a residual tending to zero in $L^2$. Write $f_t(c_j)$ with the label understood. For a neighbor $j$,
+\begin{equation*}
+ c_j^s-c_{j\to i}^s=W_{ij} f_{s-1}(c_{i\to j}).
+\end{equation*}
+Taylor expand $f_t(c_j)$ around $c_{j\to i}$, multiply by $W_{ij}$ and sum over $j$. Terms of order at least two cost $O(k^{-1/2})$ in $L^2$ by H\"older and the fixed moment bounds. The same bound permits replacement of $f_{s-1}(c_{i\to j})$ by $f_{s-1}(c_i)$ in the linear terms. The coefficient $\sum_j W_{ij}^2\partial_{u^s}f_t(c_{j\to i})$ converges in $L^4$ to $b_{ts}$ by independence of the branches and moment convergence. This proves the residual estimate.
+
+Define the same directed sums on the complete graph, iterating only to the fixed depth $T$. The square of the residual is a polynomial with the permitted index exclusions, so its expectation also tends to zero there. On this graph $\|W\|_{2\to2}$ has bounded moments of every fixed order, by the Gaussian tail for each unit quadratic form and a $1/4$-net of the sphere. Inductively the full messages and \eqref{eq:amp} differ by $o(1)$ in expected squared normalized norm. Indeed uniform higher moments upgrade this estimate to every fixed power at a uniform site by interpolation. Polynomial updates then preserve it by H\"older, and multiplication by $W$ preserves it by the operator norm bound and Cauchy--Schwarz. Thus \eqref{eq:amp} has the claimed limiting moments on the complete graph. The rooted comparison transfers them to $S$. For any subsequence one can pass to a further subsequence on which every moment converges at almost every root sampled via $i=\lceil nU_0\rceil$ with the same uniform $U_0\in(0,1)$. Gaussian moment determinacy and uniform integrability give convergence of continuous tests there. The uniform moment bounds allow integration over the root. In the stochastic case with vanishing maximum entry this reasoning applies to any deterministic sequence of roots.
+
+Finally $\E f_t U^{t+1}=\sum_{s=1}^t b_{ts}\E f_{s-1}f_t$ by Gaussian integration by parts. This gives the first limit of \eqref{eq:energy}. For the second, the $L^2$ norm of $\sum_s b_{ts}f_{s-1}$ equals that of $\sum_s b_{ts} U^s$, the orthogonal projection of $f_t$ onto the span of $U^1,\ldots,U^t$. Hence it is at most $\|f_t\|_2$. Apply the triangle inequality to \eqref{eq:amp}.
+\end{proof}
+
+
+\section{Uniformity over smoothed profiles}\label{sec:uniform}
+\begin{lemma}\label{lem:profiles}
+Let $m_i$ be a fixed continuous function of $(A_i,u_i^1,\ldots,u_i^T)$ in \eqref{eq:amp} taking values in $[-1,1]$, and let $\mu$ be the corresponding law under $(A,U)$. For fixed $a,c\ge0$ and a continuous function $\Upsilon$ on $[-1,1]\times[a,a+c]$,
+\begin{equation}\label{eq:profiles}
+ \E\sup_{r\in a\one+cS[0,1]^n}
+ \left|\frac1n\sum_i\left(\Upsilon(m_i,r_i)-\int\Upsilon(z,r_i)\mu(\mathrm dz)\right)\right|\longrightarrow0.
+\end{equation}
+In particular, if $\kappa_i=1-m_i^2$, then $n^{-1}\E\kappa^\top S\kappa\to (\int(1-z^2)\mu(\mathrm dz))^2$.
+\end{lemma}
+\begin{proof}
+We can approximate $\Upsilon$ uniformly by Lipschitz functions. The expectations inside the supremum for deterministic $r$ tend to zero uniformly by Lemma~\ref{lem:se} and a finite grid in the second variable. We prove concentration around these expectations.
+
+Put $K=\sup_{\|z\|_\infty\le1}\pn{Wz}$. For each fixed sign vector $z$, $Wz$ is Gaussian with expected squared norm at most $n$ and covariance of operator norm at most two. Indeed for any $w$,
+\begin{equation*}
+ \E(w^\top Wz)^2=\sum_{i<j}s_{ij}(w_i z_j+w_j z_i)^2\le2\sum_i w_i^2 .
+\end{equation*}
+By Gaussian concentration and a union bound over signs, $K$ has all fixed moments uniformly bounded and $\PP(K>C)\le e^{-c_0 n}$ for suitable absolute constants $C,c_0>0$. Duality and row Cauchy--Schwarz give, for any vectors $x,z$ and two bond arrays,
+\begin{equation}\label{eq:cut}
+ \bn{Wx}\le K\pn{x}
+ \quad\text{and}\quad
+ \pn{(W-W')z}\le\sqrt{2/n}\,\|z\|_\infty\|J-J'\|_2.
+\end{equation}
+
+First consider a bounded Lipschitz update at every query, meaning a fixed bounded Lipschitz function of the label and all previous raw answers $(Wx^t)_i$, and the same type of final output. On the set $K\le C$ the normalized $L^1$ distance of the answers in two histories is bounded by \eqref{eq:cut} in terms of the preceding normalized $L^2$ distance of the inputs and $n^{-1/2}\|J-J'\|_2$. A bounded Lipschitz map of those answers has squared normalized $L^2$ distance at most a constant times the sum of their normalized $L^1$ distances and $n^{-1/2}\|A-A'\|_2$ (here $A$ denotes the whole label array). By induction the averaged test has a uniform modulus of continuity on this set in the Euclidean distance of the full disorder divided by $\sqrt n$. This modulus is independent of the deterministic profile. For each fixed deviation $\eta>0$ this gives a tail bound $C_\eta e^{-c_\eta n}$ around the mean. Indeed intersect either median half-set with $K\le C$, obtaining probability at least $1/3$ for large $n$. By Gaussian isoperimetry its $\delta\sqrt n$-neighborhood misses at most $C_\delta e^{-c_\delta n}$ of the Gaussian mass. Choose $\delta$ by the modulus at $\eta/4$, and use boundedness to pass from median to mean.
+
+
+For any fixed $\epsilon>0$ the profiles in \eqref{eq:profiles} have an $\epsilon$-net in normalized $L^2$ of size $\exp(o(n))$. For $c>0$ keep the singular directions of $S$ with singular values larger than $\epsilon/(4c)$. Their number is at most $16 c^2 n\rho/\epsilon^2$ since $\tr S^2=n\rho$. The discarded contribution has norm at most $\epsilon/4$, and the retained set is in a ball of normalized radius $c$ after translation. A Euclidean net in this subspace at scale $\epsilon/4$ suffices, moving centers to the set if necessary. Since the averaged tests are Lipschitz in the profile, the union bound proves concentration uniform in $r$ in expectation.
+
+Finally, the polynomial recursion can be written as polynomial functions of the label and earlier raw answers by substitution. All these variables have uniformly bounded fixed moments by the rooted expansion. We can approximate the output to arbitrary accuracy in expected normalized $L^2$ by the bounded Lipschitz histories just considered. To see this, first approximate the final continuous bounded function on a large cube by a bounded Lipschitz function, using a bounded extension to the whole space. The error on the original inputs is small by the moment bounds. Fix this approximation. Replacing earlier raw answers now costs at most a fixed constant times their expected normalized $L^1$ errors in the expected squared normalized $L^2$ error of the output. By \eqref{eq:cut} and Cauchy--Schwarz these raw errors are bounded by $(\E K^2)^{1/2}$ times the root mean square input errors. Proceed backward through the history, at each step cutting the polynomial off outside a sufficiently large cube. Its approximation error on the original inputs is arbitrarily small by the higher moment bounds, and its new Lipschitz constant is fixed before choosing the earlier accuracies. There are finitely many steps. Since the test is Lipschitz, these errors control the supremum and the deterministic centering errors as well. This proves \eqref{eq:profiles}. Take $r=S\kappa$ and $\Upsilon(z,r)=(1-z^2)r$, using $|\sum_i (r_i-\kappa_i)|\le n\eta$, to conclude.
+\end{proof}
+
+\section{A lower bound conditioned on the queries}\label{sec:posterior}
+A query consists of a vector $x$ and its answer $Wx$. Each input may depend measurably on auxiliary variables independent of $J$, including the field, and on previous answers. Let $\mathcal H$ be the history after $T$ queries, including the auxiliary variables. For an $\mathcal H$-measurable $m\in[-1,1]^n$ write $\pi_m$ for the product law of signs of means $m_i$. Set $a(z)_{ij}=\sqrt{s_{ij}}z_i z_j$ on unordered edges, $\gamma$ the standard Gaussian law on this edge space, and
+\begin{equation*}
+ \mathcal D(m)=\KL\big(\operatorname{Law}(\beta a(\xi-m)+N)\,\|\,\gamma\big),
+ \qquad \xi\sim\pi_m,\quad N\sim\gamma\quad\text{independently}.
+\end{equation*}
+The law is evaluated at fixed $m$. For an $\mathcal H$-measurable field $F$ of integrable coordinates define
+\begin{equation*}
+ \Theta(m,F)=\frac\beta2m^\top Wm+F\cdot m+\sum_i\ent(m_i)+\frac{\beta^2}4\kappa^\top S\kappa ,
+ \qquad \kappa_i=1-m_i^2 .
+\end{equation*}
+Denote the partition function with this field by $\mathcal Z(F)$.
+
+
+\begin{lemma}\label{lem:posterior}
+For every such history,
+\begin{equation}\label{eq:posterior}
+ \frac1n\E\log\mathcal Z(F)
+ \ge\frac1n\E\Theta(m,F)-\frac{\beta^2}2\sqrt{T\rho/2}
+ -\beta\sqrt{\frac1n\E\mathcal D(m)} .
+\end{equation}
+\end{lemma}
+\begin{proof}
+We give a posterior variational proof of the conditioning step in \cite[Section~6]{AL}. Conditional on $\mathcal H$, the bond array has the law $\bar J+\Pi z$ with $\bar J=\E[J\mid\mathcal H]$, $z\sim\gamma$ and $\Pi$ an orthogonal projection of codimension at most $nT$. This follows inductively by conditioning on the linear forms in the next answer, whose coefficients are known at that step.
+
+Fix the history and let $L(z)$ be the log partition function for $\bar J+\Pi z$. Plant $\xi\sim\pi_m$ and set $z=\beta\Pi a(\xi-m)+N$. Denote the resulting law of $z$ by $Q$. Projecting the original channel onto the image of $\Pi$ and refreshing its orthogonal complement shows $\KL(Q\|\gamma)\le\mathcal D(m)$ by data processing. Use the posterior law of $\xi$ given $z$ in the Gibbs variational inequality and integrate over $Q$. The expected posterior entropy is $\sum_i\ent(m_i)-I(\xi;z)$, where the Gaussian channel identity gives
+\begin{equation*}
+ I(\xi;z)+\KL(Q\|\gamma)=\frac{\beta^2}2\E_{\pi_m}\|\Pi a(\xi-m)\|_2^2 .
+\end{equation*}
+In the interaction the expectation of $\beta z\cdot\Pi a(\xi)$ is $\beta^2\E_{\pi_m}\|\Pi a(\xi-m)\|_2^2$, since the constant and linear terms in the expansion of $a(\xi)$ are orthogonal in expectation to each centered quadratic term. The remaining interaction has expectation $\beta\bar J\cdot a(m)$. Moreover
+\begin{equation*}
+ \E_{\pi_m}\|\Pi a(\xi-m)\|_2^2=\sum_{i<j}s_{ij}\Pi_{ij,ij}\kappa_i\kappa_j
+ \ge\frac12\kappa^\top S\kappa-n\sqrt{T\rho/2},
+\end{equation*}
+by orthogonality across distinct edges and $\sum_e s_e(1-\Pi_{ee})\le(\sum_e s_e^2)^{1/2}\sqrt{nT}$. This proves $\E_Q L\ge\E[\Theta(m,F)\mid\mathcal H]-(\beta^2 n/2)\sqrt{T\rho/2}$.
+
+Since $\|a(\sigma)\|_2^2\le n/2$ for signs, $L$ is $\beta\sqrt{n/2}$-Lipschitz. Gaussian exponential concentration and the entropy inequality give
+$\E_Q L-\E_\gamma L\le\beta\sqrt{n\KL(Q\|\gamma)}$ by optimization over the exponential parameter. Average the preceding bounds and use Jensen's inequality to obtain \eqref{eq:posterior}.
+\end{proof}
+
+
+\paragraph{The entropy estimate used below.}
+For a sign $\xi$ with mean $z$ independent of a standard Gaussian $G$, put
+\begin{equation*}
+ \psi_z(r)=\KL\big(\operatorname{Law}(\sqrt r(\xi-z)+G)\,\|\,N(0,1)\big)
+ \quad\text{and}\quad
+ \Gamma_\mu(s)=2\int\psi_z(\beta^2s)\mu(\mathrm dz)-\frac{\beta^2s^2}2 .
+\end{equation*}
+Joint continuity of $\psi$ follows by dominated convergence using the Gaussian likelihood ratios on compact $r$-intervals. By \cite[Theorem~2]{posterior}, for every $m$ as in Lemma~\ref{lem:profiles},
+\begin{equation}\label{eq:import}
+ \limsup_{n\to\infty}\frac1n\E\mathcal D(m)\le\frac12\sup_{0\le s\le1}\Gamma_\mu(s).
+\end{equation}
+Indeed the remainder in the cited finite bound is at most $C_\beta\rho^{1/10}$ plus the left-hand side of \eqref{eq:profiles} with $\Upsilon(z,r)=\psi_z(r)$, $a=0$ and $c=2\beta^2$. For stochastic matrices with vanishing maximum entry, \eqref{eq:import} also follows directly from \cite[Theorem~7.5(b)]{AL} by using every $a>0$ instead. This latter case suffices for the pressure criterion by Section~\ref{sec:round}.
+
+\section{The scalar control}\label{sec:scalar}
+Assume $\beta>0$, $h\ge0$ and $h+v>0$. We use the Parisi formula with terminal value $\log(2\cosh x)$. For a probability measure $\nu$ on $[0,1]$, write $\alpha(t)=\nu([0,t])$ and solve
+\begin{equation*}
+ \partial_t\Phi=-\frac{\beta^2}2(\Phi_{xx}+\alpha\Phi_x^2),
+ \qquad \Phi(1,x)=\log(2\cosh x).
+\end{equation*}
+The Parisi measure minimizes $\E\Phi(0,H)-\frac{\beta^2}2\int_0^1 t\alpha(t)\dd t$ with $H=h+\sqrt v Z$, and the minimum equals $P$. The usual strict convexity in $\nu$ at fixed initial point \cite[Theorem~2]{AC} remains strict after averaging. For the minimizing measure let
+\begin{equation*}
+ X_0=H,\qquad \mathrm dX_t=\beta^2\alpha(t)M_t\dd t+\beta\dd B_t,
+ \qquad M_t=\Phi_x(t,X_t),\qquad C_t=\Phi_{xx}(t,X_t),
+\end{equation*}
+where $B$ is standard Brownian motion independent of $Z$. We use the PDE regularity in \cite[Lemma~3.1]{L}, in particular bounded spatial derivatives of positive order and $0<C_t\le1$. It\^o's formula gives $\mathrm d M_t=\beta C_t\dd B_t$, so $Q(t)=\E M_t^2$ satisfies $Q'(t)=\beta^2\E C_t^2$. The support is contained in the minimizers of
+\begin{equation}\label{eq:variation}
+ V(t)=\frac{\beta^2}2\int_t^1(Q(u)-u)\dd u .
+\end{equation}
+Indeed the first variation toward any probability $\tilde\nu$ is $\int V\dd(\tilde\nu-\nu)$ by linearizing the PDE along $X$, as in \cite[Lemma~2.2]{L}. The derivative is bounded uniformly in the initial point, allowing the extra average over $H$. Since $Q(0)>0$ and $Q(1)<1$, the support is interior, and on it $Q(t)=t$ and $Q'(t)\le1$.
+
+
+\begin{lemma}\label{lem:gap}
+Under the strict moment inequality in \cite[Theorem~2.3 and (B.1)]{L}, the support is an interval $[q,b]\subset(0,1)$, possibly a singleton.
+\end{lemma}
+\begin{proof}
+If $(l,r)$ is a gap with endpoints in the support, put $N(t)=Q(t)-tQ'(t)$. At both endpoints $N\ge0$ and $\int_l^r N(t)t^{-2}\dd t=0$, since $Q(t)/t=1$ at both endpoints. Take an interior minimum of $N$ with value at most zero, using any interior point if $N$ vanishes throughout. There $Q''=0$ and $Q'''\le0$ since $N'=-tQ''$. To apply the cited inequality, use the time coordinate $w=v+\beta^2t$, horizon $v+\beta^2$ and coefficient zero before $w=v$, followed by $\alpha((w-v)/\beta^2)$. The diffusion starts at $h$ and has law $N(h,v)$ at $w=v$. Its second moment function $\widetilde Q(w)$ for the first spatial derivative equals $Q(t)$. At the chosen point,
+\begin{equation*}
+ \widetilde Q-w\widetilde Q'=N(t)-vQ'(t)/\beta^2\le0
+ \quad\text{and}\quad \widetilde Q''=0 .
+\end{equation*}
+The coefficient is constant on the gap. Thus the identity for the third derivative and the cited inequality give $\widetilde Q'''>0$, a contradiction. At $h=0$ the applicable statement is specifically (B.1) of \cite{L}.
+\end{proof}
+
+Set $a(t,x)=\beta\Phi_{xx}(t,x)$. Then $\E a(t,X_t)^2=1$ on $[q,b]$ when $q<b$. At $b$, $M_b=\tanh X_b$ since $\alpha=1$ thereafter. The following two identities determine the score and the entropy cost of the centers.
+\begin{align}
+ P&=\E[\ent(M_b)+H M_b]+\beta\int_0^b\E a(t,X_t)\dd t+\frac{\beta^2}4(1-b)^2,\label{eq:score}\\
+ \sup_{0\le s\le1}\Gamma_{\operatorname{Law}(M_b)}(s)&=0.\label{eq:stable}
+\end{align}
+For \eqref{eq:score}, apply It\^o's formula to $\Phi(t,X_t)$ up to $b$. The mean drift is $\beta^2\alpha(t)Q(t)/2$. At $b$ use $\Phi(b,X_b)=\ent(M_b)+X_bM_b+\beta^2(1-b)/2$ and
+\begin{equation*}
+ \E[(X_b-H)M_b]=\beta^2\int_0^b\alpha(t)Q(t)\dd t+\beta\int_0^b\E a(t,X_t)\dd t .
+\end{equation*}
+Since $\alpha(t)(Q(t)-t)=0$ almost everywhere below $b$, the formula follows.
+
+
+For \eqref{eq:stable} the scalar channel identity \cite[Lemma~7.2(b)]{AL} gives $2\psi'_z(r)=\E(\E[\xi\mid\sqrt r\,\xi+G]-z)^2$. With $z=\tanh x$, the posterior mean is $\tanh(x+r\xi+\sqrt r G)$. On $[b,1]$ the conditional transition of $X_{b+s}$ given $X_b=x$ is the law of $x+\beta^2s\xi+\beta\sqrt sG$ for this choice of $z$, by the Doob transform of Brownian motion by $\cosh$ (or \cite[Lemma~7.3]{AL}). For $\mu=\operatorname{Law}(M_b)$ and $s\le1-b$,
+\begin{equation*}
+ \Gamma_\mu(s)=\beta^2\int_b^{b+s}(Q(t)-t)\dd t=2(V(b)-V(b+s))\le0.
+\end{equation*}
+Beyond $1-b$ its derivative is at most $\beta^2(1-b-s)$, since $2\psi'_z\le1-z^2$. This proves \eqref{eq:stable}, as $\Gamma_\mu(0)=0$.
+
+\paragraph{The first overlap.}
+Let $Y\sim N(0,q)$ be independent of $Z$, and define
+\begin{equation*}
+ f(Z,Y)=\Phi_x(q,H+\beta Y)
+ \quad\text{and}\quad
+ \varphi(c)=\E f(Z,Y)f(Z,Y'),
+\end{equation*}
+where $(Y,Y')$ is a Gaussian pair of variances $q$ and covariance $c$, independent of $Z$. Then $\varphi(q)=q$ and $\varphi'(q)=\E(\partial_Y f)^2=Q'(q)\le1$ by Gaussian differentiation. Conditional Hermite expansion in $Y$ shows that $\varphi$ has nonnegative power series coefficients in $c/q$ and is strictly convex on $[0,q]$, since $f$ is bounded and nonconstant in $Y$. Consequently $\varphi(c)>c$ for $0\le c<q$.
+
+Take a bounded Lipschitz $g(Z)$ of squared norm $q$ and with $c_0=\E g(Z)f(Z,Y)\ge0$. For $h>0$ use $\sqrt q$ and for $h=0$ use $\sqrt q\tanh Z/\|\tanh Z\|_2$. Monotonicity and oddness of the spatial derivative give the required sign. Then $c_{s+1}=\varphi(c_s)$ increases to $q$. The scalar recursion \eqref{eq:se} with $f_0=g$ and $f_t=f(Z,U^t)$ for $t\ge1$ has variances $q$ and $\E U^{s+1}U^{t+1}=c_s$ for $0\le s<t$, by induction.
+
+
+\section{Construction and the lower bound}\label{sec:lower}
+We construct centers with an extra property used to estimate magnetizations. The construction has a first part reaching $q$ and a second part on $[q,b]$. Only the second part uses private Gaussian randomness.
+
+\paragraph{The iteration reaching $q$.}
+For later use, define the actual vectors $x^s$ by
+\begin{equation}\label{eq:actual}
+ x_i^0=g(Z_i),\quad u^1=Wx^0,\quad x_i^s=f(Z_i,u_i^s),\quad
+ u^{s+1}=Wx^s-\lambda_* x^{s-1}\quad(s\ge1),
+ \qquad \lambda_*=\E\partial_Y f .
+\end{equation}
+The following approximation uses only Lemma~\ref{lem:se}. Choose polynomials $g_p(Z), f_p(Z,Y)$ converging to $g,f$ in $L^2$ of the specified Gaussian inputs, with squared norms exactly $q$ by rescaling. Denote the recursion \eqref{eq:amp} with these polynomials by $(x_p^s,u_p^s)$. The scalar variances remain exactly $q$. Its off-diagonal covariances satisfy the preceding recursion with $g_p,f_p$. They converge at every fixed depth by Cauchy--Schwarz, uniformly over the pair covariance in the comparison of the two scalar maps, and continuity of the limiting map. The coefficient $\lambda_p=\E Y f_p(Z,Y)/q$ converges to $\lambda_*$.
+
+For each fixed $s$,
+\begin{equation}\label{eq:close}
+ \lim_{p\to\infty}\limsup_{n\to\infty}\E\pn{x_p^s-x^s}^2=0.
+\end{equation}
+Indeed the approximation error $f_p-f$ evaluated on the polynomial history has limiting mean square $\E|f_p-f|^2$ by Lemma~\ref{lem:se}. Replacing $u_p^s$ by $u^s$ inside $f$ costs at most a constant times $\E\bn{u_p^s-u^s}$ in squared error, by boundedness and Lipschitz continuity. This tends to zero in the stated order by induction from \eqref{eq:cut}, Cauchy--Schwarz and convergence of the Onsager coefficient. The base case is the approximation of $g$. In particular
+\begin{equation}\label{eq:cov}
+ \lim_n \E\pn{x^s}^2=q
+ \quad\text{and}\quad
+ \lim_n n^{-1}\E x^s\cdot x^t=c_s\qquad(0\le s<t).
+\end{equation}
+
+\paragraph{Independent innovations.}
+Fix an integer $k\ge1$ and take the first $k$ queries in the polynomial recursion to obtain $Y=U^k$ in state evolution. Also query $f_p(Z,Y)$, giving the next state $U^{k+1}$. If $q=b$ set $F_*=f_p(Z,Y)$ and $\theta=f(Z,Y)$. Otherwise split $[q,b]$ into $K$ equal steps of length $\tau$, $t_j=q+j\tau$. The next query is $\sqrt\tau\,Z'$ with $Z'$ a private independent standard Gaussian label at every site. Its state $\Delta_1$ is independent of all previous states by \eqref{eq:se}, with law $N(0,\tau)$. In this paragraph all queries use \eqref{eq:amp}, so the word state refers to the answer with the Onsager terms removed.
+
+
+After obtaining $\Delta_{j+1}$ for $0\le j<K$, query
+\begin{equation*}
+ P_j(Z,Y,\Delta_1,\ldots,\Delta_j)\Delta_{j+1}
+\end{equation*}
+with $P_j$ a polynomial of second moment one under the indicated independent Gaussian inputs. Its state $\Delta_{j+2}$ again has variance $\tau$ and is independent of all previous states. Indeed the query has zero scalar inner product with all previous queries by centering in $\Delta_{j+1}$, and all states are jointly Gaussian. The label $Z'$ is independent of the states and is used only in the initial innovation query. Thus the $\Delta$'s are independent Brownian increments. Running two copies after the same first $k+1$ queries with independent private labels gives two independent families of increments, independent of the common root history. This follows by interleaving their queries and the same inner product calculation, since each scalar increment query uses only its own earlier increments and the common variables $(Z,Y)$.
+
+Set
+\begin{align*}
+ \widehat X_0&=H+\beta Y,\qquad
+ \widehat X_{j+1}=\widehat X_j+\beta^2\alpha(t_j)\Phi_x(t_j,\widehat X_j)\tau+\beta\Delta_{j+1},\\
+ G_j&=a(t_j,\widehat X_j)/\|a(t_j,\widehat X_j)\|_2,
+ \qquad
+ \theta=\tanh\widehat X_K,\qquad
+ F_*=f_p(Z,Y)+\sum_{j=0}^{K-1}P_j\Delta_{j+1}.
+\end{align*}
+Choose each $P_j$ so $\|P_j-G_j\|_2\le1/p$ by Gaussian polynomial density and normalization. The center $m$ on the graph is the coordinatewise output $\theta$ evaluated on the actual polynomial states. It is a bounded continuous function of the history. The vector with coordinates $F_*$ on that history is denoted $w$.
+
+Realize $Y=B_q$, $\Delta_{j+1}=B_{t_{j+1}}-B_{t_j}$. As the mesh tends to zero,
+\begin{equation}\label{eq:control}
+ \|\theta-M_b\|_2\to0
+ \quad\text{and}\quad
+ \lim_{K\to\infty}\limsup_{p\to\infty}\|F_*-M_b\|_2=0 .
+\end{equation}
+For details, $\|X_s-X_t\|_2\le C\sqrt{|s-t|}$, and $\Phi_x,\Phi_{xx}$ are uniformly Lipschitz in space and uniformly continuous in time by the PDE bounds. In the drift sum the $L^1$ error from replacing $\alpha$ by its left endpoint values is at most $\tau$ by monotonicity. Consequently $\|X_{t_j}-\widehat X_j\|_2\le o(1)+C\tau\sum_{\ell<j}\|X_{t_\ell}-\widehat X_\ell\|_2$ uniformly in $j$. Discrete Gronwall gives convergence of the maximum to zero. Thus $\max_j\|G_j-a(t_j,X_{t_j})\|_2\to0$ by the unit norm property on $[q,b]$. Apply the It\^o isometry to $M_b=M_q+\int_q^b a(t,X_t)\dd B_t$, noting $M_q=f(Z,Y)$, to prove the second claim. At $q=b$ omit all increments and mesh limits.
+
+
+\paragraph{Energy.}
+Add $F_*$ as a last polynomial query. Its state by \eqref{eq:se} equals $U^{k+1}+\sum_{j=0}^{K-1}\Delta_{j+2}$, as the query is the sum of earlier queries. Since $\E F_*^2=b$, \eqref{eq:energy} gives $\limsup\E\pn{Ww}^2\le4b$ and
+\begin{equation*}
+ \lim_n\frac1{2n}\E w^\top Ww
+ =\E[f_p(Z,Y) U^{k+1}]+\tau\sum_{j=1}^{K-1}\E P_j .
+\end{equation*}
+The first term equals $\lambda_p\E Y U^{k+1}$ by Gaussian integration by parts. Sending $p\to\infty$ then $k\to\infty$ gives $\lambda_*q=\int_0^q \E a(t,X_t)\dd t$, since $\alpha=0$ below $q$ and $\Phi_{xx}(t,X_t)$ is a martingale up to $q$. The second term converges to $\int_q^b\E a(t,X_t)\dd t$ as $p\to\infty$ then $K\to\infty$ by the estimates above. The missing first mesh term costs at most $\tau$.
+
+Replacing $w$ by $m$ in the energy costs at most
+\begin{equation*}
+ \frac12(\E\pn{w-m}^2)^{1/2}\left((\E\pn{Ww}^2)^{1/2}+(\E K_W^2)^{1/2}\right),
+ \qquad K_W=\sup_{\|z\|_\infty\le1}\pn{Wz}.
+\end{equation*}
+The first factor vanishes in the successive limits $n\to\infty$, $p\to\infty$, $k\to\infty$, $K\to\infty$ by Lemma~\ref{lem:se} and \eqref{eq:control}. The remaining factors are bounded in these limits by Lemmas~\ref{lem:se} and \ref{lem:profiles} and their proofs.
+
+
+\paragraph{Concluding the lower bound.}
+Use the same order of limits, writing $\lim_*$ for the successive limits and $\limsup_*$ or $\liminf_*$ when all limits are replaced by one-sided limits. The law of $\theta$ converges to the law of $M_b$. By Lemmas~\ref{lem:se} and \ref{lem:profiles}, the energy calculation and \eqref{eq:score},
+\begin{equation}\label{eq:opt}
+ \lim_*\frac1n\E\Theta(m,H)=P
+ \quad\text{and}\quad
+ \limsup_*\frac1n\E\mathcal D(m)=0 .
+\end{equation}
+Here the first equality means that the successive upper and lower limits agree. The second follows from \eqref{eq:import} and \eqref{eq:stable}, since $\Gamma_\mu$ is continuous in the law uniformly over the compact interval of $s$. Use \eqref{eq:posterior} with $F=H$ at each fixed depth to get $\liminf_n p_S\ge P$. The omitted cases follow by spin flip, continuity at zero field and direct computation at $\beta=0$. The upper bounds cited in Section~1 for regular graphs and the reduction in Section~\ref{sec:round} now prove Theorem~\ref{thm:criterion}.
+
+\paragraph{An additional property of the centers.}
+Let $\bar m$ denote their conditional expectation given $W,Z$, averaging only over private labels. Then
+\begin{equation}\label{eq:dual}
+ \limsup_*\E\pn{\bar m-x^k}^2=0.
+\end{equation}
+In fact compare first with $x_p^k$. If $m'$ uses independent private labels then
+$\E\pn{\bar m-x_p^k}^2=n^{-1}\E(m-x_p^k)\cdot(m'-x_p^k)$. Apply Lemma~\ref{lem:se} to the two histories together. Their two families of scalar increments are conditionally independent given $(Z,Y)$, so the limit is $\E|\E[\theta\mid Z,Y]-f_p(Z,Y)|^2$. By \eqref{eq:control} and $\E[M_b\mid Z,Y]=f(Z,Y)$ this vanishes after the remaining limits. Use \eqref{eq:close} for each fixed $k$ to finish. In the singleton case this proof uses no private randomness.
+
+
+\section{Estimating the magnetization}\label{sec:mag}
+Take $h=0$, $\beta>0$, $v>0$. Write $m^{\rm G}=\av{\sigma}$ and $\bar q=\int t\,\nu(\mathrm dt)$. A sequence $y$ of estimates is considered here if it is uniformly bounded coordinatewise, uses at most $T_n=o(1/\rho)$ adaptive queries as in Section~\ref{sec:posterior}, and for each $\epsilon>0$ has some $c_\epsilon>0$ such that eventually
+\begin{equation}\label{eq:tail}
+ \E\av{\one_{\{|y\cdot\sigma/n-\E y\cdot m^{\rm G}/n|>\epsilon\}}}
+ \le 2e^{-c_\epsilon n}.
+\end{equation}
+Auxiliary randomness of the estimate is included in the expectation. A sufficient condition for \eqref{eq:tail} is the gauge equivariance and uniform continuity on a large probability set in \cite[Theorem~1.1]{align}. In particular each fixed iterate $x^s$ of \eqref{eq:actual} satisfies it. Indeed changing signs by $Z_i\mapsto\epsilon_i Z_i$, $W_{ij}\mapsto\epsilon_i W_{ij}\epsilon_j$ changes $x_i^s$ by $\epsilon_i$, since $g$ and the spatial derivative are odd. The updates are bounded Lipschitz functions of the label and the past raw answers, so the modulus follows from \eqref{eq:cut} as in Lemma~\ref{lem:profiles}.
+
+\begin{theorem}\label{thm:gap}
+Under the inputs of Theorem~\ref{thm:criterion}, for every estimate satisfying these assumptions,
+\begin{equation}\label{eq:orth}
+ \lim_{s\to\infty}\limsup_{n\to\infty}\frac1n\left|\E y\cdot(m^{\rm G}-x^s)\right|=0,
+ \qquad
+ \liminf_n \E\pn{m^{\rm G}-y}^2\ge\bar q-q .
+\end{equation}
+The lower bound is attained in the limit over fixed depths. More precisely for every fixed $s\ge0$,
+\begin{equation}\label{eq:alignment}
+ \lim_n n^{-1}\E x^s\cdot m^{\rm G}=c_s
+ \quad\text{and}\quad
+ \lim_n \E\pn{m^{\rm G}-x^s}^2=\bar q+q-2c_s .
+\end{equation}
+\end{theorem}
+\begin{proof}
+For $\lambda\in\R$ let $p_y(\lambda)=n^{-1}\E\log\mathcal Z(H+\lambda y)$ and $b_n=n^{-1}\E y\cdot m^{\rm G}$. By Jensen and \eqref{eq:tail}, for any $\epsilon>0$ and $0<2|\lambda|\|y\|_\infty<c_\epsilon$ using a common deterministic bound in place of the norm,
+\begin{equation*}
+ 0\le p_y(\lambda)-p_y(0)-\lambda b_n
+ \le n^{-1}\log\big(e^{n|\lambda|\epsilon}+2e^{n(2|\lambda|\|y\|_\infty-c_\epsilon)}\big).
+\end{equation*}
+Use the center in Section~\ref{sec:lower} with private labels independent of all auxiliary variables of $y$. Append the queries of $y$ to its history. Since $T_n=o(1/\rho)$, \eqref{eq:posterior} applied to $F=H+\lambda y$, \eqref{eq:opt} and pressure convergence give
+\begin{equation*}
+ \liminf_*\left(p_y(\lambda)-p_y(0)-\lambda n^{-1}\E y\cdot\bar m\right)\ge0.
+\end{equation*}
+By \eqref{eq:dual} we may replace $\bar m$ with $x^k$. The expression then depends only on $n,k$. Combining with both signs of a fixed sufficiently small $\lambda$ bounds the first limit in \eqref{eq:orth} by $\epsilon$. Let $\epsilon\downarrow0$. In particular take $y=x^s$ with $s$ fixed and use \eqref{eq:cov} for $k>s$ to obtain the first assertion in \eqref{eq:alignment}.
+
+
+At $u=\sqrt v>0$ the derivative of $p_S(\beta,0,u^2)$ with respect to $u$ is $u(1-\E\pn{m^{\rm G}}^2)$ by Gaussian integration by parts. These derivatives converge by convexity in $u$. Indeed the limiting derivative equals $\E Z\Phi_x(0,uZ)=u\E C_0$ by differentiating at the unique minimizer. To justify this, sandwich the difference quotient using the minimizers at its two endpoints. Weak convergence of measures gives $L^1$ convergence of their distribution functions and continuity of $\Phi,\Phi_x$ by the PDE stability in \cite[Section~3]{L}. Compactness and uniqueness then give continuity of the minimizer. Finally, the mean drift of $C_t$ is $-\alpha(t)Q'(t)$, so
+\begin{equation*}
+ \E C_0=1-Q(1)+\int_0^1\alpha(t)Q'(t)\dd t
+ =1-\int Q(t)\nu(\mathrm dt)=1-\bar q .
+\end{equation*}
+Hence $\E\pn{m^{\rm G}}^2\to\bar q$. This proves the second formula of \eqref{eq:alignment}. For the general lower bound expand the square and use $2y\cdot x^s\le\|y\|_2^2+\|x^s\|_2^2$ and the first assertion of \eqref{eq:orth}. The limit of \eqref{eq:alignment} as $s\to\infty$ equals $\bar q-q$.
+\end{proof}
+
+\begin{corollary}\label{cor:rs}
+Let $q_*$ be the solution of $q_*=\E\tanh^2(\sqrt{v+\beta^2 q_*}\,Z)$ and write $Y_*=\sqrt{v+\beta^2 q_*}\,Z$. If $\beta^2\E\operatorname{sech}^4(Y_*)\le1$, the preceding conclusions in centered Gaussian field at this parameter require neither \cite{AL} nor \cite{L}, using the companion estimates \cite[Theorem~2]{posterior} and \cite[Theorem~1.1]{RS}. In this case $q=b=\bar q=q_*$,
+\begin{equation*}
+ P(\beta,0,v)=\E\log(2\cosh Y_*)+\frac{\beta^2}4(1-q_*)^2,
+\end{equation*}
+and in \eqref{eq:actual} the function is $f(Z,Y)=\tanh(\sqrt v Z+\beta Y)$ with $\lambda_*=\beta(1-q_*)$. Above this stability threshold the error bound $\bar q-q$ is strictly positive.
+\end{corollary}
+\begin{proof}
+The SK criterion including equality is \cite[Theorem~1]{Chen}. We give the scalar details needed for the graph limit independently. In the singleton case take $q=b=q_*$. The control uses only \eqref{eq:actual} and polynomial approximations. We have $\varphi'(q)=\beta^2\E\operatorname{sech}^4(Y_*)\le1$. Identity \eqref{eq:score} follows from $\log(2\cosh x)=\ent(\tanh x)+x\tanh x$ and Gaussian integration by parts, using $\int_0^q\E a(t,X_t)\dd t=\beta q(1-q)$.
+
+To see \eqref{eq:stable} directly, write $X=Y_*$ and, given $X$, take a sign $\xi$ of mean $\tanh X$ and a fresh independent Gaussian $G$. With $Y_r=X+r\xi+\sqrt r G$ define $Q_*(r)=\E\tanh^2 Y_r$. The channel derivative formulas of \cite[Section~2]{posterior} show that for $\mu=\operatorname{Law}(\tanh X)$,
+\begin{equation*}
+ 2\int\psi'_z(r)\mu(\mathrm dz)=Q_*(r)-q
+ \quad\text{and}\quad Q_*'(r)=\E\operatorname{sech}^4 Y_r .
+\end{equation*}
+Given $X=x$ the density of $Y_r$ relative to $N(x,r)$ is $e^{-r/2}\cosh(y)/\cosh(x)$ by summing the two shifted Gaussian densities. Thus for $P_r$ the Gaussian convolution of variance $r$ and $\gamma$ the centered density of $X$,
+\begin{equation*}
+ Q_*'(r)=e^{-r/2}\int_{\R}\gamma(x)\operatorname{sech} x\,(P_r\operatorname{sech}^3)(x)\dd x
+ \le Q_*'(0).
+\end{equation*}
+Indeed translating either of two nonnegative even profiles decreasing on the positive half-line can only lower their integral of the product, by the layer-cake decomposition into centered intervals. Stability gives $\Gamma_\mu'(s)=\beta^2(Q_*(\beta^2s)-q-s)\le0$, proving \eqref{eq:stable}.
+
+The upper bound at the singleton and at neighboring field amplitudes follows from \cite[Theorem~1.1]{RS} with the same fixed trial $q$. The lower bound and conditional test argument above use only \eqref{eq:posterior}, \eqref{eq:import} via \cite[Theorem~2]{posterior}, and the singleton identities just proved. Convexity squeezes the pressure derivatives at $u=\sqrt v$ between the two limiting secant slopes of the upper bound as their increments tend to zero, giving $u(1-q)$. This proves \eqref{eq:alignment} in this regime. Outside the singleton regime the full inputs stated in Section~1 are used, and the mean of the Parisi measure exceeds its least support point.
+\end{proof}
+
+The estimates in Theorem~\ref{thm:gap} concern an iterated limit over fixed depths. An arbitrary growing-depth algorithm must separately satisfy \eqref{eq:tail}. No assertion is made here about all polynomial time algorithms or a rate of convergence uniform in the temperature.
+
+\begin{thebibliography}{9}
+\bibitem{AL}
+P.~M.~Aronow and P.~Lopatto,
+\emph{The Parisi Formula for the Edwards--Anderson Model in the High-Dimensional Limit},
+\href{https://hexagonmath.org/pdf/2610.00155v1}{Hexagon 2610.00155v1} (2026).
+\bibitem{L} P.~Lopatto,
+\emph{Parisi measure of the Sherrington--Kirkpatrick model with external field},
+\href{https://arxiv.org/abs/2610.00127}{arXiv:2610.00127v1} (2026).
+\bibitem{AC} A.~Auffinger and W.-K.~Chen,
+\emph{The Parisi formula has a unique minimizer},
+\href{https://arxiv.org/abs/1402.5132}{arXiv:1402.5132}.
+\bibitem{Chen} W.-K.~Chen,
+\emph{On the Almeida--Thouless transition line in the Sherrington--Kirkpatrick model with centered Gaussian external field},
+\href{https://arxiv.org/abs/2103.04802}{arXiv:2103.04802}.
+\bibitem{RS} EA project, \emph{A direct replica symmetric upper bound for diffuse Gaussian spin glasses}, companion note.
+\bibitem{posterior} EA project, \emph{A posterior variational proof of the Onsager lower bound for adaptive Gaussian queries}, companion note.
+\bibitem{upper} EA project, \emph{A Gaussian external field from the enriched comparison for high-degree spin glasses}, companion note, Theorem~1.1.
+\bibitem{align} EA project, \emph{Magnetization, disorder noise and neighborhood overlaps at the de Almeida--Thouless line}, companion note, Theorem~1.1.
+\end{thebibliography}
+\end{document}

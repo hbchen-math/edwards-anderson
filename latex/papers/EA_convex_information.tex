@@ -1,0 +1,221 @@
+\documentclass[11pt]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,microtype}
+\usepackage[a4paper,margin=1.02in]{geometry}
+\usepackage[colorlinks=true,allcolors=blue]{hyperref}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{proposition}[theorem]{Proposition}
+\numberwithin{equation}{section}
+\newcommand{\E}{\mathbb E}
+\newcommand{\PP}{\mathbb P}
+\newcommand{\R}{\mathbb R}
+\newcommand{\one}{\mathbf 1}
+\newcommand{\tr}{\operatorname{tr}}
+\newcommand{\Var}{\operatorname{Var}}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\op}{\mathrm{op}}
+\setlength{\emergencystretch}{1.5em}
+\title{Gaussian noise stability from a short list of possible gradients\\
+\large Convex scores, information and the number of near-optimal spin words}
+\author{EA project research note}
+\date{December 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+For a bounded gradient of a convex function of independent Gaussians, a short list approximating the gradient in mean square implies stability under Gaussian perturbation. The estimate costs the Gaussian width of the list times the noise angle. We also prove an inequality with mutual information in place of list size. The key step bounds the dissipation of a convex function of the smoothed gradient by the divergence of its maximizing predictor. For ground states the result gives a necessary condition for changing a positive fraction of $n$ bonds under correlation deficit of order $1/n$ on those bonds. At every energy allowance $B$ from a large constant up to $n$, exponentially many in $B$ mutually separated bond words must then occur with positive probability. The same conclusion holds if a relative spin has appreciable Hermite mass occupying a positive fraction of these bonds at linear degree. The argument does not assume stationarity or regular placement of the bonds.
+\end{abstract}
+
+\section{A width bound}
+
+Let $X$ be a standard Gaussian vector in $\R^n$, independent of a parameter $K$. Throughout, $X'$ has correlation $1-p$ with $X$ coordinate by coordinate with independent Gaussian pairs, independently of $K$. Given $K$ let $F$ be convex and $R$-Lipschitz, with gradient $u=\nabla F$ at differentiability points. The parameter in $F,u$ is suppressed. Write
+\[
+  Q(p)=\tfrac12\E\|u(X)-u(X')\|^2,\qquad
+  \theta(p)=\arccos\sqrt{1-p}=\arcsin\sqrt p .
+\]
+Let $\mathcal C=\mathcal C(K)$ be a compact nonempty list of vectors in the closed $R$-ball with measurable dependence on $K$. It is fixed before seeing $X$. Write
+\[
+  D(\mathcal C)=\E\min_{c\in\mathcal C}\|u(X)-c\|^2,\qquad
+  w(\mathcal C)=\E\sup_{c\in\mathcal C}\langle X,c\rangle .
+\]
+
+\begin{theorem}\label{t:width}
+For every $0\le p\le1$,
+\begin{equation}\label{e:width}
+                 Q(p)\le D(\mathcal C)+2 R\theta(p)w(\mathcal C).
+\end{equation}
+In particular one can use $w(\mathcal C)\le R\sqrt{2\E\log|\mathcal C|}$ for a finite list, or $w(\mathcal C)\le R\sqrt{\E k}$ for the radius-$R$ ball in a subspace of dimension $k=k(K)$.
+\end{theorem}
+
+Applied to the maximum of linear scores, the predictors may be chosen solely to approximate the winning direction. No approximation of the score values or their gaps is required. Convexity is important. An arbitrary scalar sign of one Gaussian can use a two-element list and oscillate on a scale much smaller than the imposed perturbation.
+
+\begin{proof}
+Let $T_s$ be the Ornstein--Uhlenbeck semigroup in $X$ with correlation $e^{-s}$. It averages over a fresh Gaussian vector at fixed $K$. Write $u_s=T_su$ and $H_s=D u_s$. For $s>0$ the matrix $H_s$ is symmetric positive semidefinite, since $u_s=e^s\nabla T_s F$. Moreover
+\begin{equation}\label{e:hessian}
+       \|H_s\|_{\op}\le R a_s,\qquad
+       a_s=\frac{e^{-s}}{\sqrt{1-e^{-2s}}}.
+\end{equation}
+Indeed $H_s v=a_s\E_Z[(v\cdot Z)u(e^{-s}X+\sqrt{1-e^{-2s}}Z)]$ for a standard Gaussian $Z$, so Cauchy--Schwarz gives the bound.
+
+For a smooth convex $\phi$ with bounded first and second derivatives, conditional on $K$, Gaussian integration by parts gives
+\begin{align}
+ -\frac{d}{ds}\E_X\phi(u_s)
+    &=\E_X\tr\big[H_s^2 D^2\phi(u_s)\big]\nonumber\\
+    &\le R a_s\E_X\tr\big[H_s D^2\phi(u_s)\big]
+       =R a_s\E_X\langle X,\nabla\phi(u_s)\rangle .
+       \label{e:diss}
+\end{align}
+The inequality uses $H_s^2\preceq R a_s H_s$ and positivity of $D^2\phi$. The last equality applies the divergence identity to the map $X\mapsto\nabla\phi(u_s(X))$. These differentiations are justified on compact subintervals of $s>0$ by Gaussian smoothing and boundedness of $u$. One may integrate to zero by $L^2$ continuity and local integrability of $a_s$.
+
+Use the convex function
+\[
+          \phi(y)=\sup_{c\in\mathcal C}\big(2c\cdot y-\|c\|^2\big).
+\]
+Its gradient at differentiability points belongs to twice the closed convex hull of $\mathcal C$. Convolution with smooth compactly supported probability kernels retains this gradient constraint and converges uniformly to $\phi$ by its $2R$-Lipschitz bound. Using these approximations in \eqref{e:diss}, then averaging over $K$, gives
+\[
+      \E\phi(u)-\E\phi(u_t)
+          \le 2R w(\mathcal C)\int_0^t a_s\,ds
+          =2R w(\mathcal C)\arccos(e^{-t}).
+\]
+Here and below a constant function presents no issue if $R=0$. Since $\phi(y)=\|y\|^2-\operatorname{dist}(y,\mathcal C)^2$, the left side is at least $\E\|u\|^2-\E\|u_t\|^2-D(\mathcal C)$. Taking $e^{-2t}=1-p$ proves \eqref{e:width} by the semigroup identity, with $p=1$ by a limit. The finite list bound follows by applying the Gaussian moment generating function at fixed $K$ and optimizing. The subspace bound uses the mean squared length of the projected standard Gaussian.
+\end{proof}
+
+\section{A bound with mutual information}
+
+Allow a random vector $V$ in the $R$-ball selected using $X,K$ and auxiliary randomness. Put $I=I(X;V\mid K)$ in nats and $D=\E\|u(X)-V\|^2$.
+\begin{theorem}\label{t:info}
+For every $\lambda>0$,
+\begin{equation}\label{e:info}
+   Q(p)\le\left(\sqrt{D+I/\lambda}
+                    +R^2\sqrt{2\lambda}\,\theta(p)\right)^2
+       \le 2D+2 I/\lambda+4 R^4\lambda\theta(p)^2 .
+\end{equation}
+Consequently $Q(p)\le 2D+4\sqrt2\,R^2\theta(p)\sqrt I$ whenever $I<\infty$.
+\end{theorem}
+\begin{proof}
+Use the conditional marginal $\nu$ of $V$ given $K$ as a prior and set
+\[
+ \phi(y)=\lambda^{-1}\log
+    \int e^{\lambda(2c\cdot y-\|c\|^2)}\,d\nu(c).
+\]
+Write $\nu_y$ for the corresponding tilted probability and $D_{\rm KL}$ for relative entropy. Then $\nabla\phi(y)=2\int c\,d\nu_y(c)$, the Hessian is positive semidefinite and bounded for fixed $R,\lambda$, and
+\begin{equation}\label{e:tilt}
+  \|y\|^2-\phi(y)
+    =\inf_{\pi}\left(\int\|y-c\|^2\,d\pi(c)
+                       +\lambda^{-1}D_{\rm KL}(\pi\Vert\nu)\right)
+\end{equation}
+with equality at $\nu_y$. This follows by expanding $D_{\rm KL}(\pi\Vert\nu_y)$. At $y=u(X)$ use the actual conditional law of $V$ given $(X,K)$ to see
+\[
+       h(0)=\E\|u\|^2-\E\phi(u)\le D+I/\lambda .
+\]
+At general $s$ let $h(s)=\E\|u\|^2-\E\phi(u_s)$, and draw $V_s$ conditionally with law $\nu_{u_s}$. By \eqref{e:tilt} and $L^2$ contraction,
+\[
+ I(X;V_s\mid K)\le \E D_{\rm KL}(\nu_{u_s}\Vert\nu)
+                  \le\lambda h(s).
+\]
+The first inequality follows by expanding relative entropy using the conditional marginal of $V_s$ in place of $\nu$. Under the product of the conditional marginals of $X,V_s$, $\langle X,V_s\rangle$ has exponential moment at parameter $v>0$ at most $e^{v^2R^2/2}$. The entropy inequality and optimization over $v$ give
+\[
+        \E\langle X,V_s\rangle\le R\sqrt{2\lambda h(s)} .
+\]
+Equation \eqref{e:diss} now yields $h'(s)\le 2R^2a_s\sqrt{2\lambda h(s)}$. Integrate after dividing by $2\sqrt{h(s)+\eps}$ and let $\eps\downarrow0$. Taking $e^{-2t}=1-p$ and using $Q(p)\le h(t)$ proves \eqref{e:info}. The last assertion follows by minimizing the last expression in $\lambda$.
+\end{proof}
+
+\paragraph{A different family of gradients.}
+Let $F(X,Y)$ be jointly convex, with $X$ standard Gaussian and $Y$ an independent Gaussian of covariance $\sigma^2 I$, both independent of $K$. Suppose $\|\nabla_X F\|\le R$, $\|\nabla_Y F\|\le L$. Let $u=\nabla_Y F$, perturb only $X$ and keep $Y$ fixed between the two copies. For a list $\mathcal C(K)$ in the $L$-ball of the $Y$ space, define its width with a standard Gaussian there. Then
+\begin{equation}\label{e:cross}
+ \tfrac12\E\|u(X,Y)-u(X',Y)\|^2
+       \le \E\operatorname{dist}(u(X,Y),\mathcal C)^2
+              +2(R/\sigma)\theta(p)w(\mathcal C).
+\end{equation}
+Indeed first smooth $F$ by ordinary convolution, preserving convexity and both gradient bounds. For fixed $X,Y$ the $T_s$ average in $X$ of its full Hessian is positive semidefinite, with $XX$ block bounded by $e^s R a_s I$ by \eqref{e:hessian}. Its $YX$ block is $e^s D_Xu_s$, and its $YY$ block is $D_Yu_s$. Cauchy--Schwarz for this block matrix gives
+\[
+            D_Xu_s(D_Xu_s)^{\mathsf T}
+                \preceq e^{-s}R a_s D_Yu_s .
+\]
+In the dissipation of $\E\phi(u_s)$ insert this bound and integrate the divergence in $Y$, giving at most $2 e^{-s}R a_s w(\mathcal C)/\sigma$. Use $e^{-s}\le1$ and pass to the original convex function by bounded convergence of gradients at differentiability points. This proves \eqref{e:cross}. In particular the observation couplings may differ from the noisy ones but must have a positive Gaussian scale in this argument.
+
+\section{The energy allowance of nearby spin words}
+
+Consider any finite simple graph with independent standard Gaussian bonds. For a configuration of signs $\tau$ put $w_e(\tau)=\tau_x\tau_y$ at $e=xy$ and $S_J(\tau)=J\cdot w(\tau)$. Write $S_J^*$ for the maximum and $w(J)$ for the almost surely unique maximizing bond word. Fix any set $A$ of $n$ bonds and let $J'$ have correlation $1-p$ with $J$ there, with independent pairs, keeping all other couplings fixed. Let
+\[
+             d(p)=\frac1n\E d_{\rm H}(w_A(J),w_A(J')),
+\]
+where $d_{\rm H}$ counts different entries. For $B>0$, $0<\delta<1$ define $N_J(B,\delta)$ to be the smallest number of Hamming balls of radius $\delta n$ with centers in $\{\pm1\}^A$ covering
+\[
+   \mathcal W_J(B)=\{w_A(\tau):S_J(\tau)\ge S_J^*-B\}.
+\]
+This set concerns the original disorder $J$, before any changes. It includes every near-optimal spin configuration meeting the energy allowance.
+
+\begin{proposition}\label{p:cover}
+For $0<p\le q\le1$, $h\ge0$,
+\begin{equation}\label{e:cover}
+ d(p)\le
+   2\delta+2nq/B+2\PP\{\log N_J(B,\delta)>h\}
+        +\theta(p/q)\sqrt{2h}.
+\end{equation}
+\end{proposition}
+\begin{proof}
+Take an independent Gaussian parent $G$ on the whole graph. On $A$ let $J=\sqrt{1-q}\,G+\sqrt q\, X$, $J'=\sqrt{1-q}\,G+\sqrt q\,X'$ with $X,X'$ standard Gaussian of correlation $1-p/q$ on each bond. Use $J=J'=G$ off $A$. With $K=G$, the gradient in $X$ of $S_J^*/\sqrt q$ is $w_A(J)$ and $R=\sqrt n$. Let $u=w(J)$, $u_0=w(G)$. Gaussian regression gives
+\[
+  \E[ G\cdot(u_0-u) ]
+    = (1-\sqrt{1-q})\sum_{e\in A}\E[G_e(u_0)_e]\le nq.
+\]
+By Markov the word $w_A(J)$ belongs to $\mathcal W_G(B)$ except with probability at most $nq/B$. On $\{\log N_G(B,\delta)\le h\}$ use a smallest covering list, breaking ties deterministically. Otherwise use a singleton. The mean squared approximation cost is at most $4n(\delta+nq/B+\PP(\log N_G>h))$. Apply Theorem~\ref{t:width} and divide by $2n$. This gives \eqref{e:cover} since $G$ has the original disorder law.
+\end{proof}
+
+\begin{corollary}\label{c:pack}
+Fix $z>0$ and $0<\eta\le1$. If $d(z/n)\ge\eta$, take $\delta=\lambda=\eta/16$. For every
+\[
+          z/\lambda\le B\le n
+\]
+one has
+\begin{equation}\label{e:pack}
+       \PP\{\log N_J(B,\delta)>c B\}\ge \eta/4,
+       \qquad c=\frac{\lambda\eta^2}{8\pi^2 z}.
+\end{equation}
+On this event the set $\mathcal W_J(B)$ contains more than $e^{c B}$ words pairwise at distance greater than $\delta n$.
+\end{corollary}
+\begin{proof}
+Use $q=\lambda B/n$ and $h=c B$ in \eqref{e:cover}. Since $\theta(v)\le(\pi/2)\sqrt v$, the last term is at most $\eta/4$ and the first two sum to $\eta/4$. The packing assertion follows because a maximal family with the stated separation covers the set by its radius-$\delta n$ balls.
+\end{proof}
+
+The probability in \eqref{e:pack} is for each allowance separately. At a positive temperature the same width and information theorems apply directly to the gradient of the log partition function divided by the inverse temperature, with the maximizing word replaced by the vector of mean bond products. The packing corollary uses the zero-temperature score comparison.
+
+\section{A consequence for Hermite support}
+
+In the free Gaussian square consider a relative ground-state spin $f=\sigma_x\sigma_y$ and its normalized Hermite law $\pi(\alpha)=(\E f H_\alpha)^2$. For any deterministic $A$ of $n$ bonds write $S_A=\#\{e\in A:\alpha_e>0\}$ and $D_A=\sum_{e\in A}\alpha_e$. A sequence of such sets can be concentrated on any rows or curves.
+
+\begin{theorem}\label{t:ea}
+Suppose $n\to\infty$ and for fixed $M,\alpha_0,\eta_0>0$,
+\begin{equation}\label{e:mass}
+            \pi\{S_A\ge\eta_0 n,\ D_A\le Mn\}\ge\alpha_0 .
+\end{equation}
+For every fixed $z>0$ there exists $\eta>0$ such that for all sufficiently large $n$, $d(z/n)\ge\eta$. In particular the exponential packing \eqref{e:pack} is necessary at every allowance there. No averaging over the location of $A$ is used.
+\end{theorem}
+
+\begin{proof}
+We include the one-coordinate step of \cite{sparse} for clarity. Write $p=z/n$, $b=\sqrt{1-p}$ and form two daughters $J^l=bG+\sqrt p Z^l$ on $A$ from a common parent, using independent standard Gaussian innovations and keeping $G$ elsewhere. Put $g=\E[f(J^1)\mid G]$. Then
+\begin{align}
+   \sum_{e\in A}\E\Var(g\mid G_{-e})&=\E_\pi S_A (1-p)^{D_A},\label{e:mass2}\\
+   \sum_{e\in A}\E|\partial_e g|^2&=\E_\pi D_A(1-p)^{D_A}\le1/p .
+\end{align}
+These identities follow from the Gaussian multiplier $b^{D_A}$.
+
+Given every coupling except the one on $e$, the optimizing bond sign is $\operatorname{sgn}(J_e-T_e)$ for a threshold $T_e$ obtained by comparing the two constrained scores. The tested product $f$ is constant on either side of this threshold, possibly with equal values. Condition on $G_{-e}$ and let $Y_l=(T_e(J^l)-\sqrt p Z^l_e)/b$. The two $Y_l$ are conditionally independent of each other and of $G_e$ with a common law $\nu$. Viewed as a scalar function of $G_e$, $g$ has derivative measure bounded in absolute value by $2\nu$. Consequently for every $s>0$,
+\[
+  \Var(g\mid G_{-e})\le C s\E[|\partial_e g|^2\mid G_{-e}]
+                      +C\PP(|Y_1-Y_2|>s\mid G_{-e}).
+\]
+Indeed the conditional standard deviation is at most $\int|g'(v)|\sqrt{\Phi(v)(1-\Phi(v))}\,dv$ by Minkowski on centered half-line indicators. On a length-$2s$ interval use Cauchy--Schwarz and the bounded ratio $\Phi(1-\Phi)/\phi$ for the Gaussian distribution and density. On the complement use the mass of $\nu$ there. Square and average the interval center against $\nu$.
+
+If along a subsequence $d(p)\to0$, the mean over $e\in A$ of $\E|\Phi(Y_1)-\Phi(Y_2)|$ tends to zero, since each summand is the bond disagreement probability. The $Y_l$ are uniformly tight because a flip of one endpoint bounds $|T_e|$ by the sum of the other incident magnitudes. Hence for fixed $s>0$ the last probability in the preceding display also tends to zero in average. Divide \eqref{e:mass2} by $n$ and use the derivative bound. The upper limit is at most $Cs/z$ for every $s>0$, contradicting \eqref{e:mass}.
+\end{proof}
+
+\paragraph{Scope.}
+One may exclude \eqref{e:mass} by bounding the logarithmic packing size by $o_{\PP}(B)$ at one diverging allowance $B\le n$, for every fixed small separation fraction. This implication uses only finite-dimensional estimates. For a window pair at distance comparable to the side $r$, linear total Hermite degree can still be dispersed among far more than $r$ candidate bonds. In that case no prescribed set of $O(r)$ bonds need satisfy \eqref{e:mass}. The results leave open the asymptotic order of the ordinary site overlap threshold.
+
+\begin{thebibliography}{9}\raggedright
+\bibitem{sparse} EA project, \emph{Dispersion on sparse moving sets in the planar spin glass}, \texttt{EA\_sparse\_spectral\_dispersion.tex}.
+\end{thebibliography}
+\end{document}

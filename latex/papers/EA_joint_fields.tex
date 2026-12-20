@@ -1,0 +1,371 @@
+\documentclass[11pt]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,microtype}
+\usepackage[margin=1in]{geometry}
+\usepackage[colorlinks=true,allcolors=blue]{hyperref}
+\newcommand{\E}{\mathbb E}
+\newcommand{\R}{\mathbb R}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\tr}{\operatorname{tr}}
+\newcommand{\Var}{\operatorname{Var}}
+\newcommand{\Cov}{\operatorname{Cov}}
+\newcommand{\av}[1]{\langle #1\rangle}
+\newcommand{\dd}{\,\mathrm d}
+\newcommand{\err}[1]{O_*(\theta^{#1})}
+\newcommand{\G}{\mathcal G}
+\newcommand{\D}{\mathcal D}
+\newcommand{\HH}{\mathcal H}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\title{Joint response to temperature, fields and bond noise\\in the second Edwards--Anderson window}
+\author{Conditional research note}
+\date{}
+\begin{document}
+\maketitle
+
+\begin{abstract}
+Assuming the finite reduction and moment estimates of the project drafts, we obtain a candidate joint overlap law, including the effect of changing the temperature and the field. It predicts that almost all magnetization variance belongs to the first Gaussian chaos in the fields, while the scaled degree in the bonds has an exponential law. Its strongest consequence is a comparison of the magnetization vectors themselves at different temperatures by Gaussian smoothing of the bonds. The proofs below isolate the inputs from the drafts, including where their unspecialized expansions are needed. The conclusions concern a shrinking critical window.
+\end{abstract}
+
+\section{Statements}
+Use free boxes $G=[L]^d$, $D=2d$, $L\ge D^7$, $n=L^d$, $\theta=D^{-1}$, $t_*=43/3$. For each system use the Gibbs exponent
+\[
+ \sqrt{u}\sum_{ij\in E(G)}J_{ij}\sigma_i\sigma_j+
+ \theta^2\sqrt h\sum_i g_i\sigma_i,\qquad
+ u=\theta+3\theta^2+(t_*+\tau)\theta^3.
+\]
+The parameters $\tau$ range over a compact subinterval of $(0,\infty)$, and $0\le h\le H_0<\infty$. Write
+\[
+ r=\frac{\tau+\sqrt{\tau^2+8h}}4,\qquad
+ \delta=2r-\tau=\frac h r.
+\]
+Each system separately has independent standard Gaussian inputs. Couple systems $a,b$ by correlations $1-\lambda\theta^2$ on matching bonds and $\eta$ on matching fields, with $\lambda\ge0$ bounded, $|\eta|\le1$, jointly Gaussian and independent across distinct coordinates. Thermal samples are independent given the inputs. Let $P$ be unrestricted simple random walk, with functions defined on the box extended by zero. Write $[\,\cdot\,]$ for expectation including a uniform site $x$ of the box. Define
+\[
+ U_{ab}=D^2 P^m(\sigma^a\sigma^b)(x),\qquad
+ W_{ab}=D^2 n^{-1}\sum_i\sigma_i^a\sigma_i^b.
+\]
+Here $m$ is sufficiently large, fixed and even. A repeated system always uses a fresh replica.
+
+\begin{theorem}[Overlap kernel, conditional on Section~\ref{sec:inputs}]\label{th:kernel}
+For fixed parameters put
+\[
+ \kappa=\lambda+\tfrac12(\delta_a+\delta_b),\qquad
+ w=\frac{\eta\sqrt{h_a h_b}}{\kappa}\quad(\kappa>0).
+\]
+If $\kappa>0$, then $U_{ab},W_{ab}\to w$ in $L^2$. This holds jointly for any finite collection of pairs with consistent Gaussian inputs. It includes the individual system with $h>0$, for which $w=r$. In that individual case the approximation by $r$ remains valid for $D^{-2+\epsilon}\le h\le H_0$ with fixed $\epsilon>0$ and $m$ chosen accordingly.
+
+At zero field, replicas of one identical system satisfy
+\[
+ (U_{ab})_{a<b}\ \Longrightarrow\ (r s_a s_b)_{a<b}
+\]
+at the common random center, for independent fair signs $s_a$. This last assertion makes no claim on the sign coherence between remote centers. The case of distinct temperatures with $h_a=h_b=\lambda=0$ is unresolved.
+\end{theorem}
+
+\begin{theorem}[Magnetization vectors]\label{th:spectrum}
+Assume the overlap kernel for fixed strictly positive $h$. Set $f_i=D\av{\sigma_i}/\sqrt r$ with $\av\cdot$ the Gibbs average, and $\|f\|^2=n^{-1}\sum_i\E f_i^2$. Write $T_s^J f(J,g)=\E_{J'} f(e^{-s}J+\sqrt{1-e^{-2s}}J',g)$ for independent standard $J'$. Then
+\begin{enumerate}
+\item $\|f\|^2\to1$. Under the probability weights given by the squared norms of the joint Hermite projections divided by $\|f\|^2$, the degrees $(N,M)$ in $(J,g)$ satisfy
+\[
+ (N/D^2,M)\ \Longrightarrow\ (\operatorname{Exp}(\delta),1)
+\]
+with rate $\delta$. In particular
+\[
+ \left\|f-\theta\sqrt{\delta}\,\bigg(\sum_j
+   \E_g\Cov_{\sigma}(\sigma_i,\sigma_j)g_j\bigg)_{i\in G}\right\|\longrightarrow0.
+\]
+The expectation inside the sum averages the covariance at fixed bonds over a fresh field.
+\item For any two fixed systems on the \emph{same} $(J,g)$ with $0<\delta_a\le\delta_b$,
+\[
+ \left\|f_b-\sqrt{\delta_b/\delta_a}\,
+  T^J_{(\delta_b-\delta_a)/(2D^2)} f_a\right\|\longrightarrow0 .
+\]
+In particular, equal $\delta$ gives equality of the normalized vectors up to vanishing mean square, even at different temperatures.
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}[Proof of Theorem~\ref{th:spectrum}]
+The common-site inner product of two vectors evaluated on coupled inputs converges by Theorem~\ref{th:kernel} to
+\begin{equation}\label{eq:cov}
+ \frac{2\eta\sqrt{\delta_a\delta_b}}{\delta_a+\delta_b+2\lambda}.
+\end{equation}
+Indeed independent Gibbs samples yield the product of their means. The kernel proof below is uniform with $\lambda$ converging to a bounded limit, so one can use $e^{-\lambda/D^2}$ as bond correlation. For identical parameters and $\eta=1,\lambda=0$ this gives the norm assertion. By the Hermite expansion the normalized inner product for identical parameters is $\E_{\rm deg}[e^{-\lambda N/D^2}\eta^M]$. Taking $\eta=1$ gives the exponential limiting law by uniqueness and continuity of Laplace transforms. Spin flip implies $M$ is odd. At $\lambda=0$ and $0<\eta<1$, the difference from $\eta$ in absolute value is at least $(\eta-\eta^3)\Pr_{\rm deg}(M\ge3)$. This proves concentration on degree one. Field integration by parts gives the stated projection. Its squared norm yields the useful identity
+\[
+ \frac{1}{nD^2}\sum_{i,j}\E_J
+ \left(\E_g\Cov_\sigma(\sigma_i,\sigma_j)\right)^2\ \longrightarrow\ \frac1\delta.
+\]
+It is essential that the field average precede the square.
+
+For the vector comparison put $s=(\delta_b-\delta_a)/(2D^2)$. By self-adjointness $\|T_s^J f_a\|^2=(f_a,T_{2s}^J f_a)\to\delta_a/\delta_b$. Formula~\eqref{eq:cov} gives $(f_b,T_s^J f_a)\to\sqrt{\delta_a/\delta_b}$. Expand the square to conclude.
+\end{proof}
+
+\section{Inputs from earlier drafts}\label{sec:inputs}
+Use $O_*(a)$ for $O_\xi(D^\xi a)$ with an arbitrarily small fixed loss, choosing the moment orders and then the reveal and walk parameters sufficiently large. We specify the inputs because the results of the project drafts are still subject to verification. The following are assumptions here.
+\begin{enumerate}
+\item The finite expansion rules, moment inequalities and deletion estimates in \cite[Sections 2--3]{P}, \cite[Section 2]{S}, \cite[Section 2]{U}, including the estimates with an additional test as in \cite[Lemma 5.1]{S}. We use the scalar linear coefficient $-43/3$ as evaluated in \cite{L}. We give the required changes for two correlated systems below.
+\item The uniform interior fixed moments of \cite[Theorem 1.1]{U}, the bounded-strip conventions of \cite[Section 1]{R}, and the observation comparison of \cite[Section 2]{S}. The field parameter here is independent of the auxiliary bond observations in \cite{U}, which we do not use. We also use the rough energy bound for one system in a field from the proof of \cite[Proposition 3.1, Step 1]{R}.
+\item For the positive-field estimates we assume the unspecialized order-five list of \cite[Lemma 2.1, Step 1]{R}, its scalar equations and the pressure results of \cite[Proposition 3.1]{R}. In particular the pressure estimate at zero field, its starting value on a negative vertical line and the polynomial identity there are inputs. We do not assume the positive-$\tau$, positive-$h$ pressure precision proved in Section~\ref{sec:field}.
+\end{enumerate}
+
+For clarity, in the observation construction $p$ is uniform on $[\theta^K,2\theta^K]$ with large fixed $K$. For each thermal sample reveal its spins independently at density $p$, independently across samples conditional on $p$ and the inputs. Write $b_i$ for the posterior spin mean and $b_i^0$ for the prior mean. At center $x$ define
+\[
+ v_i=D\sqrt{P^m(x,i)}b_i,\quad
+ v_i^0=D\sqrt{P^m(x,i)}b_i^0,\quad
+ M_{ij}=D^2\sqrt{P^m(x,i)P^m(x,j)}\,\av{\sigma_i\sigma_j}.
+\]
+Use $Q=\|v\|_2^2$, $Q^0=\|v^0\|_2^2$, $\bar q=[Q]$, $q=D^2[(b_x^0)^2]$, $B^0=(v^0)^\top M v^0$, and $z=[\tr M^2]=[U^2]$ where $U$ uses two replicas of this same system. The assumptions give
+\begin{align}
+ M'=\E_o vv^\top&=M+O_{L^2(\mathrm{HS})}(D^{-20}),\qquad
+ V_{ab}=v_a^\top v_b=U_{ab}+O_{L^2}(D^{-20}),\label{eq:obs}\\
+ [U]&=[Q^0]=q+O(\theta^4),\qquad
+ \bar q\ge q-O(\theta^4),\qquad z\ge[B^0]\ge q^2-O(\theta^4).\label{eq:psd}
+\end{align}
+The expectation $\E_o$ fixes disorder and $p$. For two systems the observation comparison follows by conditioning on both data sets. The conditional covariance of the product at two sites is bounded by the sum of absolute posterior covariances of the individual systems, to which the same walk-weighted pinning estimate applies. The last inequalities use $M\succeq v^0(v^0)^\top$ and Jensen. All prescribed fixed moments of $Q,U,\|M\|_{\rm HS}$ are uniformly bounded in the interior. For a fixed-width boundary strip the older fixed norms $O(D)$ suffice. The strip has fraction $O(D/L)=O(\theta^6)$, hence its contribution to second moments is $O(\theta^4)$. The analogous bounds for $V_{ab}$ follow from $|V_{ab}|\le\sqrt{Q_a Q_b}$.
+
+
+Let $\varphi$ be the indicator after removing a sufficiently wide fixed strip. Write
+\[
+ H=D^2(I-P),\quad \av{F,G}_*=n^{-1}\sum_{x\in\Z^d}\E F_xG_x,\quad
+ \D(F)=\av{F,HF}_*.
+\]
+For $V$ from identical systems the rough bound $\D(\varphi V)=O_*(1)$ implies that each bounded displacement of $\varphi V$ costs $\err1$ in spatial second norm, by symmetry of the $D$ directions and the triangle inequality. All offsets used here have bounded $\ell^1$ length.
+
+\section{The pressure and signed overlap in a field}\label{sec:field}
+
+Put $t=t_*+\tau$ and use the pressure $\G(t,h)$ of \cite[Section 2]{R}. Specifically subtract from $n^{-1}\E\log Z$ the one-bond term $|E(G)|n^{-1}\E\log\cosh(\sqrt uJ)$ and the field term $\theta^4 h/2$, multiply by $D^6$ and use the field-independent background and additive normalization there. Define
+\[
+ \Phi(\tau,h)=r^3/3-\tau r^2/4-hr/2,\quad
+ \mathcal R=\G-\Phi-\theta\HH(\tau,r).
+\]
+For reference the input identities, with polynomials $B,C,\HH$ of \cite{R}, are
+\begin{align}
+ \partial_h\G&=-q/2,\qquad
+ \partial_t\G=-\tfrac14(z+\theta B)+O_*(\theta\sqrt{\theta^2+[(U-r)^2]}),\label{eq:edge}\\
+ [Q^2]+z&=h+\tau\bar q+O_*(\theta),\qquad
+ 2[B^0]=h+\tau q+O_*(\theta),\label{eq:rough}\\
+ \dd\HH&=-B(\tau,r)\dd\tau/4-C(\tau,r)\dd r/2.
+\end{align}
+On every fixed bounded segment $0\le h\le H_1$ one has $\mathcal R(\tau_0,h)=\err2$ for a fixed negative $\tau_0$, and $\mathcal R(\tau,0)=\err2$ for positive $\tau$. At zero field \cite[Proposition 3.1]{R} gives $[(Q-r)^2]=\err1$, so $z=r^2+\err1$ by \eqref{eq:rough}.
+
+\begin{lemma}\label{lem:prior}
+For the prior equation the order-five correction satisfies
+\[
+ 2[B^0]=h+\tau q+\theta C(\tau,r)
+        +O_*(\theta|q-r|+\theta^2).
+\]
+\end{lemma}
+\begin{proof}
+Use the expansion \emph{before} scalar replacement in \cite[Lemma 2.1, Step 1]{R}. After division by $\theta^4$ the terms of size $\theta$ have nominal order and number of pairs $(3,2),(4,1)$, or come from the temperature correction to $(3,1)$ and the explicit field correction to $(3,0)$. The remaining errors are $\err2$. Each pair uses two distinct labels, irrespective of the equality of their types. With a positive number of pairs an explicit field costs too much at this order. Thus the two original labels are odd and every further label is even. With one pair its mean is $q+O(\theta^4)$. With two, the graph is a path from the first label to the second through one fresh label. It cannot be a double edge. Align both spatial shifts using \eqref{eq:obs} and the rough displacement bound, at cost $\err1$ before the prefactor. The aligned expectation is exactly $[B^0]$ by conditioning on the spin of the middle label. In this equation every label is an independent prior sample given the disorder. By \eqref{eq:rough} and $2r^2=h+\tau r$,
+\[
+ [B^0]-r^2=\tfrac12\tau(q-r)+O_*(\theta).
+\]
+Consequently the cost of scalar replacement at this order has the stated bound. The scalar coefficient is the same $C$ as in \cite{R}.
+\end{proof}
+
+\begin{proposition}\label{prop:field}
+Uniformly in the stated positive compact temperature range and $0\le h\le H_0$,
+\[
+ \mathcal R(\tau,h)=\err2,\qquad
+ \int_0^{H_0}(q-r)^2\dd h=\err2,\qquad
+ |q-r|=O_*\big(\min\{1,\theta/\sqrt h\}\big)\quad(h>0).
+\]
+\end{proposition}
+\begin{proof}
+On the segment $(u,h+(\tau-u)r)$, $\tau_0\le u\le\tau$, the minimizer is the fixed $r$. Equation~\eqref{eq:edge} gives
+\[
+ \frac{\dd}{\dd u}\mathcal R
+ =-\frac14(z-2rq+r^2)+O_*(\theta\sqrt{\theta^2+[(U-r)^2]})
+ \le O_*(\theta^2).
+\]
+Here use \eqref{eq:psd} to identify the square up to $O(\theta^4)$ and use Young's inequality. The initial field is bounded. This proves the upper bound for $\mathcal R$.
+
+For the other direction, Lemma~\ref{lem:prior} and \eqref{eq:psd} yield
+\[
+ (4r-\tau)(q-r)-\theta C
+ \le -2(q-r)^2+O_*(\theta|q-r|+\theta^2).
+\]
+Since $4r-\tau=\sqrt{\tau^2+8h}$ is uniformly positive, differentiating the correction and absorbing the linear error gives
+\[
+ \partial_h\mathcal R=-\tfrac12(q-r)+\frac{\theta C}{2(4r-\tau)}
+ \ \ge\ c(q-r)^2-O_*(\theta^2).
+\]
+Integrate upwards from the known lower bound at zero field. This proves the first two claims.
+
+For the pointwise estimate let $v=\theta^4 h$ be the field variance. A direct differentiation gives
+\[
+ 4v\partial_{vv}\E\log Z=
+ \E\Var_\sigma\Big(\sum_i g_i\sigma_i\Big)
+  -\sum_i\E(1-(b_i^0)^2).
+\]
+Sample a spin configuration under the Gibbs law and change variables to $(J_{ij}\sigma_i\sigma_j,g_i\sigma_i)$. Its density relative to standard Gaussians is proportional to the exponential of a linear form divided by $Z$ at the new inputs, since a spin gauge change leaves the partition function invariant. The negative log density with respect to Lebesgue measure thus has Hessian at least the identity. The Brascamp--Lieb variance inequality \cite{BL} bounds the variance of the sum of the transformed field variables by $n$. Conditioning on the original inputs bounds the first term on the right by $n$. After rescaling,
+\[
+ \partial_{hh}\G\le \frac{q}{4h}.
+\]
+The moments bound $q$ uniformly. For $h\ge4\theta^2$ use the two secants of length $\theta\sqrt h$ at $h$, allowing a slightly larger compact field interval. Each has error $O_*(\theta/\sqrt h)$ relative to the smooth pressure approximation's derivative, from the pressure precision and its bounded second derivative. The upper second derivative bound places $\partial_h\G$ between the right and left secants up to $O(\theta/\sqrt h)$. For smaller $h$ use boundedness.
+\end{proof}
+
+For $h=0$ put $e=\theta$ and for $h>0$ put $e=\theta+\min\{1,\theta/\sqrt h\}$. For both cases
+\begin{equation}\label{eq:mass}
+ |z-r^2|+[(Q-r)^2]=O_*(e).
+\end{equation}
+Indeed for $h>0$ rearrange \eqref{eq:rough} as
+\[
+ [(Q-r)^2]+z-r^2+\delta(\bar q-r)=O_*(\theta).
+\]
+Use $\bar q\ge q-O(\theta^4)$, $z\ge q^2-O(\theta^4)$ and Proposition~\ref{prop:field}. Also $[(U-r)^2]=O_*(e)$ for $h>0$ by \eqref{eq:psd}. This gives the signed selection in the theorem down to field standard deviations $D^{-3+\epsilon/2}$. It makes no assertion at the endpoint $D^{-3}$.
+
+
+\paragraph{An alternative for fixed fields.}
+All fixed-parameter conclusions also admit a shorter route that avoids the order-five inputs of \cite{R}. Use the order-$\theta$ pressure approximation at $h=0$ and on the negative starting line in \cite[Section 4]{S}. There $\partial_t\G=-z/4+\err1$ and \eqref{eq:rough} hold. The same segment argument gives $\G-\Phi\le O_*(\theta)$. The prior inequality gives $(4r-\tau)(q-r)\le -2(q-r)^2+O_*(\theta)$, hence $\partial_h(\G-\Phi)\ge -O_*(\theta)$. Integrating from $h=0$ gives $\G-\Phi=\err1$. The secants of length $\sqrt{\theta h}$ now give $|q-r|=O_*(\sqrt{\theta/h})$ for fixed $h>0$. At $h=0$ use $|z-r^2|+[(Q-r)^2]=\err{1/2}$ from \cite{S}. Consequently \eqref{eq:mass} with $e=\sqrt\theta$ at fixed parameters suffices in the sequel. This alternative still uses the uniform moments in \cite{U} and the finite reduction through nominal order $9/2$.
+
+\section{Two coupled systems}
+Write $V=v_a^\top v_b$, $B_i=v_a^\top M_i v_b$ for $i=a,b$, $s=\eta\sqrt{h_a h_b}$ and $\bar\tau=(\tau_a+\tau_b)/2$. We describe in detail the extension of the input reduction to two systems. Its new feature is the variation of the paired bond tangent at the very first common neighbor.
+
+\begin{lemma}[Mixed test identity]\label{lem:test}
+Under the expansion inputs of Section~\ref{sec:inputs}, for $F=\varphi V$ or $F=\varphi$,
+\begin{equation}\label{eq:test}
+ \av{F,H(\varphi V)}_*=
+ [F\{s+(\bar\tau-\lambda)V-B_a-B_b\}]+O_*(\theta).
+\end{equation}
+\end{lemma}
+\begin{proof}
+At the unsmoothed site take the posterior product $A_x=b^a_x b^b_x$ and test against $P^m F$. Use simultaneous deletion of the two stars at that site. The two data likelihoods multiply conditionally on the Gaussian inputs, even when these coincide. With a numerator from each group the two posterior factors cancel, leaving exponent $-1$ on each prior star factor. Further selections use separate types. At any later deletion, merging types gives the same total exponent as in the one-disorder calculation, namely minus the number of labels. A revealed center can be discarded at arbitrarily high power by the choice of $K$.
+
+Here are the estimates needed to run the input reduction. Given the deleted system, the two stars are independent of the other sites as a \emph{joint} Gaussian vector. For each edge $e$ put $T_e^i=\tanh(\sqrt{u_i}J_e^i)$. Monomials vanish for odd total degree at any edge, and a fixed total degree $2j$ has expectation $O_j(\theta^j)$, by H\"older. The same statement holds for a field tangent with $\theta^j$ replaced by $\theta^{4j}$. For each fixed monomial, Taylor expansion with moment remainder and Gaussian pairing give the one-system bond coefficients at $t=0$ up to an absolute error $O_j(\theta^{j+2})$. Indeed each entry of the Gaussian covariance of the actual coefficients differs from $\theta+3\theta^2$ by $O(\theta^3)$. This argument is polynomial in covariance entries to every needed finite order, including at correlation one.
+
+The moment inequalities for the individual marked spin products survive multiplication by the products from the other system by H\"older with higher prescribed orders. The star ratios and their reciprocals obey the same fixed-moment bounds by H\"older on the joint deleted law, using their respective marginal estimates. For stability of $V$ split its change into two terms, each with the other mean bounded by one. The walk-weighted absolute change of each mean uses exactly the marginal pinning estimate for deletion. A test averaged by $P^m$ satisfies the same bound. Hence the order, the termination and the remainder estimates of \cite[Section 2]{S} apply unchanged. In particular a terminal pair moved by ordinary steps keeps its two initial labels. Mixed prior and posterior pairs that remain at the ends have bounded fixed norms by the observation comparison and Cauchy--Schwarz. For a pair of spins from a single posterior group use the within-group comparison from the inputs. For different groups use independent observations for the constituent prior labels as needed. The pinning comparison for a posterior label uses the posterior covariance directly.
+
+We detail the leading terms to identify all surviving parameter changes. As in \cite[Proposition 3.3, Step 2]{P}, a single common ordinary neighbor has coefficient $c=\E T_e^a T_e^b$. Restoring the star subtracts its two-step return with the same pair of labels. The coefficient on $PA$ after subtracting $PA$ from the right side therefore starts with
+\[
+ D c\{1-(D-1)c^2\}-1.
+\]
+For $c_0$ at $t_a=t_b=\lambda=0$,
+\[
+ c-c_0=(t_*+\bar\tau-\lambda)\theta^3+O(\theta^4).
+\]
+Indeed the leading covariance is $\sqrt{u_a u_b}(1-\lambda\theta^2)$, and the degree-four and higher Taylor terms change by $O(\theta^4)$. Thus the displayed coefficient changes by $(t_*+\bar\tau-\lambda)\theta^2+O(\theta^3)$. The common-neighbor difference can use $P^m A$ by the same telescoping as in \cite{P}. More explicitly, each tested difference $(I-P)A$ at a bounded offset has nominal order at least two, and an order-two term has at least one pair unless a field occurs. Its expectation with the test is $O_*(\theta^3)$ or smaller in the second normalization, so multiplication by $\theta^2$ suffices.
+
+All remaining field-free terms after extraction of the single ordinary move are already of nominal order at least two. A relative change of order $\theta^2$ in their coefficients costs $O_*(\theta^5)$ or less since they have at least one terminal pair. At nominal order two with two ordinary neighbors the fresh denominator pair can be either prior, both with coefficient $-1$. Its two walks give $-B_a-B_b$ after rescaling. At nominal order three only one terminal pair survives at leading order. By parity it must consist of the two original odd labels. All labels can be merged for evaluating its coefficient, as in \cite[Proposition 3.3, Step 3]{P}, since the bond coefficients to this accuracy coincide. Hence the remaining linear correction is $-43/3$ in total, possibly at bounded shifts of $V$. The explicit field source is the common selection of both field tangents, with expectation $s\theta^4+O(\theta^8)$. The other field terms cost at least $\theta^5$ by the field gains in \cite{S}.
+
+Multiply by $D^4$ and move the smoothing on the left. The left side is $\av{F,H(\varphi V)}_*$ up to $O(D^4/L)$ from crossing edges of the strip, as in \cite[Lemma 5.1]{S}. On the right, before removing shifts, the leading terms paired with $P^m F$ are bounded by fixed moments and the bounded absolute coefficient sums. In particular the test $F=\varphi V$ gives $\D(\varphi V)=O_*(1)$. Symmetry along signed coordinate directions now aligns all linear shifts at cost $\err1$. We also have
+\[
+ \|(I-P^m)F\|_{2,*}^2\le 2m\theta^2\D(F)
+\]
+by the spectral theorem, and $\D(\varphi)=O(D^2/L)$. The drift has bounded second norm after restriction to an interior region containing the support of $P^m F$, so removal of the test smoothing costs $\err1$. Bounded shifts or multiplication by the cutoff affect at most a fixed strip, with third moments there costing $O(D^3\theta^6)$ after averaging. Combining the linear contributions cancels $t_*$, proving \eqref{eq:test}.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{th:kernel}]
+First prove for $i=a,b$ and $F=\varphi,\varphi V$ that
+\begin{equation}\label{eq:r}
+ [F(B_i-r_i V)]=O_*(\sqrt{e_a}+\sqrt{e_b}).
+\end{equation}
+Write $A_i'=\tr M_i'=\E_o Q_i$. Jensen and \eqref{eq:mass} give $[(A_i'-r_i)^2]=O_*(e_i)$. Since $M_i'$ is positive semidefinite,
+\[
+ A_i'M_i'-(M_i')^2\succeq0,\qquad
+ [\tr\{A_i'M_i'-(M_i')^2\}]\le [Q_i^2]-z_i+O(D^{-10})
+ =O_*(\sqrt{e_i}).
+\]
+For $F=\varphi V$ condition on disorder and $p$, replace $M_i$ by $M_i'$ by \eqref{eq:obs} and use independence of observations. For $i=a$ the conditional difference is then
+\[
+ \varphi\tr\{((M_a')^2-r_a M_a')M_b'\}.
+\]
+Insert $A_a'$ in place of $r_a$ at cost $O_*(\sqrt{e_a})$ by Cauchy--Schwarz. The remaining absolute value is bounded by the positive trace above times $\|M_b'\|_{\rm op}\le A_b'$. Truncate this last factor at $D^\xi$ with arbitrarily small $\xi$, controlling the tail by fixed high interior moments. This proves the estimate for this test and the other index follows by exchanging the two systems.
+
+For $F=\varphi$, averaging observations gives the prior vectors. If either field vanishes the conditional difference is zero by spin flip. Otherwise
+\[
+ [\|M_i-v_i^0(v_i^0)^\top\|_{\rm HS}^2]\le z_i-[B_i^0]=O_*(e_i),
+ \qquad [(Q_i^0-r_i)^2]=O_*(e_i).
+\]
+Use $[(Q_i^0)^2]\le[B_i^0]\le z_i$, \eqref{eq:psd}, Proposition~\ref{prop:field} and \eqref{eq:mass}. Replacing $M_i$ by $v_i^0(v_i^0)^\top$ and then $Q_i^0$ by $r_i$ proves \eqref{eq:r}.
+
+Now $|w|\le\sqrt{r_a r_b}$ by the arithmetic-geometric mean inequality. Subtract $w$ times the constant test from the $V$ test, and use \eqref{eq:r}. The Dirichlet energy is nonnegative, and the term from $w\varphi$ on the left is bounded by $|w|\sqrt{\D(\varphi)\D(\varphi V)}$. We obtain
+\[
+ \kappa[(V-w)^2]\le O_*(\sqrt{e_a}+\sqrt{e_b}).
+\]
+The strip is harmless by the stated second moment bounds. This proves the local result by \eqref{eq:obs}. Jensen gives the global result since the difference between $W_{ab}$ and the box average of $U_{ab}$ is bounded deterministically by $C_m D^2 d/L$. The individual positive-field estimate was already proved in Section~\ref{sec:field}.
+
+At zero field \eqref{eq:mass} gives $Q_a\to r$ and $[V_{ab}^2]\to r^2$ for identical systems. The nonnegative quantity $Q_a Q_b-V_{ab}^2$ therefore tends to zero in mean. For finitely many samples every subsequential Gram limit is positive semidefinite, with diagonal $r$ and off-diagonal magnitudes $r$, hence is rank one. Flipping any sampled spin configuration and its data changes the corresponding vector sign without changing the joint law. This group of signs acts transitively on the possible limit matrices, giving the claimed fair-sign law.
+\end{proof}
+
+\paragraph{Two quantitative consequences.}
+The proof also gives $U_{ab},W_{ab}\to0$ for two zero-field systems with $D^{-1/2+\epsilon}\le\lambda\le C$. For identical positive parameters varying with $D$ and $h\ge D^{-2/5+\epsilon}$ it permits $\lambda/\delta$ bounded. Indeed $\sqrt e/\delta=O(\theta^{1/2}h^{-5/4}+\theta^{1/2}/h)=o(1)$ with a power margin. The Hermite conclusion becomes $(\delta N/D^2,M)\Rightarrow(\operatorname{Exp}(1),1)$ by the same proof. These exponents measure the losses of the estimates.
+
+
+\section{A Gaussian law at individual sites}
+
+The smooth overlaps also determine the \emph{unsmoothed} magnetizations. For positive fields the cutoff through nominal order $9/2$ in \cite{S} suffices. For the zero-field posterior extension only, we additionally assume that the cutoffs of \cite[Section 2]{S} can be increased to any prescribed fixed order, using sufficiently many fixed moment bounds and sufficient deletion accuracy, as in the increase by one order in \cite[Lemma 2.1]{R}. The argument below needs only the branches with lowest possible order.
+
+\begin{theorem}[Empirical law, conditional on the fixed-order reduction]\label{th:site}
+For finitely many systems at fixed $h_a>0$, write $X_i=(D\av{\sigma_i}_a)_a$ and let
+\[
+ \Gamma_{aa}=r_a,\qquad
+ \Gamma_{ab}=\frac{\eta_{ab}\sqrt{h_a h_b}}
+             {\lambda_{ab}+(\delta_a+\delta_b)/2}\quad (a\ne b).
+\]
+Then for any bounded continuous $\psi$,
+\[
+ n^{-1}\sum_{i\in G}\psi(X_i)\ \longrightarrow\
+ \int\psi\,\dd N(0,\Gamma)
+ \quad\text{in }L^2.
+\]
+The same assertion holds for a single zero-field system with $X_i=D b_i$ the conditional mean after a random spin reveal, variance $r=\tau/2$, if the reveal exponent $K$ tends to infinity sufficiently slowly along a diagonal sequence. At each fixed collection of moment orders one can instead take $K$ sufficiently large and fixed for the corresponding interior moment conclusions.
+\end{theorem}
+
+\begin{proof}
+Work at a uniform interior root $x$, or at two uniform interior roots $x,y$ whose separation exceeds the fixed radii used by the expansions. These restrictions have probability tending to one. A site carrying an odd number of labels gives expectation zero by a simultaneous spin gauge change at that site in every system, also changing the revealed data if present. Suppose $2p$ factors in total are present, even at each root. Assign each factor a distinct replica label, including repeated means in the same system. Thus initially the total nominal order is $p$ and all $2p$ labels are odd.
+
+For this argument recall how a term is counted. A spin set $T$ in one label has weight $(|T|-\mu(T))/2$, where $\mu(T)$ is the maximum number of disjoint neighboring pairs in $T$. The total nominal order is the sum of these weights plus the coefficient exponent. Each bond tangent with multiplicity $2j$ costs exponent $j-1$ if its neighbor is freely summed, and $j$ if it is one of the boundedly many exceptional neighbors. Each field occurrence is counted at exponent one and has an extra unused power of $\theta$. The finite reduction never decreases total order. At a terminal product with $k$ pairs and nominal order $\ell$, the cost becomes $O_*(\theta^{\ell+k})$ using the second-window bounds, before crediting these extra field powers.
+
+Run the reduction through nominal order $2p+1/2$. If $2j$ fields occur, at least $2p-2j$ original labels remain odd, since each field-free operation preserves parity label by label. Hence $k\ge p-j$, and
+\[
+ \ell+k+2j\ge 2p+j.
+\]
+With no fields the only contributions of order $2p$ have $\ell=k=p$. They have zero coefficient exponent. All omissions, including revealed expansion centers, can be made $o(\theta^{2p})$ by the input bounds. For this use of higher orders there are at most $4(2p+1)$ active marks before the fixed numerator and denominator truncations. Choose the required moment orders first, then the reveal exponent and walk time. The two-system changes of the previous section use only H\"older and joint Gaussian moments and hold for any fixed number of systems.
+
+Consider the surviving branches at a root. Every moving singleton must select at least one tangent. With exponent zero there are no special choices, and every chosen neighbor has total multiplicity two. All ordinary chosen neighbors are nonadjacent to each other and outside the old marked neighborhoods. Further selections or a new denominator label would increase the weight, since none of these new marks can cancel an old one or use an adjacency. Thus every moving label selects exactly one tangent. The choices pair off the labels at the root, sending different pairs to distinct ordinary neighbors. Each has leading weight $1/D$ irrespective of the system labels. The same reasoning moves each resulting pair by ordinary steps. Inverse corrections increase total order or coefficient exponent, so none survives. Completing the walks to $m$ steps from each root gives unrestricted products, since a first forbidden choice costs an extra coefficient power by the exceptional-history rule of \cite[Lemma 3.2]{P}. Equivalently, those histories have mass $O_m(\theta)$ and regular terminal pairs except for an arbitrarily small power error from terminal collisions.
+
+Let $V^0_{ab}=(v_a^0)^\top v_b^0$ in the prior case, or $V^0_{ab}=v_a^\top v_b$ for the observation case, with equal observation group allowed. At the terminal products every label appears exactly once, so conditional independence gives a product of these smoothed means. After division by $\theta^{2p}$, the moment is therefore
+\[
+ \sum_{\pi}\E\prod_{\{i,j\}\in\pi}
+           V^0_{a_i a_j}(x_i)+o(1),
+\]
+where $\pi$ ranges over pairings within each root, $x_i$ is the root of label $i$, and $a_i$ denotes its system. Each prior overlap is a conditional expectation of $U_{ab}$ given the Gaussian inputs. Hence it tends in second mean to $\Gamma_{ab}$ by Theorem~\ref{th:kernel}. For the single posterior sample the relevant smoothed square is $Q$, which tends to $r$. All convergences extend to the needed fixed moments on the interior by the higher moment bounds. The displayed sum gives Wick's formula at one root or the product of the two Wick formulas at two roots. The matrix $\Gamma$ is positive semidefinite by the prior Gram representation.
+
+For prior means stop at $p=2$ and consider both roots together. Let $X$ denote the vector of means scaled by $D$ at these two roots. For each coordinate use the first-field-chaos projection from Theorem~\ref{th:spectrum}, multiplied by $\sqrt{r_a}$, to obtain a vector $Y$ with $\E|X-Y|^2\to0$. Conditioning the roots on the indicated restrictions preserves this estimate since the restrictions have probability tending to one. Given the roots and all bonds, $Y$ is centered Gaussian with some random covariance matrix $C_D$. Its trace has bounded expectation, so the matrices are tight. If $C_D$ converges along a subsequence in distribution to $C$, the characteristic function shows that $X$ converges there to the centered Gaussian mixture with covariance $C$. For any fixed vector $t$, put $v=t^\top\operatorname{diag}(\Gamma,\Gamma)t$. The second and fourth moment conclusions above give
+\[
+ \E(t^\top C t)=v,\qquad
+ 3\E(t^\top C t)^2\le 3v^2.
+\]
+Indeed the fourth moments of $t^\top X$ are bounded, ensuring convergence of second moments, and the fourth moment inequality follows by lower semicontinuity. Equality in Jensen forces $t^\top C t=v$ almost surely. Taking rational vectors gives $C=\operatorname{diag}(\Gamma,\Gamma)$ almost surely, so the two roots converge to independent Gaussian copies. This proof has used only the first four moments.
+
+For the posterior case fix an increasing sequence of moment cutoffs. For each cutoff restrict the roots to the corresponding interior and pair separation. Choose $K$ and these restrictions along a diagonal sequence so slowly that the excluded probability tends to zero and each moment on the restricted law converges to its Wick value. Moment determinacy of Gaussian vectors gives the same independence conclusion. Removing the restrictions in both cases for bounded continuous functions proves convergence of the empirical first and second moments of $\psi$, as asserted.
+\end{proof}
+
+The one-root argument with several independent observation groups at the same zero-field disorder gives a Gaussian with random covariance $(r s_a s_b)_{a,b}$, averaged over the signs in Theorem~\ref{th:kernel}. Equivalently the one-root vector has limiting law $(\sqrt r\,s_a Z)_a$ with $Z$ a common independent standard Gaussian. This assertion uses the same diagonal convention. The signs disappear in the one-group empirical law. For a one-group proof at fixed large reveal exponent, see the independent one-step argument in the companion draft \texttt{EA\_bulk\_outliers.tex}, Section 7.
+
+\section{Mean-field comparison and limitations}
+For context, Chen studies disorder chaos with an external field in the SK model \cite{Chen} and coupled temperature, field and disorder changes in mixed even-spin models \cite{Chen2}. Here the following comparison is purely algebraic. Let $\varepsilon=D^{-2}$ and consider the small-overlap replica-symmetric equations with effective squared inverse temperature $1+\tau_i\varepsilon$. For a Gaussian pair $(X_a,X_b)$ set
+\begin{align*}
+ \E X_i^2&=(1+\tau_i\varepsilon)q_i+h_i\varepsilon^2,\\
+ \E X_aX_b&=(1-\lambda\varepsilon)
+ \sqrt{(1+\tau_a\varepsilon)(1+\tau_b\varepsilon)}\,w_0
+       +\eta\sqrt{h_a h_b}\,\varepsilon^2,\\
+ q_i&=\E\tanh^2 X_i,\qquad w_0=\E\tanh X_a\tanh X_b .
+\end{align*}
+On a branch $q_i/\varepsilon\to r_i>0$, Taylor expansion gives $2r_i^2=\tau_i r_i+h_i$. Indeed $\E\tanh^2 X_i=\E X_i^2-2(\E X_i^2)^2+O(\varepsilon^3)$. For the mixed equation use
+\[
+ \E\tanh X_a\tanh X_b=(\E X_aX_b)(1-\E X_a^2-\E X_b^2)+O(\varepsilon^3).
+\]
+It gives $\kappa w_0/\varepsilon=\eta\sqrt{h_a h_b}+o(1)$, exactly the kernel above. In particular the effective temperature is measured from the shifted lattice coefficient. No assertion on the Parisi measure at fixed temperature, on the AT line, or on infinite-volume order at fixed dimension follows from these calculations.
+
+\begin{thebibliography}{9}
+\bibitem{P} Project draft, \emph{The next pressure term and local susceptibility mass in the high-dimensional Edwards--Anderson model}, \texttt{EA\_pressure\_refinement\_v2.tex}.
+\bibitem{S} Project draft, \emph{Local order and susceptibility above the second-order shift of the high-dimensional Edwards--Anderson model}, \texttt{EA\_second\_window.tex}.
+\bibitem{U} Project draft, \emph{Uniform local estimates and a second-order pressure comparison for the Edwards--Anderson model}, \texttt{EA\_uniform\_curvature.tex}.
+\bibitem{L} Project draft, \emph{The linear coefficient in the second-order Edwards--Anderson pressure expansion}, \texttt{EA\_linear\_coefficient.tex}.
+\bibitem{R} Project draft, \emph{A further pressure term and longer distances in the second Edwards--Anderson window}, \texttt{EA\_second\_refinement.tex}.
+\bibitem{BL} E. A. Carlen, D. Cordero-Erausquin and E. H. Lieb, \emph{Asymmetric covariance estimates of Brascamp--Lieb type and related inequalities for log-concave measures}, \href{https://arxiv.org/abs/1106.0709}{arXiv:1106.0709}.
+\bibitem{Chen} W.-K. Chen, \emph{Disorder chaos in the Sherrington--Kirkpatrick model with external field}, \href{https://arxiv.org/abs/1109.3249}{arXiv:1109.3249}.
+\bibitem{Chen2} W.-K. Chen, \emph{Chaos in the mixed even-spin models}, \href{https://arxiv.org/abs/1211.7354}{arXiv:1211.7354}.
+\end{thebibliography}
+\end{document}

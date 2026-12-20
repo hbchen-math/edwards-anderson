@@ -1,0 +1,125 @@
+\documentclass[11pt]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,booktabs,microtype}
+\usepackage[a4paper,margin=1.08in]{geometry}
+\usepackage[colorlinks=true,allcolors=blue]{hyperref}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{proposition}[theorem]{Proposition}
+\newcommand{\E}{\mathbb E}
+\newcommand{\PP}{\mathbb P}
+\newcommand{\R}{\mathbb R}
+\newcommand{\Var}{\operatorname{Var}}
+\newcommand{\tr}{\operatorname{tr}}
+\newcommand{\op}{\mathrm{op}}
+\newcommand{\HS}{\mathrm{HS}}
+\newcommand{\one}{\mathbf 1}
+\newcommand{\av}[1]{\langle #1\rangle}
+\newcommand{\dd}{\,\mathrm d}
+\numberwithin{equation}{section}
+\setlength{\emergencystretch}{1em}
+\newcommand{\Cov}{\operatorname{Cov}}
+\newcommand{\sgn}{\operatorname{sgn}}
+\title{Adding a single Gaussian bond can move the half level in either direction}
+\author{EA project research notes}
+\date{December 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+We give two different single-edge additions to the same spanning tree of a square grid. For one addition the Gaussian noise needed to halve the ground-state relative-spin correlation goes up, and for the other it goes down. Both changes are by a nonvanishing fraction of the original threshold as the probe distance tends to infinity. The distance is unchanged in both additions. The proof compares the boundary density of two equal paths with a loss of sign correlation caused by a much longer competing path.
+\end{abstract}
+
+\section{A comparison at a fixed level}
+Let $J$ be independent standard Gaussian edge weights, with no external field or boundary constraint. For distinct vertices $x,y$ let $f_G(J)$ be the product of their spins in a maximizer of $\sum_{ij\in E(G)}J_{ij}\sigma_i\sigma_j$. On a finite connected graph this is well defined almost surely. Write
+\[
+ J^\theta=J\cos\theta+Z\sin\theta,\qquad
+ C_G(p)=\E f_G(J)f_G(J^\theta),\qquad p=1-\cos\theta,\quad
+ 0\le\theta\le\pi/2 ,
+\]
+where $Z$ is an independent copy. Let $p_*(G)$ be the solution of $C_G(p)=1/2$. The solution exists uniquely by the sign gauge at one probe and the Hermite formula $C_G(p)=\E(1-p)^{D_G}$ with $D_G$ a positive integer sampled from the squared orthonormal coefficients.
+
+\begin{theorem}\label{t:non}
+There is a numerical $\delta>0$ such that for every sufficiently large even $d$, some square grid has a spanning tree $T$, vertices $x,y$ and two missing grid edges $e_+,e_-$ with
+\[
+ p_*(T+e_+)\ge (1+\delta)p_*(T),\qquad
+ p_*(T+e_-)\le (1-\delta)p_*(T).
+\]
+In the full square and all three subgraphs the distance between $x$ and $y$ is $d$. All edge weights, including the new ones, have the same independent standard Gaussian law.
+\end{theorem}
+
+We use only products of two prescribed spins. No assertion about monotonicity of the curve averaged over all pairs follows from these examples.
+
+\section{One path and two paths}
+
+On a path of length $n$ the effective coupling, defined as half the difference of the best scores at terminal products $+1$ and $-1$, is
+\[
+ U_n=\left(\prod_{i=1}^n\sgn J_i\right)\min_{1\le i\le n}|J_i| .
+\]
+Indeed one can satisfy all edges or must leave a weakest one unsatisfied. In parallel the two effective couplings add. Pendant trees do not affect the terminal product since all their edges can be satisfied for each value of the attaching spin. On the single path of length $d$ the correlation is $(1-2\theta/\pi)^d$ by independence and the uniform polar angle of $(J_i,Z_i)$. Its half level is
+\[
+       a=2^{-1/d},\qquad\theta_0=\tfrac{\pi}{2}(1-a),\qquad
+       p_0=1-\cos\theta_0\sim\frac{\pi^2\log^2 2}{8d^2}.
+\]
+
+\subsection{An equally long competitor}
+Let $U_d,\widetilde U_d$ be independent path couplings. With $\phi$ the standard normal density and $Q(t)=\PP(|J_1|>t)$ for $t\ge0$, the common density is
+\[
+ g_d(u)=d\phi(u)Q(|u|)^{d-1}.
+\]
+For $F=U_d+\widetilde U_d$ the density at zero is
+\begin{equation}\label{e:dens}
+ \int g_d(u)^2\dd u\le \frac{d^2\phi(0)}{2d-1}.
+\end{equation}
+Use $\phi(u)\le\phi(0)$ on one factor and integrate by $Q'(t)=-2\phi(t)$ on $t>0$.
+
+The gradient of $F$ has length $\sqrt 2$ almost everywhere, since in each path precisely the weakest edge has a nonzero derivative, of absolute value one. Along the Gaussian rotation its velocity conditional on the current input is thus $N(0,2)$ at every fixed angle. Approximate the sign function by the clipped linear ramp of slope $1/\varepsilon$ between $-\varepsilon$ and $\varepsilon$. Integrate the absolute derivative of the ramp along the rotation. Piecewise linearity and Lipschitz continuity justify absolute continuity, and Fubini permits the use of the gradient at almost every angle. Letting $\varepsilon\downarrow0$ and using continuity of the density of $F$ gives
+\[
+ 1-C_{d,d}(1-\cos\theta)
+   =\E|\sgn F(J)-\sgn F(J^\theta)|
+   \le \frac{4\theta}{\sqrt\pi}\int g_d(u)^2\dd u .
+\]
+Here $C_{d,l}$ denotes the correlation for parallel paths of lengths $d,l$. Consequently
+\begin{equation}\label{e:up}
+ \limsup_{d\to\infty}(1-C_{d,d}(p_0))
+     \le \lim_{d\to\infty}\frac{\sqrt2\,d^2}{2d-1}(1-a)
+     =\frac{\log 2}{\sqrt2}<\frac12 .
+\end{equation}
+
+\subsection{A much longer competitor}
+Set $K=64$ and $l=Kd$. Work at $\theta=\theta_0$ and put $\rho=\cos\theta$, $\sigma=\sin\theta$. Given all paired magnitudes, let
+\[
+ r_i=\tanh(\rho |J_i J_i^\theta|/\sigma^2).
+\]
+For each edge this is its conditional sign correlation, by dividing Gaussian densities. Conditional sign pairs are independent across edges and have fair marginals. Moreover $0\le r_i\le1$ and $\E r_i=a$. Denote by $R_d,R_l$ the products of the $r_i$ on the two paths. Write $A,A'$ for the events that the shorter path has larger minimum magnitude in the respective copies. The stronger path alone decides the sign of the sum, so
+\begin{equation}\label{eq:two}
+ C_{d,l}(p_0)=\E[R_d\one_{A\cap A'}]
+                    +\E[R_l\one_{A^c\cap(A')^c}]
+ \le \tfrac12-\E[R_d\one_{A^c}]+2^{-K}.
+\end{equation}
+The mixed terms vanish by fairness. To lower bound the loss, choose an index $i$ of the short path and impose
+\[
+    \frac1{2Kd}\le J_i\le\frac1{Kd},\qquad 1\le Z_i\le2,
+    \qquad |J_j|>\frac1{Kd}\quad(j\ne i)
+\]
+on the two paths together. These events for different $i$ are disjoint and imply $A^c$. For large $d$ one has $\rho\ge1/2$ and $1/d\le \sigma\le2/d$ since $d\sigma\to\pi\log 2/2$. On the displayed event $J_i^\theta\ge1/d$, hence $r_i\ge\tanh(1/(16K))\ge1/(32K)$. The two conditions on $i$ have probability at least $1/(200Kd)$, using $\phi(1)$ and $\phi(2)$ as lower density bounds. The other short edges contribute at least
+\[
+   \left(a-\frac1{Kd}\right)^{d-1}\ge \frac14
+\]
+for large $d$, by independence and $\PP(|J_j|\le t)\le t$. The probability of the required long-edge magnitudes is at least $(1-1/(Kd))^{Kd}\ge1/4$. Summing over the $d$ choices gives
+\begin{equation}\label{e:down}
+      \E[R_d\one_{A^c}]\ge\frac1{102400 K^2}>2^{-K}.
+\end{equation}
+Thus \eqref{eq:two} gives a strictly positive numerical gap below one half, uniformly for large $d$.
+
+\section{The square and the fractional gap}
+\begin{proof}[Proof of Theorem~\ref{t:non}]
+Set $m=d/2$, $x=(0,0)$ and $y=(m,m)$. Take the two arcs along the boundary of $[0,m]^2$ joining them. A third path goes from $x$ to $(-1,0)$, then to $(-1,L)$, $(m,L)$ and $y$, using straight segments, where $L=Kd/2-1$. It has length $2L+2=Kd$. The three paths are internally disjoint and lie in $[-1,L]^2$. The lattice distance is $d$.
+
+Remove one edge $e_+$ from the second path and one $e_-$ from the third. The union is now a tree on its vertices. Attach all remaining vertices by adding one at a time along an edge to a vertex already present, producing a spanning tree $T$. Each separate restoration leaves the two indicated parallel paths and pendant trees. Thus $p_*(T)=p_0$ and the signed correlation gaps follow from \eqref{e:up} and \eqref{e:down}.
+
+For the claimed fractional changes let $t=-\log(1-p)$. The derivative of $C_G(1-e^{-t})$ with respect to $\log t$ has absolute value $\E[tD_G e^{-tD_G}]\le1/e$. Hence a uniform positive correlation gap requires a uniform positive change in $\log t$. Since $p_0\to0$ and $1-e^{-t}\sim t$ at zero, monotonicity gives the two fractional bounds after decreasing $\delta$.
+\end{proof}
+
+The example excludes an argument that would restore edges one at a time using a universal ordering of pair thresholds. It leaves open comparisons that use the location or density of the restored edges, an average over probe pairs, or quantitative estimates on the effective interactions.
+\end{document}

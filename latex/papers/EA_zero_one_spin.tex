@@ -1,0 +1,215 @@
+\documentclass[11pt]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,microtype}
+\usepackage[a4paper,margin=1.04in]{geometry}
+\usepackage[colorlinks=true,allcolors=blue]{hyperref}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{proposition}[theorem]{Proposition}
+\newcommand{\E}{\mathbb E}
+\newcommand{\PP}{\mathbb P}
+\newcommand{\R}{\mathbb R}
+\newcommand{\C}{\mathbb C}
+\newcommand{\one}{\mathbf 1}
+\newcommand{\av}[1]{\langle #1\rangle}
+\newcommand{\dd}{\,\mathrm d}
+\newcommand{\op}{\mathrm{op}}
+\newcommand{\HS}{\mathrm{HS}}
+\newcommand{\tr}{\operatorname{tr}}
+\newcommand{\dist}{\operatorname{dist}}
+\newcommand{\Lip}{\operatorname{Lip}}
+\newcommand{\GG}{\mathsf{GG}}
+\newcommand{\pn}[1]{\|#1\|_{2,n}}
+\newcommand{\sgn}{\operatorname{sgn}}
+\numberwithin{equation}{section}
+\setlength{\emergencystretch}{1em}
+\title{Choosing one spin to orient the zero-field cascade\\
+\large A local variational formula using only two-spin correlations}
+\author{EA project research draft}
+\date{19 December 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+For a typical zero-field Gaussian Edwards--Anderson system in high dimension, maximize over the immediate neighbors the mean squared two-spin correlation of one site with the neighbors of a prescribed center. The maximum differs by a vanishing amount from the Gibbs mean of the absolute local overlap. Conditioning on the maximizing spin being positive gives the nonnegative SK cascade in the annealed local limit. In the low-temperature regime one can find very many near-maximizers with mutual absolute spin correlations close to one. The choice uses the disorder alone. The proof combines selection in the gauge of a thermal sample with coherence of three overlap signs.
+\end{abstract}
+
+\section{A variational formula}
+Take products of $d$ cycles of lengths at least two, with degree $m$, independent centered Gaussians of variance $\beta^2/m$ on the undirected nearest-neighbor edges in the Gibbs exponent, and no external fields. Fix $\beta>0$. Write $\av{\cdot}$ for the Gibbs expectation at fixed disorder $w$, including independent samples as required, and $\E$ for disorder expectation. At a prescribed center $x$ put
+\begin{equation*}
+ R_x^{ab}=m^{-1}\sum_{j\sim x}\sigma_j^a\sigma_j^b,\qquad
+ X_z^{ab}=\sigma_z^a\sigma_z^b,\qquad
+ A_x=\av{|R_x^{12}|}.
+\end{equation*}
+
+Use either $W=1$ or $W=\lceil\log d\rceil$ and define
+\begin{equation*}
+ C_x(z)=m^{-1}\sum_{j\sim x}\av{\sigma_j\sigma_z}^2,\qquad
+ D_x=\{z:\dist(x,z)=W\}.
+\end{equation*}
+By independence of the replicas, $C_x(z)=\av{X_z^{12}R_x^{12}}\le A_x$ for every $z$. Moreover by reversal symmetry $\av{\sigma_j\sigma_z}=\av{\sigma_j\mid \sigma_z=+1}$, so this statistic is the mean square of the magnetizations of the neighbors with that one spin fixed.
+
+\begin{theorem}\label{t:one}
+Assume the local cascade, coherent sign and selection results of \cite{local,sign,tilt,two}. Uniformly in the side lengths,
+\begin{equation}\label{e:one}
+ \E\left(A_x-\max_{z\in D_x}C_x(z)\right)\longrightarrow0 .
+\end{equation}
+Select any maximizing site $z=z(w)$ measurably from the disorder. Under independent samples from the Gibbs measure conditioned on $\sigma_z=+1$, the array $R_x$ converges in finite-dimensional distributions after disorder averaging to the nonnegative SK cascade at $\beta$. In particular
+\begin{equation*}
+ \lim_d \E\max_{z\in D_x} C_x(z)=\int t\,\mu_\beta(\dd t)
+\end{equation*}
+with $\mu_\beta$ the SK Parisi measure.
+\end{theorem}
+
+\begin{theorem}\label{t:many}
+If $\beta>1$, fix any $0<\eta<1$ and set
+\begin{equation*}
+ N_d=\begin{cases}
+ \lfloor d^{1-\eta}\rfloor & W=1,\\
+ \lfloor\exp(\log^2 d/256)\rfloor & W=\lceil\log d\rceil .
+ \end{cases}
+\end{equation*}
+For every fixed $\epsilon>0$, with disorder probability tending to one there is a subset $Z$ of $D_x$ with $|Z|\ge N_d$ satisfying
+\begin{equation}\label{e:many}
+ C_x(z)\ge A_x-\epsilon,\qquad
+ |\av{\sigma_z\sigma_{z'}}|\ge1-\epsilon
+ \quad(z,z'\in Z).
+\end{equation}
+\end{theorem}
+
+
+\section{Removing the first sample from the choice}
+Assume $\beta>1$. By the local input, the law of $|R_x^{12}|$ converges to $\mu_\beta$ with $\mu_\beta\{0\}=0$. Write
+\begin{equation*}
+ p_x(z)=\av{\one_{\{X_z^{12}\ne \sgn R_x^{12}\}}}
+\end{equation*}
+with $\sgn(0)=0$, so the error includes ties. We prove a stronger simultaneous assertion than \eqref{e:many}.
+
+\begin{lemma}\label{l:many}
+For $N_d$ as in Theorem~\ref{t:many},
+\begin{equation}\label{e:err}
+ \E \min_{\substack{Z\subset D_x\\|Z|=N_d}}\max_{z\in Z}p_x(z)\longrightarrow0.
+\end{equation}
+\end{lemma}
+\begin{proof}
+Take a further Gibbs sample, numbered zero, independently given the disorder. For $W=\lceil\log d\rceil$ use the selection theorem of \cite[Section 6]{tilt} with this anchor, a path of length zero, and a fixed threshold $q>0$. With probability tending to one over the disorder and anchor, there are at least $N_d$ sites $z\in D_x$ for which
+\begin{equation}\label{e:anchor}
+ \av{\one_{\{|R_x^{01}|\ge q,\,X_z^{01}\ne\sgn R_x^{01}\}}}_{1}
+      \le d^{-b_q}
+\end{equation}
+where the subscript means only sample one is averaged. The same holds with sample two in its place. The exponent $b_q$ need only be positive. The number exponent can be taken independent of $q$. In the cited proof the contact bound $d^{-W/8}$ at $W=\lceil\log d\rceil$ loses at most a polynomial factor. Thus one can use $\kappa=1/16$ there and, for example, $1/256$ here, irrespective of the smaller tilt amplitude chosen for a given $q$.
+
+For $W=1$, use instead \cite[Theorem 1.1]{two} with the single reference $\sigma^0$ and the target $\sgn R_x^{01}$, with the sign of zero assigned arbitrarily. Thus there are $N_d$ sites for which
+\begin{equation*}
+ \av{\one_{\{\sigma_z^1\ne \sgn R_x^{01}\}}}_1
+\end{equation*}
+has maximum tending to zero in expectation. In this statement one may include ties in the error since the ordinary tie probability tends to zero. The same sites have the same error for sample two. Here the prediction uses the single spin $\sigma_z^1$ and the previous construction uses $X_z^{01}=\sigma_z^0\sigma_z^1$. Their common factor $\sigma_z^0$ cancels when multiplying two predictions.
+
+Condition on disorder and sample zero, and let $D(w,\sigma^0)$ be the conditional probability that some magnitude among $R_x^{01},R_x^{02},R_x^{12}$ is smaller than $q$, or the product of the three values is nonpositive. The coherent sign theorem of \cite{sign} gives
+\begin{equation*}
+ \limsup_d \E\av{D(w,\sigma^0)}_0\le 3\mu_\beta([0,q]).
+\end{equation*}
+On the complement of this failure, if the two anchor predictions at $z$ are correct, then
+\begin{equation*}
+ X_z^{12}=\sigma_z^1\sigma_z^2=X_z^{01}X_z^{02}
+   =\sgn R_x^{01}\sgn R_x^{02}=\sgn R_x^{12}.
+\end{equation*}
+Hence every $z$ satisfying \eqref{e:anchor} has $p_x(z)\le D(w,\sigma^0)+2d^{-b_q}$. The left side is a function of $w,z$ alone, evaluated at the selected site. This uses independence of the two fresh samples from sample zero conditional on the disorder. For immediate neighbors the same estimate holds with $2d^{-b_q}$ replaced by twice the maximum error in the preceding display. There is no need to take a union bound over the selected sites. Off the high probability event use the trivial bound one. The left side of \eqref{e:err} therefore has upper limit at most $3\mu_\beta([0,q])$. Send $q$ to zero.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{t:many}]
+Choose a minimizing set of sites in \eqref{e:err} as a function of the disorder, using any fixed tie rule. We have
+\begin{align*}
+ 0\le A_x-C_x(z)
+ &=\av{|R_x^{12}|-X_z^{12}R_x^{12}}\le2p_x(z),\\
+ 1-\av{\sigma_z\sigma_{z'}}^2
+ &=1-\av{X_z^{12}X_{z'}^{12}}\le2(p_x(z)+p_x(z')).
+\end{align*}
+Apply Lemma~\ref{l:many} and Markov's inequality to the maximum error on this set.
+\end{proof}
+
+
+\section{The pinned local Gibbs measure}
+Let $G_w$ denote the original Gibbs measure and let $z$ be any site chosen from the disorder alone. The one-spin pinned Gibbs measure is exactly
+\begin{equation*}
+ G_w^{z,+}(\dd\sigma)=2\one_{\{\sigma_z=+1\}}G_w(\dd\sigma).
+\end{equation*}
+Indeed $G_w(\sigma_z=+1)=1/2$ at every fixed disorder by global spin reversal, including for the disorder-dependent choice. Its partition sum is half that of $G_w$. If $\sigma$ has law $G_w$, the whole configuration $\widehat\sigma=\sigma_z\sigma$ has law $G_w^{z,+}$. The two preimages of each pinned configuration are reversals of each other and have equal Gibbs mass. Applying this rule separately to independent samples preserves their conditional independence.
+
+\begin{proof}[Proof of Theorem~\ref{t:one}]
+For $\beta>1$, equation \eqref{e:one} follows from Lemma~\ref{l:many} and the first inequality in the last proof. For $\beta\le1$, the limit of $\E A_x$ is zero by the local law, so the conclusion follows from $0\le C_x(z)\le A_x$.
+
+Use the coupling just described for a maximizing site. For any two different labels the pinned local overlap is $\widehat R_x^{ab}=X_z^{ab}R_x^{ab}$, with magnitude unchanged. Thus
+\begin{equation}\label{e:opt}
+ \av{\big|\widehat R_x^{12}-|R_x^{12}|\big|}
+ = A_x-C_x(z)
+ = 2\av{(-\widehat R_x^{12})_+}.
+\end{equation}
+Here the expectation is taken in the coupling. Its disorder average tends to zero, also for any fixed finite list of label pairs by addition. The local input \cite{local} gives the cascade law for the magnitudes. This proves the asserted annealed limit. The first-moment formula follows by boundedness.
+\end{proof}
+
+
+\section{Prescribed spins and interaction fields}
+For $\beta>1$ we describe the joint limit at any fixed number $h$ of distinct deterministic sites $u_1,\ldots,u_h$ at distances $d^{o(1)}$ from $x$. The interaction field at $u$ in sample $a$ is
+\begin{equation*}
+ H_u^a=\sum_{j\sim u} w_{uj}\sigma_j^a .
+\end{equation*}
+Choose the maximizing site in Theorem~\ref{t:one} outside $\{u_1,\ldots,u_h\}$, breaking ties by a fixed ordering. The variational limit \eqref{e:one} still holds by Lemma~\ref{l:many}. The restriction ensures that a spin observed in the limit is distinct from the one fixed to be positive.
+
+For a precise description, let $Q$ have the nonnegative SK cascade law with diagonal one. Given $Q$, use independent centered Gaussian rows $(Z_i^a)_{a\ge1}$ for $i\le h$, of covariance $\beta^2 Q$. Write
+\begin{equation*}
+ L_a=\prod_{i=1}^h\cosh Z_i^a,\qquad
+ \mathcal D=\lim_{M\to\infty}\frac1M\sum_{a=1}^M L_a.
+\end{equation*}
+This limit exists almost surely and in $L^2$ by exchangeability and the finite second moment, and is at least one. For a test of the first $r$ labels define the law by first weighting $(Q,Z)$ by
+\begin{equation}\label{e:density}
+ \mathcal D^{-r}\prod_{a=1}^r L_a,
+\end{equation}
+then sampling spins independently given the fields with probabilities $\exp(\sigma Z_i^a)/(2\cosh Z_i^a)$ for $\sigma\in\{-1,1\}$. These densities are normalized on every restriction. Indeed the marked rows are exchangeable, and conditionally on the directing law of the sequence of field columns the $L_a$ are independent with mean $\mathcal D$. Consistency on the joint overlap and field restrictions will also follow from the proof below.
+
+\begin{theorem}\label{t:spin}
+Assume in addition the bare deletion estimate of \cite{window} and the spatial result of \cite{power}. For the pinned Gibbs measure just defined, the array of overlaps $R_x$, the spins and the fields at $u_1,\ldots,u_h$ converge jointly after disorder averaging to the law \eqref{e:density} with the indicated conditional spins and with overlap coordinate $Q$. Any fixed number of other overlap positions within distance $d^{o(1)}$ from $x$ may be included, all with the same limiting array.
+\end{theorem}
+
+\begin{proof}
+First use the ordinary system without pinning. Remove the $h$ tested sites, writing $D$ for this set. In the exterior system take independent samples indexed by $a\ge1$ and for each relevant position $v$ write
+\begin{equation*}
+ R_{v,D}^{ab}=m^{-1}\sum_{j\sim v,\ j\notin D}\sigma_j^a\sigma_j^b .
+\end{equation*}
+These exterior arrays at all relevant positions, including $u_i$, have a common signed cascade limit $\mathcal T^{ab}=\xi_a\xi_b Q^{ab}$, with independent fair signs independent of $Q$.
+
+To verify the last assertion, use first the projected records with the spectral projector $P=\one_{\{|S|\ge d^{-1/4}\}}$ of \cite[Lemma 3.2]{window}, where $S$ is simple random walk. Extend the deleted spins by plus. The bare comparison applies to any fixed number of clipped $P S X$ entries on a fixed number of labels. The ordinary $L^2$ error with respect to $S X$ at a prescribed site is at most $d^{-1/4}$ by translation invariance and the spectral bound. The same error tends to zero in the exterior system by the following elementary estimate.
+
+Conditional on exterior disorder, let $J$ be the energy in the exponent from fresh internal and crossing bonds and let $L(\sigma)=2^{-h}\sum_\tau e^{J(\sigma,\tau)}$ for an exterior configuration $\sigma$ and deleted spins $\tau$. The full marginal of $r$ exterior samples relative to the exterior law has density $\prod_{a=1}^r L(\sigma^a)/\av{L}_D^r$ with the denominator written here as the $r$th power of the one-sample exterior average. The fresh bond mean of its logarithm is at least $-r h\beta^2/2$, since $L\ge1$ by Jensen and $\E_{\rm fresh}\av{L}_D\le e^{h\beta^2/2}$. Thus the averaged density is at least $e^{-rh\beta^2/2}$. Extending by plus changes the raw entry by at most $2h/m$ and a projected one by at most $2\sqrt{h\operatorname{rank}(P)/|V|}$, tending to zero by the projection estimate. Applying the density bound to errors of the extended samples proves the claim. The local law and \cite{power} now identify the signed limit.
+
+For the full ordinary model, set internal bonds in $D$ to zero first. Their expected sum of absolute values is $O_h(m^{-1/2})$, so this changes the finite-sample law in total variation by $o(1)$ after averaging, by the uniform bound on the change of the exponent and bounded convergence in probability. Their contributions to the tested fields also vanish. Conditional on the exterior samples, the crossing fields $Z_i^a$ are independent centered Gaussian rows of covariance $\beta^2 R_{u_i,D}$. The diagonal here is the fraction of neighbors retained. Thus these rows jointly with the exterior overlaps converge on every fixed set of labels to Gaussian rows of covariance $\beta^2\mathcal T$ conditional on $\mathcal T$. This follows directly by their conditional characteristic functions.
+
+Restoring the tested spins exactly amounts to using the weight \eqref{e:density}, with the finite-system fields and $\mathcal D$ replaced by the exterior Gibbs expectation of $L$ at fixed disorder, and then sampling the spins by the displayed probabilities. The exterior overlap and restored overlap differ by at most $h/m$. Replace the denominator before taking powers by an empirical average from $M$ further labels. Its $L^2$ error is $O_h(M^{-1/2})$ by conditional independence, since each $L_a$ has uniformly bounded moments of every fixed order by the Gaussian variance bound. The inverse $r$th power is $r$-Lipschitz on $[1,\infty)$, so Cauchy--Schwarz and the uniform second moment of $\prod_{a=1}^r L_a$ give an $O_{h,r}(M^{-1/2})$ error against any bounded test of norm at most one. For fixed $M$ we can take the limit by the finite-array convergence and uniform integrability. Letting $M$ tend to infinity gives the claimed weighted law with $\mathcal T$ in place of $Q$. The normalized densities for different label counts are consistent on the tested variables by this construction as limits of consistent finite laws.
+
+Now choose the maximizing site $z$ with the indicated exclusions. By \eqref{e:opt}, for a fixed pair $a,b$,
+\begin{equation*}
+ \E\av{\one_{\{X_z^{ab}\ne \sgn R_x^{ab}\}}}\longrightarrow0 .
+\end{equation*}
+Indeed bound the error with $|R_x^{ab}|>\eta$ by the mean deficit divided by $2\eta$, then send $\eta$ to zero using absence of mass at zero. We use the sign of a tie arbitrarily in what follows. Relative to a first sample, pinning all samples multiplies their tested spins and fields by
+\begin{equation*}
+ \sigma_z^a=\sigma_z^1 X_z^{1a},
+\end{equation*}
+and multiplies overlaps by $X_z^{ab}$. For any fixed label count the relative factors can therefore be replaced by the corresponding local overlap signs, using one for $a=1$.
+
+The remaining common sign $\sigma_z^1$ can be omitted in the annealed joint law. Indeed changing the signs of the spins at all tested sites in every sample, and changing the bonds by that site gauge, leaves the annealed ordinary law unchanged. It fixes the chosen $z$ since all $C_x(z')$ are gauge invariant and the tie rule is fixed. It fixes the spin at $z$ and all overlaps, and simultaneously negates all tested fields and spins. Thus their law is symmetric under that inversion even conditional on the common sign and overlap data.
+
+In the ordinary limit the relative factors are $\xi_1\xi_a$ almost surely for all fixed $a$, since the weight \eqref{e:density} is absolutely continuous with respect to the unweighted law and the off-diagonal overlaps have no zero magnitude there. The signed Gaussian rows can be generated from the nonnegative-covariance rows by multiplying column $a$ by $\xi_a$, and the spins transform in the same way. None of the hyperbolic cosine factors, including the empirical normalization, changes. Multiplication by the relative factors therefore leaves just the common sign $\xi_1$ on Gaussian rows and spins, which preserves their law by simultaneous symmetry. The pinned overlap is $Q$. This proves Theorem~\ref{t:spin}.
+\end{proof}
+
+\paragraph{Extent of the conclusion.}
+The pin is chosen separately for the prescribed local region and may depend on the full disorder. No single site orienting the overlap everywhere on a growing torus is asserted.
+
+\begin{thebibliography}{9}\small
+\bibitem{local} EA project. \texttt{EA\_zero\_RPC.tex}.
+\bibitem{sign} EA project. \texttt{EA\_zero\_power\_cascade.tex}.
+\bibitem{tilt} EA project. \texttt{EA\_zero\_lifted\_tilt.tex}.
+\bibitem{window} EA project. \texttt{EA\_zero\_windows.tex}.
+\bibitem{power} EA project. \texttt{EA\_zero\_power\_windows.tex}.
+\bibitem{two} EA project. \texttt{EA\_zero\_two\_pins.tex}.
+\end{thebibliography}
+\end{document}

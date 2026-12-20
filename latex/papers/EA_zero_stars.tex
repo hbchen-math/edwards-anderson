@@ -1,0 +1,183 @@
+\documentclass[11pt]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,microtype}
+\usepackage[a4paper,margin=1.04in]{geometry}
+\usepackage[colorlinks=true,allcolors=blue]{hyperref}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{proposition}[theorem]{Proposition}
+\newcommand{\E}{\mathbb E}
+\newcommand{\PP}{\mathbb P}
+\newcommand{\R}{\mathbb R}
+\newcommand{\C}{\mathbb C}
+\newcommand{\one}{\mathbf 1}
+\newcommand{\av}[1]{\langle #1\rangle}
+\newcommand{\dd}{\,\mathrm d}
+\newcommand{\op}{\mathrm{op}}
+\newcommand{\HS}{\mathrm{HS}}
+\newcommand{\tr}{\operatorname{tr}}
+\newcommand{\dist}{\operatorname{dist}}
+\newcommand{\Lip}{\operatorname{Lip}}
+\newcommand{\GG}{\mathsf{GG}}
+\newcommand{\pn}[1]{\|#1\|_{2,n}}
+\newcommand{\sgn}{\operatorname{sgn}}
+\numberwithin{equation}{section}
+\setlength{\emergencystretch}{1em}
+\title{Rare discrepancies of the one-step overlap at zero field\\
+\large Two stars shifted along the distinguished sample}
+\author{EA project research draft}
+\date{19 December 2026}
+\begin{document}
+\maketitle
+
+\begin{abstract}
+We remove one averaging step from the polynomial bound on rare discrepancies of clipped overlaps. Two small deterministic shifts in the gauge of a thermal sample give two hyperbolic functions of the actual neighboring overlaps. A path with very small bonds couples the shifts. Two derivatives in its effective correlation suffice to generate every mixed monomial of even total degree. The extension uses Gaussian temperature continuation and a change of the distinguished pair in a biased law from the companion proofs.
+\end{abstract}
+
+\section{Result}
+
+Use the Gaussian model at zero field on products of $d$ cycles of arbitrary sides at least two. Each undirected nearest-neighbor edge occurs once. The degree is $m\in[d,2d]$, and the independent bonds in the exponent have variance $\beta^2/m$ and mean zero, for $\beta>0$ fixed. Let $S$ be the simple walk matrix,
+$X_i^{ab}=\sigma_i^a\sigma_i^b$ for independent thermal samples given disorder, and $R^{ab}=SX^{ab}$. Let $\pi$ clip to $[-q_*,q_*]$ for $q_*$ the maximum of the support of the zero-field SK Parisi measure $\mu$.
+
+\begin{theorem}\label{th:rare}
+With the local input and the companion estimates of \cite{windows,rare}, for every $t>0$ and $\epsilon\in(0,1)$ there is $c>0$ such that
+\begin{equation*}
+ \sup_{\dist(x,y)\le c\log d}
+ \PP\big(|\pi(R_x^{12})-\pi(R_y^{12})|\ge t\big)=o(d^{-1+\epsilon}).
+\end{equation*}
+\end{theorem}
+
+The earlier estimate \cite[Theorem 1.1]{rare} concerns $S^2 X$. The local input does not give a rate for replacing $S^2X$ by $SX$. Here the last factor $S$ is produced directly by a deterministic tilt on an entire star. We use a fixed number of labels at a time.
+
+\section{An identity after deletion}
+
+Take distinct poles $x,y$ and a geodesic between them, with vertex set $B$ of size $k\le c_1\log d$. Choose $0<\xi<1/100$ and set $P=\one_{\{|S|\ge d^{-1/2+\xi}\}}$, $Y=[PSX]_{[-1,1]}$. The bracket is entrywise clipping. We write $\E_0$ for the ordinary law and $\E_B$ for the law with $B$ deleted and spins on $B$ extended by plus. Write
+\begin{equation*}
+ U^{ab}=m^{-1}\sum_{j\sim x,\ j\notin B}X_j^{ab},\qquad
+ V^{ab}=m^{-1}\sum_{j\sim y,\ j\notin B}X_j^{ab},\qquad
+ L_{ab}=(U^{ab},V^{ab}).
+\end{equation*}
+An old mark $F$ is a function of $Y_x,Y_y$ on the first $l$ labels with $|F|\le1$, $\Lip(F)\le d^5$ in the maximum norm. Use $F^\circ$ for the mark with every spin on $B$ set to plus.
+
+For $|s|,|t'|,|h|\le1/2$ define
+\begin{align*}
+ f_{s,t',h}(u,v)
+ &=\cosh(su)\cosh(t'v)\big(1+h\tanh(su)\tanh(t'v)\big),\\
+ Z(\sigma^1)&=\av{f_{s,t',h}(L_{1,*})}_*,\qquad
+ D_l=\frac{\prod_{a=2}^l f_{s,t',h}(L_{1a})}{Z(\sigma^1)^l}.
+\end{align*}
+Here the star denotes one independent exterior sample at the same exterior disorder, keeping $\sigma^1$ fixed. These weights are used inside the exterior model. We have $\E_B D_l=\E_B Z^{-1}$, bounded above and below by positive numerical constants.
+
+\begin{lemma}\label{lem:identity}
+For sufficiently small $c_1=c_1(\beta,\xi)>0$, every fixed $l$, and some $b>0$,
+\begin{equation}\label{eq:small}
+ \left|\E_B (F^\circ-\E_0 F)D_l\right|\le e^{-d^b}
+\end{equation}
+uniformly for $|s|,|t'|\le1/2$ and $|h|\le h_*=(\tanh(1/d))^{k-1}$.
+\end{lemma}
+
+\begin{proof}
+First fix the first spin configuration $\omega$ formally. On each edge $ij$ of the path specify the bond $b_{ij}\omega_i\omega_j$, with $|b_{ij}|\le1/d$ and $\prod_{ij}\tanh b_{ij}=h$. Every $|h|\le h_*$ is available by varying one bond. Set any unused internal bonds to zero. On exterior edges from $x$ shift the Gaussian means to $s\omega_x\omega_j/m$ and on those from $y$ to $t'\omega_y\omega_j/m$. Do not change the means on other crossing edges. Give all crossing edges standard deviation $a/\sqrt{km}$. With this law, denote by $g(a)$ the expectation of $F^\circ-\E_0 F$ times $\one_{\{\sigma^1=\omega\}}$, summed over all $\omega$ with the corresponding choices of disorder.
+
+For $a_*=\beta\sqrt k$ and $1-d^{-1}\le a/a_*\le1$, the net and concentration argument of \cite[Section 3]{windows} at the smaller rank in \cite[Lemma 2.1]{rare} gives $|g(a)|\le e^{-d^{1.5\xi}}$. We detail the changes caused by the dependence on the first spin. In the original expectation the sum over $\omega$ retains just $\omega=\sigma^1$. Use smooth bumps of width $e^{-d^{1.7\xi}}$ for the internal bonds, centered as specified. Their density ratio in the gauge of the first replica is independent of $\omega$ if the bumps are symmetric. The crossing density ratio in standardized gauged coordinates $z$ is
+\begin{equation*}
+ L(z)=r^{-N}\exp\left(-|z-\delta|^2/(2r^2)+|z|^2/2\right),
+ \qquad r=a/a_*,\quad N\le km .
+\end{equation*}
+Here $\delta$ is the vector of standardized mean shifts with the gauge signs removed and $|\delta|\le C_\beta$. This test too is independent of $\omega$ after gauging. Multiply by a smooth cutoff equal to one on $|\delta\cdot z|\le d^{1.8\xi}$ and $\max_e |z_e|\le d$, and zero beyond twice these bounds. The resulting density factor and first derivatives are bounded by $\exp(C_\beta k+C_\beta d^{1.8\xi})$ times a polynomial since $r\le1$. Together with the bumps this fits the norm bound $\exp(d^{1.9\xi})$ in the cited argument. To bound the cutoff loss, $\delta\cdot z$ has Gaussian concentration in the one-sample gauge. Its mean is bounded by $C_\beta$ since on each edge the standardized mean is at most $\beta/\sqrt m$ by Gaussian integration by parts on the thermal edge sign. Individual coordinate magnitudes have the original Gaussian tails. As $L\le e^{C k+C|\delta\cdot z|}$, Cauchy--Schwarz absorbs the bump norm and gives loss $o(e^{-d^{1.5\xi}})$. Replacing $F$ by $F^\circ$ costs an exponentially small amount by the deterministic projection bound and the same norms.
+
+For clarity, replacing the internal bumps by point values after summing the anchor costs at most $C_l k^2 e^{-d^{1.7\xi}} e^{C_l k}$, as follows. Conditional on exterior disorder use the exterior Gibbs law and independent uniform spins on $B$ as prior $P_0$. The deterministic part $J_\omega$ of the incident exponent is bounded by a constant for every sample. The random part is $a y\cdot z(\sigma)$ with standard Gaussian $y$ and $|z(\sigma)|\le1$ using the vector of crossing edge signs divided by $\sqrt{km}$. For each choice of $\omega$ the Gibbs mass of the anchor has expectation at most $P_0(\omega)e^{C(1+a^2)}$ by Jensen's bound on the partition sum. A bond derivative of the anchored expectation has absolute value at most $4l$ times that anchor mass before averaging. Summing $P_0(\omega)$ gives one. This proves the stated starting bound.
+
+We next justify continuation for the sum over anchors. In Theorem 2.1 and Lemma 3.1 of \cite{windows}, replace the prior for each term by $P_\omega$ proportional to $P_0 e^{J_\omega}$, with $P_\omega(\omega)\le C P_0(\omega)$. The real observable is bounded by $2\one_{\{\sigma^1=\omega\}}$. In the contour proof, writing $a$ for the positive real part, the bound $2^{l+1}$ for the complex replica integral is improved to
+\begin{equation*}
+ 2^{l+1} P_\omega(\omega)
+ \exp\big(a y\cdot(z(\omega)-P_\omega z)\big).
+\end{equation*}
+Indeed the first numerator is restricted to $\omega$, and its absolute value relative to the real partition sum is bounded by Jensen. The exponential has any fixed Gaussian moment bounded by $e^{C a^2}$ with the constant depending only on the order. Thus all integrated estimates of that proof gain the factor $P_\omega(\omega)e^{C(1+a^2)}$. For the cutoff derivative use Hölder with exponents $4,4,2$ for this exponential, the posterior cubic moment plus one, and the tail indicator. The fourth moment of the posterior cubic moment has the same bound by Jensen. The real derivative bound for order $j$ in that proof, on $0\le a\le1$, gains the factor $C P_\omega(\omega)$ after increasing the numerical constant in $[C(l+j)\sqrt j]^j$. To verify it, condition the first sample to be $\omega$ in each differentiated product. Its scores are the linear form $y\cdot z(\omega)$, the others are posterior samples. Apply Cauchy--Schwarz to the exponential above and Hölder to the at most $j$ scores using their Gaussian-averaged $2j$th moments. The disk radii are unchanged up to numerical constants.
+
+Consequently the sum over anchors, and then the exterior disorder average, satisfy the same continuation bounds with a disk supremum $C e^{Cl+C a^2}$. Since $a^2=O(k+1)$ along the continuation and $l$ is fixed, the smaller-exponent argument of \cite[Lemma 2.1]{rare} yields $|g(0)|\le e^{-d^{b'}}$ for some $b'>0$.
+
+At zero residual variance, gauge the internal spins by $\omega$. The zero-field chain partition function for free ends, relative to uniform spins, is $\prod_{ij}\cosh b_{ij}$. Its endpoint signs have correlation $h$, since the consecutive sign products are independent with means $\tanh b_{ij}$. Thus each additional sample after summing internal spins contributes the factor $f_{s,t',h}$ and the one-sample normalization contributes $Z$. The first sample is fixed to $\omega$ and has all internal relative signs positive. Summing its internal values cancels the uniform prior factors, giving precisely
+\begin{equation*}
+ g(0)=e^{s m_x/m+t'm_y/m}
+     \prod_{ij}(1+\tanh b_{ij})\ \E_B (F^\circ-\E_0 F)D_l,
+\end{equation*}
+where $m_x,m_y$ count the exterior neighbors of the two poles. The prefactor is bounded away from zero. This proves the lemma.
+\end{proof}
+
+\section{Extracting the mixed tests}
+
+Let $Z_{ij}=\big((Y_x^{ij})^2,(Y_y^{ij})^2,Y_x^{ij}Y_y^{ij}\big)$, and fix $0<\epsilon<1$, $\xi=\epsilon/200$. Use $w_d$ with values in $[0,1]$ and Lipschitz constant $O(\log d)$ as in \cite[Lemma 2.1]{rare}, and assume $p=\E_0 w_d(Z_{12})\ge d^{-1+\epsilon/2}$. Take $F=w_d(Z_{12})G$ with $|G|,\Lip(G)\le1$ on the old $Z$ entries. Write $\widehat L_{ij}=(Y_x^{ij},Y_y^{ij})$ and
+\begin{equation*}
+ \mathcal D(F,\psi)=\E_0 F\left(l\psi(\widehat L_{1,l+1})
+       -\sum_{a=2}^l\psi(\widehat L_{1a})-\E_0\psi(\widehat L_{12})\right).
+\end{equation*}
+
+\begin{proposition}\label{prop:rel}
+For sufficiently small $c_1,c_2>0$, uniformly for $k\le c_1\log d$, one has
+\begin{equation*}
+ |\mathcal D(F,\psi)|\le p d^{-c_2}
+\end{equation*}
+for every monomial $\psi(u,v)=u^i v^j$ of even total degree at most $c_2\log d$. The anchor in the prediction may be any old label, by using that label as the first sample in Lemma~\ref{lem:identity}.
+\end{proposition}
+
+\begin{proof}
+Write $f=f_{s,t',h}$ and let $\partial$ denote one parameter derivative. With $g=\partial\log f$, put
+\begin{equation*}
+ B(g,L)=\sum_{a=2}^l g(L_{1a})-l g(L_{1,l+1}).
+\end{equation*}
+Differentiating the left-hand expression inside the absolute value in \eqref{eq:small} gives
+\begin{equation}\label{eq:der}
+ \E_B(F^\circ-\E_0F)D_{l+1} B(g,L).
+\end{equation}
+The additional label represents the logarithmic derivative of the normalization $Z$. At $h=0$ the expression \eqref{eq:der} and its first $h$ derivative are bounded by $e^{-d^{b/2}}$, for $|s|,|t'|\le1/4$ and sufficiently large $d$. In fact all derivatives through order three of the weights on the real parameter box are bounded by a constant depending on $l$, because $f$ is positive and bounded away from zero there. Use first and second differences in \eqref{eq:small} of mesh $e^{-d^{2b/3}}$, which fits inside the available $h$ interval since $-\log h_*=O((\log d)^2)$.
+
+Replace $L$ by $\widehat L^\circ$ in the score $B$ alone. Both the expression and its first $h$ derivative at zero change by at most
+\begin{equation}\label{eq:rep}
+ C_l\sqrt p\,e^{Ck} d^{-1/2+\xi}.
+\end{equation}
+Indeed $\E_B (F^\circ)^2\le2p$ by Lemma~\ref{lem:identity} at zero parameters applied to the squared mark, and for each pair
+$\E_B|L_{ab}-\widehat L^\circ_{ab}|^2\le C e^{Ck}d^{-1+2\xi}$
+by the two-sample deletion estimate in \cite[Lemma 2.1]{rare} and omission of at most $k$ sites from a row. Use Cauchy--Schwarz and the bounded real Lipschitz constants of $g,\partial_h g$. The derivative of $D_{l+1}$ is bounded as well. In particular no division of \eqref{eq:rep} by the small path correlation is involved.
+
+For the projected score, Lemma~\ref{lem:identity} on $l+1$ labels now gives
+\begin{align*}
+ &\E_B(F^\circ-\E_0 F) D_{l+1} B(g,\widehat L^\circ)\\
+ &\hspace{18mm}=\E_B D_{l+1}\ \E_0 (F-\E_0 F) B(g,\widehat L)+O_l(e^{-d^b})\\
+ &\hspace{18mm}=-(\E_B D_{l+1})\,\mathcal D(F,g)+O_l(e^{-d^b}).
+\end{align*}
+The mark can be divided by a fixed constant to meet the size requirement. The same equality can be differentiated once in $h$ at zero with error $O_l(e^{-d^{b/2}})$ by the difference argument, since the identity is uniform for the parameter-dependent marks and the derivatives are bounded. The prefactor $\E_B D_{l+1}$ is bounded away from zero. First use the undifferentiated equality, then the differentiated one. For small enough $c_1$,
+$\sqrt p\,e^{Ck}d^{-1/2+\xi}\le p\,d^{-\epsilon/8}$.
+Taking $\partial=\partial_s,\partial_{t'},\partial_h$ and also differentiating the last score once more in $h$ at zero gives $|\mathcal D(F,g)|\le p\,d^{-\epsilon/10}$ for all four probes
+\begin{equation*}
+ u\tanh(su),\qquad v\tanh(t'v),\qquad
+ \tanh(su)\tanh(t'v),\qquad
+ \tanh^2(su)\tanh^2(t'v).
+\end{equation*}
+
+We justify the extraction of degrees growing like a small constant times $\log d$. For each probe the function $\mathcal D(F,g)/p$ is holomorphic and bounded by $C_l$ on $|s|,|t'|\le1$, since $\E_0 |F|\le p$ and the arguments of the hyperbolic tangents stay inside their first pole radius. A real bound $d^{-a}$ on $[-1/4,1/4]$ for such a one-variable function gives a bound $d^{-a'}$ on $|s|\le1/16$ for some $a'>0$. Indeed interpolate at $N=\lfloor c_a\log d\rfloor$ equally spaced points of $[-1/8,1/8]$. The sum of the absolute weights on the smaller disk is at most $C^N$ by the denominators $(4(N-1))^{1-N}j!(N-1-j)!$. The Cauchy interpolation error on the circle of radius $3/4$ is at most $C_l2^{-N}$. Take $c_a>0$ small. Apply the estimate in each variable successively. The Taylor coefficients of bidegree $(i,j)$ of the normalized identity are thus bounded by $16^{i+j}d^{-a''}$ for some $a''>0$.
+
+Writing $\tanh z=\sum_{n\ge0}(-1)^n a_n z^{2n+1}$, one has $a_0=1$ and
+$(2n+1)a_n=\sum_{j=0}^{n-1}a_j a_{n-1-j}$ for $n\ge1$ by the differential equation. Induction gives $a_n\ge3^{-n}$. The coefficients of the positive even powers in $\tanh^2 z$ also have absolute value at least $3^{-n}$ at degree $2n$. The four probes therefore extract respectively the pure even powers of each coordinate, the odd-odd products and the positive even-even products with at most exponential loss in total degree. The constant test is automatic. Choosing $c_2$ sufficiently small proves the proposition.
+\end{proof}
+
+\section{Passage to the one-step overlaps}
+
+\begin{proof}[Proof of Theorem~\ref{th:rare}]
+The proof of \cite[Theorem 1.1]{rare} from its relative identity applies with $Z$ defined using $Y$ here. We verify the hypotheses needed for that passage. First, by translation invariance,
+\begin{equation*}
+ \E_0 |Y_i^{ab}-R_i^{ab}|^2\le d^{-1+2\xi}.
+\end{equation*}
+Hence the ordinary $Z_{12}$ tends to the diagonal law of $(r^2,r^2,r^2)$ for $r\sim\mu$ by the signed window theorem \cite[Theorem 1.1]{windows}. Next, for any bias $w_d(Z_{12})/p$ in the proposition, the same mean squared error under the biased law is at most $d^{-1+2\xi}/p=o(1)$ for every fixed pair. Although the clipped projected arrays need not be Gram arrays, every biased limit of the three coordinates of $Z$ is a triple of Gram arrays, by using $R$ instead of $Y$ in this last observation.
+
+Finally every monomial of degree at most $(c_2/2)\log d$ in the three coordinates of $Z$ is a monomial of even total degree at most $c_2\log d$ in $(Y_x,Y_y)$. Proposition~\ref{prop:rel} thus gives the needed relative bound, with any anchor, including the varying polynomial tests of the pair-switching lemma. The conditioning, change of distinguished edge and geometric contradiction of \cite[Sections 3--4]{rare} now prove the asserted result for $Y$ at threshold $t/2$. The displayed mean square bound and the Lipschitz property of $\pi$ transfer this to $R$ at threshold $t$ with additional probability at most $32t^{-2}d^{-1+2\xi}=o(d^{-1+\epsilon})$.
+\end{proof}
+
+This argument does not remove clipping or control the global signed overlap when the graph diameter is of order $d$.
+
+\begin{thebibliography}{9}\small
+\bibitem{windows} EA project. \emph{Signed overlap agreement in logarithmic windows at zero field}. \texttt{EA\_zero\_windows.tex}.
+\bibitem{rare} EA project. \emph{Polynomial bounds on rare signed disagreements at zero field}. \texttt{EA\_zero\_rare.tex}.
+\end{thebibliography}
+\end{document}

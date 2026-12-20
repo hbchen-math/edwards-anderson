@@ -1,0 +1,442 @@
+\documentclass[11pt]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,booktabs,microtype}
+\usepackage[a4paper,margin=1.08in]{geometry}
+\usepackage[colorlinks=true,allcolors=blue]{hyperref}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{proposition}[theorem]{Proposition}
+\newcommand{\E}{\mathbb E}
+\newcommand{\PP}{\mathbb P}
+\newcommand{\R}{\mathbb R}
+\newcommand{\Var}{\operatorname{Var}}
+\newcommand{\tr}{\operatorname{tr}}
+\newcommand{\op}{\mathrm{op}}
+\newcommand{\HS}{\mathrm{HS}}
+\newcommand{\one}{\mathbf 1}
+\newcommand{\av}[1]{\langle #1\rangle}
+\newcommand{\dd}{\,\mathrm d}
+\numberwithin{equation}{section}
+\setlength{\emergencystretch}{1em}
+\newcommand{\Cov}{\operatorname{Cov}}
+\newcommand{\cD}{\mathcal D}
+\newcommand{\cN}{\mathcal N}
+\newcommand{\cV}{\mathcal V}
+\newcommand{\sgn}{\operatorname{sgn}}
+\title{Revealing a bond percolation in a Gaussian perturbation\\
+\large A comparison for prediction of ground-state spins}
+\author{EA project research draft}
+\date{December 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+For a Gaussian input observed in independent Gaussian noise, we reveal an additional bond percolation. On open bonds the original signs are known exactly. On closed bonds they remain independent fair signs even after the full observation. We prove dimension-free comparison of the resulting prediction error with the ordinary noise deficit, and equivalence of decorrelation in the two experiments. The proof controls the singularity in the observation kernel near zero before taking tensor products. For the Edwards--Anderson model the posterior is invariant under independent spin reversals on the open clusters. A second observation, with sign erasures at inverse-square rates, separates the contributions of sign and magnitude noise to stability. At the proposed upper crossover scale in the square both experiments erase order $r^{-1/2}$ of the signs. With blurred magnitudes the conditional entropy of the full bond word has order $m\sqrt{s}$ at noise time $s$ on a square with $m$ bonds. Giving the observer the exact magnitudes reduces it to order $ms$ or $ms\log(e/s)$ according to the erasure rule. Prediction of a positive site overlap inside the large cluster remains open.
+\end{abstract}
+
+\section{A percolation revealed with the noisy input}
+
+Let $J,Z$ be independent standard Gaussian vectors on a finite index set $E$. A target $f(J)$ can take values in a finite-dimensional Euclidean space. Normalize $\E\|f(J)\|^2=1$. At time $s>0$ observe
+\[
+ K=\rho J+\sqrt{1-\rho^2}\,Z,\qquad \rho=e^{-s/2}.
+\]
+Write $C(s)=\E\|\E[f(J)\mid K]\|^2$. Two independent draws from the conditional law given $K$ have coordinatewise correlation $e^{-s}$ after averaging over $K$, so $C$ is the ordinary noise correlation of $f$. In the normalized Gaussian Hermite basis put $\pi(\alpha)=\|\widehat f(\alpha)\|^2$. Then
+\[
+ C(s)=\sum_\alpha \pi(\alpha)e^{-s|\alpha|}.
+\]
+
+Independently on the coordinates given $J,K$, declare $e$ open with probability
+\begin{equation}\label{eq:open}
+ \one_{\{J_e K_e>0\}}\left(1-\exp\left\{-\frac{2\rho |J_e K_e|}{1-\rho^2}\right\}\right).
+\end{equation}
+Write $B$ for the set of open coordinates and let
+\[
+ R(s)=\E\|\E[f(J)\mid K,B]\|^2.
+\]
+This is the two-spin random-cluster coupling of the signs of $J_e,K_e$ given their magnitudes. As a subset of $E$, $B$ is independent bond percolation with retention
+\[
+ q_s=\frac{2}{\pi}\arcsin(e^{-s/2})=1-\frac{2}{\pi}\sqrt s+O(s^{3/2}).
+\]
+Given $K,B$, all original coordinates are independent. Their signs are those of $K$ on $B$ and independent fair signs on $B^c$, independent also of the original magnitudes given $K,B$. The closed signs of $K$ can be dropped from the observation without changing the posterior.
+
+\begin{theorem}\label{th:per}
+There is an absolute $0<b\le1$ such that for $0<s\le1$,
+\begin{equation}\label{eq:main}
+ C(s)\le R(s)\le
+ \sum_\alpha \pi(\alpha)\prod_{e\in E}(1+b s\alpha_e)^{-1}
+ \le \sum_\alpha\frac{\pi(\alpha)}{1+b s|\alpha|}.
+\end{equation}
+Consequently
+\begin{align}
+ \tfrac b2(1-C(s))&\le 1-R(s)\le 1-C(s),\label{eq:err}\\
+ R(s)&\le \sqrt{C(s)}+
+   \big(1+\tfrac b2\log(1/C(s))\big)^{-1}.\label{eq:decay}
+\end{align}
+In particular $C(s)\to0$ if and only if $R(s)\to0$, even for varying functions, dimensions and times.
+\end{theorem}
+
+\section{The one-coordinate kernel}
+
+Given both magnitudes, the two signs have joint weights proportional to
+$\exp\{\rho |J_e K_e|\epsilon\eta/(1-\rho^2)\}$ for $\epsilon,\eta\in\{\pm1\}$. With \eqref{eq:open}, the closed event has equal weight on all four choices, whereas the open event has equal weight on the two matched choices. The mean product of the signs is therefore the retention probability. The arcsine formula follows by measuring the two sectors of opposite sign in the plane of $J_e,Z_e$. These calculations give the asserted independence and sign properties.
+
+We need a reverse variance bound for this channel. Define
+\[
+ \tau=\sqrt{e^s-1},\quad z=|J_e|/\tau,\quad y=|K_e|/\sqrt{1-\rho^2}
+\]
+and let $\phi$ denote the standard normal density. The reduced observation consists of $y>0$ and a mark equal to the original sign if open and $0$ otherwise. Given a nonzero original value $x$ with $z=|x|/\tau$, the densities in $y$ for the two possible marks are
+\begin{equation}\label{eq:dens}
+ a_z(y)=\phi(y-z)-\phi(y+z),\qquad d_z(y)=2\phi(y+z).
+\end{equation}
+Indeed the Gaussian density ratio for opposite and matched signs at these magnitudes is $e^{-2yz}$. In particular the closed mark retains substantial magnitude information.
+
+Let $Y$ denote this one-coordinate observation, $Lh(x)=\E[h(Y)\mid J_e=x]$ and $V_h(x)=\Var(h(Y)\mid J_e=x)$. Use real-valued $h$ for now.
+
+\begin{lemma}\label{l:one}
+For $0<s\le1$ and every square-integrable $h$ in the observation law, $Lh$ has a Gaussian square-integrable weak derivative and
+\[
+ \tau^2\int |(Lh)'(x)|^2\phi(x)\dd x
+ \le C_0\int V_h(x)\phi(x)\dd x
+\]
+with a finite absolute constant $C_0$.
+\end{lemma}
+\begin{proof}
+First take bounded $h$. On the positive half-line put $u(z)=Lh(\tau z)$, $v(z)=V_h(\tau z)$, and write $h_+(y)$ and $h_0(y)$ for the two possible values. Then
+\[
+ u(z)=\int_0^\infty(a_z h_++d_z h_0)\dd y .
+\]
+For $z\ge1$, subtract $u(z)$ from each value in the derivative integral and use Cauchy--Schwarz. The factor multiplying $v(z)$ in the bound for $|u'(z)|^2$ is
+\begin{align}
+ \int_0^\infty\left(\frac{(\partial_z a_z)^2}{a_z}
+        +\frac{(\partial_z d_z)^2}{d_z}\right)\dd y
+ &=1+\int_0^\infty\frac{4y^2\phi(y-z)}{e^{2yz}-1}\dd y\notag\\
+ &\le 1+\frac{2}{z}\int_0^\infty y\phi(y-z)\dd y\le 5 .\label{eq:fisher}
+\end{align}
+For the identity subtract the Fisher integral for the original signed normal observation, equal to one, and combine the two densities in \eqref{eq:dens}.
+
+Near zero this factor is unbounded. Instead for every $0\le z\le1$ and $1\le w\le2$ we have
+\[
+ \int_0^\infty\left(\frac{(\partial_z a_z)^2}{a_w}
+        +\frac{(\partial_z d_z)^2}{d_w}\right)\dd y\le C_1 .
+\]
+For $0<y\le1$, $a_w\ge c y$, $d_w\ge c$ and $|\partial_z a_z|\le C y$ by cancellation at $y=0$. For $y\ge1$ the two denominators are bounded below by $c\phi(y+2)$, while the derivatives are bounded by $C(1+y)\phi(y-1)$. These bounds are integrable after squaring the numerators and dividing. Subtracting $u(w)$ in the derivative integral gives $|u'(z)|^2\le C_1 v(w)$. Average over $w\in[1,2]$. Since $\tau^2\le e-1$, the ratios $\phi(\tau z)/\phi(\tau w)$ are bounded on these intervals. This yields the required integral bound on the positive half-line. Use the negative mark on the other half-line. Both mean functions have the same trace at zero since $a_0=0$. Thus the derivative has no singular part there. Truncation and completeness of the Gaussian Sobolev space give the assertion for all $h$.
+\end{proof}
+
+\section{Tensorization and a spin interpretation}
+
+\begin{proof}[Proof of Theorem~\ref{th:per}]
+Let $D$ be the nonnegative one-coordinate Gaussian number operator, with eigenvalue $j$ on the normalized Hermite polynomial of degree $j$. Its quadratic form is the squared derivative norm. By the conditional variance identity, Lemma~\ref{l:one} and $\tau^2\ge s$ give
+\[
+ \|(1+b sD)^{1/2}Lh\|_2^2\le \|h\|_2^2
+\]
+for $b=\min(1,1/C_0)$. Dualizing gives
+\[
+ \|L^*g\|_2^2\le \av{g,(1+b s D)^{-1}g}.
+\]
+Here $L^*g$ is the posterior mean. The product channel has adjoint $\bigotimes_e L^*$ because both the inputs and the kernels factor. The tensor product of the contractions $(1+b sD)^{1/2}L$ is again a contraction. This proves the first upper bound in \eqref{eq:main} by Hermite expansion, and the next follows by expanding the product of the denominators. The lower bound follows by forgetting $B$. Coordinate summation treats vector targets.
+
+Use $b x/(1+b x)\ge (b/2)(1-e^{-x})$ for $x\ge0$ to get \eqref{eq:err}. For \eqref{eq:decay} the $\pi$-probability of $s|\alpha|\le\tfrac12\log(1/C(s))$ is at most $\sqrt{C(s)}$. Bound the resolvent separately on this event and its complement.
+\end{proof}
+
+On a finite connected graph with edge set $E$, maximize $\sum_{e=ij}J_e\sigma_i\sigma_j$ over Ising words. Almost surely the maximizing bond word is unique. For a window $W$ of $n\ge2$ sites take
+\[
+ f(J)=\left(\frac{\sigma_x(J)\sigma_y(J)}{\sqrt{n(n-1)}}\right)_{x\ne y\in W}.
+\]
+Then $C(s)$ is the mean squared site overlap with its diagonal removed and the remainder normalized, at correlation deficit $p=1-e^{-s}$. To generate a pair with mean normalized overlap $R(s)$, first sample $(K,B)$ as above and then draw two independent original disorders conditional on this information. The posterior law factors coordinatewise by \eqref{eq:dens}. In this pair the bonds have identical signs on $B$. On $B^c$ the two signs are independent. In particular sign changes have independent indicators of probability $(1-q_s)/2$.
+
+For fixed $(K,B)$, reversing all spins on any component of the graph with bonds $B$ and transforming the original couplings accordingly preserves the posterior. Hence
+\begin{equation}\label{eq:perc}
+ C(s)\le R(s)\le\frac1{n(n-1)}
+       \sum_{x\ne y\in W}\PP_{q_s}(x\longleftrightarrow y).
+\end{equation}
+The inequality can be strict because signs at connected sites still have to be inferred. In the other direction, any predicted spin word based on the observation has expected normalized overlap with the original word at most $\sqrt{R(s)}$ by Cauchy--Schwarz. An independent posterior draw achieves $R(s)$, so the existence of predictors with a positive limiting advantage is equivalent in the two experiments.
+
+For the square window of side $r$ in any larger free square, every Hermite term of the $xy$ entry with nonzero coefficient has degree at least $|x-y|_1$. Indeed reversing all bonds at a vertex changes the target sign exactly at $x,y$. The set of bonds with odd indices therefore has odd-incidence vertices precisely $x,y$ and contains a path joining them. Hence $C(s)$ decreases strictly from one to zero. Write $p_a=1-e^{-s_a}$ for the unique correlation deficit with $C(s_a)=a$, $0<a<1$.
+\section{The half-level and the mass at linear degree}
+
+The extra observations can be nested in time. Given $(K_s,B_s)$, take a new Gaussian transition to $K_{s+t}$ at correlation $e^{-t/2}$ and apply \eqref{eq:open} to this transition with fresh randomness. Intersect the resulting open set with $B_s$. This gives the correct observation at time $s+t$. Indeed if $p_s(x,y)$ is the Gaussian transition density for one coordinate, the joint transition density with an open mark for $x,y>0$ is $p_s(x,y)-p_s(x,-y)$. The convolution of two such kernels on the positive half-line is the same difference at time $s+t$ by odd extension. The negative half-line is identical. The unmarked kernel also composes, determining the closed part by subtraction. Consequently $R(s)$ is nonincreasing by conditional Jensen.
+
+Let $\pi_r$ be the Hermite law of the vector of spin products in a window of side $r$, with any choice of the larger square at each $r$. Write $C_r,R_r$ for its two profiles. Take any subsequence with $|\alpha|/r$ under $\pi_r$ converging on $[0,\infty]$ to a law $\mu$. Put $\theta=\mu([0,\infty))$, the mass remaining at degrees of order at most $r$.
+\begin{corollary}\label{c:half}
+Along this subsequence, for every $z>0$,
+\begin{equation}\label{eq:squeeze}
+ \int e^{-zx}\,\mu(\dd x)
+ \le \liminf_r R_r(z/r)\le \limsup_r R_r(z/r)
+ \le \int(1+bzx)^{-1}\,\mu(\dd x).
+\end{equation}
+Both extremes tend to $\theta$ as $z\downarrow0$. On the full sequence,
+\begin{align*}
+ r p_{1/2}\to0
+ &\quad\Longleftrightarrow\quad
+ \limsup_{r\to\infty}R_r(z/r)<1/2\quad\text{for every }z>0,\\
+ C_r(z/r)\to0\quad\text{for every }z>0
+ &\quad\Longleftrightarrow\quad
+ R_r(z/r)\to0\quad\text{for every }z>0 .
+\end{align*}
+The first equivalence holds with any fixed level in $(0,1)$ replacing $1/2$ on both sides.
+\end{corollary}
+\begin{proof}
+Both integrands extend continuously by zero at infinity, giving \eqref{eq:squeeze} by Theorem~\ref{th:per}. For uniform distinct sites the chance of distance less than $\epsilon r$ is $O(\epsilon^2+r^{-2})$. The gauge bound therefore implies $\mu(\{0\})=0$. The condition $rp_{1/2}\to0$ forces $\theta\le1/2$ on every subsequence as above, since otherwise some sufficiently small $z>0$ gives $\lim C_r(z/r)>1/2$. Conversely, when $\theta\le1/2$, the last integral in \eqref{eq:squeeze} is strictly below $1/2$ for every fixed $z>0$. Extracting a further subsequence along any upper limit proves the strict bound on the full sequence. The lower bound $C_r\le R_r$ then gives the reverse implication by monotonicity and $1-e^{-z/r}\sim z/r$. The second equivalence follows from \eqref{eq:decay}.
+\end{proof}
+
+At time $z/r$ the closed bonds of this experiment have independent indicators with density asymptotic to $2\sqrt{z/r}/\pi$. The half-level criterion permits $\theta=1/2$, whereas decay to zero at all fixed $z>0$ requires $\theta=0$. The percolation bound \eqref{eq:perc} alone gives little information at such high retention in the square.
+
+\section{A separate test of signs and magnitudes}
+
+Here is a different way to use the sign symmetry. For $a=|J|$ and $\epsilon=\sgn J$ write
+\[
+ f(J)=\sum_{A\subseteq E} g_A(a)\epsilon_A,\qquad
+ \epsilon_A=\prod_{e\in A}\epsilon_e,\qquad
+ g_A(a)=\E_\epsilon[f(\epsilon a)\epsilon_A].
+\]
+The joint law
+\[
+ \lambda(\dd a,A)=\|g_A(a)\|^2\,\gamma_+(\dd a)
+\]
+is a probability, with $\gamma_+$ product half-normal measure. For a spin product, the marginal of $a$ is exactly $\gamma_+$ and $A$ contains a path between the probes by gauge symmetry. Define
+\[
+ V_A(a)=\sum_{e\in A}a_e^{-2},\qquad
+ S(s)=\int e^{-s V_A(a)}\,\lambda(\dd a,A).
+\]
+This is the correlation under sign resampling with all magnitudes fixed. Each sign is independently retained with probability $\exp(-s/a_e^2)$ given the magnitudes, and otherwise replaced by a fair sign. The unconditional retention is $e^{-\sqrt{2s}}$. Indeed for $I(b)=\E\exp(-b^2/(2J_e^2))$ and $b>0$, differentiation and substitution $x\mapsto b/x$ on the positive half-line give $I'(b)=-I(b)$, and $I(0)=1$.
+
+Let $N(s)$ be the correlation in a second experiment, keeping all signs fixed and changing $a$ to
+\[
+ \big|e^{-s}a+\sqrt{1-e^{-2s}}\,Z\big|.
+\]
+This is a product of reflected Ornstein--Uhlenbeck transitions.
+
+\begin{theorem}\label{th:split}
+There are positive absolute constants $c,C_1$ such that for all $s>0$,
+\begin{equation}\label{eq:split}
+ c\big(1-N(s)+1-S(s)\big)
+ \le 1-C(s)\le C_1\big(1-N(s)+1-S(s)\big).
+\end{equation}
+In addition,
+\begin{equation}\label{eq:weak}
+ C(s)\le\int\frac{1}{1+s V_A(a)/4}\,\lambda(\dd a,A).
+\end{equation}
+Thus if $C_r(z/r)$ stays positive at one fixed $z>0$, then with probability bounded away from zero under $\lambda$, $V_A(a)\le C_z r$. For spin products this requires, simultaneously at every $u>0$, at most $C_z r u^2$ bonds of $A$ with magnitude below $u$. The constant depends also on the positive lower bound.
+\end{theorem}
+
+\begin{proof}
+Use the orthogonal sign expansion above to identify the input space with the direct sum over $A$ of Gaussian half-orthant spaces. Denote the nonnegative Gaussian number operator on the full space by $\cD$. Its quadratic form on this sum is
+\[
+ \sum_A\int |\nabla g_A|^2\dd\gamma_+,
+\]
+with zero trace on $a_e=0$ for $e\in A$. Indeed these are precisely the odd coordinates of the extension. For the reflected operator $\cN$ giving $N(s)$ the form is the same with no trace restrictions, by even extension in every coordinate. These Sobolev descriptions follow by slicing in each coordinate. Write $\cV$ for multiplication by $V_A$.
+
+For an odd coordinate, integrating the derivative of $g(x)^2\phi(x)/x$ on the positive half-line gives
+\[
+ \int_0^\infty (x^{-2}+1)g^2\phi\dd x
+ =2\int_0^\infty x^{-1}gg'\phi\dd x.
+\]
+Start with smooth compactly supported odd extensions and pass by density. Cauchy--Schwarz thus gives $\cV\le4\cD$ in quadratic form sense, while $\cN\le\cD$ by domain inclusion. Conversely finite $\cN$ and $\cV$ form values imply zero trace at each required face by one-dimensional absolute continuity. In this case the $\cD$ and $\cN$ energies coincide.
+
+For a nonnegative self-adjoint operator $H$ let
+\[
+ Q_H(s)=\av{f,(1+sH)^{-1}f},\qquad
+ D_H(s)=1-Q_H(s)=
+ \inf_g\big(\|f-g\|_2^2+s\|H^{1/2}g\|_2^2\big).
+\]
+The infimum is over the form domain. These identities follow from the spectral theorem. For all $x\ge0$,
+\[
+ \frac{x}{1+x}\le 1-e^{-x}\le\frac{2x}{1+x}.
+\]
+The form comparisons give $D_{\cN}(s)\le D_{\cD}(s)$ and $D_{\cV}(s)\le4D_{\cD}(s)$, proving the left side of \eqref{eq:split}. Also
+$C(s)\le Q_{\cD}(s)\le Q_{\cV}(s/4)$, giving \eqref{eq:weak}.
+
+For the reverse inequality take $h=(1+s\cN)^{-1}f$ and $g=m h$ with $m=(1+s V_A)^{-1}$ on each summand. We have
+\[
+ \|f-h\|_2^2+s\|\nabla h\|_2^2=D_{\cN}(s),\qquad
+ \|(1-m)^{1/2}h\|_2^2\le 2D_{\cV}(s)+2D_{\cN}(s).
+\]
+The latter follows by comparison with $f$. Since $sV_A m^2\le1$ and
+\[
+ s|\nabla m|^2\le\frac{4(s V_A)^3}{(1+s V_A)^4}
+ \le 4(1-m),
+\]
+the function $g$ is admissible for $\cD$ and its scaled energy is at most
+$2s\|\nabla h\|_2^2+8\|(1-m)^{1/2}h\|_2^2$.
+The approximation error is bounded using $f-g=f-h+(1-m)h$. This bounds $D_{\cD}$ by an absolute multiple of $D_{\cN}+D_{\cV}$ and proves \eqref{eq:split}. The last claim follows by splitting \eqref{eq:weak} at $V_A=C_z r$.
+\end{proof}
+
+\section{An alternative percolation and a criterion using only sign coefficients}
+
+One may replace the open rule \eqref{eq:open} by independent retention with probability $e^{-s/J_e^2}$ given $J$, independently of the Gaussian observation noise. Reveal the entire retention mask, the original signs on the retained bonds, and $|K|$. Write $R_2(s)$ for the squared prediction norm with this information. Only magnitudes of $K$ are used here. Let $R_0(s)$ be the squared prediction norm if, instead of revealing the mask, we replace the erased signs by independent fair signs and show the resulting sign list together with $|K|$.
+
+\begin{theorem}\label{t:alt}
+For $0<s\le1$ both $1-R_0(s)$ and $1-R_2(s)$ are comparable to $1-C(s)$ with universal constants. Along arbitrary sequences, $C(s)\to0$ if and only if either of $R_0(s),R_2(s)$ tends to zero. Both observations have the same half-level criterion as in Corollary~\ref{c:half}, and the same limiting mass $\theta$ as $z\downarrow0$ in that corollary.
+\end{theorem}
+
+\begin{proof}
+The one-coordinate Fisher information for the sign and mask given $x\ne0$ is
+\[
+ \frac{4s^2}{x^6(e^{s/x^2}-1)}
+ =\frac4s\frac{u^3}{e^u-1},\qquad u=s/x^2.
+\]
+The absolute Gaussian observation adds at most $1/(e^s-1)$, the value for the signed observation. This follows by differentiating the folded density and using Cauchy--Schwarz, and the two observations are conditionally independent. Hence the total is bounded by an absolute constant times $1/s$. The squared derivative of the conditional mean of a bounded test is at most this information times the conditional variance, by centering the test before differentiation. At zero the probability of revealing the sign tends to zero and the two limits agree. The proof of Lemma~\ref{l:one} and tensorization thus give, for some absolute $b'>0$,
+\begin{equation}\label{eq:alt}
+ R_0(s)\le R_2(s)\le Q_{\cD}(b's).
+\end{equation}
+
+Let $M_s$ be multiplication by $e^{-s V_A}$ in the sign expansion. The corrupted signs are fair given the magnitudes. Conditional on those magnitudes and the corrupted signs, the posterior mean in the signs is $M_s f$. The magnitude observation is reversible with semigroup $e^{-s\cN/2}$ and has no further sign dependence. Thus
+\begin{equation}\label{eq:exact}
+ R_0(s)=\|e^{-s\cN/2} M_s f\|_2^2
+ =\E_{a,a'}\sum_A e^{-s(V_A(a)+V_A(a'))}
+        \av{g_A(a),g_A(a')},
+\end{equation}
+where $a,a'$ are related by the reflected transition of time $s$. Each term in the last sum has nonnegative expectation. Now
+\[
+ 1-R_0(s)=1-S(2s)+\|(1-e^{-s\cN})^{1/2}M_s f\|_2^2
+ \le 4(1-S(s))+2(1-N(s)).
+\]
+Here $\|M_s f-f\|_2^2\le1-S(s)$. Theorem~\ref{th:split} and \eqref{eq:alt} prove the claim about deficits.
+
+The upper bound \eqref{eq:alt} gives decay of both prediction norms whenever $C(s)\to0$ by the same splitting as in \eqref{eq:decay}. Conversely assume $C(s)\ge\delta>0$ and put $h=e^{-s\cD}f$. Then
+\[
+ \av{f,h}\ge\delta,\qquad \|h\|_2^2+s\|\nabla h\|_2^2\le1,\qquad
+ s\av{h,\cV h}\le4.
+\]
+Take $L=64/\delta^2$, $\chi(u)=\min(1,(2-u/L)_+)$ and on each sign summand put $u=s V_A$, $\psi=e^u\chi(u)h$. The loss in the pairing is at most $2/\sqrt L$ by the last energy bound, so
+\[
+ \av{M_s f,\psi}\ge3\delta/4 .
+\]
+Also $\|\psi\|_2^2+s\|\cN^{1/2}\psi\|_2^2\le C_L$, since $s|\nabla u|^2\le4u^3$ and the multiplier vanishes beyond $2L$. If $P$ projects onto the spectrum of $s\cN$ up to $16C_L/\delta^2$, then $\|(1-P)\psi\|_2\le\delta/4$. Consequently $\|P M_s f\|_2\ge\delta/(2\sqrt{C_L})$. Formula \eqref{eq:exact} gives a positive lower bound for $R_0(s)$ depending only on $\delta$.
+
+For the surviving mass, any $s,t>0$ satisfy
+\[
+ \sqrt{R_0(s)}\ge\sqrt{Q_{\cD}(t)}-3\sqrt{s/t}.
+\]
+Indeed take $h=(1+t\cD)^{-1}f/\sqrt{Q_{\cD}(t)}$. Then $\|h\|_2^2+t\|\nabla h\|_2^2=1$. By the two form bounds,
+\[
+ \|h-M_s e^{-s\cN/2}h\|_2
+ \le \|(1-M_s)h\|_2+\|(1-e^{-s\cN/2})h\|_2\le3\sqrt{s/t}.
+\]
+Pair with $f$ and use \eqref{eq:exact}. Along the subsequence of Corollary~\ref{c:half}, take $s=z/r$ and $t=\sqrt z/r$. The last estimate and \eqref{eq:alt} give the same limiting mass $\theta$ for both observations as $z\downarrow0$. Their strict upper bound below a given level when $\theta$ is at most that level follows from \eqref{eq:alt} and $\mu(\{0\})=0$. This proves the remaining claims.
+\end{proof}
+
+For a single spin pair, $g_A(a)$ has a direct interpretation. Write $u_e$ for the maximizing spin product at $e$, and let $\partial A$ be the odd-incidence vertices of $A$. When $\partial A=\{x,y\}$,
+\[
+ g_A(a)=\E_\epsilon\prod_{e\in A}(\epsilon_e u_e(\epsilon a)).
+\]
+This is the difference of the probabilities of even and odd numbers of unsatisfied bonds on $A$ at fixed magnitudes. All other coefficients vanish. Thus \eqref{eq:exact} tests the persistence of this parity bias under amplitude noise. For $s=z/r$, contributions from $V_A(a)>Mr$ or $V_A(a')>Mr$ in that formula have total absolute value at most $2e^{-zM}$ by Cauchy--Schwarz and Parseval. The test can be restricted to sets with $V_A\le Mr$ in both samples at that cost.
+
+One can simultaneously restrict to $|A|\le Mr$ with an additional error at most $e^{-c z M}$ for $r$ large, for an absolute $c>0$. Indeed apply the product bound from the proof of \eqref{eq:alt} to the projection of $f$ on summands with $|A|>Mr$. Its full Hermite indices have odd exponents on every edge of the corresponding $A$. Thus the product bound is at most $(1+b's)^{-Mr}$, and the projected response is the sum of the omitted terms of \eqref{eq:exact} by sign orthogonality. Apply the preceding amplitude truncation to the terms retained. This gives a test involving only parity biases on sets of at most linear size and at most linear inverse-square cost. A set can contain extra cycles besides a path.
+
+\section{Exact magnitudes and the first lost spin product}
+
+The preceding observations use blurred magnitudes. Giving the observer the original magnitudes as well leads to a different prediction problem. On the free square there is a sharp scale for predicting the \emph{entire} maximizing bond word in this more informative experiment. The scales of the two masks differ by a logarithm.
+
+Write $m=2L(L-1)$ for the number of bonds of the free $L$ by $L$ square. Let $P_j(s)$ be the maximum probability of correctly outputting the full maximizing bond word of $J$, given all $|J_e|$ as well as observation $j$. Here $j=1$ means \eqref{eq:open} and the signed $K$, and $j=2$ means the independent conditional mask used for $R_2$ with the original signs on open bonds and $|K|$. Define
+\[
+ h_1(s)=s,\qquad h_2(s)=s\log(e/s).
+\]
+
+\begin{theorem}\label{t:micro}
+There are universal $c,C,s_0>0$ such that for $0<s\le s_0$, $L\ge 10$ and $j=1,2$,
+\begin{equation}\label{eq:micro}
+ 1-Cm h_j(s)\le P_j(s)\le e^{-c m h_j(s)}.
+\end{equation}
+Consequently the scales of loss of exact prediction are $1/m$ and $1/(m\log m)$, respectively. Also for the site-product vector on \emph{any} window in the square,
+\begin{equation}\label{eq:reflect}
+ |C(s)-N(s)|\le C' m s .
+\end{equation}
+In particular through times $o(1/m)$ the ordinary and reflected site profiles differ by $o(1)$, uniformly in window placement and side.
+\end{theorem}
+
+\begin{proof}
+In either experiment, given the additional magnitudes the only unknowns are independent fair signs on the closed bonds. Write $p_Y(u)$ for the posterior probability of a bond word given all data. The expected collision probability $B_j(s)=\E\sum_u p_Y(u)^2$ is the chance two independent posterior draws have the same maximizing word. Since
+\[
+ B_j(s)\le P_j(s)=\E\max_u p_Y(u)\le\sqrt{B_j(s)},
+\]
+it suffices to bound collisions.
+
+After averaging the observations, the draws have the following coupling. Start with $J$ and independently reverse each sign given $J$, at probabilities depending only on $x=|J_e|$,
+\[
+ v_1(x)=\Phi\left(-x/\sqrt{e^s-1}\right),\qquad
+ v_2(x)=\tfrac12(1-e^{-s/x^2}),
+\]
+where $\Phi$ is the standard Gaussian distribution function. Indeed, the flip probability is half the conditional probability of closure given $J$. For the first mask integrate $d_z$ from \eqref{eq:dens}. Independence holds across edges since the observation law is a product.
+
+For an upper bound on changes pass from the first draw to the second one bond at a time. At each step all the other couplings are independent standard normals, independent of the coupling and flip at this step. Omitting the marked term $J_e$ let $M_+$ and $M_-$ be the optimum scores with the product on $e$ fixed respectively to $+1$ and $-1$. Reversal can alter the winning word only if $|T_e|\le |J_e|$ for $T_e=(M_--M_+)/2$.
+
+Uniformly over all bonds, $\PP(|T_e|\le x)\le C x$. To see this take the other three bonds of one elementary square through $e$ and condition on all remaining bonds other than $e$. For each of the eight sign words on these three bonds, the best score in that class is affine in the three Gaussian inputs. Its slopes give that word. The product at $e$ equals the product of the three assigned signs by parity. Thus $T_e$ is one of at most sixteen differences of affine scores divided by two, each with slope norm at least one. The Gaussian interval bound and a union bound suffice, including for a boundary edge.
+
+The chance of some change along the interpolation is therefore at most
+\[
+ C m\int_0^\infty x v_j(x)\phi(x)\dd x\le C' m h_j(s).
+\]
+For $j=1$ rescale $x$ by $\sqrt{e^s-1}$. For $j=2$ use $1-e^{-y}\le\min(1,y)$ and split at $\sqrt s$ and $1$. This proves the lower estimate in \eqref{eq:micro}.
+
+For the reverse estimate choose a constant times $m$ interior centers at mutual maximum-norm distance at least five. Each test uses only bonds incident to the nine sites of the three by three block about its center. Require all eight perimeter edges to have initial couplings in $[100,101]$ and retain their signs in the two draws. Require the magnitudes on all bonds leaving the block to be at most one. At the center, choose one marked bond, require its initial coupling to be $x\in(0,1/8)$ and its sign to flip. Require no other central bond to flip. Take the first two other central couplings in $[0.35,0.40]$ and the last one within $x/2$ of the negative of their sum. Thus the sum of all four central couplings changes sign.
+
+In either disorder the perimeter spins must all agree. Making them agree gains at least $200$ if any perimeter bond was broken and loses at most $32$ on all other incident bonds. Conditional on that agreement the four central bond products are fixed by the sign of the sum of their couplings, hence are reversed by this event. All required nonflips have probability at least $1/2$ each. The last central interval has probability at least a constant times $x$ by its location. Therefore a test succeeds with probability at least
+\[
+ c\int_0^{1/8} x v_j(x)\phi(x)\dd x\ge c' h_j(s)
+\]
+for small $s$. For the first integral take $0<x<\sqrt s$. For the second take $\sqrt s<x<1/8$ and use $1-e^{-y}\ge y/2$ for $0\le y\le1$. Independence of the tests gives $B_j(s)\le e^{-c m h_j(s)}$. This gives the upper estimate after changing $c$.
+
+Finally couple the Gaussian pair $J,J'$ of correlation $e^{-s}$ to the reflected experiment by using $J$ and $\widetilde J'=\sgn(J)|J'|$ coordinatewise. Given $J'$, the latter adjustment flips signs independently with probabilities $v_1(|J'_e|)$ with $s$ replaced by $2s$. The interpolation bound gives probability at most $C m s$ of different optimizing bond words between $J'$ and $\widetilde J'$. Each site-product vector has norm one, proving \eqref{eq:reflect}.
+\end{proof}
+
+\section{How much information is missing about the whole word?}
+
+Let $U$ denote the maximizing bond word and use natural logarithms in conditional Shannon entropy. In the following table the first observation is $K$ alone. The second and third are those defining $R$ and $R_2$. The last two include the additional disclosure made in Theorem~\ref{t:micro}.
+
+\begin{theorem}\label{t:entropy}
+Let $Y$ be any one of these observations, and $h(s)$ the corresponding entry in the table.
+\[
+\begin{array}{l@{\qquad}c}
+\toprule
+ \text{Observation} & h(s)\\
+\midrule
+ K &\sqrt s\\
+ K,\ B\text{ from \eqref{eq:open}} &\sqrt s\\
+ |K|,\ \text{inverse-square mask and retained signs} &\sqrt s\\
+ K,\ B\text{ from \eqref{eq:open}},\ |J| &s\\
+ |K|,\ \text{inverse-square mask and retained signs},\ |J| &s\log(e/s)\\
+\bottomrule
+\end{array}
+\]
+Uniformly for $L\ge10$ and all sufficiently small $s>0$,
+\begin{equation}\label{eq:ent}
+ c m h(s)\le -\log\E\sum_u\PP(U=u\mid Y)^2
+ \le H(U\mid Y)\le C m h(s).
+\end{equation}
+A list of $M$ words chosen from $Y$ has success probability at most $\sqrt M\exp(-c m h(s)/2)$. Conversely, for $0<\epsilon<1$ a list of at most $\exp(C m h(s)/\epsilon)$ words succeeds with probability at least $1-\epsilon$.
+\end{theorem}
+
+\begin{proof}
+The middle inequality is Jensen's inequality for $-\log$. For the upper bound, $J_e$ are conditionally independent given $Y$. Thus
+\begin{equation}\label{eq:tens}
+ H(U\mid Y)\le\sum_e H(U\mid Y,J_{\ne e}).
+\end{equation}
+Indeed expand the mutual information of $U$ with the inputs conditional on $Y$ in any order. Adding the later inputs to the output in the term for $J_e$ can only increase that information, and $J_e$ has no information about the later inputs given $Y$ and earlier inputs. Since $U$ is a deterministic function of all inputs this gives \eqref{eq:tens}.
+
+After fixing the other bonds, the only choice for the winning word is which side of $J_e=T_e$ occurs. For the last two rows this comparison is uncertain only for a closed bond with $|T_e|\le |J_e|$. The threshold bound in Theorem~\ref{t:micro} gives the upper estimate from the same integral with $v_j$ replaced by $2v_j$.
+
+For the first three rows put $\sigma=\sqrt{1-\rho^2}$. The conditional entropy of a single original sign is $O(\sigma)$ given the mask and the retained signs, by the probability of erasure. For $K$ alone, this bound follows by integrating the binary entropy $h_{\rm b}$ of $\Phi(-\rho |K_e|/\sigma)$ and using the bounded Gaussian density. In all cases one can charge this sign entropy first. Once the sign is known, discard all remaining observations at that bond except $|K_e|$. The conditional magnitude law is then that of $|\rho |K_e|+\sigma Z_e|$ since the original sign is independent of both magnitudes. For any magnitude threshold $t\ge0$, deciding the comparison by substituting $\rho |K_e|$ incurs an error only if $\sigma |Z_e|\ge\big|\rho |K_e|-t\big|$. Hence the conditional binary entropy is at most
+\[
+ h_{\rm b}\!\left(\min\left\{1/2,\,
+ 2\Phi\left(-\frac{\big|\rho |K_e|-t\big|}{\sigma}\right)\right\}\right).
+\]
+The integral is $O(\sigma)$ uniformly in $t$ by a change of variables, since $\rho |K_e|$ has bounded density and the displayed function of the scaled distance is integrable. The threshold fixed by the other bonds is independent of this coordinate. This proves the entropy upper bound.
+
+For the lower bound on negative log collision probability, the proof of Theorem~\ref{t:micro} covers the last two rows. For the first three we may give extra information, since conditional Jensen increases the collision probability upon refinement. Generate both masks, independently given $J,K$, and reveal $K$, both masks and all original signs. This still leaves the magnitudes random and independent across bonds. We detail a local test for two independent posterior draws.
+
+On a single edge with $K_e=y$, restrict to both marks open and the sign of $J_e$ matching $y$. Conditional on $K_e=y$, the density in $x=J_e$ of this event and the value $x$ is
+\[
+ \frac1\sigma\phi\!\left(\frac{x-\rho y}{\sigma}\right)
+ \one_{\{xy>0\}}\left(1-e^{-2\rho |xy|/\sigma^2}\right)e^{-s/x^2}.
+\]
+When $1/4\le |y|\le 102$ and $|x-\rho y|\le2\sigma$, the last two factors and the sign indicator are bounded below by a positive absolute constant for all small $s$. Thus the indicated marks have probability bounded below. Conditional on these marks and $y$, any prescribed fixed subinterval of $[-2,2]$ of positive length for $(x-\rho y)/\sigma$ also has probability bounded below, with a constant depending only on the interval.
+
+Use the same disjoint blocks as before. Require $K_e\in[100,101]$ on the perimeter and $K_e\in[0.3,0.4]$ on all outgoing bonds. On the four central bonds take the first two values in $[0.4,0.42]$, the third in $[-0.42,-0.4]$, and the last within $\sigma/4$ of the negative of their sum. These restrictions cost probability at least $c\sigma$. Require both marks open with matched sign on every tested edge. In the first posterior draw require each standardized deviation on the four central bonds to lie in $[1,2]$ and in the second in $[-2,-1]$. Take the other deviations in $[-1,1]$ in both draws. Their joint conditional probability is bounded below by a constant. For small $s$ the strong perimeter enforces uniform spins there, while the central sums have opposite signs. This gives a word difference with probability at least $c\sigma$ in each independent test. Consequently the collision probability is at most $\exp(-c m\sigma)$ even after this extra observation.
+
+Finally Cauchy--Schwarz conditional on the observation and then Jensen give the list upper bound. For the lower bound on achievable success, include every word of posterior probability at least $\exp(-Cmh(s)/\epsilon)$, and apply Markov's inequality to the negative log posterior of the true word.
+\end{proof}
+
+These entropy estimates measure uncertainty about the entire bond word. The failure of exact prediction on many isolated tiles can coexist with almost perfect site overlap. The remaining macroscopic question is whether a positive predictive correlation can persist at $s=z/r$ inside the large open component. The comparisons here leave the order of $p_{1/2}$ open.
+
+\end{document}

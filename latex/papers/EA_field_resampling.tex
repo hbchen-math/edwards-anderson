@@ -1,0 +1,181 @@
+\documentclass[11pt]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,microtype}
+\usepackage[a4paper,margin=1.04in]{geometry}
+\usepackage[colorlinks=true,allcolors=blue]{hyperref}
+\newcommand{\E}{\mathbb E}
+\newcommand{\R}{\mathbb R}
+\newcommand{\PP}{\mathbb P}
+\newcommand{\tr}{\operatorname{tr}}
+\newcommand{\av}[1]{\langle #1\rangle}
+\newcommand{\dd}{\,\mathrm d}
+\newcommand{\pn}[1]{\|#1\|_{2,n}}
+\newcommand{\one}{\mathbf 1}
+\newcommand{\cP}{\mathcal P}
+\newcommand{\cL}{\mathcal L}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\numberwithin{equation}{section}
+\setlength{\emergencystretch}{1.5em}
+\newcommand{\sgn}{\operatorname{sgn}}
+\newcommand{\op}{\mathrm{op}}
+\newcommand{\HS}{\mathrm{HS}}
+\newcommand{\sech}{\operatorname{sech}}
+\newcommand{\KL}{\operatorname{KL}}
+\newcommand{\Cov}{\operatorname{Cov}}
+\title{Resampling entire Gaussian site fields at the spectral rank scale}
+\author{EA project research draft}
+\date{17 December 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+We extend the field-resampling conclusion of the companion negative-coupling paper to all the graphs and perturbation scales there. Split the Gaussian field and resample only a small component at the marked sites. The expected overlap in this experiment bounds that for resampling entire fields. A single-field covariance identity permits a trace-norm comparison whose error vanishes as the component variance decreases.
+\end{abstract}
+
+\section{Statement}
+Use the model and inputs of \cite{scale}. In detail, let the Gibbs exponent be
+\[
+ \beta\sum_{i<j}W_{ij}\sigma_i\sigma_j+\sum_i H_i\sigma_i,
+ \qquad \beta>0,\quad H_i\sim N(h,v),\quad v>0 .
+\]
+All inputs are independent. The centered bonds have variances $V_{ij}$. Extend the variance matrix symmetrically by zero on the diagonal. Assume
+\[
+ d_i=\sum_j V_{ij},\qquad
+ \frac1n\sum_i |d_i-1|\to0,\qquad
+ \frac1n\sum_{i<j}\E W_{ij}^2\one_{\{|W_{ij}|>b\}}\to0\quad(b>0).
+\]
+For ordinary thermal replicas at common disorder put
+\[
+ S_{ij}=\frac{V_{ij}}{\max(1,d_i,d_j)},\qquad
+ R^{12}=S(\sigma^1\sigma^2),\qquad \pn x^2=n^{-1}|x|^2,
+\]
+where spin products are coordinatewise. Choose $\rho_n\downarrow0$ so slowly that
+\[
+ \frac1n\sum_i(1-(S\one)_i)+
+ \frac1n\sum_{ij}S_{ij}\E(R_i^{12}-R_j^{12})^2=o(\rho_n).
+\]
+This is possible by \cite[Theorem~1.1]{rpc}. Write $P=\one_{[1-\rho_n,1]}(S)$, $r_n=\operatorname{rank}(P)/n$ and $a=\min\operatorname{supp}\mu$, with $\mu$ the SK Parisi measure at the given parameters.
+
+\begin{theorem}\label{t:main}
+Let $\delta_n\to0$, $r_n=o(\delta_n)$. Keeping all bonds fixed, independently replace each $H_i$ by a new sample from $N(h,v)$ with probability $\delta_n$. Draw one independent thermal replica in each system given both disorders and let $X$ be their coordinatewise product. Then
+\[
+ \E|n^{-1}\one^\top X-a|\to0,\qquad
+ \E\pn{T(X-a\one)}^2\to0
+\]
+for every deterministic matrix $T$ with $n$ columns, uniformly bounded operator norm and $\tr(T^\top T)=o(n)$.
+\end{theorem}
+
+The proof uses the local cascade \cite{rpc}, the lower-tail bound of \cite{lower} and the argument with regularized convex combinations in \cite[Section~3]{scale}. In particular it uses no rate of convergence of the local array beyond the choice of $\rho_n$.
+
+\section{A smaller component and the covariance estimate}
+Write $t=1-\delta_n$. For $0<b\le v$ split the fields as
+\[
+ H_i=h+\sqrt{v-b}\,g_i^0+\sqrt b\,g_i
+\]
+with independent standard normals. Consider retaining $g_i$ with probability $t$ and replacing it otherwise, keeping the bonds and all $g_i^0$ fixed. Let $q_b(t)$ denote the expected global overlap in this experiment. The same notation will be used for any fixed $0<t<1$ at a given volume. Then
+\begin{equation}\label{e:order}
+ q_v(t)\le q_b(t).
+\end{equation}
+Indeed write $m_i=\av{\sigma_i}$ for the thermal means in a single system. Let $\mathcal D$ contain the bonds, the entire vector $g^0$, the retention decisions and the retained $g_i$. The two systems are independent completions given $\mathcal D$, so $n q_b(t)=\sum_i\E(\E[m_i\mid\mathcal D])^2$. Keeping only the bonds, retention decisions and retained full fields gives a smaller sigma field with the corresponding expression for $nq_v(t)$. Conditional Jensen proves \eqref{e:order}.
+
+Choose $b=b_n\to0$, with $r_n/(b_n\delta_n)\to0$, for example $b_n=v\sqrt{r_n/\delta_n}$ eventually. Write $C_{ij}=\Cov(\sigma_i,\sigma_j)$ at fixed disorder, $A=\E[C\mid\mathcal D]$, $N=\E[mm^\top\mid\mathcal D]$. Denote by $\mathcal D_{-j}$ the same information as $\mathcal D$ with the retention decision and value at $j$ omitted, retaining $g_j^0$.
+\begin{lemma}\label{l:cov}
+The matrix $L_{ij}=\E[C_{ij}\mid\mathcal D_{-j}]$ satisfies
+\begin{equation}\label{e:L}
+ \E\|L\|_{\HS}^2\le\frac n{b(1-t)},\qquad
+ \E\|A-L\|_{\rm tr}\le C_v n\sqrt b ,
+\end{equation}
+where the second norm is the sum of singular values.
+\end{lemma}
+\begin{proof}
+For fixed $b$, conditional on the bonds and $g^0$ expand each $m_i$ by orthogonal projections onto subsets of the independent $g$ coordinates, centering in each used coordinate. Such an expansion follows by multiplying the sums of the averaging and complementary projections for each coordinate. The expected squared norm retained by the conditional mean weights the term for a subset $J$ by $t^{|J|}$. Thus $q_b$ is increasing and convex with values in $[0,1]$, and $q_b'(t)\le1/(1-t)$. Differentiating the separate retention probabilities gives
+\[
+ n q_b'(t)=\sum_{ij}\E\left(\E[m_i\mid\mathcal D_{-j},g_j]
+                               -\E[m_i\mid\mathcal D_{-j}]\right)^2
+ \ \ge\sum_{ij}\E(\E[g_jm_i\mid\mathcal D_{-j}])^2.
+\]
+The inequality projects onto the standard normal $g_j$. By Gaussian integration by parts the inner expectation is $\sqrt b\,L_{ij}$ since $\partial_{g_j}m_i=\sqrt b\, C_{ij}$. This proves the first bound.
+
+For the trace estimate hold all inputs other than $g_j$ fixed. There are $h_j^*,s_{ij},d_{ij}$ independent of $g_j$ such that
+\[
+ m_j=\tanh(h_j^*+\sqrt b\,g_j),\qquad
+ m_i=s_{ij}+d_{ij}m_j,\qquad
+ C_{ij}=d_{ij}\sech^2(h_j^*+\sqrt b\,g_j).
+\]
+Indeed condition the spin system on $\sigma_j$. For an independent standard normal $g'$ put
+\[
+ \alpha_j=\frac{\E_{g'}\sech^2(h_j^*+\sqrt b\,g')}
+                 {\sech^2(h_j^*+\sqrt b\,g_j)} .
+\]
+Multiplication by $\alpha_j$ integrates out $g_j$ in each $C_{ij}$ at fixed other inputs, so $L=\E[C\operatorname{diag}(\alpha)\mid\mathcal D]$. The extra reveal at $j$ has no effect on the conditional law of the other inputs. The logarithmic derivative of $\sech^2$ is bounded by two, so
+\[
+ \E|\alpha_j-1|^2\le
+ \E\big(e^{2\sqrt b\,|g'-g_j|}-1\big)^2\le C_v b .
+\]
+This holds without restricting the remaining fields. Write $D_0=\operatorname{diag}(\one-\alpha)$. Since $C$ is positive semidefinite and $C_{ii}\le1$,
+\[
+ \E\|A-L\|_{\rm tr}
+ \le \E\|C^{1/2}\|_{\HS}\|C^{1/2}D_0\|_{\HS}
+ \le \sqrt n\Big(\sum_j\E|\alpha_j-1|^2\Big)^{1/2}.
+\]
+This proves \eqref{e:L}.
+\end{proof}
+
+\section{Concluding the overlap bound}
+\begin{proof}[Proof of Theorem~\ref{t:main}]
+Write $+,-$ for the two independent completions in the smaller-component experiment. The conditional thermal covariance matrix of their spin product, averaged over completions given $\mathcal D$, equals
+\[
+ (A+N)\circ(A+N)-N\circ N=A\circ D,\qquad D=A+2N,
+\]
+where $\circ$ is entrywise multiplication. We have $D\succeq0$ and $D_{ii}\le2$, hence $0\preceq P\circ D\preceq 2I$ and $\|P\circ D\|_{\HS}\le2\sqrt{nr_n}$. Thus
+\begin{align*}
+ n\E\pn{P(\sigma^+\sigma^--m^+m^-)}^2
+ &=\E\tr((P\circ D)A)\\
+ &\le2\E\|A-L\|_{\rm tr}
+           +2\sqrt{nr_n}(\E\|L\|_{\HS}^2)^{1/2}\\
+ &\le C_v n\sqrt b+2n\sqrt{r_n/(b\delta_n)}=o(n).
+\end{align*}
+
+We recall the argument from \cite[Section~3]{scale} that only needs this estimate and the unchanged marginals. In each system take $k$ thermal samples. With the local $k$-replica matrix $R_i$ given diagonal one, choose simplex weights $w_i$ minimizing $w^\top R_i w+\eta|w|^2$. Here $k$ and $\eta>0$ are fixed. These weights depend Lipschitz continuously on the local matrix, by the two minimizing variational inequalities. Each bounded product $F$ of such weights, possibly using both systems, satisfies
+\[
+ \frac1n\E F^\top(I-S)F=o(\rho_n),\qquad
+ \E\pn{(I-P)F}^2+\E\pn{(I-S)F}^2=o(1)
+\]
+by expanding the quadratic form and using the choice of $\rho_n$. Indeed $I-S$ dominates $\rho_n(I-P)$, and $(I-S)^2\preceq2(I-S)$. Set $Y_i=\sum_c w_{ic}\sigma_i^c$ in each system. Replacing the distinct-label spin products by their $S$-averages in the weighted square of $Y$ costs $o(1)$ by moving $I-S$ to the corresponding weight product. Therefore at a uniform root $I$,
+\[
+ \E\pn Y^2\le \E\min_w w^\top R_Iw+\eta+o(1)
+\]
+with the minimum over the simplex. By the local cascade theorem the first term converges to the corresponding expected minimum on $k$ cascade labels. This tends to $a$ as $k\to\infty$. For every $c>a$ below one there are infinitely many classes of overlap greater than $c$, since the cascade identities give a new class probability at least $\mu([0,c])/j$ after $j$ labels. Taking uniform weights on $M$ distinct classes gives value at most $c+1/M$. The matching lower bound follows from the support and diagonal.
+
+For a product $F_i=w^+_{ic}w^-_{id}$, pair $PF$ with the projected thermal difference above and bound the remaining term by $\|(I-P)F\|_{2,n}$ times two. This replaces the spin product in the weighted cross average by $m_i^+m_i^-$ at cost $o(1)$ for each pair of labels. Sum and use the simplex constraints to obtain
+\[
+ q_b(t)=n^{-1}\E (Y^+)^\top Y^-+o(1)
+ \le \tfrac12\E(\pn{Y^+}^2+\pn{Y^-}^2)+o(1).
+\]
+Taking the volume limit, then large $k$ and small $\eta$, gives $\limsup q_v(t)\le a$ by \eqref{e:order}.
+
+Finally the conditional pair law of the full field resampling, averaged over replacements given the original disorder, costs at most $nv\delta_n$ in expected relative entropy relative to the original product Gibbs law. Indeed convexity permits keeping the replacements, the expected log normalizers cancel, and regression of the old centered fields on the new ones gives cost at most
+$\delta_n\sum_i\E(H_i-h)m_i\le nv\delta_n$.
+Thus the lower-tail estimate of \cite{lower} makes the expected negative part of $n^{-1}\one^\top X-a$ vanish. Together with the upper bound this gives convergence in absolute mean. The projection follows by the argument of \cite[Section~4]{scale}. In detail, test the exponential lower tail of \cite{lower} with $(\one\pm y)/2$ on any fixed-radius net of a family of vectors in the unit cube with subexponential covering numbers in normalized Euclidean norm. A union bound and the binary entropy inequality transfer the simultaneous bounds to the resampled law. Together with the absolute convergence of the global overlap this makes the expected supremum of $|y^\top(X-a\one)|/n$ vanish by sending the radius to zero. Use the family $T^\top\{z:\pn z\le1\}$ clipped at height $K$ and divided by $K$. Singular-value cutoff gives the required nets. Clipping before division costs at most $2\|T\|_{\op}^2/K$ in the original linear statistic. Send $K$ to infinity and use duality and boundedness of the normalized norm.
+\end{proof}
+
+\begin{corollary}
+Conditional on the bonds, decompose $m_i$ orthogonally over subsets of the independent fields, centered in each used coordinate. Write $\pi_{n,j}$ for the averaged squared norm of the terms supported on exactly $j$ sites, averaged over sites $i$ and bonds. If $k_n\to\infty$ and $k_n r_n\to0$, then
+\[
+ \sum_{j\le k_n}\pi_{n,j}\to a,\qquad
+ \sum_{j>k_n}\pi_{n,j}\to\int q\,\mu(\dd q)-a .
+\]
+\end{corollary}
+\begin{proof}
+We have $q_v(t)=\sum_j t^j\pi_{n,j}$. At $t=1-k_n^{-1/2}$ the omitted tail is at most $e^{-\sqrt{k_n}}$, giving the lower bound by the theorem. At $t=1-\sqrt{r_n/k_n}$ the first $k_n$ powers are uniformly $1+o(1)$ and the theorem still applies, giving the reverse inequality. At $t=1$ the mass converges to the Parisi mean by the local cascade and vanishing row deficits.
+\end{proof}
+
+\begin{thebibliography}{9}
+\raggedright
+\bibitem{scale} EA project. The scale of a negative coupling and vanishing bond noise. \texttt{EA\_negative\_scale.tex}.
+\bibitem{rpc} EA project. The local overlap array under a Lindeberg condition. \texttt{EA\_universal\_RPC.tex}.
+\bibitem{lower} EA project. The lower Parisi endpoint at identical disorder. \texttt{EA\_lower\_endpoint.tex}.
+\end{thebibliography}
+\end{document}

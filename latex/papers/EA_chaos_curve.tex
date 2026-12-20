@@ -1,0 +1,346 @@
+\documentclass[11pt]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,booktabs,microtype}
+\usepackage[a4paper,margin=1.08in]{geometry}
+\usepackage[colorlinks=true,allcolors=blue]{hyperref}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{proposition}[theorem]{Proposition}
+\newcommand{\E}{\mathbb E}
+\newcommand{\PP}{\mathbb P}
+\newcommand{\R}{\mathbb R}
+\newcommand{\Var}{\operatorname{Var}}
+\newcommand{\tr}{\operatorname{tr}}
+\newcommand{\op}{\mathrm{op}}
+\newcommand{\HS}{\mathrm{HS}}
+\newcommand{\one}{\mathbf 1}
+\newcommand{\av}[1]{\langle #1\rangle}
+\newcommand{\dd}{\,\mathrm d}
+\numberwithin{equation}{section}
+\setlength{\emergencystretch}{1em}
+\newcommand{\Del}{\mathcal D}
+\newcommand{\spn}{\sigma^{1}\sigma^{2}}
+
+\newcommand{\norm}[1]{\|#1\|_{2,n}}
+\newcommand{\Cov}{\operatorname{Cov}}
+\newcommand{\KL}{\operatorname{KL}}
+\title{The overlap at correlated disorder on diffuse graphs\\in a centered Gaussian field}
+\author{EA project research draft}
+\date{17 December 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+We reduce the two-system overlap problem to a one-system estimate on field observables. After a sign change a small common Gaussian field gives a conditional concentration estimate. A coupled interpolation bounds an exponential moment along lines of constant predicted overlap. Analyticity in the two disorder correlations removes the smallness restrictions. The same formula applies to diffuse spatial averages in mean square. The one-system input in the broken phase depends on a separate scalar preprint.
+\end{abstract}
+\section{A two-system theorem}
+Let $S=S_n$ be symmetric, entrywise nonnegative, with zero diagonal, and
+\begin{equation}\label{eq:graph}
+ S\one\le\one,\qquad \frac{\one^\top S\one}n\to1,\qquad
+ \frac{\tr S^2}n\to0.
+\end{equation}
+Write $W_{ij}=\sqrt{S_{ij}}J_{ij}$ for $i<j$ and make $W$ symmetric with zero diagonal. All entries of $J$ above the diagonal and of $g\in\R^n$ are independent standard normals. The spin law on $\{-1,1\}^n$ has weights
+\begin{equation*}
+ \exp\left(\frac{\beta}2\sigma^\top W\sigma+\sqrt v\,g\cdot \sigma\right),
+ \qquad B=\beta^2>0,\quad v>0 .
+\end{equation*}
+Take two copies with jointly Gaussian disorders $(J,g)$ and $(J',g')$. Corresponding bonds have correlation $\rho$, corresponding fields have correlation $\eta$ and all other cross covariances vanish. Given the disorders take independent Gibbs samples $\sigma,\tau$ and put $X_i=\sigma_i\tau_i$. The brackets $\av{\cdot}$ refer to this product or its one-system marginal, and $\E$ integrates the disorders. Denote the vectors of Gibbs means by $m,m'$. Write $\norm{x}^2=n^{-1}\sum_i x_i^2$.
+
+Here is the only input on the one-system model. For an odd bounded Lipschitz function $f:\R\to[-1,1]$, assume
+\begin{equation}\label{eq:weak}
+ \frac1n\E\, y(g)\cdot(m-f(g))\longrightarrow 0
+\end{equation}
+for all sequences $y:\R^n\to[-1,1]^n$ with uniformly bounded Euclidean Lipschitz constants and $y(\epsilon g)=\epsilon y(g)$ for all coordinatewise signs $\epsilon$. Functions of one variable are applied coordinatewise. Section~\ref{sec:input} gives the dependencies of this assumption.
+
+Take $a\in(0,1]$, $D=v+Ba$, and a bounded, odd, smooth, increasing function $F$ with bounded first and second derivatives. For a standard normal $Z$, assume
+\begin{equation}\label{eq:scalar}
+ f(z)=\E F(\sqrt v\,z+\sqrt{Ba}\,Z),\quad
+ \E F(\sqrt D\,Z)^2=a,\qquad B\E F'(\sqrt D\,Z)^2\le1.
+\end{equation}
+Define $K(c)=\E F(Y_1)F(Y_2)$ for a centered Gaussian pair of variances $D$ and covariance $c\in[-D,D]$.
+
+\begin{theorem}\label{t:curve}
+Assume \eqref{eq:graph}--\eqref{eq:scalar}. For every $|\rho|,|\eta|<1$ there is a unique $r=r(\rho,\eta)\in[-a,a]$ satisfying
+\begin{equation}\label{eq:r}
+ r=K(v\eta+B\rho r).
+\end{equation}
+For any deterministic real matrix $P=P_n$ with $n$ columns, $\|P\|_{\op}\le 1$ and $\tr(P^\top P)=o(n)$ and $\sum_{ij}|(P^\top P)_{ij}|=O(n)$, one has
+\begin{equation}\label{eq:main}
+ \frac1n\E\av{\|P(X-r\one)\|_2^2}\longrightarrow0 .
+\end{equation}
+In particular $\E m\cdot m'/n\to r$, and one may take $P=S$.
+\end{theorem}
+
+Gaussian differentiation and Cauchy--Schwarz give $|K'|\le1/B$ and $|K|\le a$. The right hand side of \eqref{eq:r} is a contraction. The Hermite expansion of $F(\sqrt D\,\cdot)$ gives a convergent series for $K$ on $(-D,D)$, with nonnegative coefficients in $c/D$. The implicit function is real analytic on the open square. For the complete graph, the fixed point involving the first point of the Parisi support is the one in the SK disorder-chaos theorem of W.-K. Chen \cite{chen}, with covariance modified here to allow noise in the field. We use neither a two-system Parisi formula nor a spectral positivity assumption on $S$.
+
+
+\section{Independent bonds and a small shared field}\label{sec:base}
+
+Suppose $\rho=0$ and $0<u=\eta\le1/4$. Represent the two fields as
+\[
+ g=\sqrt u\,U+\sqrt{1-u}\,N,\qquad
+ g'=\sqrt u\,U+\sqrt{1-u}\,N',
+\]
+with three independent standard Gaussian vectors. Conditional on $U=w$, the two signs have independent copies of a common law $\pi_w$ after averaging their private disorders. Put $b(w)=\E_{\pi_w}\sigma$. In this section $C,c>0$ are allowed to change from line to line and are independent of $u$ and $n$.
+
+\begin{lemma}\label{l:base}
+On the box $|w_i|\le L=1/(4\sqrt u)$, for all $d\in\R^n$,
+\begin{equation}\label{eq:sub}
+ \log\E_{\pi_w}\exp(d\cdot(\sigma-b(w)))\le C\|d\|_2^2 .
+\end{equation}
+The Euclidean Lipschitz constant of $b$ on this box is at most $C\sqrt u$.
+\end{lemma}
+\begin{proof}
+In the joint law at $U=w$, set $z_i=\sigma_i g_i$ and $A_{ij}=\sigma_i\sigma_j J_{ij}$. The partition function is invariant under this change of variables. Put $d_i^*=\sqrt u\,w_i/(1-u)$. Up to normalization the joint density in $(A,z,\sigma)$ is
+\begin{equation*}
+ \exp\left\{-\tfrac12\|A\|_2^2-\frac{\|z\|_2^2}{2(1-u)}
+       +\beta\sum_{i<j}\sqrt{S_{ij}}A_{ij}
+       +\sqrt v\sum_i z_i-\log Z(A,z)+\sum_i d_i^* z_i\sigma_i\right\}.
+\end{equation*}
+The norm on bonds counts each edge once. Summing over $\sigma$ adds $\sum_i\log(2\cosh(d_i^* z_i))$ to the log density in place of its last term. Its Hessian is bounded above by $I/9$, whereas $\log Z$ is convex. The resulting law is uniformly strongly log-concave, with curvature at least $8/9$. Conditional on $(A,z)$ the signs are independent with means $\tanh(d_i^*z_i)$. Hoeffding's lemma for the conditional sum, followed by Gaussian concentration for strongly log-concave measures applied to $\sum_i d_i\tanh(d_i^*z_i)$, proves \eqref{eq:sub}.
+
+In the original coordinates, the derivative in direction $k$ satisfies
+\[
+ d\cdot Db(w)k
+ =\frac{\sqrt u}{1-u}\Cov(d\cdot\sigma,k\cdot g\mid U=w).
+\]
+Here the marginal of $g$ still has covariance $(1-u)I$. The variance bound from \eqref{eq:sub} and Cauchy--Schwarz give the result by integration on line segments.
+\end{proof}
+
+
+Write $w^c$ for coordinatewise clipping to this box and $b^c(w)=b(w^c)$. The conditional distribution of $g$ shifts by $\sqrt u\,(w-w^c)$ when passing from $w^c$ to $w$. Data processing for relative entropy gives
+\[
+ \KL(\pi_w\Vert\pi_{w^c})\le \frac{u}{2(1-u)}\|w-w^c\|_2^2 .
+\]
+Testing against linear functions in \eqref{eq:sub} and optimizing yields
+\begin{equation}\label{eq:clip}
+ \E\norm{b(U)-b^c(U)}^2\le C u\E\norm{U-U^c}^2\le C e^{-c/u}.
+\end{equation}
+Let $b_0(w)_i=\E f(\sqrt u\,w_i+\sqrt{1-u}\,N_i)$. The vector $d=b^c-b_0$ is bounded by two and is Lipschitz. Both terms are sign equivariant, for $b$ by a sign change of both bonds and fields. The test $y(g)=\frac12\E[d(U)\mid g]$ satisfies \eqref{eq:weak} since $U\mid g$ is Gaussian with mean $\sqrt u\,g$ and covariance $(1-u)I$. Consequently $\E\, d(U)\cdot(b(U)-b_0(U))/n\to0$ at fixed $u$. By Cauchy--Schwarz and \eqref{eq:clip},
+\begin{equation}\label{eq:b}
+ \limsup_n \E\norm{b^c(U)-b_0(U)}^2\le C e^{-c/u}.
+\end{equation}
+In particular $r_0=K(vu)=\E b_0(U)_i^2$ by \eqref{eq:scalar}, and for $l_i=\E (b_i^c(U))^2$ we have
+$\limsup_n\norm{l-r_0\one}^2\le C e^{-c/u}$.
+
+\begin{proposition}\label{p:start}
+Suppose $0\preceq M\preceq 3I$ and $\tr M=o(n)$. For $A(X)=(X-r_0\one)^\top M(X-r_0\one)$ and a fixed absolute $\lambda_0>0$ sufficiently small,
+\[
+ \limsup_n n^{-1}\E\log\av{e^{\lambda_0 A(X)}}_{\rho=0,\,\eta=u}
+ \le C e^{-c/u}.
+\]
+\end{proposition}
+
+\begin{proof}
+First replace $U$ by $U^c$ in the two fields, leaving the private randomness alone. For each realization the change of each spin exponent is at most $\sqrt{vu}\sum_i|U_i-U_i^c|$. Accounting for two systems and both normalizations, the cost in normalized expected log moment is at most $4\sqrt{vu}\,\E|U_1-U_1^c|\le C_v e^{-c/u}$. In the modified model use Jensen to average all randomness inside the logarithm.
+
+In this averaged law we claim $\log\E e^{d\cdot(X-l)}\le C\|d\|_2^2$ for every $d$. Indeed, given $U$, write $b_*=b^c(U)$ and
+\[
+ X-b_*^2=\sigma(\tau-b_*)+b_*(\sigma-b_*).
+\]
+Apply \eqref{eq:sub} first with $\sigma$ fixed, then to $\sigma$. The remaining term $d\cdot(b_*^2-l)$ has mean zero and Lipschitz constant at most $C\|d\|_2$, so Gaussian concentration proves the claim. Finally
+\[
+ A(X)\le2(X-l)^\top M(X-l)+6\|l-r_0\one\|_2^2.
+\]
+Use an auxiliary standard Gaussian vector $G$ to write the exponential of the first term times $\lambda_0$ as the expectation of
+$\exp(2\sqrt{\lambda_0}\,G^\top M^{1/2}(X-l))$.
+After averaging $X$, the remaining Gaussian exponential moment is at most
+$\E\exp(4C\lambda_0 G^\top M G)\le\exp(C'\lambda_0\tr M)$ by diagonalization for small $\lambda_0$. This and \eqref{eq:b} prove the bound.
+\end{proof}
+
+\section{Transport along a line of constant overlap}
+Let $P$ be as in Theorem~\ref{t:curve}. Take
+\[
+ M=|S|+P^\top P+n^{-1}\one\one^\top,\qquad |S|=(S^2)^{1/2}.
+\]
+Then $\tr|S|\le\sqrt{n\tr S^2}=o(n)$ and $0\preceq M\preceq3I$. Keep $r_0=K(vu)$ fixed and use
+\[
+ \rho(t)=t,\qquad \eta(t)=u-tBr_0/v,\qquad
+ L_n(t,\lambda)=\frac1n\E\log\av{\exp(\lambda A(X))}_{\rho(t),\eta(t)} .
+\]
+Because $K(0)=0$ and $0\le r_0\le vu/B$, this is an admissible interpolation for $0\le t<1$. The solution of \eqref{eq:r} along it is exactly $r_0$.
+
+Write $\av{\cdot}_\lambda$ for the tilted product, and $X^{12}=\sigma^1\tau^2$ for the mixed overlap of two independent tilted pairs. Gaussian differentiation gives
+\begin{equation}\label{eq:diff}
+ \partial_t L_n
+ =\frac1n\E\av{D_0(X)-D_0(X^{12})}_\lambda,
+ \qquad D_0(x)=\frac B2 x^\top S x-Br_0\one^\top x .
+\end{equation}
+Indeed, each changing covariance gives the expectation of the mixed derivative of the log partition function. This is the covariance of a spin observable from each system, and the two marginal log partition functions have mixed derivative zero. In $D_0(x)$ one may replace $\one^\top x$ by $\one^\top Sx$ with error at most $Bn\delta_n$, where $\delta_n=1-\one^\top S\one/n$. Completing the square cancels the constant in \eqref{eq:diff}. Both signs of the centered quadratic are bounded above by $A$ since $-M\preceq S\preceq M$.
+
+For fixed disorder denote the tilted law by $Q$ and the untilted product by $Q_0$. The law of the mixed pair is $Q_1\otimes Q_2$ for the two marginals of $Q$. The entropy chain rule gives $\KL(Q_1\otimes Q_2\Vert Q_0)\le\KL(Q\Vert Q_0)$. Thus for $\lambda>0$,
+\[
+ \lambda\av{A(X^{12})}_\lambda
+ \le\KL(Q\Vert Q_0)+\log\av{e^{\lambda A(X)}}
+ =\lambda\av{A(X)}_\lambda .
+\]
+Consequently $\partial_t L_n\le B\partial_\lambda L_n+2B\delta_n$. Integrating at $\lambda=\lambda_0-Bt$, applying Proposition~\ref{p:start}, and using Jensen gives for $0\le t\le t_*=\min(1/2,\lambda_0/(2B))$
+\begin{equation}\label{eq:flat}
+ \limsup_n\frac1n\E\av{A(X)}_{\rho(t),\eta(t)}
+ \le C e^{-c/u}.
+\end{equation}
+This argument bounds the cost of the negative spectrum of $S$ with its absolute value. No bound away from $-1$ on the smallest eigenvalue is used.
+
+
+\section{Removing the smallness restrictions}
+For each $i$, $\E m_i m'_i$ has a series in $\rho,\eta$ whose coefficients are the squared Hermite coefficients of $m_i$ grouped by total bond and field degrees. The sum of the coefficients is at most one. The same holds for $\E\av{X_i X_j}$ by expanding $\av{\sigma_i\sigma_j}$. Set $T=P^\top P$. The three functions
+\[
+ \frac1n\E\av{\one^\top X},\qquad
+ \frac1n\E\av{\one^\top TX},\qquad
+ \frac1n\E\av{X^\top TX}
+\]
+therefore have power series with uniformly bounded sums of absolute coefficients. For the last two use $n^{-1}\sum_{ij}|T_{ij}|=O(1)$. In particular any subsequence admits a further one with real analytic limits on the open square, by coefficient extraction and locally uniform convergence. Pass also to a limit of $\one^\top T\one/n$.
+
+Subtract $r$ from the first function and form the linear combination of the others giving the left side of \eqref{eq:main}. Both limiting functions $H$ are real analytic. By \eqref{eq:flat} and Cauchy--Schwarz each obeys
+\[
+ |H(t,u-tBK(vu)/v)|\le C e^{-c'/u},\qquad 0<t<t_*,\quad 0<u\le1/4 .
+\]
+At each such $t$, $u\mapsto u-tBK(vu)/v$ has derivative at zero at least $1-t>0$. Thus the analytic function of the second variable has zero Taylor series at zero and vanishes throughout $(-1,1)$. Analyticity in $t$ now proves both assertions throughout the open square. Since this holds on every extracted subsequence, the proof of Theorem~\ref{t:curve} is complete.
+
+For later use we also have
+\begin{equation}\label{eq:link}
+ Q_n(\rho,\eta):=\frac1n\E\av{X^\top S X}\longrightarrow r^2 .
+\end{equation}
+Indeed $\norm{X}=1$, so use Cauchy--Schwarz and \eqref{eq:main} at $P=S$, together with the first moment limit. The coefficientwise convergence of the two series for $R_n=n^{-1}\E m\cdot m'$ and $Q_n$ follows from the extraction argument and uniqueness.
+
+
+\section{Keeping one disorder exactly fixed}\label{sec:edge}
+The interior argument alone cannot exchange a boundary limit with the size limit. Here we treat the first moment on both edges and the link observable when the fields are identical.
+
+\begin{theorem}\label{t:edge}
+Under the hypotheses of Theorem~\ref{t:curve}, $R_n(\rho,\eta)\to r(\rho,\eta)$ for $|\rho|,|\eta|\le1$ with at least one strict inequality. The limit is the continuous extension from the interior. Equation~\eqref{eq:link} holds also for $|\rho|<1$, $|\eta|=1$.
+\end{theorem}
+\begin{proof}
+For the boundary scalar formula, if $|\rho|=1$ and $|\eta|<1$ the arguments of $K$ lie in a compact subset of $(-D,D)$. On such sets $|K'|<1/B$ by the power series and the nonlinearity of $F$ (it is bounded and nonconstant). Thus the fixed point stays unique and the extension follows by compactness. The other edges are immediate.
+
+Let $c_{kl}$ be the sum of squared Hermite coefficients of $n^{-1/2}\log Z$ at bond degree $k$ and field degree $l$, excluding the constant. Write $R_{kl},Q_{kl}$ for the coefficients at the same degrees in $R_n,Q_n$. They all depend on $n$. The Gaussian lowering identity and the gradients of $\log Z$ give
+\begin{equation}\label{eq:shift}
+ (l+1)c_{k,l+1}=vR_{kl},\qquad
+ (k+1)c_{k+1,l}=\tfrac B2 Q_{kl}.
+\end{equation}
+All coefficients are nonnegative, with each of the $R,Q$ arrays having total mass at most one, so $\sum_{kl}(k+l)c_{kl}\le v+B/2$. For each fixed $L$ this implies
+\[
+ \sum_{k>K,l\le L}R_{kl}\le \frac{(L+1)(v+B/2)}{v(K+1)} .
+\]
+The same estimate with the roles reversed and $v$ replaced by $B/2$ controls $\sum_{k\le L,l>K}Q_{kl}$. This proves the first moment assertion for $|\eta|<1$ and the link assertion for $|\rho|<1$ by truncation.
+
+
+For $R_n$ with common fields we need an additional comparison. Define
+$d_i=\E g_i m_i=\sqrt v\,\E(1-m_i^2)$.
+There is a constant $d_*>0$ depending only on $v,\beta$ with $d_i\ge d_*$. Indeed with $\pi$ the cavity law after deletion of site $i$, set
+$Z_\pm=\pi\exp(\pm\beta\sum_j W_{ij}\sigma_j)$.
+Then
+\[
+ (1-m_i^2)^{-1}=\tfrac14(2+e^{2\sqrt v g_i}Z_+/Z_-+e^{-2\sqrt v g_i}Z_-/Z_+).
+\]
+By Jensen $Z_-^{-1}\le Z_+$, and similarly with signs reversed. Averaging the incident bonds bounds $\E Z_\pm^2$ by $e^{2B}$. Jensen gives the claim.
+
+In the one-system joint law of spins and disorder the vector $z=g\sigma$ is part of a strongly log-concave vector of curvature one, by the calculation of Lemma~\ref{l:base} at $u=0$. For $\psi(x)=\max(-M,\min(x,M))$ and $h_i^*=\sum_j S_{ij}\E\av{\psi(z_j)}$, the Poincar\'e inequality gives
+\[
+ \frac1n\sum_i\E\av{\big(\sum_j S_{ij}\psi(g_j)\sigma_j-h_i^*\big)^2}
+ \le \frac{\tr S^2}n .
+\]
+For $M$ large enough, $h_i^*\ge d_*/4$ whenever $(S\one)_i\ge1/2$, since $|z_j|=|g_j|$. Use this fixed $M$. There are $o(n)$ exceptional sites. Multiplying the deviation by $\sigma_i$ and averaging over spins gives
+\begin{equation}\label{eq:proxy}
+ \frac1n\sum_i\E\left|h_i^*m_i-\sum_j S_{ij}\psi(g_j)\av{\sigma_i\sigma_j}\right|^2\to0 .
+\end{equation}
+
+Fix a bond degree cutoff $L$ and let $\Pi_L$ be orthogonal projection onto bond degrees at most $L$, leaving the fields untouched. Apply $\Pi_L$ to \eqref{eq:proxy}. It commutes with multiplication by $\psi(g_j)$. Compare the projected proxies at $g$ and $\widetilde g$ of correlation $s\in(0,1)$, using identical bonds. By Cauchy--Schwarz in $S_{ij}$ their mean squared difference averaged over $i$ is at most
+\[
+ 4M^2\sum_{k\le L,l\ge0}(1-s^l)Q_{kl}+4(1-s).
+\]
+For the second term we used $\E_J|\Pi_L\av{\sigma_i\sigma_j}|^2\le1$ at every field and the Lipschitz property of $\psi$. By the tightness for $Q$ just proved, this goes to zero uniformly in $n$ as $s\uparrow1$. The exceptional sites cost $o(1)$ by conditional contraction of $\Pi_L$. Therefore
+\[
+ \lim_{s\uparrow1}\limsup_n\sum_{k\le L,l\ge0}(1-s^l)R_{kl}=0.
+\]
+The tail $k>L$ in $R_n$ costs at most $|\rho|^{L+1}$ for $|\rho|<1$. Taking $L\to\infty$ proves the remaining assertion, also at $\eta=-1$ by absolute values.
+\end{proof}
+
+\section{Consequences for noise and fluctuations}
+The monotone limit $r(s,s)$ as $s\uparrow1$ is $a$. Indeed $K(v+Bx)-x$ vanishes at $a$ and is strictly decreasing for $0\le x<a$. The same argument gives $r(1,s),r(s,1)\to a$. Suppose
+\[
+ \lim_n n^{-1}\E\|m\|_2^2=\bar q .
+\]
+Theorem~\ref{t:edge} shows
+\begin{equation}\label{eq:noise}
+ \lim_{s\uparrow1}\lim_n n^{-1}\E\|m-m'\|_2^2=2(\bar q-a)
+\end{equation}
+for each of $(\rho,\eta)=(s,1),(1,s),(s,s)$. This is an iterated limit. At the level of squared Hermite coefficients of the magnetization vector divided by $n$, the escaping mass $\bar q-a$ goes to infinity in \emph{both} degrees. Indeed the bounded-degree strips in either coordinate have tight other coordinate by the proof of Theorem~\ref{t:edge}, and the finite coefficients have limiting sum $a$ by monotone convergence.
+
+Write $\alpha=BK'(D)$, $z=v(1-\eta)+Ba(1-\rho)$, $d=a-r$. Then $d=K(D)-K(D-z-B\rho d)$. For $\rho,\eta$ tending to one from below, allowing either to equal one,
+\begin{equation*}
+ d\sim
+ \begin{cases}
+ K'(D)z/(1-\alpha), & \alpha<1,\\[2mm]
+ \sqrt{2z/(B^3K''(D))}, & \alpha=1 .
+ \end{cases}
+\end{equation*}
+In fact $K''(D)=\E F''(\sqrt D Z)^2>0$ by Gaussian differentiation, bounded convergence and nonlinearity. In the second case the Taylor identity reads
+$(1-\rho)d+(\tfrac12 K''(D)+o(1))(z+B\rho d)^2=z/B$ and $(1-\rho)d=o(z)$. These corrections are to the limiting value $a$, which may differ from $\bar q$.
+
+\subsection{A Gaussian limit}
+The argument here is the Gaussian integration method of Chen, Dey and Panchenko \cite{cdp}. Define
+\[
+ L_n^*=\frac{\log Z-\E\log Z}{\sqrt n},\qquad
+ V(\rho,\eta)=\int_0^1
+ \left(\eta v r(t\rho,t\eta)+\frac{B\rho}2 r(t\rho,t\eta)^2\right)\dd t.
+\]
+The value of the integrand at $t=1$ is immaterial.
+
+\begin{theorem}\label{t:clt}
+Under Theorem~\ref{t:curve}, $L_n^*$ converges in law to a centered normal variable of variance
+\begin{equation}\label{eq:var}
+ V(1,1)=\int_0^{D} K(c)\dd c-\frac B2 a^2
+       =\Var(\mathcal F(\sqrt D\, Z))-\frac B2 a^2>0 ,
+ \qquad \mathcal F'=F .
+\end{equation}
+Its variance converges as well. For a fixed finite family of copies with bond correlation matrix $(\rho_{ij})$ and field correlation matrix $(\eta_{ij})$, the joint limit is centered Gaussian with covariance $V(\rho_{ij},\eta_{ij})$.
+\end{theorem}
+\begin{proof}
+Realize all disorders as linear functions of a common standard Gaussian $G$, using independent blocks for different edges and different sites. Take $Y(G)$ a fixed linear combination of the centered, rescaled log partition functions, with coefficient vector $b$. For $G_t=tG+\sqrt{1-t^2}\,\widetilde G$ with $\widetilde G$ independent standard Gaussian, Gaussian differentiation gives
+\[
+ \E Y(G)\varphi(Y(G))=\int_0^1 \E\big[
+ \varphi'(Y(G))\,\nabla Y(G)\cdot\nabla Y(G_t)\big]\dd t.
+\]
+Indeed differentiate $\E[\varphi(Y(G))Y(G_t)]$ and integrate in $t$. We use the identity function or complex exponentials as tests.
+
+For each $i,j$ the corresponding gradient product before multiplication by $b_i b_j$ is the Gibbs expectation of
+\[
+ v\eta_{ij}\one^\top X/n+B\rho_{ij}X^\top S X/(2n)
+\]
+at correlations $(t\rho_{ij},t\eta_{ij})$. This converges in $L^1$ for $t<1$ to the integrand defining $V(\rho_{ij},\eta_{ij})$ by Theorem~\ref{t:curve} with $P=n^{-1}\one\one^\top,S$ and Cauchy--Schwarz. The products are bounded uniformly. Thus the right side of the identity equals
+$\sum_{ij}b_i b_j V(\rho_{ij},\eta_{ij})\,\E\varphi'(Y)+o(1)$.
+The identity test proves variance convergence. For $\varphi(y)=e^{isy}$ the error tends to zero uniformly for bounded $s$, so the characteristic function obeys the Gaussian first-order equation with vanishing error on compact intervals. Integration gives convergence in law and the joint statement follows by linear combinations.
+
+For the scalar simplification take $r_t=r(t,t)$, $c_t=t(v+Br_t)$. Differentiating
+$\int_0^{c_t}K(c)\dd c-Bt r_t^2/2$ gives $v r_t+B r_t^2/2$. Take $t\uparrow1$ and use $r_t\to a$. Gaussian differentiation of $\E\mathcal F(Y_1)\mathcal F(Y_2)$ in the covariance gives $K(c)$ and proves the second equality. Positivity follows from the original integrand since $v>0$ and $r_t>0$ for $0<t<1$.
+\end{proof}
+
+\section{One-system input and scope}\label{sec:input}
+Write $\nu$ for the SK Parisi minimizer and $\Phi$ for its solution
+\[
+ \partial_t\Phi=-\frac B2\big(\Phi_{xx}+\nu([0,t])\Phi_x^2\big),\qquad
+ \Phi(1,x)=\log(2\cosh x).
+\]
+Take $a=\min\operatorname{supp}\nu$, $\bar q=\int t\,\nu(\dd t)$,
+$F(x)=\Phi_x(a,x)$ and $f(z)=\Phi_x(0,\sqrt v\,z)$.
+The standard first variation at a support point gives $a>0$,
+$\E F(\sqrt D Z)^2=a$ and $B\E F'(\sqrt D Z)^2\le1$. See \cite[Section 7]{press} for the scalar argument, with $q$ there equal to $a$ here. Below $a$ the equation is the heat equation, giving \eqref{eq:scalar}. These steps need no interval-support theorem. When the support has points decreasing strictly to $a$, the derivative inequality is an equality by differentiating the support identity along this sequence.
+
+Under convergence of the pressure to the Parisi value at the given parameters, \cite[Theorem 1.2]{fields} gives $\E\norm{\E[m\mid g]-f(g)}^2\to0$, which implies \eqref{eq:weak} by Cauchy--Schwarz. There is an alternative under the hypotheses of \cite[Section 9]{press}. For the test in \eqref{eq:weak}, changing signs makes its overlap with one Gibbs sample an $O(1/\sqrt n)$-Lipschitz function under the strongly log-concave gauged law. Thus the exponential-tail hypothesis there holds. The estimates there give
+\[
+ \lim_{s\to\infty}\limsup_n\big|\E y\cdot(m-x^s)/n\big|=0
+\]
+where $x^s$ is the early iterate in \cite[Section 8]{press}. For every fixed $s\ge1$, $\E\norm{\E[x^s\mid g]-f(g)}^2\to0$. Indeed expand the square with two independent bond arrays and common fields. In the polynomial approximation of \cite[Sections 4 and 8]{press} the two scalar states are independent $N(0,a)$ variables independent of the common label. The moment expansion with edges colored by the two arrays retains only doubled edges of the same color in a tree. A shared nonroot label of the two rooted trees identifies distinct vertices of their union, costing an extra variance beyond a spanning tree and vanishing in the averaged estimate. At the root their conditional means both converge in mean square to $f(g_i)$ upon polynomial approximation. The mean-square approximation there transfers this calculation to the bounded iterates. This proves \eqref{eq:weak}.
+
+The all-temperature conclusion here relies on a lower bound. The construction of \cite[Sections 4--8]{press} uses the strict scalar inequality in \cite[Theorem 2.3 and (B.1)]{lop} to establish interval support. For the upper bound one can use \cite{direct} in place of the earlier external comparison. Consequently one may take convergence of the pressure to the SK value as the sole graph input in addition to \eqref{eq:graph}, or use the cited construction subject to its scalar input. Convergence $n^{-1}\E\|m\|^2\to\bar q$ follows from pressure convergence in a neighborhood by convexity in $\sqrt v$ and Gaussian differentiation as in \cite[Section 9]{press}. At a singleton satisfying the AT inequality the companion singleton construction and fixed trial give these inputs without \cite{lop}. The graph estimates allow arbitrary growth of the torus side length with the dimension. All parameters are fixed during the size limit.
+
+\begin{thebibliography}{9}
+\bibitem{chen} W.-K. Chen. \emph{Disorder chaos in the Sherrington--Kirkpatrick model with external field}. \href{https://arxiv.org/abs/1109.3249}{arXiv:1109.3249}.
+\bibitem{cdp} W.-K. Chen, P. Dey and D. Panchenko. \emph{Fluctuations of the free energy in the mixed $p$-spin models with external field}. \href{https://arxiv.org/abs/1509.07071}{arXiv:1509.07071}.
+\bibitem{lop} P. Lopatto. \emph{Parisi measure of the Sherrington--Kirkpatrick model with external field}. \href{https://arxiv.org/abs/2610.00127}{arXiv:2610.00127}.
+\bibitem{fields} EA project. \emph{What do all the site fields predict?} Companion \texttt{EA\_field\_only.tex}.
+\bibitem{direct} EA project. Finite Parisi upper bound, companion \texttt{EA\_finite\_Parisi\_upper.tex}.
+\bibitem{press} EA project. Pressure criterion, previous note \texttt{EA\_pressure\_criterion.tex}.
+\end{thebibliography}
+\end{document}

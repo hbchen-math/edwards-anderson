@@ -1,0 +1,179 @@
+\documentclass[11pt]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,microtype}
+\usepackage[a4paper,margin=1.04in]{geometry}
+\usepackage[colorlinks=true,allcolors=blue]{hyperref}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\numberwithin{equation}{section}
+\newcommand{\E}{\mathbb E}
+\newcommand{\PP}{\mathbb P}
+\newcommand{\R}{\mathbb R}
+\newcommand{\one}{\mathbf 1}
+\newcommand{\dd}{\,\mathrm d}
+\newcommand{\sgn}{\operatorname{sgn}}
+\newcommand{\osc}{\operatorname{osc}}
+\newcommand{\cH}{\mathcal H}
+\setlength{\emergencystretch}{1em}
+\newcommand{\lp}{\log^+}
+\title{The number of rigid classes along a Gaussian interface\\
+\large A simultaneous bound at every internal energy threshold}
+\author{EA project research note}
+\date{19 December 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+For a separating cut, delete its couplings and examine the near-optimal spin words separately on its two sides. The number of distinct pairs of rigid endpoint classes controls how unlikely it is for the cut to realize the actual constrained interface. A Gaussian small-ball estimate gives a single logarithmic bound at all thresholds, also for cuts with nonzero excess. In a free square, on sufficiently long optimizing interfaces one endpoint on some side has an internal gap at least a constant times the pair gap multiplied by $\log d/d$, where $d$ is the interface length. All statements use the original Gaussian law. A gap distribution or an overlap exponent does not follow from this estimate alone.
+\end{abstract}
+
+\section{A cut tested against all its internal optimizers}
+
+Use a finite, simple, connected plane graph with independent standard Gaussian couplings. For distinct probes $x,y$ let $M_+,M_-$ be the maximum scores $\sum_{e=uv}J_e\sigma_u\sigma_v$ under $\sigma_x\sigma_y=+1,-1$, respectively. Put
+\begin{equation*}
+ G=\tfrac12|M_+-M_-|.
+\end{equation*}
+An inclusion-minimal cut $D$ separating the probes has $d$ edges and leaves two connected graphs $L,R$ containing $x,y$, respectively. Let $M_L,M_R$ be their unconstrained maximum scores using only internal edges. Define
+\begin{equation}\label{eq:excess}
+ B_D=\tfrac12(M_++M_-)-M_L-M_R .
+\end{equation}
+
+The number $B_D$ is nonnegative. Indeed join the two internal maximizers with both relative orientations and average their scores. The contributions from $D$ cancel. Equality holds precisely when both joined words attain their respective sector maxima.
+
+Almost surely the two sector words are unique up to global reversal. Their differing bond set $D_*$ is an inclusion-minimal cut separating $x,y$. To see this, gauge the global optimum to all plus. Every nonempty cut then has strictly positive cost, and $D_*$ minimizes the cost of a separating cut. A decomposition as a disjoint union of two or more minimal cuts would exhibit a cheaper separating member. For $D_*$ the average of the two optimal scores is the sum of the internal scores of their common restrictions, so $B_{D_*}=0$. Conversely, equality in \eqref{eq:excess} forces $D=D_*$ by uniqueness.
+
+The next definitions for a deterministic $D$ depend only on the disorder off $D$. In each isolated graph, call half the score decrease from its own optimum the internal loss. At threshold $a\ge0$, put two boundary incidences in the same class on a given side when the relative sign of their endpoint spins is fixed over all words of internal loss at most $a$ on that side. Equal endpoints are always in the same class. Put two cut edges in the same \emph{paired class} if they agree in class on both sides. Write $p_D(a)$ for the number of these classes and set
+\begin{equation*}
+ a_j=\min\{a\ge0:p_D(a)\ge j\},\qquad 1\le j\le d .
+\end{equation*}
+These thresholds exist by simplicity of the graph, and $a_1=0$. The partition becomes finer as $a$ increases.
+
+Set $c_0=\sqrt{2/\pi}$. For $b\ge0$ define the nonincreasing function
+\begin{equation}\label{eq:log}
+ T_D(b)=\sum_{j=2}^d\lp\frac1{c_0(b+2a_j)},
+ \qquad \lp t=\max(0,\log t),
+\end{equation}
+with an infinite term at zero denominator.
+
+\begin{theorem}\label{thm:fixed}
+Conditional on all inputs off $D$, for every $b,g\ge0$ one has
+\begin{align}
+ \PP(B_D\le b\mid J_{D^c})&\le e^{-T_D(b)},\label{eq:basic}\\
+ \PP(B_D\le b,\ G\le g\mid J_{D^c})
+ &\le c_0(g+b)e^{-T_D(b)}.\label{eq:joint}
+\end{align}
+Consequently, for $u>0$,
+\begin{equation}\label{eq:tail}
+ \PP\left(T_D(B_D)\ge u\mid J_{D^c}\right)\le e^{-u}.
+\end{equation}
+\end{theorem}
+
+\begin{proof}
+Normalize a left word $s$ by $s_x=+1$ and a right word $t$ by $t_y=+1$. Write $u_e,v_e$ for the respective endpoints of $e\in D$. For internal losses both at most $a$, form the cut word
+\begin{equation*}
+ w(s,t)=(s_{u_e}t_{v_e})_{e\in D}.
+\end{equation*}
+The real linear span of these words has dimension exactly $p_D(a)$. Indeed the endpoints on each side are on a common face, by the dual cycle of the minimal cut. Apply Theorem 1.1 of \cite{planar} separately to the distinct terminals on each side, first gauging each isolated optimizer to all plus, and then repeating values on repeated endpoints. The normalization at a probe does not change the span since it only multiplies a word by an overall sign. Each side span in its gauge is the space of class-constant vectors. Products of the two spans give all indicators of paired classes by taking products of class indicators, and every such product is constant on the paired classes. Bilinearity and undoing the gauges prove the dimension assertion.
+
+Let $w_1$ be the product from the two isolated maximizing words. Choose a basis $w_1,\ldots,w_d$ successively from these nested word sets so that $w_j$ uses losses at most $a_j$ on both sides. The choices can be made by a fixed enumeration and depend only on the conditioning data. If the total internal loss of a pair is $c$, joining it in the two orientations gives
+\begin{equation*}
+ M_L+M_R-2c\pm J_D\cdot w(s,t)\le M_\pm.
+\end{equation*}
+Therefore
+\begin{equation}\label{eq:strip}
+ \left|J_D\cdot w_j-\tfrac12(M_+-M_-)\right|\le B_D+4a_j .
+\end{equation}
+The bound for $w_1$ has $a_1=0$. Subtracting the first row, the event $B_D\le b$ implies
+\begin{equation*}
+ \left|J_D\cdot\frac{w_j-w_1}{2}\right|\le b+2a_j,\qquad 2\le j\le d .
+\end{equation*}
+Under the extra restriction $G\le g$, \eqref{eq:strip} also gives $|J_D\cdot w_1|\le g+b$.
+
+All the test rows $(w_j-w_1)/2$, together with $w_1$, are linearly independent integer vectors. For any $k$ retained rows, the determinant of their Gram matrix is at least one, since some $k$ by $k$ minor is a nonzero integer and the Gram determinant is a sum of squares of minors. Their products with the independent standard Gaussian vector $J_D$ thus have joint density bounded by $(2\pi)^{-k/2}$. Integrate this bound over the indicated intervals, retaining the difference rows for which $c_0(b+2a_j)<1$. This proves \eqref{eq:basic} and \eqref{eq:joint}. For \eqref{eq:tail}, the set of $b\ge0$ with $T_D(b)\ge u$ is empty or a closed interval starting at zero, since $u>0$. Apply \eqref{eq:basic} at its largest point.
+\end{proof}
+
+\begin{corollary}\label{cor:sizes}
+If the $p=p_D(a)$ paired classes at a given threshold have sizes $m_1,\ldots,m_p$, then
+\begin{equation}\label{eq:sizes}
+ \PP(B_D\le b,\ G\le g\mid J_{D^c})\le
+ \frac{c_0(g+b)\prod_{j=2}^{p} c_0(b+2a_j)}{\sqrt{m_1\cdots m_p}} .
+\end{equation}
+\end{corollary}
+\begin{proof}
+Use $w_1$ and the first $p-1$ difference rows in the proof. On multiplying the columns by the signs of $w_1$ all rows are constant on each paired class. A choice of one column from each class gives a nonsingular integer matrix. There are $\prod_i m_i$ such choices, so the Gram determinant has at least that size. The density bound gives \eqref{eq:sizes}.
+\end{proof}
+
+\section{All separating interfaces in a square}
+
+Use a fixed pair in a free square and let $n=|x-y|_1$. No constraint on the side of the ambient square apart from containing the probes is needed.
+
+\begin{theorem}\label{thm:uniform}
+For any $t\ge0$, with probability at least $1-e^{-t}$, simultaneously for every inclusion-minimal separating cut $D$ of size $d$,
+\begin{equation}\label{eq:simul}
+ T_D(B_D)\le d\log 3 + \log(C n (1+d)^3)+t
+\end{equation}
+with an absolute constant $C$. On this event, for every $a$ such that $c_0(B_D+2a)<1$,
+\begin{equation}\label{eq:pclass}
+ p_D(a)\le 1+
+ \frac{d\log 3 + \log(C n (1+d)^3)+t}
+      {\log(1/(c_0(B_D+2a)))} .
+\end{equation}
+\end{theorem}
+
+\begin{proof}
+Fix a shortest path between the probes. Every separating dual cycle meets one of its $n$ primal edges. For each such anchor edge the number of dual cycles of length $d$ is at most $C_1(1+d)3^d$. Indeed if the outer face is avoided, continue in an oriented direction with at most three choices at each step. If the cycle uses the outer face, stop at that face in both directions from the anchor, first specifying the two lengths, which sum to $d-1$. This gives the same bound and never requires a choice of an outgoing edge from the outer face. The argument permits a length-zero continuation when the anchor abuts that face. A union bound in \eqref{eq:tail} and summation of $(1+d)^{-2}$ prove \eqref{eq:simul}. The $p_D(a)-1$ terms with $2\le j\le p_D(a)$ in \eqref{eq:log} give \eqref{eq:pclass}.
+\end{proof}
+
+\section{Consequences for the actual interface}
+
+For $D=D_*$ gauge the full optimizer to all plus, which optimizes each isolated side since $B_{D_*}=0$. Let $g_L(x,u_e)$ denote half the loss required to change the spin product between $x$ and $u_e$ in $L$, with the value $+\infty$ if they coincide. Define $g_R(y,v_e)$ in the same way. Put
+\begin{equation*}
+ A_*:=\max_{e\in D_*}\max\{g_L(x,u_e),g_R(y,v_e)\}.
+\end{equation*}
+
+\begin{lemma}\label{lem:rig}
+For every $a\ge0$,
+\begin{equation}\label{eq:rig}
+ A_*\le a \quad\Longrightarrow\quad
+ G\le a\max(4,p_{D_*}(a)).
+\end{equation}
+\end{lemma}
+\begin{proof}
+Use the cover argument of Lemmas 4.2 and 4.3 of \cite{planar}. For completeness, on one side every incidence can then be flipped relative to its probe by a word of internal loss at most $a$. A minimal cut in that side suffices for each flip and the marks on its flipped side are a circular interval. For every class the arc witnessing one member flips the entire class by its definition. Hence the cover can be chosen with at most $p_{D_*}(a)$ arcs. In the proof of Lemma 4.2 the bound before replacing the number of arcs $k$ by $d$ is $G\le ka$, unless a cover by two arcs of summed cost at most $2a$ is produced. If both sides produce this second alternative, Lemma 4.3 gives $G\le4a$. This proves \eqref{eq:rig}.
+\end{proof}
+
+\begin{corollary}\label{cor:main}
+There are absolute $c>0$ and $d_0<\infty$ such that, on the event of Theorem~\ref{thm:uniform}, whenever $d=|D_*|$ satisfies
+\begin{equation*}
+ d\ge d_0+\log n+t,\qquad G\le\sqrt d,
+\end{equation*}
+one has
+\begin{equation}\label{eq:increase}
+ A_*\ge c\,G\frac{\log d}{d}.
+\end{equation}
+In particular, as $n\to\infty$, with probability tending to one this holds whenever $d\ge 3\log n+d_0$.
+\end{corollary}
+\begin{proof}
+If $G=0$ the conclusion is immediate. Otherwise put $a=cG(\log d)/d$ with $0<c\le1$. We have $B_{D_*}=0$, so the denominator in \eqref{eq:pclass} is at least $(\log d)/3$ for all sufficiently large $d$, since $G\le\sqrt d$. The numerator is at most $C_2d$ by the size condition. Thus $\max(4,p_{D_*}(a))\le C_3 d/\log d$, with an absolute $C_3$ independent of $c$. Taking $c<1/C_3$ contradicts \eqref{eq:rig} if $A_*\le a$.
+
+For the last assertion take $t=\log n$ and use $G\le\sum_{e\ni x}|J_e|$ by the single-site flip. This sum of at most four absolute standard Gaussians exceeds $\sqrt{3\log n}$ with probability tending to zero.
+\end{proof}
+
+There is also a statement about consecutive incidences. Count positions on the dual cycle where the paired class changes from an edge to the next one, including the closing step.
+
+\begin{corollary}\label{cor:adj}
+For every $D$ and $a$ this count is at most $4(p_D(a)-1)$. In particular if $n\to\infty$, $b_n,a_n\to0$ are nonnegative, then with probability tending to one, uniformly for all $D$ with $d\ge\log n$ and $B_D\le b_n$, the fraction of changes at threshold $a_n$ tends to zero.
+\end{corollary}
+\begin{proof}
+On each side the class partition is noncrossing by Theorem 1.1 of \cite{planar}, also for repeated incidences by the same disk argument with stubs. A noncrossing circular partition with $k$ classes has at most $2(k-1)$ changes. Indeed a class with shortest enclosing interval is consecutive, since a class in an internal gap would have to lie wholly there by noncrossing. Remove such an interval class and use induction, since its insertion adds at most two changes. Both side partitions have at most $p_D(a)$ classes, and a paired change requires a change on at least one side. For the last conclusion use \eqref{eq:pclass} with $t=\log n$, for which the numerator is $O(d)$ and the denominator tends uniformly to infinity.
+\end{proof}
+
+\paragraph{Limit of the conclusion.}
+The bound on the fraction of changes concerns the internal loss classes on the two deleted sides. It permits a diverging number of changes. It gives no fixed number of allowed traces under a fresh resampling of the original disorder. In particular it does not yet supply a short coupling at the scale required for the planar half level.
+
+\begin{thebibliography}{9}
+\raggedright
+\bibitem{planar} EA project. \emph{Boundary spin spans and a sharp interface inequality}, \texttt{EA\_planar\_interfaces\_v1.tex}, December 2026.
+\end{thebibliography}
+\end{document}

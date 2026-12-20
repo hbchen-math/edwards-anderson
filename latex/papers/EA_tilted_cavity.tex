@@ -1,0 +1,627 @@
+\documentclass[11pt]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,microtype}
+\usepackage[margin=1in]{geometry}
+\usepackage[colorlinks=true,allcolors=blue]{hyperref}
+\newcommand{\E}{\mathbb E}
+\newcommand{\R}{\mathbb R}
+\newcommand{\tr}{\operatorname{tr}}
+\newcommand{\Var}{\operatorname{Var}}
+\newcommand{\Cov}{\operatorname{Cov}}
+\newcommand{\av}[1]{\langle #1\rangle}
+\newcommand{\dd}{\,\mathrm d}
+\newcommand{\G}{\mathcal G}
+\newcommand{\D}{\mathcal D}
+\newcommand{\ep}{\varepsilon}
+\newcommand{\one}{\mathbf 1}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\title{A tilted Gaussian cavity law and mean-field response\\on graphs of large degree}
+\author{Research draft}
+\date{}
+\begin{document}
+\maketitle
+
+\begin{abstract}
+A sparse reveal of one spin sample makes the cavity calculation at a vertex of large degree a Gaussian integral, with a likelihood ratio that retains the prior Gibbs law. At every fixed temperature, the posterior means solve the TAP equations in mean square and the centered local field conditioned on the spin has an asymptotically Gaussian law. We give a fixed-temperature error bound and derive exact scalar equations for all $\beta<1$ and for every $\beta$ in sufficiently large Gaussian fields. At zero field the unscaled local overlap vanishes in second mean at every fixed $\beta\le1$ and stays nonzero in second mean for $\beta>1$. Near the transition this leads to a joint kernel for changes in temperature, bond disorder and field, a Gaussian empirical law of the spin means, and an exponential law for their degree in the Gaussian bonds. The results apply to every large regular graph and to free lattice boxes in a stated range. The proof uses Gaussian integration, Pr\'ekopa's theorem and finite-volume estimates proved here. It avoids the finite diagram expansions needed closer to the lattice shift. No claim is made about a phase transition at fixed degree.
+\end{abstract}
+
+\section{Model and main results}
+Let $G$ be a simple finite graph with $n$ vertices and degrees $d_i\le D$. Put $P_{ij}=D^{-1}\one_{\{ij\in E(G)\}}$ and $m=1-n^{-1}\sum_i d_i/D$. The degree condition below is deliberately conservative. We take
+\begin{equation}\label{eq:range}
+ \ep\downarrow0,\qquad D\ge\ep^{-15},\qquad m\le\ep^4.
+\end{equation}
+This includes $D$-regular graphs and the nearest-neighbor free box $[L]^d$ with $D=2d$, $L\ge\ep^{-4}$. It includes taking the limit in degree first and then approaching the transition. Each system has Gibbs exponent
+\[
+ \frac{\beta}{\sqrt D}\sum_{ij\in E(G)}J_{ij}\sigma_i\sigma_j
+      +\sqrt v\sum_i g_i\sigma_i,\qquad
+ \beta^2=1+\tau\ep,\quad v=h\ep^2,
+\]
+for independent standard Gaussian inputs and spins in $\{-1,1\}$. The parameters $\tau\in\R$, $h\ge0$ are bounded. Write $\av{\cdot}$ for the spin law at fixed inputs. For a finite list of systems $a,b,\dots$, couple their inputs jointly as Gaussians, independently at distinct coordinates, with correlations $1-\lambda_{ab}\ep$ on matched bonds and $\eta_{ab}$ on matched fields. We assume these correlation matrices exist, $\lambda_{ab}\ge0$ is bounded and $\eta_{ab}\in[-1,1]$. Thermal samples are independent given the inputs. For a repeated system use identical disorder and fields and a fresh spin sample. Set
+\[
+ r=\frac{\tau+\sqrt{\tau^2+8h}}4,\qquad \delta=2r-\tau,\qquad
+ \kappa_{ab}=\lambda_{ab}+\frac{\delta_a+\delta_b}{2}.
+\]
+Then $r,\delta\ge0$, $r\delta=h$. We use $[\,\cdot\,]$ for expectation including a uniform site $x$ and all randomness in the expression.
+
+\begin{theorem}[Joint overlaps]\label{th:joint}
+For fixed parameters satisfying $\kappa_{ab}>0$,
+\[
+ U_{ab}=\ep^{-1}P(\sigma^a\sigma^b)(x),\qquad
+ W_{ab}=(n\ep)^{-1}\sum_i\sigma^a_i\sigma^b_i
+ \quad\longrightarrow\quad
+ w_{ab}=\frac{\eta_{ab}\sqrt{h_a h_b}}{\kappa_{ab}}
+\]
+in $L^2$, jointly for every fixed list of such pairs. For two replicas of a single system with $h>0$ the limit is $r$. For a single system at $h=0$ the local array satisfies
+\[
+ (U_{ab})_{a<b}\Longrightarrow (r s_as_b)_{a<b}
+\]
+at a common random center, with independent fair signs $s_a$. The zero-field sign law is local. It gives no sign coherence between distant sites.
+\end{theorem}
+
+\begin{theorem}[Individual sites and noise]\label{th:vector}
+At fixed positive fields the empirical law of the vectors $(\ep^{-1/2}\av{\sigma_i}_a)_a$ converges in probability, against bounded continuous tests, to a centered Gaussian with covariance $\Gamma_{aa}=r_a,\ \Gamma_{ab}=w_{ab}$. For any single system at zero field the empirical law of the posterior means after the reveal defined below, scaled by $\ep^{-1/2}$, converges in the same sense to $N(0,r)$.
+
+At positive fields put $f_i=\av{\sigma_i}/\sqrt{\ep r}$, with norm $\|f\|^2=n^{-1}\sum_i\E f_i^2$. For the normalized squared norms of the Hermite projections of this vector in the bonds and fields, the respective degrees $(N,M)$ satisfy
+\[
+ (\ep N,M)\Longrightarrow(\operatorname{Exp}(\delta),1),
+\]
+with rate $\delta$. With $T_t^J$ the Ornstein--Uhlenbeck semigroup acting only on the bonds, on common inputs one has for $0<\delta_a\le\delta_b$
+\[
+ \left\|f_b-\sqrt{\delta_b/\delta_a}\,T^J_{\ep(\delta_b-\delta_a)/2}f_a\right\|
+ \longrightarrow0.
+\]
+\end{theorem}
+
+\paragraph{Structure of the proof.}
+At fixed temperature, the deleted neighbors admit a tilted Gaussian description after revealing a small fraction of sites in an independent sample. The tilt first gives a scalar contraction by log-concavity. This makes expansion in the small local variance possible. The resulting site equations have a common pressure characteristic and a positive spatial energy even on bipartite graphs. The ideas of random observation, positive spatial tests and pressure continuation come from the earlier project drafts \cite{notes}. We give all estimates used here separately. Section~\ref{sec:fixed} gives a separate fixed-temperature theorem and its explicit sufficient condition. Section 7 characterizes the zero-field threshold for local order. Section~\ref{sec:tap} derives the posterior TAP relation from the fixed-temperature cavity estimate. Hachem \cite{Hachem} studies free energy and magnetization estimation at high temperature for sparse variance profiles. Aronow and Lopatto \cite{AL} give a proof of the high-dimensional Parisi pressure formula on tori and hypercubes and a general upper bound on regular graphs. Their preprint concerns a uniform external field. Our field is Gaussian and independent by site. The mixed-system question has a mean-field counterpart in Chen's work \cite{Chen,Chen2}.
+
+\section{A cavity estimate at arbitrary fixed temperature}\label{sec:cavity}
+For this section $\beta,\sqrt v$ can be arbitrary in fixed bounded intervals and the correlations between systems can be arbitrary. Use a common $p$ uniform on $[\pi,2\pi]$, $0<\pi\le1/4$. At each system sample a spin configuration and independently reveal each spin with probability $p$. Each such experiment is called a group, using a fresh sample and independent reveals even when the system is the same. Its posterior means are denoted $b_j$. Write $b_j^0=\av{\sigma_j}$ for the prior means. Conditional on the disorder and $p$, distinct groups are independent. We write $\E_o$ for expectation over one group given this conditioning.
+
+At a vertex $i$ delete its incident bonds and its field, and omit $i$ from the reveal. Write $b^c_j$ for the resulting posterior means and $\E_c$ for expectation of a fresh group in this deleted model at fixed deleted disorder and $p$. Reintroduce the independent Gaussian star variables, coupled across systems as specified. For each group define
+\begin{align}
+ Z&=\frac{\beta}{\sqrt D}\sum_{j\sim i}J_{ij} b^c_j+\sqrt v\,g_i,
+ & a&=\frac{\beta^2}D\sum_{j\sim i}(b^c_j)^2+v,\nonumber\\
+ R&=e^{-a/2}\cosh Z,\qquad S=e^{-a/2}\sinh Z,
+ & R_0&=\E_c R .\label{eq:RS}
+\end{align}
+Here $R_0$ averages over the deleted data with star variables fixed. Let $\E_*$ denote the joint deleted experiment including the Gaussian star, the Gaussian marginal of which is denoted $\E_\star$ when holding all deleted data fixed. Thus $Z$ is Gaussian of variance $a$ under $\E_\star$.
+
+\begin{proposition}[Tilted cavity]\label{prop:cav}
+For any fixed number of groups, expectations of bounded Lipschitz functions of their site means $b_i$ and weighted averages of bounded Lipschitz functions of their neighboring means can be computed as follows, with error at most
+\[
+ C\{\pi+(D\pi)^{-1/2}\}=C\gamma .
+\]
+Use the joint deleted experiment with density $\prod_l R_l/R_{0,l}$, replace $b_i^l$ by $\tanh Z_l$ and use $b_j^{c,l}$ in the weighted averages. The deterministic nonnegative weights in each average may involve all vertices, with total mass at most one and largest atom at most $1/D$. More generally, a test on off-center means whose change is bounded by a constant times a sum of such averages of absolute changes is allowed. The constant accounts for the fixed number of groups, the parameter bounds and test bounds. This estimate is uniform in $i$.
+\end{proposition}
+
+\begin{proof}
+For any square-integrable target $X$ independent of the reveal mechanism, binary regression gives
+\begin{equation}\label{eq:pin}
+ \frac{\dd}{\dd p}\E\av{X\mid o}^2
+ =\frac{1}{1-p}\sum_j\E
+   \frac{\Cov(X,\sigma_j\mid o)^2}{1-b_j^2}.
+\end{equation}
+Conditioning includes the Gaussian inputs. The quotient is zero at $|b_j|=1$. Indeed the gain when a previously unobserved spin is revealed equals the displayed regression variance, and differentiation in the Bernoulli parameters sums these gains. Omit any vertex excluded from the reveal. Integration gives $\sum_j\E\Cov(X,\sigma_j\mid o)^2\le\pi^{-1}\E X^2$ under the averaged reveal law. The same argument holds for a target involving extra independent Gaussian variables, upon conditioning on them.
+
+Write $B=\beta^2 d_i/D+v$ and $L=\beta D^{-1/2}\sum_{j\sim i}J_{ij}\sigma_j+\sqrt v g_i$. In the deleted posterior use
+\[
+ F=e^{-B/2}\av{\cosh L\mid o}_c,\qquad G=e^{-B/2}\av{\sinh L\mid o}_c,
+ \qquad F_0=\E_c F.
+\]
+On the event that $i$ is unobserved, the exact density of a group's data relative to deletion is $F/F_0$, and its site mean is $G/F$. These follow by summing the spin at $i$. All of $F,F_0,R,R_0$ are bounded below by a fixed positive constant and have bounded Gaussian moments of every fixed order by Jensen. The contribution from observing $i$ is $O(\pi)$ for bounded tests. For $j\ne i$ the change in its mean on restoring the star equals $\Cov_c(\sigma_j,e^{-B/2}\cosh L\mid o)/F$. For the square of a weighted average of absolute changes, \eqref{eq:pin} and Jensen thus give expectation $O((D\pi)^{-1})$ under deletion. If the average includes $i$ its weight costs at most $1/D$. Cauchy--Schwarz with the product density proves the desired transfer of tests.
+
+We prove the estimate
+\begin{equation}\label{eq:fg}
+ \E_* \big\{(F-R)^2+(G-S)^2\big\}\le C/(D\pi).
+\end{equation}
+With the deleted data fixed define the vector $u=(b_j^c/\sqrt D)_{j\sim i}$ and centered random vector $\xi=((\sigma_j-b_j^c)/\sqrt D)_{j\sim i}$ under the deleted posterior. Let $K=\E_\xi\xi\xi^\top$. By \eqref{eq:pin} with $X=\sigma_j$,
+$\E_*\tr K^2\le1/(D\pi)$. Let $\xi'$ be an independent copy. The star second moment of
+$\av{e^{L-B/2}\mid o}_c-e^{Z-a/2}$ equals
+\[
+ e^a\left(\E_{\xi,\xi'}e^{A+A'+T}-2\E_\xi e^A+1\right),
+ \qquad A=\beta^2 u^\top\xi,\quad
+ A'=\beta^2 u^\top\xi',\quad T=\beta^2\xi^\top\xi'.
+\]
+These three quantities are bounded. Expand only in $T$. The constant contribution in parentheses is $(\E e^A-1)^2\le C(\E A^2)^2\le C\tr K^2$. The linear term is $\beta^2|\E\xi(e^A-1)|^2\le C\|K\|_{\rm op}\E A^2\le C\tr K^2$, by testing against a unit vector. The remainder is at most $C\E T^2\le C\tr K^2$. Reversing the Gaussian sign gives the same bound for the negative exponential, proving \eqref{eq:fg}. Jensen also controls $F_0-R_0$. Replace each factor in the joint likelihood and each site mean in turn, using the lower bounds, \eqref{eq:fg}, $|G|\le F$, and Cauchy--Schwarz with the remaining factors of bounded moments. This proves the proposition.
+\end{proof}
+
+\paragraph{Actual overlap samples.}
+For two full groups $a,b$ independent given the inputs and $p$, including two replicas of one system, the same pinning bound gives
+\begin{equation}\label{eq:observation}
+ \E\{P(\sigma^a\sigma^b)_i-P(b^a b^b)_i\}^2\le C(D\pi)^{-1/2}.
+\end{equation}
+Indeed the absolute covariance of two products conditional on the data is bounded by the sum of the absolute posterior covariances of the two groups. Sum against the two walk weights and use Cauchy--Schwarz and \eqref{eq:pin} in one coordinate.
+
+
+\section{Moment bounds and the two site equations}
+Use \eqref{eq:range} and $\pi=\ep^5$, so that $\gamma\le 2\ep^5$. Constants below are uniform for parameters in compact sets. At a root $i$ write
+\[
+ u_{l,j}=(\ep D)^{-1/2}\one_{\{j\sim i\}} b_j^l,\qquad
+ Q_l=|u_l|^2,\qquad V_{ab}=u_a^\top u_b,\qquad
+ M_l=\E_{o,l}u_l u_l^\top .
+\]
+The vector $u_l^0=\E_{o,l}u_l$ uses prior spin means. Each $M_l$ depends only on the system, the disorder, $p$ and the root. The superscript $c$ denotes the analogous quantities computed under deletion at this root. The vectors here are normalized differently from those in the proof of \eqref{eq:fg}.
+
+\begin{lemma}\label{lem:mom}
+For $1\le k\le4$ one has $[Q^k]\le C_k$ and $\E_*(Q^c)^k\le C_k$ after averaging the root uniformly.
+\end{lemma}
+\begin{proof}
+Let $B_i'=(P b^2)_i=\ep Q_i$, writing subscripts as sites for this proof. For fixed deleted data, average the weight $R/R_0$ over star Gaussians conditional on $Z$. The function $\E_\star(R_0^{-1}\mid Z=z)$ is even and log-concave. Indeed $R_0$ is a positive mixture of exponentials of linear functions of the star variables. Decompose the star into the $Z$ direction and independent orthogonal Gaussian variables and apply Pr\'ekopa's marginal theorem \cite[Theorem 3.3]{SW} to the reciprocal times the orthogonal Gaussian density. One may first multiply by $e^{-\alpha z^2}$ and let $\alpha\downarrow0$ to ensure integrability. This even function is decreasing in $|z|$. Since $\tanh^2 z$ increases in $|z|$, scalar covariance under the probability density $R$ relative to the Gaussian gives
+\[
+ \E_\star\frac R{R_0}\tanh^2 Z
+ \le \E_\star\frac R{R_0}\,\E_\star R\tanh^2 Z
+ =\E_\star\frac R{R_0}\big(1-e^{-a/2}\E_\star\operatorname{sech} Z\big)
+ \le \E_\star\frac R{R_0}\,(1-e^{-a}).
+\]
+The last step uses $\cosh z\le e^{z^2/2}$ and Jensen. The case $a=0$ is immediate. Uniformly for $0\le y\le1$ and $a=\beta^2 y+v$,
+\[
+ 1-e^{-a}\le a-ca^2\le (1-\ep)y+C\ep^2
+\]
+by completing a square. Use $y=(P(b^c)^2)_i$ in this inequality. Proposition~\ref{prop:cav} in both directions gives
+\[
+ [F b_i^2]\le(1-\ep)[F B_i']+C\ep^2[F]+C\gamma
+ \quad\text{for } F=(P(B'^{\,k-1}))_i,
+\]
+where the power is pointwise and $B'^0=\one$. Indeed this nonnegative test has changes bounded by $C P^2|b-b^c|$ and $\max_{ij}(P^2)_{ij}\le1/D$. By symmetry, the left side is $[B'^k]$. By H\"older and contractivity the first bracket on the right is at most $[B'^k]$, and $[F]\le[B'^{\,k-1}]$. Consequently
+\[
+ [B'^k]\le C\ep [B'^{\,k-1}]+C\gamma/\ep.
+\]
+Induct up to $k=4$. For the deleted bound use Proposition~\ref{prop:cav} for $B'^k$ and the uniform conditional lower bound $\E_\star(R/R_0)\ge c$ from $R\ge c$ and $\E_\star R_0=1$.
+\end{proof}
+
+For one group write
+\[
+ A=b_i^2/\ep,\quad Q=(PA)_i,\quad
+ G_1=h+\tau Q-Q^2-u^\top M u.
+\]
+For two distinct groups put
+\[
+ A=b_i^a b_i^b/\ep,\quad V=(PA)_i,\quad
+ G_2=s+(\bar\tau-\lambda)V-u_a^\top(M_a+M_b)u_b,
+\]
+where $s=\eta_{ab}\sqrt{h_a h_b}$, $\bar\tau=(\tau_a+\tau_b)/2$, $\lambda=\lambda_{ab}$. The letter $A$ denotes the unsmoothed quantity in the corresponding equation.
+
+\begin{lemma}\label{lem:site}
+Let $Y=Q$ in the first case and $Y=V$ in the second. With $F=\one,Y,PY$ one has
+\begin{equation}\label{eq:site}
+ [F(A-Y)]/\ep=[F G_j]+O(\ep),\qquad j=1,2
+\end{equation}
+in the respective cases. Each $G_j$ has bounded second norm.
+\end{lemma}
+\begin{proof}
+In the deleted Gaussian experiment let $a_l=\E_\star Z_l^2$ and $C_{lk}=\E_\star Z_l Z_k$. Thus
+\[
+ a_l=\ep\beta_l^2 Q_l^c+v_l,\qquad
+ C_{lk}=\ep\beta_l\beta_k(1-\lambda_{lk}\ep)V_{lk}^c+
+           \ep^2\eta_{lk}\sqrt{h_l h_k}.
+\]
+In the second equation $l,k$ may be different groups of the same system. In moment estimates for the whole deleted experiment including the uniform root we have $\|a_l\|_4=O(\ep)$ by Lemma~\ref{lem:mom}. The same holds for $|C_{lk}|\le\sqrt{a_l a_k}$.
+
+First we give the needed Gaussian expansions, with $\E_{c,l'}$ denoting an independent new group of system $l$ conditional on the deleted inputs and $p$. The errors below are in $L^{4/3}$ on the deleted inputs, data and uniform root.
+\begin{align}
+ \E_\star\frac{S_l^2}{R_l R_{0,l}}
+ &= a_l-a_l^2-\E_{c,l'}C_{ll'}^2+O_{4/3}(\ep^3),\label{eq:one}\\
+ \E_\star\frac{S_a S_b}{R_{0,a} R_{0,b}}
+ &= C_{ab}-\sum_{l=a,b}\E_{c,l'} C_{al'} C_{bl'}+O_{4/3}(\ep^3).
+ \label{eq:two}
+\end{align}
+To check this, set $H_l=(Z_l^2-a_l)/2$, $K_l=(Z_l^3-3a_l Z_l)/6$. Taylor's theorem in each fixed Gaussian norm gives
+\[
+ R_l=1+H_l+O(a_l^2),\qquad S_l=Z_l+K_l+O(a_l^{5/2}).
+\]
+The inverse factors have linear corrections $-H_l$ or $-\E_{c,l'}H_{l'}$, with second-order errors, by the uniform lower bounds. More explicitly, for a prior denominator the Gaussian norm of this error is at most $C\E_{c,l'}a_{l'}^2$ by Jensen and $1/x=1-(x-1)+(x-1)^2/x$. The part linear in $K_l$ paired with a $Z$ integrates to zero. Gaussian pairing gives $\E_\star Z_a Z_b H_k=C_{ak}C_{bk}$. All remaining terms cost at least degree three in the variances, counting each $Z$ as half a degree. For example $a_a^{1/2}a_b^{1/2}\E_{c,l'}a_{l'}^2$ has $L^{4/3}$ norm $O(\ep^3)$ by H\"older. In general the fixed Gaussian norm bounds reduce the errors to products of powers of $a$ of total degree at least three, possibly averaged over fresh independent groups, and the variances are bounded. H\"older with the fourth moments proves the assertion.
+
+Here are the details for changing back to the full law. For any fixed list of groups,
+\begin{equation}\label{eq:density}
+ \left\|\E_\star\prod_l(R_l/R_{0,l})-1\right\|_2=O(\ep^2).
+\end{equation}
+Indeed the linear terms in $R_l-1,R_{0,l}-1$ have zero Gaussian mean, and the same inverse expansion and fourth moments handle the quadratic remainders. For $F$ as in the lemma, its deleted version $F^c$ has uniformly bounded fourth norm. For $PY$ this statement follows by Proposition~\ref{prop:cav} applied to $(\ep PY)^4$, whose changes are bounded by the walk weights $P^2$, and the full-law fourth moment bound. For the lower bound on the averaged likelihood of several groups use $R_l\ge c$ and Jensen on $\exp(-\sum_l\log R_{0,l})$. Thus \eqref{eq:density} permits replacing an unweighted deleted expectation of $F^c$ times one normalized overlap by its weighted version at cost $O(\ep^2)$. With two overlaps one only needs an $O(\ep)$ error, obtained by H\"older with the fourth norm of the density difference, or interpolation with its bounded moments. In fact its fourth norm is $O(\ep)$ even before Gaussian averaging, by the first-order bounds above. These comparisons include products involving a fresh group. Proposition~\ref{prop:cav} transfers each weighted expression to the original one at cost at most $C\gamma\ep^{-k}$ with $k$ the number of normalized factors, including the test when nonconstant. All relevant unscaled products satisfy its Lipschitz requirements by the bounds on $P,P^2$.
+
+For instance apply the proposition to $[F b_i^a b_i^b]$, at cost $O(\gamma/\ep)$. Its deleted expression uses the left side of \eqref{eq:two} times $F^c$. The linear term is
+\[
+ \ep V_{ab}^c+\ep^2\{s+(\bar\tau-\lambda)V_{ab}^c\}
+ +O_{4/3}(\ep^3).
+\]
+Each product with a fresh group contributes $\ep^2 V_{al'}^c V_{bl'}^c$ up to the same error. Transfer these terms by the preceding estimates, and average over the fresh group in the full law to obtain $u_a^\top M_l u_b$. Thus the total error before division by $\ep^2$ is $O(\ep^3)$. Equation~\eqref{eq:one} gives the first site equation with quadratic terms $Q^2$ and $u^\top M u$. Finally the second-norm bounds follow from Lemma~\ref{lem:mom}, $|V_{ab}|\le\sqrt{Q_a Q_b}$ and conditional Jensen for the fresh group.
+\end{proof}
+
+
+\section{Pressure and selection of the positive branch}
+Use the unweighted inner product $(Y,Z)=[YZ]$ and energy
+$\D(Y)=\ep^{-1}(Y,(I-P)Y)\ge0$. For a single system let
+\[
+ \bar q=[Q],\qquad q=\ep^{-1}[(b_i^0)^2],\qquad
+ z=[\tr M^2]=[V_{12}^2],\quad B^0=(u^0)^\top M u^0,
+ \qquad \Delta=\|uu^\top-M\|_{\rm HS}.
+\]
+The indices $1,2$ are independent groups of this system. The estimates
+\begin{align}
+ [|u^0|^2]&=q+O(m/\ep),&
+ \bar q&\ge q-O(m/\ep),&
+ z&\ge[B^0]\ge q^2-O(m/\ep),\label{eq:psd}\\
+ [\Delta^2]&=[Q^2]-z\ge0
+\end{align}
+follow from $M\succeq u^0(u^0)^\top$ and conditioning. Here $q$ is bounded by Lemma~\ref{lem:mom} and the degree deficit estimate. For the constant test the left side of \eqref{eq:site} is at most $m/\ep^2$ in absolute value. The two site equations give
+\begin{equation}\label{eq:scalar}
+ [Q^2]+z=h+\tau\bar q+O(\ep),\qquad
+ 2[B^0]=h+\tau q+O(\ep).
+\end{equation}
+In the second equation average over both groups. For $F=PY$ the left side of \eqref{eq:site} is exactly $\D(Y)$ by symmetry. Hence $\D(Y)=O(1)$, and $\|(I-P)Y\|_2\le\sqrt{2\ep\D(Y)}$ since the spectrum of $P$ is in $[-1,1]$. Consequently for bounded constants $c$,
+\begin{equation}\label{eq:energy}
+ \D(Y)=[(Y-c)G_j]+O(\sqrt\ep).
+\end{equation}
+This use of the extra walk in the test avoids a sign problem from negative eigenvalues.
+
+Write $\rho=(nD)^{-1}\sum_i\sum_{j\sim i}\E\av{\sigma_i\sigma_j}^2$. For two groups of one system the pinning bound \eqref{eq:pin} gives
+\[
+ \rho=\ep^2[A V]+O((D\pi)^{-1/2})
+      =\ep^2 z+O(\ep^3).
+\]
+For the first equality approximate $b_i b_j$ averaged over observations by $\av{\sigma_i\sigma_j}$, with error the averaged posterior covariance. Its mean absolute value over the indicated edges is $O((D\pi)^{-1/2})$ by Cauchy--Schwarz and \eqref{eq:pin} with $X=\sigma_i$. For the second equality use \eqref{eq:site} with $F=V$.
+
+Let $p_G(s,v)=n^{-1}\E\log Z_G$ where $s=\beta^2$. Choose a fixed $\tau_0<0$ below the parameter range in question. Define
+\[
+ \G(\tau,h)=\ep^{-3}\{p_G(1+\tau\ep,h\ep^2)
+       -(1-m)(1+\tau\ep)/4-h\ep^2/2\}-c_G
+\]
+with $c_G$ chosen so that $\G(\tau_0,0)=0$. Set
+\[
+ \Phi(\tau,h)=\min_{y\ge0}\{y^3/3-\tau y^2/4-hy/2\}
+ =r^3/3-\tau r^2/4-hr/2 .
+\]
+
+\begin{proposition}\label{prop:pressure}
+Uniformly on compact parameter sets,
+\begin{align}
+ \G&=\Phi+O(\sqrt\ep),& z&=r^2+O(\ep^{1/4}).\label{eq:pressure}
+\end{align}
+For $h>0$ bounded away from zero, $q=r+O(\ep^{1/4})$. In this case and at $h=0$,
+\begin{equation}\label{eq:local}
+ [(Q-r)^2]=O(\ep^{1/4}),\qquad [\Delta^2]=O(\ep^{1/8}).
+\end{equation}
+\end{proposition}
+\begin{proof}
+Gaussian differentiation gives
+\begin{equation}\label{eq:pressureder}
+ \partial_\tau\G=-\rho/(4\ep^2)=-z/4+O(\ep),\qquad
+ \partial_h\G=-q/2 .
+\end{equation}
+We first determine the starting values at $\tau_0$. Subtract the equations \eqref{eq:scalar} there to obtain
+\[
+ [\Delta^2]+2(z-[B^0])+|\tau_0|(\bar q-q)=O(\ep).
+\]
+The three terms are nonnegative up to $O(m/\ep)$, hence each is $O(\ep)$. Use \eqref{eq:energy} for $Q$ with $c=r$ and
+\[
+ G_1=-(Q-r)(2Q+2r-\tau_0)+Q^2-u^\top M u.
+\]
+Since $|Q^2-u^\top M u|\le Q\Delta$, the last term after testing costs at most $C\sqrt\ep$ by the fourth moment bound. It follows that $[(Q-r)^2]=O(\sqrt\ep)$. Now $[B^0]=[Q^2]+O(\ep)=q^2+O(\sqrt\ep)$, so the second equation of \eqref{eq:scalar} and $2q+2r-\tau_0\ge|\tau_0|$ imply $q=r+O(\sqrt\ep)$. Integrating vertically gives $\G(\tau_0,h)=\Phi(\tau_0,h)+O(\sqrt\ep)$.
+
+At $h=0$, \eqref{eq:scalar} gives $z=O(\ep)$ for $\tau\le0$ and $z=r^2-[(Q-r)^2]+O(\ep)$ for $\tau\ge0$. Thus $\G(\tau,0)\ge\Phi(\tau,0)-C\ep$ by integration in $\tau$. For $h\ge0$, \eqref{eq:scalar} and \eqref{eq:psd} imply
+\[
+ (4r-\tau)(q-r)+2(q-r)^2\le C\ep.
+\]
+As $4r-\tau\ge0$, this gives $q\le r+C\sqrt\ep$, providing the lower bound for $\G-\Phi$ by integration in $h$.
+
+For the upper bound use the segment $(u,h+(\tau-u)r)$ from $u=\tau_0$ to $\tau$. The minimizer there is the fixed $r$. Along this segment
+\[
+ \frac{\dd}{\dd u}(\G-\Phi)
+ =-\tfrac14(z-2rq+r^2)+O(\ep)\le C\ep
+\]
+by \eqref{eq:psd}. This proves the pressure approximation.
+
+We give the curvature argument to pass to derivatives. Sample a Gibbs spin configuration and replace all inputs by $(J_{ij}\sigma_i\sigma_j,g_i\sigma_i)$. The density of the resulting vector relative to independent standard Gaussians is proportional to the exponential of a linear form divided by the partition function at the new inputs. This follows by changing spin signs in the partition function. Its relative density is log-concave. Every linear form of coefficient vector $u$ in the transformed inputs has variance at most $|u|^2$. Indeed if the relative density is $f$, its moment generating function along $u$, divided by $\exp(t^2|u|^2/2)$, is the Gaussian integral of $f(z+tu)$, log-concave in $t$ by Pr\'ekopa's theorem. Differentiate twice at zero. Conditional variance given the original Gaussian inputs is therefore at most this bound in expectation. It follows that
+\begin{align*}
+ 4s\,\partial_{ss}p_G
+ &=\frac{1}{nD}\left\{\E\Var_\sigma\Big(\sum_{ij\in E}J_{ij}\sigma_i\sigma_j\Big)
+     -\sum_{ij\in E}\E(1-\av{\sigma_i\sigma_j}^2)\right\}\le \rho/2,\\
+ 4v\,\partial_{vv}p_G&\le n^{-1}\sum_i\E (b_i^0)^2=\ep q
+ \quad(v>0).
+\end{align*}
+The first identity follows by differentiating in $\sqrt s$ and using Gaussian integration by parts, and the same calculation applies to the second. Consequently $\partial_{\tau\tau}\G\le C\ep$ and $\partial_{hh}\G\le q/(4h)$ for $h>0$. The target derivative $\partial_\tau\Phi=-r^2/4$ is Lipschitz on compact sets, and $\partial_h\Phi=-r/2$ is Lipschitz where $h$ is bounded away from zero. The left and right secants of length $\ep^{1/4}$ bound the appropriate derivative of $\G$ from above and below up to $O(\ep^{1/4})$. Using the pressure approximation in the secants and \eqref{eq:pressureder} proves the estimates for $z$ and $q$.
+
+Finally rearrange the first equation of \eqref{eq:scalar} as
+\[
+ [(Q-r)^2]+z-r^2+\delta(\bar q-r)=O(\ep).
+\]
+At positive fixed $h$ use $\bar q\ge q-O(m/\ep)$. At zero field we have either $\delta=0$ or $r=0$. This proves the first bound in \eqref{eq:local}, and the second follows by expanding $[Q^2]-z$.
+\end{proof}
+
+
+\section{Joint laws}
+\begin{proof}[Proof of Theorem~\ref{th:joint}]
+For two groups write $V=V_{ab}$, $\kappa=\kappa_{ab}$. For each $l=a,b$,
+\[
+ |u_a^\top(M_l-r_l I)u_b|
+ \le \sqrt{Q_a Q_b}\{\Delta_l+|Q_l-r_l|\}.
+\]
+Indeed $u_a^\top u_lu_l^\top u_b=Q_l V$ for $l=a$ or $b$. The estimate \eqref{eq:local}, Cauchy--Schwarz and the fourth moments show that this difference costs $O(\ep^{1/16})$ in mean, also after multiplication by $V$. Thus $G_2$ may be replaced under these tests by $s-\kappa V$. For $\kappa>0$, $|w_{ab}|\le\sqrt{r_a r_b}$ by the arithmetic-geometric mean inequality. Put $c=w_{ab}$ in \eqref{eq:energy}. Nonnegativity gives
+\[
+ \kappa[(V-w_{ab})^2]\le C\ep^{1/16}.
+\]
+The pinning error in \eqref{eq:observation} divided by $\ep^2$ tends to zero, proving the local assertion. The difference between $W_{ab}$ and the spatial average of $U_{ab}$ is at most $m/\ep$, proving the global assertion by Jensen.
+
+For replicas of a single zero-field system, $Q_l\to r$ in second mean and $[V_{ab}^2]\to r^2$. The nonnegative differences $Q_aQ_b-V_{ab}^2$ tend to zero in mean. Thus every subsequential Gram limit has diagonal $r$, off-diagonal magnitudes $r$, and is positive semidefinite. Such a matrix is of the form $(r s_a s_b)_{a,b}$. At zero field flipping each sample and its observed data independently preserves the joint law, giving the uniform sign distribution on this orbit. Apply \eqref{eq:observation} once again.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{th:vector}]
+For positive fields take one group per system. For a single zero-field system take one group. Put $X_i=(b_i^a/\sqrt\ep)_a$. First we treat these posterior vectors. In the deleted model, after averaging the root, the covariance matrix of $(Z_a/\sqrt\ep)_a$ given all deleted data converges in probability to $\Gamma$ (or to $r$ in the scalar zero-field case). Indeed its entries are $\beta_l^2 Q_l^c+h_l\ep$ on the diagonal and $\beta_a\beta_b(1-\lambda_{ab}\ep)V_{ab}^c+s\ep$ off the diagonal. For the full means the corresponding $Q_l,V_{ab}$ converge by \eqref{eq:local} and the proof above. To transfer squared errors to deletion, use Proposition~\ref{prop:cav} at cost $O(\gamma/\ep^2)$ and the uniform conditional lower bound on the star-averaged density used in Lemma~\ref{lem:site}. Also the product density of Proposition~\ref{prop:cav} differs from one in first norm by $O(\ep)$ before star averaging, by Lemma~\ref{lem:mom} and the Taylor bounds. Finally $(\tanh Z_a-Z_a)/\sqrt\ep\to0$ in mean by the third Gaussian moment.
+
+Let $\psi$ be bounded and Lipschitz, $c_\psi$ its expectation under the target Gaussian and $T=n^{-1}\sum_j\psi(X_j)$. Apply the proposition at root $i$ to $\psi(X_i)$ alone and then to $\psi(X_i)T$. The cost is $O(\gamma/\sqrt\ep)$ since the change in $T$ uses weights $1/n\le2/D$ by $n-1\ge(1-m)D$. The proposition permits this fixed factor by rescaling the weights. In the deleted expression for the product, $T^c$ is independent of the star conditionally on all deleted data. The preceding covariance convergence and boundedness show that the conditional integral of the site test against the untilted Gaussian converges to $c_\psi$ in first norm, averaged over the root. Thus
+\[
+ \E T=c_\psi+o(1),\qquad
+ \E T^2=c_\psi\,\E_* T^c+o(1)=c_\psi\,\E T+o(1),
+\]
+where the deleted root in the middle expression is uniform, and the last step uses the same proposition on $T$ alone. This proves convergence in second mean. Tightness by the averaged second moments extends the conclusion to bounded continuous tests. For positive fields
+\[
+ \ep^{-1}[(b_i-b_i^0)^2]=\bar q-q+O(m/\ep)=o(1)
+\]
+by \eqref{eq:local} and Proposition~\ref{prop:pressure}, so the same law holds for the prior means.
+
+For the last assertions, the inner product of normalized vectors $f_a,f_b$ evaluated at coupled inputs tends by the global overlap result to
+\begin{equation}\label{eq:kernel}
+ \frac{2\eta_{ab}\sqrt{\delta_a\delta_b}}{\delta_a+\delta_b+2\lambda_{ab}} .
+\end{equation}
+In particular $\|f_a\|^2\to1$. The estimates allow a bounded varying $\lambda_{ab}$ tending to a limit, so use bond correlation $\exp(-\lambda\ep)$. For identical parameters and field correlation $\eta$, the inner product divided by the squared norm equals $\E_{\rm deg}[e^{-\lambda\ep N}\eta^M]$ by Gaussian orthogonality. Setting $\eta=1$ gives the Laplace transform limit $\delta/(\delta+\lambda)$. Spin flip makes $M$ odd. At $\lambda=0$ and $0<\eta<1$, the gap from $\eta$ is at least $(\eta-\eta^3)\Pr_{\rm deg}(M\ge3)$, proving the joint degree limit.
+
+For clarity, $T_t^J f(J,g)=\E_{J'} f(e^{-t}J+\sqrt{1-e^{-2t}}J',g)$ with fresh Gaussian bonds $J'$. Put $t=\ep(\delta_b-\delta_a)/2$. By self-adjointness and \eqref{eq:kernel},
+\[
+ \|T_t^J f_a\|^2=(f_a,T_{2t}^J f_a)\to\delta_a/\delta_b,\qquad
+ (f_b,T_t^J f_a)\to\sqrt{\delta_a/\delta_b}.
+\]
+The squared norm of the asserted difference tends to zero.
+\end{proof}
+
+\paragraph{A response matrix consequence.}
+Taking the degree-one projection in the field variables and integrating by parts gives
+\[
+ \left\|f-\sqrt{\ep\delta}\,
+   \left(\sum_j \E_g\Cov_\sigma(\sigma_i,\sigma_j)\,g_j\right)_i\right\|\to0.
+\]
+The average $\E_g$ forming each coefficient uses a fresh field at the same bonds. In particular $(\ep/n)\sum_{i,j}\E_J(\E_g\Cov_\sigma(\sigma_i,\sigma_j))^2\to1/\delta$. This average precedes the square.
+
+\paragraph{Relation to mean-field theory.}
+In the replica-symmetric small-overlap equations the Gaussian pair $(X_a,X_b)$ has variances $\beta_l^2 q_l+v_l$ and covariance $\beta_a\beta_b(1-\lambda\ep)w_0+s\ep^2$, where $q_l=\E\tanh^2 X_l$, $w_0=\E\tanh X_a\tanh X_b$. On a branch with $q_l/\ep\to r_l>0$, expansion through order $\ep^2$ gives $2r_l^2=\tau_l r_l+h_l$ and $\kappa w_0/\ep=s+o(1)$. Indeed
+$\E\tanh X_a\tanh X_b=(\E X_aX_b)(1-\E X_a^2-\E X_b^2)+O(\ep^3)$. This agreement provides a direct mean-field interpretation in the regime \eqref{eq:range}. The comparison is a Taylor calculation. The next section uses the same cavity representation at fixed temperature without a small-variance expansion.
+
+\section{A fixed-temperature region with the exact scalar equations}\label{sec:fixed}
+
+Here $\beta\ge0$ and the field variance $v\ge0$ are fixed, $D\to\infty$, $m\to0$, and the reveal scale satisfies $\pi\to0,\ D\pi\to\infty$. There is no $\ep$ in this section. Let $G_0$ be a standard Gaussian and define
+\begin{align}
+ b(v)&=\E\operatorname{sech}^2(\sqrt v G_0),\qquad
+ C(\beta,v)=\max\left\{1+\frac{2v}{1+2v},\
+                 e^{-\beta^2}\left(\frac{2}{b(v)}-1\right)\right\},\nonumber\\
+ K(\beta,v)&=\beta^2\max_{0\le t\le4\beta^2}
+    \frac{4(e^{t/2}-1)}{t(e^{t/2}+C(\beta,v))}.\label{eq:fixedK}
+\end{align}
+The quotient at $t=0$ means $2/(1+C)$. The condition $K<1$ below is sufficient. It includes all $\beta<1$, all $\beta=1$ with $v>0$, a neighborhood above one for every fixed $v>0$, and all sufficiently large $v$ at each fixed $\beta$. Indeed the quotient for $C=1$ is $4\tanh(t/4)/t\le1$, and $C(\beta,v)\to\infty$ with $v$.
+
+\begin{theorem}\label{th:fixed}
+Suppose each of finitely many fixed systems has $K(\beta_a,v_a)<1$. Use arbitrary fixed admissible Gaussian correlations $\rho_{ab},\eta_{ab}$ between corresponding bonds and fields. The scalar equation
+\[
+ q_a=\E\tanh^2(\sqrt{t_a}\,G_0),\qquad t_a=\beta_a^2 q_a+v_a
+\]
+has a unique solution in $[0,1]$. For distinct systems the equation
+\begin{equation}\label{eq:fixedpair}
+ w_{ab}=\E\tanh X_a\tanh X_b,\qquad
+ \E X_a^2=t_a,\quad \E X_b^2=t_b,\quad
+ \E X_aX_b=\rho_{ab}\beta_a\beta_b w_{ab}
+                        +\eta_{ab}\sqrt{v_a v_b}
+\end{equation}
+for a centered Gaussian pair has a unique solution in $[-\sqrt{q_aq_b},\sqrt{q_aq_b}]$. Put $w_{aa}=q_a$ for repeated systems. Both the single-step overlap $P(\sigma^a\sigma^b)(x)$ at a uniform center and the global overlap $n^{-1}\sum_i\sigma_i^a\sigma_i^b$ converge in $L^2$ to $w_{ab}$. The empirical law of $(\av{\sigma_i}_a)_a$ converges in probability to the law of $(\tanh X_a)_a$ with covariance as above for the underlying Gaussian vector. The limiting pressure is
+\begin{equation}\label{eq:fixedpressure}
+ \lim p_G(\beta^2,v)=\E\log(2\cosh(\sqrt{\beta^2 q+v}\,G_0))
+                    +\frac{\beta^2}{4}(1-q)^2 .
+\end{equation}
+\end{theorem}
+
+\begin{proof}
+\emph{Step 1. A contraction of the variance across reveals.}
+Take two independent observation groups of a single system. Fix the deleted data in Proposition~\ref{prop:cav} and define the probability measure $\mu$ on the Gaussian star by density proportional to $R_0^{-2}$. Write $D_-=Z_1-Z_2$, $D_+=Z_1+Z_2$ and
+\[
+ t=\E_\star D_-^2=\beta^2(P(b^{c,1}-b^{c,2})^2)_i\le4\beta^2.
+\]
+We estimate the conditional ratio
+\begin{align}
+ &\frac{\E_\star (R_1 R_2/R_0^2)(\tanh Z_1-\tanh Z_2)^2}
+        {\E_\star (R_1 R_2/R_0^2)}\nonumber\\
+ &\hspace{12mm}
+ =\frac{\E_\mu\{\sinh^2 D_-/(\cosh Z_1\cosh Z_2)\}}
+         {\E_\mu\{\cosh Z_1\cosh Z_2\}}
+ \le \frac{4(\E_\mu\cosh D_- -1)}
+          {\E_\mu\cosh D_-+\E_\mu\cosh D_+} .\label{eq:ratio}
+\end{align}
+Indeed $2\cosh Z_1\cosh Z_2=\cosh D_-+\cosh D_+\ge1+\cosh D_-$. Since the relative density of $\mu$ is even and log-concave, the Gaussian shift argument of Proposition~\ref{prop:pressure} gives $\E_\mu\cosh D_-\le e^{t/2}$.
+
+We claim $\E_\mu\cosh D_+\ge C(\beta,v)$. Write $U$ for the negative logarithm of the Lebesgue density of $\mu$. In the standard Gaussian field coordinate $g_i$, $\partial_{gg}U\le1+2v$ since $\partial_{gg}\log R_0$ is the variance of a variable in $\{-\sqrt v,\sqrt v\}$. Integration by parts yields
+\[
+ \E_\mu D_+\partial_g U=2\sqrt v,\qquad
+ \E_\mu(\partial_g U)^2=\E_\mu\partial_{gg}U\le1+2v.
+\]
+Use Cauchy--Schwarz and $\cosh x\ge1+x^2/2$ for the first bound. For the second put $H=\sqrt v\,g_i$, $Y_l=Z_l-H$. Conditional on $H$, $\E_J R_0=e^{-v/2}\cosh H$, where $\E_J$ integrates the star bonds. Jensen applied to the logarithm gives
+\[
+ \E_J\frac{\exp(\pm D_+)}{R_0^2}
+ \ge \frac{\exp(\pm2H+v)}{\cosh^2 H}.
+\]
+Taking the half sum and integrating in $H$ shows
+$\E_\star(\cosh D_+/R_0^2)\ge e^v(2-b(v))$. On the other hand
+$R_0\ge e^{-(v+\beta^2)/2}\cosh(H+\E_cY_l)$ by Jensen. As $\E_cY_l$ is centered Gaussian in the bonds, independent of $H$, monotonicity of $\operatorname{sech}^2$ in the absolute argument gives
+$\E_\star R_0^{-2}\le e^{v+\beta^2} b(v)$. This proves the claim.
+
+The ratio \eqref{eq:ratio} is therefore bounded by $K(\beta,v)(P(b^{c,1}-b^{c,2})^2)_i$. Multiply by its denominator, average the deleted data and transfer both sides by Proposition~\ref{prop:cav} to obtain
+\[
+ [(b_i^1-b_i^2)^2]\le K(\beta,v)[(P(b^1-b^2)^2)_i]+O(\gamma)
+ \le K(\beta,v)[(b_i^1-b_i^2)^2]+O(\gamma).
+\]
+It follows that $[(b_i-b_i^0)^2]=O(\gamma)$ uniformly where $K$ is bounded below one. This also bounds the deleted expectation of $P(b^{c,1}-b^{c,2})^2$ by $O(\gamma)$ after averaging the root. Indeed the denominator of \eqref{eq:ratio} is bounded below by a positive constant for fixed parameters, by Jensen and the lower bounds on $R_1,R_2$.
+
+\emph{Step 2. Removing the tilt.}
+At fixed deleted data the Gaussian second moment of $R_1-R_2$ is bounded by $C t$. This follows from the mean value inequality, bounded Gaussian moments of exponentials and $|a_1-a_2|\le C\sqrt t$. Averaging and using Jensen for a fresh group gives $\E_*|R_1-R_0|^2=O(\gamma)$ at a uniform root. Thus every fixed product density in Proposition~\ref{prop:cav} can be removed with $o(1)$ error on bounded tests. For a single system set $B_i=(P b^2)_i$, and define $f(y)=\E\tanh^2(\sqrt{\beta^2y+v}\,G_0)$. Integration of the untilted Gaussian at a root followed by transfer back to the full law gives
+\begin{equation}\label{eq:fixedsite}
+ [F b_i^2]=[F f(B_i)]+o(1)
+\end{equation}
+for bounded Lipschitz tests of the averages allowed in Proposition~\ref{prop:cav}. The same argument for a pair, with $V=P(b^a b^b)$, gives the conditional Gaussian expression for $[F b_i^a b_i^b]$, with variances $\beta_l^2 B_i^l+v_l$ and covariance $\rho_{ab}\beta_a\beta_b V_i+\eta_{ab}\sqrt{v_a v_b}$. The Gaussian expectation is continuous even at singular covariance matrices. To transfer any such continuous function of the three bounded averages, approximate it uniformly on their compact admissible set by polynomials.
+
+\emph{Step 3. Scalar contraction.}
+For $x\ge v$,
+\begin{align*}
+ \E\operatorname{sech}^4(\sqrt x G_0)
+ &\le\min\left\{b(v),\,\frac{1+4v}{1+6v}\right\}
+ \le \frac{2}{1+C(\beta,v)} .
+\end{align*}
+For the rational bound use $\cosh^4 z\ge1+2z^2$ and apply Jensen to $1/(1+2vG_0^2)$ under the probability density $G_0^2$ relative to the Gaussian, obtaining $\E[G_0^2/(1+2vG_0^2)]\ge1/(1+6v)$. The second inequality follows from $(1+4v)/(1+6v)\le(1+2v)/(1+3v)$ and the definition of $C$. Now $f$ is increasing and Gaussian differentiation gives
+\[
+ 0\le f'(y)=\beta^2\E\{\operatorname{sech}^4 X
+      -2\tanh^2 X\operatorname{sech}^2 X\}\le K(\beta,v),
+ \qquad X=\sqrt{\beta^2 y+v}\,G_0.
+\]
+This proves existence and uniqueness of its fixed point $q$. Take $F=P(B-q)$ in \eqref{eq:fixedsite}. By symmetry and the degree deficit,
+\[
+ [(B-q)^2]=[F(b_i^2-q)]+O(m)=[F(f(B)-q)]+o(1)
+ \le K(\beta,v)[(B-q)^2]+o(1).
+\]
+Hence $B\to q$ in second mean.
+
+For two systems, let $\Psi(w)$ be the Gaussian expectation in \eqref{eq:fixedpair}. It maps the stated interval into itself by Cauchy--Schwarz. The covariance is admissible throughout this interval by the two-dimensional Cauchy--Schwarz inequality on the bond and field contributions. Differentiation in the covariance gives
+\[
+ |\Psi'(w)|=|\rho_{ab}|\beta_a\beta_b
+    \E\{\operatorname{sech}^2 X_a\operatorname{sech}^2 X_b\}
+ \le\sqrt{K(\beta_a,v_a)K(\beta_b,v_b)}<1.
+\]
+The Lipschitz bound extends to the endpoints by continuity. A singleton interval needs no derivative. In the paired site identity replace $B^a,B^b$ by $q_a,q_b$ and clip $V$ to the stated interval. This costs $o(1)$ for bounded tests, by $|V|\le\sqrt{B^a B^b}$ and uniform continuity. Use $F=P(V-w_{ab})$ and the same contraction argument to prove $V\to w_{ab}$ in second mean. Apply \eqref{eq:observation} and the degree deficit estimate to obtain the two overlap conclusions. For the empirical law, the deleted Gaussian covariance converges to the same deterministic matrix by Proposition~\ref{prop:cav}. The one- and two-root test argument of Theorem~\ref{th:vector} applies without scaling, keeping $\tanh$ and using Step 2 to remove the tilt. Step 1 transfers the empirical conclusion to the prior means.
+
+\emph{Step 4. Pressure.}
+For $0\le s\le\beta^2$, $K(\sqrt s,v)\le K(\beta,v)$ by \eqref{eq:fixedK}. At every such $s$ the edge average $\rho$ in Section 4 converges to $q(s)^2$, where $q(s)$ is the scalar fixed point at $\sqrt s$. Indeed the pinning comparison gives
+$\rho=[b_i^1 b_i^2 V_i]+o(1)$ for groups of one system. Here $V_i\to q(s)$ and $[b_i^1 b_i^2]\to q(s)$ by the empirical law. Thus $\partial_s p_G=(1-m-\rho)/4$ converges to $(1-q(s)^2)/4$. Integrate from zero by bounded convergence. The right side of \eqref{eq:fixedpressure} has this derivative by Gaussian integration by parts and the fixed point equation. The fixed point is differentiable by the strict contraction and the implicit function theorem, with the zero-field solution identically zero in this range. The two pressures agree at $s=0$.
+\end{proof}
+
+The field gain in \eqref{eq:fixedK} need not be optimal. The proof provides no full overlap distribution at fixed $\beta>1$ and zero field, or a determination of the Almeida--Thouless boundary.
+
+
+
+\section{Local order at each fixed temperature in zero field}
+The small-excess estimates have a consequence for arbitrary fixed inverse temperature. Put
+\[
+ \rho_G(\beta)=\frac1{nD}\sum_i\sum_{j\sim i}
+ \E\av{\sigma_i\sigma_j}^2,\qquad
+ z_G(\beta)=[(P(\sigma^1\sigma^2))^2].
+\]
+Here the two replicas use the same Gaussian bonds at $v=0$. These quantities have no small-excess normalization.
+
+\begin{theorem}\label{th:phase}
+For every sequence of finite simple graphs with $D\to\infty$ and $m\to0$, both $\rho_G(\beta)$ and $z_G(\beta)$ tend to zero at fixed $0\le\beta\le1$. For each $\alpha>0$,
+\[
+ \liminf_{D\to\infty}\inf_{\beta\ge1+\alpha}\rho_G(\beta)>0,\qquad
+ \liminf_{D\to\infty}\inf_{\beta\ge1+\alpha} z_G(\beta)>0.
+\]
+The limiting gap from the annealed pressure vanishes at $\beta\le1$ and has strictly positive lower limit at each $\beta>1$. Moreover, along every joint limit with $\ep=\beta^2-1\downarrow0$ satisfying \eqref{eq:range},
+\[
+ \rho_G(\beta)\sim z_G(\beta)\sim\ep^2/4,\qquad
+ \log2+(1-m)\beta^2/4-p_G(\beta^2,0)\sim\ep^3/48 .
+\]
+\end{theorem}
+
+\begin{proof}
+Take $\tau=1,h=0$ in Proposition~\ref{prop:pressure}. The claims for $\rho_G$ and $z_G$ near one follow from the pinning comparison and \eqref{eq:pressure}. To see the statement for the gap, at the negative reference point $s_0=1+\tau_0\ep$ the gap is $o(\ep^3)$. Here is a direct bound. For $0\le s<1$ let $L=Z/\E Z$ at $\beta^2=s$ and zero field. With $\xi$ independent uniform signs,
+\[
+ \E L^2=\E_\xi \exp(s\xi^\top P\xi/2)
+ \le \det(I-sP)^{-1/2}.
+\]
+Indeed each monomial in the exponential series has a nonnegative coefficient and its sign expectation is bounded by that of the same monomial in independent standard Gaussians. The absolute series is integrable there by $\|P\|_{\rm op}\le1$ and entrywise nonnegativity. Since $\tr P=0$ and $\tr P^2\le n/D$, the logarithm of this bound is at most $n/(2D(1-s))$. Cauchy--Schwarz gives $\Pr(L\ge1/2)\ge1/(4\E L^2)$. The Gaussian Lipschitz constant of $\log Z$ is at most $\sqrt{n/2}$. Comparing to its Gaussian upper tail about its mean gives a per-site gap
+\[
+ 0\le -n^{-1}\E\log L\le C\left(n^{-1/2}+(D(1-s))^{-1/2}\right).
+\]
+This is $o(\ep^3)$ at $s_0$ by \eqref{eq:range}. Now $\Phi(1,0)=-1/48$ in \eqref{eq:pressure} proves the gap asymptotic.
+
+For fixed $\beta<1$ the zero limit follows from Theorem~\ref{th:fixed} and the edge computation in its proof. At $\beta=1$ take $\ep=\max(D^{-1/15},m^{1/4})$ and $\tau=0$ in Proposition~\ref{prop:pressure} and \eqref{eq:observation}. The annealed gap vanishes in the limit at one by integrating $\rho_G(\sqrt s)/4$ over $0\le s\le1$ and bounded convergence.
+
+For propagation to lower temperatures we only need a weaker statement than the strict monotonicity considered in the earlier project note \cite{concavity}. Indeed, writing $\rho=\rho_G(\sqrt s)$, the curvature bound of Proposition~\ref{prop:pressure} before rescaling holds for all $s>0$. Thus
+\[
+ 4s\,\partial_{ss}p_G\le\rho/2,\qquad
+ \partial_s p_G=(1-m-\rho)/4,\qquad
+ \frac{\dd}{\dd s}(\sqrt s\,\rho)\ge0 .
+\]
+Choose a sufficiently small fixed $\ep>0$ with $\sqrt{1+\ep}<1+\alpha$. The uniform estimates at $\tau=1$ give $\rho_G(\sqrt{1+\ep})\ge\ep^2/8$ for all sufficiently large $D$. The last monotonicity propagates a positive lower bound over each bounded interval of $\beta\ge1+\alpha$. For arbitrarily large $\beta$ use
+\[
+ \frac{\beta}{2}(1-m-\rho_G(\beta))=\frac{\dd}{\dd\beta}p_G(\beta^2,0)
+ \le n^{-1}\E\max_\sigma D^{-1/2}\sum_{ij\in E}J_{ij}\sigma_i\sigma_j
+ \le\sqrt{(1-m)\log2}
+\]
+by the elementary Gaussian maximum bound. Finally $z_G\ge \rho_G^2$ by Cauchy--Schwarz against $\sigma_i^1\sigma_i^2$, and the annealed gap is nondecreasing in $s$ by its derivative. This proves all claims.
+\end{proof}
+
+The criterion measures a local overlap on the growing neighborhood of one vertex. Global overlaps can vanish through averaging over independent components, for instance on a growing disjoint union of equal regular graphs. Thus global order at fixed $\beta>1$ does not follow on arbitrary graph sequences.
+
+
+
+\section{TAP and the conditional local field at fixed temperature}\label{sec:tap}
+
+In this section $\beta$ and $v$ are arbitrary fixed finite parameters. Assume $D\to\infty$, $\pi\to0$, $D\pi\to\infty$. No regularity condition on the graph is needed for the posterior result. Put
+\[
+ H_i=\sqrt v\,g_i,\qquad Y_i=\frac\beta{\sqrt D}\sum_{j\sim i}J_{ij}\sigma_j,\qquad
+ \bar Y_i=\frac\beta{\sqrt D}\sum_{j\sim i}J_{ij} b_j,\qquad
+ A_i=\beta^2(P(\one-b^2))_i.
+\]
+Let $\mathcal E_i$ be the event that the center is unrevealed. Conditional spin expectations here include the revealed data and the Gaussian inputs.
+
+\begin{theorem}\label{th:tap}
+The posterior means satisfy the Thouless--Anderson--Palmer equation in mean square, with
+\begin{equation}\label{eq:tap}
+ [\{b_i-\tanh(H_i+\bar Y_i-A_i b_i)\}^2]\longrightarrow0.
+\end{equation}
+For each fixed $t\in\R$ and $\zeta\in\{-1,1\}$, on $\mathcal E_i$ define
+\[
+ \Lambda_i(t,\zeta)=\log\av{\exp\{t(Y_i-\bar Y_i)\}\mid o,\ \sigma_i=\zeta}.
+\]
+Then
+\begin{equation}\label{eq:conditional}
+ [\one_{\mathcal E_i}\{\Lambda_i(t,\zeta)-
+        A_i(t(\zeta-b_i)+t^2/2)\}^2]\longrightarrow0.
+\end{equation}
+In particular the conditional centered incident field is approximated in bounded Lipschitz distance, in probability, by $N(A_i(\zeta-b_i),A_i)$. The local energy satisfies
+\begin{equation}\label{eq:localenergy}
+ [\{\Cov(\sigma_i,Y_i\mid o)-A_i(1-b_i^2)\}^2]\longrightarrow0 .
+\end{equation}
+Under the additional assumptions $m\to0$ and $K(\beta,v)<1$ in \eqref{eq:fixedK}, these conclusions also hold without any reveals, with $b^0$ replacing $b$ and with $A_i$ replaceable by the constant $\beta^2(1-q)$.
+\end{theorem}
+
+\begin{proof}
+At the deleted star write $y_i=\beta D^{-1/2}\sum_{j\sim i}J_{ij}b_j^c$ and $A_i^c=\beta^2(P(\one-(b^c)^2))_i$. Let
+\[
+ W_i(t)=\av{e^{tY_i}\mid o}_c,\qquad
+ \widehat W_i(t)=\exp(t y_i+t^2 A_i^c/2).
+\]
+The exponential estimate proved in \eqref{eq:fg}, with bond multiplier $t$ and field zero, gives
+$\E_*|W_i(t)-\widehat W_i(t)|^2\le C_t/(D\pi)$. All fixed moments of these two functions, their first two derivatives, and the reciprocals of the functions are bounded in the deleted experiment, locally uniformly in $t$. Indeed $W_i(t)\ge\exp(t y_i)$ by Jensen, and for the derivatives one integrates a polynomial times a Gaussian exponential. Difference quotients with an increment tending to zero after the degree limit give the same convergence to zero for the difference of first derivatives. Interpolation and the reciprocal bounds give, in every fixed finite norm,
+\begin{equation}\label{eq:expappr}
+ \log W_i(t)=t y_i+t^2 A_i^c/2+o(1),\qquad
+ \partial_t\log W_i(t)=y_i+t A_i^c+o(1).
+\end{equation}
+All these estimates transfer to the full experiment restricted to $\mathcal E_i$ by H\"older with its exact density $(1-p)F/F_0$. Likewise $A_i-A_i^c=o(1)$ in every fixed norm there by the pinning argument for the weighted change of means.
+
+On $\mathcal E_i$ the conditional log odds of $\sigma_i$ equal $2H_i+\log W_i(1)-\log W_i(-1)$. Its mean is therefore $\tanh(H_i+y_i)+o(1)$. Conditional on $\sigma_i=\zeta$ the mean of $Y_i$ is $(\partial_t\log W_i)(\zeta)=y_i+\zeta A_i+o(1)$. Averaging in $\zeta$ gives
+$\bar Y_i=y_i+A_i b_i+o(1)$. This proves \eqref{eq:tap}, since the event of a reveal at the center has probability at most $2\pi$. Taking the covariance with $\zeta$ proves \eqref{eq:localenergy}, whose two terms vanish exactly when the center is revealed. Finally the conditional log moment generating function equals
+$\log W_i(\zeta+t)-\log W_i(\zeta)-t\bar Y_i$, giving \eqref{eq:conditional}. To deduce the bounded Lipschitz formulation, from any subsequence choose one with the errors tending to zero almost surely for every rational $t$ and with the center eventually unobserved. On that event the parameters of the approximating Gaussians range over a compact set. Along any further subsequence where those parameters converge, the bounds at fixed positive and negative rational $t$ give tightness and uniform integrability of the exponentials at smaller arguments. The limiting moment generating function uniquely determines the Gaussian, also when its variance vanishes. This proves the claim by subsequences.
+
+For the prior version use $W_i^0(t)=\E_c W_i(t)$. By Step 1 of Theorem~\ref{th:fixed}, in the deleted experiment with a uniform root,
+\[
+ \E_*(P(b^c-b^{c,0})^2)_i=o(1),\qquad b^{c,0}=\E_c b^c .
+\]
+Thus $y_i-y_i^0=o(1)$ in second norm over the star and data, with $y_i^0$ formed from $b^{c,0}$. The deleted variances also agree in first norm. The bounded moments and conditional Jensen now give \eqref{eq:expappr} for $W_i^0$ with the deleted prior means. Both deleted and full prior variances converge in second mean to $\beta^2(1-q)$ by Steps 1--3 of Theorem~\ref{th:fixed}, using $m\to0$ and Proposition~\ref{prop:cav} to transfer the convergence of $P b^2$ to deletion. The preceding conditional calculation applies directly to the prior on every root, proving the last assertion.
+\end{proof}
+
+The distinction between prior and posterior matters in zero field. The prior spin means vanish by symmetry. The posterior equation describes the information retained after observing a vanishing fraction of an actual sample. It does not identify a pure state decomposition.
+
+
+\begin{thebibliography}{9}
+\bibitem{SW} A. Saumard and J. A. Wellner, \emph{Log-concavity and strong log-concavity: a review}, \href{https://pmc.ncbi.nlm.nih.gov/articles/PMC4847755/}{Statistical Surveys 8 (2014)}, 45--114.
+\bibitem{Chen} W.-K. Chen, \emph{Disorder chaos in the Sherrington--Kirkpatrick model with external field}, \href{https://arxiv.org/abs/1109.3249}{arXiv:1109.3249}.
+\bibitem{Chen2} W.-K. Chen, \emph{Chaos in the mixed even-spin models}, \href{https://arxiv.org/abs/1211.7354}{arXiv:1211.7354}.
+\bibitem{Hachem} W. Hachem, \emph{The SK model with a sparse variance profile: free energy and AMP-based magnetization estimation at high temperature}, \href{https://arxiv.org/abs/2604.25535}{arXiv:2604.25535}.
+\bibitem{AL} P. M. Aronow and P. Lopatto, \emph{The Parisi formula for the Edwards--Anderson model in the high-dimensional limit}, \href{https://hexagonmath.org/pdf/2610.00155v1}{Hexagon 2610.00155v1}.
+\bibitem{concavity} Earlier project note, \emph{Concavity and the bond overlap in Gaussian spin glasses}, \texttt{EA\_bond\_concavity.tex}.
+\bibitem{notes} Earlier project notes on nonlinear response, local order and pressure continuation, in particular \texttt{EA\_nonlinear\_response.tex}, \texttt{EA\_spatial\_order\_v12.tex} and \texttt{EA\_second\_refinement.tex}.
+\end{thebibliography}
+\end{document}

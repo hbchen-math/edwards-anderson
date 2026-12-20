@@ -1,0 +1,208 @@
+\documentclass[11pt]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,booktabs,microtype}
+\usepackage[a4paper,margin=1.08in]{geometry}
+\usepackage[colorlinks=true,allcolors=blue]{hyperref}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{proposition}[theorem]{Proposition}
+\newcommand{\E}{\mathbb E}
+\newcommand{\PP}{\mathbb P}
+\newcommand{\R}{\mathbb R}
+\newcommand{\Var}{\operatorname{Var}}
+\newcommand{\tr}{\operatorname{tr}}
+\newcommand{\op}{\mathrm{op}}
+\newcommand{\HS}{\mathrm{HS}}
+\newcommand{\one}{\mathbf 1}
+\newcommand{\av}[1]{\langle #1\rangle}
+\newcommand{\dd}{\,\mathrm d}
+\numberwithin{equation}{section}
+\setlength{\emergencystretch}{1em}
+\newcommand{\Cov}{\operatorname{Cov}}
+\newcommand{\Lip}{\operatorname{Lip}}
+\title{Resampling adjacent levels of a random hierarchy\\
+\large Continuous marked cascades and a limitation of short displacement estimates}
+\author{EA project research notes}
+\date{19 December 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+A finite hierarchy can be updated by collapsing two consecutive levels and sampling their refinement conditionally. We prove that this update commutes with restriction to any smaller label set. It gives an elementary construction of the continuous marked paths of \cite[Section 4]{paths}. Each coordinate has the law of reflected Brownian motion. An independent random time change realizes all smaller positive exponents of mean square regularity. On tori of side of order $d^{3/2}$ we construct stationary ultrametric arrays with exact marked predictions and exponentially small tails for short spatial moves, but with nonvanishing variation on the torus. This is a limitation of the indicated array hypotheses alone. The construction does not realize an Edwards--Anderson Gibbs measure.
+\end{abstract}
+
+\section{A marked process}
+A hierarchy is a symmetric array $Q=(Q_{ab})$ on labels with unit diagonal and entries in $[0,1]$ such that
+\[
+ Q_{ab}\ge\min(Q_{ac},Q_{bc})
+\]
+for all labels. Every such array is positive semidefinite. Indeed each threshold matrix $\one_{\{Q_{ab}\ge u\}}$ is the matrix of an equivalence relation, and integrating over $u\in[0,1]$ recovers $Q$.
+
+\begin{theorem}\label{t:path}
+There is a stationary, reversible process $(Q(t):t\in\R)$ of exchangeable hierarchies on countably many labels, with continuous paths in every entry. At every fixed time the off-diagonal marginal is uniform on $[0,1]$. For all $n\ge2$, $a\le n$ and $t\in\R$, let $\mathcal F_n$ be the entire history of the subarray on the first $n$ labels. Then
+\begin{equation}\label{e:gg}
+ \mathcal L(Q_{a,n+1}(t)\mid\mathcal F_n)
+ =\frac1n\left(\mathrm{Unif}[0,1]+\sum_{\substack{b\le n\\ b\ne a}}\delta_{Q_{ab}(t)}\right).
+\end{equation}
+Each off-diagonal trajectory has the law of Brownian motion of variance rate two reflected at zero and one, started in stationarity. In particular for $s\ne t$ and $u>0$,
+\begin{align}
+ \PP\{|Q_{12}(t)-Q_{12}(s)|>u\}
+ &\le 2\exp\big(-u^2/(4|t-s|)\big),\label{e:tail}\\
+ \E|Q_{12}(t)-Q_{12}(s)|^2
+ &\ge\pi^{-2}(1-e^{-\pi^2|t-s|}).\label{e:lower}
+\end{align}
+\end{theorem}
+We give the discrete construction, including the consistency at a merged level. It does not require defining a diffusion on the space of real trees.
+
+
+\section{A hierarchy with finitely many levels}
+
+Take ordered levels $0\le q_1<\dots<q_M<1$, with positive masses $p_i$ summing to one, and $F_i=\sum_{j\le i}p_j$, $F_0=0$. For any hierarchy $T$ on $n$ labels with off-diagonal entries in these levels, denote by $\mathcal C_i(T)$ its classes at threshold $q_i$. Set $\mathcal C_{M+1}(T)$ to be the singletons. For $C\in\mathcal C_i(T)$ write $m_i(C)$ for the number of classes in $\mathcal C_{i+1}(T)$ contained in $C$. Define
+\[
+ w_i(1)=1,\qquad w_i(k)=p_i\prod_{b=1}^{k-2}(p_i+b F_i)\quad(k\ge2),
+ \qquad
+ \pi_n(T)=\frac1{(n-1)!}\prod_{i=1}^M\prod_{C\in\mathcal C_i(T)} w_i(m_i(C)).
+\]
+This is the finite Ruelle cascade array law. We verify the properties we need directly.
+
+\begin{lemma}\label{l:add}
+The $\pi_n$ are exchangeable probability measures consistent under restriction. Conditional on the hierarchy on the first $n$ labels, the new label joins any given $C\in\mathcal C_i(T)$ at threshold $q_i$ with probability
+\begin{equation}\label{e:join}
+ \frac{|C|-F_{i-1}}{n}.
+\end{equation}
+Consequently the discrete version of \eqref{e:gg} holds at one time with $\sum_i p_i\delta_{q_i}$ in place of uniform measure, conditioning on the old one-time array.
+\end{lemma}
+\begin{proof}
+A new label separates from the old labels at a unique last common level $i$. At that level it joins a unique class $C$ and becomes its own class at the next threshold. All finer thresholds retain the singleton, and coarser thresholds are decided by nesting. Hence the extensions are indexed exactly by $(i,C)$. By the product formula the weight ratio of this extension to the original hierarchy equals
+\[
+ \frac1n\frac{w_i(m_i(C)+1)}{w_i(m_i(C))}
+ =\frac{m_i(C) F_i-F_{i-1}}n .
+\]
+This includes $m_i(C)=1$. To sum over all extensions joining a given class $C$ at threshold $q_i$, let $c_j$ count its descendant classes at threshold $q_j$ for $i\le j\le M+1$. Then $c_i=1$ and $c_{M+1}=|C|$. The sum is
+\[
+ \frac1n\sum_{j=i}^{M}(c_{j+1}F_j-c_j F_{j-1})=\frac{|C|-F_{i-1}}n .
+\]
+At $i=1$ this is one, proving normalization and consistency inductively from $\pi_1$. Permutation symmetry follows from the product formula. Applied to the class containing $a$, \eqref{e:join} gives the tail probability of the stated predictive distribution at every threshold.
+\end{proof}
+
+
+Keep a subset $I$ of thresholds including the first. The map $c$ discards every other threshold, equivalently rounding each off-diagonal value down to the largest retained level below or equal to it. For a hierarchy on $n+1$ labels write $p$ for restriction to the first $n$ labels, so that $pc=cp$. Define the transition $K_{n,I}$ by keeping $cT$ fixed and choosing a hierarchy with the conditional law of $\pi_n$ given this coarsening.
+
+\begin{lemma}\label{l:commute}
+If $T'$ is sampled by $K_{n+1,I}$ from any prescribed hierarchy $T$, its restriction $pT'$ has law $K_{n,I}(pT,\cdot)$.
+\end{lemma}
+\begin{proof}
+Consider a random hierarchy $A$ with law $\pi_{n+1}$. Given $pA$, the law of $cA$ depends only on $cpA$. In fact \eqref{e:join} fixes the probability of each event that the last label belongs to a given old class at a retained threshold. These events are nested or disjoint. More explicitly, the probability that a class is the last one joined among the retained thresholds is its joining probability minus the sum of the joining probabilities of its children at the next retained threshold. At the last retained threshold this sum is zero. Thus these probabilities determine the entire extension with no reference to an intervening fine split. In particular they remain valid when collapsing creates a node with many children.
+
+It follows that $pA$ and $cA$ are conditionally independent given $cpA$. By consistency,
+\[
+ \mathcal L(pA\mid cA=cT)=\mathcal L(pA\mid cpA=cpT)=K_{n,I}(pT,\cdot),
+\]
+which is the assertion. All finite hierarchies here have strictly positive probability.
+\end{proof}
+
+\section{Dynamics and the limit}
+
+\begin{proof}[Proof of Theorem~\ref{t:path}]
+Take $q_i=(i-1/2)/M$ and $p_i=1/M$. For each $i<M$ let $I_i$ omit only threshold $q_{i+1}$. On $n$ labels take the stationary continuous-time Markov chain that applies $K_{n,I_i}$ at rate $2M^2$ for each $i$. The transitions are reversible under $\pi_n$ since they resample from the conditional law. They commute with label permutations, and Lemma~\ref{l:commute} shows that restriction to any smaller number of labels follows the corresponding chain even conditionally on the full initial state. This last property follows by iterating the transition kernels at the successive clock rings. In particular the stationary laws of the processes are consistent under label restriction.
+
+
+Given the $(n+1)$-label state at time $t$, the past and future are conditionally independent. The conditional laws of the past and future on the first $n$ labels depend only on the $n$-label state at $t$, by the restriction property and reversibility. Thus conditioning the new label at $t$ on any finite history of the old array, including time $t$, gives its ordinary conditional law at $t$. This proves the discrete marked identity by Lemma~\ref{l:add}.
+
+At two labels each ringing of a clock covering the current value chooses either endpoint of the corresponding level pair with equal probability. Thus the rate to each available neighbor is $M^2$. Equivalently, let
+\[
+ b(u)=\operatorname{dist}(u,2\mathbb Z)
+\]
+and apply $b$ to a walk on the line started at a uniform grid midpoint in $[0,1]$, with independent jumps of sizes $1/M,-1/M$ at rates $M^2$ each. At an endpoint of the folded grid the outward jump maps to a holding step. The characteristic function of a line increment over time $h$ is
+\[
+ \exp(2M^2|h|(\cos(\xi/M)-1))\longrightarrow e^{-|h|\xi^2}.
+\]
+The independence of successive increments proves convergence of all finite-time distributions to the Brownian law with the stated folding. One can start the computation at the earliest observed time by stationarity.
+
+On rational times and countably many labels take a weakly convergent subsequence of the array laws in their compact metrizable product space. The limit is a hierarchy at every rational time by closedness. The marked identities against continuous functions of finitely many old observations and a continuous test of the new overlap pass to the limit. The rational-time laws are stationary under rational shifts, reversible and exchangeable. Each entry admits a continuous extension almost surely because its rational-time law equals that of the continuous folded Brownian process. Take these extensions simultaneously for the countably many entries. Continuity extends the hierarchy property and the finite-time identities to all real times. Applying the monotone class theorem to cylinder tests proves \eqref{e:gg} for the full old history.
+
+The map $b$ is $1$-Lipschitz, which gives \eqref{e:tail} from the Gaussian tail. Also $\cos(\pi b(u))=\cos(\pi u)$. If $X=Q_{12}$, the Gaussian characteristic function and stationarity give
+\[
+ \E|\cos(\pi X(t))-\cos(\pi X(s))|^2=1-e^{-\pi^2|t-s|}.
+\]
+The Lipschitz constant $\pi$ proves \eqref{e:lower}.
+\end{proof}
+
+
+\begin{corollary}\label{c:general}
+If a probability $\nu$ on $[0,1]$ has a nondegenerate interval in its support, a nonconstant continuous stationary reversible hierarchy satisfies \eqref{e:gg} with $\nu$ in place of uniform measure.
+\end{corollary}
+\begin{proof}
+Let $q$ be a quantile function of $\nu$. There is a closed interval $[a,b]\subset(0,1)$ on which $q$ is continuous and nonconstant. Indeed choose two continuity points of the distribution function strictly inside the given support interval and with different function values. In the open interval between those probability levels the quantile has no jumps, since any such jump would give a gap in the support. It cannot be constant throughout that interval since there is positive mass in each open subinterval between the two chosen spatial values. Take a smaller closed interval as required.
+
+In the preceding construction ring only the clocks for which both grid midpoints belong to $[a,b]$. The consistency and reversibility arguments are unchanged. At two labels values outside the block are fixed, and within the block the limit is Brownian motion reflected at $a,b$, by the same folding argument with the two endpoints of the discrete block converging to $a,b$. Thus a moving entry stays within $[a,b]$. Apply $q$ to all off-diagonal values of the continuous process. This preserves continuity, and the transformed process is nonconstant with positive probability by the positive transition density inside the block. Apply \eqref{e:gg} before transforming, then condition on the smaller history to obtain the claimed identity.
+\end{proof}
+
+\section{Independent changes of time}
+
+For any independent random family of real times $(T_x)_{x\in D}$, the array $\widetilde Q_{ab}(x)=Q_{ab}(T_x)$ satisfies \eqref{e:gg} at every fixed $x$ conditional on the entire old history over $D$, with the empirical term evaluated at $x$. Indeed condition on all chosen times and apply \eqref{e:gg} to cylinder tests of the old entries. The right side depends only on the old array at $x$, so averaging gives the assertion. No ordering of the times is required.
+
+
+\begin{corollary}\label{c:rough}
+For each $0<\alpha<1/2$ there is a stationary reversible hierarchy with continuous paths satisfying \eqref{e:gg} such that, writing $X$ for any off-diagonal coordinate,
+\begin{align*}
+ c_\alpha |h|^{2\alpha}
+ &\le \E|X(t+h)-X(t)|^2\le C_\alpha |h|^{2\alpha},\\
+ \PP\{|X(t+h)-X(t)|>u\}
+ &\le 2\exp(-c_\alpha u^2/|h|^{2\alpha})
+ \qquad (0<|h|\le1/2,\ u>0).
+\end{align*}
+\end{corollary}
+\begin{proof}
+Put $\gamma=2\alpha$ and take $V$ uniform on $[0,1]$, independent of the process of Theorem~\ref{t:path}. Use the random times
+\[
+ T_t=\sum_{j\ge0}2^{-j\gamma}\cos(2\pi\,2^j(t+V)).
+\]
+These are stationary and reversible by the uniform phase and the evenness of cosine. The series converges uniformly and $|T_{t+h}-T_t|\le C_\gamma |h|^\gamma$, by summing the bounds $C2^{-j\gamma}\min(1,2^j|h|)$. Orthogonality over the phase gives
+\[
+ \E|T_{t+h}-T_t|^2
+ =2\sum_{j\ge0}2^{-2j\gamma}\sin^2(\pi\,2^jh)
+ \ge c_\gamma |h|^{2\gamma}
+\]
+by taking the term with $1/4\le2^j|h|\le1/2$. Division by the deterministic upper bound gives $\E|T_{t+h}-T_t|\ge c_\gamma |h|^\gamma$. The desired estimates follow by conditioning in \eqref{e:tail} and \eqref{e:lower}, using $1-e^{-\pi^2 u}\ge c_\gamma u$ on the bounded range of time differences.
+\end{proof}
+
+
+\section{A spatial obstruction with short-step estimates}
+
+Let $V_d=\prod_{i=1}^d\mathbb Z/L_i\mathbb Z$, $L_i\ge3$, with the usual graph distance $\operatorname{dist}$. Write $u_i(x,z)$ for the circular distance in coordinate $i$ and $D_2(x,z)=(\sum_i u_i(x,z)^2)^{1/2}$.
+
+\begin{theorem}\label{t:spatial}
+On each such torus there exist fields of exchangeable hierarchies satisfying the full marked prediction \eqref{e:gg} at each site, with the conditioning on the old array at every site. Their law is invariant under translations and separate reflections of the axes. For $X_x$ the overlap of any fixed pair of distinct labels and for all $x\ne z$,
+\begin{align}
+ \PP\{|X_x-X_z|>u\}
+ &\le 2\exp\left(-\frac{d^2 u^2}{4\operatorname{dist}(x,z)}\right)
+ \qquad (u>0),\label{e:spatialtail}\\
+ c\min(1,D_2(x,z)/d^2)
+ &\le \E|X_x-X_z|^2\le C\min(1,D_2(x,z)/d^2).\label{e:spatialvar}
+\end{align}
+The constants are numerical.
+\end{theorem}
+\begin{proof}
+Choose independent phases $\theta_i$ uniform on $[0,2\pi]$, also independent of the process of Theorem~\ref{t:path}. Apply the independent choice of times with
+\[
+ T_x=\frac1{d^2}\sum_{i=1}^d\frac{L_i}{2\pi}
+          \cos(2\pi x_i/L_i+\theta_i).
+\]
+The required spatial invariances follow from uniformity of the phases. Each step of the graph changes this time by at most $d^{-2}$. Hence \eqref{e:tail} gives \eqref{e:spatialtail}.
+
+
+The increment $Y=T_x-T_z$ is a sum of independent centered sine waves of amplitudes
+\[
+ a_i=\frac{L_i}{\pi d^2}\sin(\pi u_i(x,z)/L_i).
+\]
+Thus $\sigma^2=\E Y^2=\frac12\sum_i a_i^2$ is comparable to $D_2(x,z)^2/d^4$. Each sine has fourth moment at most three times its squared second moment, giving $\E Y^4\le 3\sigma^4$ by independence. Therefore $\PP\{|Y|\ge\sigma/\sqrt{2}\}\ge1/12$ by Cauchy--Schwarz. Apply \eqref{e:lower} conditional on the times and use this event. The opposite bound follows from the conditional second moment bound $2|Y|$ by folding the Gaussian increment, together with boundedness of $X$ and $\E|Y|\le\sigma$.
+\end{proof}
+
+For instance take $k=\lfloor d/\log^4d\rfloor$ and $s=d^{-1/2+\delta}$ for fixed $0<\delta<1/2$. Uniformly for $\operatorname{dist}(x,z)\le k$, the probability of a change greater than $s$ is smaller than $e^{-d^\delta}$ for large $d$. This is the short displacement bound used with the marked hierarchy estimates in \cite{beyond}. However on equal sides $L_i=\lceil d^{3/2}\rceil$, the mean square difference between zero and a point with all coordinates at distance $\lfloor L_i/2\rfloor$ is bounded below by a positive constant. The conclusion also holds if $z$ is chosen uniformly. Indeed with probability tending to one a positive fraction of the coordinates have distance at least $L_i/4$, by independence. Hence the expected spatial variance stays positive. The example shows that extension to squared displacements of order $d^4$ would need more information than these particular predictions, symmetries, short-move tails and the Gram and hierarchy properties. It gives no obstruction to a sharper estimate using further structure of the spin system.
+
+\begin{thebibliography}{9}
+\bibitem{paths} EA project. \texttt{EA\_marked\_paths.tex}.
+\bibitem{beyond} EA project. \texttt{EA\_beyond\_linear.tex}.
+\end{thebibliography}
+\end{document}

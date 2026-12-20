@@ -1,0 +1,241 @@
+\documentclass[11pt]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,microtype}
+\usepackage[a4paper,margin=1.02in]{geometry}
+\usepackage[colorlinks=true,allcolors=blue]{hyperref}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\numberwithin{equation}{section}
+\newcommand{\E}{\mathbb E}
+\newcommand{\PP}{\mathbb P}
+\newcommand{\R}{\mathbb R}
+\newcommand{\one}{\mathbf 1}
+\newcommand{\dd}{\,\mathrm d}
+\newcommand{\cD}{\mathcal D}
+\newcommand{\op}{\mathrm{op}}
+\newcommand{\HS}{\mathrm{HS}}
+\newcommand{\tr}{\mathrm{tr}}
+\setlength{\emergencystretch}{1.5em}
+\title{A rank test on one separator in the planar Gaussian spin glass}
+\author{EA project research note}
+\date{December 2026}
+\begin{document}
+\maketitle
+
+\begin{abstract}
+Suppose a ground-state relative spin has nonvanishing Hermite mass at linear degree with one probe deep in the free square. Using the stationary crossing theorem of the EA project, we show that the affine dimension of the possible optimal bond words on a short segment of any fixed vertical separator must diverge in probability when all rim assignments are allowed. For every fixed rank one can select coordinates and rim assignments certifying this rank even after an arbitrary small perturbation of bounded $\ell^1$ norm, with a tolerance independent of the system size. We also show that the orthogonal projection onto the space of word differences, conditionally averaged after any fixed nonzero Gaussian correlation on the segment, must have a diverging number of appreciable eigenvalues. The argument uses the conditional first Hermite coefficients at a displaced Gaussian input and Gaussian integration by parts to transfer an estimate on many disjoint bands to the unsmoothed Jacobian.
+\end{abstract}
+
+\section{Test on a finite square}
+
+Maximize $\sum_{e=uv}J_e\sigma_u\sigma_v$ with independent standard Gaussian bonds and signs $\sigma_u$. In a free square $[L]^2$ write $f=\sigma_x\sigma_y$ and $d=|x-y|_1$. For the normalized product Hermite polynomials $H_\alpha$, consider the hypothesis that for some $C,\xi>0$ along a sequence with $d\to\infty$ and $\operatorname{dist}(x,\partial[L]^2)\ge \xi d$,
+\begin{equation}\label{e:hyp}
+               \limsup \sum_{|\alpha|\le Cd}(\E fH_\alpha)^2>0.
+\end{equation}
+
+For a separate finite test take the square $Q_m=\{0,\ldots,m\}^2$. For each assignment $\tau$ of spins on the rim let $\sigma^\tau$ be the optimizing configuration. All its bond products are unique simultaneously almost surely. Fix a column index $0\le j<m$ and an interval $B$ of consecutive rows. Use the same letter $B$ for the corresponding horizontal bonds from column $j$ to column $j+1$. Put
+\[
+ w_\tau=\left(\sigma^\tau_{j,y}\sigma^\tau_{j+1,y}\right)_{y\in B},
+ \qquad
+ \mathcal V_B=\operatorname{span}\{w_\tau-w_+:\tau\},
+ \qquad P_B=\operatorname{proj}_{\mathcal V_B}.
+\]
+The plus denotes the all-plus rim. Write $P_{B,\rho}$ for the conditional mean of this projection after replacing the couplings $X$ in $B$ by $\rho X+\sqrt{1-\rho^2}\,Y$ with $Y$ fresh standard Gaussian, keeping all other couplings fixed. Thus $P_{B,1}=P_B$. Let $N_\eta(A)$ count the eigenvalues at least $\eta$ of a positive matrix.
+
+\begin{theorem}\label{t:rank}
+Assume \eqref{e:hyp} and use the stationary crossing theorem \cite[Theorem 1.1]{st}. There are integers $b_m=o(m)$ and $n_m\to\infty$ with the following property. For every $\gamma>0$ and every fixed $0<\rho\le1$, there exist $\eta,c>0$ such that
+\begin{equation}\label{e:rank}
+ \liminf_{m\to\infty}\ \inf_{j,B:\ |B|\ge b_m}
+       \PP\big(N_\eta(P_{B,\rho})\ge c n_m\big)\ \ge\ 1-\gamma .
+\end{equation}
+The cut and interval are deterministic. In particular $\dim \mathcal V_B\to\infty$ in probability, uniformly over these choices.
+\end{theorem}
+
+The assertion at $\rho=1$ concerns exact rank. The assertion for $0<\rho<1$ rules out large rank obtained solely by averaging over many directions of individually negligible weights. For such $\rho$ the proof also gives a lower bound on the number of disjoint subintervals with a direction of nonnegligible conditional weight.
+
+\begin{corollary}\label{c:test}
+Suppose along any sequence of sizes $m\to\infty$ some deterministic segments as above have lengths at least $\delta m$ for a fixed $\delta>0$ and, with probability at least $\delta$, the number of different $w_\tau$ is bounded by a fixed constant. The same conclusion follows if the affine dimension is bounded with this probability. Then $r p_q\to0$ for every $0<q<1$ uniformly over all side-$r$ square windows in arbitrary larger free squares. Here $p_q$ is the Gaussian correlation deficit at which the mean distinct-pair response reaches $q$.
+\end{corollary}
+\begin{proof}
+By Theorem~\ref{t:rank} the hypothesis excludes \eqref{e:hyp} for every $C,\xi$. At deficit $z/r$ with $z>0$ discard the $O(a+r^{-1})$ fraction of pairs at distance below $ar$ or with the first point within $ar$ of the window boundary. For each remaining pair the part of the Hermite expansion up to $Cd$ vanishes uniformly by the sequential criterion. The remainder is bounded by $e^{-zCa}$. Take $C\to\infty$ and then $a\downarrow0$. Monotonicity proves the limit.
+\end{proof}
+
+\section{A Gaussian estimate on disjoint groups of coordinates}
+
+Let $X$ be a finite standard Gaussian vector independent of an auxiliary variable $K$. Let $B_1,\ldots,B_n$ be disjoint groups of coordinates in $X$, where $n\to\infty$. Other coordinates are permitted. For Hilbert-valued $G_i=G_i(X,K)$ in Gaussian $H^1$ with respect to $X$ assume
+\begin{align}
+ \|G_i\|&\le1,\qquad \frac1n\sum_i\E\|G_i\|^2\to1,\qquad
+ \frac1n\sum_i\E\|\E[G_i\mid K]\|^2\to0,\label{e:norm}\\
+ \frac1n\sum_i\E\|D G_i\|_{\HS}^2&\le C,\qquad
+ \frac1n\sum_i\E\|D_{B_i^c} G_i\|_{\HS}^2\to0 .\label{e:en}
+\end{align}
+All derivatives are in $X$. Stack the derivatives as rows of an operator $A=D(G_i)_i$ from the coordinate space into the Hilbert direct sum of the target spaces. Let $P=P(X,K)$ be a random orthogonal projection with $A=AP$ almost surely. Write $T_t$ for Gaussian averaging in $X$ at correlation $e^{-t}$, conditional on $K$.
+
+\begin{lemma}\label{l:gauss}
+For any $\gamma>0$ and any fixed $s\ge0$ there are $\eta,c>0$ depending only on $C,\gamma,s$ such that
+\[
+             \liminf \PP\big(N_\eta(T_sP)\ge c n\big)\ge1-\gamma .
+\]
+\end{lemma}
+
+\begin{proof}
+Let $F_i=\E[G_i\mid X_{B_i},K]$. Conditional Gaussian Poincar\'e gives
+\[
+                \frac1n\sum_i\E\|G_i-F_i\|^2\to0 .
+\]
+The $F_i$ still satisfy \eqref{e:norm} and the energy bound by contraction. Given $K$ the functions $F_i$ depend on disjoint Gaussian groups.
+
+Fix $t>0$ and put $\Phi_i=D T_t F_i$. The rows of $\Phi_i$ are supported in $B_i$. Write $a=e^{-t}$ and $b=\sqrt{1-a^2}$. These gradients are exactly displaced first Hermite coefficients,
+\[
+ \partial_e T_t F_i(x,K)
+       =\frac{a}{b}\E_Y Y_e F_i(ax+bY,K),
+\]
+where $Y$ is an independent standard Gaussian vector. The corresponding second derivative uses $(a/b)^2(Y_eY_f-\one_{e=f})$. By orthogonality and Bessel's inequality we have pointwise bounds
+\begin{equation}\label{e:point}
+ \|\Phi_i\|_{\HS}^2\le (a/b)^2,\qquad
+ \|D\Phi_i\|_{\HS}^2\le 2(a/b)^4 .
+\end{equation}
+For the stacked map $\Phi=(\Phi_i)_i$ this gives
+\[
+             \|\Phi\|_{\op}^2\le (a/b)^2=:L_t,
+             \qquad \|\Phi\|_{\HS}^2\le L_t n
+\]
+by disjointness of the supports in the input space.
+
+\paragraph{A positive pairing on typical inputs.}
+First use $D T_s F_i$ in the pairing
+\[
+           U_F=\frac1n\sum_i
+                    \langle D T_s F_i,\Phi_i\rangle_{\HS} .
+\]
+Given $K$ the summands are independent. Their mean square averaged over $i$ and $K$ is bounded by $L_t C$ by \eqref{e:point}. Thus $U_F-\E[U_F\mid K]\to0$ in $L^2$. If $q_k(K)$ is the average conditional squared Hermite mass of the $F_i$ at degree $k$ in $X$, then
+\[
+ \E[U_F\mid K]=\sum_{k\ge1}k e^{-(s+t)k}q_k(K),\quad
+ \sum_{k\ge1}q_k(K)\to1\text{ in }L^1,\quad
+ \E\sum_{k\ge1} kq_k(K)\le C .
+\]
+For any $\gamma>0$ choose $R$ so large that $\sum_{k>R}q_k(K)\le1/4$ except on a set of probability at most $\gamma/4$, by Markov's inequality. For large sizes $\sum_{k\ge1}q_k(K)\ge3/4$ with probability tending to one. The conditional expectation is then at least $e^{-(s+t)R}/2$.
+
+We claim the same positivity in probability, allowing a smaller constant, for
+\begin{equation}\label{e:pair}
+         U_G=\frac1n\langle D T_s(G_i)_i,\Phi\rangle_{\HS}.
+\end{equation}
+For $s>0$ this follows in $L^1$ since the derivative of $T_s$ is bounded from $L^2$ to $L^2$ by the Hermite expansion. For $s=0$ the functions themselves are close in mean square but the derivatives need not be close. Here the following integration by parts is essential.
+
+Write $h_i=G_i-F_i$. Let $V$ be the real vector field with entry $V_e=\langle h_i,\Phi_{i,e}\rangle$ for $e\in B_i$, zero elsewhere, where $\Phi_{i,e}$ is the column of the map at input $e$. With Gaussian divergence $\delta V=\sum_e (X_eV_e-\partial_e V_e)$,
+\[
+ n(U_G-U_F)=\sum_i\langle h_i,\delta\Phi_i\rangle-\delta V .
+\]
+In finite dimension,
+\[
+ \E|\delta V|^2
+   =\E\|V\|^2+\E\sum_{e,f}\partial_f V_e\,\partial_e V_f
+   \le\E\|V\|^2+\E\|DV\|_{\HS}^2 .
+\]
+This follows by two Gaussian integrations by parts on smooth fields and approximation in $H^1$. The same estimate holds with Hilbert-valued entries. Therefore $\E\|\delta\Phi_i\|^2\le L_t+2L_t^2$. By \eqref{e:point} and the product rule,
+\[
+      \E\|V\|^2+\E\|DV\|_{\HS}^2
+      \le C_t\sum_i \E\left(\|h_i\|^2+\|Dh_i\|_{\HS}^2\right)=O_t(n).
+\]
+Cauchy--Schwarz and the vanishing average of $\E\|h_i\|^2$ now yield $U_G-U_F\to0$ in $L^1$ also at $s=0$.
+
+\paragraph{Forcing many directions.}
+The derivative commutation rule gives $D T_s(G_i)_i=e^{-s}T_s A$. Since $A=AP$, conditional Cauchy--Schwarz at each input gives
+\begin{align*}
+ n^2 |U_G|^2
+ &\le e^{-2s}\big(T_s\|A\|_{\HS}^2\big)
+                     \tr(\Phi^*\Phi\,T_sP).
+\end{align*}
+Indeed $\Phi$ is fixed at the given input during averaging and the second factor is the average of $\|\Phi P\|_{\HS}^2$. The first factor without $e^{-2s}$ is at most $4Cn/\gamma$ except with probability at most $\gamma/4$. The previous pairing bound implies $\tr(\Phi^*\Phi\,T_sP)\ge c_0 n$ with limiting lower probability at least $1-\gamma$ for some $c_0>0$. Since $0\le T_sP\le I$, the trace is at most $L_t(N_\eta(T_sP)+\eta n)$. Choose $\eta=c_0/(2L_t)$. This proves the lemma. Also the trace is a sum of $n$ terms bounded above by $L_t$ times the respective operator norms of the compressions of $T_sP$ to $B_i$. A positive fraction of those norms must be bounded below on the same event.
+\end{proof}
+
+\section{Realizing the Gaussian estimate by translated tests}
+
+\begin{proof}[Proof of Theorem~\ref{t:rank}]
+Under \eqref{e:hyp}, the stationary crossing theorem gives constants $M,H$ and a slope $\lambda$ with $|\lambda|\le H-5$. Use the rectangle with columns $0,\ldots,2w$ and rows $-Hw,\ldots,Hw$, with vertical bonds removed at the two end columns. Take $w=10m$. Write $\ell(u)=\lambda(u-w)$. By diagonal choice of $\epsilon_m\downarrow0$ there are Hilbert-valued Gaussian $H^1$ functions $g$ of the optimized scores over all rim spin assignments, after subtracting the all-plus score, such that
+\[
+       \|g\|\le1,\quad \E\|g\|^2\ge1-\epsilon_m,\quad
+       \cD(g)\le Mw,\quad \cD_{\mathrm{off}}(g)\le \epsilon_m w.
+\]
+Here $\cD$ sums the expected squared derivative over all bonds, and the subscript restricts to midpoints $(u,v)$ with $|v-\ell(u)|>\epsilon_m w$. The functions are invariant under all vertex gauges off the two end windows of vertical radius $\epsilon_m w$ around the line, and odd under the product of the gauges on either window. Reversing all horizontal bonds between any two consecutive columns therefore negates $g$, by applying all vertex gauges to one side of that separator.
+
+Average over separators with first column between $w-2m$ and $w+2m$. Some deterministic separator has total derivative energy bounded by a fixed constant and energy off the line strip $O(\epsilon_m)$, by averaging the sum of the total and the off-strip energy divided by $\epsilon_m$. All bounds below are uniform in the separator of $Q_m$ being tested. Embed $Q_m$ horizontally so that its chosen separator $j$ agrees with this good separator. The embedding lies strictly inside the rectangle horizontally. Denote the height of $\ell$ at the midpoint abscissa of this separator by $h$.
+
+Set $d_m=\lceil 2\epsilon_m w+6\rceil$ and choose $n_m\to\infty$ sufficiently slowly that $b_m=n_m d_m=o(m)$. For any segment $B$ of length at least $b_m$ choose $n=n_m$ disjoint groups $B_i$ of $d_m$ consecutive bonds within $B$. For test $i$, embed $Q_m$ vertically so that the midpoint row of $B_i$ is nearest to $h$. Thus $B_i$ contains every horizontal separator bond of the rectangle within the strip. This is possible since $|\lambda|\le H-5$ and $w=10m$, leaving room for all of $Q_m$ even for extreme row choices. Rounding by at most one row is harmless.
+
+Use common iid Gaussian couplings on $Q_m$, and independent iid Gaussian completions outside it for all tests. The vector $X$ consists of the common bonds in $B$ only. All remaining bonds together form $K$. Write $G_i$ for $g$ in the $i$th placement. The norm and energy assumptions \eqref{e:norm}--\eqref{e:en} follow directly, except for the conditional means. For these, note that $G_i$ is odd under reversal of the whole rectangle separator. In its Hermite expansion every nonzero coefficient has odd total degree on that separator. Averaging over $X$ keeps only terms with positive degree on the separator outside $B$, which lies entirely off the strip. Thus $\E\|\E[G_i\mid K]\|^2=O(\epsilon_m)$.
+
+It remains to verify the derivative projection. Conditional on $K$, all $G_i$ are measurable in the same vector of optimized score differences of $Q_m$. Indeed fixing the square rim spins separates its interior optimization from its exterior, and a common additive term in all the square scores cancels from the normalized rectangle scores. As a function of $X$, the square score vector is piecewise affine on finitely many open polyhedra covering almost all inputs, with Jacobian rows $w_\tau-w_+$. On each cell the weak derivative of a Sobolev function measurable in this vector vanishes along its kernel. To see this, use orthogonal coordinates adapted to the kernel on the cell. Almost every section in a kernel direction agrees almost everywhere with a constant, so its distributional derivative there vanishes. This applies componentwise to each $G_i$ by Gaussian slicing, and cell boundaries are null. Hence the stacked derivative satisfies $A=AP_B$ almost surely.
+
+Apply Lemma~\ref{l:gauss} with $s=-\log\rho$. Since $T_sP_B=P_{B,\rho}$ depends only on the original square bonds, the probability estimate is an estimate for $Q_m$ alone. The auxiliary completions have dropped out. The argument applies along any sequence of deterministic choices of $j,B$, giving the claimed uniformity.
+\end{proof}
+
+\section{Rank that survives arbitrary small perturbations}
+
+The positivity of the pairing used in Theorem~\ref{t:rank} gives a stronger statement than exact rank. A witness of any fixed rank can be chosen with a gap independent of the square size. The choice of coordinates can use the disorder.
+
+\begin{theorem}\label{t:robust}
+Assume \eqref{e:hyp} and use the segment sizes $b_m$ in Theorem~\ref{t:rank}. For every fixed $k\ge1$ and $\gamma>0$ there is $\delta>0$ such that, uniformly in the separator and deterministic $B$ of length at least $b_m$, the event below has limiting lower probability at least $1-\gamma$.
+
+There are $k$ distinct bonds $F\subset B$ for which the restrictions of the optimal words have affine dimension $k$. Moreover for \emph{every} attained pattern $u\in\{-1,1\}^F$ one can choose a rim assignment $\tau(u)$ forcing it with a gap of at least $2\delta$ in score against all competitors having another pattern. In particular the same coordinates and assignments certify rank at least $k$ after \emph{any} perturbation of all the square couplings of $\ell^1$ norm less than $\delta$. One may require $\delta\le |J_e|\le1/\delta$ for every selected $e$.
+\end{theorem}
+
+\begin{proof}
+Take $s=0$ and a fixed $t>0$ in the proof of Lemma~\ref{l:gauss} for the construction in Theorem~\ref{t:rank}. In this proof $X$ denotes the Gaussian inputs in $B$. We have a matrix $\Phi$ with columns $\Phi_e$ satisfying
+\[
+       \|\Phi\|_{\op}^2\le L_t,\quad
+       \|\Phi\|_{\HS}^2\le n L_t,\quad
+       \|D_X\Phi\|_{\HS}^2\le 2n L_t^2 .
+\]
+These are pointwise bounds by \eqref{e:point}. Also $\|\Phi P_B\|_{\HS}^2\ge c_0 n$ with limiting lower probability at least $1-\gamma/2$ for some fixed $c_0>0$, by the positive pairing and the last estimate in that proof.
+
+\paragraph{Selecting coordinates.}
+Give coordinate $e\in B$ weight $p_e=\|\Phi_e\|^2/(nL_t)$, so $\sum_e p_e\le1$. View the $e$th coordinate functional restricted to $\mathcal V_B$ as a vector in its dual. Given fewer than $k$ selected coordinates, let $R$ consist of all coordinates whose functionals belong to their linear span. If $Q_R$ denotes coordinate projection onto $R$ in $\R^B$, then $\operatorname{rank}(Q_RP_B)\le k$ and $\|\Phi Q_RP_B\|_{\HS}\le\sqrt{kL_t}$. On the preceding high trace event,
+\[
+      \Big(nL_t\sum_{e\notin R}p_e\Big)^{1/2}
+      =\|\Phi(I-Q_R)\|_{\HS}
+      \ge \sqrt{c_0 n}-\sqrt{k L_t}.
+\]
+Thus at each step the total weight outside the span is at least $\alpha=c_0/(4L_t)$ for large $n$. The sum of $\prod_{e\in F}p_e$ over ordered $k$-tuples of linearly independent coordinates is at least $\alpha^k$. These tuples have distinct entries and certify the required affine dimension.
+
+\paragraph{The cost of a thin margin.}
+Fix a deterministic ordered tuple $F$ of $k$ distinct coordinates and a pattern $u$. Conditional on all Gaussian coordinates perpendicular to the unit direction $u/\sqrt k$ on $F$, the event that \emph{some} rim assignment has \emph{some} optimizer with pattern $u$ is a half-line in the remaining standard normal variable, allowing the empty or full line. Indeed increasing the input in this direction favors every configuration with pattern $u$ by strictly more than every configuration with a different pattern. Taking a union over assignments preserves the half-line property.
+
+If $u$ is already attainable at $X-\delta u$ on $F$, the same assignment at $X$ forces $u$ with a gap of at least $2\delta$ against all other patterns. This follows since every other pattern differs on at least one of these coordinates. Thus the bad event on which $u$ is attainable but this certificate fails lies in a conditional interval of length at most $\delta\sqrt k$. The Gaussian probability is bounded by $\delta\sqrt{k/(2\pi)}$. We will exclude these events for all $2^k$ patterns and also exclude $|X_e|<\delta$ or $|X_e|>1/\delta$ on the selected coordinates.
+
+\paragraph{Controlling adaptive selection.}
+For standard one-dimensional Gaussian measure $\mu$, any measurable set $A$ of measure at most $a$ and any Hilbert-valued Sobolev function $Y$ satisfy
+\begin{equation}\label{e:smallset}
+  \int_A\|Y\|^2\,\dd\mu
+       \le \omega(a)\int\big(\|Y\|^2+\|Y'\|^2\big)\,\dd\mu ,
+                  \qquad \omega(a)\longrightarrow0\quad(a\downarrow0).
+\end{equation}
+Indeed truncate the normalized Hermite expansion at degree $r$. The squared norm of the tail in $L^2$ is at most the derivative energy divided by $r+1$. The integral of the squared norm of the truncated sum over $A$ is bounded by $\|Y\|_2^2\int_A\sum_{\ell=0}^r H_\ell^2\,\dd\mu$ by Cauchy--Schwarz. Let $a$ decrease at fixed $r$ and then increase $r$. This bound is uniform in the target Hilbert space.
+
+For each ordered tuple use the tensor
+\[
+             Y_F=\bigotimes_{e\in F}\frac{\Phi_e}{\sqrt{nL_t}},
+             \qquad \|Y_F\|^2=\prod_{e\in F}p_e .
+\]
+By the product rule and the pointwise bounds for $\Phi$,
+\[
+       \sum_F\|Y_F\|^2\le1,\qquad
+       \sum_F\|D_XY_F\|_{\HS}^2
+       \le k^2\frac{\|D_X\Phi\|_{\HS}^2}{nL_t}
+              \Big(\sum_e p_e\Big)^{k-1}
+       \le 2k^2 L_t .
+\]
+For the middle bound square the sum of the $k$ derivative terms by Cauchy--Schwarz and sum the resulting nonnegative expressions allowing repeated indices. Apply \eqref{e:smallset} in the one-dimensional direction for each bad pattern, and in direction $e$ for the magnitude exclusions. Sum over all tuples. The expected total weight of bad tuples tends to zero as $\delta\downarrow0$, uniformly in $m$, since the number of pattern tests and magnitude bounds per tuple depends only on $k$. Take $\delta$ small enough that by Markov the total weight of bad tuples reaches $\alpha^k$ with probability less than $\gamma/2$. On the remaining high trace event at least one independent tuple is good.
+
+The resulting existence claim depends only on the square, so the auxiliary exterior couplings can be integrated out. Finally any two spin configurations have score difference changing by at most twice the $\ell^1$ norm of a perturbation. This preserves the certified pattern under every assignment chosen above for perturbations of norm less than $\delta$.
+\end{proof}
+
+\section{Scope}
+
+The test concerns the affine dimension of \emph{all} possible optimized words at a single realization. Sublinear logarithmic word counts alone are compatible with diverging dimension. The sizes $n_m$ supplied here have no explicit rate. A bound with positive probability on the affine dimension, or a failure of the smoothed spectral condition at any fixed $0<\rho<1$, would exclude \eqref{e:hyp}. No such bound for the ordinary Gaussian square is established here.
+
+\begin{thebibliography}{9}
+\bibitem{st} EA project, \emph{A stationary crossing process for the odd Hermite support}, research draft \texttt{EA\_stationary\_corridors.tex}.
+\end{thebibliography}
+\end{document}

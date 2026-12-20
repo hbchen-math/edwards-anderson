@@ -1,0 +1,424 @@
+\documentclass[11pt]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,microtype}
+\usepackage[margin=1.02in]{geometry}
+\usepackage[colorlinks=true,allcolors=blue]{hyperref}
+\newcommand{\E}{\mathbb E}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\one}{\mathbf 1}
+\newcommand{\tr}{\operatorname{tr}}
+\newcommand{\rank}{\operatorname{rank}}
+\newcommand{\av}[1]{\langle #1\rangle}
+\newcommand{\N}[1]{\left\Vert #1\right\Vert}
+\newcommand{\ind}[1]{\mathbf 1_{\{#1\}}}
+\newcommand{\cn}[1]{\left\Vert #1\right\Vert_{\rm av}}
+\newcommand{\op}{\mathrm{op}}
+\newcommand{\Sone}{\mathrm{S}_1}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\title{Spectral mass and local order in the\\high-dimensional Edwards--Anderson model}
+\author{Research note}
+\date{}
+\begin{document}
+\maketitle
+\begin{abstract}
+We give two spectral characterizations of the local order parameter using finite-volume estimates from earlier project drafts. For the spin correlation matrix at fixed disorder, the trace carried by eigenvalues above any sufficiently large fixed power of the degree recovers the order parameter. For the disorder average of squared spin correlations the analogous trace recovers its square. The large spin modes concentrate at spectral value two of the random coupling matrix. Their rescaled diagonal mass has a scaled chi-squared distribution with one degree of freedom. The second spectral projection applied to a replica overlap agrees in mean square with a fixed-time walk average. The centered, rescaled bulk of the second matrix is Gaussian in Wasserstein distance of order one, without an operator norm hypothesis. The arguments concern joint limits in dimension and box size.
+\end{abstract}
+
+\section{Matrices and scales}
+Let $D=2d$, $\theta=D^{-1}$ and $G=[L]^d$ with $n=L^d$ sites. Use the free, zero-field Ising measure with exponent
+\[
+ \sqrt{t}\sum_{ij\in E(G)}J_{ij}\sigma_i\sigma_j,\qquad
+ t=\lambda\theta,\qquad |\lambda-1|\le C\theta ,
+\]
+where $J$ are independent standard Gaussians. Let $P$ be the symmetric walk with weight $\theta$ on each edge, killed at missing steps. For two independent spin samples given $J$ write $s_i=\sigma_i^1\sigma_i^2$ and set
+\[
+ C_J(i,j)=\av{\sigma_i\sigma_j}_J,\qquad
+ X_{ij}=\E C_J(i,j)^2=\E s_i s_j .
+\]
+Both matrices are positive semidefinite with trace $n$. For a random vector $v$ put $\cn v^2=n^{-1}\E\sum_i v_i^2$. Write $\|\cdot\|_{\Sone}$ for the sum of singular values. All conclusions below use the project estimates stated in Section~\ref{inputs}. Their proofs are separate from the reductions here.
+
+\begin{theorem}[Bulk]\label{bulk}
+For $L\ge D^4$ and any $\eta>0$,
+\[
+ n^{-1}\|X-I-P\|_{\Sone}=O_\eta(\theta^{1-\eta}).
+\]
+Consequently the empirical eigenvalue distribution of $\sqrt D(X-I)$ converges to the standard Gaussian in $W_1$.
+\end{theorem}
+
+For the order parameter consider the following two ranges, with the real parameters in fixed compact intervals of the indicated sets.
+\[
+\begin{array}{c|c|c|c}
+ k&\lambda&L&r\\ \hline
+ 1&1+(3+\alpha)\theta,\ \alpha\ge0 &\ge D^4&\alpha/2\\
+ 2&1+3\theta+(43/3+\tau)\theta^2,\ \tau\in\mathbb R &\ge D^5&\tau_+/2
+\end{array}
+\]
+For a sufficiently large fixed $B$ take the spectral projections
+\[
+ K_J=\ind{C_J>D^B},\qquad \Pi=\ind{X>D^B}.
+\]
+The threshold applies to eigenvalues of the indicated matrix. The second projection is deterministic.
+
+\begin{theorem}[Spectral mass]\label{tail}
+In either range, uniformly in the parameters and $L$, for every sufficiently large fixed $B$,
+\begin{align}
+ \E\left|\frac{D^k}n\tr(K_J C_J)-r\right|&=o(1),\label{raw}\\
+ \frac{D^{2k}}n\tr(\Pi X)&=r^2+o(1).\label{sq}
+\end{align}
+More precisely, for every sufficiently large fixed even $m$ depending on $B$,
+\begin{align}
+ D^{2k}\cn{\Pi s-P^m s}^2 &=o(1),\label{vector}\\
+ \cn{|D^k\Pi s|-r\one}^2&=o(1).\label{absolute}
+\end{align}
+The absolute value is taken coordinatewise. If $b$ denotes the posterior spin means from the sparse observations in Section~\ref{inputs}, then $D^k\cn{K_J\sigma-b}^2=o(1)$ for $B$ sufficiently large depending on the observation exponent.
+\end{theorem}
+
+Both projections have rank at most $nD^{-B}$. For positive $r$ these limits describe a vanishing fraction of the modes carrying a prescribed small fraction of the total trace. In particular the second moments of the rescaled bulk law need not converge. Indeed $\tr X^2/n\ge D^B\tr(\Pi X)/n$, which grows faster than any fixed power when $r$ stays bounded away from zero. These statements give neither the number of eigenvalues comparable to $n$ nor a fixed-dimensional transition. Extensive eigenvalues of $C_J$ were studied as a diagnostic for ergodicity breaking in \cite{sinova}. High-temperature norm estimates for the SK spin matrix are a different comparison \cite{bxy}. The prior project note \cite{bulkold} estimates every fixed diagonal moment of the rescaled $X-I$ under a polynomial norm hypothesis.
+
+\section{Inputs and walk conventions}\label{inputs}
+We specify the inputs so the statements can also be read as conditional implications. Given a sample and $J$, first draw $p$ uniformly from $[\theta^N,2\theta^N]$, then independently reveal each spin with probability $p$. With two replicas, share $p$ and use independent masks. Take $N$ sufficiently large and fixed throughout. Let $b_i$ be the conditional expectation of $\sigma_i$ given $J,p$, the mask and values revealed for that sample. Write $c_T$ for the expectation of $\prod_{j\in T}\sigma_j$ given just $J$ or given all data for one sample. An overbar means the same experiment in the graph with the star of the center removed.
+
+\paragraph{Local moments.}
+With $i$ a uniform center and sites at prescribed offsets from it, norms include the center average. Set the variable to zero if a required site is absent. For any fixed moment order needed below and any small $\eta>0$ we use
+\begin{equation}\label{mom}
+ \|c_T\|_a,\ \|\bar c_T\|_a\ \le\
+ C_\eta(1+|T|)^{C_\eta}\theta^{\min(w(T),3)-\eta},
+ \qquad w(T)=\tfrac12(|T|-\mu(T)),
+\end{equation}
+where $\mu$ is the largest number of disjoint nearest-neighbor pairs in $T$. This is \cite[Lemma 2.1]{first}. In particular $w(T)=|T|/2$ for sets of neighbors of $i$. In the second range we also use $\E\bar b_j^2=O(\theta^2)$ for the deleted graph by \cite[Theorem 1.1]{uniform}, at zero field and zero bond observation strength. All usages in the bulk theorem are prior moments only.
+
+\paragraph{Smoothed order.}
+Let $W_m$ be the unrestricted walk on $\Z^d$ at time $m$ restricted to endpoints in the box. For sufficiently large fixed even $m$ we use
+\begin{equation}\label{inp}
+ \cn{|D^k W_m s|-r\one}=o(1),\qquad
+ \cn{D^k W_m b^2-r\one}=o(1).
+\end{equation}
+In the first range use \cite[Theorem 1.2 and equation (37)]{first}. The absolute overlap estimate follows there by replacing the smoothed overlap with the cross product of two independent predictions in mean square, as in Section 4 of that draft. Its square is bounded by the product of the two smoothed squared predictions. That product tends to $r^2$ in first norm, and Theorem 1.2 gives convergence of the mean square to $r^2$. In the second range use \cite[Theorem 1.1 and the end of its proof]{second}. These are inputs on the original spin law and the reveal experiment. They involve no spectral truncations.
+
+The maximum atom of $W_m$ is $O_m(\theta^{m/2})$, by Cauchy--Schwarz and the count of opposite step pairs in a closed walk of length $m$. For any $j$ one has $\tr P^{2j}/n\le C_j\theta^j$ by the same count. In \eqref{inp} we may replace $W_m$ by $P^m$. The kernels agree away from a strip of relative size $O_m(D/L)$. For $k=1$ bounded spins suffice. For $k=2$, use \cite[Theorem 1.1]{uniform} for bounded moments of $D^2 P^m b^2$ and $D^2 P^m s$ at every center. For $W_m$ the mean-square contribution on the strip already tends to zero by \eqref{inp}. Also, summing the second assertion of \eqref{inp} over centers and using $D^kD/L=o(1)$ gives
+\begin{equation}\label{normb}
+ \cn b^2=\theta^k(r+o(1)).
+\end{equation}
+
+\section{The spin correlation matrix at fixed disorder}
+We first prove \eqref{raw}. The mask indicators $I_i$ yield an estimator $\hat\sigma_i=I_i\sigma_i/p$. It is unbiased given the spins, disorder and $p$, with diagonal conditional error covariance bounded by $\theta^{-N}I$. As $\rank K_J/n\le\theta^B$,
+\[
+ \cn{K_J(\sigma-b)}^2
+ \le \cn{K_J(\sigma-\hat\sigma)}^2\le \theta^{B-N}.
+\]
+Here $K_J b$ is the conditional expectation of $K_J\sigma$. Pythagoras and \eqref{normb} give the required upper bound in expectation for $B>N+k$.
+
+For the lower bound write $u=K_J\sigma$, $v=(I-K_J)\sigma$. If $w$ is any row of $W_m$ and $z^{(2)}$ denotes either $\sigma^{(2)}$ or $u^{(2)}$ in the second replica, then
+\[
+ \E\left[\left(\sum_i w_i v_i^{(1)} z_i^{(2)}\right)^2\biggm|J\right]
+ \le D^B \sum_i w_i^2\,\E[(z_i^{(2)})^2\mid J]
+ \le C_m D^B\theta^{m/2}.
+\]
+Indeed $\E[vv^\top\mid J]\preceq D^B I$ and $\E[uu^\top\mid J]\preceq C_J$. Interchanging the replicas for the second cross term shows that replacing both samples by $u$ in $D^k W_m s$ costs $o(1)$ in mean square if $m>2B+4k$. On averaging the absolute value over centers and spins at fixed $J$, the projected expression is bounded by $D^k\tr(K_JC_J)/n$ by Cauchy--Schwarz and the column sum bound. By \eqref{inp} the expected negative part of $D^k\tr(K_JC_J)/n-r$ therefore tends to zero. The upper bound in expectation proves \eqref{raw}. Finally
+\[
+ \cn{K_J\sigma-b}^2=\cn{K_J(\sigma-b)}^2+\cn{(I-K_J)b}^2=o(\theta^k)
+\]
+by the two matching norms and the estimator bound.
+
+\section{A star calculation}
+Fix a center $i$. Let $j$ run over its neighbors, $z_j=\tanh(\sqrt t J_{ij})$, $z_S=\prod_{j\in S} z_j$, and
+\[
+ h(\sigma)=\sum_j\sqrt t J_{ij}\sigma_j,\quad
+ H=\prod_j\cosh(\sqrt t J_{ij}),\quad
+ G_0=\overline{\av{\cosh h(\sigma)}},\quad
+ A=G_0/H.
+\]
+The last Gibbs average is under the deleted prior. Write $\E_*$ for the Gaussian integral over the star alone. For any fixed $a\ge2$ and coefficients independent of the star,
+\begin{equation}\label{poly}
+ \N{\sum_S d_S z_S}_{L^a(*)}^2\le
+ \sum_S (C_a\theta)^{|S|}d_S^2.
+\end{equation}
+To prove this increase $a$ to an even integer. Expansion in one symmetric variable and $\E_*z_j^{2l}\le C_l\theta^l$ give
+$\|u+z_j v\|_{L^a(*)}^2\le u^2+C_a\theta v^2$
+for scalar $u,v$ by comparison of the binomial coefficients. Integrate one variable at a time and apply the triangle inequality in $L^{a/2}$. Also $G_0\ge1$ and $H,G_0,\exp(\pm h(\sigma))$ have bounded fixed star moments, uniformly in each exterior configuration. For $H$ this follows by averaging $\exp h$ over independent uniform neighbor spins.
+
+Use the deleted joint law for exterior data, including the uniform center. With fixed $a,b\ge2$, write $\|V\|_{b,a}$ for the exterior $L^b$ norm of the star $L^a$ norm. We have
+\begin{equation}\label{normA}
+ A=1+\sum_{\substack{|S|\ge2\\ |S|\ {\rm even}}}z_S\bar c_S^0,\qquad
+ \|A-1\|_{b,a}+\|A^{-2}-1\|_{b,a}=O_\eta(\theta^{1-\eta}),
+\end{equation}
+where superscript $0$ denotes the prior. Indeed use \eqref{poly} and Minkowski with \eqref{mom}, summing the polynomial factors in $l=|S|$ against $\binom Dl(C_a\theta)^l\le C_a^l/l!$. The inverse bound follows by $A^{-1}\le H$ and star H\"older, using larger $a$ for the first bound.
+
+\subsection{Conditioning on the exterior spins}
+Let $\mathcal F_i$ record both replicas off $i$ and the disorder off the star. Conditional on this information, integrating the star and the two central signs gives
+\[
+ \E[s_i\mid\mathcal F_i]=
+ \frac{\E_*[\sinh h(\sigma^1)\sinh h(\sigma^2)/G_0^2]}
+      {\E_*[\cosh h(\sigma^1)\cosh h(\sigma^2)/G_0^2]} .
+\]
+The denominator is also the density of the exterior relative to deletion. It is bounded above by a constant and below by $\E_*G_0^{-2}\ge(\E_*G_0)^{-2}\ge c$. Both statements hold with $H$ in place of $G_0$. By \eqref{normA} and star Cauchy--Schwarz, replacing $G_0$ by $H$ in the ratio costs $O_\eta(\theta^{1-\eta})$ in joint second norm. The two ratios are bounded by one in absolute value.
+
+Put $u=\E_* z_j^2=\theta+O(\theta^2)$. Expanding the hyperbolic functions after division by $H$ and using orthogonality of distinct $z_S$ gives for the new ratio
+\[
+ \frac{\prod_j(1+u s_j)-\prod_j(1-u s_j)}
+      {\prod_j(1+u s_j)+\prod_j(1-u s_j)}
+ =\tanh\left(\operatorname{arctanh}(u)\sum_j s_j\right).
+\]
+The fourth moment of $(Ps)_i$ averaged over $i$ is $O(\theta^2)$. For four distinct neighbors apply \eqref{mom} to their spin product and square the second norm. For one repeated pair with the other two sites distinct the count loses a factor $\theta$ and the remaining two-spin square costs $O_\eta(\theta^{2-\eta})$. Terms with at most two sites cost $O(\theta^2)$ by counting alone. Since $|\tanh x-x|\le Cx^2$, we have proved
+\begin{equation}\label{exterior}
+ e_i=\E[s_i\mid\mathcal F_i]-(Ps)_i,\qquad \cn e=O_\eta(\theta^{1-\eta}).
+\end{equation}
+
+\begin{proof}[Proof of Theorem~\ref{bulk}]
+Put $M=\E[e s^\top]$. The rank-one trace norm formula gives $n^{-1}\|M\|_{\Sone}\le\cn e\cn s$. For $i\ne j$ one has $(X-PX)_{ij}=M_{ij}$. Thus
+\[
+ X=I+PX+R,\qquad R=M-\operatorname{diag}M-\operatorname{diag}(PX).
+\]
+Diagonal extraction contracts the trace norm by duality. Nonnegativity and the adjacent two-spin case of \eqref{mom} give $\tr(PX)/n=O_\eta(\theta^{1-\eta})$. Hence $n^{-1}\|R\|_{\Sone}=O_\eta(\theta^{1-\eta})$. Iterating once,
+\[
+ X-I-P=P^2X+(I+P)R,\quad
+ n^{-1}\|P^2X\|_{\Sone}\le\cn{P^2s}
+ =\sqrt{\tr(P^4 X)/n}.
+\]
+The return term in this trace is $O(\theta^2)$ after normalization. Distinct endpoints at time four have the same parity, so their squared correlations average to $O_\eta(\theta^{2-\eta})$ by \eqref{mom}. To apply that estimate, bound each fixed-offset kernel by the unrestricted walk and sum over offsets. This proves the trace norm bound.
+
+For two symmetric matrices the sum of absolute differences of ordered eigenvalues is at most the trace norm of the difference. This follows by adding the rank-one terms in its spectral expansion one by one, since each addition moves every eigenvalue in the same direction and their sum changes by its trace. Consequently the empirical distributions after scaling differ in $W_1$ by $O_\eta(\theta^{1/2-\eta})$. By the sine basis, the eigenvalue distribution of $\sqrt D P$ is the law of
+\[
+ D^{-1/2}\sum_{a=1}^d 2\cos\left(\frac{\pi U_a}{L+1}\right)
+\]
+for independent uniform $U_a\in\{1,\ldots,L\}$. The summands before scaling are centered, bounded and have variance $2(1-1/L)$. The triangular array central limit theorem and the bounded second moments prove the assertion.
+\end{proof}
+
+\subsection{Conditioning on sparse observations}
+The next estimate improves \eqref{exterior} for tests using only the two reveal experiments. It also accounts for the prior denominator shared by the two replicas.
+
+\begin{lemma}\label{test}
+Let $f$ be a vector depending only on $p$, the masks and the revealed spin values, with no additional dependence on the disorder. In either range, for some $\epsilon>0$ and $N$ sufficiently large,
+\[
+ \left|\frac1n\E f^\top(I-P)s\right|
+ \le C\theta^{k+\epsilon}\cn f.
+\]
+\end{lemma}
+\begin{proof}
+If the center is revealed in either replica the contribution is at most $C\theta^{N/2}\cn f$ by Cauchy--Schwarz. On its complement use the deleted exterior law for both reveal experiments, including the off-star disorder. For label $a=1,2$ write $\bar c_S^a$ for the deleted conditional mean and $\bar b_j^a=\bar c_{\{j\}}^a$. The likelihood for the data given the star relative to deletion is $F_1F_2/G_0^2$, where $F_a$ is the deleted posterior average of $\cosh h$. Its star average is bounded below by $\E_*G_0^{-2}\ge c$ since both $F_a\ge1$. Thus the second norm of $f_i$ restricted to this event in the deleted law is bounded by $C\cn f$. This uses the uniform center average.
+
+The numerator for the spin at $\ell$ in experiment $a$, including its own likelihood numerator and dividing by $H$, equals
+\[
+ N_i^a=\sum_{|S|\ {\rm odd}}z_S\bar c_S^a,\qquad
+ N_j^a=\bar b_j^a+\sum_{\substack{|S|\ge2\\ |S|\ {\rm even}}}
+                z_S\bar c_{S\triangle\{j\}}^a
+ \quad(j\sim i).
+\]
+These identities follow by first integrating the unrevealed sign at $i$. Since $f_i$ is fixed by the data, it suffices to bound in exterior second norm
+\begin{equation}\label{target}
+ \E_*\left[A^{-2}
+       \left(N_i^1N_i^2-\theta\sum_{j\sim i}N_j^1N_j^2\right)\right].
+\end{equation}
+
+Take $\rho=1/2-\eta$ in the first range and $\rho=4/7-\eta$ in the second. We have $\|\bar b_j^a\|_8=O(\theta^\rho)$ by \eqref{mom} and, in the second range, interpolation of the second and sixteenth norms with weights $1/7,6/7$. Write
+\[
+ L_i^a=\sum_j z_j\bar b_j^a,\qquad L_j^a=\bar b_j^a,\qquad
+ R_\ell^a=N_\ell^a-L_\ell^a.
+\]
+For fixed large star moment $h$ the bounds are
+\begin{align*}
+ \|L_\ell^a\|_{8,h}&=O(\theta^\rho),&
+ \|R_i^a\|_{8,h}&=O_\eta(\theta^{3/2-\eta}),&
+ \|R_j^a\|_{8,h}&=O_\eta(\theta^{1/2+\rho}+\theta^{3/2-\eta}).
+\end{align*}
+Use \eqref{poly} and \eqref{mom} as for \eqref{normA}. At $j$ only the terms $S=\{j,l\}$ have just one remaining mark. Fixing $j$ in the pair leaves at most $D$ choices, giving the gain $\theta^{1/2}$ in the norm. All these estimates include the indicator that $i$ is unrevealed in both masks. Each marginal is bounded by the original one-experiment integral with its own indicator omitted.
+
+Using \eqref{normA} with exterior fourth norm and the two eighth norms above, the cost of removing $A^{-2}$ in \eqref{target} is $O_\eta(\theta^{1-\eta+2\rho})$. Once it is removed, $\E_* L_\ell^1 R_\ell^2=\E_* R_\ell^1L_\ell^2=0$ by orthogonality. The two remainder products cost $O_\eta(\theta^{1+2\rho}+\theta^{3-2\eta})$. The leading terms leave exactly
+\[
+ (u-\theta)\sum_j\bar b_j^1\bar b_j^2,
+\]
+of second norm $O(\theta^{1+2\rho})$. For small fixed $\eta$, all exponents exceed $k$ in their respective ranges. This proves the lemma.
+\end{proof}
+
+\section{Recovering the overlap projection}
+\begin{proof}[Proof of \eqref{sq}--\eqref{absolute}]
+For the two independent masks define $\hat s_i=p^{-2}I_i^1I_i^2s_i$ and $f=\Pi\hat s$. The estimator is unbiased conditional on both spin samples, the disorder and $p$. Its error covariance under that conditioning is bounded by $\theta^{-2N}I$, hence
+\[
+ \cn{f-\Pi s}^2\le\theta^{B-2N}.
+\]
+Take $B>2N+2k$ and put $a=\cn{\Pi s}$. We have $\cn f\le a+o(\theta^k)$. Apply Lemma~\ref{test} to $P^l f$, $0\le l<m$, and telescope. Each such vector has norm at most $\cn f$ and $P$ is symmetric. By unbiasedness the result is
+\begin{equation}\label{angle}
+ a^2=\frac1n \E(\Pi s)^\top P^m s+o(\theta^k)a+o(\theta^{2k}).
+\end{equation}
+From \eqref{inp} with the killed walk and Cauchy--Schwarz, $a=O(\theta^k)$ and $a^2\le\cn{P^m s}^2+o(\theta^{2k})$.
+
+For the reverse direction,
+\[
+ \cn{P^m(I-\Pi)s}^2
+ =n^{-1}\tr\big(P^{2m}(I-\Pi)X(I-\Pi)\big)
+ \le D^B\tr P^{2m}/n=O_m(\theta^{m-B}).
+\]
+Choose a sufficiently large fixed even $m>B+2k$. By contraction $\cn{P^m s}\le a+o(\theta^k)$. This proves \eqref{sq}, since $a^2=\tr(\Pi X)/n$. Expanding the squared distance using \eqref{angle} proves \eqref{vector}. Taking absolute values and using \eqref{inp} proves \eqref{absolute}.
+\end{proof}
+
+\begin{corollary}[Location in walk modes]
+For the same cutoffs, $D^{2k}\cn{(I-P)\Pi s}^2=o(1)$.
+\end{corollary}
+\begin{proof}
+Apply \eqref{angle} with $m+1$ in place of $m$. Its low spectral part is negligible by the same walk bound. By \eqref{vector} and the low spectral bound at $m$, $\cn{P^m\Pi s-\Pi s}=o(\theta^k)$. Thus
+$n^{-1}\E(\Pi s)^\top(I-P)\Pi s=o(\theta^{2k})$.
+Use $(I-P)^2\preceq2(I-P)$.
+\end{proof}
+
+For example, for any fixed $\delta>0$ the trace of $\Pi X\Pi$ against the walk spectral projection on $[-1,1-\delta]$ is $o(n\theta^{2k})$. This is a weighted location statement and does not require the two matrices to commute.
+
+\section{Where the spin modes lie in the coupling spectrum}
+Let $W$ be the symmetric matrix with bond entries $\sqrt t J_{ij}$ and zero elsewhere. The following location result uses only the local moments, the trace comparison and the posterior approximation above.
+
+\begin{theorem}\label{coupling}
+For either range, $\cn{(W-2I)b}=o(\theta^{k/2})$. Consequently for each fixed $\delta>0$,
+\[
+ \frac{D^k}n \E\tr\big(\ind{|W-2I|>\delta} K_J C_J\big)=o(1).
+\]
+Here $|W-2I|$ is the matrix absolute value. No bound on the operator norm of $W$ is needed.
+\end{theorem}
+
+\begin{proof}
+We use one reveal experiment. Let $F$ denote the corresponding deleted posterior average of $\cosh h$ and put $A_1=F/H$. On the event that $i$ is unrevealed the spin means on its star are $N_\ell/A_1$ in the notation of Lemma~\ref{test}, with the experiment label suppressed. The law relative to deletion is weighted by $F/G_0$, with bounded fixed star moments. The factor $A_1^{-1}\le H$ also has this property.
+The event that $i$ is revealed and the strip of centers with incomplete degree can be omitted in a second norm estimate with cost
+$O(\theta^{-1/2}(\theta^{N/2}+(D/L)^{1/2}))=o(\theta^{k/2})$.
+Indeed the spin means are bounded by one, the mask is independent of the disorder and the star sum of absolute Gaussian couplings has second norm $O(\theta^{-1/2})$.
+
+Replace $\sqrt t J_{ij}$ in the row by $z_j$. The cost in second norm is at most $C D\theta^{3/2+\rho}$ by H\"older and the one-site bound for $b_j$ in the full graph, using $\rho$ from Lemma~\ref{test}. This is $o(\theta^{k/2})$ for small enough $\eta$. In the deleted variables one has the exact identity
+\[
+ \sum_j z_j N_j-2N_i
+ =\sum_{|S|\ {\rm odd}} z_S\bar c_S
+   \left(|S|-2+\sum_{j\notin S}z_j^2\right).
+\]
+Indeed terms with $j\in S$ come from the monomial with $j$ removed, while terms with $j\notin S$ have a repeated factor. The right side is the sum of
+\[
+ \left(\sum_j z_j^2-1\right)N_i,\qquad
+ \sum_{|S|\ge3,\ {\rm odd}}(|S|-1)z_S\bar c_S,\qquad
+ -\sum_{|S|\ {\rm odd}}z_S\bar c_S\sum_{j\in S}z_j^2 .
+\]
+All three have mixed norm $\|\cdot\|_{2,4}$ of order $o(\theta^{k/2})$. For the first, the star eighth norm of $\sum_j z_j^2-1$ is $O(\theta^{1/2})$ by independence, centering and $Du=1+O(\theta)$, and $\|N_i\|_{2,8}=O_\eta(\theta^{k/2-\eta})$ by the deleted bounds below. In the first range it suffices to use $O_\eta(\theta^{1/2-\eta})$ from \eqref{mom}, and in the second use $\E\bar b_j^2=O(\theta^2)$ and \eqref{poly}. For the second term use \eqref{poly} and \eqref{mom}, obtaining $O_\eta(\theta^{3/2-\eta})$. For the third, sum first over $j$ and pull out $z_j^3$ at cost $O(\theta^{3/2})$ in star fourth norm. The remaining polynomial has mixed norm at most $C_\eta(\theta^{k/2-\eta}+\theta^{3/2-\eta})$ by the same singleton and higher-order estimates. Summing over $D$ choices is harmless. Star H\"older now permits the likelihood weight and division by $A_1$.
+
+Finally let $Q=\ind{|W-2I|>\delta}$. Then
+$\cn{QK_J\sigma}\le\cn{K_J\sigma-b}+\delta^{-1}\cn{(W-2I)b}$.
+Squaring gives the claimed trace assertion by conditioning on $J$.
+\end{proof}
+
+\section{The diagonal profile of the spin modes}
+
+Let $\mathcal L_n(v)=n^{-1}\sum_i\delta_{v_i}$ be the empirical law of a vector. The next result identifies the site variation of the trace in \eqref{raw}.
+
+\begin{theorem}\label{profile}
+Set $u=K_J\sigma$ and $h_i=(K_J C_J)_{ii}$. For $Z$ a standard real Gaussian, in either range of Theorem~\ref{tail},
+\begin{align*}
+ \E W_2\left(\mathcal L_n(D^{k/2}u),\operatorname{Law}(\sqrt r Z)\right)^2&=o(1),\\
+ \E W_1\left(\mathcal L_n(D^k h),\operatorname{Law}(r Z^2)\right)&=o(1).
+\end{align*}
+The first statement also holds for $b$ in place of $u$.
+\end{theorem}
+
+The main point is to pass from a long fixed walk average of the squared posterior means to just one step. For this section in the second range we use \cite[Section 2.1 and Theorem 1.1]{uniform} on arbitrary finite subgraphs, with $N$ fixed large. In particular the local bounds \eqref{mom} there are uniform at prescribed sites and $\sup_i\|(P^m b^2)_i\|_2=O(\theta^2)$ for $m$ sufficiently large and fixed.
+
+\begin{lemma}\label{one}
+In the two ranges respectively,
+\[
+ \cn{P b^2-r\theta^k\one}=o(\theta^k).
+\]
+\end{lemma}
+\begin{proof}
+Throughout fix $\eta=1/1000$. In the first range take $a=\theta^{1-\eta}$, using \eqref{mom} with a smaller loss if necessary. Estimates then include the uniform center average and are uniform in the prescribed offsets. In the second range define
+\[
+ a=\theta^2+\sup_{G,j}\|b_j\|_4^2 ,
+\]
+where the supremum is over finite subgraphs of the lattice and their vertices at the given $D,t$. Use prescribed sites throughout that case. The supremum is finite because spins are bounded. We first keep this $a$ on the right side.
+
+Use a single experiment with the star of $i$ deleted, and notation $A_1=F/H$, $L_i=\sum_j z_j\bar b_j$ as in the preceding proofs. For any fixed star moment $q\ge 2$ we have
+\begin{align}
+ \|b_i-L_i\|_{4,q}&\le C\theta^{3/2-2\eta},&
+ \|b_\ell-\bar b_\ell\|_{4,q}&\le C\theta^{1/2-2\eta}\sqrt a
+                    \quad(\ell\ne i),\label{delete}\\
+ \|L_i\|_{4,q}&\le C\|(P\bar b^2)_i\|_2^{1/2}\le C\sqrt a .
+ \label{linear}
+\end{align}
+Here $b$ is computed on the full graph at the deleted data with the center unrevealed. Estimates are in the mixed norms of Section 4 on that event. The claims also hold when the mixed star norms are converted to ordinary fourth norms with weight $F/G_0$, by increasing $q$. In \eqref{linear} the walk is the original $P$ applied to the deleted vector. The bound follows directly from \eqref{poly}. For the first estimate of \eqref{delete} use $N_i-L_i$ as before. The denominator contributes $(1-A_1)L_i/A_1$, bounded using $\|A_1-1\|_{8,2q}=O_\eta(\theta^{1-\eta})$ as in \eqref{normA}, $A_1^{-1}\le H$ and $\|L_i\|_{8,4q}=O_\eta(\theta^{1/2-\eta})$.
+
+For $\ell\ne i$ the numerator differs from $\bar b_\ell$ by the sum over even $S$ of size at least two with coefficients $\bar c_{S\triangle\{\ell\}}$. Terms with $S=\{\ell,j\}$ cost $C\theta^{1/2}\sqrt a$ by fixing $\ell$ and using \eqref{poly}. If $\ell$ is a neighbor of $i$, the other terms always have at least three distinct marks with no adjacent pairs. Otherwise $\ell$ is adjacent to at most two neighbors of $i$ in the lattice. In a term with $|S|=2$ and one such adjacency the weight drops from $3/2$ to $1$ but fixing one of the two special neighbors gains $\theta^{1/2}$ by \eqref{poly}. Larger $S$ have weight at least two before the cutoff. The remaining numerator terms thus cost $C\theta^{3/2-\eta}$. The denominator contributes at most $C\theta^{3/2-2\eta}$ as for $L_i$. Since $\sqrt a\ge\theta$, this proves \eqref{delete}.
+
+Put $Y_j=b_j^2-(P b^2)_j$. We claim for $i\ne\ell$,
+\begin{equation}\label{decor}
+ \big|\E Y_iY_\ell\big|\le C\theta^{1/12}a^2,\qquad \|Y_i\|_2\le C a.
+\end{equation}
+The expectation in the first range again includes the center average. A reveal of $i$ costs $O(\theta^N)$ in the product. Off this event, by \eqref{delete}--\eqref{linear} we may replace $Y_i$ by $V_i=L_i^2-(P\bar b^2)_i$ and $Y_\ell$ by its deleted counterpart $\bar Y_\ell=\bar b_\ell^2-(\bar P\bar b^2)_\ell$ at cost $C\theta^{1/2-2\eta}a$ in second norm for each. The deleted walk $\bar P$ drops a term $\theta b_i^2$ if $\ell$ neighbors $i$. The second norms of all factors are $O(a)$ by the same bounds. These estimates hold with the density weight. After replacement $\bar Y_\ell$ is independent of the star and
+\[
+ \E_* V_i=(\E_* z_j^2-\theta)\sum_{j\sim i}\bar b_j^2 .
+\]
+This has second norm $O(\theta a)$. To remove the weight $F/G_0$ in the star integral, note that
+\[
+ \N{\E_*[(F/G_0-1)V_i]}_2
+ \le \|F/G_0-1\|_{4,2}\|V_i\|_{4,2}
+ \le C\theta^{1-\eta+2\rho}\le C\theta^{1/12}a .
+\]
+Here we used \eqref{normA} for both factors in $A_1/A$, and the eighth norm bound with $\rho$ of Lemma~\ref{test} for $\bar b_j$. This proves \eqref{decor} by Cauchy--Schwarz.
+
+On squaring $P Y$, the diagonal terms have total weight at most $\theta$. The bound \eqref{decor} gives
+\[
+ \|(P Y)_x\|_2\le C\theta^{1/24}a,\qquad
+ \|((P-P^m)b^2)_x\|_2\le C_m\theta^{1/24}a.
+\]
+For the second estimate telescope and use contraction, in the averaged norm for the first range and the supremum of sitewise norms in the second. In the first range the estimates at missing neighbors are understood with zero extension. More explicitly, for the off-diagonal terms at a center $x$ use the proof of \eqref{decor} at offsets $i=x+e$, $\ell=x+f$ with $e\ne f$ unit steps. Restrict to both sites present throughout that proof. This only inserts a deterministic indicator into the star integrals.
+
+For $k=1$ the last error is already $o(\theta)$, proving the claim by \eqref{inp}. For $k=2$ we close the estimate. On the unrevealed event the star-averaged likelihood $\E_*(F/G_0)$ is bounded below by a positive constant. The probability of nonrevelation given $p$ is at least $1-2\theta^N$, and in the deleted graph the neighbor means do not depend on the reveal at $i$. Comparing $(P\bar b^2)_i$ with $(P b^2)_i$ by \eqref{delete} therefore yields
+\[
+ \|(P\bar b^2)_i\|_2\le C\|(P b^2)_i\|_2+C\theta^{1/2-2\eta}a.
+\]
+Using \eqref{linear} and \eqref{delete} at $i$ in the full law, adding $O(\theta^{N/2})$ for a revealed center, gives
+\[
+ a\le C\theta^2+C\sup_{G,i}\|(P b^2)_i\|_2+C\theta^{1/2-2\eta}a
+ \le C_m\theta^2+C_m\theta^{1/24}a.
+\]
+The last inequality uses the uniform smoothed estimate stated before the lemma. Absorption gives $a=O_m(\theta^2)$, hence the second claim by \eqref{inp}.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{profile}]
+First consider $b$. Sample a uniform site $i$ independently. At an unrevealed center first remove the likelihood in bounded tests at cost $O_\eta(\theta^{1-\eta})$ by \eqref{normA}. In the deleted experiment replace $b_i$ by
+\[
+ G_i=\sqrt t\sum_{j\sim i}J_{ij}\bar b_j
+\]
+at cost $o(\theta^{k/2})$ in second norm by \eqref{delete} and $\|z_j-\sqrt t J_{ij}\|_{L^2(*)}=O(\theta^{3/2})$. For the latter change sum the squares using independence and symmetry. The conditional variance of $D^{k/2}G_i$ in the deleted law is $\lambda D^k(P\bar b^2)_i$. It tends to $r$ in first norm by Lemma~\ref{one}, the comparison in \eqref{delete} and the lower bound on the star-averaged density. The unrevealed restriction can be dropped in the deleted integral at cost $O(\theta^N)$ in bounded tests. Thus the law of $D^{k/2}b_i$ approaches that of $\sqrt r Z$ in bounded Lipschitz tests.
+
+For empirical convergence take an independent uniform second site $\ell$. In the same comparison replace $b_\ell$ by $\bar b_\ell$ before integrating the star. To justify the replacement uniformly over the volume we give an averaged bound. In the deleted law, for every spin monomial $U$,
+\begin{equation}\label{reveal}
+ \sum_{\ell}\E\operatorname{Cov}_{\rm post}(U,\sigma_\ell)^2
+ \le\theta^{-N}.
+\end{equation}
+Indeed differentiate the expected squared prediction of $U$ in the reveal probability. Its derivative is the sum over $\ell$ of the gains in squared prediction on revealing $\ell$ with the other indicators sampled at probability $p$. Conditional binary regression gives each gain as the covariance squared divided by the conditional variance of the sign, interpreted as zero for a determined sign. This dominates the sum of expected squared covariances at $p$, where a revealed sign has zero covariance. Integrate over the interval of length $\theta^N$ and use $|U|\le1$.
+
+For $\ell\ne i$ the numerator of $b_\ell-\bar b_\ell$ after division by $H$ is a polynomial in $z$ with coefficients
+$\operatorname{Cov}_{\rm post}(\sigma_S,\sigma_\ell)$ for even $|S|\ge2$ in the deleted experiment. Apply \eqref{poly} and star H\"older to cover the denominator $A_1$ and the likelihood. Then sum over $\ell$ by \eqref{reveal}, omitting the restriction on the mask at $i$ in these nonnegative terms. The averaged squared cost is at most $C\theta^{-N}/n$. The coincidence $\ell=i$ costs at most $1/n$ in bounded tests. This proves the replacement. Since $\bar b_\ell$ is fixed in the star integral and the conditional variance converges to a constant in first norm, the joint bounded Lipschitz tests that are products of two single-site tests converge to the product of the Gaussian expectations. For the second marginal use the same replacement and density comparison in reverse. Thus empirical averages of bounded Lipschitz tests have vanishing variance and the desired means.
+
+By \eqref{normb} the expected second moment converges to that of the comparison law. This upgrades the empirical convergence to convergence in expected squared $W_2$. Indeed truncate to a compact interval, use bounded Lipschitz tests there and compactness, then remove the truncation using convergence of the expected second moments and the truncated second moments. If $r$ varies, apply this argument along every subsequence on which $r$ converges. The assertion for $u$ follows by coupling coordinates and Theorem~\ref{tail}.
+
+Finally at fixed $J$, $h_i=\E[u_i^2\mid J]$. For independent replicas the absolute values of the projected spins agree up to small error, since
+\[
+ \cn{|u^1|-|u^2|}^2
+ \le 2\cn u^2-\frac2n\E\sum_x\big|(W_m(u^1u^2))_x\big|
+ =o(\theta^k)
+\]
+by the projection argument in Section 3. Here we used the column sum bound for $W_m$. By conditional Jensen and Cauchy--Schwarz,
+\[
+ n^{-1}\E\sum_i |u_i^2-h_i|
+ \le \cn{|u^1|-|u^2|}\cn{|u^1|+|u^2|}=o(\theta^k).
+\]
+Squaring a $W_2$ coupling gives a $W_1$ coupling with cost bounded by the $W_2$ distance times the sum of second norms. This proves the second assertion.
+\end{proof}
+
+\begin{thebibliography}{9}
+\bibitem{sinova} J. Sinova, G. Canright and A. H. MacDonald.
+Nature of ergodicity breaking in Ising spin glasses as revealed by correlation function spectral properties.
+\emph{Phys. Rev. Lett.} \textbf{85} (2000), 2609.
+\href{https://doi.org/10.1103/PhysRevLett.85.2609}{doi:10.1103/PhysRevLett.85.2609}.
+\bibitem{bxy} C. Brennecke, C. Xu and H.-T. Yau.
+Operator norm bounds on the correlation matrix of the SK model at high temperature.
+\href{https://arxiv.org/abs/2307.12535}{arXiv:2307.12535}.
+\bibitem{first} Project draft. The next pressure term and local susceptibility mass in the high-dimensional Edwards--Anderson model. \texttt{EA\_pressure\_refinement\_v2.tex}.
+\bibitem{second} Project draft. Local order and susceptibility above the second-order shift of the high-dimensional Edwards--Anderson model. \texttt{EA\_second\_window.tex}.
+\bibitem{uniform} Project draft. Uniform local estimates and a second-order pressure comparison for the Edwards--Anderson model. \texttt{EA\_uniform\_curvature.tex}.
+\bibitem{bulkold} Project draft. The bulk spectrum and local return sums of the Edwards--Anderson susceptibility matrix. \texttt{EA\_spectral\_bulk.tex}.
+\end{thebibliography}
+\end{document}
